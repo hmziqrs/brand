@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   standardContactPage,
   standardFaqIntro,
@@ -278,14 +278,12 @@ describe("standard contact page", () => {
       ["linkedin", "in/example", false],
       ["link", "example.com", false],
     ]);
-    expect(page.channels[0]).toEqual(
-      expect.objectContaining({
-        name: "contactEmailLabel",
-        href: "mailto:hello@example.com",
-        copyText: "hello@example.com",
-        summary: "contactEmailSummary",
-      }),
-    );
+    expect(page.channels[0]).toMatchObject({
+      name: "contactEmailLabel",
+      href: "mailto:hello@example.com",
+      copyText: "hello@example.com",
+      summary: "contactEmailSummary",
+    });
     expect(page.channels[2]?.summary).toBe("contactXSummary");
   });
 

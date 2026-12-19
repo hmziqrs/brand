@@ -1,6 +1,6 @@
 import { runInNewContext } from "node:vm";
 import { Window } from "happy-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "bun:test";
 import {
   TWEAKS_CHANGE,
   TWEAKS_DEFAULT_STORAGE_KEY,

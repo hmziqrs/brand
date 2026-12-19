@@ -1,0 +1,172 @@
+---
+import { env } from "node:process";
+import Container from "#brand/blocks/site/container.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
+import { type } from "@hmziqrs/brand-core/recipes";
+import PageHero from "../../components/page/page-hero.astro";
+import PageSection from "../../components/page/page-section.astro";
+import { scaleOrder, styleFor, styleText } from "../../components/tokens/specimen";
+import TokenRow from "../../components/tokens/token-row.astro";
+import Site from "../../layouts/Site.astro";
+import { typeUsage, type Combo, type TokenKind, type TokenRow as Row } from "../../lib/type-usage";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV || env.SITE_DEV_PAGES === "1" ? [{ params: { tokens: undefined } }] : [];
+}
+
+const usage = typeUsage();
+const kinds: { kind: TokenKind; name: string; rule: string; specimen: string; specimenClass: string; swatch?: "box" | "bar" }[] = [
+  { kind: "size", name: "Type styles", rule: "13 type styles; each one sets its own line height and letter spacing.", specimen: "Aa The quick brown fox", specimenClass: "" },
+  { kind: "weight", name: "Weights", rule: "3 weights.", specimen: "Aa The quick brown fox", specimenClass: "text-xl" },
+  { kind: "leading", name: "Line height", rule: "Line height comes from the type style; the one utility is for glyph boxes.", specimen: "The quick brown fox jumps over the lazy dog, then runs back across the field and does it again.", specimenClass: "max-w-[22em] text-base" },
+  { kind: "tracking", name: "Letter spacing", rule: "No utilities; letter spacing comes from the type style.", specimen: "Aa The quick brown fox", specimenClass: "text-xl" },
+  { kind: "family", name: "Families", rule: "3 families; mono is for code only.", specimen: "Aa The quick brown fox 0123", specimenClass: "text-xl" },
+  { kind: "radius", name: "Corners", rule: "Corner radii named by role, with concentric inner roles.", specimen: "", specimenClass: "", swatch: "box" },
+  { kind: "shadow", name: "Shadows", rule: "3 shadows.", specimen: "", specimenClass: "", swatch: "box" },
+  { kind: "spacing", name: "Spacing", rule: "11 spacing steps for padding, margin and gap.", specimen: "", specimenClass: "", swatch: "bar" },
+];
+const statusRank: Record<Row["status"], number> = { scale: 0, off: 1, allowed: 2 };
+const label = (row: Row): string => (row.kind === "spacing" ? `*-${row.token}` : row.token);
+const rank = (row: Row): number => {
+  const at = scaleOrder[row.kind].indexOf(row.token);
+  return at < 0 ? Number.MAX_SAFE_INTEGER : at;
+};
+const ordered = (rows: Row[]): Row[] =>
+  [...rows].sort((a, b) => statusRank[a.status] - statusRank[b.status] || rank(a) - rank(b) || b.count - a.count || a.token.localeCompare(b.token));
+
+const groups = kinds.map((k) => {
+  const rows = ordered(usage.rows.filter((row) => row.kind === k.kind));
+  const count = (status: Row["status"]): number => rows.filter((row) => row.status === status).length;
+  return { ...k, rows, defined: scaleOrder[k.kind].length, inUse: rows.filter((row) => row.status === "scale" && row.count > 0).length, off: count("off"), allowed: count("allowed") };
+});
+
+const valueOf = (kind: TokenKind, token: string | undefined): string => usage.rows.find((row) => row.kind === kind && row.token === token)?.value ?? "";
+const comboStyle = (combo: Combo): string =>
+  styleText({
+    ...(combo.size ? styleFor("size", combo.size, valueOf("size", combo.size)) : {}),
+    ...(combo.weight ? styleFor("weight", combo.weight, valueOf("weight", combo.weight)) : {}),
+    ...(combo.leading ? styleFor("leading", combo.leading, valueOf("leading", combo.leading)) : {}),
+    ...(combo.tracking ? styleFor("tracking", combo.tracking, valueOf("tracking", combo.tracking)) : {}),
+  });
+const comboValue = (combo: Combo): string =>
+  (["size", "weight", "leading", "tracking"] as const)
+    .filter((kind) => combo[kind])
+    .map((kind) => valueOf(kind, combo[kind]))
+    .filter(Boolean)
+    .join(" · ");
+
+const scopes = [
+  { id: "all", label: "All" },
+  { id: "component", label: "Components" },
+  { id: "demo", label: "Demos" },
+];
+---
+
+<Site title="Tokens in use" description="Every type style, weight, line height, family, corner, shadow and spacing step the kits use, with where each one is used." closing={false} noindex>
+  <PageHero title="Every token in use." />
+  <div data-type-tokens data-scope="all" class="group/scope pb-16 md:pb-24">
+    <Container size="wide">
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class={type.label}>Show uses in</span>
+          <TabStrip variant="segmented" driver="pressed" label="Show uses in" value="all" items={scopes.map((scope) => ({ value: scope.id, label: scope.label }))} data-scope-picker />
+        </div>
+        <ul data-token-summary class="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-border ring-1 ring-border sm:grid-cols-3">
+          {
+            groups.map((group) => (
+              <li class="bg-background">
+                <a href={`#${group.kind}`} class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
+                  <span class={type.label}>{group.name}</span>
+                  <span class="text-lg font-medium"><span class="tabular-nums text-muted-foreground">{group.defined}</span> on the scale</span>
+                  <span class={type.small} data-off={group.off}>{group.inUse} in use · {group.off} off · {group.allowed} allowed</span>
+                </a>
+              </li>
+            ))
+          }
+          <li class="bg-background">
+            <a href="#combos" class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
+              <span class={type.label}>Combinations</span>
+              <span class="text-lg font-medium"><span class="tabular-nums text-muted-foreground">{usage.combos.length}</span> distinct</span>
+              <span class={type.small}>Size, weight, line height and letter spacing together</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </Container>
+
+    {
+      groups.map((group) => (
+        <PageSection id={group.kind} title={group.name}>
+          <Fragment slot="aside">
+            <div class="flex flex-col gap-3">
+              <p class={type.small}>{group.rule}</p>
+              {scaleOrder[group.kind].length > 0 && <p class="font-mono text-sm break-words text-muted-foreground">{scaleOrder[group.kind].join("  ")}</p>}
+              <p class={type.small}>
+                {group.defined} on the scale, {group.inUse} in use, {group.off} off it, {group.allowed} allowed by the rule.
+              </p>
+            </div>
+          </Fragment>
+          <ul>
+            {group.rows.map((row) => (
+              <TokenRow
+                name={label(row)}
+                value={row.value}
+                specimen={group.specimen}
+                specimenClass={group.specimenClass}
+                swatch={group.swatch}
+                specimenStyle={styleText(styleFor(row.kind, row.token, row.value))}
+                status={row.status}
+                allowances={row.allowances}
+                offCount={row.offCount}
+                componentCount={row.componentCount}
+                demoCount={row.demoCount}
+                count={row.count}
+                uses={row.uses}
+              />
+            ))}
+          </ul>
+        </PageSection>
+      ))
+    }
+
+    <PageSection id="combos" title="Combinations">
+      <Fragment slot="aside">
+        <p class={type.small}>
+          The size, weight, line height and letter spacing found together on one element, most used first.
+        </p>
+      </Fragment>
+      <ul>
+        {
+          usage.combos.map((combo) => (
+            <TokenRow
+              name={combo.key}
+              value={comboValue(combo)}
+              specimen="Aa The quick brown fox"
+              specimenStyle={comboStyle(combo)}
+              componentCount={combo.componentCount}
+              demoCount={combo.demoCount}
+              count={combo.count}
+              uses={combo.uses}
+            />
+          ))
+        }
+      </ul>
+    </PageSection>
+  </div>
+</Site>
+
+<script>
+  import { onPage } from "@hmziqrs/brand-core/page";
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>("[data-type-tokens]");
+    if (!root) return;
+    const pick = (event: Event): void => {
+      if (!(event.target instanceof HTMLElement) || !event.target.hasAttribute("data-scope-picker")) return;
+      root.dataset.scope = (event as CustomEvent<{ value?: string }>).detail?.value ?? "all";
+    };
+    document.addEventListener(TAB_STRIP_CHANGE_EVENT, pick);
+    return () => document.removeEventListener(TAB_STRIP_CHANGE_EVENT, pick);
+  });
+</script>

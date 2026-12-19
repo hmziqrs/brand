@@ -41,6 +41,7 @@ Options:
   --no-html             skip the HTML rules
   --stylesheet <css>    Tailwind entry stylesheet for classes (overrides scope stylesheets)
   --format text|json    output format, default text (json is minified)
+  --json                alias for --format json
   --compact             coalesce repeated literal-text hits per line
   --errors-only         hide warnings from output
   --max <n>             show at most n findings
@@ -142,6 +143,7 @@ function parseCli(argv: string[]) {
       html: { type: "string" },
       "no-html": { type: "boolean", default: false },
       format: { type: "string", default: "text" },
+      json: { type: "boolean", default: false },
       compact: { type: "boolean", default: false },
       "errors-only": { type: "boolean", default: false },
       max: { type: "string" },
@@ -169,6 +171,7 @@ function validate(parsed: Parsed): Input | ExitPlan {
   if (values.help) return stop(0, checkUsage, "out");
   const format = validateFormat(values.format);
   if (typeof format !== "string") return format;
+  const resolvedFormat = values.json ? "json" : format;
   const max = parseMax(values.max);
   if (typeof max === "object") return max;
   const requested = values.rules !== undefined ? csv([values.rules]) : undefined;
@@ -176,7 +179,7 @@ function validate(parsed: Parsed): Input | ExitPlan {
   const unknown = [...(requested ?? []), ...cliWarn].filter((rule) => !isRule(rule));
   if (unknown.length > 0) return stop(2, `Unknown rule ${unknown.join(", ")}. Rules: ${allRules.join(", ")}`);
   return {
-    format,
+    format: resolvedFormat,
     givenPaths: positionals,
     requested,
     cliWarn,

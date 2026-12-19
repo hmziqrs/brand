@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { BRAND_EVENTS, type BrandEventPiece } from "../src/events";
 
 const twins: Record<BrandEventPiece, { files: string[]; markers?: string[] }> = {

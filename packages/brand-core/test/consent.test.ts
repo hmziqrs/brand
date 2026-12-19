@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { CONSENT_EVENT, CONSENT_KEY, onConsent, readConsent, writeConsent } from "../src/consent";
 
 class MemoryStorage {
@@ -18,11 +19,11 @@ let fake: EventTarget & { localStorage: MemoryStorage };
 
 beforeEach(() => {
   fake = Object.assign(new EventTarget(), { localStorage: new MemoryStorage() });
-  vi.stubGlobal("window", fake);
+  stubGlobal("window", fake);
 });
 
 afterEach(() => {
-  vi.unstubAllGlobals();
+  unstubAllGlobals();
 });
 
 describe("consent", () => {
@@ -82,7 +83,7 @@ describe("consent", () => {
   });
 
   it("does nothing off the browser", () => {
-    vi.unstubAllGlobals();
+    unstubAllGlobals();
     expect(readConsent()).toBeNull();
     expect(() => writeConsent({ a: true })).not.toThrow();
     const run = vi.fn();

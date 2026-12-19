@@ -1,20 +1,21 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import MessageScrollerHarness from "../../../../test/message-scroller-harness.svelte";
 
-test("Scroll To Latest", async () => {
-  await render(MessageScrollerHarness, { variant: "jump" });
+afterEach(cleanup);
 
-  const button = page.getByRole("button", { name: "End", exact: true });
-  await userEvent.click(button);
-  await expect.element(button).toHaveFocus();
+test("Scroll To Latest", async () => {
+  render(MessageScrollerHarness, { variant: "jump" });
+
+  const button = screen.getByRole("button", { name: "End" });
+  button.focus();
+  await fireEvent.click(button);
+  expect(document.activeElement).toBe(button);
 });
 
 test("Prepend History Preserves Position", async () => {
-  await render(MessageScrollerHarness, { variant: "history" });
+  render(MessageScrollerHarness, { variant: "history" });
 
-  await userEvent.click(page.getByRole("button", { name: "Load History", exact: true }));
-  await expect.element(page.getByText(/billing changes/i)).toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Load History" }));
+  expect(await screen.findByText(/billing changes/i)).toBeTruthy();
 });

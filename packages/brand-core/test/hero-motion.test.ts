@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { dotNameGrid, layoutWord } from "../src/motion/dot-name";
 import { titleWords } from "../src/motion/resolve-title";
 import { dotAt } from "../src/motion/dot-field";

@@ -1,67 +1,74 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import QuestionnaireHarness from "../../../../test/questionnaire-harness.svelte";
 
-const fieldsetFor = (title: string) => {
+afterEach(cleanup);
+
+const fieldsetFor = (title: string): HTMLFieldSetElement => {
   const fieldset = [...document.querySelectorAll("fieldset")].find(
     (candidate) => candidate.querySelector('[data-slot="questionnaire-title"]')?.textContent?.trim() === title,
   );
   if (!fieldset) throw new Error(`the ${title} question is missing`);
-  return page.elementLocator(fieldset);
+  return fieldset;
 };
 
-const button = (name: string) => page.getByRole("button", { name, exact: true });
+const button = (name: string) => screen.getByRole("button", { name });
+
+const isChecked = (element: HTMLElement) =>
+  element instanceof HTMLInputElement ? element.checked : element.getAttribute("aria-checked") === "true";
 
 test("Validate Navigate And Submit", async () => {
-  await render(QuestionnaireHarness);
+  render(QuestionnaireHarness);
 
-  await userEvent.click(button("Next"));
-  await expect.poll(() => page.getByRole("alert").element().textContent?.trim()).toBe("Choose an answer to continue.");
+  await fireEvent.click(button("Next"));
+  await waitFor(() => expect(screen.getByRole("alert").textContent?.trim()).toBe("Choose an answer to continue."));
 
-  const approachInput = page.getByRole("textbox", { name: "Another approach" });
-  await userEvent.fill(approachInput, "Keep the public API stable");
-  await userEvent.keyboard("{Enter}");
-  await expect.element(page.getByText("What should be checked before handoff?")).toBeVisible();
+  const approachInput = screen.getByRole("textbox", { name: "Another approach" });
+  await fireEvent.input(approachInput, { target: { value: "Keep the public API stable" } });
+  await fireEvent.keyDown(approachInput, { key: "Enter" });
+  await waitFor(() => expect(screen.queryByText("What should be checked before handoff?")).not.toBeNull());
 
-  await userEvent.click(page.getByRole("checkbox", { name: "Tests", exact: true }));
-  await userEvent.click(page.getByRole("checkbox", { name: "Visual review", exact: true }));
+  await fireEvent.click(screen.getByRole("checkbox", { name: "Tests" }));
+  await fireEvent.click(screen.getByRole("checkbox", { name: "Visual review" }));
 
-  await userEvent.click(button("Previous"));
-  await expect.element(approachInput).toHaveValue("Keep the public API stable");
+  await fireEvent.click(button("Previous"));
+  expect((screen.getByRole("textbox", { name: "Another approach" }) as HTMLInputElement).value).toBe(
+    "Keep the public API stable",
+  );
 
-  await userEvent.click(button("Next"));
-  await expect.element(page.getByRole("checkbox", { name: "Tests", exact: true })).toBeChecked();
-  await expect.element(page.getByRole("checkbox", { name: "Visual review", exact: true })).toBeChecked();
+  await fireEvent.click(button("Next"));
+  expect(isChecked(screen.getByRole("checkbox", { name: "Tests" }))).toBe(true);
+  expect(isChecked(screen.getByRole("checkbox", { name: "Visual review" }))).toBe(true);
 
-  await userEvent.click(button("Next"));
-  await userEvent.click(page.getByRole("radio", { name: "Start now", exact: true }));
-  await userEvent.click(button("Save plan"));
+  await fireEvent.click(button("Next"));
+  await fireEvent.click(screen.getByRole("radio", { name: "Start now" }));
+  await fireEvent.click(button("Save plan"));
 
   const expected = JSON.stringify({
     approach: "Keep the public API stable",
     checks: ["tests", "visual"],
     timing: "now",
   });
-  await expect.element(page.getByText(expected, { exact: true })).toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByText(expected)).not.toBeNull());
 });
 
 test("Skip Optional Question", async () => {
-  await render(QuestionnaireHarness);
+  render(QuestionnaireHarness);
 
   const approach = fieldsetFor("How should we approach this change?");
-  (approach.element() as HTMLElement).focus();
-  await userEvent.keyboard("a");
-  await expect.element(page.getByRole("radio", { name: /Make the smallest safe change/ })).toBeChecked();
+  approach.focus();
+  await fireEvent.keyDown(approach, { key: "a" });
+  await waitFor(() =>
+    expect(isChecked(screen.getByRole("radio", { name: /Make the smallest safe change/ }))).toBe(true),
+  );
 
-  await userEvent.click(button("Next"));
-  await userEvent.click(button("Skip"));
-  await expect.element(page.getByText("When should work begin?")).toBeVisible();
+  await fireEvent.click(button("Next"));
+  await fireEvent.click(button("Skip"));
+  await waitFor(() => expect(screen.queryByText("When should work begin?")).not.toBeNull());
 
-  await userEvent.click(page.getByRole("radio", { name: "Next development cycle", exact: true }));
-  await userEvent.click(button("Save plan"));
+  await fireEvent.click(screen.getByRole("radio", { name: "Next development cycle" }));
+  await fireEvent.click(button("Save plan"));
 
   const expected = JSON.stringify({ approach: "smallest", checks: [], timing: "cycle" });
-  await expect.element(page.getByText(expected, { exact: true })).toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByText(expected)).not.toBeNull());
 });

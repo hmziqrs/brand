@@ -277,6 +277,3 @@ export function scanScale(file: string, source: string): Finding[] {
 
 export const scale = (file: string, source: string): Finding[] =>
   scanScale(file, source).filter((f) => f.rule === "scale");
-
-export const scaleNames = (file: string, source: string): Finding[] =>
-  scanScale(file, source).filter((f) => f.rule === "scale-names");

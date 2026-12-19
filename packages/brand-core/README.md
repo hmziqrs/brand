@@ -3,7 +3,7 @@
 The hmziq brand, framework-free. Everything not tied to a framework: the
 theme tokens (`theme.css`), color math, the logo recipe, ring art, the Shiki
 code theme, the Markdown plugins, shared app logic, and the site config,
-vocabulary, recipes, strings and runtimes both kits build on. Nothing in it
+vocabulary, recipes, message packs and runtimes both kits build on. Nothing in it
 names a person or a site by default; the maker's own identity is the opt-in
 `/presets/hmziq`.
 
@@ -26,8 +26,8 @@ can fetch the same file from `/theme.css` on the brand's Pages site (published b
 
 | Export             | What                                                                                                                                                                                                                                                                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/site`            | `defineSite(input)`: one site config per site (identity, nav, footer, socials, author, family, strings, credit, preset, newsletter, feeds, share images, icons, theme) and the helpers on it: `link`, `isCurrent`, `isExternal`, `topicTone`, `date`, `handle`; `mergeSite`, `familyMaterial`                                        |
-| `/strings`         | `KitStrings`, the English defaults `kitStrings`, `resolveStrings`, `fill`: every word the kit's pieces write on their own                                                                                                                                                                                                            |
+| `/site`            | `defineSite(input)`: one site config per site (identity, nav, footer, socials, author, family, credit, preset, newsletter, feeds, share images, icons, theme) and the helpers on it: `link`, `isCurrent`, `isExternal`, `topicTone`, `date`, `handle`; `mergeSite`, `familyMaterial`                                                 |
+| `/i18n/packs`      | `BRAND_LOCALES`, `BRAND_PACKS`, `brandPathPatterns`: Paraglide message packs exported under `./messages/*`; components accept per-instance `labels` overrides                                                                                                                                                                        |
 | `/credit`          | The kit's credit line: `CREDIT_LABEL`, `KIT_URL`, `resolveCredit`                                                                                                                                                                                                                                                                    |
 | `/presets/hmziq`   | The kit maker's identity as an opt-in preset: `hmziq`, `hmziqSites`, `hmziqMaterial`. Only for hmziq's own sites                                                                                                                                                                                                                     |
 | `/vocabulary`      | The types every piece speaks: `Picture`, `Link`, `NavItem`, `NavCta`, `FooterColumn`, `Social`, `Author`, `Newsletter`, `PostItem`, `TocItem`, `Channel`, `Width`, `Layout`, `Side`, `HeadingLevel`, `CategoryTone`                                                                                                                  |
@@ -139,9 +139,9 @@ The export map points at `dist/`, built by `bun run --filter @hmziqrs/brand-core
 build` (tsup): the published package has to load in plain Node. A site's
 `astro.config.ts` imports the Markdown plugins there, and Node refuses to
 strip types from anything under `node_modules`. `bun install` builds it
-(`prepare`). In a workspace or submodule, rebuild after editing `src/`:
-`bun scripts/ensure-built.ts` rebuilds only when the source changed, and the
-Astro integration warns in dev and fails a build when `dist/` is stale.
+(`prepare`). In a workspace, rebuild with `bun run --filter @hmziqrs/brand-core
+build` after editing `src/`; the Astro integration warns in dev and fails a
+build when `dist/` is stale.
 
 Versioned with `@hmziqrs/brand-astro`, `@hmziqrs/brand-check` and
 `@hmziqrs/brand-svelte` as one fixed group.

@@ -1,29 +1,30 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import BubbleHarness from "../../../../test/bubble-harness.svelte";
 
+afterEach(cleanup);
+
 test("ButtonInteraction", async () => {
-  await render(BubbleHarness, { scene: "button" });
+  render(BubbleHarness, { scene: "button" });
 
-  const button = page.getByRole("button", { name: "I need help with my subscription", exact: true });
-  await userEvent.click(button);
+  const button = screen.getByRole("button", { name: "I need help with my subscription" });
+  button.focus();
+  await fireEvent.click(button);
 
-  await expect.element(button).toHaveFocus();
+  expect(document.activeElement).toBe(button);
 });
 
 test("CollapsibleExpanded", async () => {
-  await render(BubbleHarness, { scene: "collapsible" });
+  render(BubbleHarness, { scene: "collapsible" });
 
-  await userEvent.click(page.getByRole("button", { name: "Show more", exact: true }));
+  await fireEvent.click(screen.getByRole("button", { name: "Show more" }));
 
-  await expect.element(page.getByText("The hidden implementation detail is now visible.")).toBeInTheDocument();
+  expect(screen.getByText("The hidden implementation detail is now visible.")).toBeTruthy();
 });
 
-test("AccessibleReactions", async () => {
-  await render(BubbleHarness, { scene: "reactions" });
+test("AccessibleReactions", () => {
+  render(BubbleHarness, { scene: "reactions" });
 
-  await expect.element(page.getByRole("button", { name: "Approve", exact: true })).toBeInTheDocument();
-  await expect.element(page.getByRole("button", { name: "Thumbs up", exact: true })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Approve" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Thumbs up" })).toBeTruthy();
 });

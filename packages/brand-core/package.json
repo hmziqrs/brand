@@ -251,6 +251,10 @@
       "types": "./dist/logo.d.ts",
       "default": "./dist/logo.js"
     },
+    "./logo-style": {
+      "types": "./dist/logo-style.d.ts",
+      "default": "./dist/logo-style.js"
+    },
     "./tones": {
       "types": "./dist/tones.d.ts",
       "default": "./dist/tones.js"
@@ -319,6 +323,10 @@
       "types": "./dist/code-theme.d.ts",
       "default": "./dist/code-theme.js"
     },
+    "./code-tokenize": {
+      "types": "./dist/code-tokenize.d.ts",
+      "default": "./dist/code-tokenize.js"
+    },
     "./markdown/callout": {
       "types": "./dist/markdown/callout.d.ts",
       "default": "./dist/markdown/callout.js"
@@ -378,10 +386,6 @@
     "./motion/ring-shapes": {
       "types": "./dist/motion/ring-shapes.d.ts",
       "default": "./dist/motion/ring-shapes.js"
-    },
-    "./motion/frame": {
-      "types": "./dist/motion/frame.d.ts",
-      "default": "./dist/motion/frame.js"
     },
     "./motion/canvas": {
       "types": "./dist/motion/canvas.d.ts",
@@ -587,8 +591,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test --isolate --environment=happy-dom test/page.test.ts test/theme.test.ts test/rail.test.ts test/tab-strip.test.ts test/interactive.test.ts && bun test --isolate --path-ignore-patterns='test/{page,theme,rail,tab-strip,interactive}.test.ts' test",
+    "typecheck": "bun check --no-script -p tsconfig.json",
     "tokens": "bun scripts/generate-tokens.ts",
     "prepack": "bun ../../scripts/ensure-built.ts --force",
     "build": "bun scripts/sync-assets.ts && tsup",
@@ -645,7 +649,6 @@
     "@webgpu/types": "^0.1.74",
     "happy-dom": "^21.0.4",
     "tsup": "8.5.1",
-    "uqr": "^0.1.3",
-    "vitest": "^5.1.2"
+    "uqr": "^0.1.3"
   }
 }

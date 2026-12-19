@@ -6,7 +6,7 @@
 	<ResizablePane defaultSize={35} minSize={20}>
 		<div class="flex h-full items-center justify-center p-4 text-sm text-muted-foreground">Navigation</div>
 	</ResizablePane>
-	<ResizableHandle withHandle />
+	<ResizableHandle withHandle aria-valuenow={35} aria-valuemin={20} aria-valuemax={100} />
 	<ResizablePane defaultSize={65}>
 		<div class="flex h-full items-center justify-center p-4 text-sm text-muted-foreground">Content</div>
 	</ResizablePane>

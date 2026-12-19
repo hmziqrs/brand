@@ -16,7 +16,6 @@ import {
   targets,
   type Target,
 } from "./assets/assets-lib.ts";
-import { inputs as mediaInputs, rendererVersions as mediaRenderers } from "../assets/video/source/scripts/manifest.ts";
 
 type Manifest = {
   digest: string;
@@ -30,7 +29,6 @@ type PublicCopy = { id: string; from: string; to: string; files: string[] };
 const sha256 = (bytes: Uint8Array | string): string => createHash("sha256").update(bytes).digest("hex");
 const problems: string[] = [];
 const bytesMode = process.argv.includes("--bytes");
-const mediaMode = process.argv.includes("--media");
 
 function bytesProblems(target: Target, dir: string, fix: string): string[] {
   const found: string[] = [];
@@ -64,7 +62,7 @@ function bytesProblems(target: Target, dir: string, fix: string): string[] {
   }
 }
 
-for (const target of mediaMode ? [] : targets) {
+for (const target of targets) {
   const fix = `run bun run render-assets --only ${target.id}`;
   const dir = exportsDir(target);
 
@@ -133,53 +131,7 @@ for (const target of mediaMode ? [] : targets) {
   if (bytesMode) problems.push(...bytesProblems(target, dir, fix));
 }
 
-const mediaTargets = [
-  { id: "video", dir: "assets/video/exports", command: "render:video" },
-  { id: "motion", dir: "assets/motion/exports", command: "render:motion" },
-];
-
-for (const media of mediaMode ? mediaTargets : []) {
-  const fix = `run bun run ${media.command}`;
-  const path = join(root, media.dir, "manifest.json");
-  if (!existsSync(path)) {
-    problems.push(`${media.id}: no manifest.json in ${join(root, media.dir)} — ${fix}`);
-    continue;
-  }
-  const manifest: {
-    inputs: { path: string; sha256: string }[];
-    renderers: Record<string, string>;
-    files?: { path: string; sha256: string; bytes: number }[];
-  } = JSON.parse(readFileSync(path, "utf8"));
-  const current = mediaInputs();
-  const changed = current
-    .filter((input) => !manifest.inputs.some((m) => m.path === input.path && m.sha256 === input.sha256))
-    .map((input) => input.path);
-  const gone = manifest.inputs.filter((m) => !current.some((input) => input.path === m.path)).map((m) => m.path);
-  const renderersChanged = JSON.stringify(manifest.renderers) !== JSON.stringify(mediaRenderers);
-  if (changed.length || gone.length || renderersChanged) {
-    const why = [
-      changed.length && `changed: ${changed.join(", ")}`,
-      gone.length && `no longer an input: ${gone.join(", ")}`,
-      renderersChanged && "renderer versions changed",
-    ]
-      .filter(Boolean)
-      .join("; ");
-    problems.push(`${media.id}: inputs changed since the last render — ${why} — ${fix}`);
-  }
-  for (const file of manifest.files ?? []) {
-    const filePath = join(root, media.dir, file.path);
-    if (!existsSync(filePath)) {
-      problems.push(`${media.id}: ${file.path} is missing — ${fix}`);
-      continue;
-    }
-    const bytes = readFileSync(filePath);
-    if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) {
-      problems.push(`${media.id}: ${file.path} changed (size ${bytes.length}, manifest says ${file.bytes}) — ${fix}`);
-    }
-  }
-}
-
-for (const copy of mediaMode ? [] : (publicCopies as PublicCopy[])) {
+for (const copy of publicCopies as PublicCopy[]) {
   const fix = `run bun run render-assets`;
   for (const file of copy.files) {
     const from = join(root, copy.from, file);
@@ -204,7 +156,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  mediaMode
-    ? `All ${mediaTargets.length} media target(s) match their manifests and inputs.`
-    : `All ${targets.length} asset target(s) match their manifests and inputs, and every public copy matches${bytesMode ? ", and a fresh render matches every committed export byte for byte" : ""}.`,
+  `All ${targets.length} asset target(s) match their manifests and inputs, and every public copy matches${bytesMode ? ", and a fresh render matches every committed export byte for byte" : ""}.`,
 );

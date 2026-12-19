@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { INGOT_FLAT_MAX, ingotStyle, ingotTone } from "../src/logo";
 
 describe("ingotStyle", () => {

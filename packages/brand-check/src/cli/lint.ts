@@ -2,7 +2,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
-import { brandCheckRoot, hasPackage, missingTool, parseJsonc, resolvePackageBin, runPrepared } from "./tools.ts";
+import { brandCheckRoot, hasPackage, missingTool, parseJsonc, resolveTool, runPrepared } from "./tools.ts";
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
 
@@ -71,11 +71,8 @@ async function importDefault(url: string): Promise<unknown> {
   return isRecord(loaded) && "default" in loaded ? loaded.default : loaded;
 }
 
-export function lintPresets(cwd: string): Promise<Preset[]> {
-  const urls = [
-    presetUrl("oxlint.js"),
-    ...(hasPackage("oxlint-tsgolint", cwd) ? [presetUrl("oxlint/type-aware.js")] : []),
-  ];
+export function lintPresets(cwd: string, includeTypeAware = hasPackage("oxlint-tsgolint", cwd)): Promise<Preset[]> {
+  const urls = [presetUrl("oxlint.js"), ...(includeTypeAware ? [presetUrl("oxlint/type-aware.js")] : [])];
   return Promise.all(urls.map(async (url) => ({ url, config: await importDefault(url) })));
 }
 
@@ -102,14 +99,28 @@ async function missingPresets(presets: readonly Preset[], consumer: Consumer | n
   return presets.filter((preset) => !extendsPreset(config, preset.config));
 }
 
-function baseArgs(cwd: string, argv: readonly string[]): string[] {
+async function loadConsumerConfig(
+  consumer: Consumer | null,
+): Promise<{ loaded: unknown; missingOxlint: boolean } | string> {
+  if (consumer === null) return { loaded: undefined, missingOxlint: false };
+  if (consumer.kind === "json") return { loaded: consumer.value, missingOxlint: false };
+  try {
+    return { loaded: await importDefault(pathToFileURL(resolve(consumer.path)).href), missingOxlint: false };
+  } catch (error) {
+    const text = message(error);
+    if (text.includes("Cannot find package 'oxlint'")) return { loaded: undefined, missingOxlint: true };
+    return `Could not load ${basename(consumer.path)}: ${text}`;
+  }
+}
+
+function baseArgs(cwd: string, argv: readonly string[], isBun = false): string[] {
   const args = ["--deny-warnings", "--report-unused-disable-directives-severity=error"].filter(
     (flag) =>
       !argv.includes(flag) &&
       !(flag.startsWith("--report-unused") && argv.some((arg) => arg.startsWith("--report-unused"))),
   );
   args.push("--ignore-pattern", "**/node_modules/**");
-  if (hasPackage("oxlint-tsgolint", cwd) && !argv.includes("--type-aware")) args.push("--type-aware");
+  if ((isBun || hasPackage("oxlint-tsgolint", cwd)) && !argv.includes("--type-aware")) args.push("--type-aware");
   return args;
 }
 
@@ -143,17 +154,72 @@ export async function prepareLint(argv: readonly string[], cwd: string): Promise
   };
 }
 
+const mergedObjectKeys = ["rules", "settings", "env", "globals", "categories"] as const;
+const uniqueArrayKeys = ["plugins", "ignorePatterns"] as const;
+
+function mergeArrayField(target: Record<string, unknown>, key: string, value: unknown): void {
+  if (!Array.isArray(value)) return;
+  const current = Array.isArray(target[key]) ? target[key] : [];
+  target[key] = key === "overrides" ? [...current, ...value] : [...new Set([...current, ...value])];
+}
+
+function mergeLintObject(target: Record<string, unknown>, source: Record<string, unknown>): void {
+  for (const key of mergedObjectKeys) {
+    const value = source[key];
+    if (isRecord(value)) target[key] = { ...(isRecord(target[key]) ? target[key] : {}), ...value };
+    else if (value !== undefined) target[key] = value;
+  }
+  for (const key of [...uniqueArrayKeys, "overrides"]) mergeArrayField(target, key, source[key]);
+}
+
+function flattenLintConfig(config: unknown, into: Record<string, unknown>, depth = 0): void {
+  if (!isRecord(config) || depth > 8) return;
+  if (Array.isArray(config.extends)) {
+    for (const parent of config.extends) flattenLintConfig(parent, into, depth + 1);
+  }
+  mergeLintObject(into, config);
+}
+
+async function prepareBunLint(argv: readonly string[], cwd: string): Promise<LintSetup | string> {
+  const args = baseArgs(cwd, argv, true);
+  const none = (): void => undefined;
+  if (hasOwnConfig(argv)) return { args: [...args, ...argv], cleanup: none };
+  const consumer = readConsumer(cwd);
+  if (typeof consumer === "string") return consumer;
+  const consumerData = await loadConsumerConfig(consumer);
+  if (typeof consumerData === "string") return consumerData;
+  if (consumerData.missingOxlint) return { args: [...args, ...argv], cleanup: none };
+  const presets = await lintPresets(cwd, true);
+  const missing =
+    consumer !== null && consumer.kind === "module"
+      ? presets.filter((preset) => !extendsPreset(consumerData.loaded, preset.config))
+      : presets;
+  const merged: Record<string, unknown> = {};
+  for (const preset of missing) flattenLintConfig(preset.config, merged);
+  if (consumerData.loaded !== undefined) flattenLintConfig(consumerData.loaded, merged);
+  const name = `.hmziq-brand-oxlint-${process.pid}-${++tempCounter}.json`;
+  const config = join(cwd, name);
+  writeFileSync(config, `${JSON.stringify(merged, null, 2)}\n`);
+  return {
+    args: [...args, "--ignore-pattern", ".hmziq-brand-oxlint-*.json", "-c", config, ...argv],
+    cleanup: () => rmSync(config, { force: true }),
+  };
+}
+
 export function runLint(argv: string[], cwd: string): Promise<number> {
   if (argv[0] === "-h" || argv[0] === "--help") {
     console.log(lintUsage);
     return Promise.resolve(0);
   }
-  const bin = resolvePackageBin("oxlint", "oxlint", cwd);
-  if (bin === null) {
+  const tool = resolveTool("oxlint", "oxlint", "lint", cwd);
+  if (tool === null) {
     console.error(missingTool("oxlint", "bun add -D oxlint"));
     return Promise.resolve(2);
   }
-  return runPrepared(bin, cwd, () => prepareLint(argv, cwd));
+  return runPrepared(tool.bin, cwd, async () => {
+    const setup = tool.kind === "bun" ? await prepareBunLint(argv, cwd) : await prepareLint(argv, cwd);
+    return typeof setup === "string" ? setup : { ...setup, args: [...tool.prefix, ...setup.args] };
+  });
 }
 
 export const lint: Command = {

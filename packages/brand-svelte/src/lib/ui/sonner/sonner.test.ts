@@ -1,39 +1,38 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import { toast } from "svelte-sonner";
 import SonnerHarness from "../../../../test/sonner-harness.svelte";
+
+afterEach(cleanup);
 
 const toastCount = () => document.querySelectorAll("[data-sonner-toast]").length;
 
 const resetToasts = async () => {
   toast.dismiss();
-  await expect.poll(toastCount).toBe(0);
+  await waitFor(() => expect(toastCount()).toBe(0));
 };
 
 test("when clicking Show Toast button, should show a toast", async () => {
-  await render(SonnerHarness);
+  render(SonnerHarness);
   await resetToasts();
 
-  const show = page.getByRole("button", { name: "Show Toast", exact: true });
-  await userEvent.click(show);
-  await expect.poll(toastCount).toBe(1);
+  const show = screen.getByRole("button", { name: "Show Toast" });
+  await fireEvent.click(show);
+  await waitFor(() => expect(toastCount()).toBe(1));
 
-  await userEvent.click(show);
-  await userEvent.click(show);
-  await expect.poll(toastCount).toBe(3);
+  await fireEvent.click(show);
+  await fireEvent.click(show);
+  await waitFor(() => expect(toastCount()).toBe(3));
 });
 
 test("when clicking the close button, should close the toast", async () => {
-  await render(SonnerHarness);
+  render(SonnerHarness);
   await resetToasts();
 
-  await userEvent.click(page.getByRole("button", { name: "Show Toast", exact: true }));
-  await expect.poll(toastCount).toBe(1);
+  await fireEvent.click(screen.getByRole("button", { name: "Show Toast" }));
+  await waitFor(() => expect(toastCount()).toBe(1));
 
-  const undo = page.getByRole("button", { name: "Undo", exact: true });
-  await expect.element(undo).toBeVisible();
-  await userEvent.click(undo);
-  await expect.poll(toastCount, { timeout: 5000 }).toBe(0);
+  const undo = await screen.findByRole("button", { name: "Undo" });
+  await fireEvent.click(undo);
+  await waitFor(() => expect(toastCount()).toBe(0), { timeout: 5000 });
 });

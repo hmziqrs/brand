@@ -7,6 +7,7 @@ import {
   familyById,
   pageForDocs,
   pageForSlug,
+  pathOnly,
   pieceNamed,
   primitiveOf,
   registryDetails,
@@ -27,7 +28,7 @@ piece; pass --full for the whole page.
 Options:
   --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
   --compact                       omit sections prose and Docs URL footer
-  --props                         print only Import, Props, Component props, Slots and Types
+  --props                         print only Import, Parts, Props, Component props, Slots and Types
   --full                          print the full parent docs page even for a secondary piece
   --section <name>                print only one markdown section (e.g. props, slots, recipes)
   --json                          print compact JSON
@@ -42,7 +43,9 @@ type ResolvedTarget =
 
 const PASCAL_REF = /\b[A-Z][A-Za-z0-9_]*\b/g;
 const COMPACT_DROP_SECTIONS = new Set(["sections", "replaces"]);
-const PROPS_KEEP_SECTIONS = new Set(["props", "component props", "slots", "types"]);
+const PROPS_KEEP_SECTIONS = new Set(["props", "component props", "slots", "parts", "types"]);
+const COMPOSED_PARTS = /^[-*]\s+Parts:\s*Composed by the primitive:\s*([^.\n]+)/m;
+const TRAILING_PAGE_SECTIONS = new Set(["do not", "invariants"]);
 
 function resolveTarget(name: string): ResolvedTarget {
   const piece = pieceNamed(name);
@@ -73,11 +76,14 @@ function hasPieceView(piece: Piece): boolean {
   );
 }
 
+function familyForPage(page: Page): Family | undefined {
+  const key = pathOnly(page.href);
+  return registryIndex().families.find((item) => item.docs !== null && pathOnly(item.docs) === key);
+}
+
 function isPrimaryPiece(piece: Piece, page: Page): boolean {
   if (page.slug.toLowerCase() === piece.name.toLowerCase()) return true;
-  const family = registryIndex().families.find(
-    (item) => item.docs !== null && pageForDocs(item.docs)?.href === page.href,
-  );
+  const family = familyForPage(page);
   if (family) return family.primitive.toLowerCase() === piece.name.toLowerCase();
   const importLine = page.md.split(/\r?\n/).find((line) => line.startsWith("Import:")) ?? "";
   const svelte = piece.svelte?.import;
@@ -97,50 +103,13 @@ function filterImportLine(line: string, framework: Exclude<Framework, "all">): s
   return `Import: not available for ${framework}`;
 }
 
-function stripOtherFrameworkNote(line: string, other: string): string {
-  const pattern = new RegExp(`\\s*\\((?:${other}:[^;)]*|(?:svelte|astro):[^;)]*;\\s*${other}:[^)]*)\\)`, "gi");
-  let next = line.replace(pattern, (match) => {
-    const inner = match.trim().slice(1, -1);
-    const keep = inner
-      .split(";")
-      .map((part) => part.trim())
-      .filter((part) => !new RegExp(`^${other}:`, "i").test(part));
-    return keep.length > 0 ? ` (${keep.join("; ")})` : "";
-  });
-  next = next.replace(new RegExp(`\\(${other}:[^;)]*;\\s*`, "gi"), "(");
-  return next;
-}
-
 function filterMarkdown(md: string, framework: Framework): string {
   if (framework === "all") return md;
-  const other = framework === "astro" ? "svelte" : "astro";
-  const otherHeading = new RegExp(`^###\\s+${other}\\b`, "i");
-  const sameHeading = new RegExp(`^###\\s+${framework}\\b`, "i");
-  const otherBullet = new RegExp(`^[-*]\\s+(?:${other}\\b[:\\s]|\\w+\\s+\\(${other}\\):)`, "i");
-  const lines = md.split(/\r?\n/);
-  const out: string[] = [];
-  let inParts = false;
-  let skippingSub = false;
-  for (const line of lines) {
-    if (/^##\s+/.test(line)) {
-      inParts = /^##\s+(?:Parts|Slots)\b/i.test(line);
-      skippingSub = false;
-    } else if (inParts && /^###\s+/.test(line)) {
-      if (otherHeading.test(line)) {
-        skippingSub = true;
-        continue;
-      }
-      if (sameHeading.test(line)) skippingSub = false;
-    }
-    if (skippingSub) continue;
-    if (inParts && otherBullet.test(line)) continue;
-    if (line.startsWith("Import:")) {
-      out.push(filterImportLine(line, framework));
-      continue;
-    }
-    out.push(inParts ? stripOtherFrameworkNote(line, other) : line);
-  }
-  return out.join(md.includes("\r\n") ? "\r\n" : "\n");
+  const eol = md.includes("\r\n") ? "\r\n" : "\n";
+  return md
+    .split(/\r?\n/)
+    .map((line) => (line.startsWith("Import:") ? filterImportLine(line, framework) : line))
+    .join(eol);
 }
 
 function collectReferencedTypes(text: string): string[] {
@@ -165,15 +134,25 @@ function collectReferencedTypes(text: string): string[] {
   return [...found].sort().map((name) => `- ${name}: ${available[name]}`);
 }
 
+function singleFrameworkImport(
+  target: string | null | undefined,
+  other: string | null | undefined,
+  label: "astro" | "svelte",
+): string | undefined {
+  if (target) return `Import: ${label} \`${target}\``;
+  return other ? `Import: ${label === "astro" ? "Svelte" : "Astro"} only` : undefined;
+}
+
 function formatPieceImport(piece: Piece, framework: Framework): string | undefined {
+  const rawSvelte = piece.svelte?.import;
+  const rawAstro = piece.astro?.import;
+  if (framework === "astro") return singleFrameworkImport(rawAstro, rawSvelte, "astro");
+  if (framework === "svelte") return singleFrameworkImport(rawSvelte, rawAstro, "svelte");
   const parts: string[] = [];
-  const svelte = framework === "astro" ? null : (piece.svelte?.import ?? null);
-  const astro = framework === "svelte" ? null : (piece.astro?.import ?? null);
-  if (svelte) parts.push(`svelte \`${svelte}\``);
-  if (astro) parts.push(`astro \`${astro}\``);
-  else if (framework === "all" && svelte) parts.push("Svelte only");
-  if (parts.length === 0) return undefined;
-  return `Import: ${parts.join(" · ")}`;
+  if (rawSvelte) parts.push(`svelte \`${rawSvelte}\``);
+  if (rawAstro) parts.push(`astro \`${rawAstro}\``);
+  else if (rawSvelte) parts.push("Svelte only");
+  return parts.length > 0 ? `Import: ${parts.join(" · ")}` : undefined;
 }
 
 function formatSlots(slots: KitSlots, framework: Framework): string[] {
@@ -216,7 +195,22 @@ function piecePropsBlocks(detail: CliPieceDetail | undefined): string[] {
     : [`## Props\n\n${propsText}`];
 }
 
+function otherFrameworkLabel(piece: Piece, framework: Framework): string | undefined {
+  if (framework === "astro" && piece.svelte?.import && !piece.astro?.import) return "Svelte only";
+  if (framework === "svelte" && piece.astro?.import && !piece.svelte?.import) return "Astro only";
+  return undefined;
+}
+
+function renderOtherFrameworkMarkdown(piece: Piece, label: string): string {
+  const blocks = [`# ${piece.name}`];
+  if (piece.visual) blocks.push(piece.visual);
+  blocks.push(`Import: ${label}`);
+  return `${blocks.join("\n\n")}\n`;
+}
+
 function renderPieceMarkdown(piece: Piece, framework: Framework): string {
+  const otherLabel = otherFrameworkLabel(piece, framework);
+  if (otherLabel) return renderOtherFrameworkMarkdown(piece, otherLabel);
   const detail = registryDetails().pieceDetails?.[piece.name];
   const family = familyForPiece(piece);
   const blocks: string[] = [`# ${piece.name}`];
@@ -237,33 +231,164 @@ function renderPieceMarkdown(piece: Piece, framework: Framework): string {
   return `${blocks.join("\n\n")}\n`;
 }
 
-function appendPageEnhancements(md: string, primaryName: string | undefined, framework: Framework): string {
-  const blocks = [md.trimEnd()];
-  const propsText = extractSectionText(md, (heading) => heading === "props" || heading === "component props");
-  if (propsText !== "" && !/^## Types\b/m.test(md)) {
+function ownPieceNames(piece: Piece, md: string): Set<string> {
+  const names = new Set([piece.name]);
+  const match = COMPOSED_PARTS.exec(md);
+  if (!match?.[1]) return names;
+  for (const raw of match[1].split(",")) {
+    const name = raw.trim();
+    if (/^[A-Z][A-Za-z0-9_]*$/.test(name)) names.add(name);
+  }
+  return names;
+}
+
+function slotDiffText(sv: readonly string[], as: readonly string[]): string {
+  const asSet = new Set(as);
+  const svSet = new Set(sv);
+  const shared = sv.filter((item) => asSet.has(item));
+  const svOnly = sv.filter((item) => !asSet.has(item));
+  const asOnly = as.filter((item) => !svSet.has(item));
+  const diff = [
+    svOnly.length > 0 ? `svelte: ${svOnly.join(", ")}` : "",
+    asOnly.length > 0 ? `astro: ${asOnly.join(", ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("; ");
+  return shared.length > 0 ? `${shared.join(", ")} (${diff})` : diff;
+}
+
+function formatSlotsLine(name: string, slots: KitSlots, framework: Framework): string | undefined {
+  const sv = framework === "astro" ? [] : (slots.svelte ?? []);
+  const as = framework === "svelte" ? [] : (slots.astro ?? []);
+  if (sv.length === 0 && as.length === 0) return undefined;
+  if (sv.length === 0) return `- ${name}: ${as.join(", ")}`;
+  if (as.length === 0 || sv.join(",") === as.join(",")) return `- ${name}: ${sv.join(", ")}`;
+  return `- ${name}: ${slotDiffText(sv, as)}`;
+}
+
+function hasMultiParts(detail: CliPieceDetail | undefined): boolean {
+  const parts = detail?.parts;
+  return (parts?.svelte?.length ?? 0) > 1 || (parts?.astro?.length ?? 0) > 1;
+}
+
+function piecePartLines(
+  piece: Piece,
+  detail: CliPieceDetail | undefined,
+  framework: Framework,
+  named: boolean,
+): string[] {
+  const parts = detail?.parts;
+  const prefix = named ? `${piece.name} (` : "";
+  const suffix = named ? ")" : "";
+  const out: string[] = [];
+  if (framework !== "astro" && parts?.svelte && parts.svelte.length > 1) {
+    out.push(`- ${prefix}svelte${suffix}: ${parts.svelte.join(", ")}`);
+  }
+  if (framework !== "svelte" && parts?.astro && parts.astro.length > 1) {
+    out.push(`- ${prefix}astro${suffix}: ${parts.astro.join(", ")}`);
+  }
+  return out;
+}
+
+function formatPageParts(scoped: readonly Piece[], all: readonly Piece[], framework: Framework): string | undefined {
+  const details = registryDetails().pieceDetails ?? {};
+  const named = all.filter((entry) => hasMultiParts(details[entry.name])).length > 1;
+  const lines = scoped.flatMap((entry) => piecePartLines(entry, details[entry.name], framework, named));
+  return lines.length > 0 ? `## Parts\n\n${lines.join("\n")}` : undefined;
+}
+
+function pagePieces(page: Page): Piece[] {
+  const key = pathOnly(page.href);
+  const matches = registryIndex().pieces.filter(
+    (piece) =>
+      piece.role !== "internal" && piece.role !== "deprecated" && piece.docs !== null && pathOnly(piece.docs) === key,
+  );
+  const primaryName = familyForPage(page)?.primitive ?? page.slug;
+  const primary = matches.find((piece) => piece.name.toLowerCase() === primaryName.toLowerCase());
+  if (!primary) return matches;
+  return [primary, ...matches.filter((piece) => piece.name !== primary.name)];
+}
+
+function scopedPiecesFor(page: Page, scopePiece: Piece | undefined): Piece[] {
+  const all = pagePieces(page);
+  if (!scopePiece) return all;
+  const byName = new Map(all.map((entry) => [entry.name, entry]));
+  return [...ownPieceNames(scopePiece, page.md)].flatMap((name) => {
+    const found = byName.get(name);
+    return found ? [found] : [];
+  });
+}
+
+function buildPropsSections(scoped: readonly Piece[]): { blocks: string[]; text: string } {
+  const details = registryDetails().pieceDetails ?? {};
+  const propLines: string[] = [];
+  const compPropLines: string[] = [];
+  for (const entry of scoped) {
+    const detail = details[entry.name];
+    if (!detail?.props?.length) continue;
+    if (detail.propsType) propLines.push(`- ${detail.propsType}: ${detail.props.join(", ")}`);
+    else compPropLines.push(`- ${entry.name}: ${detail.props.join(", ")}`);
+  }
+  const blocks: string[] = [];
+  if (propLines.length > 0) blocks.push(`## Props\n\n${propLines.join("\n")}`);
+  if (compPropLines.length > 0) blocks.push(`## Component props\n\n${compPropLines.join("\n")}`);
+  return { blocks, text: [...propLines, ...compPropLines].join("\n") };
+}
+
+function buildDynamicSections(
+  page: Page,
+  scopePiece: Piece | undefined,
+  framework: Framework,
+): { middle: string[]; propsText: string } {
+  const details = registryDetails().pieceDetails ?? {};
+  const family = familyForPage(page);
+  const all = pagePieces(page);
+  const scoped = scopedPiecesFor(page, scopePiece);
+  const middle: string[] = [];
+  if (family && family.recipes.length > 0) {
+    middle.push(`## Recipes\n\n${family.recipes.map((r) => `- ${r.need}: ${r.compose}`).join("\n")}`);
+  }
+  const partsBlock = formatPageParts(scoped, all, framework);
+  if (partsBlock) middle.push(partsBlock);
+  const slotLines = scoped.flatMap((entry) => {
+    const slots = details[entry.name]?.slots;
+    const line = slots ? formatSlotsLine(entry.name, slots, framework) : undefined;
+    return line ? [line] : [];
+  });
+  if (slotLines.length > 0) middle.push(`## Slots\n\n${slotLines.join("\n")}`);
+  const props = buildPropsSections(scoped);
+  middle.push(...props.blocks);
+  if (family && family.replaces.length > 0) {
+    middle.push(`## Replaces: ${family.replaces.join(", ")}`);
+  }
+  return { middle, propsText: props.text };
+}
+
+function renderPageMarkdown(
+  page: Page,
+  scopePiece: Piece | undefined,
+  primaryName: string | undefined,
+  framework: Framework,
+): string {
+  const filtered = filterMarkdown(page.md, framework).trimEnd();
+  const baseBlocks = filtered.split(/\n{2,}(?=## )/);
+  const { middle, propsText } = buildDynamicSections(page, scopePiece, framework);
+  const splitIndex = baseBlocks.findIndex((block) => {
+    const match = /^##\s+([^:\n]+)/.exec(block);
+    return match !== null && TRAILING_PAGE_SECTIONS.has(match[1]?.trim().toLowerCase() ?? "");
+  });
+  const head = splitIndex === -1 ? baseBlocks : baseBlocks.slice(0, splitIndex);
+  const tail = splitIndex === -1 ? [] : baseBlocks.slice(splitIndex);
+  const blocks = [...head, ...middle, ...tail];
+  if (propsText !== "") {
     const typeLines = collectReferencedTypes(propsText);
     if (typeLines.length > 0) blocks.push(`## Types\n\n${typeLines.join("\n")}`);
   }
-  if (primaryName && !/^## Example\b/m.test(md)) {
+  if (primaryName) {
     const examples = formatExample(registryDetails().pieceDetails?.[primaryName], framework);
     if (examples.length > 0) blocks.push(`## Example\n\n${examples.join("\n\n")}`);
   }
   return `${blocks.join("\n\n")}\n`;
-}
-
-function extractSectionText(md: string, match: (heading: string) => boolean): string {
-  const lines = md.trimEnd().split(/\r?\n/);
-  const out: string[] = [];
-  let active = false;
-  for (const line of lines) {
-    const headingMatch = /^##\s+([^:\n]+)/.exec(line);
-    if (headingMatch) {
-      active = match(headingMatch[1]?.trim().toLowerCase() ?? "");
-      continue;
-    }
-    if (active) out.push(line);
-  }
-  return out.join("\n");
 }
 
 function sliceSections(md: string, keep: (heading: string) => boolean): string {
@@ -339,8 +464,7 @@ function renderTarget(
     return { ok: false, error, suggestions };
   }
   if (target.kind === "page") {
-    const filtered = appendPageEnhancements(filterMarkdown(target.page.md, framework), undefined, framework);
-    const markdown = applyViewMode(filtered, options);
+    const markdown = applyViewMode(renderPageMarkdown(target.page, undefined, undefined, framework), options);
     return {
       ok: true,
       name: target.page.title,
@@ -350,10 +474,13 @@ function renderTarget(
     };
   }
   const { piece, page } = target;
+  const otherLabel = !options.full ? otherFrameworkLabel(piece, framework) : undefined;
   const usePage = page !== undefined && (options.full || isPrimaryPiece(piece, page));
-  const raw = usePage
-    ? appendPageEnhancements(filterMarkdown(page.md, framework), piece.name, framework)
-    : renderPieceMarkdown(piece, framework);
+  const raw = otherLabel
+    ? renderOtherFrameworkMarkdown(piece, otherLabel)
+    : usePage
+      ? renderPageMarkdown(page, options.full ? undefined : piece, piece.name, framework)
+      : renderPieceMarkdown(piece, framework);
   const markdown = applyViewMode(raw, options);
   const urlPath = piece.docs ?? page?.href;
   return {

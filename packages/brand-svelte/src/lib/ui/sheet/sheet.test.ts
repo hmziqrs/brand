@@ -1,36 +1,34 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import SheetHarness from "../../../../test/sheet-harness.svelte";
 
-const dialog = () => page.getByRole("dialog");
+afterEach(cleanup);
 
 const openSheet = async () => {
-  await userEvent.click(page.getByRole("button", { name: "Open", exact: true }));
-  await expect.element(dialog()).toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Open" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeNull());
 };
 
 test("Should Open Close With Submit", async () => {
-  await render(SheetHarness);
+  render(SheetHarness);
   await openSheet();
 
-  await userEvent.click(page.getByRole("button", { name: "Submit", exact: true }));
-  await expect.element(dialog()).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
 test("Should Open Close With Cancel", async () => {
-  await render(SheetHarness);
+  render(SheetHarness);
   await openSheet();
 
-  await userEvent.click(page.getByRole("button", { name: "Cancel", exact: true }));
-  await expect.element(dialog()).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
 test("Should Open Close With Close", async () => {
-  await render(SheetHarness);
+  render(SheetHarness);
   await openSheet();
 
-  await userEvent.click(page.getByRole("button", { name: "Close", exact: true }));
-  await expect.element(dialog()).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });

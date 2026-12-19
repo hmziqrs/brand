@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { pickAsset } from "../src/download";
 import type { ReleaseInstaller } from "../src/data";
 

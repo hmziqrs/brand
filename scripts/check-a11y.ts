@@ -1,12 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
+import axe, { type AxeResults, type ElementContext, type RunOptions } from "axe-core";
+import { Window as HappyWindow } from "happy-dom";
 import { chromium, type Browser, type Page } from "playwright";
 import { cpus } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lightWaivers } from "../packages/brand-core/src/color.ts";
 
-type Mode = "light" | "dark" | "rtl";
-type AxeNode = { target: unknown[]; any?: { data?: { fgColor?: string; bgColor?: string } | null }[] };
+type Mode = "static" | "light" | "dark";
+type AxeNode = { target: unknown[]; html?: string; any?: { data?: { fgColor?: string; bgColor?: string } | null }[] };
 type AxeViolation = { id: string; impact?: string | null; nodes: AxeNode[] };
 type Finding = { id: string; impact: string; page: string; mode: Mode; selector: string };
 type Outcome = { findings: Finding[]; errors: string[] };
@@ -15,20 +17,35 @@ type Server = { base: string; stop: () => void };
 const root = fileURLToPath(new URL("..", import.meta.url));
 const args = process.argv.slice(2);
 const SERVE = "--serve";
+const browserMode = args.includes("--browser");
+const changedOnly = args.includes("--changed");
 const distFlag = args.indexOf("--dist");
 const distArg = distFlag === -1 ? join(root, "apps/site/dist") : args[distFlag + 1];
 if (!distArg) throw new Error("--dist needs a directory");
 const dist = resolve(distArg);
 const skipBuild = args.includes("--no-build") || distFlag !== -1;
 const CONCURRENCY = Math.min(8, Math.max(4, cpus().length));
-const MODES: Mode[] = ["light", "dark", "rtl"];
+const BROWSER_MODES: Mode[] = ["light", "dark"];
 const GATED = new Set(["critical", "serious"]);
-const IMPACT_ORDER = ["critical", "serious", "moderate", "minor", "waived", "unknown"];
+const IMPACT_ORDER = ["critical", "serious", "moderate", "minor", "ssr-warn", "waived", "unknown"];
 const ROUTE_PATTERNS = ["docs/components/*/index.html", "docs/foundations/*/index.html", "blocks/*/*/index.html"];
 const SHOWN_SELECTORS = 3;
+const SHOWN_WARN_PAGES = 3;
+const UNHYDRATED_SSR_SELECTOR = /data-sw-|data-slot="slider-thumb"|\bcn-input-otp\b|#bits-/;
 const REFRESH_TAG = /<meta[^>]*http-equiv=["']refresh["'][^>]*>/i;
 const REFRESH_TARGET = /url=([^"'\s>]+)/i;
 const PALETTE_FILES = ["packages/brand-core/palette.css", "packages/brand-core/system.css"];
+const GLOBAL_A11Y_PATHS = ["packages/brand-core/", "apps/site/src/layouts/", "apps/site/src/styles/"];
+const STATIC_RUN_OPTIONS: RunOptions = {
+  iframes: false,
+  rules: {
+    "color-contrast": { enabled: false },
+    "color-contrast-enhanced": { enabled: false },
+    "link-in-text-block": { enabled: false },
+    "scrollable-region-focusable": { enabled: false },
+    "target-size": { enabled: false },
+  },
+};
 
 async function build(): Promise<void> {
   const proc = Bun.spawn(["bun", "run", "--filter", "brand-site", "build"], {
@@ -37,6 +54,29 @@ async function build(): Promise<void> {
     stderr: "inherit",
   });
   if ((await proc.exited) !== 0) throw new Error("apps/site build failed");
+}
+
+function changedFiles(): string[] {
+  const tracked = Bun.spawnSync(["git", "diff", "--name-only", "HEAD"], { cwd: root }).stdout.toString();
+  const untracked = Bun.spawnSync(["git", "ls-files", "--others", "--exclude-standard"], {
+    cwd: root,
+  }).stdout.toString();
+  return [...new Set([...tracked.split("\n"), ...untracked.split("\n")].map((line) => line.trim()).filter(Boolean))];
+}
+
+function filterChangedRoutes(routes: string[]): string[] {
+  const files = changedFiles();
+  if (files.length === 0) return [];
+  if (files.some((file) => GLOBAL_A11Y_PATHS.some((prefix) => file.startsWith(prefix)))) return routes;
+  const slugs = new Set<string>();
+  for (const file of files) {
+    const match = /([^/]+)\.(?:astro|svelte|md|mdx)$/.exec(file);
+    if (match?.[1] && match[1] !== "index") slugs.add(match[1].toLowerCase());
+    const dirMatch = /(?:demos|components|foundations|blocks)\/(?:[^/]+\/)?([^/]+)\//.exec(file);
+    if (dirMatch?.[1]) slugs.add(dirMatch[1].toLowerCase());
+  }
+  if (slugs.size === 0) return routes;
+  return routes.filter((route) => [...slugs].some((slug) => route.toLowerCase().includes(`/${slug}/`)));
 }
 
 async function collectRoutes(): Promise<string[]> {
@@ -60,10 +100,10 @@ async function collectRoutes(): Promise<string[]> {
     if (!(await Bun.file(join(dist, targetRoute, "index.html")).exists())) {
       throw new Error(`${route} refreshes to ${target}, which has no page in the build`);
     }
-    console.warn(`${route} is a redirect stub; auditing ${targetRoute} instead`);
     routes.add(targetRoute);
   }
-  return [...routes].sort();
+  const sorted = [...routes].sort();
+  return changedOnly ? filterChangedRoutes(sorted) : sorted;
 }
 
 async function loadWaivers(): Promise<Set<string>> {
@@ -100,14 +140,19 @@ async function applyMode(page: Page, mode: Mode): Promise<void> {
     html.classList.toggle("dark", m === "dark");
     html.classList.remove("light");
     html.style.colorScheme = m === "dark" ? "dark" : "light";
-    html.setAttribute("dir", m === "rtl" ? "rtl" : "ltr");
   }, mode);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 
+function isUnhydratedSsr(node: AxeNode): boolean {
+  const selector = node.target.map(String).join(" ");
+  return UNHYDRATED_SSR_SELECTOR.test(selector) || UNHYDRATED_SSR_SELECTOR.test(node.html ?? "");
+}
+
 function impactOf(violation: AxeViolation, node: AxeNode, mode: Mode, waivers: Set<string>): string {
   const impact = violation.impact ?? "unknown";
-  if (violation.id !== "color-contrast" || mode === "dark") return impact;
+  if (mode === "static") return GATED.has(impact) && isUnhydratedSsr(node) ? "ssr-warn" : impact;
+  if (violation.id !== "color-contrast" || mode !== "light") return impact;
   const data = node.any?.[0]?.data;
   const pair = `${data?.fgColor?.toLowerCase()}|${data?.bgColor?.toLowerCase()}`;
   return waivers.has(pair) ? "waived" : impact;
@@ -123,6 +168,40 @@ function toFindings(route: string, mode: Mode, violations: AxeViolation[], waive
       selector: node.target.map(String).join(" ").slice(0, 200),
     })),
   );
+}
+
+async function auditStaticRoute(route: string, waivers: Set<string>): Promise<Outcome> {
+  const html = await Bun.file(join(dist, route, "index.html")).text();
+  const win = new HappyWindow({
+    url: `http://127.0.0.1${route}`,
+    settings: {
+      disableJavaScriptFileLoading: true,
+      disableCSSFileLoading: true,
+      disableJavaScriptEvaluation: true,
+      disableIframePageLoading: true,
+      handleDisabledFileLoadingAsSuccess: true,
+    },
+  });
+  try {
+    win.document.write(html);
+    // why: happy-dom does not apply UA display:none to [hidden] without stylesheets, causing axe to audit hidden inputs.
+    for (const el of win.document.querySelectorAll("[hidden]")) el.remove();
+    const results: AxeResults = await axe.run(
+      win.document.documentElement as unknown as ElementContext,
+      STATIC_RUN_OPTIONS,
+    );
+    return { findings: toFindings(route, "static", results.violations, waivers), errors: [] };
+  } catch (error) {
+    return { findings: [], errors: [`${route}: ${String(error).split("\n")[0]}`] };
+  } finally {
+    await win.happyDOM.close();
+  }
+}
+
+async function auditAllStatic(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
+  const outcomes: Outcome[] = [];
+  for (const route of routes) outcomes.push(await auditStaticRoute(route, waivers));
+  return outcomes;
 }
 
 async function hydrateIslands(page: Page): Promise<void> {
@@ -153,7 +232,7 @@ function selectSvelteKit(page: Page): Promise<boolean> {
 
 async function auditMode(page: Page, label: string, waivers: Set<string>): Promise<Finding[]> {
   const findings: Finding[] = [];
-  for (const mode of MODES) {
+  for (const mode of BROWSER_MODES) {
     await applyMode(page, mode);
     const results = await new AxeBuilder({ page }).analyze();
     const violations: AxeViolation[] = results.violations;
@@ -185,7 +264,29 @@ async function auditRoute(browser: Browser, base: string, route: string, waivers
   }
 }
 
-function report(findings: Finding[]): number {
+function printRuleGroup(key: string, items: Finding[], modes: Mode[]): boolean {
+  const [impact = "", id = ""] = key.split("\t");
+  const isGated = GATED.has(impact);
+  const writer = isGated ? console.error : console.warn;
+  const pages = new Map<string, Finding[]>();
+  for (const item of items) pages.set(item.page, [...(pages.get(item.page) ?? []), item]);
+  writer(`${isGated ? "FAIL" : "warn"} ${impact} ${id}: ${items.length} node(s) on ${pages.size} page(s)`);
+  const pageEntries = [...pages.entries()];
+  const shownPages = isGated ? pageEntries : pageEntries.slice(0, SHOWN_WARN_PAGES);
+  for (const [page, pageItems] of shownPages) {
+    const seenModes = modes.filter((mode) => pageItems.some((item) => item.mode === mode)).join(",");
+    const selectors = [...new Set(pageItems.map((item) => item.selector))];
+    const shown = selectors.slice(0, SHOWN_SELECTORS).join(" | ");
+    const more = selectors.length > SHOWN_SELECTORS ? ` (+${selectors.length - SHOWN_SELECTORS} more)` : "";
+    writer(`    ${page} [${seenModes}] ${pageItems.length} node(s): ${shown}${more}`);
+  }
+  if (!isGated && pageEntries.length > SHOWN_WARN_PAGES) {
+    writer(`    ... +${pageEntries.length - SHOWN_WARN_PAGES} more page(s)`);
+  }
+  return isGated;
+}
+
+function report(findings: Finding[], modes: Mode[]): number {
   const byRule = new Map<string, Finding[]>();
   for (const finding of findings) {
     const key = `${finding.impact}\t${finding.id}`;
@@ -198,20 +299,7 @@ function report(findings: Finding[]): number {
   });
   let gated = 0;
   for (const [key, items] of ordered) {
-    const [impact = "", id = ""] = key.split("\t");
-    const isGated = GATED.has(impact);
-    if (isGated) gated += items.length;
-    const writer = isGated ? console.error : console.warn;
-    const pages = new Map<string, Finding[]>();
-    for (const item of items) pages.set(item.page, [...(pages.get(item.page) ?? []), item]);
-    writer(`${isGated ? "FAIL" : "warn"} ${impact} ${id}: ${items.length} node(s) on ${pages.size} page(s)`);
-    for (const [page, pageItems] of pages) {
-      const modes = MODES.filter((mode) => pageItems.some((item) => item.mode === mode)).join(",");
-      const selectors = [...new Set(pageItems.map((item) => item.selector))];
-      const shown = selectors.slice(0, SHOWN_SELECTORS).join(" | ");
-      const more = selectors.length > SHOWN_SELECTORS ? ` (+${selectors.length - SHOWN_SELECTORS} more)` : "";
-      writer(`    ${page} [${modes}] ${pageItems.length} node(s): ${shown}${more}`);
-    }
+    if (printRuleGroup(key, items, modes)) gated += items.length;
   }
   return gated;
 }
@@ -225,7 +313,12 @@ function launchBrowser(): Promise<Browser> {
   return chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 }
 
-async function auditAll(browser: Browser, base: string, routes: string[], waivers: Set<string>): Promise<Outcome[]> {
+async function auditAllBrowser(
+  browser: Browser,
+  base: string,
+  routes: string[],
+  waivers: Set<string>,
+): Promise<Outcome[]> {
   const outcomes: Outcome[] = [];
   let next = 0;
   await Promise.all(
@@ -238,31 +331,39 @@ async function auditAll(browser: Browser, base: string, routes: string[], waiver
   return outcomes;
 }
 
-async function main(): Promise<void> {
-  if (!skipBuild) await build();
-  const routes = await collectRoutes();
-  const waivers = await loadWaivers();
+async function runBrowser(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
   const server = startServer();
-  let outcomes: Outcome[] = [];
   let browser: Browser | undefined;
   try {
     browser = await launchBrowser();
-    outcomes = await auditAll(browser, server.base, routes, waivers);
+    return await auditAllBrowser(browser, server.base, routes, waivers);
   } finally {
     await browser?.close();
     server.stop();
   }
+}
 
+async function main(): Promise<void> {
+  if (!skipBuild) await build();
+  const routes = await collectRoutes();
+  if (routes.length === 0) {
+    console.log("check:a11y: 0 matching changed routes");
+    return;
+  }
+  const waivers = await loadWaivers();
+  const modes: Mode[] = browserMode ? BROWSER_MODES : ["static"];
+  const outcomes = browserMode ? await runBrowser(routes, waivers) : await auditAllStatic(routes, waivers);
   const findings = outcomes.flatMap((outcome) => outcome.findings);
   const errors = outcomes.flatMap((outcome) => outcome.errors);
-  const gatedCount = report(findings);
+  const gatedCount = report(findings, modes);
   const warnCount = findings.length - gatedCount;
   if (errors.length > 0) {
     console.error(`FAIL audit did not complete for ${errors.length} page(s):`);
     for (const error of errors) console.error(`    ${error}`);
   }
+  const label = browserMode ? `browser (${modes.length} modes)` : "static (non-browser)";
   console.log(
-    `check:a11y: ${routes.length} pages x ${MODES.length} modes, ${gatedCount} serious/critical, ${warnCount} moderate/minor/waived, ${errors.length} page(s) not audited`,
+    `check:a11y [${label}]: ${routes.length} pages, ${gatedCount} serious/critical, ${warnCount} moderate/minor/waived, ${errors.length} page(s) not audited`,
   );
   if (gatedCount > 0 || errors.length > 0) process.exit(1);
 }

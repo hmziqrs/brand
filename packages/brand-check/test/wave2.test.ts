@@ -60,6 +60,10 @@ describe("wave 2 CLI ergonomics", () => {
 
     expect(run(["i18n", "--format", "bogus"], repoRoot).status).toBe(2);
     expect(run(["i18n", "--bogus"], repoRoot).status).toBe(2);
+    const findJson = run(["i18n", "find", "sign in", "--json"], repoRoot);
+    expect(findJson.status).toBe(0);
+    const hits = JSON.parse(findJson.stdout) as { key: string; value: string }[];
+    expect(hits.some((hit) => hit.key === "brandkit_auth_sign_in")).toBe(true);
   });
 
   test("check emits rule messages once, supports --compact/--errors-only/--max, and keeps json stderr clean", () => {
@@ -87,6 +91,11 @@ describe("wave 2 CLI ergonomics", () => {
     const parsed = JSON.parse(json.stdout) as { warnings: number; notes?: string[]; findings: unknown[] };
     expect(parsed.warnings).toBeGreaterThan(0);
     expect(parsed.notes?.length).toBeGreaterThan(0);
+
+    const jsonAlias = run(["check", "--json", "--no-html"], dir);
+    expect(jsonAlias.status).toBe(0);
+    expect(jsonAlias.stdout).toBe(json.stdout);
+    expect(jsonAlias.stderr).toBe("");
   });
 
   test("hook respects scope.warn instead of failing on warned rules", () => {

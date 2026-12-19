@@ -692,6 +692,9 @@ export type ShaderMaterialProps = {
   blend?: "normal" | "multiply" | "screen";
   posters?: readonly string[];
   labels?: Partial<ShaderMaterialLabels>;
+  onstatus?: (status: "loading" | "ready" | "fallback", message: string) => void;
+  ontime?: (time: number) => void;
+  exportPng?: (width: number) => Promise<Blob>;
 };
 
 export type InlineCodeProps = Record<never, never>;
@@ -884,6 +887,7 @@ export type CryptoDonateProps = {
   intro?: string;
   note?: string;
   labels?: Partial<CryptoDonateLabels>;
+  onPick?: (coin: string, chain: string) => void;
 };
 
 export type CommandPaletteLabels = {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { llmsFullText, llmsSectionsFromIndex, llmsText } from "../src/llms";
 import type { SiteEntry } from "../src/site-index";
 

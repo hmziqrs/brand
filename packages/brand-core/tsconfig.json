@@ -1,9 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
     "lib": ["ES2023", "DOM"],
-    "types": ["node", "@webgpu/types"],
+    "types": ["node", "@webgpu/types", "bun"],
     "ignoreDeprecations": "6.0"
   },
   "include": ["src", "test"]

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { pickPlural, pluralTemplates, pluralTemplatesAttr } from "../src/i18n/plural";
 
 const en = (count: number) => (count === 1 ? `Show the ${count} change` : `Show all ${count} changes`);

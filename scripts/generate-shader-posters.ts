@@ -29,7 +29,6 @@ const outputs = manifest.outputs;
 const largest = outputs.reduce((a, b) => (b.width > a.width ? b : a));
 const ascending = outputs.toSorted((a, b) => a.width - b.width);
 const fileFor = (id: string, output: Output): string => `${id}-${output.suffix}.${output.format ?? "webp"}`;
-const png = "oxide-bloom.png";
 
 function eager(): string {
   const lines: string[] = [];
@@ -37,7 +36,7 @@ function eager(): string {
     for (const output of outputs)
       lines.push(`import ${pascal(id)}${output.suffix} from './shader-textures/${fileFor(id, output)}?url';`);
   }
-  lines.push(`import oxideBloomPng from './shader-textures/${png}?url';`, "", "export const shaderPosters = {");
+  lines.push("", "export const shaderPosters = {");
   for (const id of manifest.presetIds) {
     const name = pascal(id);
     const srcset = ascending.map((o) => `\${${name}${o.suffix}} ${o.width}w`).join(", ");
@@ -45,7 +44,7 @@ function eager(): string {
       `\t'${id}': { src: ${name}${largest.suffix}, srcset: \`${srcset}\`, width: ${largest.width}, height: ${largest.height} },`,
     );
   }
-  lines.push("};", "", "export const shaderPng = oxideBloomPng;", "");
+  lines.push("};", "");
   return lines.join("\n");
 }
 
@@ -66,12 +65,12 @@ function lazy(): string {
       `\t'${id}': { src: ${urls[largest.suffix]}, srcset: \`${srcset}\`, width: ${largest.width}, height: ${largest.height} },`,
     );
   }
-  lines.push("};", "", `export const shaderPng = url('${png}', '${hashOf(png)}');`, "");
+  lines.push("};", "");
   return lines.join("\n");
 }
 
 const types =
-  "export declare const shaderPosters: Record<string, { src: string; srcset: string; width: number; height: number }>\nexport declare const shaderPng: string\n";
+  "export declare const shaderPosters: Record<string, { src: string; srcset: string; width: number; height: number }>\n";
 
 const files: Record<string, string> = {
   "shader-posters.js": eager(),

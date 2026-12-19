@@ -1,20 +1,26 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import RadioGroupHarness from "../../../../test/radio-group-harness.svelte";
 
-const radio = (index: number) => page.getByRole("radio").nth(index);
+const radio = (index: number) => {
+  const item = screen.getAllByRole("radio")[index];
+  if (!item) throw new Error(`radio at index ${index} is missing`);
+  return item;
+};
 
 test("Should Toggle Radio", async () => {
-  await render(RadioGroupHarness);
-  await expect.poll(() => page.getByRole("radio").elements().length).toBe(3);
+  render(RadioGroupHarness);
+  await waitFor(() => expect(screen.getAllByRole("radio").length).toBe(3));
 
-  await userEvent.click(radio(0));
-  await expect.element(radio(0)).toHaveAttribute("aria-checked", "true");
-  await expect.element(radio(1)).not.toHaveAttribute("aria-checked", "true");
+  await fireEvent.click(radio(0));
+  await waitFor(() => {
+    expect(radio(0).getAttribute("aria-checked")).toBe("true");
+    expect(radio(1).getAttribute("aria-checked")).not.toBe("true");
+  });
 
-  await userEvent.click(radio(1));
-  await expect.element(radio(1)).toHaveAttribute("aria-checked", "true");
-  await expect.element(radio(0)).not.toHaveAttribute("aria-checked", "true");
+  await fireEvent.click(radio(1));
+  await waitFor(() => {
+    expect(radio(1).getAttribute("aria-checked")).toBe("true");
+    expect(radio(0).getAttribute("aria-checked")).not.toBe("true");
+  });
 });

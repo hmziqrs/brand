@@ -15,8 +15,6 @@ import Banner from "./banner.astro";
 import { brandkit_common_more } from "$paraglide/messages/brandkit_common_more.js";
 
 export type { NavChild };
-/** @deprecated use NavItem */
-export type NavLink = NavItem;
 export type NavAnnouncement = import("@hmziqrs/brand-core/props").AnnouncementItem;
 
 export type Props = NavBarProps & Omit<HTMLAttributes<"header">, "children" | keyof NavBarProps>;

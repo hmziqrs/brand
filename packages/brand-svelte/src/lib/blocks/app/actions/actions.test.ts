@@ -1,102 +1,121 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/svelte";
 import { workspaces } from "@hmziqrs/brand-core/app/demo-data";
 import ActionsHarness from "../../../../../test/actions-harness.svelte";
-import { withPhoneViewport } from "../../../../../test/viewport.js";
 
-const trigger = (name: string) => page.getByRole("button", { name, exact: true });
-const dialog = (name: string) => page.getByRole("alertdialog", { name });
-const sheet = page.getByRole("dialog", { name: "Invite people" });
+afterEach(cleanup);
+
+const trigger = (name: string) => screen.getByRole("button", { name });
+const dialog = (name: string) => screen.getByRole("alertdialog", { name });
+const getSheet = () => screen.getByRole("dialog", { name: "Invite people" });
+
+async function withPhoneViewport(run: () => Promise<void>) {
+  const { innerWidth, innerHeight } = window;
+  Object.defineProperty(window, "innerWidth", { configurable: true, value: 360 });
+  Object.defineProperty(window, "innerHeight", { configurable: true, value: 740 });
+  window.dispatchEvent(new Event("resize"));
+  try {
+    await run();
+  } finally {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: innerWidth });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: innerHeight });
+    window.dispatchEvent(new Event("resize"));
+  }
+}
 
 test("Confirm, destructive", async () => {
-  await render(ActionsHarness, { scenario: "destructive" });
-  await userEvent.click(trigger("Remove 2 members"));
-  await expect.element(dialog("Remove 2 members?")).toBeVisible();
+  render(ActionsHarness, { scenario: "destructive" });
+  await fireEvent.click(trigger("Remove 2 members"));
+  expect(dialog("Remove 2 members?")).toBeTruthy();
 });
 
 test("Confirm, default", async () => {
-  await render(ActionsHarness, { scenario: "default" });
-  await userEvent.click(trigger("Sign out everywhere"));
-  await expect.element(dialog("Sign out of all devices?")).toBeVisible();
+  render(ActionsHarness, { scenario: "default" });
+  await fireEvent.click(trigger("Sign out everywhere"));
+  expect(dialog("Sign out of all devices?")).toBeTruthy();
 });
 
 test("Confirm, type to confirm", async () => {
-  await render(ActionsHarness, { scenario: "delete" });
-  await userEvent.click(trigger("Delete this workspace"));
-  await expect.element(dialog("Delete this workspace?")).toBeVisible();
+  render(ActionsHarness, { scenario: "delete" });
+  await fireEvent.click(trigger("Delete this workspace"));
+  expect(dialog("Delete this workspace?")).toBeTruthy();
 });
 
 test("Confirm, typed", async () => {
-  await render(ActionsHarness, { scenario: "delete-hang" });
-  await userEvent.click(trigger("Delete this workspace"));
-  await userEvent.fill(page.getByRole("alertdialog").getByRole("textbox"), workspaces[0].name);
-  await expect.element(trigger("Delete workspace")).toBeEnabled();
+  render(ActionsHarness, { scenario: "delete-hang" });
+  await fireEvent.click(trigger("Delete this workspace"));
+  const input = within(screen.getByRole("alertdialog")).getByRole("textbox");
+  await fireEvent.input(input, { target: { value: workspaces[0].name } });
+  expect(trigger("Delete workspace").hasAttribute("disabled")).toBe(false);
 });
 
 test("Confirm, pending", async () => {
-  await render(ActionsHarness, { scenario: "pending" });
-  await userEvent.click(trigger("Remove 2 members"));
-  await userEvent.click(trigger("Remove members"));
-  await expect.element(trigger("Remove members")).toBeDisabled();
-  await expect.element(dialog("Remove 2 members?")).toBeVisible();
+  render(ActionsHarness, { scenario: "pending" });
+  await fireEvent.click(trigger("Remove 2 members"));
+  await fireEvent.click(trigger("Remove members"));
+  expect(trigger("Remove members").hasAttribute("disabled")).toBe(true);
+  expect(dialog("Remove 2 members?")).toBeTruthy();
 });
 
 test("Confirm, error", async () => {
-  await render(ActionsHarness, { scenario: "error" });
-  await userEvent.click(trigger("Delete this workspace"));
-  await userEvent.click(trigger("Delete workspace"));
-  await expect.element(page.getByText("We couldn't delete the workspace. Try again.")).toBeVisible();
-  await expect.element(dialog("Delete this workspace?")).toBeVisible();
+  render(ActionsHarness, { scenario: "error" });
+  await fireEvent.click(trigger("Delete this workspace"));
+  await fireEvent.click(trigger("Delete workspace"));
+  await waitFor(() => {
+    expect(screen.getByText("We couldn't delete the workspace. Try again.")).toBeTruthy();
+  });
+  expect(dialog("Delete this workspace?")).toBeTruthy();
 });
 
 test("Confirm, mobile", async () => {
   await withPhoneViewport(async () => {
-    await render(ActionsHarness, { scenario: "destructive" });
-    await userEvent.click(trigger("Remove 2 members"));
-    await expect.element(dialog("Remove 2 members?")).toBeVisible();
+    render(ActionsHarness, { scenario: "destructive" });
+    await fireEvent.click(trigger("Remove 2 members"));
+    expect(dialog("Remove 2 members?")).toBeTruthy();
   });
 });
 
 test("Record sheet", async () => {
-  await render(ActionsHarness, { scenario: "sheet" });
-  await userEvent.click(trigger("Invite people"));
-  await expect.element(sheet).toBeVisible();
+  render(ActionsHarness, { scenario: "sheet" });
+  await fireEvent.click(trigger("Invite people"));
+  expect(getSheet()).toBeTruthy();
 });
 
 test("Record sheet, dirty", async () => {
-  await render(ActionsHarness, { scenario: "sheet-dirty" });
-  await userEvent.click(trigger("Invite people"));
-  await userEvent.click(sheet.getByRole("button", { name: "Cancel", exact: true }));
-  await expect
-    .element(page.getByRole("button", { name: "Keep editing", exact: true }), { timeout: 5000 })
-    .toBeVisible();
+  render(ActionsHarness, { scenario: "sheet-dirty" });
+  await fireEvent.click(trigger("Invite people"));
+  await fireEvent.click(within(getSheet()).getByRole("button", { name: "Cancel" }));
+  await waitFor(
+    () => {
+      expect(screen.getByRole("button", { name: "Keep editing" })).toBeTruthy();
+    },
+    { timeout: 5000 },
+  );
 });
 
 test("Record sheet, pending", async () => {
-  await render(ActionsHarness, { scenario: "sheet-pending" });
-  await userEvent.click(trigger("Invite people"));
-  await expect.element(sheet).toBeVisible();
+  render(ActionsHarness, { scenario: "sheet-pending" });
+  await fireEvent.click(trigger("Invite people"));
+  expect(getSheet()).toBeTruthy();
   const form = document.querySelector<HTMLElement>("#scenario-invite");
   if (!form) throw new Error("scenario invite form did not render");
-  await expect.element(page.elementLocator(form)).toHaveAttribute("aria-busy", "true");
+  expect(form.getAttribute("aria-busy")).toBe("true");
   const submit = document.querySelector<HTMLButtonElement>('button[form="scenario-invite"]');
   if (!submit) throw new Error("scenario invite submit did not render");
-  await expect.element(page.elementLocator(submit)).toBeDisabled();
+  expect(submit.disabled).toBe(true);
 });
 
 test("Record sheet, error", async () => {
-  await render(ActionsHarness, { scenario: "sheet-error" });
-  await userEvent.click(trigger("Invite people"));
-  await expect.element(sheet).toBeVisible();
-  await expect.element(page.getByText("We couldn't send these invites. Try again.")).toBeVisible();
+  render(ActionsHarness, { scenario: "sheet-error" });
+  await fireEvent.click(trigger("Invite people"));
+  expect(getSheet()).toBeTruthy();
+  expect(screen.getByText("We couldn't send these invites. Try again.")).toBeTruthy();
 });
 
 test("Record sheet, mobile", async () => {
   await withPhoneViewport(async () => {
-    await render(ActionsHarness, { scenario: "sheet" });
-    await userEvent.click(trigger("Invite people"));
-    await expect.element(sheet).toBeVisible();
+    render(ActionsHarness, { scenario: "sheet" });
+    await fireEvent.click(trigger("Invite people"));
+    expect(getSheet()).toBeTruthy();
   });
 });

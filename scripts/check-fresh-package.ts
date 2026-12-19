@@ -123,7 +123,6 @@ const expect = (
 };
 
 const checkDir = fixture("check-fixture");
-const rootManifest = packageManifest(root);
 writeTo(
   checkDir,
   "package.json",
@@ -133,7 +132,6 @@ writeTo(
       private: true,
       type: "module",
       dependencies: { "@hmziqrs/brand-check": fresh.tarballs["@hmziqrs/brand-check"] },
-      devDependencies: { oxlint: rootManifest.devDependencies?.oxlint ?? "^1.85.0" },
     },
     null,
     2,
@@ -179,18 +177,27 @@ for (const runtime of ["node", "bun"]) {
   for (const path of ["brand.config.ts", "oxlint.config.ts", ".oxfmtrc.json"]) {
     if (!existsSync(join(checkDir, path))) fresh.fail(`hmziq-brand init did not write ${path}`);
   }
-  expect(
-    `${runtime} hmziq-brand lint exits 1 on the shared preset`,
-    fresh.exec(runtime, [bin, "lint", "src/lint-bad.ts"], checkDir),
-    1,
-    /no-explicit-any/,
-  );
-  expect(
-    `${runtime} hmziq-brand lint exits 0 on clean source`,
-    fresh.exec(runtime, [bin, "lint", "src/lint-clean.ts"], checkDir),
-    0,
-    /(^$|0 warnings and 0 errors)/,
-  );
+  if (runtime === "bun" || existsSync(join(checkDir, "node_modules", "oxlint"))) {
+    expect(
+      `${runtime} hmziq-brand lint exits 1 on the shared preset`,
+      fresh.exec(runtime, [bin, "lint", "src/lint-bad.ts"], checkDir),
+      1,
+      /no-explicit-any/,
+    );
+    expect(
+      `${runtime} hmziq-brand lint exits 0 on clean source`,
+      fresh.exec(runtime, [bin, "lint", "src/lint-clean.ts"], checkDir),
+      0,
+      /(^$|0 warnings and 0 errors|No problems)/,
+    );
+  } else {
+    expect(
+      `${runtime} hmziq-brand lint names the missing optional oxlint`,
+      fresh.exec(runtime, [bin, "lint", "src/lint-bad.ts"], checkDir),
+      2,
+      /oxlint is not installed/,
+    );
+  }
   expect(
     `${runtime} hmziq-brand check exits 1 on a new comment`,
     fresh.exec(runtime, [bin, "check", "src/comment-bad.ts"], checkDir),

@@ -22,6 +22,16 @@ const noStaticPath = (path: string) =>
     `A getStaticPaths() route pattern was matched, but no matching static path was found for requested path \`${path}\`.`,
   );
 
+async function expectRejectsWith(promise: Promise<unknown>, expected: unknown): Promise<void> {
+  try {
+    await promise;
+  } catch (error) {
+    expect(error).toBe(expected);
+    return;
+  }
+  throw new Error("Expected promise to reject");
+}
+
 function run(pathname: string, own: number, rewrites: Record<string, Outcome>): Promise<Response> {
   const url = new URL(pathname, "https://site.test");
   const context = {
@@ -93,12 +103,13 @@ describe("i18n middleware", () => {
 
   it("lets a render error in the base route propagate instead of turning it into a 404", async () => {
     const broken = new Error("Cannot read properties of undefined");
-    await expect(
+    await expectRejectsWith(
       run("/ar/docs/broken/", 404, {
         "/docs/broken/": { error: broken },
         "/404": { status: 200, body: "arabic 404" },
       }),
-    ).rejects.toBe(broken);
+      broken,
+    );
   });
 
   it("answers 404 when the production build has no prerendered route for the rewritten path", async () => {
@@ -114,12 +125,13 @@ describe("i18n middleware", () => {
 
   it("lets a different error that mentions a route propagate", async () => {
     const other = new Error("Unexpectedly unable to render route /docs/[...slug]");
-    await expect(
+    await expectRejectsWith(
       run("/ar/docs/other/", 404, {
         "/docs/other/": { error: other },
         "/404": { status: 200, body: "arabic 404" },
       }),
-    ).rejects.toBe(other);
+      other,
+    );
   });
 
   it("answers a plain missing localized page with the localized 404 page", async () => {

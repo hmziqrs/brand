@@ -1,15 +1,13 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import { Input } from "$brand/ui/input/index.js";
 
 test("Should Enter Text", async () => {
-  await render(Input, { class: "w-96", type: "email", placeholder: "Email" });
-  const input = page.getByPlaceholder("Email", { exact: true });
+  render(Input, { class: "w-96", type: "email", placeholder: "Email" });
+  const input = screen.getByPlaceholderText("Email");
 
-  await userEvent.click(input);
-  await userEvent.fill(input, "mocked@shadcn.com");
+  await fireEvent.click(input);
+  await fireEvent.input(input, { target: { value: "mocked@shadcn.com" } });
 
-  await expect.element(input).toHaveValue("mocked@shadcn.com");
+  expect((input as HTMLInputElement).value).toBe("mocked@shadcn.com");
 });

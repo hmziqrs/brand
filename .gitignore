@@ -44,8 +44,8 @@ compare/
 .cloudflare
 .wrangler
 
-.claude
-.claude/skills/
+.claude/*
+!.claude/settings.json
 .opencode
 .gemini
 .codex
@@ -63,7 +63,7 @@ i18n/paraglide
 
 # Generated registries and docs data (built by scripts/docs/build.ts & scripts/generate-registries.ts)
 packages/brand-roster/registry.json
-packages/brand-roster/cli-registry.json
+packages/brand-roster/cli-registry-*.json
 packages/brand-svelte/registry.json
 packages/brand-astro/registry.json
 apps/site/src/data/props.json

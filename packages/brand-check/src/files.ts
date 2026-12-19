@@ -185,7 +185,7 @@ export function exemption(exempt: Exemption | undefined, cwd: string): (file: st
   };
 }
 
-export const toPosix = (path: string): string => (sep === "/" ? path : path.split(sep).join("/"));
+const toPosix = (path: string): string => (sep === "/" ? path : path.split(sep).join("/"));
 
 const git = (cwd: string, args: string[]): string =>
   execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });

@@ -46,6 +46,20 @@ function readBin(manifest: string, binName: string): string | null {
   return typeof target === "string" ? join(dirname(manifest), target) : null;
 }
 
+export type ResolvedTool = { kind: "bun" | "package"; bin: string; prefix: readonly string[] };
+
+export function resolveTool(
+  packageName: string,
+  binName: string,
+  bunCommand: "lint" | "fmt",
+  cwd: string,
+): ResolvedTool | null {
+  const bin = resolvePackageBin(packageName, binName, cwd);
+  if (bin !== null) return { kind: "package", bin, prefix: [] };
+  if (typeof process.versions.bun === "string") return { kind: "bun", bin: bunCommand, prefix: ["--no-script"] };
+  return null;
+}
+
 export function spawnBin(bin: string, args: readonly string[], cwd: string): ChildProcess {
   return spawn(process.execPath, [bin, ...args], { cwd, stdio: "inherit" });
 }

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { measure, readTheme, type Pair } from "../src/color";
 import { contrastReport } from "../src/contrast";
 import { paletteGaps, paletteTokens, themeColor, themeToken } from "../src/palette";
@@ -14,8 +14,8 @@ const pair: Pair = { group: "Text", label: "Ink on paper", fg: "foreground", bg:
 describe("the palette contract", () => {
   it("names every token palette.css declares in both modes", () => {
     const tokens = readTheme(palette);
-    expect([...paletteTokens].sort()).toEqual(Object.keys(tokens.light).sort());
-    expect([...paletteTokens].sort()).toEqual(Object.keys(tokens.dark).sort());
+    expect<string[]>([...paletteTokens].sort()).toEqual(Object.keys(tokens.light).sort());
+    expect<string[]>([...paletteTokens].sort()).toEqual(Object.keys(tokens.dark).sort());
   });
 
   it("passes hmziq's palette with no gaps", () => {

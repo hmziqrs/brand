@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "bun:test";
 import { unified, type Plugin } from "unified";
 import { visit } from "unist-util-visit";
 import remarkParse from "remark-parse";

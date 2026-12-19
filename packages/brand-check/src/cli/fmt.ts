@@ -2,7 +2,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Command } from "./command.ts";
 import type { ChildSetup } from "./tools.ts";
-import { missingTool, parseJsonc, resolvePackageBin, runChild, runPrepared, brandCheckRoot } from "./tools.ts";
+import { missingTool, parseJsonc, resolveTool, runChild, runPrepared, brandCheckRoot } from "./tools.ts";
 
 export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [oxfmt options]
 
@@ -64,25 +64,33 @@ export function runFmt(argv: string[], cwd: string): Promise<number> {
     console.log(fmtUsage);
     return Promise.resolve(0);
   }
-  const bin = resolvePackageBin("oxfmt", "oxfmt", cwd);
-  if (bin === null) {
+  const tool = resolveTool("oxfmt", "oxfmt", "fmt", cwd);
+  if (tool === null) {
     console.error(missingTool("oxfmt", "bun add -D oxfmt"));
     return Promise.resolve(2);
   }
-  if (hasOwnConfig(argv) || moduleNames.some((name) => existsSync(join(cwd, name)))) return runChild(bin, argv, cwd);
-  return runPrepared(bin, cwd, () => prepareFmt(argv, cwd));
+  const isBun = tool.kind === "bun";
+  if (hasOwnConfig(argv) || (!isBun && moduleNames.some((name) => existsSync(join(cwd, name))))) {
+    return runChild(tool.bin, [...tool.prefix, ...argv], cwd);
+  }
+  return runPrepared(tool.bin, cwd, () => {
+    const setup = prepareFmt(argv, cwd, isBun);
+    return typeof setup === "string" ? setup : { ...setup, args: [...tool.prefix, ...setup.args] };
+  });
 }
 
-function prepareFmt(argv: readonly string[], cwd: string): ChildSetup | string {
+function prepareFmt(argv: readonly string[], cwd: string, isBun = false): ChildSetup | string {
   const local = readLocal(cwd);
   if (typeof local === "string") return local;
+  const merged = mergeFmtConfig(readPreset(), local, [".hmziq-brand-oxfmt-*.json"]);
   const name = `.hmziq-brand-oxfmt-${process.pid}-${++tempCounter}.json`;
   const config = join(cwd, name);
-  writeFileSync(
-    config,
-    `${JSON.stringify(mergeFmtConfig(readPreset(), local, [".hmziq-brand-oxfmt-*.json"]), null, 2)}\n`,
-  );
-  return { args: ["-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
+  const { ignorePatterns, ...configWithoutIgnores } = merged;
+  const written = isBun ? configWithoutIgnores : merged;
+  writeFileSync(config, `${JSON.stringify(written, null, 2)}\n`);
+  const ignoreArgs = isBun ? patterns(ignorePatterns).flatMap((pattern) => ["--ignore-pattern", pattern]) : [];
+  const configArgs = isBun ? ["--config", config, ...ignoreArgs] : ["-c", config];
+  return { args: [...configArgs, ...argv], cleanup: () => rmSync(config, { force: true }) };
 }
 
 export const fmt: Command = {

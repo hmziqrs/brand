@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { isolate } from "../src/i18n/format";
 
 describe("isolate", () => {

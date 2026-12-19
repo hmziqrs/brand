@@ -417,17 +417,6 @@
 @hmziqrs/brand-astro/starwind/textarea/Textarea.astro
 @hmziqrs/brand-astro/starwind/textarea/index.ts
 @hmziqrs/brand-astro/starwind/textarea/variants.ts
-@hmziqrs/brand-astro/starwind/toast/ToastAction.astro
-@hmziqrs/brand-astro/starwind/toast/ToastClose.astro
-@hmziqrs/brand-astro/starwind/toast/ToastContent.astro
-@hmziqrs/brand-astro/starwind/toast/ToastDescription.astro
-@hmziqrs/brand-astro/starwind/toast/ToastItem.astro
-@hmziqrs/brand-astro/starwind/toast/ToastTemplate.astro
-@hmziqrs/brand-astro/starwind/toast/ToastTitle.astro
-@hmziqrs/brand-astro/starwind/toast/Toaster.astro
-@hmziqrs/brand-astro/starwind/toast/index.ts
-@hmziqrs/brand-astro/starwind/toast/styles.css
-@hmziqrs/brand-astro/starwind/toast/variants.ts
 @hmziqrs/brand-astro/starwind/tooltip/Tooltip.astro
 @hmziqrs/brand-astro/starwind/tooltip/TooltipContent.astro
 @hmziqrs/brand-astro/starwind/tooltip/TooltipTrigger.astro
@@ -452,6 +441,7 @@
 @hmziqrs/brand-core/changelog
 @hmziqrs/brand-core/charts
 @hmziqrs/brand-core/code-theme
+@hmziqrs/brand-core/code-tokenize
 @hmziqrs/brand-core/color
 @hmziqrs/brand-core/command-score
 @hmziqrs/brand-core/consent
@@ -490,6 +480,7 @@
 @hmziqrs/brand-core/live-carousel.css
 @hmziqrs/brand-core/llms
 @hmziqrs/brand-core/logo
+@hmziqrs/brand-core/logo-style
 @hmziqrs/brand-core/logo.css
 @hmziqrs/brand-core/markdown/callout
 @hmziqrs/brand-core/markdown/code-meta
@@ -512,7 +503,6 @@
 @hmziqrs/brand-core/motion/dot-field
 @hmziqrs/brand-core/motion/dot-name
 @hmziqrs/brand-core/motion/flow-wires
-@hmziqrs/brand-core/motion/frame
 @hmziqrs/brand-core/motion/heat-field
 @hmziqrs/brand-core/motion/hover-grid
 @hmziqrs/brand-core/motion/line-art

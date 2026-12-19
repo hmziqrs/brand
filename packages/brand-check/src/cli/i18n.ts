@@ -23,6 +23,7 @@ Options:
   --limit <n>       max matches for \`i18n find\`, default 10
   --strict          warnings fail too
   --format text|json
+  --json            alias for --format json
   -h, --help        show this
 
 Exit 1 on an error (or on a warning with --strict, or no match for \`i18n find\`).`;
@@ -139,6 +140,7 @@ function parseI18nArgs(argv: string[]) {
       limit: { type: "string" },
       strict: { type: "boolean", default: false },
       format: { type: "string", default: "text" },
+      json: { type: "boolean", default: false },
     },
   });
 }
@@ -162,13 +164,14 @@ export const i18n: Command = {
     if (values.format !== "text" && values.format !== "json") {
       return usageError(new Error("--format must be text or json"), i18nUsage);
     }
+    const format = values.json ? "json" : values.format;
     if (positionals[0] === "find") {
       const query = positionals.slice(1).join(" ").trim();
       if (query === "") return usageError(new Error("i18n find needs a query"), i18nUsage);
       const limit = values.limit === undefined ? 10 : Number.parseInt(values.limit, 10);
       if (!Number.isFinite(limit) || limit <= 0)
         return usageError(new Error(`Invalid --limit "${values.limit}"`), i18nUsage);
-      return runI18nFind(query, cwd, { project: values.project, limit, format: values.format });
+      return runI18nFind(query, cwd, { project: values.project, limit, format });
     }
     if (positionals.length > 0) {
       return usageError(new Error(`Unexpected argument "${positionals[0]}"`), i18nUsage);
@@ -181,7 +184,7 @@ export const i18n: Command = {
       allow: values.allow,
       terms: values.term,
     });
-    if (values.format === "json") console.log(JSON.stringify(findings));
+    if (format === "json") console.log(JSON.stringify(findings));
     else print(findings);
     return i18nFailed(findings, values.strict) ? 1 : 0;
   },

@@ -1,18 +1,16 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import ContextMenuHarness from "../../../../test/context-menu-harness.svelte";
 
-const trigger = () => page.getByText("Right click here");
-const menuItems = () => page.getByRole("menuitem").elements().length;
+const trigger = () => screen.getByText("Right click here");
+const menuItems = () => screen.queryAllByRole("menuitem").length;
 
 test("when the trigger area is context-clicked, the menu appears and can be interacted with", async () => {
-  await render(ContextMenuHarness);
+  render(ContextMenuHarness);
 
-  await userEvent.click(trigger(), { button: "right" });
-  await expect.poll(menuItems).toBe(4);
+  await fireEvent.contextMenu(trigger());
+  await waitFor(() => expect(menuItems()).toBe(4));
 
-  await userEvent.click(page.getByRole("menuitem", { name: "Profile" }));
-  await expect.poll(menuItems).toBe(0);
+  await fireEvent.click(screen.getByRole("menuitem", { name: "Profile" }));
+  await waitFor(() => expect(menuItems()).toBe(0));
 });

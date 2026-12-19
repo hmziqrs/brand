@@ -1,6 +1,7 @@
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
 import { shaderLooks } from "../src/shaders/catalog";
 
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { materialTextDefaults, materialTextRecipe, normalizeMaterialText } from "../src/material-text";
 
 const must = <T>(value: T | null | undefined): T => {
@@ -56,14 +57,14 @@ describe("material text settings", () => {
     expect(normalizeMaterialText({ tint: "#123abc" }).tint).toBe("#123abc");
     expect(normalizeMaterialText({ tint: "oklch(60% .2 30)" }).tint).toBe("oklch(60% .2 30)");
     expect(normalizeMaterialText({ tint: "rgb(20 40 60)" }).tint).toBe("rgb(20 40 60)");
-    vi.stubGlobal("CSS", {
+    stubGlobal("CSS", {
       supports: (property: string, value: string) => property === "color" && value === "oklch(60% .2 30)",
     });
     try {
       expect(normalizeMaterialText({ tint: "oklch(60% .2 30)" }).tint).toBe("oklch(60% .2 30)");
       expect(normalizeMaterialText({ size: 72, tint: "invalid" }).tint).toBe(materialTextDefaults.tint);
     } finally {
-      vi.unstubAllGlobals();
+      unstubAllGlobals();
     }
   });
 

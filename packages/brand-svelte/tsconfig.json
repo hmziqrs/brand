@@ -8,6 +8,7 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
+    "types": ["$app/types", "node", "bun"],
     "paths": {
       "$brand": ["./src/lib"],
       "$brand/*": ["./src/lib/*"],

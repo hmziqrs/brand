@@ -184,8 +184,6 @@ function keywordsScore(rawNeed: string, query: readonly string[], keywords: read
 }
 
 function driverFor(family: Family, piece: Piece): string | null {
-  const named = piece.replacedBy?.match(/driver=([\w-]+)/)?.[1];
-  if (named !== undefined && Object.hasOwn(family.drivers, named)) return named;
   const visual = words(piece.visual ?? "");
   const inferred = Object.entries(family.drivers).find(
     ([, driver]) => driver?.slot !== undefined && visual.includes(driver.slot.toLowerCase()),
@@ -282,8 +280,7 @@ function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
         textScore(query, piece.name, 10) +
         textScore(query, piece.visual, 1) +
         textScore(query, piece.job, 2) +
-        textScore(query, piece.composes.join(" "), 1) +
-        textScore(query, piece.replacedBy, 3);
+        textScore(query, piece.composes.join(" "), 1);
       return {
         label: piece.name,
         primitive: piece,

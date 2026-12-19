@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { flowWires } from "../src/motion/flow-wires";
 import { followLineArt, lineArt, lineArtKinds, lineArtStroke, postArtKinds } from "../src/motion/line-art";
 import {

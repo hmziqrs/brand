@@ -27,7 +27,6 @@
     "cn": "^0.4.0",
     "mdsvex": "^0.12.8",
     "pagefind": "1.6.0",
-    "remark-gfm": "^4.0.1",
     "shadcn-svelte": "^1.7.0",
     "simple-icons": "16.32.0",
     "svelte": "^5.57.1",

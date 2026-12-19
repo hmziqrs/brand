@@ -1,17 +1,15 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import TooltipHarness from "../../../../test/tooltip-harness.svelte";
 
 test("Should Show On Hover", async () => {
-  await render(TooltipHarness);
-  const trigger = page.getByRole("button", { name: "Add", exact: true });
-  const content = page.getByText("Add to library", { exact: true });
+  render(TooltipHarness);
+  const trigger = screen.getByRole("button", { name: "Add" });
 
-  await userEvent.hover(trigger);
-  await expect.element(content).toBeInTheDocument();
+  await fireEvent.pointerMove(trigger);
+  await fireEvent.pointerEnter(trigger);
+  await waitFor(() => expect(screen.queryByText("Add to library")).not.toBeNull());
 
-  await userEvent.unhover(trigger);
-  await expect.poll(() => content.query()).toBeNull();
+  await fireEvent.pointerLeave(trigger);
+  await waitFor(() => expect(screen.queryByText("Add to library")).toBeNull());
 });

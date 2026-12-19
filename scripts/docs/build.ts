@@ -8,6 +8,7 @@ import {
   docsPages,
   docsProblems,
   FAMILIES,
+  kebab,
   llmsIndex,
   PIECES,
   registryData,
@@ -19,6 +20,7 @@ import {
   type Snippets,
 } from "../../packages/brand-roster/docs.ts";
 import {
+  collectLocalTypeDefs,
   CORE_PROPS_FILE,
   createModuleExports,
   propsTable,
@@ -58,66 +60,88 @@ const indexExportNames = (source: string): Set<string> => {
   return names;
 };
 
+function collectNamedPackageImports(source: string, bindings: Set<string>): void {
+  const pattern = /import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
+  for (const match of source.matchAll(pattern)) {
+    const fromPath = match[2] ?? "";
+    if (fromPath.startsWith(".")) continue;
+    for (const raw of (match[1] ?? "").split(",")) {
+      const item = raw.trim();
+      if (item === "" || item.startsWith("type ")) continue;
+      const parts = item.split(/\s+as\s+/);
+      const local = (parts[1] ?? parts[0])?.trim() ?? "";
+      if (/^[A-Z]/.test(local)) bindings.add(local);
+    }
+  }
+}
+
 function componentImportsOf(source: string): Set<string> {
   const bindings = new Set<string>();
   const pattern = /import\s+([A-Za-z_]\w*)(?:\s*,\s*\{[^}]*\})?\s+from\s+["']\.\/[^"']+\.(?:svelte|astro)["']/g;
   for (const match of source.matchAll(pattern)) {
     if (match[1]) bindings.add(match[1]);
   }
+  collectNamedPackageImports(source, bindings);
   return bindings;
 }
 
-function collectDefaultReexports(source: string, byLocal: Map<string, string>, order: string[]): void {
-  const pattern = /export\s*\{\s*default\s+as\s+([A-Z]\w*)\s*\}\s*from\s*["']\.\/[^"']+\.(?:svelte|astro)["']/g;
-  for (const match of source.matchAll(pattern)) {
-    const exported = match[1];
-    if (exported && !byLocal.has(exported)) {
-      order.push(exported);
-      byLocal.set(exported, exported);
-    }
-  }
-}
+type ExportPart = { key: string; exported: string; aliased: boolean };
 
 function parseExportItem(
   raw: string,
   fromPath: string | undefined,
   componentBindings: ReadonlySet<string>,
-): { local: string; exported: string; aliased: boolean } | undefined {
+): ExportPart | undefined {
   const item = raw.trim();
   if (item === "" || item.startsWith("type ")) return undefined;
   const parts = item.split(/\s+as\s+/);
   const local = parts[0]?.trim() ?? "";
   const exported = (parts[1] ?? parts[0])?.trim() ?? "";
-  if (fromPath === undefined && !componentBindings.has(local)) return undefined;
   if (!/^[A-Z]/.test(exported)) return undefined;
-  return { local, exported, aliased: parts.length > 1 };
+  if (local === "default") {
+    return fromPath !== undefined ? { key: exported, exported, aliased: true } : undefined;
+  }
+  if (fromPath === undefined && !componentBindings.has(local)) return undefined;
+  return { key: local, exported, aliased: parts.length > 1 };
+}
+
+function addExportEntry(entry: ExportPart, byKey: Map<string, string>, order: string[]): void {
+  if (!byKey.has(entry.key)) {
+    order.push(entry.key);
+    byKey.set(entry.key, entry.exported);
+    return;
+  }
+  if (entry.aliased) byKey.set(entry.key, entry.exported);
+}
+
+function promoteRootPart(parts: string[], preferredRoot: string): string[] {
+  const rootIndex = parts.findIndex(
+    (name) => name === preferredRoot || name === `${preferredRoot}Root` || name === "Root",
+  );
+  if (rootIndex > 0) {
+    const [rootName] = parts.splice(rootIndex, 1);
+    if (rootName) parts.unshift(rootName);
+  }
+  return parts;
 }
 
 function indexPartNames(source: string, preferredRoot: string): string[] {
   const componentBindings = componentImportsOf(source);
-  const byLocal = new Map<string, string>();
+  const byKey = new Map<string, string>();
   const order: string[] = [];
-  collectDefaultReexports(source, byLocal, order);
 
   for (const match of source.matchAll(/export\s*\{([^}]*)\}(?:\s*from\s*["']([^"']+)["'])?/g)) {
     const fromPath = match[2];
     if (fromPath !== undefined && !/\.(?:svelte|astro)$/.test(fromPath)) continue;
     for (const raw of (match[1] ?? "").split(",")) {
       const entry = parseExportItem(raw, fromPath, componentBindings);
-      if (!entry) continue;
-      if (!byLocal.has(entry.local)) order.push(entry.local);
-      if (!byLocal.has(entry.local) || entry.aliased) byLocal.set(entry.local, entry.exported);
+      if (entry) addExportEntry(entry, byKey, order);
     }
   }
-  const result = order.map((local) => byLocal.get(local) ?? local);
-  const rootIndex = result.findIndex(
-    (name) => name === preferredRoot || name === `${preferredRoot}Root` || name === "Root",
+  return promoteRootPart(
+    order.map((key) => byKey.get(key) ?? key),
+    preferredRoot,
   );
-  if (rootIndex > 0) {
-    const [rootName] = result.splice(rootIndex, 1);
-    if (rootName) result.unshift(rootName);
-  }
-  return result;
 }
 
 function addDestructuredProp(part: string, aliases: Map<string, string>, localProps: Set<string>): void {
@@ -382,8 +406,123 @@ function propsFor(moduleExports: ModuleExports): PropsTable {
   return sortedKeys(table);
 }
 
-const EXAMPLE_MAX_CHARS = 220;
-const EXAMPLE_MAX_LINES = 5;
+const EXAMPLE_MAX_CHARS = 420;
+const EXAMPLE_MAX_LINES = 6;
+const EXAMPLE_TAG_ALIASES: Readonly<Record<string, string>> = {
+  InputOtp: "InputOTP",
+  NavigationMenu: "NavigationMenuRoot",
+  ResizablePanelGroup: "ResizablePaneGroup",
+  UiMarker: "Marker",
+  Sonner: "Toaster",
+  UiCommand: "Command",
+  ProductVisuals: "TrendChart",
+};
+const EXAMPLE_FALLBACK_DIRS = [
+  { dir: join(root, "boilerplates/svelte-app/src/routes"), kind: "svelte" as const },
+  { dir: join(root, "boilerplates/svelte-app/src/lib"), kind: "svelte" as const },
+  { dir: join(root, "boilerplates/astro-app/src/pages"), kind: "astro" as const },
+];
+
+type RosterPiece = (typeof PIECES)[number];
+type TagScanState = { quote: '"' | "'" | undefined; braceDepth: number };
+
+const pieceNameSet = new Set(PIECES.map((piece) => piece.name));
+const collidingTags = new Set(Object.values(EXAMPLE_TAG_ALIASES).filter((tag) => pieceNameSet.has(tag)));
+
+const escapeRegex = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function walkFiles(dir: string, ext: string): string[] {
+  if (!existsSync(dir)) return [];
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkFiles(full, ext));
+    else if (entry.name.endsWith(ext)) out.push(full);
+  }
+  return out.sort();
+}
+
+function fallbackExamples(): { svelte: string[]; astro: string[] } {
+  const readKind = (kind: "svelte" | "astro"): string[] =>
+    EXAMPLE_FALLBACK_DIRS.filter((entry) => entry.kind === kind).flatMap((entry) =>
+      walkFiles(entry.dir, `.${kind}`).map((file) => readFileSync(file, "utf8")),
+    );
+  return { svelte: readKind("svelte"), astro: readKind("astro") };
+}
+
+function importPathForTag(source: string, tag: string): string | undefined {
+  const defaultImport = new RegExp(`import\\s+${escapeRegex(tag)}\\s+from\\s+["']([^"']+)["']`).exec(source);
+  if (defaultImport?.[1]) return defaultImport[1];
+  for (const match of source.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g)) {
+    const names = (match[1] ?? "").split(",").map((item) =>
+      item
+        .trim()
+        .split(/\s+as\s+/)
+        .pop()
+        ?.trim(),
+    );
+    if (names.includes(tag)) return match[2];
+  }
+  return undefined;
+}
+
+function expectedModule(piece: RosterPiece, kind: "svelte" | "astro"): string | undefined {
+  if (kind === "svelte") {
+    if (!isReal(piece.svelteFile)) return undefined;
+    return UI_SUBPATH.exec(piece.svelteFile)?.[1] ?? piece.svelteFile;
+  }
+  return resolvedAstroFile(piece);
+}
+
+function matchesPieceImport(source: string, piece: RosterPiece, tag: string, kind: "svelte" | "astro"): boolean {
+  if (!collidingTags.has(tag)) return true;
+  const expected = expectedModule(piece, kind);
+  if (!expected) return false;
+  const imported = importPathForTag(source, tag);
+  if (!imported) return false;
+  return new RegExp(`(?:^|/)${escapeRegex(expected)}(?:$|/)`).test(imported);
+}
+
+function pageSlugsByPiece(): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const page of docsPages()) {
+    for (const piece of page.pieces) map.set(piece.name, page.slug);
+  }
+  return map;
+}
+
+function candidateKeys(piece: RosterPiece, keys: readonly string[], slugs: ReadonlyMap<string, string>): string[] {
+  const slug = slugs.get(piece.name);
+  const alias = EXAMPLE_TAG_ALIASES[piece.name];
+  const collides = collidingTags.has(piece.name) || (alias !== undefined && collidingTags.has(alias));
+  if (!slug) return [...keys];
+  const pool = collides ? keys.filter((key) => key.startsWith(`${slug}/`)) : [...keys];
+  const preferred = `${slug}/${kebab(piece.name)}`;
+  return pool.sort((a, b) => (a === preferred ? -1 : b === preferred ? 1 : a.localeCompare(b)));
+}
+
+function findFallbackExample(
+  piece: RosterPiece,
+  fallbacks: { svelte: string[]; astro: string[] },
+  current: { svelte?: string; astro?: string } | undefined,
+): { svelte?: string; astro?: string } | undefined {
+  let svelte = current?.svelte;
+  let astro = current?.astro;
+  if (!svelte) {
+    for (const source of fallbacks.svelte) {
+      svelte = extractForPiece(piece, source, "svelte");
+      if (svelte) break;
+    }
+  }
+  if (!astro) {
+    for (const source of fallbacks.astro) {
+      astro = extractForPiece(piece, source, "astro");
+      if (astro) break;
+    }
+  }
+  if (!svelte && !astro) return undefined;
+  return { ...(svelte ? { svelte } : {}), ...(astro ? { astro } : {}) };
+}
 
 function stripDemoBoilerplate(source: string): string {
   const withoutScript = source
@@ -393,31 +532,80 @@ function stripDemoBoilerplate(source: string): string {
   return withoutScript;
 }
 
+const fitsExample = (snippet: string): boolean =>
+  snippet.length <= EXAMPLE_MAX_CHARS && snippet.split("\n").length <= EXAMPLE_MAX_LINES;
+
+function stepTagState(state: TagScanState, ch: string | undefined): "end" | "skip" | "continue" {
+  if (state.quote) {
+    if (ch === state.quote) state.quote = undefined;
+    return ch === "\\" && state.braceDepth > 0 ? "skip" : "continue";
+  }
+  if (ch === "{") state.braceDepth += 1;
+  else if (ch === "}" && state.braceDepth > 0) state.braceDepth -= 1;
+  else if (state.braceDepth === 0 && (ch === '"' || ch === "'")) state.quote = ch;
+  else if (state.braceDepth === 0 && ch === ">") return "end";
+  return "continue";
+}
+
+function findOpenTagEnd(source: string): { index: number; selfClosing: boolean } | undefined {
+  const state: TagScanState = { quote: undefined, braceDepth: 0 };
+  for (let i = 0; i < source.length; i += 1) {
+    const action = stepTagState(state, source[i]);
+    if (action === "skip") i += 1;
+    else if (action === "end") return { index: i, selfClosing: source[i - 1] === "/" };
+  }
+  return undefined;
+}
+
+function pairedUsagePreview(openTag: string, closeTag: string): string | undefined {
+  const spaced = `${openTag}\n  ...\n${closeTag}`;
+  if (fitsExample(spaced)) return spaced;
+  const inline = `${openTag}...${closeTag}`;
+  return fitsExample(inline) ? inline : undefined;
+}
+
+function extractPairedUsage(rest: string, openEndIndex: number, openTag: string, name: string): string | undefined {
+  const closeTag = `</${name}>`;
+  const closeIndex = rest.indexOf(closeTag, openEndIndex + 1);
+  if (closeIndex === -1) return undefined;
+  const full = rest.slice(0, closeIndex + closeTag.length).trim();
+  if (fitsExample(full)) return full;
+  return pairedUsagePreview(openTag, closeTag);
+}
+
+function extractBoundedUsage(rest: string, name: string): string | undefined {
+  const openEnd = findOpenTagEnd(rest);
+  if (!openEnd) return undefined;
+  const openTag = rest.slice(0, openEnd.index + 1).trim();
+  if (openEnd.selfClosing) return fitsExample(openTag) ? openTag : undefined;
+  return extractPairedUsage(rest, openEnd.index, openTag, name);
+}
+
 function extractCompactUsage(source: string, name: string): string | undefined {
   const body = stripDemoBoilerplate(source);
   if (body === "") return undefined;
-  const tagStart = new RegExp(`<${name}\\b`);
-  const match = tagStart.exec(body);
+  const match = new RegExp(`<${name}\\b`).exec(body);
   if (!match) return undefined;
   const rest = body.slice(match.index);
-  const selfClose = rest.indexOf("/>");
-  const lines = rest.split("\n");
-  if (selfClose !== -1 && selfClose <= EXAMPLE_MAX_CHARS) {
-    const snippet = rest.slice(0, selfClose + 2).trim();
-    if (snippet.split("\n").length <= EXAMPLE_MAX_LINES) return snippet;
-  }
-  const closeTag = `</${name}>`;
-  const closeIndex = rest.indexOf(closeTag);
-  if (closeIndex !== -1 && closeIndex + closeTag.length <= EXAMPLE_MAX_CHARS) {
-    const snippet = rest.slice(0, closeIndex + closeTag.length).trim();
-    if (snippet.split("\n").length <= EXAMPLE_MAX_LINES) return snippet;
-  }
-  const preview = lines.slice(0, 3).join("\n").trim();
+  const matched = extractBoundedUsage(rest, name);
+  if (matched) return matched;
+  const preview = rest.split("\n").slice(0, 3).join("\n").trim();
   return preview.length <= EXAMPLE_MAX_CHARS ? preview : undefined;
 }
 
+function extractForPiece(piece: RosterPiece, source: string, kind: "svelte" | "astro"): string | undefined {
+  const alias = EXAMPLE_TAG_ALIASES[piece.name];
+  const tags = alias ? [piece.name, alias] : [piece.name];
+  for (const tag of tags) {
+    if (!matchesPieceImport(source, piece, tag, kind)) continue;
+    const extracted = extractCompactUsage(source, tag);
+    if (extracted) return extracted;
+  }
+  return undefined;
+}
+
 function findPieceExample(
-  name: string,
+  piece: RosterPiece,
   snippets: Snippets,
   keys: readonly string[],
 ): { svelte?: string; astro?: string } | undefined {
@@ -426,8 +614,8 @@ function findPieceExample(
   for (const key of keys) {
     const snippet = snippets[key];
     if (!snippet) continue;
-    if (!svelte && snippet.svelte) svelte = extractCompactUsage(snippet.svelte, name);
-    if (!astro && snippet.astro) astro = extractCompactUsage(snippet.astro, name);
+    if (!svelte && snippet.svelte) svelte = extractForPiece(piece, snippet.svelte, "svelte");
+    if (!astro && snippet.astro) astro = extractForPiece(piece, snippet.astro, "astro");
     if (svelte && astro) break;
   }
   if (!svelte && !astro) return undefined;
@@ -437,9 +625,12 @@ function findPieceExample(
 function examplesFor(snippets: Snippets): Record<string, { svelte?: string; astro?: string }> {
   const out: Record<string, { svelte?: string; astro?: string }> = {};
   const keys = Object.keys(snippets).sort();
+  const slugs = pageSlugsByPiece();
+  const fallbacks = fallbackExamples();
   for (const piece of PIECES) {
     if (piece.role === "internal" || piece.role === "deprecated") continue;
-    const example = findPieceExample(piece.name, snippets, keys);
+    const demo = findPieceExample(piece, snippets, candidateKeys(piece, keys, slugs));
+    const example = demo?.svelte && demo.astro ? demo : findFallbackExample(piece, fallbacks, demo);
     if (example) out[piece.name] = example;
   }
   return sortedKeys(out);
@@ -601,19 +792,28 @@ const blockRegistryOutputs = (registry: ReturnType<typeof registryData>): { path
   ];
 };
 
+const sitePropsFor = (props: PropsTable): PropsTable => {
+  const used = new Set(docsPages().flatMap((page) => page.props));
+  return Object.fromEntries(Object.entries(props).filter(([name]) => used.has(name)));
+};
+
 const outputs = (): { path: string; text: string }[] => {
   const moduleExports = createModuleExports(CORE_PROPS_FILE);
   const props = propsFor(moduleExports);
   const composes = composesFor();
   const snippets = snippetsFor();
   const baseKit = kitExports(moduleExports);
-  const types = sortedKeys(referencedTypes(props, baseKit.componentProps ?? {}, moduleExports));
+  const componentFiles = PIECES.filter(
+    (piece) => piece.role !== "internal" && piece.role !== "deprecated" && isReal(piece.svelteFile),
+  ).map((piece) => join(svelteRoot, piece.svelteFile ?? ""));
+  const localTypeDefs = collectLocalTypeDefs(componentFiles);
+  const types = sortedKeys(referencedTypes(props, baseKit.componentProps ?? {}, moduleExports, localTypeDefs));
   const examples = examplesFor(snippets);
   const kit: KitExports = { ...baseKit, types, examples };
   const registry = registryData(composes, props, snippets, kit);
   const cliRegistry = splitCliRegistry(cliRegistryData(composes, props, snippets, kit, registry));
   return [
-    { path: propsPath, text: JSON.stringify(props, null, 2) + "\n" },
+    { path: propsPath, text: JSON.stringify(sitePropsFor(props), null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },
     { path: cliRegistryIndexPath, text: JSON.stringify(cliRegistry.index) + "\n" },
     { path: cliRegistryDetailsPath, text: JSON.stringify(cliRegistry.details) + "\n" },

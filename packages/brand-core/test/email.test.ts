@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { emailButton, emailStyles, emailTokens, escapeHtml, renderEmailShell, safeHref } from "../src/email";
 import { light } from "../src/tokens";
 

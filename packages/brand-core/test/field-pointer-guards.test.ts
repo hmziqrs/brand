@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { dotAt, mountDotField } from "../src/motion/dot-field";
 import { heatLevel, mountHeatField } from "../src/motion/heat-field";
 
@@ -63,36 +64,36 @@ describe("field mounts on zero-size and normal-size hosts", () => {
     listeners = [];
     frames = new Map();
     nextFrame = 0;
-    vi.stubGlobal("window", {
+    stubGlobal("window", {
       devicePixelRatio: 1,
       addEventListener: (type: string, fn: Listener) => type === "pointermove" && listeners.push(fn),
       removeEventListener() {},
     });
-    vi.stubGlobal("document", Object.assign(new EventTarget(), { hidden: false, documentElement: {} }));
-    vi.stubGlobal("matchMedia", () => ({ matches: false }));
-    vi.stubGlobal("getComputedStyle", () => ({ color: "rgb(0, 0, 0)", getPropertyValue: () => "" }));
-    vi.stubGlobal("performance", { now: () => 0 });
-    vi.stubGlobal("requestAnimationFrame", (run: (now: number) => void) => {
+    stubGlobal("document", Object.assign(new EventTarget(), { hidden: false, documentElement: {} }));
+    stubGlobal("matchMedia", () => ({ matches: false }));
+    stubGlobal("getComputedStyle", () => ({ color: "rgb(0, 0, 0)", getPropertyValue: () => "" }));
+    stubGlobal("performance", { now: () => 0 });
+    stubGlobal("requestAnimationFrame", (run: (now: number) => void) => {
       nextFrame++;
       frames.set(nextFrame, run);
       return nextFrame;
     });
-    vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
-    vi.stubGlobal(
+    stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
+    stubGlobal(
       "ResizeObserver",
       class {
         observe() {}
         disconnect() {}
       },
     );
-    vi.stubGlobal(
+    stubGlobal(
       "IntersectionObserver",
       class {
         observe() {}
         disconnect() {}
       },
     );
-    vi.stubGlobal(
+    stubGlobal(
       "MutationObserver",
       class {
         observe() {}
@@ -100,7 +101,7 @@ describe("field mounts on zero-size and normal-size hosts", () => {
       },
     );
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => unstubAllGlobals());
 
   it("draws only finite dots on a zero-size host, even with the pointer over it", () => {
     const host = { getBoundingClientRect: () => box(0, 0) } as unknown as HTMLElement;

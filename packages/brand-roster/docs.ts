@@ -77,6 +77,7 @@ export type PropsRow = { name: string; type: string; optional: boolean; default?
 export type PropsTable = Record<string, PropsRow[]>;
 export type CliPieceDetail = {
   props?: readonly string[];
+  propsType?: string;
   parts?: KitParts;
   slots?: KitSlots;
   note?: string;
@@ -107,7 +108,7 @@ export type CliRegistryCompactFamily = {
   family: string;
   primitive: string;
   docs: string | null;
-  drivers?: Readonly<Record<string, Driver>>;
+  drivers?: Readonly<Record<string, Omit<Driver, "aria">>>;
   recipes?: readonly Recipe[];
   replaces?: readonly string[];
   replacedBy?: Partial<Record<string, string>>;
@@ -122,7 +123,6 @@ export type CliRegistryCompactPiece = {
   s?: string;
   a?: string;
   composes?: string[];
-  replacedBy?: string;
 };
 export type CliRegistryIndexData = {
   version: string;
@@ -821,7 +821,7 @@ export function docsPage(slug: string): DocsPage | undefined {
   return PAGE_LIST.find((page) => page.slug === slug);
 }
 
-export function pieceAnchor(name: string): string | undefined {
+function pieceAnchor(name: string): string | undefined {
   const piece = byName.get(name);
   if (piece?.docs) return piece.docs;
   if (TOOLS.includes(name)) return undefined;
@@ -911,7 +911,7 @@ function importLineFor(piece: Piece, kit: KitExports): string | undefined {
 
 export const NO_KIT_FILE_IMPORT = "Import: not yet (no kit file)";
 
-export function importLineForPage(page: DocsPage, kit: KitExports): string | undefined {
+function importLineForPage(page: DocsPage, kit: KitExports): string | undefined {
   const primary = page.family ? byName.get(page.family.primitive) : page.pieces[0];
   if (primary === undefined) return undefined;
   return importLineFor(primary, kit) ?? NO_KIT_FILE_IMPORT;
@@ -947,8 +947,8 @@ function agentsMarkdown(): string {
   const checks = AGENT_CHECKS.map((check) => `- \`${check.name}\`: ${check.stops} ${check.where}`).join("\n");
   return [
     "## llms.txt\n\n/llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs page is also served at its path with .md added, such as /docs/components/rail.md.",
-    "## llms-full.txt\n\n/llms-full.txt joins the Markdown of every docs page in one file, up to 480,000 characters.",
-    "## registry.json\n\n/registry.json holds the same data as JSON: each piece with its family, job, docs link and import lines, plus the families, drivers and anti-patterns.",
+    "## llms-full.txt\n\n/llms-full.txt joins the Markdown of every docs page in one file (up to 480,000 characters), replacing verbatim `## Snippets` blocks with links to each page's `.md` file.",
+    "## registry.json\n\n/registry.json holds the families, pieces, jobs, anti-patterns, and compact page metadata (`slug`, `title`, `href`, `importLine`) without embedded page Markdown.",
     `## Command line\n\nRun these before you write UI. They read the registry bundled with @hmziqrs/brand-check, so they need no network. Each command takes --json.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
     `## Guardrails\n\n${checks}`,
   ].join("\n\n");
@@ -1185,16 +1185,30 @@ function piecePropLines(piece: Piece, props: PropsTable, kit: KitExports): strin
   return rawProps && rawProps.length > 0 ? rawProps.map(formatPropRow) : undefined;
 }
 
+function isPrimaryOnPage(piece: Piece, kit: KitExports): boolean {
+  const page = PAGE_OF.get(piece.name);
+  if (!page) return false;
+  if (page.slug.toLowerCase() === piece.name.toLowerCase()) return true;
+  const family = familyFor(page.href);
+  if (family) return family.primitive === piece.name;
+  if (page.pieces[0] !== piece.name) return false;
+  const imports = kitImportsFor(piece, kit);
+  return imports.svelte !== null || imports.astro !== null;
+}
+
 function buildPieceDetail(piece: Piece, props: PropsTable, kit: KitExports): CliPieceDetail | undefined {
+  const primary = isPrimaryOnPage(piece, kit);
+  const pieceProps = piecePropLines(piece, props, kit);
   const candidates: [string, unknown][] = [
-    ["props", piecePropLines(piece, props, kit)],
+    ["props", pieceProps],
+    ["propsType", pieceProps ? piece.props : undefined],
     ["parts", kit.parts?.[piece.name]],
     ["slots", kit.slots?.[piece.name]],
-    ["note", cleanSharedJobReason(piece.sharedJobReason)],
+    ["note", primary ? undefined : cleanSharedJobReason(piece.sharedJobReason)],
     ["example", kit.examples?.[piece.name]],
   ];
   const entries = candidates.filter((pair) => pair[1] !== undefined);
-  return entries.length > 0 ? (Object.fromEntries(entries) as CliPieceDetail) : undefined;
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 }
 
 function cliPieceDetails(props: PropsTable, kit: KitExports): Record<string, CliPieceDetail> {
@@ -1244,6 +1258,18 @@ export function cliRegistryData(
   };
 }
 
+const DYNAMIC_CLI_SECTIONS = new Set(["parts", "slots", "props", "component props", "recipes", "replaces"]);
+
+function stripRenderedPageSections(md: string): string {
+  const blocks = md.trimEnd().split(/\n{2,}(?=## )/);
+  const kept = blocks.filter((block) => {
+    const match = /^##\s+([^:\n]+)/.exec(block);
+    if (!match) return true;
+    return !DYNAMIC_CLI_SECTIONS.has(match[1]?.trim().toLowerCase() ?? "");
+  });
+  return `${kept.join("\n\n")}\n`;
+}
+
 export function splitCliRegistry(cli: CliRegistryData): {
   index: CliRegistryIndexData;
   details: CliRegistryDetailsData;
@@ -1252,7 +1278,16 @@ export function splitCliRegistry(cli: CliRegistryData): {
     family: family.family,
     primitive: family.primitive,
     docs: family.docs,
-    ...(Object.keys(family.drivers).length > 0 ? { drivers: family.drivers } : {}),
+    ...(Object.keys(family.drivers).length > 0
+      ? {
+          drivers: Object.fromEntries(
+            Object.entries(family.drivers).map(([key, driver]) => [
+              key,
+              { ...(driver.slot !== undefined ? { slot: driver.slot } : {}), use: driver.use },
+            ]),
+          ),
+        }
+      : {}),
     ...(family.recipes.length > 0 ? { recipes: family.recipes } : {}),
     ...(family.replaces.length > 0 ? { replaces: family.replaces } : {}),
     ...(family.replacedBy && Object.keys(family.replacedBy).length > 0 ? { replacedBy: family.replacedBy } : {}),
@@ -1269,7 +1304,7 @@ export function splitCliRegistry(cli: CliRegistryData): {
     details: {
       ...(cli.types ? { types: cli.types } : {}),
       ...(cli.pieceDetails ? { pieceDetails: cli.pieceDetails } : {}),
-      pages: cli.pages,
+      pages: cli.pages.map((page) => ({ ...page, md: stripRenderedPageSections(page.md) })),
     },
   };
 }
@@ -1297,7 +1332,6 @@ function compactCliPiece(piece: CliRegistryPiece): CliRegistryCompactPiece {
     ...(s !== undefined ? { s } : {}),
     ...(a !== undefined ? { a } : {}),
     ...(piece.composes.length > 0 ? { composes: piece.composes } : {}),
-    ...(piece.replacedBy !== null ? { replacedBy: piece.replacedBy } : {}),
   };
 }
 

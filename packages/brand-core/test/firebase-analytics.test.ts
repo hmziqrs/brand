@@ -1,6 +1,7 @@
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
 import { Window } from "happy-dom";
 import { Script, runInNewContext } from "node:vm";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "bun:test";
 import {
   analyticsPageKey,
   firebaseAnalyticsCode,
@@ -33,7 +34,7 @@ const minimal: FirebaseAnalyticsInput = {
 };
 
 afterEach(() => {
-  vi.unstubAllGlobals();
+  unstubAllGlobals();
 });
 
 describe("firebaseAnalyticsEnabled", () => {
@@ -416,8 +417,8 @@ describe("logAnalyticsEvent", () => {
   function stubBridge() {
     const win = new EventTarget() as EventTarget & { __brandAnalytics?: BrandAnalyticsBridge };
     const doc = new EventTarget();
-    vi.stubGlobal("window", win);
-    vi.stubGlobal("document", doc);
+    stubGlobal("window", win);
+    stubGlobal("document", doc);
     return { win, doc };
   }
 
@@ -479,7 +480,7 @@ describe("logAnalyticsEvent", () => {
 
   it("still queues when dispatching the bridge event throws", () => {
     const { win } = stubBridge();
-    vi.stubGlobal("document", {
+    stubGlobal("document", {
       dispatchEvent() {
         throw new Error("dispatch failed");
       },
@@ -600,8 +601,8 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
       callback();
       return 1;
     };
-    vi.stubGlobal("window", win);
-    vi.stubGlobal("document", doc);
+    stubGlobal("window", win);
+    stubGlobal("document", doc);
     initFirebaseAnalytics(config);
     await new Promise((resolve) => setTimeout(resolve, 30));
     const bridge = fakeWindow.__brandAnalytics;
@@ -682,8 +683,8 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
       callback();
       return 1;
     };
-    vi.stubGlobal("window", win);
-    vi.stubGlobal("document", doc);
+    stubGlobal("window", win);
+    stubGlobal("document", doc);
     initFirebaseAnalytics(config);
     await new Promise((resolve) => setTimeout(resolve, 30));
     const bridge = fakeWindow.__brandAnalytics;

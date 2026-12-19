@@ -323,6 +323,8 @@ describe("show", () => {
     expect(svelte.status).toBe(0);
     const svelteImport = svelte.stdout.split("\n").find((line) => line.startsWith("Import:"));
     expect(svelteImport).toBe('Import: svelte `import Rail from "@hmziqrs/brand-svelte/components/rail.svelte"`');
+    expect(svelte.stdout).toContain("- RailItem: after, row");
+    expect(svelte.stdout).not.toContain("(svelte: row)");
 
     const astroJson = run(["show", "Rail", "--framework", "astro", "--json"]);
     expect(astroJson.status).toBe(0);
@@ -343,7 +345,7 @@ describe("show", () => {
     expect(bogus.stderr).toContain('Invalid --framework "solid"');
     expect(bogus.stderr).toContain("Usage: hmziq-brand show");
 
-    const inputSvelte = run(["show", "Input", "--framework", "svelte"]);
+    const inputSvelte = run(["show", "Input", "--full", "--framework", "svelte"]);
     expect(inputSvelte.status).toBe(0);
     expect(inputSvelte.stdout).toContain("InputGroup (svelte):");
     expect(inputSvelte.stdout).not.toContain("(astro):");
@@ -425,23 +427,119 @@ describe("show", () => {
       expect(matches[0]?.name).toBe(expected);
     }
   });
+
+  test("scopes shared-page props, slots, and types without empty headings and keeps Parts in --props", () => {
+    const card = run(["show", "Card", "--props", "--framework", "svelte"]);
+    expect(card.status).toBe(0);
+    expect(card.stdout).toContain("## Parts");
+    expect(card.stdout).toContain("CardHeader");
+    expect(card.stdout).toContain("## Component props");
+    expect(card.stdout).toContain("- Card:");
+    expect(card.stdout).not.toContain("## Slots");
+    expect(card.stdout).not.toContain("## Props");
+    expect(card.stdout).not.toContain("OutlineCard");
+    expect(card.stdout).not.toContain("SurfaceTile");
+    expect(card.stdout).not.toContain("CatalogItem");
+
+    const emptyState = run(["show", "EmptyState", "--props", "--framework", "svelte"]);
+    expect(emptyState.status).toBe(0);
+    expect(emptyState.stdout).toContain("- EmptyStateProps:");
+    expect(emptyState.stdout).not.toContain("## Component props");
+    expect(emptyState.stdout).not.toContain("NoResults");
+    expect(emptyState.stdout).not.toContain("ErrorState");
+    expect(emptyState.stdout).not.toContain("DataState");
+    expect(emptyState.stdout).not.toContain("- Empty:");
+
+    const chart = run(["show", "Chart", "--props", "--framework", "svelte"]);
+    expect(chart.status).toBe(0);
+    expect(chart.stdout).not.toContain("## Props");
+    expect(chart.stdout).not.toContain("TrendChart");
+    expect(chart.stdout).not.toContain("TrendChartPoint");
+
+    const listRow = run(["show", "ListRow", "--props", "--framework", "svelte"]);
+    expect(listRow.status).toBe(0);
+    expect(listRow.stdout).toContain("- ListRowProps:");
+    expect(listRow.stdout).not.toContain("## Component props");
+    expect(listRow.stdout).not.toContain("- Item:");
+    expect(listRow.stdout).not.toContain("RowActionItem");
+    expect(listRow.stdout).not.toContain("- Icon:");
+    expect(listRow.stdout).not.toContain("## Types");
+
+    const readingShell = run(["show", "ReadingShell", "--props", "--framework", "svelte"]);
+    expect(readingShell.status).toBe(0);
+    expect(readingShell.stdout).toContain("- ReadingShellProps:");
+    expect(readingShell.stdout).not.toContain("## Component props");
+    expect(readingShell.stdout).not.toContain("- AppPage:");
+    expect(readingShell.stdout).not.toContain("- StatGrid:");
+    expect(readingShell.stdout).not.toContain("- ScrollArea:");
+    expect(readingShell.stdout).not.toContain("- ResizablePanelGroup:");
+
+    const rail = run(["show", "Rail", "--props", "--framework", "svelte"]);
+    expect(rail.status).toBe(0);
+    expect(rail.stdout).toContain("- RailProps:");
+    expect(rail.stdout).toContain("- RailGroupProps:");
+    expect(rail.stdout).toContain("- RailItemProps:");
+
+    const copyRow = run(["show", "CopyRow", "--props", "--framework", "svelte"]);
+    expect(copyRow.status).toBe(0);
+    expect(copyRow.stdout).toContain("- CopyRowProps:");
+    expect(copyRow.stdout).toContain("- CopyButtonProps:");
+    expect(copyRow.stdout).toContain("- CommandProps:");
+
+    const bubble = run(["show", "Bubble", "--props", "--framework", "svelte"]);
+    expect(bubble.status).toBe(0);
+    expect(bubble.stdout).toContain("- Bubble (svelte):");
+    expect(bubble.stdout).not.toContain("- Message (svelte):");
+    expect(bubble.stdout).not.toContain("- Questionnaire (svelte):");
+
+    const dialog = run(["show", "Dialog", "--props", "--framework", "svelte"]);
+    expect(dialog.status).toBe(0);
+    expect(dialog.stdout).toContain("- Dialog (svelte):");
+    expect(dialog.stdout).not.toContain("- AlertDialog (svelte):");
+    expect(dialog.stdout).not.toContain("- Sheet (svelte):");
+    expect(dialog.stdout).not.toContain("- Drawer (svelte):");
+  });
+
+  test("reports Svelte only and omits Svelte props for svelte-only pieces viewed with --framework astro", () => {
+    const result = run(["show", "ResizablePanelGroup", "--props", "--framework", "astro"]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("Import: Svelte only");
+    expect(result.stdout).not.toContain("## Props");
+    expect(result.stdout).not.toContain("direction:");
+    expect(result.stdout).not.toContain("onLayoutChange");
+
+    const dialogAstro = run(["show", "Dialog", "--props", "--framework", "astro"]);
+    expect(dialogAstro.status).toBe(0);
+    expect(dialogAstro.stdout).toContain("Import: Svelte only");
+    expect(dialogAstro.stdout).not.toContain("## Props");
+    expect(dialogAstro.stdout).not.toContain("## Parts");
+  });
+
+  test("closestNames excludes internal pieces from show and find suggestions", () => {
+    const showMiss = run(["show", "SiteLayou"]);
+    expect(showMiss.status).toBe(1);
+    expect(showMiss.stderr).toContain("Closest:");
+    expect(showMiss.stderr).not.toContain("SiteLayout");
+
+    const findMiss = run(["find", "CarbonTweake"]);
+    expect(findMiss.status).toBe(1);
+    expect(findMiss.stdout).toContain("Closest:");
+    expect(findMiss.stdout).not.toContain("CarbonTweaker");
+    expect(findMiss.stdout).not.toContain("LogoTweaker");
+  });
 });
 
 describe("families", () => {
-  test("lists the rail family with its primitive, drivers and docs URL", () => {
+  test("lists families compactly by default and keeps --compact as a no-op", () => {
     const result = run(["families"]);
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain(
-      "rail  Rail  drivers: route|scrollspy|static  https://brand.hmziq.rs/docs/components/rail/",
-    );
-  });
-
-  test("--compact omits origin and empty drivers", () => {
-    const result = run(["families", "--compact"]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("rail  Rail [route|scrollspy|static]  /docs/components/rail/");
     expect(result.stdout).not.toContain("https://brand.hmziq.rs");
     expect(result.stdout).not.toContain("drivers: none");
+
+    const compact = run(["families", "--compact"]);
+    expect(compact.status).toBe(0);
+    expect(compact.stdout).toBe(result.stdout);
   });
 
   test("a positional argument is a usage error, not a crash", () => {

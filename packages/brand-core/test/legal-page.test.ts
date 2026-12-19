@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { legalIds, legalOther, type LegalDoc } from "../src/legal-page";
 
 const doc = (id: string, titles: string[]): LegalDoc => ({

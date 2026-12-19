@@ -16,8 +16,10 @@ Measures the brand's contrast pairs against @hmziqrs/brand-core system.css and a
 
 Options:
   --theme <palette.css>  the palette to measure (repeatable, overrides config theme)
-  --failures-only        print only failing pairs in text output
+  --all                  include passing and waived pairs in text output
+  --failures-only        accepted for compatibility (failures + summary is the default)
   --format text|json     output format, default text (json is minified)
+  --json                 alias for --format json
   -h, --help             show this
 
 Kit status pairs are included when @hmziqrs/brand-astro is installed.
@@ -31,7 +33,7 @@ a required palette token is missing, or the themes disagree.`;
 type Report = ContrastReport;
 type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
-type Input = { themes: readonly string[]; format: "text" | "json"; failuresOnly: boolean };
+type Input = { themes: readonly string[]; format: "text" | "json"; showAll: boolean; failuresOnly: boolean };
 
 const stop = (code: number, text: string, stream: "out" | "err" = "err"): Exit => ({
   kind: "exit",
@@ -50,7 +52,9 @@ function parseCli(argv: string[]) {
       help: { type: "boolean", short: "h", default: false },
       theme: { type: "string", multiple: true },
       "failures-only": { type: "boolean", default: false },
+      all: { type: "boolean", default: false },
       format: { type: "string", default: "text" },
+      json: { type: "boolean", default: false },
     },
   });
 }
@@ -95,25 +99,8 @@ function coreCss(file: "system.css" | "palette.css", cwd: string): string | Exit
   return css ?? stop(2, `@hmziqrs/brand-core ships no ${file}`);
 }
 
-async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> {
-  let parsed: ReturnType<typeof parseCli>;
-  try {
-    parsed = parseCli(argv);
-  } catch (error) {
-    return stop(2, `${error instanceof Error ? error.message : String(error)}\n${contrastUsage}`);
-  }
-  if (parsed.values.help) return stop(0, contrastUsage, "out");
-  if (parsed.positionals.length > 0)
-    return stop(2, `Unexpected path ${parsed.positionals.join(", ")}. Pass palettes with --theme.\n${contrastUsage}`);
-  const format = parsed.values.format;
-  if (format !== "text" && format !== "json") return stop(2, "--format must be text or json");
-  if (parsed.values.theme !== undefined && parsed.values.theme.length > 0) {
-    return {
-      themes: parsed.values.theme.map((file) => resolve(cwd, file)),
-      format,
-      failuresOnly: parsed.values["failures-only"],
-    };
-  }
+async function resolveThemes(themeArgs: readonly string[] | undefined, cwd: string): Promise<string[] | Exit> {
+  if (themeArgs !== undefined && themeArgs.length > 0) return themeArgs.map((file) => resolve(cwd, file));
   let loaded: Awaited<ReturnType<typeof findConfig>>;
   try {
     loaded = await findConfig(cwd, cwd);
@@ -126,15 +113,34 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
       : typeof loaded.config.theme === "string"
         ? [loaded.config.theme]
         : loaded.config.theme;
+  return configured.map((file) => resolve(loaded?.dir ?? cwd, file));
+}
+
+async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> {
+  let parsed: ReturnType<typeof parseCli>;
+  try {
+    parsed = parseCli(argv);
+  } catch (error) {
+    return stop(2, `${error instanceof Error ? error.message : String(error)}\n${contrastUsage}`);
+  }
+  if (parsed.values.help) return stop(0, contrastUsage, "out");
+  if (parsed.positionals.length > 0)
+    return stop(2, `Unexpected path ${parsed.positionals.join(", ")}. Pass palettes with --theme.\n${contrastUsage}`);
+  const rawFormat = parsed.values.format;
+  if (rawFormat !== "text" && rawFormat !== "json") return stop(2, "--format must be text or json");
+  const themes = await resolveThemes(parsed.values.theme, cwd);
+  if (isExit(themes)) return themes;
+  const failuresOnly = parsed.values["failures-only"];
   return {
-    themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)),
-    format,
-    failuresOnly: parsed.values["failures-only"],
+    themes,
+    format: parsed.values.json ? "json" : rawFormat,
+    showAll: parsed.values.all && !failuresOnly,
+    failuresOnly,
   };
 }
 
 function printText(input: Input, report: Report): number {
-  const results = input.failuresOnly ? report.results.filter((row) => !row.pass) : report.results;
+  const results = input.showAll ? report.results : report.results.filter((row) => !row.pass);
   for (const row of contrastRows(results)) console.log(row);
   for (const gap of report.gaps) console.error(`missing ${gap.mode}: ${gap.tokens.join(", ")}`);
   for (const problem of report.parity) console.error(`parity  ${problem}`);

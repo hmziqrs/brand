@@ -1,20 +1,18 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import CheckboxHarness from "../../../../test/checkbox-harness.svelte";
 
-const terms = () => page.getByRole("checkbox", { name: "Accept terms and conditions" });
+const terms = () => screen.getByRole("checkbox", { name: "Accept terms and conditions" });
 
 test("when the checkbox is clicked, should toggle between checked and not checked", async () => {
-  await render(CheckboxHarness);
+  render(CheckboxHarness);
 
-  await userEvent.click(terms());
-  await expect.element(terms()).toBeChecked();
+  await fireEvent.click(terms());
+  await waitFor(() => expect(terms().getAttribute("aria-checked")).toBe("true"));
 
-  await userEvent.click(terms());
-  await expect.element(terms()).not.toBeChecked();
+  await fireEvent.click(terms());
+  await waitFor(() => expect(terms().getAttribute("aria-checked")).toBe("false"));
 
-  await userEvent.click(terms());
-  await expect.element(terms()).toBeChecked();
+  await fireEvent.click(terms());
+  await waitFor(() => expect(terms().getAttribute("aria-checked")).toBe("true"));
 });
