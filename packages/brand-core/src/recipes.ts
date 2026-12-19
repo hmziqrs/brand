@@ -37,7 +37,7 @@ export const railItemDeep = "ps-8 text-sm";
 
 export const railNested = "ms-4 flex flex-col border-s";
 
-export const railGroup = "flex flex-col gap-2";
+export const railGroup = "group/rail flex flex-col gap-2";
 
 export const railGroupTitle = "flex items-center gap-2 text-xs font-medium text-muted-foreground";
 
@@ -48,7 +48,7 @@ export const railToggle =
   "group/toggle inline-flex size-6 shrink-0 items-center justify-center rounded-control text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
 
 export const railGroupToggle =
-  "group/toggle flex min-w-0 flex-1 items-center gap-2 rounded-control text-start transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
+  "group/toggle flex min-w-0 flex-1 items-center gap-2 rounded-control text-start transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[expanded=false]:group-has-[[aria-current]]/rail:text-foreground motion-reduce:transition-none";
 
 export const railAside = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12";
 

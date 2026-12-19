@@ -7,6 +7,7 @@ import {
   buildRegistries,
   isCoreOnNpm,
   packCore,
+  packTextures,
   serveRegistries,
   type PackedCore,
   type RegistryServer,
@@ -15,7 +16,7 @@ import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
-  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--no-install] [--keep-failed]';
+  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
   name: string;
@@ -48,6 +49,7 @@ const { values: flags, positionals } = (() => {
         local: { type: "boolean", default: false },
         registry: { type: "string" },
         core: { type: "string" },
+        textures: { type: "string" },
         "no-install": { type: "boolean", default: false },
         "keep-failed": { type: "boolean", default: false },
       },
@@ -103,6 +105,7 @@ if (redirectsFile) {
 
 const install = !flags["no-install"];
 const coreVersion = readJson<PkgJson>(join(root, "packages/brand-core/package.json")).version;
+const texturesVersion = readJson<PkgJson>(join(root, "packages/brand-textures/package.json")).version;
 const boilerplate = join(root, "boilerplates", `${kind}-app`);
 const assetsFolder = join(dest, kind === "astro" ? "public" : "static");
 const copyIntegration = join(root, "packages/brand-astro/integration/copy.ts");
@@ -112,10 +115,12 @@ if (install && !flags.local) await checkSources();
 
 let server: RegistryServer | undefined;
 let packed: PackedCore | undefined;
+let packedTextures: PackedCore | undefined;
 let finished = false;
 const created = !existsSync(dest);
 try {
   let coreSpec = flags.core ?? `^${coreVersion}`;
+  let texturesSpec = flags.textures ?? `^${texturesVersion}`;
   let registry = (flags.registry ?? REGISTRY_BASE).replace(/\/+$/, "");
   const serverArgs: string[] = [];
 
@@ -124,6 +129,10 @@ try {
     if (!flags.core) {
       packed = packCore();
       coreSpec = packed.spec;
+    }
+    if (!flags.textures) {
+      packedTextures = packTextures();
+      texturesSpec = packedTextures.spec;
     }
     buildRegistries();
     serverArgs.push("--without-core");
@@ -152,10 +161,13 @@ try {
   pkg.name = slug;
   delete pkg.description;
   const core = vendorCore(coreSpec);
+  const textures = vendorCore(texturesSpec);
   for (const section of [pkg.dependencies, pkg.devDependencies]) {
     if (section?.["@hmziqrs/brand-core"]) section["@hmziqrs/brand-core"] = core;
+    if (section?.["@hmziqrs/brand-textures"]) section["@hmziqrs/brand-textures"] = textures;
   }
   console.log(`   @hmziqrs/brand-core: ${core}`);
+  console.log(`   @hmziqrs/brand-textures: ${textures}`);
   pkg.trustedDependencies = ["esbuild", "sharp"];
   const { packageManager } = readJson<PkgJson>(join(root, "package.json"));
   if (packageManager) pkg.packageManager = packageManager;
@@ -211,6 +223,7 @@ try {
 } finally {
   server?.kill();
   packed?.cleanup();
+  packedTextures?.cleanup();
   if (!finished && created && existsSync(dest)) {
     if (flags["keep-failed"]) console.error(`Kept ${dest} for inspection.`);
     else {
@@ -330,7 +343,7 @@ function writeSiteModule(): void {
 function writeCopySources(kitDir: string): void {
   const file = join(kitDir, "styles/sources.css");
   if (!existsSync(join(kitDir, "styles"))) return;
-  writeFileSync(file, ['@source "../";', '@source "../../../../node_modules/@hmziqrs/brand-core/src";', ""].join("\n"));
+  writeFileSync(file, ['@source "../";', '@import "@hmziqrs/brand-core/sources.css";', ""].join("\n"));
 }
 
 function projectLocales(): { baseLocale: string; locales: string[] } {

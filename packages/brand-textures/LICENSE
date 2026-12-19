@@ -1,0 +1,110 @@
+hmziq Brand Kit License 1.0
+
+Copyright (c) 2026 hmziq. All rights reserved, except as granted below.
+
+"The Kit" is everything in this repository and in the packages built from it
+(code, styles, tokens, shaders, textures, motion, icons, templates and docs),
+except the third-party parts listed in THIRD_PARTY_NOTICES.md, which keep their
+own licenses.
+
+
+In short
+
+- Paid license: no credit needed, for personal or commercial use.
+- Commercial use: paid license only. There is no free commercial use.
+- Personal use: free with credit. No credit means a paid license.
+- Learning from it: free for everyone.
+
+
+0. Learning, free for everyone
+
+The source is public so people can learn how a brand and its kit are built.
+Anyone, including companies, may read the Kit, run it on their own machine,
+follow its docs, and build their own original brand or kit with the same
+ideas and techniques. That needs no credit and no license.
+
+What this license covers is using the Kit itself: its code, styles, tokens,
+art or other material, as is or modified, in something you publish, ship or
+hand to someone else. That is what sections 1 to 3 are about.
+
+
+1. Personal use, free with credit
+
+You may use, copy and modify the Kit for personal use, and publish what you
+build with it, as long as you follow all of these:
+
+a. Credit. Every public site, app or project built with the Kit shows a
+   visible credit that names the Kit and links to
+   https://github.com/hmziqrs/brand. For example: "Built with the hmziq brand
+   kit". Put it where a visitor can find it without effort: the site footer,
+   or an about or credits screen in an app. The Kit's credit option
+   (`credit` in the site config) does this for you; keep it on.
+
+b. Notice. Keep this license and the copyright line above in any copy of the
+   Kit's source, modified or not.
+
+c. No reselling or handing out the Kit. You may not sell, sublicense or hand
+   out the Kit itself, or a substantial part of it, as a kit, theme, template,
+   component library or design system, free or paid, modified or not. Forking
+   this repository on GitHub is fine; the fork stays under this license.
+
+"Personal use" means use by one person, for themselves, with no money
+involved: a personal site, blog, portfolio, hobby or learning project, or a
+side project that earns nothing.
+
+
+2. Commercial use, paid only
+
+Any use that is not personal use needs a paid license from hmziq. Giving
+credit does not make commercial use free. That includes use:
+
+- by or for a company, studio, agency or other organization;
+- in work for a client or employer, paid or not;
+- in a product, service, site or app that is sold, earns money (sales,
+  subscriptions, ads, sponsorships, donations, paid services) or promotes a
+  business;
+- in anything you build to sell or hand over to someone else.
+
+If you are unsure whether your use is personal, treat it as commercial and
+ask.
+
+
+3. Personal use without credit, paid only
+
+If you want to use the Kit for personal use without the credit in 1a, you need
+a paid license.
+
+
+Paid licenses
+
+A paid license comes from hmziq and is shown by the purchase receipt, which
+names the licensee, the license ID and what it covers. Any paid license,
+personal or commercial, removes the credit in 1a: you may show it, but you do
+not have to. Everything else in this license (notice, no reselling the Kit,
+names and marks) still applies unless the paid license says otherwise. Get one
+through https://hmziq.rs.
+
+
+Names and marks
+
+This license does not cover the name "hmziq", its logos, wordmarks, symbols or
+the marks of hmziq's own sites, beyond naming the Kit in the credit. Replace
+them with your own identity, and do not present your work as made or endorsed
+by hmziq.
+
+
+Ending
+
+If you break these terms, your rights under this license end. They come back
+if you fix the problem within 30 days of being told about it, the first time
+it happens.
+
+
+No warranty
+
+THE KIT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR OR
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE KIT OR THE USE OR OTHER DEALINGS IN THE KIT.

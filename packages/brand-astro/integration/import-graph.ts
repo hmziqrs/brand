@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { coreRoot, coreSrc, kitRoot, kitSrc, readJson, sitePackage } from "./paths.ts";
+import { coreDist, coreRoot, coreSources, coreSrc, kitRoot, kitSrc, readJson, sitePackage } from "./paths.ts";
 import type { ExportTarget } from "./types.ts";
 
 const inFolder = (file: string, folder: string) => file === folder || file.startsWith(folder + sep);
@@ -230,8 +230,10 @@ export function coreFile(sub: string): string | null {
   if (!target) return null;
   const path = typeof target === "string" ? target : (target.default ?? target.import);
   if (typeof path !== "string") return null;
-  if (path.startsWith("./dist/"))
-    return resolveFile(join(coreRoot, path.replace(/^\.\/dist\//, "src/").replace(/\.js$/, "")));
+  if (path.startsWith("./dist/")) {
+    const srcFile = resolveFile(join(coreRoot, path.replace(/^\.\/dist\//, "src/").replace(/\.js$/, "")));
+    return srcFile ?? resolveFile(join(coreRoot, path));
+  }
   return resolveFile(join(coreRoot, path));
 }
 
@@ -406,6 +408,18 @@ function drainQueue(
   }
 }
 
+function addCoreClassModules(add: (target: string) => void) {
+  for (const name of CORE_CLASS_MODULES) {
+    const file = join(coreSources, coreSources === coreSrc ? name : name.replace(/\.ts$/, ".js"));
+    if (existsSync(file)) add(file);
+  }
+  walk(join(coreSources, "markdown"), add);
+  if (coreSources !== coreDist || !existsSync(coreDist)) return;
+  for (const entry of readdirSync(coreDist)) {
+    if (/^chunk-.*\.js$/.test(entry)) add(join(coreDist, entry));
+  }
+}
+
 export function brandGraph({
   root,
   srcDir,
@@ -433,11 +447,7 @@ export function brandGraph({
     siteFiles++;
     addImports(file, brandTarget, aliases, add, { siteOnly: true });
   });
-  for (const name of CORE_CLASS_MODULES) {
-    const file = join(coreSrc, name);
-    if (existsSync(file)) add(file);
-  }
-  walk(join(coreSrc, "markdown"), add);
+  addCoreClassModules(add);
   const extraSet = new Set(extra.map((file) => resolve(root, file)));
   const extraTracked = new Set(extraSet);
   for (const file of extraSet) add(file);

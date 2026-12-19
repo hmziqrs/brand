@@ -8,7 +8,8 @@ type Manifest = { outputs: Output[]; presetIds: string[]; generatedFiles: { path
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const core = join(root, "packages/brand-core");
-const manifestPath = join(core, "shader-posters-manifest.json");
+const textures = join(root, "packages/brand-textures");
+const manifestPath = join(textures, "shader-posters-manifest.json");
 const manifest: Manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const check = process.argv.includes("--check");
 
@@ -20,7 +21,7 @@ const pascal = (id: string): string =>
 
 const sha256 = (text: string): string => createHash("sha256").update(text).digest("hex");
 const hashOf = (file: string): string => {
-  const entry = manifest.generatedFiles.find((f) => f.path === `packages/brand-core/shader-textures/${file}`);
+  const entry = manifest.generatedFiles.find((f) => f.path === `packages/brand-textures/shader-textures/${file}`);
   if (!entry) throw new Error(`shader-posters-manifest.json has no generated file for ${file}`);
   return entry.sha256.slice(0, 10);
 };
@@ -72,16 +73,16 @@ function lazy(): string {
 const types =
   "export declare const shaderPosters: Record<string, { src: string; srcset: string; width: number; height: number }>\n";
 
-const files: Record<string, string> = {
-  "shader-posters.js": eager(),
-  "shader-posters.d.ts": types,
-  "shader-posters-lazy.js": lazy(),
-  "shader-posters-lazy.d.ts": types,
+const files: Record<string, { dir: string; text: string }> = {
+  "shader-posters.js": { dir: textures, text: eager() },
+  "shader-posters.d.ts": { dir: textures, text: types },
+  "shader-posters-lazy.js": { dir: core, text: lazy() },
+  "shader-posters-lazy.d.ts": { dir: core, text: types },
 };
 
 const stale: string[] = [];
-for (const [name, text] of Object.entries(files)) {
-  const path = join(core, name);
+for (const [name, { dir, text }] of Object.entries(files)) {
+  const path = join(dir, name);
   const current = existsSync(path) ? readFileSync(path, "utf8") : null;
   if (current === text) continue;
   stale.push(name);
@@ -90,8 +91,8 @@ for (const [name, text] of Object.entries(files)) {
 
 let manifestChanged = false;
 for (const entry of manifest.generatedFiles) {
-  const name = entry.path.replace(/^packages\/brand-core\//, "");
-  const text = files[name];
+  const name = entry.path.replace(/^packages\/brand-textures\//, "");
+  const text = files[name]?.text;
   if (text === undefined || entry.sha256 === sha256(text)) continue;
   entry.sha256 = sha256(text);
   manifestChanged = true;

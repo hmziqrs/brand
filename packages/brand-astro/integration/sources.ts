@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 import { brandGraph, sourceLines } from "./import-graph.ts";
-import { coreRoot, coreSrc, kitRoot, kitSrc } from "./paths.ts";
+import { coreDist, coreRoot, coreSources, coreSrc, kitRoot, kitSrc } from "./paths.ts";
 import type { BrandAlias } from "./import-graph.ts";
 import type { VitePlugin } from "./types.ts";
 
@@ -50,7 +50,7 @@ export function createSources({
     files: new Set(),
     loaded: new Set(),
     write() {
-      if (css === "all") return save(sourceLines([kitSrc, coreSrc], codegenDir));
+      if (css === "all") return save(sourceLines([kitSrc, coreSources], codegenDir));
       state.files = new Set([...brandGraph({ root, srcDir, extra, roots, aliases }).files, ...added]);
       return save(sourceLines(state.files, codegenDir));
     },
@@ -70,14 +70,13 @@ export function libraryFile(id: string) {
   try {
     if (existsSync(path)) path = realpathSync(path);
   } catch {}
-  const dist = join(coreRoot, "dist") + sep;
+  const dist = coreDist + sep;
   if (path.startsWith(dist)) {
     const source = join(coreSrc, path.slice(dist.length).replace(/\.js$/, ".ts"));
-    if (!existsSync(source)) return null;
-    path = source;
+    if (existsSync(source)) path = source;
   }
   if (!LISTED.has(extname(path))) return null;
-  if (path.startsWith(kitSrc + sep) || path.startsWith(coreSrc + sep)) return path;
+  if (path.startsWith(kitSrc + sep) || path.startsWith(coreSources + sep)) return path;
   return null;
 }
 

@@ -1,12 +1,14 @@
 ---
 import type { DocsPage } from "@hmziqrs/brand-roster/docs";
 import Container from "#brand/blocks/site/container.astro";
+import DocsPager from "#brand/blocks/content/docs-pager.astro";
+import DocsSearch from "#brand/blocks/content/docs-search.astro";
 import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
 import DocsTitle from "#brand/blocks/content/docs-title.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
 import ReadingShell from "#brand/blocks/content/reading-shell.astro";
 import Site from "../../layouts/Site.astro";
-import { hrefForSlug, shellCopy, sidebarMenu } from "./catalog.ts";
+import { docsNeighbors, docsSearchItems, hrefForSlug, shellCopy, sidebarMenu } from "./catalog.ts";
 
 interface Props {
   page: DocsPage;
@@ -15,9 +17,12 @@ interface Props {
 
 const { page, sections } = Astro.props;
 const items = sections ?? page.sections.map((section) => ({ id: section.id, label: section.title }));
+const searchItems = docsSearchItems();
+const neighbors = docsNeighbors(page.slug);
 ---
 
 <Site title={page.title} description={page.visual} closing={false}>
+  <DocsSearch slot="nav-end" items={searchItems} slash={false} />
   <Container size="wide">
     <ReadingShell labels={{ menu: shellCopy.menu, contents: shellCopy.contents }}>
       <Fragment slot="start">
@@ -26,16 +31,10 @@ const items = sections ?? page.sections.map((section) => ({ id: section.id, labe
       <Fragment slot="leading">
         <DocsTitle title={page.title} lede={page.visual} />
       </Fragment>
-      {
-        items.length > 0 && (
-          <Fragment slot="mobile-end">
-            <PostContents variant="rail" items={items} />
-          </Fragment>
-        )
-      }
       <div class="flex min-w-0 flex-col gap-16">
         <slot />
       </div>
+      <DocsPager prev={neighbors.prev} next={neighbors.next} class="mt-16" />
       {
         items.length > 0 && (
           <Fragment slot="end">
@@ -45,4 +44,15 @@ const items = sections ?? page.sections.map((section) => ({ id: section.id, labe
       }
     </ReadingShell>
   </Container>
+  {
+    items.length > 0 && (
+      <PostContents
+        variant="float"
+        side="right"
+        items={items}
+        progress="[data-slot='reading-shell-main']"
+        class="lg:hidden"
+      />
+    )
+  }
 </Site>

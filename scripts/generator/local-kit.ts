@@ -20,10 +20,10 @@ export function isCoreOnNpm(version: string): boolean {
 
 export type PackedCore = { spec: string; cleanup(): void };
 
-export function packCore(): PackedCore {
-  const outDir = mkdtempSync(join(tmpdir(), "brand-core-pack-"));
+function packPackage(name: string): PackedCore {
+  const outDir = mkdtempSync(join(tmpdir(), `${name}-pack-`));
   const cleanup = (): void => rmSync(outDir, { recursive: true, force: true });
-  const pkgDir = join(root, "packages/brand-core");
+  const pkgDir = join(root, "packages", name);
   try {
     execFileSync("bun", [join(root, "scripts/ensure-built.ts")], { cwd: root, stdio: "pipe" });
     execFileSync("bun", ["pm", "pack", "--ignore-scripts", "--destination", outDir], { cwd: pkgDir, stdio: "pipe" });
@@ -34,6 +34,14 @@ export function packCore(): PackedCore {
     cleanup();
     throw error;
   }
+}
+
+export function packCore(): PackedCore {
+  return packPackage("brand-core");
+}
+
+export function packTextures(): PackedCore {
+  return packPackage("brand-textures");
 }
 
 export function buildRegistries(): void {

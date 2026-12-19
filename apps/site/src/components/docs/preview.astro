@@ -49,6 +49,10 @@ const theme = [
   { value: "light", label: previewCopy.light },
   { value: "dark", label: previewCopy.dark },
 ];
+const width = [
+  { value: "full", label: previewCopy.full },
+  { value: "narrow", label: previewCopy.narrow },
+];
 ---
 
 <div data-slot="docs-preview" class="flex min-w-0 flex-col gap-4">
@@ -66,6 +70,7 @@ const theme = [
         {!AstroDemo && <Tag>{previewCopy.svelteOnly}</Tag>}
         <TabStrip variant="segmented" driver="pressed" label={previewCopy.direction} items={direction} value="ltr" data-role="direction" />
         <TabStrip variant="segmented" driver="pressed" label={previewCopy.theme} items={theme} value="light" data-role="theme" />
+        <TabStrip variant="segmented" driver="pressed" label={previewCopy.width} items={width} value="full" data-role="width" />
       </div>
       <div data-docs-frame data-pagefind-ignore="all" data-floating-root dir="ltr" class="light flex min-h-32 min-w-0 flex-col gap-6 rounded-card border bg-background p-6 text-foreground">
         {AstroDemo && (
@@ -87,7 +92,7 @@ const theme = [
     )}
     {astroSource !== undefined && (
       <div slot="panel-astro" data-pagefind-ignore>
-        <CodeBlock lang="html" label={`${name}.astro`} code={astroSource} />
+        <CodeBlock lang="astro" label={`${name}.astro`} code={astroSource} />
       </div>
     )}
   </TabStrip>
@@ -122,6 +127,17 @@ const theme = [
       frame.classList.toggle("light", !dark);
       pick("theme", dark ? "dark" : "light");
     };
+    const showWidth = (value: string) => {
+      frame.classList.toggle("max-w-sm", value === "narrow");
+      pick("width", value);
+    };
+    const showKit = (value: string) => {
+      for (const kit of frame.querySelectorAll<HTMLElement>("[data-kit]")) {
+        const inactive = kit.dataset.kit !== value;
+        kit.hidden = inactive;
+        kit.inert = inactive;
+      }
+    };
     const pageDirection = () => (document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr");
 
     showDirection(pageDirection());
@@ -133,17 +149,13 @@ const theme = [
       if (role === "direction") {
         following.direction = false;
         showDirection(value);
-      }
-      if (role === "theme") {
+      } else if (role === "theme") {
         following.theme = false;
         showTheme(value === "dark");
-      }
-      if (role === "kit") {
-        for (const kit of frame.querySelectorAll<HTMLElement>("[data-kit]")) {
-          const inactive = kit.dataset.kit !== value;
-          kit.hidden = inactive;
-          kit.inert = inactive;
-        }
+      } else if (role === "width") {
+        showWidth(value);
+      } else if (role === "kit") {
+        showKit(value);
       }
     };
     const onTheme = (event: Event) => {

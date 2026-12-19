@@ -58,11 +58,11 @@
 				)
 			: "flex flex-col gap-6 lg:sticky lg:top-(--reading-top) lg:max-h-[calc(100vh-var(--reading-top)-1rem)] lg:overflow-y-auto lg:pe-2 lg:[scrollbar-width:thin]",
 	);
-	const mainClass = $derived(measure ? "min-w-0 max-w-[46rem]" : "min-w-0");
+	const mainClass = $derived(measure ? "min-w-0 max-w-[46rem] pb-24" : "min-w-0 pb-24");
 </script>
 
 <div data-slot="reading-shell-frame" class="@container">
-	<div {...rest} data-slot="reading-shell" data-docs-grid class={cn("grid gap-12 pt-12 pb-24", columns, className)}>
+	<div {...rest} data-slot="reading-shell" data-docs-grid class={cn("grid gap-12 pt-12", columns, className)}>
 		{#if start}
 			<aside data-slot="reading-shell-start" data-pagefind-ignore class={startClass}>
 				{#if railAt === "md"}

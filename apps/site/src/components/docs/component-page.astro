@@ -5,7 +5,7 @@ import DataTable from "#brand/components/data-table.astro";
 import Tag from "#brand/components/tag.astro";
 import type { DocsPage } from "@hmziqrs/brand-roster/docs";
 import Preview from "./preview.astro";
-import { componentCopy, demoExists, importParts, propTables } from "./catalog.ts";
+import { componentCopy, componentSlots, demoExists, importParts, propTables } from "./catalog.ts";
 
 interface Props {
   page: DocsPage;
@@ -13,6 +13,7 @@ interface Props {
 
 const { page } = Astro.props;
 const tables = propTables(page).filter(({ rows }) => rows.length > 0);
+const slots = componentSlots(page);
 const imports = importParts(page);
 ---
 
@@ -29,7 +30,19 @@ const imports = importParts(page);
 {
   page.sections.map((section) => (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id={section.id} title={section.title} lede={section.text} size="md" />
+      <div class="flex min-w-0 items-start justify-between gap-4">
+        <SectionHead as="h2" id={section.id} title={section.title} lede={section.text} size="md" />
+        <button
+          type="button"
+          data-copy-anchor={section.id}
+          data-copy-label={componentCopy.copyLink}
+          data-copied-label={componentCopy.copiedLink}
+          aria-label={`${componentCopy.copyLink}: ${section.title}`}
+          class="shrink-0 rounded-control px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {componentCopy.copyLink}
+        </button>
+      </div>
       {demoExists(page.slug, section.id) && <Preview slug={page.slug} name={section.id} />}
     </section>
   ))
@@ -47,6 +60,11 @@ const imports = importParts(page);
       <Bullets items={[componentCopy.noRecipes]} />
     )
   }
+  <p class="text-sm text-muted-foreground">
+    <a href="/recipe/" class="underline underline-offset-4 hover:text-foreground">
+      {componentCopy.allRecipes}
+    </a>
+  </p>
 </section>
 
 {
@@ -66,14 +84,25 @@ const imports = importParts(page);
   tables.length > 0 ? (
     <section class="flex min-w-0 flex-col gap-8">
       <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
-      {tables.map(({ type, rows }) => (
+      {tables.map(({ type, rows }) => {
+        const hasDefaults = rows.some((row) => row.default !== undefined && row.default !== "");
+        const columns = hasDefaults
+          ? [componentCopy.prop, componentCopy.type, componentCopy.defaultValue, componentCopy.requirement]
+          : [componentCopy.prop, componentCopy.type, componentCopy.requirement];
+        const tableRows = rows.map((row) => {
+          const requirement = row.optional ? componentCopy.optional : componentCopy.required;
+          return hasDefaults
+            ? [row.name, row.type, row.default ?? "—", requirement]
+            : [row.name, row.type, requirement];
+        });
+        return (
         <div class="flex min-w-0 flex-col gap-4">
           <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" />
           <DataTable
             class="hidden sm:block [&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
             accent={0}
-            columns={[componentCopy.prop, componentCopy.type, componentCopy.requirement]}
-            rows={rows.map((row) => [row.name, row.type, row.optional ? componentCopy.optional : componentCopy.required])}
+            columns={columns}
+            rows={tableRows}
           />
           <div data-pagefind-ignore class="overflow-hidden rounded-card border sm:hidden">
             {rows.map((row) => (
@@ -90,6 +119,14 @@ const imports = importParts(page);
                     <code dir="ltr" class="[overflow-wrap:anywhere]">{row.type}</code>
                   </dd>
                 </div>
+                {row.default !== undefined && row.default !== "" && (
+                  <div>
+                    <dt class="text-xs text-muted-foreground">{componentCopy.defaultValue}</dt>
+                    <dd class="text-foreground">
+                      <code dir="ltr" class="[overflow-wrap:anywhere]">{row.default}</code>
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt class="text-xs text-muted-foreground">{componentCopy.requirement}</dt>
                   <dd class="text-foreground">{row.optional ? componentCopy.optional : componentCopy.required}</dd>
@@ -98,12 +135,27 @@ const imports = importParts(page);
             ))}
           </div>
         </div>
-      ))}
+        );
+      })}
     </section>
   ) : (
     <section class="flex min-w-0 flex-col gap-8">
       <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
       <Bullets items={[componentCopy.noProps]} />
+    </section>
+  )
+}
+
+{
+  slots.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="slots" title={componentCopy.slots} size="md" />
+      <DataTable
+        class="[&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
+        accent={0}
+        columns={[componentCopy.slot, componentCopy.piece, componentCopy.framework]}
+        rows={slots.map((slot) => [slot.name, slot.piece, slot.frameworks])}
+      />
     </section>
   )
 }
@@ -121,3 +173,35 @@ const imports = importParts(page);
     </section>
   )
 }
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLButtonElement>("[data-copy-anchor]", (button) => {
+    const id = button.dataset.copyAnchor;
+    if (!id) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const label = button.dataset.copyLabel ?? button.textContent ?? "";
+    const copied = button.dataset.copiedLabel ?? label;
+
+    const onClick = async () => {
+      const url = `${window.location.origin}${window.location.pathname}#${id}`;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        return;
+      }
+      button.textContent = copied;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.textContent = label;
+      }, 1500);
+    };
+
+    button.addEventListener("click", onClick);
+    return () => {
+      clearTimeout(timer);
+      button.removeEventListener("click", onClick);
+    };
+  }, { skipIslands: true });
+</script>

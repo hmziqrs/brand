@@ -83,7 +83,7 @@ Use `rendering="image"` for static decoration (cacheable poster, no GPU device) 
 
 Pass `recipe={document.recipe}`, `time`, `output` (0 surface, 1 height, 2 normal, 3 pigment), and custom `poster`/`posterSrcset` when exporting edited recipes. `transparent`, `opacity`, and `blend` affect CSS compositing only, not PNG alpha. Events: `onstatus`, `ontime`, and `bind:exportPng`.
 
-Core shader modules: `@hmziqrs/brand-core/shaders/catalog`, `/shaders/materials`, `/shaders/posters`, `/shaders/posters-lazy`, `/shaders/renderer`, `/shaders/mount`, and `/shaders/source`.
+Core shader modules: `@hmziqrs/brand-core/shaders/catalog`, `/shaders/materials`, `/shaders/posters` (lazy), `/shaders/posters-lazy`, `/shaders/renderer`, `/shaders/mount`, and `/shaders/source`. Install `@hmziqrs/brand-textures` for the WebP textures and eager poster map.
 
 ## Registry and checks
 

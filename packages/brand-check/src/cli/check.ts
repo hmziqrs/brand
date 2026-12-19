@@ -16,6 +16,7 @@ import { createScanCache, MissingRootError } from "../files.ts";
 import { allRules, htmlRules, optInRules, sourceRules } from "../rules.ts";
 import type { Finding, HtmlRule, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
+import { ruleFixes } from "./fix.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
 
@@ -619,6 +620,29 @@ function selectVisible(allLevelled: readonly Levelled[], plan: GroupPlan) {
   return { shown, truncated: truncated ? total - shown.length : 0 };
 }
 
+function fixesFor(findings: readonly Levelled[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const finding of findings) {
+    const fix = ruleFixes[finding.rule];
+    if (fix !== undefined && !Object.hasOwn(out, finding.rule)) out[finding.rule] = fix;
+  }
+  return out;
+}
+
+function printRulesFooter(ruleNotes: ReadonlyMap<Rule, string>, ruleMessages: ReadonlyMap<Rule, Set<string>>): void {
+  const lines: string[] = [];
+  for (const rule of ruleMessages.keys()) {
+    const message = ruleNotes.get(rule);
+    const fix = ruleFixes[rule];
+    if (message === undefined && fix === undefined) continue;
+    lines.push(message !== undefined ? `  ${rule}: ${message}` : `  ${rule}:`);
+    if (fix !== undefined) lines.push(`    fix: ${fix}`);
+  }
+  if (lines.length === 0) return;
+  console.log("\nRules:");
+  for (const line of lines) console.log(line);
+}
+
 function printTextReport(
   allLevelled: readonly Levelled[],
   visible: readonly Levelled[],
@@ -626,7 +650,7 @@ function printTextReport(
   plan: GroupPlan,
 ): void {
   const byFile = new Map<string, Levelled[]>();
-  const ruleMessages = new Map<string, Set<string>>();
+  const ruleMessages = new Map<Rule, Set<string>>();
   for (const finding of visible) {
     const key = show(plan.cwd, finding.file);
     const list = byFile.get(key) ?? [];
@@ -637,7 +661,7 @@ function printTextReport(
     ruleMessages.set(finding.rule, messages);
   }
   const multiMessageRules = new Set<string>();
-  const ruleNotes = new Map<string, string>();
+  const ruleNotes = new Map<Rule, string>();
   for (const [rule, messages] of ruleMessages) {
     if (messages.size > 1) multiMessageRules.add(rule);
     else {
@@ -647,10 +671,7 @@ function printTextReport(
   }
   for (const [file, list] of byFile) printFile(file, list, multiMessageRules);
   if (truncated > 0) console.log(`... +${truncated} more`);
-  if (ruleNotes.size > 0) {
-    console.log("\nRules:");
-    for (const [rule, message] of ruleNotes) console.log(`  ${rule}: ${message}`);
-  }
+  printRulesFooter(ruleNotes, ruleMessages);
   console.log(formatSummary(allLevelled, new Set(allLevelled.map((f) => f.file)).size, plan));
 }
 
@@ -669,6 +690,7 @@ function printReport(collected: readonly Collected[], plan: GroupPlan): number {
         warnings: allLevelled.length - errors,
         ...(plan.notes.length > 0 ? { notes: plan.notes } : {}),
         ...(truncated > 0 ? { truncated } : {}),
+        fixes: fixesFor(shown),
         findings: shown.map((finding) => ({ ...finding, file: show(plan.cwd, finding.file) })),
       }),
     );

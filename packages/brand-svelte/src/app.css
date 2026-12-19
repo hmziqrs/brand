@@ -2,4 +2,4 @@
 @import "@fontsource-variable/onest";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@hmziqrs/brand-core/theme.css";
-@source "../node_modules/@hmziqrs/brand-core/src";
+@source "../node_modules/@hmziqrs/brand-core/dist";

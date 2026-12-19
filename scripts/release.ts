@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { hasRelease } from "../packages/brand-core/src/changelog.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const order = ["brand-core", "brand-check", "brand-astro", "brand-svelte"] as const;
+const order = ["brand-core", "brand-textures", "brand-check", "brand-astro", "brand-svelte"] as const;
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const skipCheck = args.includes("--skip-check");

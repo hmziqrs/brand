@@ -326,40 +326,291 @@ export const AGENT_COMMANDS: readonly string[] = [
   'bunx hmziq-brand find "on this page"',
   "bunx hmziq-brand show Rail",
   "bunx hmziq-brand families",
+  "bunx hmziq-brand doctor",
+  "bunx hmziq-brand check",
+  "bunx hmziq-brand lint",
+  "bunx hmziq-brand fmt --check",
+  "bunx hmziq-brand contrast",
+  "bunx hmziq-brand i18n",
+  "bunx hmziq-brand hook --file src/routes/+page.svelte",
+  "bunx hmziq-brand init",
 ];
 
 export const AGENT_CHECKS: readonly { name: string; stops: string; where: string }[] = [
   {
+    name: "colors",
+    stops:
+      "Raw hex, rgb, oklch, named CSS colors, black/white utilities and numbered Tailwind palettes outside theme files.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "motion",
+    stops:
+      "Translate, scale, rotate, border, padding or font-weight changes on hover, focus, active or state, plus zoom-* and non-sheet slide-*.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "controls",
+    stops: 'rounded-pill on controls other than role="switch".',
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "labels",
+    stops: "Uppercase text paired with font-mono or positive tracking-*.",
+    where: "hmziq-brand check (default, source and HTML).",
+  },
+  {
+    name: "scale",
+    stops: "Off-scale spacing steps, arbitrary px/rem spacing or non-standard font weights and families.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "scale-names",
+    stops: "Non-role radius or shadow tokens such as rounded-sm..4xl or shadow-sm..2xl.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "radius-nesting",
+    stops: "Inner radii that do not match the outer radius minus the uniform inset padding.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "classes",
+    stops: "Tailwind classes used in source that are not defined in the configured stylesheet.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
     name: "primitive-copy",
     stops:
-      "A class list that copies a kit family's signature outside that family's own file, such as the Rail item's active border. The message names the primitive to compose.",
-    where: "Runs in hmziq-brand check.",
+      "A class list that copies a kit family's signature outside that family's own file. The message names the primitive to compose.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "suppressions",
+    stops:
+      "Inline ignore/disable comments (such as @ts-ignore, eslint-disable, svelte-ignore, brand-check-ignore) and data-brand-allow attributes.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "kit-shadow",
+    stops: "Local files whose path shadows a component exported by a configured kit.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "sources",
+    stops: "Missing or broken @source directives needed for Tailwind to scan installed kit packages.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
+    name: "above-h1",
+    stops: "Visible content placed before the first h1 inside main (or body when no main exists).",
+    where: "hmziq-brand check (default, HTML and source).",
+  },
+  {
+    name: "footer-form",
+    stops: "A form element rendered inside the site footer.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "duplicate-lede",
+    stops: "A page-intro-lede that duplicates the page meta description.",
+    where: "hmziq-brand check (default, HTML).",
   },
   {
     name: "wrapper",
     stops:
-      "A component whose only markup is one kit component, with literal or same-named props (or a spread) and no children of its own, such as a kit component that only adds data-slot. Compose that component, or add a recipe to families.json instead. Vendored ui/ and starwind/ code is skipped.",
-    where: "In the kit repo: bun run lint (scripts/lint-brand.ts wrapper).",
+      "A component whose only markup is one kit component with literal or forwarded props and no children of its own.",
+    where: "hmziq-brand check (opt-in).",
   },
   {
     name: "grey-surface",
     stops:
-      "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N), which is an ad-hoc card. Hover and other state fills are ignored. Compose Card, Glass or OutlineCard.",
-    where: "In the kit repo: bun run lint (scripts/lint-brand.ts grey-surface) fails on it.",
+      "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N). Compose Card, Glass or OutlineCard.",
+    where: "hmziq-brand check (opt-in).",
+  },
+  {
+    name: "comments",
+    stops:
+      "Code comments other than single-line why: lines, @deprecated on exports, JS @type, triple-slash references and bin shebangs.",
+    where: "hmziq-brand check (opt-in).",
+  },
+  {
+    name: "literal-text",
+    stops: "Hardcoded UI copy that is not routed through the message catalog.",
+    where: "hmziq-brand check (opt-in).",
+  },
+  {
+    name: "rtl",
+    stops:
+      "Physical direction utilities (ml-, pl-, left-, text-left) instead of logical CSS (ms-, ps-, start-, text-start).",
+    where: "hmziq-brand check (opt-in).",
+  },
+  {
+    name: "intl",
+    stops: "Intl or .toLocale* calls without an explicit locale.",
+    where: "hmziq-brand check (opt-in).",
+  },
+  {
+    name: "messages",
+    stops: "Paraglide barrel or m imports instead of individual message modules.",
+    where: "hmziq-brand check (opt-in).",
+  },
+  {
+    name: "locale-links",
+    stops: "Internal links that bypass the locale link helper.",
+    where: "hmziq-brand check (opt-in).",
   },
   {
     name: "check:families",
     stops:
       "A family with no primitive, a replaced name still exported without role deprecated, a piece with neither family nor job, two primitives in one family, or a recipe that names an unknown piece or driver.",
-    where: "In the kit repo: bun run check:families.",
+    where: "Kit repo: bun run check:families.",
   },
   {
     name: "check:docs",
     stops:
-      "Generated docs data that no longer matches its sources: props, registry.json or llms.txt. It fails when a family variant has no demo. It warns on a piece with no docs page and on a docs anchor that points at nothing.",
-    where: "In the kit repo: bun run check:docs. Run bun run docs:generate to refresh the files.",
+      "Generated docs data that no longer matches its sources: props, registry.json or llms.txt. Fails when a family variant has no demo.",
+    where: "Kit repo: bun run check:docs. Refresh with bun run docs:generate.",
   },
 ];
+
+export const PACKAGES_OVERVIEW: readonly { name: string; role: string; exports: string }[] = [
+  {
+    name: "@hmziqrs/brand-core",
+    role: "Framework-free tokens, stylesheets (theme.css, system.css, palette.css, prose.css, glass.css, materials.css), color and contrast math, logo and ring art, Shiki code theme, Markdown plugins, i18n helpers and Vite plugins.",
+    exports:
+      "Subpaths such as ./theme.css, ./system.css, ./palette.css, ./site, ./color, ./contrast, ./vite, ./markdown/*, ./motion/*, ./shaders/*, ./i18n/*, ./messages/*.",
+  },
+  {
+    name: "@hmziqrs/brand-astro",
+    role: "Astro components, blocks, Starwind UI primitives with brand changes, font stylesheets and the brand() Astro integration.",
+    exports: "./integration, ./styles/fonts*.css, ./* (direct file imports mapped to src/*, typically via #brand/*).",
+  },
+  {
+    name: "@hmziqrs/brand-svelte",
+    role: "SvelteKit components, blocks and shadcn-svelte UI primitives on bits-ui.",
+    exports:
+      "./components/*.svelte, ./blocks/*.svelte, ./ui/*, ./styles/kit.css, ./styles/sources.css, ./styles/variants.css, ./site, ./i18n, ./pages.",
+  },
+  {
+    name: "@hmziqrs/brand-textures",
+    role: "Optional pre-rendered 480px and 960px WebP shader poster textures and manifest for @hmziqrs/brand-core.",
+    exports: "./shader-textures/*, ./posters, ./manifest.",
+  },
+  {
+    name: "@hmziqrs/brand-check",
+    role: "CLI (hmziq-brand), brand rule engine, bundled component registry, shared oxlint/oxfmt presets and strict tsconfig.",
+    exports: "., ./oxlint, ./oxlint/type-aware, ./oxlint/server, ./oxfmt.json, ./tsconfig.strict.json.",
+  },
+];
+
+export const CONFIG_FIELDS: readonly { field: string; type: string; description: string }[] = [
+  {
+    field: "since",
+    type: "string",
+    description:
+      "Git revision passed to --since by default. comments and suppressions report only new lines; other source rules scan changed files.",
+  },
+  {
+    field: "theme",
+    type: "string | string[]",
+    description:
+      "Palette CSS file(s) measured by hmziq-brand contrast and automatically exempted from the colors rule.",
+  },
+  {
+    field: "scopes",
+    type: "ScopeConfig[]",
+    description: "List of rule scopes. Each scope targets source paths and/or a built HTML directory.",
+  },
+];
+
+export const SCOPE_FIELDS: readonly { field: string; type: string; description: string }[] = [
+  {
+    field: "name",
+    type: "string",
+    description: "Label used in check output. Defaults to scope-1, scope-2 and so on.",
+  },
+  {
+    field: "paths",
+    type: "string[]",
+    description: "Required. Directories or files scanned by source rules.",
+  },
+  {
+    field: "html",
+    type: "string",
+    description: "Folder of built HTML pages checked by HTML rules (above-h1, labels, footer-form, duplicate-lede).",
+  },
+  {
+    field: "stylesheet",
+    type: "string | string[]",
+    description: "Tailwind CSS entry file(s) used by the classes rule.",
+  },
+  {
+    field: "defines",
+    type: "string | string[]",
+    description: "Extra folders scanned for class definitions by the classes rule.",
+  },
+  {
+    field: "ban",
+    type: "string[]",
+    description: "Additional banned patterns configured for the scope.",
+  },
+  {
+    field: "kit",
+    type: "string | string[]",
+    description: "Kit directories or roster JSON files checked by kit-shadow.",
+  },
+  {
+    field: "profile",
+    type: '"hmziq" | "core"',
+    description:
+      'Default rule preset when rules is omitted. "core" enables colors, motion, above-h1, classes, primitive-copy and suppressions. "hmziq" (default) enables all non-opt-in rules.',
+  },
+  {
+    field: "enable",
+    type: "Rule[]",
+    description:
+      "Opt-in rules to add: comments, literal-text, rtl, intl, messages, locale-links, wrapper, grey-surface.",
+  },
+  {
+    field: "rules",
+    type: "Rule[]",
+    description: "Explicit rule list that replaces the profile default.",
+  },
+  {
+    field: "exempt",
+    type: "Record<Rule | '*', string[]>",
+    description: 'Glob lists per rule name, or "*" for every rule in the scope.',
+  },
+  {
+    field: "warn",
+    type: "Rule[]",
+    description: "Rules reported as warnings instead of errors.",
+  },
+  {
+    field: "since",
+    type: "string",
+    description: "Overrides top-level since for this scope.",
+  },
+];
+
+export const CONFIG_EXAMPLE = `import { defineConfig } from "@hmziqrs/brand-check";
+
+export default defineConfig({
+  theme: "src/styles/palette.css",
+  scopes: [
+    {
+      name: "app",
+      paths: ["src"],
+      html: "dist",
+      stylesheet: "src/styles/app.css",
+      enable: ["comments"],
+      exempt: {
+        comments: ["src/generated/**"],
+      },
+    },
+  ],
+});`;
 
 const ref = (kind: PageKind, slug: string, title: string, pieces: readonly string[]): PageRef => {
   const path =
@@ -385,6 +636,9 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       },
       ref("guide", "install", "Install", []),
       ref("guide", "setup", "Setup", SETUP),
+      ref("guide", "packages", "Packages", []),
+      ref("guide", "config", "Config", []),
+      ref("guide", "upgrade", "Upgrade", []),
       ref("guide", "agents", "Agents", []),
     ],
   },
@@ -770,6 +1024,9 @@ function sectionsFor(family: Family | undefined, pieces: readonly Piece[]): Docs
 const PAGE_VISUALS: Readonly<Partial<Record<string, string>>> = {
   index: "Overview of the brand kit, its brand guide and how its pages are organized.",
   install: "Package install commands and the brand check CLI setup.",
+  packages: "Overview of the five published brand packages and their subpath exports.",
+  config: "Reference for brand.config.ts scopes, rules, profiles and exemptions.",
+  upgrade: "Adopting the brand kit in an existing app and migrating decoupled shader textures.",
   agents: "How coding agents find, compose and check brand components.",
   color: "Functional and component colors, each with its name and contrast ratio.",
   "spacing-radius-shadow": "Spacing, radius and shadow tokens, each with its name and value.",
@@ -949,8 +1206,38 @@ function agentsMarkdown(): string {
     "## llms.txt\n\n/llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs page is also served at its path with .md added, such as /docs/components/rail.md.",
     "## llms-full.txt\n\n/llms-full.txt joins the Markdown of every docs page in one file (up to 480,000 characters), replacing verbatim `## Snippets` blocks with links to each page's `.md` file.",
     "## registry.json\n\n/registry.json holds the families, pieces, jobs, anti-patterns, and compact page metadata (`slug`, `title`, `href`, `importLine`) without embedded page Markdown.",
-    `## Command line\n\nRun these before you write UI. They read the registry bundled with @hmziqrs/brand-check, so they need no network. Each command takes --json.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
+    `## Command line\n\n\`find\`, \`show\`, and \`families\` read the registry bundled with \`@hmziqrs/brand-check\` offline. \`doctor\`, \`check\`, \`lint\`, \`fmt\`, \`contrast\`, \`i18n\`, \`hook\`, and \`init\` run against your project. Query and check commands accept \`--json\`.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
     `## Guardrails\n\n${checks}`,
+  ].join("\n\n");
+}
+
+function packagesMarkdown(): string {
+  const rows = PACKAGES_OVERVIEW.map((pkg) => `- \`${pkg.name}\`: ${pkg.role} Exports: ${pkg.exports}`).join("\n");
+  return [
+    "## Packages\n\nAll packages are published under `@hmziqrs/*` at matching versions.",
+    rows,
+    "## Install by framework\n\n- Astro: `bun add @hmziqrs/brand-core @hmziqrs/brand-astro` and `bun add -D @hmziqrs/brand-check`\n- SvelteKit: `bun add @hmziqrs/brand-core @hmziqrs/brand-svelte` and `bun add -D @hmziqrs/brand-check`\n- Static shader posters (optional): `bun add @hmziqrs/brand-textures`",
+  ].join("\n\n");
+}
+
+function configMarkdown(): string {
+  const top = CONFIG_FIELDS.map((item) => `- \`${item.field}\` (\`${item.type}\`): ${item.description}`).join("\n");
+  const scope = SCOPE_FIELDS.map((item) => `- \`${item.field}\` (\`${item.type}\`): ${item.description}`).join("\n");
+  return [
+    "## Config files\n\n`hmziq-brand` searches upward from the current directory (stopping at `.git`) for `brand.config.ts`, `brand.config.js`, `brand.config.mjs`, `brand.config.json`, or a `brand` key in `package.json`. TypeScript configs require Bun or Node >= 22.18.",
+    `## Top-level fields\n\n${top}`,
+    `## Scope fields\n\n${scope}`,
+    `## Example\n\n${fence("typescript", CONFIG_EXAMPLE)}`,
+  ].join("\n\n");
+}
+
+function upgradeMarkdown(): string {
+  return [
+    "## Adopting in an existing app\n\n1. Install the kit package for your framework alongside `@hmziqrs/brand-core` and `@hmziqrs/brand-check`.\n2. Run `bunx hmziq-brand init` to scaffold `brand.config.ts`, `oxlint.config.ts`, `.oxfmtrc.json`, and the `AGENTS.md` rules without overwriting an existing `tsconfig.json`.\n3. Add `since` in `brand.config.ts` or pass `--since HEAD` to `hmziq-brand check` so `comments` and `suppressions` report only new lines while existing files are migrated incrementally.\n4. Run `bunx hmziq-brand doctor` to verify config, packages, stylesheet, tools, registry, and runtime.",
+    "## Shader textures\n\nPre-rendered WebP shader poster textures live in the optional `@hmziqrs/brand-textures` package instead of inside `@hmziqrs/brand-core`. Install it when serving static shader posters or using `brandTextures()` from `@hmziqrs/brand-core/vite`:\n\n" +
+      fence("bash", "bun add @hmziqrs/brand-textures"),
+    "The `brandTextures()` Vite plugin serves `_brand/textures/` during dev, aliases `@hmziqrs/brand-core/shaders/posters` to the lazy URL map, and emits the selected textures into the client bundle.",
+    "## Direct imports\n\nImport `@hmziqrs/brand-textures/posters` for Vite `?url` imports or `@hmziqrs/brand-textures/manifest` for preset IDs and SHA-256 hashes. Keep all `@hmziqrs/brand-*` packages on the same version.",
   ].join("\n\n");
 }
 
@@ -966,6 +1253,9 @@ function guideMarkdown(slug: string): string | undefined {
   if (slug === "index") return brandGuideMarkdown();
   if (slug === "install") return installMarkdown();
   if (slug === "setup") return setupMarkdown();
+  if (slug === "packages") return packagesMarkdown();
+  if (slug === "config") return configMarkdown();
+  if (slug === "upgrade") return upgradeMarkdown();
   if (slug === "agents") return agentsMarkdown();
   return undefined;
 }
@@ -1362,7 +1652,7 @@ export function llmsIndex(include: (page: DocsPage) => boolean = () => true): st
   const sections: LlmsSection[] = [
     {
       title: "Install",
-      note: "Run `bun add @hmziqrs/brand-core @hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte` for SvelteKit), then `bun add -d @hmziqrs/brand-check` and `bunx hmziq-brand init`.",
+      note: "Run `bun add @hmziqrs/brand-core @hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte` for SvelteKit), then `bun add -D @hmziqrs/brand-check` and `bunx hmziq-brand init`.",
     },
     {
       title: "Find before you build",

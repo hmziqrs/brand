@@ -30,19 +30,14 @@
     "resolve-title.css",
     "sources.css",
     "messages",
-    "src",
     "dist",
     "!dist/**/*.map",
     "!dist/.source-hash",
     "README.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
-    "shader-textures",
-    "shader-posters.js",
-    "shader-posters.d.ts",
     "shader-posters-lazy.js",
     "shader-posters-lazy.d.ts",
-    "shader-posters-manifest.json",
     "assets",
     "live-media",
     "live-carousel-scenes.js",
@@ -51,7 +46,6 @@
     "material-text.css",
     "prose.css",
     "site-env.d.ts",
-    "icons",
     "CHANGELOG.md"
   ],
   "type": "module",
@@ -215,7 +209,6 @@
       "types": "./dist/icon-pack.d.ts",
       "default": "./dist/icon-pack.js"
     },
-    "./icons/*": "./icons/*",
     "./app/nav": {
       "types": "./dist/app/nav.d.ts",
       "default": "./dist/app/nav.js"
@@ -513,8 +506,8 @@
       "default": "./dist/shaders/materials.js"
     },
     "./shaders/posters": {
-      "types": "./shader-posters.d.ts",
-      "default": "./shader-posters.js"
+      "types": "./shader-posters-lazy.d.ts",
+      "default": "./shader-posters-lazy.js"
     },
     "./shaders/posters-lazy": {
       "types": "./shader-posters-lazy.d.ts",
@@ -524,7 +517,6 @@
       "types": "./dist/vite.d.ts",
       "default": "./dist/vite.js"
     },
-    "./shader-textures/*": "./shader-textures/*",
     "./assets/*": "./assets/*",
     "./social/*": {
       "types": "./dist/social/*.d.ts",
@@ -640,6 +632,7 @@
     }
   },
   "devDependencies": {
+    "@hmziqrs/brand-textures": "workspace:*",
     "@inlang/paraglide-js": "3.5.1",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
