@@ -77,8 +77,8 @@ describe("presets", () => {
   });
 
   test("type-aware rules live only in the type-aware preset", () => {
-    const baseRules = Object.keys(base.rules ?? {});
-    const aware = Object.keys(typeAware.rules ?? {});
+    const baseRules = Object.keys((base as { rules?: Record<string, unknown> }).rules ?? {});
+    const aware = Object.keys((typeAware as { rules?: Record<string, unknown> }).rules ?? {});
     for (const rule of [
       "typescript/no-floating-promises",
       "typescript/await-thenable",
