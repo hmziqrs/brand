@@ -461,16 +461,12 @@
       "sha256": "dbf7e3d9cdf2e90f04997f237ffb721f75c558a8c67f6aaf019a5d8af031ae90"
     },
     {
-      "path": "packages/brand-core/shader-textures/oxide-bloom.png",
-      "sha256": "9f30abebbb43d676217b3049f311064f00dd096e515a19bd3d4bf30dfa1a765d"
-    },
-    {
       "path": "packages/brand-core/shader-posters.js",
-      "sha256": "402832c882bd895f3221675237b599848677198d0770b6c985df4d366002e8f9"
+      "sha256": "031745e25c3c6d4845aac4cbb0a1272b095200e5f5eb56b5e8d201a48b0e45a2"
     },
     {
       "path": "packages/brand-core/shader-posters.d.ts",
-      "sha256": "01b95f325506dd5936f22fbad19614fca27a686784063186cfbcc45c0ae3ac0f"
+      "sha256": "e7b8463ab983107f4255727f343277c7e0b3697e4b43b2732352baca32190bc9"
     }
   ]
 }

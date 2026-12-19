@@ -6,7 +6,7 @@
 	import { brandkit_donate_warning } from "$paraglide/messages/brandkit_donate_warning.js";
 	import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
 	import CopyButton from "../copy-button.svelte";
-	import type { DonateOption, DonateRoute } from "../crypto-chains.js";
+	import type { DonateOption, DonateRoute } from "@hmziqrs/brand-core/donate/chains";
 	import { groupAddress, shortAddress } from "../crypto-donate.svelte.js";
 	import DonateText from "./donate-text.svelte";
 

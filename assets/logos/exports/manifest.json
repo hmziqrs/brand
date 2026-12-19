@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "4d1f5cd39e78bf8f8f9eb4e9213a43bd3ac57100cea334c9843dffbdbcc7aa2a",
+  "digest": "b72bcc6294a0ee04854fb1c12ccaae7497f26c1320a27145d327acfc38bb0dee",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -148,10 +148,6 @@
       "sha256": "6f55c39907bdb97a45ab36d9307d9f79ef18a5c47531e629a8fa9a5828ce0870"
     },
     {
-      "path": "packages/brand-core/src/motion/frame.ts",
-      "sha256": "afa25c3badf93e543a065c2fbe201489c5f597e0c1ab47d03e77ee7aa2afcbe9"
-    },
-    {
       "path": "packages/brand-core/src/motion/heat-field.ts",
       "sha256": "5e504d1ee14bbaad07756668355d03e5171b183c4fe5aafcb45e089570be2c76"
     },
@@ -249,7 +245,7 @@
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "a3b948567c8f460c40a22f895d912b7372aaa870a611168edaf2c800c3905781"
+      "sha256": "f3ba0b23bc824a05b8250c27012e18e5ac9995abd8146f2377a2098474eb5558"
     },
     {
       "path": "packages/brand-core/theme.css",
@@ -257,7 +253,7 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "a465dfd574cde82edb41c58365e3bbe93423049471a65c4a1839ddbde337f1fc"
+      "sha256": "7a3f80aacc97a2b325d9bf326f834fab59484a999bdc02359ce14f41c4b6d934"
     },
     {
       "path": "scripts/assets/render-assets.ts",

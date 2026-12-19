@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { TAB_STRIP_CHANGE_EVENT, bindTabStrip, tabStripKey } from "../src/tab-strip";
 
 const disposers: (() => void)[] = [];
@@ -101,7 +101,7 @@ describe("bindTabStrip pressed driver", () => {
     const { root, buttons, events } = pressedStrip();
     buttons[0]?.focus();
     root.querySelector<HTMLElement>("[data-value='a']")?.dispatchEvent(key("ArrowRight"));
-    expect(document.activeElement).toBe(buttons[0]);
+    expect<Element | null>(document.activeElement).toBe(buttons[0] ?? null);
     expect(buttons[0]?.getAttribute("aria-pressed")).toBe("true");
     expect(events).toHaveLength(0);
   });
@@ -150,7 +150,7 @@ describe("bindTabStrip panel driver", () => {
     const { tabs, panels } = panelStrip();
     tabs[0]?.focus();
     tabs[0]?.dispatchEvent(key("ArrowRight"));
-    expect(document.activeElement).toBe(tabs[1]);
+    expect<Element | null>(document.activeElement).toBe(tabs[1] ?? null);
     expect(tabs[1]?.getAttribute("aria-selected")).toBe("true");
     expect(panels.map((p) => p?.hidden)).toEqual([true, false, true]);
   });
@@ -187,7 +187,7 @@ describe("bindTabStrip route driver", () => {
     disposers.push(bindTabStrip(root));
     a?.focus();
     a?.dispatchEvent(key("End"));
-    expect(document.activeElement).toBe(b);
+    expect<Element | null>(document.activeElement).toBe(b ?? null);
     a?.click();
     expect(root.dataset.value).toBeUndefined();
     expect(events).toHaveLength(0);
@@ -254,7 +254,7 @@ describe("bindTabStrip nested strips", () => {
       new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
     );
     expect(selectedStates(outerTabs)).toEqual(["true", "false"]);
-    expect(document.activeElement).toBe(outerTabs[0]);
+    expect<Element | null>(document.activeElement).toBe(outerTabs[0] ?? null);
   });
 
   it("does not let clicks on the outer tabs change a nested strip", () => {

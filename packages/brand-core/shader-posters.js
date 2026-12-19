@@ -86,7 +86,6 @@ import EmbossedLabyrinth960 from './shader-textures/embossed-labyrinth-960.webp?
 import EmbossedLabyrinth480 from './shader-textures/embossed-labyrinth-480.webp?url';
 import FibrousPaper960 from './shader-textures/fibrous-paper-960.webp?url';
 import FibrousPaper480 from './shader-textures/fibrous-paper-480.webp?url';
-import oxideBloomPng from './shader-textures/oxide-bloom.png?url';
 
 export const shaderPosters = {
 	'oxide-bloom': { src: OxideBloom960, srcset: `${OxideBloom480} 480w, ${OxideBloom960} 960w`, width: 960, height: 600 },
@@ -134,5 +133,3 @@ export const shaderPosters = {
 	'embossed-labyrinth': { src: EmbossedLabyrinth960, srcset: `${EmbossedLabyrinth480} 480w, ${EmbossedLabyrinth960} 960w`, width: 960, height: 600 },
 	'fibrous-paper': { src: FibrousPaper960, srcset: `${FibrousPaper480} 480w, ${FibrousPaper960} 960w`, width: 960, height: 600 },
 };
-
-export const shaderPng = oxideBloomPng;

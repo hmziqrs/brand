@@ -1,15 +1,13 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import AlertDialogHarness from "../../../../test/alert-dialog-harness.svelte";
 
 test("when alert dialog trigger is pressed, should open the dialog and be able to close it", async () => {
-  await render(AlertDialogHarness);
+  render(AlertDialogHarness);
 
-  await userEvent.click(page.getByRole("button", { name: "Close without saving", exact: true }));
-  await expect.element(page.getByRole("alertdialog")).toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Close without saving" }));
+  await waitFor(() => expect(screen.getByRole("alertdialog")).toBeTruthy());
 
-  await userEvent.click(page.getByRole("button", { name: "Keep editing", exact: true }));
-  await expect.element(page.getByRole("alertdialog")).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Keep editing" }));
+  await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
 });

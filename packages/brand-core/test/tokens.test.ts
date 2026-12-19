@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import type { Ctx } from "../../../assets/social/source/parts.ts";
 import { signedCardSvg, signedPath, signedSite } from "../../../assets/social/source/signed.ts";
 import { color, parseColor, readTheme, svgPaint, toHex } from "../src/color";
@@ -30,11 +30,11 @@ const theme = readTheme(css);
 
 describe("tokens", () => {
   it("matches the theme CSS (run bun run --cwd packages/brand-core tokens when it drifts)", () => {
-    expect(buildTokens(css, readdirSync(repoFonts))).toEqual(tokens);
+    expect(buildTokens(css, readdirSync(repoFonts))).toEqual<unknown>(tokens);
   });
 
   it("has every palette token in both modes", () => {
-    expect(colorTokenNames).toEqual(paletteTokens.map(camel));
+    expect<readonly string[]>(colorTokenNames).toEqual(paletteTokens.map(camel));
     for (const mode of ["light", "dark"] as const) expect(Object.keys(colors[mode])).toEqual([...colorTokenNames]);
   });
 

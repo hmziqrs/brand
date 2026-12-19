@@ -8,7 +8,7 @@
 	import UserMenu from "$brand/blocks/app/account/user-menu.svelte";
 	import WorkspaceSwitcher from "$brand/blocks/app/account/workspace-switcher.svelte";
 	import type { Theme } from "$brand/blocks/app/account/types.js";
-	import { demoUser, demoUserItems, demoWorkspaces } from "$brand/blocks/app/harness-data.js";
+	import { demoUser, demoUserItems, demoWorkspaces } from "./harness-data.js";
 	import type { NavGroup } from "$brand/blocks/app/shell/types.js";
 	import Tag from "$brand/components/tag.svelte";
 	import { Button } from "$brand/ui/button/index.js";

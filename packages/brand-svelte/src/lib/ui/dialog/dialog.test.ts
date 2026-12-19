@@ -1,34 +1,34 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import DialogHarness from "../../../../test/dialog-harness.svelte";
 
+afterEach(cleanup);
+
 const openDialog = async () => {
-  await userEvent.click(page.getByRole("button", { name: "Open", exact: true }));
-  await expect.element(page.getByRole("dialog")).toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Open" }));
+  await waitFor(() => expect(screen.getByRole("dialog")).toBeTruthy());
 };
 
 test("Should Open Close With Continue", async () => {
-  await render(DialogHarness);
+  render(DialogHarness);
   await openDialog();
 
-  await userEvent.click(page.getByRole("button", { name: "Continue", exact: true }));
-  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
 test("Should Open Close With Cancel", async () => {
-  await render(DialogHarness);
+  render(DialogHarness);
   await openDialog();
 
-  await userEvent.click(page.getByRole("button", { name: "Cancel", exact: true }));
-  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
 test("Should Open Close Cross", async () => {
-  await render(DialogHarness);
+  render(DialogHarness);
   await openDialog();
 
-  await userEvent.click(page.getByRole("button", { name: "Close", exact: true }));
-  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });

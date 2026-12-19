@@ -48,5 +48,3 @@ export const shaderPosters = {
 	'embossed-labyrinth': { src: url('embossed-labyrinth-960.webp', '3bad0932e2'), srcset: `${url('embossed-labyrinth-480.webp', '0af5afa2c2')} 480w, ${url('embossed-labyrinth-960.webp', '3bad0932e2')} 960w`, width: 960, height: 600 },
 	'fibrous-paper': { src: url('fibrous-paper-960.webp', '03568fa57c'), srcset: `${url('fibrous-paper-480.webp', 'dbf7e3d9cd')} 480w, ${url('fibrous-paper-960.webp', '03568fa57c')} 960w`, width: 960, height: 600 },
 };
-
-export const shaderPng = url('oxide-bloom.png', '9f30abebbb');

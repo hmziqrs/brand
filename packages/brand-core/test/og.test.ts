@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { OG_HEIGHT, OG_SIZE, OG_WIDTH, ogCardFor, ogPathFor, renderOgPng, signedSiteFor, type OgCtx } from "../src/og";
 
 const site = {

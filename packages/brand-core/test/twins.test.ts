@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import type { SiteEntry } from "../src/site-index";
 import { markdownToPlain, pageMarkdown, pageText, twinEntries } from "../src/twins";
 

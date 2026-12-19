@@ -158,12 +158,6 @@
       "registry": "default"
     },
     {
-      "name": "toast",
-      "version": "2.1.0",
-      "framework": "astro",
-      "registry": "default"
-    },
-    {
       "name": "combobox",
       "version": "1.2.1",
       "framework": "astro",

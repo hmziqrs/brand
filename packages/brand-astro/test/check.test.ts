@@ -23,6 +23,16 @@ const write = (root: string, path: string, text: string): string => {
 const page = (main: string) =>
   `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`;
 
+async function expectRejectsMessage(promise: Promise<unknown>, text: string): Promise<void> {
+  try {
+    await promise;
+  } catch (error) {
+    expect(error instanceof Error ? error.message : String(error)).toContain(text);
+    return;
+  }
+  throw new Error(`Expected promise to reject with "${text}"`);
+}
+
 type Messages = { info: string[]; warn: string[] };
 
 const fake = (): { logger: AstroIntegrationLogger; messages: Messages } => {
@@ -79,7 +89,7 @@ describe("checkBuiltHtml", () => {
       { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
     );
     const { run } = check(root);
-    await expect(run).rejects.toThrow("above-h1");
+    await expectRejectsMessage(run, "above-h1");
   });
 
   test("scope warn rules downgrade findings to warnings", async () => {
@@ -141,7 +151,7 @@ describe("checkBuiltHtml", () => {
     );
     write(root, "dist/index.html", page("<p>Above</p><h1>Title</h1>"));
     const { run } = check(root);
-    await expect(run).rejects.toThrow("above-h1");
+    await expectRejectsMessage(run, "above-h1");
   });
 
   test("loads an mjs brand config", async () => {
@@ -155,7 +165,7 @@ describe("checkBuiltHtml", () => {
     );
     write(root, "dist/index.html", page("<p>Above</p><h1>Title</h1>"));
     const { run } = check(root);
-    await expect(run).rejects.toThrow("above-h1");
+    await expectRejectsMessage(run, "above-h1");
   });
 
   test("a warn in one owning scope does not downgrade another owner's error", async () => {
@@ -170,7 +180,7 @@ describe("checkBuiltHtml", () => {
       { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
     );
     const { run } = check(root);
-    await expect(run).rejects.toThrow("1 brand rule finding");
+    await expectRejectsMessage(run, "1 brand rule finding");
   });
 
   test("checks only the scope's html subfolder", async () => {
@@ -195,7 +205,7 @@ describe("checkBuiltHtml", () => {
       { "dist/blog/post.html": page("<p>Above</p><h1>Title</h1>") },
     );
     const { run } = check(root);
-    await expect(run).rejects.toThrow("above-h1");
+    await expectRejectsMessage(run, "above-h1");
   });
 
   test("skips a scope whose html directory is missing", async () => {
@@ -222,7 +232,7 @@ describe("checkBuiltHtml", () => {
       { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
     );
     const { run } = check(root);
-    await expect(run).rejects.toThrow("above-h1");
+    await expectRejectsMessage(run, "above-h1");
   });
 
   test("ignores a stylesheet the integration does not use", async () => {
@@ -255,6 +265,6 @@ describe("checkBuiltHtml", () => {
       { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], nope: 1 }] },
       { "dist/index.html": page("<h1>Title</h1>") },
     );
-    await expect(check(root, "error").run).rejects.toThrow("nope is unknown");
+    await expectRejectsMessage(check(root, "error").run, "nope is unknown");
   });
 });

@@ -106,11 +106,7 @@ export type PricingTier = {
 export type ShellPart = { text: string; tone?: "function" | "string" | "keyword" };
 
 export type TerminalLineData =
-  | ["cmd", string]
-  | ["note", string]
-  | ["step", string, string?]
-  | ["ok", string]
-  | ["kv", string, string];
+  ["cmd", string] | ["note", string] | ["step", string, string?] | ["ok", string] | ["kv", string, string];
 
 export type Token = { content: string; color?: string };
 
@@ -122,16 +118,7 @@ export type Workspace = {
 };
 
 export type CodeLanguage =
-  | "bash"
-  | "css"
-  | "html"
-  | "json"
-  | "python"
-  | "rust"
-  | "svelte"
-  | "toml"
-  | "typescript"
-  | "text";
+  "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "text";
 
 export type RowActionItem = {
   label: string;
@@ -189,8 +176,7 @@ export type ProjectRow = {
   kind?: string;
   language?: string;
   panel?:
-    | { kind: "terminal"; title: string; lines: TerminalLineData[] }
-    | { kind: "code"; title: string; code: string };
+    { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
 };
 
 export type ProviderVendor = {

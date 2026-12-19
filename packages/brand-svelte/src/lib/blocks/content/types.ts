@@ -19,9 +19,7 @@ export type { ChangeItem, ChangeSpots, ChangeRelease as Release } from "@hmziqrs
 export type { PostItem } from "@hmziqrs/brand-core/vocabulary";
 
 export type LegalBlock =
-  | readonly ["p" | "caps", string]
-  | readonly ["ul", string[]]
-  | readonly ["defs", [term: string, text: string][]];
+  readonly ["p" | "caps", string] | readonly ["ul", string[]] | readonly ["defs", [term: string, text: string][]];
 
 export type LegalDoc = {
   title: string;

@@ -1,22 +1,47 @@
 ---
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import Chip from "#brand/components/chip.astro";
 import Container from "#brand/blocks/site/container.astro";
-import { chipGroup } from "@hmziqrs/brand-core/recipes";
+import { Button } from "#brand/starwind/button/index.ts";
+import { chipGroup, focusRing, type } from "@hmziqrs/brand-core/recipes";
 import PageHero from "../../components/page/page-hero.astro";
-import BlockGroup from "../../components/blocks/block-group.astro";
-import { CATEGORIES } from "../../components/blocks/catalog.ts";
+import PageSection from "../../components/page/page-section.astro";
+import { CATEGORIES, kebab } from "../../components/blocks/catalog.ts";
 import Site from "../../layouts/Site.astro";
 
 const items = ["all", ...CATEGORIES.map((category) => category.slug)];
-const titles: Record<string, string> = Object.fromEntries(CATEGORIES.map((category) => [category.slug, category.title]));
+const titles: Record<string, string> = Object.fromEntries(
+  CATEGORIES.map((category) => [category.slug, category.title]),
+);
 const itemText = (item: string) => (item === "all" ? "All" : titles[item]);
+const countText = (count: number) => `${count} ${count === 1 ? "block" : "blocks"}`;
+const rowClass = [
+  "flex flex-col gap-1 px-3 py-4 hover:bg-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6",
+  focusRing,
+];
 ---
 
-<Site title="Blocks" description="Full-width previews of every block in the kit, grouped by category.">
-  <PageHero title="Blocks" lede="Full-width previews of every block. Open a block for widths and code." />
+<Site title="Blocks" description="Browse kit blocks by category and open any block for widths and code.">
+  <PageHero title="Blocks" lede="Pick a category for full-width previews, or select a block below." />
+  <nav aria-label="Block categories" class="pb-12 md:pb-16">
+    <Container size="wide">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          CATEGORIES.map((category) => (
+            <li>
+              <OutlineCard href={`/blocks/${category.slug}/`} class="h-full gap-1">
+                <span class="text-lg font-medium">{category.title}</span>
+                <span class={type.small}>{countText(category.entries.length)}</span>
+              </OutlineCard>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </nav>
   <div class="sticky top-16 z-30 border-b border-foreground/10 bg-background/90 py-4 backdrop-blur">
     <Container size="wide">
-      <div data-block-filter role="group" aria-label="Block categories" class={chipGroup}>
+      <div data-block-filter role="group" aria-label="Filter blocks by category" class={chipGroup}>
         {
           items.map((item) => (
             <Chip pressed={item === "all"} data-block-chip="" data-value={item}>
@@ -27,10 +52,35 @@ const itemText = (item: string) => (item === "all" ? "All" : titles[item]);
       </div>
     </Container>
   </div>
-  <div class="py-16 md:py-24">
-    <Container size="wide" class="flex flex-col gap-24">
-      {CATEGORIES.map((category) => <BlockGroup category={category} />)}
-    </Container>
+  <div class="pb-16 md:pb-24">
+    {
+      CATEGORIES.map((category) => (
+        <div data-block-group={category.slug} class="scroll-mt-40">
+          <PageSection id={category.slug} title={category.title} lede={countText(category.entries.length)}>
+            <div slot="aside" class="w-fit">
+              <Button href={`/blocks/${category.slug}/`} variant="outline">View previews</Button>
+            </div>
+            <ul class="flex flex-col divide-y divide-foreground/10 border-y border-foreground/10">
+              {category.entries.map((entry) => (
+                <li id={kebab(entry.name)} class="scroll-mt-40">
+                  {entry.href ? (
+                    <a href={entry.href} class:list={rowClass}>
+                      <span class="shrink-0 font-medium text-foreground">{entry.name}</span>
+                      <span class="min-w-0 truncate text-sm text-muted-foreground sm:text-end">{entry.visual}</span>
+                    </a>
+                  ) : (
+                    <div class="flex flex-col gap-1 px-3 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <span class="shrink-0 font-medium text-foreground">{entry.name}</span>
+                      <span class="min-w-0 truncate text-sm text-muted-foreground sm:text-end">{entry.visual}</span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </PageSection>
+        </div>
+      ))
+    }
   </div>
 </Site>
 

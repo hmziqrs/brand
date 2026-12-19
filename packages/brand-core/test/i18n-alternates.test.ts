@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { localizedAlternates, localizedSitemap } from "../src/i18n/routing";
 
 const locales = ["en", "ar", "de"];

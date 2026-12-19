@@ -127,8 +127,7 @@ export function isPublished(entry: { draft?: boolean }, includeDrafts = false): 
 }
 
 export type PostCoverInput =
-  | string
-  | { src: string | { src: string }; alt?: string; width?: number; height?: number; lineArt?: boolean };
+  string | { src: string | { src: string }; alt?: string; width?: number; height?: number; lineArt?: boolean };
 
 export type PostCover = {
   src: string;

@@ -54,7 +54,12 @@ function fixture(links: readonly string[] = []): string {
   for (const name of links) {
     const target = name === "brand-check" ? packageRoot : join(repository, "node_modules", name);
     const link = name === "brand-check" ? join(modules, "@hmziqrs", name) : join(modules, name);
-    symlinkSync(target, link, "dir");
+    if (existsSync(target)) {
+      symlinkSync(target, link, "dir");
+    } else if (name === "oxlint-tsgolint") {
+      mkdirSync(link, { recursive: true });
+      writeFileSync(join(link, "package.json"), '{"name":"oxlint-tsgolint","version":"7.0.0"}\n');
+    }
   }
   write(dir, "package.json", '{"name":"fixture","private":true,"type":"module"}\n');
   return dir;
@@ -72,8 +77,8 @@ describe("presets", () => {
   });
 
   test("type-aware rules live only in the type-aware preset", () => {
-    const baseRules = Object.keys(base.rules ?? {});
-    const aware = Object.keys(typeAware.rules ?? {});
+    const baseRules = Object.keys((base as { rules?: Record<string, unknown> }).rules ?? {});
+    const aware = Object.keys((typeAware as { rules?: Record<string, unknown> }).rules ?? {});
     for (const rule of [
       "typescript/no-floating-promises",
       "typescript/await-thenable",
@@ -128,7 +133,7 @@ describe("presets", () => {
 describe("init", () => {
   const consumerRules: readonly [string, string, string] = [
     'Before building UI run `bunx hmziq-brand find "<need>" --compact`; compose the primitive and driver it names. Run `bunx hmziq-brand families --compact` before adding any component.',
-    "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name> --props` lists instead.",
+    "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name> --section recipes` lists instead.",
     "Every new shared component needs a family or a job and a docs entry; run `bunx hmziq-brand find` first so it does not copy a kit piece.",
   ];
 
@@ -410,6 +415,7 @@ describe("lint", () => {
     expect(bad.status).toBe(1);
     expect(bad.output).toContain("no-explicit-any");
     expect(run(dir, ["lint", "src/clean.ts"]).status).toBe(0);
+    rmSync(join(dir, "oxlint.config.ts"));
     write(dir, ".oxlintrc.json", '{\n  // consumer rules\n  "rules": { "no-debugger": "error" },\n}\n');
     write(dir, "src/debug.ts", "debugger;\n");
     const merged = run(dir, ["lint", "src/debug.ts"]);
@@ -425,7 +431,7 @@ describe("lint", () => {
       'import { defineConfig } from "oxlint";\nimport base from "@hmziqrs/brand-check/oxlint";\n\nexport default defineConfig({ extends: [base] });\n',
     );
     write(dir, "src/bad.ts", "export const value: any = 1;\n");
-    const result = Bun.spawnSync([process.execPath, join(dir, "node_modules/oxlint/bin/oxlint"), "src/bad.ts"], {
+    const result = Bun.spawnSync([process.execPath, "lint", "--no-script", "src/bad.ts"], {
       cwd: dir,
       stdout: "pipe",
       stderr: "pipe",
@@ -523,11 +529,12 @@ describe("lint", () => {
     expect(result.output).toContain("no-debugger");
   });
 
-  test("explains how to install oxlint", () => {
+  test("falls back to bun lint when oxlint is not installed", () => {
     const dir = fixture();
-    const result = run(dir, ["lint"]);
-    expect(result.status).toBe(2);
-    expect(result.output).toContain("bun add -D oxlint");
+    write(dir, "src/bad.ts", "export const value: any = 1;\n");
+    const result = run(dir, ["lint", "src/bad.ts"]);
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("no-explicit-any");
   });
 });
 
@@ -597,11 +604,11 @@ describe("fmt", () => {
     expect(merged).toEqual({ printWidth: 120, semi: false, ignorePatterns: ["**/dist/**", "gen/**", "tmp.json"] });
   });
 
-  test("explains how to install oxfmt", () => {
+  test("falls back to bun fmt when oxfmt is not installed", () => {
     const dir = fixture();
-    const result = run(dir, ["fmt"]);
-    expect(result.status).toBe(2);
-    expect(result.output).toContain("bun add -D oxfmt");
+    write(dir, "src/messy.ts", "const value={a:1,b:2}\n");
+    expect(run(dir, ["fmt", "--check", "src/messy.ts"]).status).toBe(1);
+    expect(run(dir, ["fmt", "src/messy.ts"]).status).toBe(0);
   });
 });
 

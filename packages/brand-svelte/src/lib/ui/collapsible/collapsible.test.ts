@@ -1,18 +1,17 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import CollapsibleHarness from "../../../../test/collapsible-harness.svelte";
 
-const trigger = () => page.getByRole("button", { name: "Can I use this in my project?" });
-const content = () => page.getByText("Yes. Free to use for personal and commercial projects. No attribution required.");
+const CONTENT_TEXT = "Yes. Free to use for personal and commercial projects. No attribution required.";
+const trigger = () => screen.getByRole("button", { name: "Can I use this in my project?" });
+const content = () => screen.getByText(CONTENT_TEXT);
 
 test("when collapsable trigger is clicked, should show content", async () => {
-  await render(CollapsibleHarness);
+  render(CollapsibleHarness);
 
-  await userEvent.click(trigger());
-  await expect.element(content()).toBeVisible();
+  await fireEvent.click(trigger());
+  await waitFor(() => expect(content().hidden).toBe(false));
 
-  await userEvent.click(trigger());
-  await expect.element(content()).not.toBeVisible();
+  await fireEvent.click(trigger());
+  await waitFor(() => expect(content().hidden).toBe(true));
 });

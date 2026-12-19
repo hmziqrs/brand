@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export type Driver = { aria?: string; slot?: string; use?: string };
+export type Driver = { slot?: string; use?: string };
 export type Recipe = { need: string; compose: string };
 export type Family = {
   family: string;
@@ -12,7 +12,7 @@ export type Family = {
   replaces: string[];
   replacedBy?: Partial<Record<string, string>>;
 };
-export type Link = { import: string | null; file?: string | null };
+export type Link = { import: string | null };
 export type Piece = {
   name: string;
   role: string | null;
@@ -23,12 +23,12 @@ export type Piece = {
   svelte: Link | null;
   astro: Link | null;
   composes: string[];
-  replacedBy: string | null;
 };
 export type KitParts = { svelte?: readonly string[]; astro?: readonly string[] };
 export type KitSlots = { svelte?: readonly string[]; astro?: readonly string[] };
 export type CliPieceDetail = {
   props?: readonly string[];
+  propsType?: string;
   parts?: KitParts;
   slots?: KitSlots;
   note?: string;
@@ -67,7 +67,6 @@ type RawPiece = {
   s?: string;
   a?: string;
   composes?: string[];
-  replacedBy?: string;
 };
 type RawIndex = {
   version: string;
@@ -123,7 +122,6 @@ export function registryIndex(): RegistryIndex {
       svelte: { import: expandImport(piece.s, piece.name, "@hmziqrs/brand-svelte") },
       astro: { import: expandImport(piece.a, piece.name, "@hmziqrs/brand-astro") },
       composes: piece.composes ?? [],
-      replacedBy: piece.replacedBy ?? null,
     })),
     pageSlugs: raw.pageSlugs,
   };
@@ -166,7 +164,7 @@ export function pageForSlug(slug: string): Page | undefined {
   return registryDetails().pages.find((page) => page.slug.toLowerCase() === wanted);
 }
 
-function pathOnly(path: string): string {
+export function pathOnly(path: string): string {
   return path.replace(/#.*$/, "").replace(/\/?$/, "/");
 }
 
@@ -186,12 +184,17 @@ function editDistance(a: string, b: string): number {
   return row[b.length] ?? 0;
 }
 
+function isSuggestablePiece(piece: Piece): boolean {
+  if (piece.role === "internal" || piece.role === "deprecated") return false;
+  return Boolean(piece.docs) || Boolean(piece.svelte?.import) || Boolean(piece.astro?.import);
+}
+
 export function closestNames(name: string, count = 3): string[] {
   const index = registryIndex();
   const wanted = name.toLowerCase();
   const seen = new Set<string>();
   const names = [
-    ...index.pieces.map((piece) => piece.name),
+    ...index.pieces.filter(isSuggestablePiece).map((piece) => piece.name),
     ...index.families.map((family) => family.family),
     ...index.pageSlugs,
   ].filter((candidate) => {

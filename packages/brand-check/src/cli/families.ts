@@ -8,7 +8,7 @@ Lists the component families: one line each, with the primitive, its drivers
 and the docs URL.
 
 Options:
-  --compact    omit docs origin and empty drivers
+  --compact    accepted for compatibility (compact output is the default)
   --json       print the families as compact JSON
   -h, --help   show this`;
 
@@ -56,14 +56,9 @@ function execute(argv: string[]): number {
     return 0;
   }
   for (const row of rows) {
-    if (values.compact) {
-      const drivers = row.drivers.length > 0 ? ` [${row.drivers.join("|")}]` : "";
-      const path = row.docs ? `  ${row.docs.replace(/^https:\/\/brand\.hmziq\.rs/, "")}` : "";
-      console.log(`${row.family}  ${row.primitive}${drivers}${path}`);
-      continue;
-    }
-    const drivers = row.drivers.length > 0 ? row.drivers.join("|") : "none";
-    console.log(`${row.family}  ${row.primitive}  drivers: ${drivers}  ${row.docs ?? ""}`.trimEnd());
+    const drivers = row.drivers.length > 0 ? ` [${row.drivers.join("|")}]` : "";
+    const path = row.docs ? `  ${row.docs.replace(/^https:\/\/brand\.hmziq\.rs/, "")}` : "";
+    console.log(`${row.family}  ${row.primitive}${drivers}${path}`);
   }
   return 0;
 }

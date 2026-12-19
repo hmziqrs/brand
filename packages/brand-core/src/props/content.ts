@@ -127,8 +127,10 @@ export type MagazineIndexLabels = {
 };
 
 export type MagazineIndexProps = {
+  posts: readonly PostItem[];
   lead?: string;
   topics: readonly string[];
+  tone?: Site["topicTone"];
   title: string;
   accent?: string;
   lede?: string;
@@ -147,6 +149,7 @@ export type PullQuoteProps = {
 };
 
 export type ReleaseHeadProps = {
+  release: ChangeRelease;
   level?: 2 | 3;
   longDate?: boolean;
 };

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { pointerField } from "../src/motion/ring-field";
 
 describe("ring field pointer", () => {

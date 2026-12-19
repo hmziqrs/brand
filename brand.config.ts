@@ -54,11 +54,8 @@ const kitSources = ["packages/brand-svelte/src/lib", "packages/brand-astro/src"]
 const kitDemo = [
   "packages/brand-svelte/src/lib/templates/**",
   "packages/brand-svelte/src/lib/tweakers/**",
-  "packages/brand-svelte/src/lib/styles/typeset-*.svelte",
-  "packages/brand-svelte/src/lib/ui/message-scroller/story-*.svelte",
   "packages/brand-svelte/src/lib/components/app-mock.svelte",
   "packages/brand-astro/src/components/app-mock.astro",
-  "packages/brand-svelte/src/lib/components/donate/donate-demo-wallet.svelte",
 ];
 const i18nRules = ["literal-text", "rtl", "intl", "messages", "locale-links"] as const;
 
@@ -190,7 +187,6 @@ export default defineConfig({
           "packages/brand-svelte/src/lib/blocks/app/collection/bulk-action-bar.svelte",
           "packages/brand-svelte/src/lib/blocks/content/rich-text.svelte",
           "packages/brand-svelte/src/lib/components/crypto-donate.svelte",
-          "packages/brand-svelte/src/lib/components/donate/donate-demo-wallet.svelte",
           "packages/brand-svelte/src/lib/components/inline-code.svelte",
         ],
       },

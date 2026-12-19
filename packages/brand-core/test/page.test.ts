@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { mountEach, onPage } from "../src/page";
 
 const disposers: (() => void)[] = [];
@@ -61,11 +61,13 @@ describe("onPage", () => {
   });
 
   it("waits for DOMContentLoaded while the page is parsing", () => {
-    const state = vi.spyOn(document, "readyState", "get").mockReturnValue("loading");
+    const previous = Object.getOwnPropertyDescriptor(document, "readyState");
+    Object.defineProperty(document, "readyState", { value: "loading", configurable: true });
     const setup = vi.fn();
     track(onPage(setup));
     expect(setup).not.toHaveBeenCalled();
-    state.mockRestore();
+    if (previous) Object.defineProperty(document, "readyState", previous);
+    else Reflect.deleteProperty(document, "readyState");
     document.dispatchEvent(new Event("DOMContentLoaded"));
     document.dispatchEvent(new Event("astro:page-load"));
     expect(setup).toHaveBeenCalledTimes(1);

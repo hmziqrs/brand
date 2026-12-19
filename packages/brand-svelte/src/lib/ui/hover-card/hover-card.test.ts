@@ -1,18 +1,18 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import HoverCardHarness from "../../../../test/hover-card-harness.svelte";
 
 const CONTENT = "The React Framework - created and maintained by @vercel.";
 
 test("when hovering over trigger, should show hover card content", async () => {
-  await render(HoverCardHarness);
-  const trigger = page.getByText("Hover", { exact: true });
+  render(HoverCardHarness);
+  const trigger = screen.getByText("Hover");
 
-  await userEvent.hover(trigger);
-  await expect.element(page.getByText(CONTENT)).toBeInTheDocument();
+  await fireEvent.pointerEnter(trigger);
+  expect(await screen.findByText(CONTENT)).toBeTruthy();
 
-  await userEvent.unhover(trigger);
-  await expect.poll(() => page.getByText(CONTENT).query()).toBeNull();
+  await fireEvent.pointerLeave(trigger);
+  await waitFor(() => {
+    expect(screen.queryByText(CONTENT)).toBeNull();
+  });
 });

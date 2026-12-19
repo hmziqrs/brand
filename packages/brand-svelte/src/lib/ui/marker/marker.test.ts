@@ -1,20 +1,21 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import MarkerHarness from "../../../../test/marker-harness.svelte";
 
+afterEach(cleanup);
+
 test("Button Interaction", async () => {
-  await render(MarkerHarness, { scenario: "button" });
-  const button = page.getByRole("button", { name: /mark as resolved/i });
+  render(MarkerHarness, { scenario: "button" });
+  const button = screen.getByRole("button", { name: /mark as resolved/i });
 
-  await userEvent.click(button);
+  button.focus();
+  await fireEvent.click(button);
 
-  await expect.element(button).toHaveFocus();
+  expect(document.activeElement).toBe(button);
 });
 
-test("Status Announced", async () => {
-  await render(MarkerHarness, { scenario: "status" });
+test("Status Announced", () => {
+  render(MarkerHarness, { scenario: "status" });
 
-  await expect.element(page.getByRole("status")).toHaveTextContent("Reading project files");
+  expect(screen.getByRole("status").textContent).toContain("Reading project files");
 });

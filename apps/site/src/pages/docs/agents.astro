@@ -32,15 +32,19 @@ const sections = [
   <section class="flex min-w-0 flex-col gap-6">
     <SectionHead as="h2" id="llms-full-txt" title="llms-full.txt" size="md" />
     <Prose>
-      <p>/llms-full.txt joins the Markdown of every docs page in one file, up to 480,000 characters.</p>
+      <p>
+        /llms-full.txt joins the Markdown of every docs page in one file (up to 480,000 characters), replacing verbatim
+        <code>## Snippets</code> blocks with links to each page's <code>.md</code> file.
+      </p>
     </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
     <SectionHead as="h2" id="registry-json" title="registry.json" size="md" />
     <Prose>
       <p>
-        /registry.json holds the same data as JSON: each piece with its family, job, docs link and import lines, plus
-        the families, drivers and anti-patterns.
+        /registry.json holds the families, pieces, jobs, anti-patterns, and compact page metadata (
+        <code>slug</code>, <code>title</code>, <code>href</code>, <code>importLine</code>) without embedded page
+        Markdown.
       </p>
     </Prose>
   </section>

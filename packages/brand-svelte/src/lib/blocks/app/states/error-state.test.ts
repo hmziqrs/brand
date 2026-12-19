@@ -1,13 +1,13 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import ErrorState from "./error-state.svelte";
 
+afterEach(cleanup);
+
 test("Error, retry in progress", async () => {
-  await render(ErrorState, { onRetry: () => new Promise<void>(() => {}) });
-  await userEvent.click(page.getByRole("button"));
+  render(ErrorState, { onRetry: () => new Promise<void>(() => {}) });
+  await fireEvent.click(screen.getByRole("button"));
   const root = document.querySelector<HTMLElement>('[data-slot="error-state"]');
   if (!root) throw new Error("error state did not render");
-  await expect.element(page.elementLocator(root)).toHaveAttribute("data-retrying", "true");
+  expect(root.getAttribute("data-retrying")).toBe("true");
 });

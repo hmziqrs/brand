@@ -18,7 +18,7 @@ export default defineConfig({
       },
     },
     {
-      files: ["apps/*/scripts/**", "packages/*/scripts/**", "assets/**/scripts/**", "boilerplates/**/scripts/**"],
+      files: ["apps/*/scripts/**", "packages/*/scripts/**"],
       rules: {
         "max-lines-per-function": [
           "error",

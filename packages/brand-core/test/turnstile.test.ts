@@ -1,9 +1,10 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { afterEach, describe, expect, it } from "bun:test";
 import { readTurnstileApi } from "../src/turnstile";
 
 describe("readTurnstileApi", () => {
   afterEach(() => {
-    vi.unstubAllGlobals();
+    unstubAllGlobals();
   });
 
   it("returns undefined without a window", () => {
@@ -11,18 +12,18 @@ describe("readTurnstileApi", () => {
   });
 
   it("returns undefined when window.turnstile is missing", () => {
-    vi.stubGlobal("window", {});
+    stubGlobal("window", {});
     expect(readTurnstileApi()).toBeUndefined();
   });
 
   it("returns undefined when window.turnstile is an element without render", () => {
-    vi.stubGlobal("window", { turnstile: { tagName: "DIV", reset: () => {} } });
+    stubGlobal("window", { turnstile: { tagName: "DIV", reset: () => {} } });
     expect(readTurnstileApi()).toBeUndefined();
   });
 
   it("returns the API object when render is a function", () => {
     const api = { render: () => "wid-1", reset: () => {}, remove: () => {} };
-    vi.stubGlobal("window", { turnstile: api });
+    stubGlobal("window", { turnstile: api });
     expect(readTurnstileApi()).toBe(api);
   });
 });

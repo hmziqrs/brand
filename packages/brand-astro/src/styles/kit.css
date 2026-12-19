@@ -19,32 +19,7 @@
   }
 }
 
-@theme {
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--starwind-accordion-content-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--starwind-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-}
-
 @theme inline {
-  --color-primary-accent: var(--primary-accent);
-  --color-secondary-accent: var(--secondary-accent);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-success: var(--success);
@@ -61,23 +36,11 @@
 .light,
 .dark,
 [data-variant="glass-dark"] {
-  --primary-accent: var(--primary);
-  --secondary-accent: var(--foreground);
   --error: var(--destructive);
   --outline: var(--ring);
-  --sidebar-background: var(--sidebar);
   --sidebar-outline: var(--sidebar-ring);
   --error-foreground: var(--background);
   --success-foreground: var(--background);
   --warning-foreground: var(--background);
   --info-foreground: var(--background);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-outline/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
 }

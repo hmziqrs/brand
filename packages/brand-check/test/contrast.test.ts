@@ -73,7 +73,7 @@ describe("contrast command", () => {
       "node_modules/@hmziqrs/brand-astro/src/styles/kit.css",
       ':root, .light, .dark, [data-variant="glass-dark"] { --error: oklch(0.5 0.2 25); --error-foreground: oklch(1 0 0); --success: oklch(0.5 0.2 150); --success-foreground: oklch(1 0 0); --warning: oklch(0.8 0.15 80); --warning-foreground: oklch(0.2 0 0); --info: oklch(0.5 0.15 250); --info-foreground: oklch(1 0 0) }',
     );
-    const out = run(["contrast"], root);
+    const out = run(["contrast", "--all"], root);
     expect(out.status).toBe(0);
     expect(out.stdout).toContain("Error fill text (kit)");
     expect(out.stdout).toContain(
@@ -84,7 +84,11 @@ describe("contrast command", () => {
   test("marks a pair that passes only by its brand waiver as waived, and still exits 0", () => {
     const root = join(dir, "waived");
     mkdirSync(root, { recursive: true });
-    const out = run(["contrast"], root);
+    const summaryOnly = run(["contrast"], root);
+    expect(summaryOnly.status).toBe(0);
+    expect(summaryOnly.stdout.trim().split("\n")).toHaveLength(2);
+    expect(summaryOnly.stdout).toContain("pairs pass AA in dark and light");
+    const out = run(["contrast", "--all"], root);
     expect(out.status).toBe(0);
     const line = (label: string) => out.stdout.split("\n").find((row) => row.includes(label)) ?? "";
     expect(line("Brand links on the page")).toMatch(
@@ -110,8 +114,12 @@ describe("contrast command", () => {
     );
     const out = run(["contrast", "--theme", palette], root);
     expect(out.status).toBe(1);
-    expect(out.stdout).toMatch(/^FAIL {3}Body text on the page/m);
-    expect(out.stdout).toMatch(/^waived Brand links on the page/m);
+    expect(out.stdout).toMatch(/^FAIL +Body text on the page/m);
+    expect(out.stdout).not.toMatch(/^waived /m);
+    const all = run(["contrast", "--theme", palette, "--all"], root);
+    expect(all.status).toBe(1);
+    expect(all.stdout).toMatch(/^FAIL {3}Body text on the page/m);
+    expect(all.stdout).toMatch(/^waived Brand links on the page/m);
   });
 
   test("a missing theme file is a usage error", () => {
@@ -128,6 +136,12 @@ describe("contrast command", () => {
     const json = run(["contrast", "--format", "json"], root);
     expect(json.status).toBe(0);
     expect(JSON.parse(json.stdout).pass).toBe(true);
+    const jsonAlias = run(["contrast", "--json"], root);
+    expect(jsonAlias.status).toBe(0);
+    expect(jsonAlias.stdout).toBe(json.stdout);
+    const jsonFailures = run(["contrast", "--json", "--failures-only"], root);
+    expect(jsonFailures.status).toBe(0);
+    expect(JSON.parse(jsonFailures.stdout).results).toEqual([]);
     const help = run(["contrast", "--help"], root);
     expect(help.status).toBe(0);
     expect(help.stdout).toContain("--theme");

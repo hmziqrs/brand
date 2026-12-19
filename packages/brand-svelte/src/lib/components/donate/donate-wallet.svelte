@@ -39,12 +39,12 @@
 	import DonateText from "./donate-text.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
-	import type { DonateOption, DonateRoute } from "../crypto-chains.js";
+	import type { DonateOption, DonateRoute } from "@hmziqrs/brand-core/donate/chains";
 	import { shortAddress } from "../crypto-donate.svelte.js";
 	import { formatList, formatNumber } from "@hmziqrs/brand-core/i18n/format";
 	import { familyName, payLink, sendSteps, walletParts } from "@hmziqrs/brand-core/donate/state";
 	import type { DonateWalletLabels } from "@hmziqrs/brand-core/props";
-	import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "../crypto-wallets.js";
+	import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "@hmziqrs/brand-core/donate/wallets";
 
 	let {
 		coin,

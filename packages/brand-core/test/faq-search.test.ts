@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { faqCount, faqMatches, faqNumber, faqTopics, type FaqEntry } from "../src/faq-search";
 
 const entries: FaqEntry[] = [

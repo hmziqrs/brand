@@ -1,26 +1,30 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import DrawerHarness from "../../../../test/drawer-harness.svelte";
 
+afterEach(cleanup);
+
 const openDrawer = async () => {
-  await userEvent.click(page.getByRole("button", { name: "Open", exact: true }));
-  await expect.element(page.getByRole("dialog")).toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Open" }));
+  expect(await screen.findByRole("dialog")).toBeTruthy();
 };
 
 test("when clicking Submit button, should close the drawer", async () => {
-  await render(DrawerHarness);
+  render(DrawerHarness);
   await openDrawer();
 
-  await userEvent.click(page.getByRole("button", { name: "Submit", exact: true }));
-  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });
 
 test("when clicking Cancel button, should close the drawer", async () => {
-  await render(DrawerHarness);
+  render(DrawerHarness);
   await openDrawer();
 
-  await userEvent.click(page.getByRole("button", { name: "Cancel", exact: true }));
-  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });

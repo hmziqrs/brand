@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 
 import sharp from "sharp";
 
-import * as testCard from "../../assets/test/source/test-card.ts";
 import * as socialBanners from "../../assets/social/source/banners.ts";
 import * as socialOg from "../../assets/social/source/og.ts";
 import * as socialPostCover from "../../assets/social/source/post-cover.ts";
@@ -89,13 +88,6 @@ const baseInputDirs: string[] = ["packages/brand-core/src/motion", "assets/fonts
 const staticFontExts = /\.(ttf|otf)$/;
 
 export const targets: Target[] = [
-  {
-    id: "test-card",
-    dir: "assets/test",
-    source: "assets/test/source",
-    settings: testCard.settings,
-    render: testCard.render,
-  },
   {
     id: "social",
     dir: "assets/social",

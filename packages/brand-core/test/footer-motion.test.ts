@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { bayer8, mix, mountCanvas } from "../src/motion/canvas";
 import { ditherBlock } from "../src/motion/dither-name";
 import { heatLevel } from "../src/motion/heat-field";
@@ -82,21 +83,21 @@ describe("canvas loop", () => {
     frames = new Map();
     nextFrame = 0;
     doc = Object.assign(new EventTarget(), { hidden: false });
-    vi.stubGlobal("document", doc);
-    vi.stubGlobal("requestAnimationFrame", (run: (now: number) => void) => {
+    stubGlobal("document", doc);
+    stubGlobal("requestAnimationFrame", (run: (now: number) => void) => {
       nextFrame++;
       frames.set(nextFrame, run);
       return nextFrame;
     });
-    vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
-    vi.stubGlobal(
+    stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
+    stubGlobal(
       "ResizeObserver",
       class {
         observe() {}
         disconnect() {}
       },
     );
-    vi.stubGlobal(
+    stubGlobal(
       "IntersectionObserver",
       class {
         constructor(callback: typeof intersect) {
@@ -107,7 +108,7 @@ describe("canvas loop", () => {
       },
     );
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => unstubAllGlobals());
 
   it("requests no frame while the canvas is off-screen and resumes without a jump", () => {
     const draw = vi.fn();

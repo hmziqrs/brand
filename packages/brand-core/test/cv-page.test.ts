@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { cvLatest, cvProjectItems, cvProjectsLine, type CvProject, type CvRole } from "../src/cv-page";
 
 const role = (org: string, dates: string, now?: boolean): CvRole => ({

@@ -1,8 +1,8 @@
-import type {} from "@vitest/browser/matchers";
-import { describe, expect, test } from "vitest";
-import { page } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, describe, expect, test } from "bun:test";
+import { cleanup, render, screen } from "@testing-library/svelte";
 import TabStripHarness from "../../../test/tab-strip-harness.svelte";
+
+afterEach(cleanup);
 
 const cases = [
   { variant: "line", driver: "panel", role: "tab" },
@@ -14,14 +14,13 @@ const cases = [
 ] as const;
 
 describe("TabStrip item icons", () => {
-  test.each(cases)("$variant $driver draws a decorative icon before the label", async ({ variant, driver, role }) => {
-    await render(TabStripHarness, { variant, driver });
+  test.each(cases)("$variant $driver draws a decorative icon before the label", ({ variant, driver, role }) => {
+    render(TabStripHarness, { variant, driver });
 
     for (const label of ["Inbox", "Sent"]) {
-      const item = page.getByRole(role, { name: label, exact: true });
-      await expect.element(item).toBeInTheDocument();
+      const element = screen.getByRole(role, { name: label });
+      expect(document.body.contains(element)).toBe(true);
 
-      const element = item.element();
       const icon = element.firstElementChild;
       expect(icon?.tagName.toLowerCase()).toBe("svg");
       expect(icon?.getAttribute("aria-hidden")).toBe("true");

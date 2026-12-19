@@ -518,11 +518,12 @@ function validateRedirectRules(content: string, label: string): void {
 
 function addProjectTooling(pkgPath: string): void {
   const pkg = readJson<PkgJson>(pkgPath);
-  const rootPkg = readJson<{ devDependencies?: Record<string, string> }>(join(root, "package.json"));
-  const brandCheckVersion = readJson<PkgJson>(join(root, "packages/brand-check/package.json")).version;
-  pkg.devDependencies = { ...pkg.devDependencies, cf: "1.0.0", "@hmziqrs/brand-check": `^${brandCheckVersion}` };
+  const brandCheckPkg = readJson<PkgJson & { peerDependencies?: Record<string, string> }>(
+    join(root, "packages/brand-check/package.json"),
+  );
+  pkg.devDependencies = { ...pkg.devDependencies, cf: "1.0.0", "@hmziqrs/brand-check": `^${brandCheckPkg.version}` };
   for (const tool of ["oxlint", "oxfmt", "oxlint-tsgolint"]) {
-    const version = rootPkg.devDependencies?.[tool];
+    const version = brandCheckPkg.peerDependencies?.[tool];
     if (version) pkg.devDependencies[tool] = version;
   }
   const outDir = kind === "astro" ? "./dist" : "./build";

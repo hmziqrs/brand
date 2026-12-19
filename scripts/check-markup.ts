@@ -26,7 +26,7 @@ const fixtures: Record<string, Fixture> = {
   ...(extraPath ? JSON.parse(readFileSync(extraPath, "utf8")).fixtures : {}),
 };
 const astroApp = join(root, "boilerplates/astro-app");
-const vitestConfig = join(root, "scripts/markup/vitest.config.ts");
+const astroRunner = join(root, "scripts/markup/render-astro.ts");
 const MAX_DIFF_LINES = 60;
 
 const baseOf = (key: string): string => key.replace(/#.*$/, "");
@@ -126,7 +126,7 @@ async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
         all.map(({ name, astro, props, slots, functions }) => ({ name, file: astro, props, slots, functions })),
       ),
     );
-    const proc = Bun.spawn(["bunx", "vitest@5.0.3", "run", "--config", vitestConfig], {
+    const proc = Bun.spawn(["bun", astroRunner], {
       cwd: astroApp,
       env: { ...process.env, MARKUP_JOBS: jobs, MARKUP_OUT: out },
       stdout: "pipe",
@@ -136,7 +136,7 @@ async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
     const code = await proc.exited;
     if (!existsSync(out)) {
       const tail = `${stdout}\n${stderr}`.trim().split("\n").slice(-20).join("\n");
-      throw new Error(`vitest exited ${code} without writing output\n${tail}`);
+      throw new Error(`astro markup runner exited ${code} without writing output\n${tail}`);
     }
     const results: Record<string, Rendered> = JSON.parse(readFileSync(out, "utf8"));
     for (const [name, html] of Object.entries(results)) rendered.set(name, html);

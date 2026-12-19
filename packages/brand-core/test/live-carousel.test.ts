@@ -1,4 +1,5 @@
-import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { beforeEach, afterEach, expect, it, vi } from "bun:test";
 import { carouselIndex, startLiveCarousel } from "../src/live-carousel.js";
 
 let intersect: (entries: { isIntersecting: boolean }[]) => void;
@@ -7,18 +8,18 @@ let media: EventTarget & { matches: boolean };
 let root: HTMLElement;
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["performance", "setTimeout", "clearTimeout"] });
+  vi.useFakeTimers();
   doc = Object.assign(new EventTarget(), { hidden: false });
   media = Object.assign(new EventTarget(), { matches: false });
   root = Object.assign(new EventTarget(), {
     style: { setProperty: vi.fn() },
     closest: () => null,
   }) as unknown as HTMLElement;
-  vi.stubGlobal("document", doc);
-  vi.stubGlobal("matchMedia", () => media);
-  vi.stubGlobal("requestAnimationFrame", (callback: () => void) => setTimeout(callback, 16));
-  vi.stubGlobal("cancelAnimationFrame", (frame: ReturnType<typeof setTimeout>) => clearTimeout(frame));
-  vi.stubGlobal(
+  stubGlobal("document", doc);
+  stubGlobal("matchMedia", () => media);
+  stubGlobal("requestAnimationFrame", (callback: () => void) => setTimeout(callback, 16));
+  stubGlobal("cancelAnimationFrame", (frame: ReturnType<typeof setTimeout>) => clearTimeout(frame));
+  stubGlobal(
     "IntersectionObserver",
     class {
       constructor(callback: typeof intersect) {
@@ -31,7 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
-  vi.unstubAllGlobals();
+  unstubAllGlobals();
 });
 
 it("cycles, wraps, preserves paused scene time, and releases its animation loop", () => {
@@ -106,7 +107,7 @@ it("counts time once when onIndex moves focus into the card", () => {
   const scene = vi.fn((index: number) => {
     if (index === 1) root.dispatchEvent(new Event("focusin"));
   });
-  vi.stubGlobal("requestAnimationFrame", (callback: () => void) => setTimeout(callback, 3000));
+  stubGlobal("requestAnimationFrame", (callback: () => void) => setTimeout(callback, 3000));
   const carousel = startLiveCarousel(root, scene, vi.fn(), { count: 3, interval: 4000 });
   intersect([{ isIntersecting: true }]);
   vi.advanceTimersByTime(6000);

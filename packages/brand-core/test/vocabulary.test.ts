@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { tocFrom } from "../src/scroll-spy";
 import { artFor, postArtKinds } from "../src/motion/line-art";
 import { legalContents, legalIds, toLegalDocument, type LegalDoc } from "../src/legal-page";
@@ -29,11 +29,11 @@ describe("tocFrom", () => {
 
 describe("artFor", () => {
   it("steps through the kinds by number and hashes strings stably", () => {
-    expect(artFor(0)).toBe(postArtKinds[0]);
-    expect(artFor(postArtKinds.length + 1)).toBe(postArtKinds[1]);
-    expect(artFor(-1)).toBe(postArtKinds[postArtKinds.length - 1]);
+    expect<string>(artFor(0)).toBe(postArtKinds[0] ?? "");
+    expect<string>(artFor(postArtKinds.length + 1)).toBe(postArtKinds[1] ?? "");
+    expect<string>(artFor(-1)).toBe(postArtKinds[postArtKinds.length - 1] ?? "");
     expect(artFor("my-post")).toBe(artFor("My-Post"));
-    expect(postArtKinds).toContain(artFor("anything at all"));
+    expect<readonly string[]>(postArtKinds).toContain(artFor("anything at all"));
     expect(artFor("x", ["rings"])).toBe("rings");
   });
 });

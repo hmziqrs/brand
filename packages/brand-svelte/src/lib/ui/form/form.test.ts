@@ -1,30 +1,33 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { afterEach, expect, mock, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import FormFieldHarness from "../../../../test/form-field-harness.svelte";
+
+afterEach(cleanup);
 
 const SHORT_MESSAGE = "Username must be at least 6 characters.";
 
-const username = () => page.getByLabelText("Username", { exact: true });
-const submit = () => page.getByRole("button", { name: "Submit", exact: true });
-const errorMessage = () => page.getByText(/username must be at least 6 characters/i).query();
+const username = () => screen.getByLabelText("Username");
+const submit = () => screen.getByRole("button", { name: "Submit" });
+const errorMessage = () => screen.queryByText(/username must be at least 6 characters/i);
 
 test("when typing a valid username, should not show an error message", async () => {
-  const onSubmitted = vi.fn();
-  await render(FormFieldHarness, { onSubmitted });
-  await userEvent.fill(username(), "mockuser");
-  await userEvent.click(submit());
+  const onSubmitted = mock();
+  render(FormFieldHarness, { onSubmitted });
+  const input = username();
+  await fireEvent.input(input, { target: { value: "mockuser" } });
+  await fireEvent.click(submit());
 
-  await expect.poll(() => onSubmitted.mock.calls.length).toBe(1);
-  await expect.element(username()).toHaveValue("mockuser");
+  await waitFor(() => {
+    expect(onSubmitted.mock.calls.length).toBe(1);
+  });
+  expect((input as HTMLInputElement).value).toBe("mockuser");
   expect(errorMessage()).toBeNull();
 });
 
 test("when typing a short username, should show an error message", async () => {
-  await render(FormFieldHarness);
-  await userEvent.fill(username(), "fail");
-  await userEvent.click(submit());
+  render(FormFieldHarness);
+  await fireEvent.input(username(), { target: { value: "fail" } });
+  await fireEvent.click(submit());
 
-  await expect.element(page.getByText(SHORT_MESSAGE, { exact: true })).toBeInTheDocument();
+  expect(await screen.findByText(SHORT_MESSAGE)).toBeTruthy();
 });

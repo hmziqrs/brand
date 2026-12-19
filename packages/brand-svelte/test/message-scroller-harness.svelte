@@ -10,8 +10,8 @@
 		MessageScrollerProvider,
 		MessageScrollerViewport,
 	} from "$brand/ui/message-scroller/index.js";
-	import StoryJumpControls from "$brand/ui/message-scroller/story-jump-controls.svelte";
-	import StoryRestorePosition from "$brand/ui/message-scroller/story-restore-position.svelte";
+	import StoryJumpControls from "./story-jump-controls.svelte";
+	import StoryRestorePosition from "./story-restore-position.svelte";
 
 	type TranscriptMessage = { id: string; role: "user" | "assistant"; content: string };
 

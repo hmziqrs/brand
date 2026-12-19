@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { activeHeading } from "../src/scroll-spy";
 import {
   RAIL_CHANGE_EVENT,
@@ -304,7 +305,7 @@ describe("rail marker and route driver", () => {
   afterEach(() => {
     if (original) Object.defineProperty(HTMLElement.prototype, "offsetParent", original);
     else delete (HTMLElement.prototype as { offsetParent?: unknown }).offsetParent;
-    vi.unstubAllGlobals();
+    unstubAllGlobals();
   });
 
   function markedNav() {
@@ -344,7 +345,7 @@ describe("rail marker and route driver", () => {
       unobserve() {}
       disconnect() {}
     }
-    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    stubGlobal("ResizeObserver", FakeResizeObserver);
     const { root, marker, link } = markedNav();
     root.dataset.railDriver = "static";
     disposers.push(bindRail(root));

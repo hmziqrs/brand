@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { BANNER_EVENT, clearDismissed, dismissBanner, onDismissed, readDismissed } from "../src/banner";
 import { CONSENT_OPEN_EVENT, onConsentOpen, openConsent } from "../src/consent";
 
@@ -21,11 +22,11 @@ const storage = (key: string, newValue: string | null) => Object.assign(new Even
 
 beforeEach(() => {
   fake = Object.assign(new EventTarget(), { localStorage: new MemoryStorage(), document: new EventTarget() });
-  vi.stubGlobal("window", fake);
+  stubGlobal("window", fake);
 });
 
 afterEach(() => {
-  vi.unstubAllGlobals();
+  unstubAllGlobals();
 });
 
 describe("banner dismissal", () => {
@@ -70,7 +71,7 @@ describe("banner dismissal", () => {
   });
 
   it("does nothing without a window", () => {
-    vi.unstubAllGlobals();
+    unstubAllGlobals();
     expect(readDismissed("promo")).toBe(false);
     expect(onDismissed("promo", () => {})).toBeTypeOf("function");
   });

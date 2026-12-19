@@ -34,9 +34,16 @@ runs:
           HEAD:packages/brand-check/package.json \
           HEAD:packages/brand-check/tsconfig.json \
           HEAD:packages/brand-check/tsup.config.ts \
+          HEAD:packages/brand-roster \
+          HEAD:skills \
           HEAD:packages/brand-astro/integration \
           HEAD:packages/brand-astro/package.json \
           HEAD:packages/brand-astro/tsup.config.ts \
+          HEAD:packages/brand-svelte/src \
+          HEAD:packages/brand-svelte/static \
+          HEAD:packages/brand-svelte/package.json \
+          HEAD:packages/brand-svelte/tsconfig.json \
+          HEAD:packages/brand-svelte/vite.config.ts \
           HEAD:assets/fonts \
           HEAD:assets/social/source \
           HEAD:scripts/ensure-built.ts \
@@ -60,10 +67,9 @@ runs:
           packages/brand-core/.social
           packages/brand-check/dist
           packages/brand-astro/dist
+          packages/brand-svelte/dist
+          packages/brand-roster/cli-registry-*.json
         key: ${{ steps.key.outputs.dist }}
-    - if: steps.dist.outputs.cache-hit == 'true'
-      shell: bash
-      run: find packages/brand-core/dist packages/brand-check/dist packages/brand-astro/dist -type f -exec touch {} +
     - shell: bash
       run: bun install --frozen-lockfile
     - if: inputs.save-cache == 'true' && steps.bun-cache.outputs.cache-hit != 'true'
@@ -80,4 +86,6 @@ runs:
           packages/brand-core/.social
           packages/brand-check/dist
           packages/brand-astro/dist
+          packages/brand-svelte/dist
+          packages/brand-roster/cli-registry-*.json
         key: ${{ steps.key.outputs.dist }}

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { formatDate as formatDateFromApp, relativeDate } from "../src/app/format";
 import { formatDate, isoDate } from "../src/format";
 import { dateLabel } from "../src/changelog";

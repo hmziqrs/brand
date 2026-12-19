@@ -67,7 +67,7 @@ const theme = [
         <TabStrip variant="segmented" driver="pressed" label={previewCopy.direction} items={direction} value="ltr" data-role="direction" />
         <TabStrip variant="segmented" driver="pressed" label={previewCopy.theme} items={theme} value="light" data-role="theme" />
       </div>
-      <div data-docs-frame data-pagefind-ignore data-floating-root dir="ltr" class="light flex min-h-32 min-w-0 flex-col gap-6 rounded-card border bg-background p-6 text-foreground">
+      <div data-docs-frame data-pagefind-ignore="all" data-floating-root dir="ltr" class="light flex min-h-32 min-w-0 flex-col gap-6 rounded-card border bg-background p-6 text-foreground">
         {AstroDemo && (
           <div data-kit="astro">
             <AstroDemo />

@@ -1,17 +1,24 @@
-import type {} from "@vitest/browser/matchers";
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-svelte";
+import { expect, test } from "bun:test";
+import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import SelectHarness from "../../../../test/select-harness.svelte";
 
+const press = async (element: Element) => {
+  await fireEvent.pointerMove(element, { pointerType: "mouse" });
+  await fireEvent.pointerDown(element, { button: 0, pointerType: "mouse" });
+  await fireEvent.pointerUp(element, { button: 0, pointerType: "mouse" });
+  await fireEvent.click(element);
+};
+
 test("Should Select Option", async () => {
-  await render(SelectHarness);
-  const trigger = page.getByTitle("Select", { exact: true });
+  render(SelectHarness);
+  const trigger = screen.getByTitle("Select");
 
-  await userEvent.click(trigger);
-  await userEvent.click(page.getByRole("option", { name: /banana/i }));
-  await expect.element(trigger).toHaveTextContent("banana");
+  await press(trigger);
+  const option = await screen.findByRole("option", { name: /banana/i });
+  await press(option);
+  await waitFor(() => expect(trigger.textContent?.toLowerCase()).toContain("banana"));
 
-  await userEvent.click(trigger);
-  await expect.element(page.getByRole("option", { name: /banana/i })).toHaveAttribute("aria-selected", "true");
+  await press(trigger);
+  const selected = await screen.findByRole("option", { name: /banana/i });
+  expect(selected.getAttribute("aria-selected")).toBe("true");
 });

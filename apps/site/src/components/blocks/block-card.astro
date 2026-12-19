@@ -22,7 +22,7 @@ const { entry } = Astro.props;
   </header>
   {
     entry.previewable ? (
-      <div class="min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10">
+      <div data-pagefind-ignore="all" class="min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10">
         <BlockPreview entry={entry} />
       </div>
     ) : (

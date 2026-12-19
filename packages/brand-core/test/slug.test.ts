@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { slug, slugs } from "../src/scroll-spy.ts";
 import { legalSectionIds } from "../src/legal-page.ts";
 

@@ -4,11 +4,8 @@
 	import type { NavChild as CoreNavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 
 	export type NavChild = CoreNavChild & { icon?: Component };
-	/** @deprecated use NavChild */
-	export type NavMenuLink = { label: string; body?: string; href: string; icon?: Component };
 	export type NavLink = Omit<NavItem, "children"> & {
 		children?: readonly NavChild[];
-		menu?: NavMenuLink[];
 	};
 	export type NavAnnouncement = import("@hmziqrs/brand-core/props").AnnouncementItem;
 </script>
@@ -77,11 +74,9 @@
 	const based = $derived(linksProp === undefined);
 	const matches = (item: Pick<NavItem, "href" | "match">) => currentPath !== undefined && (config.isCurrent(item, currentPath) || isCurrent(item, currentPath, "/"));
 	const resolve = (path: string | undefined) => (path && based ? config.link(path) : path);
-	const menuLinks = (link: NavLink): readonly NavChild[] =>
-		link.children ?? link.menu?.map((m) => ({ label: m.label, href: m.href, description: m.body, icon: m.icon })) ?? [];
 	const links: Shown[] = $derived(
 		((linksProp ?? config.nav) as readonly NavLink[]).map((item) => {
-			const children = menuLinks(item).map((child) => ({ ...child, href: resolve(child.href) ?? child.href, current: matches(child) }));
+			const children = (item.children ?? []).map((child) => ({ ...child, href: resolve(child.href) ?? child.href, current: matches(child) }));
 			return {
 				...item,
 				href: resolve(item.href),

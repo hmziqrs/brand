@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { blockWords, type RichBlock } from "../src/rich-blocks";
 
 describe("rich blocks", () => {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { defineSite, familyMaterial, isCurrent, mergeSite } from "../src/site";
 import { hmziq, hmziqMaterial, hmziqSites } from "../src/presets/hmziq";
 import { CREDIT_LABEL, KIT_URL } from "../src/credit";

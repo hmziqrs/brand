@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
@@ -65,7 +65,7 @@ describe("shader recipe imports", () => {
       expect(floats[27]).toBe(0.5);
       expect(floats[32]).toBe(look.a.mode);
       expect(floats[44]).toBe(look.b.mode);
-      expect(Array.from(floats.slice(56))).toEqual(Array(8).fill(0));
+      expect(Array.from(floats.slice(56))).toEqual(Array.from<number>({ length: 8 }).fill(0));
     }
   });
 
@@ -74,7 +74,11 @@ describe("shader recipe imports", () => {
     expect(normalizeShaderRecipe({ zoom: 1 }, twill).weave).toBeUndefined();
     const next = normalizeShaderRecipe({ weave: { flat: 3, over: 0.5, filaments: -40 } }, twill);
     expect(next.weave).toEqual({ ...weaveDefaults, flat: 1, over: 0.5, filaments: -10 });
-    expect(normalizeShaderRecipe({ weave: { under: 0.2 } }, next).weave).toEqual({ ...next.weave, under: 0.2 });
+    expect(normalizeShaderRecipe({ weave: { under: 0.2 } }, next).weave).toEqual({
+      ...weaveDefaults,
+      ...next.weave,
+      under: 0.2,
+    });
     expect(() => normalizeShaderRecipe({ weave: { over: "1" } }, twill)).toThrow();
     expect(normalizeShaderRecipe(shaderRecipeDocument(next))).toEqual(next);
     const floats = shaderUniforms(next, 960, 600);
@@ -92,7 +96,7 @@ describe("shader recipe imports", () => {
     ]);
   });
 
-  it("ships responsive poster files for every preset and the PNG example", () => {
+  it("ships responsive poster files for every preset", () => {
     const core = new URL("../", import.meta.url);
     const manifest = readFileSync(new URL("shader-posters.js", core), "utf8");
     for (const look of shaderLooks) {
@@ -100,7 +104,6 @@ describe("shader recipe imports", () => {
       for (const width of [480, 960])
         expect(existsSync(new URL(`shader-textures/${look.id}-${width}.webp`, core))).toBe(true);
     }
-    expect(existsSync(new URL("shader-textures/oxide-bloom.png", core))).toBe(true);
   });
 
   it("detects drift in generated poster outputs", () => {
@@ -110,7 +113,7 @@ describe("shader recipe imports", () => {
     );
     const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
     expect(manifest.presetIds).toEqual(shaderLooks.map((look) => look.id));
-    expect(manifest.generatedFiles).toHaveLength(shaderLooks.length * 2 + 3);
+    expect(manifest.generatedFiles).toHaveLength(shaderLooks.length * 2 + 2);
     for (const output of manifest.generatedFiles) {
       expect(hash(readFileSync(new URL(output.path, root)))).toBe(output.sha256);
     }
