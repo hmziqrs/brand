@@ -2,23 +2,19 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import {
-  allRules,
-  checkHtml,
-  checkSource,
   ConfigError,
-  createScanCache,
   findConfig,
   findConfigPath,
-  htmlRules,
   loadConfig,
   missingStylesheet,
-  MissingRootError,
-  optInRules,
   resolveScopes,
   scopeExemption,
-  sourceRules,
-} from "../../index.ts";
-import type { Finding, HtmlRule, LoadedConfig, ResolvedScope, Rule, ScanCache, SourceRule } from "../../index.ts";
+} from "../config.ts";
+import type { LoadedConfig, ResolvedScope } from "../config.ts";
+import { checkHtml, checkSource } from "../engine.ts";
+import { createScanCache, MissingRootError } from "../files.ts";
+import { allRules, htmlRules, optInRules, sourceRules } from "../rules.ts";
+import type { Finding, HtmlRule, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
@@ -571,13 +567,14 @@ function formatSummary(levelled: readonly Levelled[], fileCount: number, plan: G
   return `\n${plural(errors, "error")}, ${plural(warnings, "warning")} (${summary}) in ${plural(fileCount, "file")} (${scope}).`;
 }
 
-function printFile(file: string, list: readonly Levelled[]): void {
+function printFile(file: string, list: readonly Levelled[], multiMessageRules: ReadonlySet<string>): void {
   console.log(file);
   for (const finding of list) {
     const where = finding.line !== undefined ? String(finding.line).padStart(5) : "    -";
     const slot = finding.slot !== undefined ? ` [${finding.slot}]` : "";
+    const detail = multiMessageRules.has(finding.rule) ? `  (${finding.message})` : "";
     console.log(
-      `${where}  ${finding.level === "error" ? "error" : "warn "}  ${finding.rule.padEnd(8)}  ${finding.snippet}${slot}`,
+      `${where}  ${finding.level === "error" ? "error" : "warn "}  ${finding.rule.padEnd(8)}  ${finding.snippet}${slot}${detail}`,
     );
   }
 }
@@ -629,15 +626,26 @@ function printTextReport(
   plan: GroupPlan,
 ): void {
   const byFile = new Map<string, Levelled[]>();
-  const ruleNotes = new Map<string, string>();
+  const ruleMessages = new Map<string, Set<string>>();
   for (const finding of visible) {
     const key = show(plan.cwd, finding.file);
     const list = byFile.get(key) ?? [];
     list.push(finding);
     byFile.set(key, list);
-    if (!ruleNotes.has(finding.rule)) ruleNotes.set(finding.rule, finding.message);
+    const messages = ruleMessages.get(finding.rule) ?? new Set<string>();
+    messages.add(finding.message);
+    ruleMessages.set(finding.rule, messages);
   }
-  for (const [file, list] of byFile) printFile(file, list);
+  const multiMessageRules = new Set<string>();
+  const ruleNotes = new Map<string, string>();
+  for (const [rule, messages] of ruleMessages) {
+    if (messages.size > 1) multiMessageRules.add(rule);
+    else {
+      const only = messages.values().next().value;
+      if (only !== undefined) ruleNotes.set(rule, only);
+    }
+  }
+  for (const [file, list] of byFile) printFile(file, list, multiMessageRules);
   if (truncated > 0) console.log(`... +${truncated} more`);
   if (ruleNotes.size > 0) {
     console.log("\nRules:");

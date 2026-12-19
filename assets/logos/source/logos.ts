@@ -50,15 +50,19 @@ export async function render(ctx: FullCtx): Promise<Record<string, Buffer | stri
     files[`${folder}lockup.svg`] = lockupSvg(ctx, page, site.name, site.symbol, texture);
     files[`${folder}lockup-light.svg`] = lockupSvg(ctx, ctx.theme.light, site.name, site.symbol, texture);
     for (const size of settings.markSizes) {
-      files[`${folder}mark-${size}.png`] = png(
+      files[`${folder}mark-${size}.png`] = await png(
         ctx,
         svgDocument(size, size, tile(ctx, page, site.symbol, size, texture)),
         size,
       );
     }
     for (const wide of settings.wideSizes) {
-      files[`${folder}wordmark-${wide}.png`] = png(ctx, wordmarkSvg(ctx, page, site.name), wide);
-      files[`${folder}lockup-${wide}.png`] = png(ctx, lockupSvg(ctx, page, site.name, site.symbol, texture), wide);
+      files[`${folder}wordmark-${wide}.png`] = await png(ctx, wordmarkSvg(ctx, page, site.name), wide);
+      files[`${folder}lockup-${wide}.png`] = await png(
+        ctx,
+        lockupSvg(ctx, page, site.name, site.symbol, texture),
+        wide,
+      );
     }
     for (const [name, content] of Object.entries(await packFiles(ctx, site))) {
       files[folder + name] = content;

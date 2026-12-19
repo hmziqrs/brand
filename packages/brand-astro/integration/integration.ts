@@ -16,7 +16,14 @@ import { i18nPlugins } from "./i18n.ts";
 import { guardStaleCore } from "./stale-core.ts";
 import { copyTextures } from "./textures.ts";
 import { siteEnvFallback, siteEnvFile, virtualPlugin } from "./virtual.ts";
-import type { BrandHookContexts, BrandOptions, ConfigUpdate, VitePluginOption } from "./types.ts";
+import type {
+  BrandHookContexts,
+  BrandOptions,
+  ConfigUpdate,
+  ResolvedBrandFontOptions,
+  ResolvedBrandOptions,
+  VitePluginOption,
+} from "./types.ts";
 import type { AstroConfig, AstroIntegration, AstroIntegrationLogger } from "astro";
 import type { Site } from "@hmziqrs/brand-core/site";
 import type { SourcesState } from "./sources.ts";
@@ -93,14 +100,29 @@ function tailwindPlugins(
   return [(requireFile(entry) as { default: () => VitePluginOption }).default()];
 }
 
-function buildSourceAliases(sources: SourcesState, codegenDir: string, fontsEnabled: boolean) {
+const FONT_IMPORTS: readonly [keyof ResolvedBrandFontOptions, string][] = [
+  ["sans", "@fontsource-variable/onest"],
+  ["mono", "@fontsource-variable/jetbrains-mono"],
+  ["arabic", "@fontsource-variable/noto-sans-arabic"],
+];
+
+function fontStylesheet(fonts: ResolvedBrandOptions["fonts"]): string | null {
+  if (fonts === true) return null;
+  if (fonts === false) return "";
+  return FONT_IMPORTS.filter(([key]) => fonts[key])
+    .map(([, pkg]) => `@import "${pkg}";`)
+    .join("\n");
+}
+
+function buildSourceAliases(sources: SourcesState, codegenDir: string, fonts: ResolvedBrandOptions["fonts"]) {
   const alias: { find: string; replacement: string }[] = [
     { find: "#brand/styles/sources.css", replacement: sources.file },
   ];
-  if (!fontsEnabled) {
-    const fonts = join(codegenDir, "fonts.css");
-    writeFileSync(fonts, "/* fonts: false in brand(): the site loads its own faces. */\n");
-    alias.push({ find: "#brand/styles/fonts.css", replacement: fonts });
+  const override = fontStylesheet(fonts);
+  if (override !== null) {
+    const file = join(codegenDir, "fonts.css");
+    writeFileSync(file, override ? `${override}\n` : "");
+    alias.push({ find: "#brand/styles/fonts.css", replacement: file });
   }
   return alias;
 }

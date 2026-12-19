@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "b72bcc6294a0ee04854fb1c12ccaae7497f26c1320a27145d327acfc38bb0dee",
+  "digest": "597f3c8ac913af1563ba62a2c69f99b482b30756181e680e7aeb647da834928d",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -73,15 +73,15 @@
     },
     {
       "path": "assets/logos/source/logos.ts",
-      "sha256": "dc70cc45426ac5872c633dabab786b53a7aec5aacace4a94cf4fef043e9ecbf2"
+      "sha256": "3e0daeea9843dbb51388f49a1963e2eab2eb32e965b049da63c41ac887229027"
     },
     {
       "path": "assets/logos/source/pack.ts",
-      "sha256": "96808bf2c40159e03a739030a3aab6fa076ba1fa093686cb445398e6b2b1de69"
+      "sha256": "7f1fd1b62394ca44ec05f8430187994e491608b465cab983ab6583b43dc472f2"
     },
     {
       "path": "assets/logos/source/parts.ts",
-      "sha256": "cd00d6ea6987b3326028d3fd7bcc5e99786f97f64105431df29679d2f838d558"
+      "sha256": "a37e67a41626c2a168d2b0b90e58890d56ebee55d0813c94257433d9f96b361e"
     },
     {
       "path": "assets/logos/source/settings.ts",
@@ -156,8 +156,12 @@
       "sha256": "764419ba410f446c093eb5a5a69207295ff825e53774616bc8ce18729f7c738c"
     },
     {
+      "path": "packages/brand-core/src/motion/line-art-kinds.ts",
+      "sha256": "f7369075bf4167a77aeb23b05cef2562c42b4f1deb2dcc65b096397626da8a57"
+    },
+    {
       "path": "packages/brand-core/src/motion/line-art.ts",
-      "sha256": "730f0276cc128a3c877befd6110b727c8a8cd0e258a031c5d6cb4d7805957def"
+      "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
     },
     {
       "path": "packages/brand-core/src/motion/pixel-name.ts",
@@ -291,85 +295,85 @@
     },
     {
       "path": "hmziq/mark-16.png",
-      "sha256": "eec3791281cc3742e54a25476f4dc3282b4573298bc7a708bb03514e13d87d91",
-      "bytes": 347,
+      "sha256": "323212b1cef257adae5c21cbfe9c654ddacaef075f1a10e086a66cbc9f0ee41b",
+      "bytes": 275,
       "width": 16,
       "height": 16
     },
     {
       "path": "hmziq/mark-32.png",
-      "sha256": "ee72980300bf0b3ea67726f89a7e81b574bcd944d9ce5a260660250768b9ab4e",
-      "bytes": 532,
+      "sha256": "48903ccc66c619ba7e287bb55a24c056c2a57ff90c6182891512192fac3fe378",
+      "bytes": 363,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/mark-48.png",
-      "sha256": "515f96f31804b5da07cb7e22a1dfa4685017f7053ba6fdd8165b206462e9dc51",
-      "bytes": 794,
+      "sha256": "ff3a2f24f5d16ad84de07fb433d56e6e7c6c4078e743a32c322e40c465634538",
+      "bytes": 434,
       "width": 48,
       "height": 48
     },
     {
       "path": "hmziq/mark-64.png",
-      "sha256": "78e2100b49d3043e82da75a89f9d5a13f2b7cf3394dbe4624c00ed85fed7f0b6",
-      "bytes": 887,
+      "sha256": "c3fbb6fef2970f7e1744e7abd08902e7c4bef75953ea98529ea2e8d3d7aa555c",
+      "bytes": 463,
       "width": 64,
       "height": 64
     },
     {
       "path": "hmziq/mark-128.png",
-      "sha256": "a7b2425106904bf756bb219c5f3d89f94cdc9b58f50e7db37f70470b6fd88481",
-      "bytes": 1951,
+      "sha256": "262fa2f15415b99c5b55c107f1b88f8ae8074fb2f429212150725b335659b778",
+      "bytes": 785,
       "width": 128,
       "height": 128
     },
     {
       "path": "hmziq/mark-256.png",
-      "sha256": "72f775ecd973d22af26c1f7cf2a69ccdaeb5f353da574419c22eaf8e3355c942",
-      "bytes": 4430,
+      "sha256": "1f5a6d6fc245d99c673063cd1aedceadfa3c12a63bd99eb233392655b051eb1f",
+      "bytes": 1420,
       "width": 256,
       "height": 256
     },
     {
       "path": "hmziq/mark-512.png",
-      "sha256": "04ac90da880eeebb2b55987d6bedc583f450e71dece6d9bc359265bb23df3068",
-      "bytes": 10470,
+      "sha256": "0f3b541705989a627b7dc3cb53b10f884b9cc73dbae7f762444746e36d7ae31e",
+      "bytes": 3004,
       "width": 512,
       "height": 512
     },
     {
       "path": "hmziq/mark-1024.png",
-      "sha256": "69744eea4fba7c68ac54bf8a22447bc9b38d83e6b4db26861881d480313f490d",
-      "bytes": 21787,
+      "sha256": "c223c9e26ee7ad1aa815cbcf823e27e9722c5ceff5751bff6effa322fc073392",
+      "bytes": 6584,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "hmziq/wordmark-512.png",
-      "sha256": "d31a37586a4b95b0f3f76fb2bf08d70973627ecdcc1e0c9fea612fe19762675c",
-      "bytes": 7966,
+      "sha256": "e400bba6e4c3d8b9f208fb7dcd409b800137ce82db1efc40182c4ac074e80a09",
+      "bytes": 2232,
       "width": 512,
       "height": 157
     },
     {
       "path": "hmziq/lockup-512.png",
-      "sha256": "43cb687b88ce16b049d6a89db14a2eec732dd206e123c249f0db0f097294462a",
-      "bytes": 7952,
+      "sha256": "04d17329061def00758ed4212685871a519dbb55c6a38a01f6fbe3a55be64b25",
+      "bytes": 2189,
       "width": 512,
       "height": 131
     },
     {
       "path": "hmziq/wordmark-1024.png",
-      "sha256": "2a5fe497f3c8f0d720d1b52f461225ad1c6a16ff535a2c382faf58e49de1105d",
-      "bytes": 17247,
+      "sha256": "64f05b0ed30857a51e04da71de8ade3f2dd18e3e45c7941ccc63aa380dcf266a",
+      "bytes": 4791,
       "width": 1024,
       "height": 314
     },
     {
       "path": "hmziq/lockup-1024.png",
-      "sha256": "b9e4d4794a0754e5fd11ca708657e3d2e55c3e447062cb0b63fe7c766d50d6d2",
-      "bytes": 17555,
+      "sha256": "d3fe0d13e2542ea47b1ea02993a9f6833c1dcdf43eb8622733940ad2b15da829",
+      "bytes": 4587,
       "width": 1024,
       "height": 262
     },
@@ -389,55 +393,55 @@
     },
     {
       "path": "hmziq/favicon-16.png",
-      "sha256": "eec3791281cc3742e54a25476f4dc3282b4573298bc7a708bb03514e13d87d91",
-      "bytes": 347,
+      "sha256": "323212b1cef257adae5c21cbfe9c654ddacaef075f1a10e086a66cbc9f0ee41b",
+      "bytes": 275,
       "width": 16,
       "height": 16
     },
     {
       "path": "hmziq/favicon-32.png",
-      "sha256": "ee72980300bf0b3ea67726f89a7e81b574bcd944d9ce5a260660250768b9ab4e",
-      "bytes": 532,
+      "sha256": "48903ccc66c619ba7e287bb55a24c056c2a57ff90c6182891512192fac3fe378",
+      "bytes": 363,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/favicon-48.png",
-      "sha256": "515f96f31804b5da07cb7e22a1dfa4685017f7053ba6fdd8165b206462e9dc51",
-      "bytes": 794,
+      "sha256": "ff3a2f24f5d16ad84de07fb433d56e6e7c6c4078e743a32c322e40c465634538",
+      "bytes": 434,
       "width": 48,
       "height": 48
     },
     {
       "path": "hmziq/favicon.ico",
-      "sha256": "d95521239712adb914d9b12ef61ded69b7e1b73f968f7633c91a187c854b35d6",
+      "sha256": "fd5742193282e4a033a8d53bfed969d8e4c7deefe4147c08ae534f4ff630b72c",
       "bytes": 15086
     },
     {
       "path": "hmziq/apple-touch-icon.png",
-      "sha256": "8291315f0e202064db844c592f49a68a679065aed68b8a41a64f310e820eeca0",
-      "bytes": 1783,
+      "sha256": "405abd4baf831fb8a846a8b21df87179f4614546d5bbdb1310b4f7a4c3af002c",
+      "bytes": 584,
       "width": 180,
       "height": 180
     },
     {
       "path": "hmziq/icon-192.png",
-      "sha256": "483850b6fee4feacb1ae588c9a905bc1216fc2e32f23b34a9aa33089ac13a777",
-      "bytes": 3108,
+      "sha256": "4ca57bb54cfdc08391978d4ed4d91cf8dff02cbe58180d026651c44fe35c582d",
+      "bytes": 1058,
       "width": 192,
       "height": 192
     },
     {
       "path": "hmziq/icon-512.png",
-      "sha256": "04ac90da880eeebb2b55987d6bedc583f450e71dece6d9bc359265bb23df3068",
-      "bytes": 10470,
+      "sha256": "0f3b541705989a627b7dc3cb53b10f884b9cc73dbae7f762444746e36d7ae31e",
+      "bytes": 3004,
       "width": 512,
       "height": 512
     },
     {
       "path": "hmziq/maskable-512.png",
-      "sha256": "b1fd156a6940f3a6bc1c9cff0a78691c6dc321aac8c6c9e1317422969d65fe98",
-      "bytes": 5646,
+      "sha256": "436650a2f5ee464b78d5df9dc87aac96421241dd07e4b8c23734d5e9aaf6ece0",
+      "bytes": 1352,
       "width": 512,
       "height": 512
     },
@@ -481,85 +485,85 @@
     },
     {
       "path": "blog/mark-16.png",
-      "sha256": "47673a131e05b13f3e32f7edbbd931dc4b95407027bfb6e8f21b122375d15bb9",
-      "bytes": 338,
+      "sha256": "3f9653604ada5ce3e5555ab63bcf999077962bff5f26b23122330407651bf2ae",
+      "bytes": 277,
       "width": 16,
       "height": 16
     },
     {
       "path": "blog/mark-32.png",
-      "sha256": "0f78ebd3947674ec7c9c26724414f001fd54c974de7db027efc56f4ed235aedc",
-      "bytes": 539,
+      "sha256": "82417bc26792eba59f2af59a8566198a497bf83160b8bc357991980fd61f902b",
+      "bytes": 363,
       "width": 32,
       "height": 32
     },
     {
       "path": "blog/mark-48.png",
-      "sha256": "fd4e914a7bdc935bfc34b9c70d574407121d217bc386e3b2445e86964ccf54a9",
-      "bytes": 738,
+      "sha256": "b9f2fc1aa46974491fcd0ba76bf1fa47bc1f35d5a70ea37d50369e4a39d2c5eb",
+      "bytes": 401,
       "width": 48,
       "height": 48
     },
     {
       "path": "blog/mark-64.png",
-      "sha256": "a3232a7db5d78213cdd1254224dd60934558df20e25f421436ff8731ad2344c1",
-      "bytes": 898,
+      "sha256": "40ee8b8071d9b7530dca47925844c2a5edb5853f4d725fa26a3a423885373621",
+      "bytes": 463,
       "width": 64,
       "height": 64
     },
     {
       "path": "blog/mark-128.png",
-      "sha256": "9de00b2e3fd4b89e53212346380d37a721bfeb2f27fd51d1e616952820b595e1",
-      "bytes": 1978,
+      "sha256": "43034c0acf6ac150164273c5cdbc2c757493b45fbdb304e290d5d5982ef20f2c",
+      "bytes": 703,
       "width": 128,
       "height": 128
     },
     {
       "path": "blog/mark-256.png",
-      "sha256": "37a572aafed66a2af10bcd429acb2206914a0bfdf8e07ad094301a3df3a0e713",
-      "bytes": 4344,
+      "sha256": "1fb8927097436bea14016ac49e405b6cf3731ec27c3475c31dc98e5e6acfa0eb",
+      "bytes": 1335,
       "width": 256,
       "height": 256
     },
     {
       "path": "blog/mark-512.png",
-      "sha256": "d5590e54ba5c815478d8cfb30e25ee374a9caa4931b2906b2f2d36104eae925c",
-      "bytes": 9946,
+      "sha256": "226081af9818386bc97e29675e45c397f8e105b952e4ed466c520f7782cfcda5",
+      "bytes": 2681,
       "width": 512,
       "height": 512
     },
     {
       "path": "blog/mark-1024.png",
-      "sha256": "1734199908f7ef4d9038b1a90fa4adedd2d84affeaa612c498d5c290af0b57dc",
-      "bytes": 21605,
+      "sha256": "c893661a91726b1a70d64082cc4e2a87e3f7c6e484fadc9e407b19a6383f2427",
+      "bytes": 6094,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "blog/wordmark-512.png",
-      "sha256": "b588d36a9209188694faaaaaa48460f11fe7ddb4cc94ef1c6a6feeeaad80785e",
-      "bytes": 10263,
+      "sha256": "271d22209bfd062fd4929ae6fee23eaa7261d4112ed88468ed76495ea52bcc0f",
+      "bytes": 3139,
       "width": 512,
       "height": 206
     },
     {
       "path": "blog/lockup-512.png",
-      "sha256": "7f9d5833e65be309f773d32f44d9d243f90e57b7c699d4b0ab5d9b0a81ecc55c",
-      "bytes": 9329,
+      "sha256": "ef0b5a4398d51d3405be2fb1da06b8590e6c3215dc5ecff2f6e0fd1c4bdc9a34",
+      "bytes": 2699,
       "width": 512,
       "height": 154
     },
     {
       "path": "blog/wordmark-1024.png",
-      "sha256": "d890207b869c860f1ec27d84221a4e0663e001e5504d68d229060ed413678bff",
-      "bytes": 22026,
+      "sha256": "98c8faf982816a4d7d351ec5bb9a9e898821a70678a969f17d68ef2d134ab5a5",
+      "bytes": 6766,
       "width": 1024,
       "height": 412
     },
     {
       "path": "blog/lockup-1024.png",
-      "sha256": "91c9c9b008711b7b70715956571c5fa0c00a1c3fbf3d0cfd7c40a8f96c564869",
-      "bytes": 19477,
+      "sha256": "c31624a5f37d79ff0f5fc8cad462f903c4ab1ea17eb05a63ee206453bd699633",
+      "bytes": 5703,
       "width": 1024,
       "height": 307
     },
@@ -579,55 +583,55 @@
     },
     {
       "path": "blog/favicon-16.png",
-      "sha256": "47673a131e05b13f3e32f7edbbd931dc4b95407027bfb6e8f21b122375d15bb9",
-      "bytes": 338,
+      "sha256": "3f9653604ada5ce3e5555ab63bcf999077962bff5f26b23122330407651bf2ae",
+      "bytes": 277,
       "width": 16,
       "height": 16
     },
     {
       "path": "blog/favicon-32.png",
-      "sha256": "0f78ebd3947674ec7c9c26724414f001fd54c974de7db027efc56f4ed235aedc",
-      "bytes": 539,
+      "sha256": "82417bc26792eba59f2af59a8566198a497bf83160b8bc357991980fd61f902b",
+      "bytes": 363,
       "width": 32,
       "height": 32
     },
     {
       "path": "blog/favicon-48.png",
-      "sha256": "fd4e914a7bdc935bfc34b9c70d574407121d217bc386e3b2445e86964ccf54a9",
-      "bytes": 738,
+      "sha256": "b9f2fc1aa46974491fcd0ba76bf1fa47bc1f35d5a70ea37d50369e4a39d2c5eb",
+      "bytes": 401,
       "width": 48,
       "height": 48
     },
     {
       "path": "blog/favicon.ico",
-      "sha256": "1b4b6de99b56c6219531315410ed46e9eaeb5598f33981744ab05935d15f4d26",
+      "sha256": "b669734e48041c975af754a5c51592de2d4ecb0fa3e0538d4783391b0111ef7a",
       "bytes": 15086
     },
     {
       "path": "blog/apple-touch-icon.png",
-      "sha256": "a1c312b1cd087edcb25fcf2013c45703f360b23a6e635b7a0e4542ad69952d71",
-      "bytes": 1726,
+      "sha256": "2182afbcc595583fe23fee1323aa570d3f76ad2c3c14b2dc284ccd11c74ea409",
+      "bytes": 677,
       "width": 180,
       "height": 180
     },
     {
       "path": "blog/icon-192.png",
-      "sha256": "c6346f798608235f14717dff8b9957630053253090b94a7385f9ebdee49cac58",
-      "bytes": 3085,
+      "sha256": "3733f97fbb7234674b96cdaa047294e632792bd91a5908f118cfb7f4400eb29d",
+      "bytes": 1007,
       "width": 192,
       "height": 192
     },
     {
       "path": "blog/icon-512.png",
-      "sha256": "d5590e54ba5c815478d8cfb30e25ee374a9caa4931b2906b2f2d36104eae925c",
-      "bytes": 9946,
+      "sha256": "226081af9818386bc97e29675e45c397f8e105b952e4ed466c520f7782cfcda5",
+      "bytes": 2681,
       "width": 512,
       "height": 512
     },
     {
       "path": "blog/maskable-512.png",
-      "sha256": "62eff7a935de92b22fe762db3963287eb0cd6f7c6fecd226779b66076121db11",
-      "bytes": 5493,
+      "sha256": "85b7a54b66b3b357bb7346d64008819a903404af212bd8ec0644282020bd54b6",
+      "bytes": 1531,
       "width": 512,
       "height": 512
     },
@@ -671,85 +675,85 @@
     },
     {
       "path": "labs/mark-16.png",
-      "sha256": "5264618bba81741c2bce0ea37f097c860c0885def402fe9181f832d6a4854355",
-      "bytes": 356,
+      "sha256": "68c9d16890a9ec9f4edf10aefc34274d702bbea28cd262bd765669a85fc2eed3",
+      "bytes": 277,
       "width": 16,
       "height": 16
     },
     {
       "path": "labs/mark-32.png",
-      "sha256": "8c40da27bb0f96ee940aa9dfadaeab568909da7da46998b959e240303d2bdc5a",
-      "bytes": 547,
+      "sha256": "ae2d72e15807e421b83eec37abf1731a5c980c18570a75ca2c4dfd88d4e0942e",
+      "bytes": 369,
       "width": 32,
       "height": 32
     },
     {
       "path": "labs/mark-48.png",
-      "sha256": "08908786660dd2779e0c7a353b111b4a9e91e8c2142482bcc23fa605e58277be",
-      "bytes": 725,
+      "sha256": "913e0c4fc5b249a863ef74e30592996518c10ce91cf75c63fb48950439c4f511",
+      "bytes": 405,
       "width": 48,
       "height": 48
     },
     {
       "path": "labs/mark-64.png",
-      "sha256": "c07b9e99b942f08057c60a96f8252f585e8d20c6000790d4a77023ad73c82100",
-      "bytes": 949,
+      "sha256": "ed2372f5463f7ebffdcef2d157d517e2a2e8a2ba75a79a3ef6ab292a28fd965e",
+      "bytes": 497,
       "width": 64,
       "height": 64
     },
     {
       "path": "labs/mark-128.png",
-      "sha256": "6dc18849f1f758acad6e1f88a4445531575038420055b32ec5495d28706d8d21",
-      "bytes": 1933,
+      "sha256": "15828120ae34e977eb548861a6364b38a76640d8de4402ee4a9cd52119b26983",
+      "bytes": 779,
       "width": 128,
       "height": 128
     },
     {
       "path": "labs/mark-256.png",
-      "sha256": "ac0dfb8c330721b29bd24888e6f3cb652515164a3ded76d9141db985cfda6bc4",
-      "bytes": 4240,
+      "sha256": "505b6e77f372dc196183d8cc5f8c7e87d145a2f06aed7b14464bf4cd58cbed33",
+      "bytes": 1429,
       "width": 256,
       "height": 256
     },
     {
       "path": "labs/mark-512.png",
-      "sha256": "5b8bdd53dd2ea4ddd4898cff963ed7f4fef2355be1f6fa0e695a37a56514cad6",
-      "bytes": 9806,
+      "sha256": "a00420f82f411e70566651c1d96418d9b278e7d392f28105d35fd8919d00e250",
+      "bytes": 2913,
       "width": 512,
       "height": 512
     },
     {
       "path": "labs/mark-1024.png",
-      "sha256": "6e16e9d2b1ca5fde30b0bd068c24c96d115aa6384d92898b93583076751d9c1c",
-      "bytes": 21318,
+      "sha256": "da7cb1e8f38842b0655ba5d7a5c3b813ae272e43727406fd95e0056789252ac9",
+      "bytes": 6500,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "labs/wordmark-512.png",
-      "sha256": "4bee79c3c743d08570f5db1c9ae57c32e058557acf14f2a2ab67502ecbbb2005",
-      "bytes": 7876,
+      "sha256": "5fe85cefd887e249d6670609c88898a190a4a91dd8e4d06b8267b60013b13f7d",
+      "bytes": 2534,
       "width": 512,
       "height": 143
     },
     {
       "path": "labs/lockup-512.png",
-      "sha256": "6af34a0d34a69c781d7a654bedff5b901c834c76900e6ecad0592dfe5384a3f5",
-      "bytes": 7674,
+      "sha256": "4141683a1458d141ff22eb2e01a7bd76f8aba21796f58f0c91c9eadc4dcc0535",
+      "bytes": 2464,
       "width": 512,
       "height": 147
     },
     {
       "path": "labs/wordmark-1024.png",
-      "sha256": "e3fad945eaab1830655fd3ebc6d646d25f2a54fa3222279aa4d85208683743d2",
-      "bytes": 16722,
+      "sha256": "cb2953e56a55ce9740db293c5b6177ae3c3370361d95d779ad71ac75dba83518",
+      "bytes": 5452,
       "width": 1024,
       "height": 287
     },
     {
       "path": "labs/lockup-1024.png",
-      "sha256": "90853eff024b9cc100dedf9f126046471f00c7c5133093eb6df8bce88d0f89f7",
-      "bytes": 17431,
+      "sha256": "b2213ed65e52991946625470f7f02ca720838767b4d34d0ea896400050bedd5a",
+      "bytes": 5098,
       "width": 1024,
       "height": 293
     },
@@ -769,55 +773,55 @@
     },
     {
       "path": "labs/favicon-16.png",
-      "sha256": "5264618bba81741c2bce0ea37f097c860c0885def402fe9181f832d6a4854355",
-      "bytes": 356,
+      "sha256": "68c9d16890a9ec9f4edf10aefc34274d702bbea28cd262bd765669a85fc2eed3",
+      "bytes": 277,
       "width": 16,
       "height": 16
     },
     {
       "path": "labs/favicon-32.png",
-      "sha256": "8c40da27bb0f96ee940aa9dfadaeab568909da7da46998b959e240303d2bdc5a",
-      "bytes": 547,
+      "sha256": "ae2d72e15807e421b83eec37abf1731a5c980c18570a75ca2c4dfd88d4e0942e",
+      "bytes": 369,
       "width": 32,
       "height": 32
     },
     {
       "path": "labs/favicon-48.png",
-      "sha256": "08908786660dd2779e0c7a353b111b4a9e91e8c2142482bcc23fa605e58277be",
-      "bytes": 725,
+      "sha256": "913e0c4fc5b249a863ef74e30592996518c10ce91cf75c63fb48950439c4f511",
+      "bytes": 405,
       "width": 48,
       "height": 48
     },
     {
       "path": "labs/favicon.ico",
-      "sha256": "cec916085fd4d4a515a44d63a4c34a92b30040fa24a2d3934622987b03372320",
+      "sha256": "cb1dc6f445e8fbb4e5134d67f147585a3ccef3f0207d4592768171f40025a83e",
       "bytes": 15086
     },
     {
       "path": "labs/apple-touch-icon.png",
-      "sha256": "81fe92c211e24bd14deb1fba32e38ecfe80fdd59341fd21aaf4fa7467350c554",
-      "bytes": 1664,
+      "sha256": "7772dbc0541ec0cb49adafad69c0149278562393a4dec640826060a95d56bb99",
+      "bytes": 556,
       "width": 180,
       "height": 180
     },
     {
       "path": "labs/icon-192.png",
-      "sha256": "8be9ff67e4a77211df163405359b11bd58ae7acfaf20c16ac2c7986c0d5b1cde",
-      "bytes": 2855,
+      "sha256": "0c8da4f5b46caef392adc574c06b1aecb38f2e15aae86933ff62dcb29488db18",
+      "bytes": 1043,
       "width": 192,
       "height": 192
     },
     {
       "path": "labs/icon-512.png",
-      "sha256": "5b8bdd53dd2ea4ddd4898cff963ed7f4fef2355be1f6fa0e695a37a56514cad6",
-      "bytes": 9806,
+      "sha256": "a00420f82f411e70566651c1d96418d9b278e7d392f28105d35fd8919d00e250",
+      "bytes": 2913,
       "width": 512,
       "height": 512
     },
     {
       "path": "labs/maskable-512.png",
-      "sha256": "26b0f3059240b8c450062e9cbff5fb57591ca1eae7238258e96825108899f0b5",
-      "bytes": 5151,
+      "sha256": "45a3ae396a28a05f175b257578a86e7d092d9ecfb33020cbe28875772cf26613",
+      "bytes": 1336,
       "width": 512,
       "height": 512
     },
@@ -861,85 +865,85 @@
     },
     {
       "path": "freeoxide/mark-16.png",
-      "sha256": "82da38d344709bef394ac4b6859c296bf1a675faaf5331e72cb94c5657d67dcb",
-      "bytes": 747,
+      "sha256": "241f2e2756c3ee8b9386ba93a8eec55476356ae3f154c0ebc1a5514879c2233d",
+      "bytes": 413,
       "width": 16,
       "height": 16
     },
     {
       "path": "freeoxide/mark-32.png",
-      "sha256": "3a66314ed940bfb89805a087a7abd094fc47bbddaa478530f5d87a75b7b48da8",
-      "bytes": 3290,
+      "sha256": "74752628b6c863c6d6f612eccd28bdb3abc6465dbd0aa824f320d97db29b97de",
+      "bytes": 1900,
       "width": 32,
       "height": 32
     },
     {
       "path": "freeoxide/mark-48.png",
-      "sha256": "0fff9c7eb9d5e22039edb4d589f3256cf8634138ba35a1b988f66e2213172ff2",
-      "bytes": 6746,
+      "sha256": "331f660d24a78432c1c29b67310f2e7760674eeb69a0de845db1f339ffc79934",
+      "bytes": 3140,
       "width": 48,
       "height": 48
     },
     {
       "path": "freeoxide/mark-64.png",
-      "sha256": "7783b8125b1edce5b2c178fc9588e3df8649bf2a2e65f1b9c3396b744680bd82",
-      "bytes": 11179,
+      "sha256": "e37b7fd202144785af27ca4b03418de2c87d69f429c56888921352d3326ce566",
+      "bytes": 4734,
       "width": 64,
       "height": 64
     },
     {
       "path": "freeoxide/mark-128.png",
-      "sha256": "1ebd06966929e5c60d8b113f510999beffa9d01ea388fd0a70e8fe8c0bf8743f",
-      "bytes": 37267,
+      "sha256": "6d3c48d4812bfb08409b9ec3e33ec2b1668988865da61e63458823d6999d1153",
+      "bytes": 14691,
       "width": 128,
       "height": 128
     },
     {
       "path": "freeoxide/mark-256.png",
-      "sha256": "640a8ce8aed8e4d4a1e03b3df0d1d1598cda3ee133cd9a6810fd288bf59edd11",
-      "bytes": 123788,
+      "sha256": "3c1ad2fafd707a166121e56264538275bdd28785b3df9bbf0bdd5c227524c681",
+      "bytes": 46941,
       "width": 256,
       "height": 256
     },
     {
       "path": "freeoxide/mark-512.png",
-      "sha256": "ff41305764b6e05368d37aa339537b2aa37329615772c8742130420caa21e8b4",
-      "bytes": 404117,
+      "sha256": "79d2ed0fd6f7c4efc2a34d9c5d6f29c40857388a73ba8eeec2171ce3bdfc9f84",
+      "bytes": 139291,
       "width": 512,
       "height": 512
     },
     {
       "path": "freeoxide/mark-1024.png",
-      "sha256": "3eeb22e9f65b35a989463192e60fb6306dd0b0c2986642b266e7f4b872cff9f4",
-      "bytes": 1281405,
+      "sha256": "e98e7fb571bcb15865b6fcad1180f0700ac6c8e5e2ab2e3d39b21d99807bec2d",
+      "bytes": 403884,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "freeoxide/wordmark-512.png",
-      "sha256": "f30b56b0c0336756aa24050c5e4219fa3f1633da4d29d5d3f76200533207b55e",
-      "bytes": 9071,
+      "sha256": "b4ad669d3a99aeaf5cc21b4ec5a46c892b277bd34956cd0a5787f9008c3111f7",
+      "bytes": 2786,
       "width": 512,
       "height": 83
     },
     {
       "path": "freeoxide/lockup-512.png",
-      "sha256": "ce8c286ca1d76dd5a1cf4c06f1e365e42ad33224b90625cc646a5399dc6be3bb",
-      "bytes": 33268,
+      "sha256": "6e255bba80ad5ca0084f7f1f18b3dd6a5edfa51d6716bbcf7d8c36b451f5ac14",
+      "bytes": 10994,
       "width": 512,
       "height": 97
     },
     {
       "path": "freeoxide/wordmark-1024.png",
-      "sha256": "03d000e567806d9d61a64010a373d22b691ef1ac2efb07fd8a9235e5f87ad7d0",
-      "bytes": 19290,
+      "sha256": "e4242db3f696fc539f9dafcb32c3902c68f830a2adabecbb09cccb4c9890dff0",
+      "bytes": 5701,
       "width": 1024,
       "height": 166
     },
     {
       "path": "freeoxide/lockup-1024.png",
-      "sha256": "473dff8822c2a029a793b67d2a20269a13d9e19d7443cfd562f4ea015951ecfe",
-      "bytes": 104010,
+      "sha256": "e04978341e399b38ced89fb74bd34e56f3374f2e68d568b9e22de505634d8db2",
+      "bytes": 33532,
       "width": 1024,
       "height": 195
     },
@@ -952,55 +956,55 @@
     },
     {
       "path": "freeoxide/favicon-16.png",
-      "sha256": "82da38d344709bef394ac4b6859c296bf1a675faaf5331e72cb94c5657d67dcb",
-      "bytes": 747,
+      "sha256": "241f2e2756c3ee8b9386ba93a8eec55476356ae3f154c0ebc1a5514879c2233d",
+      "bytes": 413,
       "width": 16,
       "height": 16
     },
     {
       "path": "freeoxide/favicon-32.png",
-      "sha256": "3a66314ed940bfb89805a087a7abd094fc47bbddaa478530f5d87a75b7b48da8",
-      "bytes": 3290,
+      "sha256": "74752628b6c863c6d6f612eccd28bdb3abc6465dbd0aa824f320d97db29b97de",
+      "bytes": 1900,
       "width": 32,
       "height": 32
     },
     {
       "path": "freeoxide/favicon-48.png",
-      "sha256": "0fff9c7eb9d5e22039edb4d589f3256cf8634138ba35a1b988f66e2213172ff2",
-      "bytes": 6746,
+      "sha256": "331f660d24a78432c1c29b67310f2e7760674eeb69a0de845db1f339ffc79934",
+      "bytes": 3140,
       "width": 48,
       "height": 48
     },
     {
       "path": "freeoxide/favicon.ico",
-      "sha256": "273c6ae4f3f9c4c50cd5446474e7cb5c778c541615d3cce956768d9131991023",
+      "sha256": "63959cf6c38190e06483bb3b7a253cc8aa3d864e61f14df8e3fcec5936404cb7",
       "bytes": 15086
     },
     {
       "path": "freeoxide/apple-touch-icon.png",
-      "sha256": "6b0fe0f05c0f579d7f3b3414051895a94c16ae759fa265acff06fe4d50c1519e",
-      "bytes": 67761,
+      "sha256": "f0e28c53e74426a72154dc804d701027ac898b6c2940d9cdf79ead4fa964597d",
+      "bytes": 26509,
       "width": 180,
       "height": 180
     },
     {
       "path": "freeoxide/icon-192.png",
-      "sha256": "ed68c4f6289bdeb255ebc355bfd1031c30aef5f265d6fb1a9f19a6fa8b43d8da",
-      "bytes": 75527,
+      "sha256": "4d6f550901f8f8665bf26c18cdb5edc6c4a5e211392a5e38debb613521ce6c22",
+      "bytes": 28927,
       "width": 192,
       "height": 192
     },
     {
       "path": "freeoxide/icon-512.png",
-      "sha256": "ff41305764b6e05368d37aa339537b2aa37329615772c8742130420caa21e8b4",
-      "bytes": 404117,
+      "sha256": "79d2ed0fd6f7c4efc2a34d9c5d6f29c40857388a73ba8eeec2171ce3bdfc9f84",
+      "bytes": 139291,
       "width": 512,
       "height": 512
     },
     {
       "path": "freeoxide/maskable-512.png",
-      "sha256": "63dbd8f206609c18475fcfbb7ec9e910ae289f9019d82fb0f747eef74ab25dee",
-      "bytes": 416563,
+      "sha256": "8aa350eee0156fcca446a7c38ee6b0696a7c30aeb1a75f6bda027173ee48eb17",
+      "bytes": 143951,
       "width": 512,
       "height": 512
     },
@@ -1044,85 +1048,85 @@
     },
     {
       "path": "gpui-starter/mark-16.png",
-      "sha256": "04a0f25e8410d6e8f4070d41062d0c3b40d282eb397de4e60a1b0175432c69a3",
-      "bytes": 735,
+      "sha256": "e435c3e80e5d314c6978177d19cfa83624d39d9205995971676e48db9972aa87",
+      "bytes": 402,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-starter/mark-32.png",
-      "sha256": "52a4d5ed85c0417cfede3126b013ccfe6c9fadcf78ec23702ae34d83a15afc41",
-      "bytes": 3293,
+      "sha256": "1b5da31af1712a038dda83753b475a68c70fbd0d990cf69a6796d2a7fda6ead3",
+      "bytes": 1891,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-starter/mark-48.png",
-      "sha256": "90048655b7368a4067ee2180ebc3baeeb876864b81f861a9da13f0717d0ab8f0",
-      "bytes": 6758,
+      "sha256": "d18ab80dda4f76961345d734cc09eeb946efc05eff2c9c5b597a982d062ff575",
+      "bytes": 3133,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-starter/mark-64.png",
-      "sha256": "dde4a7e00d6801ef8c328ea3622d52a61abd5879bcdeac4cd00c085f448ac63f",
-      "bytes": 11193,
+      "sha256": "2c6026c6e3475d24246e11bbcd79d95cf1939a46264edfe0d5524d3e4579766c",
+      "bytes": 4704,
       "width": 64,
       "height": 64
     },
     {
       "path": "gpui-starter/mark-128.png",
-      "sha256": "217aa9363346d88a00cc3288823bb0dc7d764e346e6c274afa8bc75339e75234",
-      "bytes": 37324,
+      "sha256": "b1e8c396c2b88544555a8da205553305d8bc65c03ddf6cb56de56b584756b54f",
+      "bytes": 14608,
       "width": 128,
       "height": 128
     },
     {
       "path": "gpui-starter/mark-256.png",
-      "sha256": "82ced1219471e141ed3bcd3a3da5ffba6f01a40cdf5935a63268a357f9fa612e",
-      "bytes": 123153,
+      "sha256": "dd4d3158b0ef09cf000596c239dfb0be9795e03e2b81153e700abec6e6eabdfe",
+      "bytes": 46637,
       "width": 256,
       "height": 256
     },
     {
       "path": "gpui-starter/mark-512.png",
-      "sha256": "d914e92179ed8d18df6ef8bc96de6d85034e642b6385a63cdfdd4a5a87ae354e",
-      "bytes": 401176,
+      "sha256": "620ac9eb67039783a2c5669b56bdf2c75d63516fe8f0f7e47e6a326ad4ac3f8a",
+      "bytes": 139324,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-starter/mark-1024.png",
-      "sha256": "9a37d523044cc1d769d5534a3d4909443fec393161dde2f11f7dde2e64631717",
-      "bytes": 1269719,
+      "sha256": "027fc5d32cb424bf77be41f3270b2389d7fe29c534254b7361ea025e49fbd87e",
+      "bytes": 396787,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "gpui-starter/wordmark-512.png",
-      "sha256": "88fc91804e45f95c7caf9edfb2260c109dd6b108246bbc49580dd08c50f78de8",
-      "bytes": 9137,
+      "sha256": "e35eb147928ced8da2f0a432340551f058a2293603f8ec2388b308be33226e73",
+      "bytes": 2739,
       "width": 512,
       "height": 86
     },
     {
       "path": "gpui-starter/lockup-512.png",
-      "sha256": "373b2f90f8debee206ebff0e5095b7ce8d99066d48c5cb7fc77bf9417760da40",
-      "bytes": 26450,
+      "sha256": "450bceb98e5a945b5ebaa342c4226e0b0cd24f578233cfe6ae1fe3ad7593fcfa",
+      "bytes": 8392,
       "width": 512,
       "height": 82
     },
     {
       "path": "gpui-starter/wordmark-1024.png",
-      "sha256": "c06cd99fed0f063308df1c76d7e7e719c81b6c7c9b621b6444777a5ee962a355",
-      "bytes": 19305,
+      "sha256": "2d3df09bdf5b28cde49a8a6746ec1534e6ee4743d666263d3beb5744af102f38",
+      "bytes": 5313,
       "width": 1024,
       "height": 172
     },
     {
       "path": "gpui-starter/lockup-1024.png",
-      "sha256": "3125f928eecb60ce4498ec9f4469105054584030918c783e345e8429cbe9874c",
-      "bytes": 81965,
+      "sha256": "7706fc9b8e5db3dddd2626a969bf32027f0700f249e6980a7a92986bc40e4c4f",
+      "bytes": 25987,
       "width": 1024,
       "height": 164
     },
@@ -1135,55 +1139,55 @@
     },
     {
       "path": "gpui-starter/favicon-16.png",
-      "sha256": "04a0f25e8410d6e8f4070d41062d0c3b40d282eb397de4e60a1b0175432c69a3",
-      "bytes": 735,
+      "sha256": "e435c3e80e5d314c6978177d19cfa83624d39d9205995971676e48db9972aa87",
+      "bytes": 402,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-starter/favicon-32.png",
-      "sha256": "52a4d5ed85c0417cfede3126b013ccfe6c9fadcf78ec23702ae34d83a15afc41",
-      "bytes": 3293,
+      "sha256": "1b5da31af1712a038dda83753b475a68c70fbd0d990cf69a6796d2a7fda6ead3",
+      "bytes": 1891,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-starter/favicon-48.png",
-      "sha256": "90048655b7368a4067ee2180ebc3baeeb876864b81f861a9da13f0717d0ab8f0",
-      "bytes": 6758,
+      "sha256": "d18ab80dda4f76961345d734cc09eeb946efc05eff2c9c5b597a982d062ff575",
+      "bytes": 3133,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-starter/favicon.ico",
-      "sha256": "b3ffbd6d524ac407e2dd2d0f0c0c085301f741e0faa65e0d957611ef4e7210f1",
+      "sha256": "d6e02ac684f95795dfef170b7660d40fc69916bb4d85140053b06e1f4c1fadcd",
       "bytes": 15086
     },
     {
       "path": "gpui-starter/apple-touch-icon.png",
-      "sha256": "1b013512f16053cb5a7a30cc82d7ba3c4c51b61aef3c1621f440836e18e820d7",
-      "bytes": 67795,
+      "sha256": "4dc20642f55abbf45f128aee164dffa51c84a0188a236bd43aaf575c17b9158b",
+      "bytes": 26225,
       "width": 180,
       "height": 180
     },
     {
       "path": "gpui-starter/icon-192.png",
-      "sha256": "48021657c0df565f8a2b3c50054dd13c63d83c3dbbda44adbe5061a58e1f97b0",
-      "bytes": 74973,
+      "sha256": "f679faf87ce18f740d112655c57b9d649ab75908f028197288770c54f12e3659",
+      "bytes": 28768,
       "width": 192,
       "height": 192
     },
     {
       "path": "gpui-starter/icon-512.png",
-      "sha256": "d914e92179ed8d18df6ef8bc96de6d85034e642b6385a63cdfdd4a5a87ae354e",
-      "bytes": 401176,
+      "sha256": "620ac9eb67039783a2c5669b56bdf2c75d63516fe8f0f7e47e6a326ad4ac3f8a",
+      "bytes": 139324,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-starter/maskable-512.png",
-      "sha256": "76f6fc0f99d71d998acaa7317508b2e0142558360dd91a63f28d4268a4965ea1",
-      "bytes": 417242,
+      "sha256": "0a3a4b342f89964d073477ee33d2c071b7d9d7306be1b15b072c98c30010ae76",
+      "bytes": 145529,
       "width": 512,
       "height": 512
     },
@@ -1227,85 +1231,85 @@
     },
     {
       "path": "gpui-query/mark-16.png",
-      "sha256": "0ae9205786a531dd54afec8b6379a7a7985bb26a446bbbed821298301696338d",
-      "bytes": 748,
+      "sha256": "50aa276dc4ad2cec4c25c30101ff50d4d47b692e2d6572b7fc7631a82f7546ae",
+      "bytes": 407,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-query/mark-32.png",
-      "sha256": "4ffa93cc91cca94579c48e471ea5ec6a9f6984018e6d05035613e7db393b75a4",
-      "bytes": 3302,
+      "sha256": "8c1e7af041a3334bd680c71aa671d12bff1f522b71b35c0e2f5d34e5a62e44a3",
+      "bytes": 1849,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-query/mark-48.png",
-      "sha256": "57b9291516ee660f4df6f85a3acac9fbc9e89f3ebfa4723f66d83a2adbca4b2c",
-      "bytes": 6784,
+      "sha256": "ab681d201bd6860945aaaaf3e2e3d047dce08be41b7bf33b1dbcb365e6d94332",
+      "bytes": 3144,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-query/mark-64.png",
-      "sha256": "43389569183991bf513b09712f841cf9cc0fae112ad10a428286a236ba57119d",
-      "bytes": 11213,
+      "sha256": "213f9746c665a1227280221dd25e379515778d2fdb98d045483bcf40c4d87ba8",
+      "bytes": 4675,
       "width": 64,
       "height": 64
     },
     {
       "path": "gpui-query/mark-128.png",
-      "sha256": "157d95f7cd47e83bdcce9da512d620ca162efb15437918780df219bc095bba8c",
-      "bytes": 37145,
+      "sha256": "d25b42fd4ce766ef8230afd32347d7e93d9f051e9bec6c0a7029efe067416e1e",
+      "bytes": 14536,
       "width": 128,
       "height": 128
     },
     {
       "path": "gpui-query/mark-256.png",
-      "sha256": "b41f717419bd91e13477ac3ef8bc1ab0a70ffb7cc5e410ac91c87543b934640b",
-      "bytes": 122373,
+      "sha256": "654580376d759ec81f0bc64dd4564fb15844ea4560a48ce391d98e4b9252b6ba",
+      "bytes": 46659,
       "width": 256,
       "height": 256
     },
     {
       "path": "gpui-query/mark-512.png",
-      "sha256": "4b1b149eda8cbf5af4412d04bd3b3da7068d40f2c21e264cd068091da04c0b41",
-      "bytes": 398265,
+      "sha256": "4eae2302cebec0061191355778c39eef4fdb92dfa30cc473d727a7c421166f71",
+      "bytes": 137527,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-query/mark-1024.png",
-      "sha256": "58830b9d720508262387cd6cb9b24e322fc72942ae7995a3ec810d5159902846",
-      "bytes": 1258681,
+      "sha256": "697633e4cc93e225cc8d1af5894c3076863779868cc21ab62ff0d20715660b72",
+      "bytes": 394654,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "gpui-query/wordmark-512.png",
-      "sha256": "08aa22c6c4fbc3d2f6c261d51d0ecaad4f77f27ac2f098497e878a2fd6ce4418",
-      "bytes": 9418,
+      "sha256": "10abeb88d6d0de801c3c974673a18ed3967aaa5406517e556f91a97d0e601e0c",
+      "bytes": 2690,
       "width": 512,
       "height": 92
     },
     {
       "path": "gpui-query/lockup-512.png",
-      "sha256": "9f110d7494d47c43ab7a70275f371b5a6bdd4615a74e4079aaee7110ee703a75",
-      "bytes": 29021,
+      "sha256": "a96a56c56d07db14975d0586d3df8498efe9e19302ba270ecff9ea6fa78f5c2d",
+      "bytes": 9439,
       "width": 512,
       "height": 87
     },
     {
       "path": "gpui-query/wordmark-1024.png",
-      "sha256": "4e5229651a7cc710480c4c5e15601e1b66cb873db45051760ebe48f4e204cc9a",
-      "bytes": 19889,
+      "sha256": "ed525f3fd7eca204b5f8899e482b53c3c0d35cc9f33c3376270eef01eac29c80",
+      "bytes": 5354,
       "width": 1024,
       "height": 185
     },
     {
       "path": "gpui-query/lockup-1024.png",
-      "sha256": "741158a063f624c404dd2b07119a94f84b0108d87bbc2f2849735902330f553f",
-      "bytes": 87998,
+      "sha256": "f8a0173368691f6edb82e6a4c9df547622a208f2d1753ab22c4f42b7a620f83d",
+      "bytes": 26875,
       "width": 1024,
       "height": 174
     },
@@ -1318,55 +1322,55 @@
     },
     {
       "path": "gpui-query/favicon-16.png",
-      "sha256": "0ae9205786a531dd54afec8b6379a7a7985bb26a446bbbed821298301696338d",
-      "bytes": 748,
+      "sha256": "50aa276dc4ad2cec4c25c30101ff50d4d47b692e2d6572b7fc7631a82f7546ae",
+      "bytes": 407,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-query/favicon-32.png",
-      "sha256": "4ffa93cc91cca94579c48e471ea5ec6a9f6984018e6d05035613e7db393b75a4",
-      "bytes": 3302,
+      "sha256": "8c1e7af041a3334bd680c71aa671d12bff1f522b71b35c0e2f5d34e5a62e44a3",
+      "bytes": 1849,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-query/favicon-48.png",
-      "sha256": "57b9291516ee660f4df6f85a3acac9fbc9e89f3ebfa4723f66d83a2adbca4b2c",
-      "bytes": 6784,
+      "sha256": "ab681d201bd6860945aaaaf3e2e3d047dce08be41b7bf33b1dbcb365e6d94332",
+      "bytes": 3144,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-query/favicon.ico",
-      "sha256": "2b67b9cedda9d7fcbb42c054eb8444254e5953e33033693b282c6211054c922a",
+      "sha256": "c4c7bfc7281f9bb47a8548d5c81598760763c4432fd42a1d94823c1fb92aff50",
       "bytes": 15086
     },
     {
       "path": "gpui-query/apple-touch-icon.png",
-      "sha256": "903b29d02cdd13a9249e059cde629d035c0ee92bafa97692a15d4f38b4fe6464",
-      "bytes": 67875,
+      "sha256": "aa929d0915769049fd28a5871c06365384cfbe4e2c5909a81057cfd14ca731d4",
+      "bytes": 25798,
       "width": 180,
       "height": 180
     },
     {
       "path": "gpui-query/icon-192.png",
-      "sha256": "4f12f7d8b859631bce9fcceecdac02b7a48a51892a7996827ad9172e0002bf99",
-      "bytes": 74756,
+      "sha256": "bfb3784c99fc6413bc69faaba22cc69701a880daf4cebe5a926ef853686159e6",
+      "bytes": 28732,
       "width": 192,
       "height": 192
     },
     {
       "path": "gpui-query/icon-512.png",
-      "sha256": "4b1b149eda8cbf5af4412d04bd3b3da7068d40f2c21e264cd068091da04c0b41",
-      "bytes": 398265,
+      "sha256": "4eae2302cebec0061191355778c39eef4fdb92dfa30cc473d727a7c421166f71",
+      "bytes": 137527,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-query/maskable-512.png",
-      "sha256": "320efffae4c43c238910412dee93a41f3d5133c41f69403cb03a0ed0ff2ae96d",
-      "bytes": 417010,
+      "sha256": "1ad226303c7eaf0f8d16e2b1c415e9e97a37b44fd58ca0bb4cea51245e2fe79b",
+      "bytes": 143879,
       "width": 512,
       "height": 512
     },
@@ -1410,85 +1414,85 @@
     },
     {
       "path": "claude-multi/mark-16.png",
-      "sha256": "4150ffc814e18186989cd1e7205fd217a39a114cc88bd88afd7c76afb9f49c3e",
-      "bytes": 337,
+      "sha256": "7b047001adcbc7b2fa99c8758f966821e5e9d1a37474d935958989a8b09540cd",
+      "bytes": 263,
       "width": 16,
       "height": 16
     },
     {
       "path": "claude-multi/mark-32.png",
-      "sha256": "e8f77cdcab1ca9e75b2c30604c164c5bb3ecc38d787f5ac98f11a78dd73b22c5",
-      "bytes": 629,
+      "sha256": "37239fab1a22ff5c196a2f5ee7cc8b37b7aa4b6a22829518714e48afc36d4f38",
+      "bytes": 386,
       "width": 32,
       "height": 32
     },
     {
       "path": "claude-multi/mark-48.png",
-      "sha256": "738e6873b02937121ae94fde1ac43268279fbc62ae469a1467afd267c327615a",
-      "bytes": 890,
+      "sha256": "68e2e72f54acbc9a94024ea0cf337f2e4581de8564536c10c144cdac09c9e5f3",
+      "bytes": 477,
       "width": 48,
       "height": 48
     },
     {
       "path": "claude-multi/mark-64.png",
-      "sha256": "943e1a1a91acc0149b9d8b8fdd246c557b367cb7492618624da153399b3f0174",
-      "bytes": 1106,
+      "sha256": "03eda03d75710ce2150fdf9d20e7cc84c7cfb7757ecab9e1d374d520aa490e72",
+      "bytes": 562,
       "width": 64,
       "height": 64
     },
     {
       "path": "claude-multi/mark-128.png",
-      "sha256": "a2b0603a6a39ea572a204fcb19ad2e353999584d6f11aefcf5f405bd15619e08",
-      "bytes": 2372,
+      "sha256": "023aa52d4dc47ed753564d506ce081e7266df628ad8a8aa0aac8d697f7829b89",
+      "bytes": 922,
       "width": 128,
       "height": 128
     },
     {
       "path": "claude-multi/mark-256.png",
-      "sha256": "98a56490b392c17bd1832f43cbf7183d8887c1a8c95fc85fdd098a233ab525c5",
-      "bytes": 4928,
+      "sha256": "1ddff207ea4a2d85e484f21f3b79aa555d54364795f9761d1f50844cf981b348",
+      "bytes": 1797,
       "width": 256,
       "height": 256
     },
     {
       "path": "claude-multi/mark-512.png",
-      "sha256": "60627bf1f025faa6c9ac4c7f016c37431aaab7e06830a4855ce9210a344c0955",
-      "bytes": 11067,
+      "sha256": "ebe6020e5e7300de57ead7d935b93e88851331b4590a35c9bf03fa5b6a5ab18e",
+      "bytes": 3609,
       "width": 512,
       "height": 512
     },
     {
       "path": "claude-multi/mark-1024.png",
-      "sha256": "70f19b2955d32e02edee1f4a732c3a826e64e11b8249c88a2e76cea410770873",
-      "bytes": 24830,
+      "sha256": "fb9eda2dfae91d403b85ebb6b828885412e08ec569b30cf0b6ff1d9954f96083",
+      "bytes": 7982,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "claude-multi/wordmark-512.png",
-      "sha256": "0552533eb5106e94bd93ee22e04165d9c795488c8ce8a944de9128cbfed3bccc",
-      "bytes": 8517,
+      "sha256": "03054d2f72c8ab2697b904fc9d5e9a43be2819fba458785911a21f8307271713",
+      "bytes": 2243,
       "width": 512,
       "height": 64
     },
     {
       "path": "claude-multi/lockup-512.png",
-      "sha256": "16735942d647ac5feda56519085add02d7e21be5df1967a56023c9683900b7a7",
-      "bytes": 8086,
+      "sha256": "ec86b6fb5c6a987f45a7e22d58a281bd33a5a8552a8f36d2c65a6f83347a256e",
+      "bytes": 2467,
       "width": 512,
       "height": 80
     },
     {
       "path": "claude-multi/wordmark-1024.png",
-      "sha256": "26031a1d3e226dca8a6d7bd5a7a414f67772fc04eaa58f067e8e93ec82558596",
-      "bytes": 17543,
+      "sha256": "3be1dd9e3237202bfb019dfa160e48c8e3f47903f543c2e1df73440b5b7ce426",
+      "bytes": 4470,
       "width": 1024,
       "height": 128
     },
     {
       "path": "claude-multi/lockup-1024.png",
-      "sha256": "105ec45eb89142dfcd3ebeff442882d7f1cc0a8ff74404ccc80e912158ac4c6f",
-      "bytes": 17835,
+      "sha256": "70e4f260de958bda1b1d9662da7808cb84b3a9925294d78f7c86a761e2135de5",
+      "bytes": 4879,
       "width": 1024,
       "height": 161
     },
@@ -1508,55 +1512,55 @@
     },
     {
       "path": "claude-multi/favicon-16.png",
-      "sha256": "4150ffc814e18186989cd1e7205fd217a39a114cc88bd88afd7c76afb9f49c3e",
-      "bytes": 337,
+      "sha256": "7b047001adcbc7b2fa99c8758f966821e5e9d1a37474d935958989a8b09540cd",
+      "bytes": 263,
       "width": 16,
       "height": 16
     },
     {
       "path": "claude-multi/favicon-32.png",
-      "sha256": "e8f77cdcab1ca9e75b2c30604c164c5bb3ecc38d787f5ac98f11a78dd73b22c5",
-      "bytes": 629,
+      "sha256": "37239fab1a22ff5c196a2f5ee7cc8b37b7aa4b6a22829518714e48afc36d4f38",
+      "bytes": 386,
       "width": 32,
       "height": 32
     },
     {
       "path": "claude-multi/favicon-48.png",
-      "sha256": "738e6873b02937121ae94fde1ac43268279fbc62ae469a1467afd267c327615a",
-      "bytes": 890,
+      "sha256": "68e2e72f54acbc9a94024ea0cf337f2e4581de8564536c10c144cdac09c9e5f3",
+      "bytes": 477,
       "width": 48,
       "height": 48
     },
     {
       "path": "claude-multi/favicon.ico",
-      "sha256": "ef8d819597ea67242232e811b8cbcfb320eb837816b80d11d86e34469b7bde07",
+      "sha256": "13693986c33e62fd234c2ca685cd192b06376c9082deeb7878c70cd3176ada12",
       "bytes": 15086
     },
     {
       "path": "claude-multi/apple-touch-icon.png",
-      "sha256": "2aeb6ee1a4888f8f8876424e8b35e3cc52e3a0c5c3585730d2982665fb81e613",
-      "bytes": 1974,
+      "sha256": "5da9891baddace2231f5aaea4d7b7f64441ceffc1151b58bf71856b93aa4a779",
+      "bytes": 721,
       "width": 180,
       "height": 180
     },
     {
       "path": "claude-multi/icon-192.png",
-      "sha256": "b33a9e76d2c0ddc8d63b98b1639e8d29768e64a154d3dbff77adf12046c1bf73",
-      "bytes": 3860,
+      "sha256": "790e9e6aa297ad31bd3e27b50183d61bffbdfa8797f6063d35d303ae5ee67403",
+      "bytes": 1334,
       "width": 192,
       "height": 192
     },
     {
       "path": "claude-multi/icon-512.png",
-      "sha256": "60627bf1f025faa6c9ac4c7f016c37431aaab7e06830a4855ce9210a344c0955",
-      "bytes": 11067,
+      "sha256": "ebe6020e5e7300de57ead7d935b93e88851331b4590a35c9bf03fa5b6a5ab18e",
+      "bytes": 3609,
       "width": 512,
       "height": 512
     },
     {
       "path": "claude-multi/maskable-512.png",
-      "sha256": "a8d5ef8c2bad7c32d415183e33c8ca1d743fc7ebdf2fc92dbd43108288506e6f",
-      "bytes": 5916,
+      "sha256": "755f88474cbafc641f1becdc0561cc790dfee6d8a220e6385332603a948e4b13",
+      "bytes": 1686,
       "width": 512,
       "height": 512
     },
@@ -1600,85 +1604,85 @@
     },
     {
       "path": "oxlabs/mark-16.png",
-      "sha256": "f059d06a522fc828c11b5963a1cddd75230b0797ef33a5b294d9de64ae7f50e8",
-      "bytes": 601,
+      "sha256": "2f8be6971cde4a0dad6a45812013a360035719fe3d75f2cee6abbe75d4bdf953",
+      "bytes": 333,
       "width": 16,
       "height": 16
     },
     {
       "path": "oxlabs/mark-32.png",
-      "sha256": "0a3f08555f0e99a73fcab1b6a634d86fe5303cc3eac7ff2568d20c9c6bfceb40",
-      "bytes": 2250,
+      "sha256": "e53269f9dfe675a391bd238b60e2c6a34d9465f2ead12f876196f19df5a88227",
+      "bytes": 1004,
       "width": 32,
       "height": 32
     },
     {
       "path": "oxlabs/mark-48.png",
-      "sha256": "b71bd43409668083e8350dc4cf6b3e5d3329c29ed4d61b988d65600ca4223932",
-      "bytes": 4175,
+      "sha256": "6eb850400da9b298897179c38a48529f2f1fee97572b2c7dddfd4239b77d5146",
+      "bytes": 1713,
       "width": 48,
       "height": 48
     },
     {
       "path": "oxlabs/mark-64.png",
-      "sha256": "ba0f04a1774b6945f06567d6969f3ff282b5fee088d09951531568fd06d695f5",
-      "bytes": 6735,
+      "sha256": "810df2961b44034e857f1b94b2c58fd32043de283718695ac387dbe04f531206",
+      "bytes": 2898,
       "width": 64,
       "height": 64
     },
     {
       "path": "oxlabs/mark-128.png",
-      "sha256": "aaaf38b84b064e2e96640d5fd9d2c6b969ff577226cc8920652d24096592bbc2",
-      "bytes": 22062,
+      "sha256": "6fea223af7a08b50f057292c89bf9c84352fa98cae26f3e5c1fd5c3bb5facda0",
+      "bytes": 9373,
       "width": 128,
       "height": 128
     },
     {
       "path": "oxlabs/mark-256.png",
-      "sha256": "b8346e16c40c83aae4b861510612a6fbb3a54386ea5fc86aad24da36fec88758",
-      "bytes": 74165,
+      "sha256": "2379c3191eeeaf801552eec32b9b6980a02672196f6a3b6e07831e27cc014a6f",
+      "bytes": 29383,
       "width": 256,
       "height": 256
     },
     {
       "path": "oxlabs/mark-512.png",
-      "sha256": "8e35eed897dc17d7743743d40ab57bf767d1bb374c0a0da0fa15c7c2e2f82663",
-      "bytes": 234150,
+      "sha256": "9c2ed12a4b9a7eef9f2a0a9ece8de8fbff04454a95782f8aaab6e7e8961ede3b",
+      "bytes": 83126,
       "width": 512,
       "height": 512
     },
     {
       "path": "oxlabs/mark-1024.png",
-      "sha256": "2ef3b82fea077a5bd28ff57f0efc372e2afccd36e97d2590e4f537f2939111b0",
-      "bytes": 664670,
+      "sha256": "89e18e8d85372ef1fee483dcbfa75bc3f279d65895eaeab659117143d37e6d04",
+      "bytes": 219492,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "oxlabs/wordmark-512.png",
-      "sha256": "933b0a420d7a4837925266192250c5ef15739d46365e5e3e639b5fec606f5959",
-      "bytes": 9960,
+      "sha256": "7a7d5eff1ba31a9a1ddb19698fc96b6cb8e8ba570e98530c2802adaf33659d81",
+      "bytes": 3089,
       "width": 512,
       "height": 110
     },
     {
       "path": "oxlabs/lockup-512.png",
-      "sha256": "be6ebe9e4c79f51ffa6f4066429bc2bc0325146090f89fc1789c74b8eddcc6f7",
-      "bytes": 32357,
+      "sha256": "ce3a2f4f6e17ebac5e0b54b0713996dfb3236d9404b8dcc122842dd580b13289",
+      "bytes": 11431,
       "width": 512,
       "height": 124
     },
     {
       "path": "oxlabs/wordmark-1024.png",
-      "sha256": "1ca7817379d0dc765ffe7079139c282cfc0b2640bc0c20c3241bd33af052f232",
-      "bytes": 21464,
+      "sha256": "a483c226334e3a76b95ba221a889e53f391427eeaf7abc161a664e391f14dc02",
+      "bytes": 6378,
       "width": 1024,
       "height": 220
     },
     {
       "path": "oxlabs/lockup-1024.png",
-      "sha256": "347c0e7297822871b9f4abb664c6e11c55f70228f9c3eacb04d6ff08b8fcc8a6",
-      "bytes": 96889,
+      "sha256": "c3b6721682e072a4515c2ba5a7b7bc7d3439374a3ab94522f7c53ef563c9994c",
+      "bytes": 36078,
       "width": 1024,
       "height": 248
     },
@@ -1691,55 +1695,55 @@
     },
     {
       "path": "oxlabs/favicon-16.png",
-      "sha256": "f059d06a522fc828c11b5963a1cddd75230b0797ef33a5b294d9de64ae7f50e8",
-      "bytes": 601,
+      "sha256": "2f8be6971cde4a0dad6a45812013a360035719fe3d75f2cee6abbe75d4bdf953",
+      "bytes": 333,
       "width": 16,
       "height": 16
     },
     {
       "path": "oxlabs/favicon-32.png",
-      "sha256": "0a3f08555f0e99a73fcab1b6a634d86fe5303cc3eac7ff2568d20c9c6bfceb40",
-      "bytes": 2250,
+      "sha256": "e53269f9dfe675a391bd238b60e2c6a34d9465f2ead12f876196f19df5a88227",
+      "bytes": 1004,
       "width": 32,
       "height": 32
     },
     {
       "path": "oxlabs/favicon-48.png",
-      "sha256": "b71bd43409668083e8350dc4cf6b3e5d3329c29ed4d61b988d65600ca4223932",
-      "bytes": 4175,
+      "sha256": "6eb850400da9b298897179c38a48529f2f1fee97572b2c7dddfd4239b77d5146",
+      "bytes": 1713,
       "width": 48,
       "height": 48
     },
     {
       "path": "oxlabs/favicon.ico",
-      "sha256": "edc21fc28ed6be5517adc0474ff012432481fc397f14630eb19cfa3e8a222284",
+      "sha256": "d4605ba9817ce0e1b10ec740f92a60ccf8aa062c0ad175ac20f2e67742380b6b",
       "bytes": 15086
     },
     {
       "path": "oxlabs/apple-touch-icon.png",
-      "sha256": "e7b475aa49aa8b7df060eb2708e476cddd671e103fcc977d4f6e42ee58a332e0",
-      "bytes": 40162,
+      "sha256": "43d01c30ff72a44f688c88a8e4ea5480e640b14e468b35eb285f8c594d0aa441",
+      "bytes": 14315,
       "width": 180,
       "height": 180
     },
     {
       "path": "oxlabs/icon-192.png",
-      "sha256": "d8c1b90af4fa2cef88830f2bd09b3ea26ed6c618598a750dee843177aaf0901e",
-      "bytes": 45039,
+      "sha256": "7ea1b0a016f8ac081eefde204da9538f13dff07ab46730a1d9a750bae0b91370",
+      "bytes": 18488,
       "width": 192,
       "height": 192
     },
     {
       "path": "oxlabs/icon-512.png",
-      "sha256": "8e35eed897dc17d7743743d40ab57bf767d1bb374c0a0da0fa15c7c2e2f82663",
-      "bytes": 234150,
+      "sha256": "9c2ed12a4b9a7eef9f2a0a9ece8de8fbff04454a95782f8aaab6e7e8961ede3b",
+      "bytes": 83126,
       "width": 512,
       "height": 512
     },
     {
       "path": "oxlabs/maskable-512.png",
-      "sha256": "569d3b5488815ac7991d7abbdb799a4c25b1e9db43e3497495a2e32aacaa2370",
-      "bytes": 241453,
+      "sha256": "a2547c324ece7828c3b37dfd068bf7c89a6e8b5ef49d005a513c4da922138905",
+      "bytes": 68980,
       "width": 512,
       "height": 512
     },

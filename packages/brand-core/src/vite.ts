@@ -377,9 +377,15 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
       server.middlewares.use((req, res, next) => {
         const pathname = (req.url ?? "").replace(/[?#].*$/, "");
         const at = pathname.lastIndexOf(`/${texturesPath}`);
-        if (at === -1) return next();
+        if (at === -1) {
+          next();
+          return;
+        }
         const prefix = pathname.slice(0, at + 1);
-        if (prefix !== "/" && prefix !== (server.config.base || "/").replace(/\/?$/, "/")) return next();
+        if (prefix !== "/" && prefix !== (server.config.base || "/").replace(/\/?$/, "/")) {
+          next();
+          return;
+        }
         let name: string;
         try {
           name = decodeURIComponent(pathname.slice(at + 1 + texturesPath.length));

@@ -36,16 +36,9 @@ export type CliPieceDetail = {
 };
 export type Page = { slug: string; title: string; href: string; md: string };
 export type RegistryIndex = {
-  version: string;
-  families: Family[];
   keywords: Readonly<Record<string, readonly string[]>>;
   pieces: Piece[];
   pageSlugs: string[];
-};
-export type RegistryDetails = {
-  types?: Readonly<Record<string, string>>;
-  pieceDetails?: Readonly<Record<string, CliPieceDetail>>;
-  pages: Page[];
 };
 
 type RawFamily = {
@@ -69,23 +62,37 @@ type RawPiece = {
   composes?: string[];
 };
 type RawIndex = {
-  version: string;
-  families: RawFamily[];
   keywords: Readonly<Record<string, readonly string[]>>;
   pieces: RawPiece[];
   pageSlugs: string[];
+};
+type RawPieceDetail = {
+  props?: readonly string[];
+  propsType?: string;
+  comp?: 1;
+  parts?: KitParts | readonly string[];
+  slots?: KitSlots | readonly string[];
+  note?: string;
+  example?: { svelte?: string; astro?: string };
 };
 
 function resolveDataFile(name: string): string {
   const candidates = [
     fileURLToPath(new URL(`./${name}`, import.meta.url)),
     fileURLToPath(new URL(`../${name}`, import.meta.url)),
+    fileURLToPath(new URL(`../../dist/${name}`, import.meta.url)),
     fileURLToPath(new URL(`../../../brand-roster/${name}`, import.meta.url)),
   ];
   for (const candidate of candidates) {
     if (existsSync(candidate)) return candidate;
   }
-  throw new Error(`Missing bundled CLI registry file ${name}.`);
+  throw new Error(
+    `Missing bundled CLI registry file ${name}. Run \`bun scripts/docs/build.ts\` or \`bun run ensure-built\`.`,
+  );
+}
+
+function readJson<T>(name: string): T {
+  return JSON.parse(readFileSync(resolveDataFile(name), "utf8")) as T;
 }
 
 function expandImport(raw: string | undefined, name: string, pkg: string): string | null {
@@ -94,23 +101,43 @@ function expandImport(raw: string | undefined, name: string, pkg: string): strin
   return `import ${name} from "${pkg}/${raw}"`;
 }
 
+function expandKitList(raw: KitParts | readonly string[] | undefined): KitParts | undefined {
+  if (raw === undefined) return undefined;
+  if (Array.isArray(raw)) return { svelte: raw, astro: raw };
+  return raw as KitParts;
+}
+
+function expandPropsType(name: string, raw: RawPieceDetail): string | undefined {
+  if (raw.propsType !== undefined) return raw.propsType;
+  if (raw.props !== undefined && raw.comp !== 1) return `${name}Props`;
+  return undefined;
+}
+
+let cachedFamilies: Family[] | undefined;
 let cachedIndex: RegistryIndex | undefined;
-let cachedDetails: RegistryDetails | undefined;
+let cachedPieceDetails: Readonly<Record<string, CliPieceDetail>> | undefined;
+let cachedPages: Page[] | undefined;
+let cachedTypes: Readonly<Record<string, string>> | undefined;
+
+export function registryFamilies(): Family[] {
+  if (cachedFamilies !== undefined) return cachedFamilies;
+  const raw = readJson<RawFamily[]>("cli-registry-families.json");
+  cachedFamilies = raw.map((family) => ({
+    family: family.family,
+    primitive: family.primitive,
+    docs: family.docs,
+    drivers: family.drivers ?? {},
+    recipes: family.recipes ?? [],
+    replaces: family.replaces ?? [],
+    ...(family.replacedBy ? { replacedBy: family.replacedBy } : {}),
+  }));
+  return cachedFamilies;
+}
 
 export function registryIndex(): RegistryIndex {
   if (cachedIndex !== undefined) return cachedIndex;
-  const raw = JSON.parse(readFileSync(resolveDataFile("cli-registry-index.json"), "utf8")) as RawIndex;
+  const raw = readJson<RawIndex>("cli-registry-index.json");
   cachedIndex = {
-    version: raw.version,
-    families: raw.families.map((family) => ({
-      family: family.family,
-      primitive: family.primitive,
-      docs: family.docs,
-      drivers: family.drivers ?? {},
-      recipes: family.recipes ?? [],
-      replaces: family.replaces ?? [],
-      ...(family.replacedBy ? { replacedBy: family.replacedBy } : {}),
-    })),
     keywords: raw.keywords,
     pieces: raw.pieces.map((piece) => ({
       name: piece.name,
@@ -128,10 +155,37 @@ export function registryIndex(): RegistryIndex {
   return cachedIndex;
 }
 
-export function registryDetails(): RegistryDetails {
-  if (cachedDetails !== undefined) return cachedDetails;
-  cachedDetails = JSON.parse(readFileSync(resolveDataFile("cli-registry-details.json"), "utf8")) as RegistryDetails;
-  return cachedDetails;
+export function registryPieceDetails(): Readonly<Record<string, CliPieceDetail>> {
+  if (cachedPieceDetails !== undefined) return cachedPieceDetails;
+  const raw = readJson<Record<string, RawPieceDetail>>("cli-registry-pieces.json");
+  const out: Record<string, CliPieceDetail> = {};
+  for (const [name, detail] of Object.entries(raw)) {
+    const propsType = expandPropsType(name, detail);
+    const parts = expandKitList(detail.parts);
+    const slots = expandKitList(detail.slots);
+    out[name] = {
+      ...(detail.props !== undefined ? { props: detail.props } : {}),
+      ...(propsType !== undefined ? { propsType } : {}),
+      ...(parts !== undefined ? { parts } : {}),
+      ...(slots !== undefined ? { slots } : {}),
+      ...(detail.note !== undefined ? { note: detail.note } : {}),
+      ...(detail.example !== undefined ? { example: detail.example } : {}),
+    };
+  }
+  cachedPieceDetails = out;
+  return cachedPieceDetails;
+}
+
+export function registryPages(): Page[] {
+  if (cachedPages !== undefined) return cachedPages;
+  cachedPages = readJson<Page[]>("cli-registry-pages.json");
+  return cachedPages;
+}
+
+export function registryTypes(): Readonly<Record<string, string>> {
+  if (cachedTypes !== undefined) return cachedTypes;
+  cachedTypes = readJson<Record<string, string>>("cli-registry-types.json");
+  return cachedTypes;
 }
 
 export const siteOrigin = "https://brand.hmziq.rs";
@@ -151,17 +205,17 @@ export function primitiveOf(family: Family): Piece | undefined {
 
 export function familyById(id: string): Family | undefined {
   const wanted = id.toLowerCase();
-  return registryIndex().families.find((family) => family.family.toLowerCase() === wanted);
+  return registryFamilies().find((family) => family.family.toLowerCase() === wanted);
 }
 
 export function pageForDocs(docs: string): Page | undefined {
   const key = pathOnly(docs);
-  return registryDetails().pages.find((page) => pathOnly(page.href) === key);
+  return registryPages().find((page) => pathOnly(page.href) === key);
 }
 
 export function pageForSlug(slug: string): Page | undefined {
   const wanted = slug.toLowerCase();
-  return registryDetails().pages.find((page) => page.slug.toLowerCase() === wanted);
+  return registryPages().find((page) => page.slug.toLowerCase() === wanted);
 }
 
 export function pathOnly(path: string): string {
@@ -195,7 +249,7 @@ export function closestNames(name: string, count = 3): string[] {
   const seen = new Set<string>();
   const names = [
     ...index.pieces.filter(isSuggestablePiece).map((piece) => piece.name),
-    ...index.families.map((family) => family.family),
+    ...registryFamilies().map((family) => family.family),
     ...index.pageSlugs,
   ].filter((candidate) => {
     const key = candidate.toLowerCase();

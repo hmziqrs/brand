@@ -31,7 +31,7 @@ test("With popover", async () => {
 test("With input", async () => {
   render(DatePickerHarness, { variant: "input" });
 
-  const input = screen.getByLabelText("Subscription Date") as HTMLInputElement;
+  const input = screen.getByLabelText<HTMLInputElement>("Subscription Date");
   await fireEvent.input(input, { target: { value: "July 21, 1999" } });
   await fireEvent.keyDown(input, { key: "Enter" });
   expect(input.value).toBe("July 21, 1999");
@@ -43,7 +43,7 @@ test("With input", async () => {
 test("With date time", async () => {
   render(DatePickerHarness, { variant: "datetime" });
 
-  const time = screen.getByLabelText("Time") as HTMLInputElement;
+  const time = screen.getByLabelText<HTMLInputElement>("Time");
   const date = screen.getByLabelText("Date");
   expect(time.disabled).toBe(true);
 

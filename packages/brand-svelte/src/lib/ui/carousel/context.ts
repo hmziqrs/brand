@@ -5,9 +5,9 @@ import type { HTMLAttributes } from "svelte/elements";
 
 export type CarouselAPI =
   NonNullable<NonNullable<EmblaCarouselSvelteType["$$_attributes"]>["on:emblaInit"]> extends (
-    evt: CustomEvent<infer CarouselAPI>,
+    evt: CustomEvent<infer API>,
   ) => void
-    ? CarouselAPI
+    ? API
     : never;
 
 type EmblaCarouselConfig = NonNullable<Parameters<typeof emblaCarouselSvelte>[1]>;

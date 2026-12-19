@@ -20,11 +20,19 @@ const extension = z.object({
     .default({}),
 });
 
+const fontOptions = z
+  .object({
+    sans: z.boolean().default(true),
+    mono: z.boolean().default(true),
+    arabic: z.boolean().default(true),
+  })
+  .strict();
+
 export const optionsSchema = z
   .object({
     site: z.string().min(1).optional(),
     markdown: z.boolean().default(true),
-    fonts: z.boolean().default(true),
+    fonts: z.union([z.boolean(), fontOptions]).default(true),
     tailwind: z.boolean().default(true),
     css: z.enum(["auto", "all"]).default("auto"),
     aliases: z.record(z.string().min(1), z.string().min(1)).default({}),

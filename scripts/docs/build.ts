@@ -34,8 +34,11 @@ const svelteRoot = join(root, "packages/brand-svelte/src/lib");
 const demosRoot = join(root, "apps/site/src/demos");
 const propsPath = join(root, "apps/site/src/data/props.json");
 const registryPath = join(root, "packages/brand-roster/registry.json");
+const cliRegistryFamiliesPath = join(root, "packages/brand-roster/cli-registry-families.json");
 const cliRegistryIndexPath = join(root, "packages/brand-roster/cli-registry-index.json");
-const cliRegistryDetailsPath = join(root, "packages/brand-roster/cli-registry-details.json");
+const cliRegistryPiecesPath = join(root, "packages/brand-roster/cli-registry-pieces.json");
+const cliRegistryPagesPath = join(root, "packages/brand-roster/cli-registry-pages.json");
+const cliRegistryTypesPath = join(root, "packages/brand-roster/cli-registry-types.json");
 const piecesSchemaPath = join(root, "packages/brand-roster/pieces.schema.json");
 const llmsPath = join(root, "apps/site/src/data/llms.txt");
 const checkOnly = process.argv.includes("--check");
@@ -584,13 +587,10 @@ function extractBoundedUsage(rest: string, name: string): string | undefined {
 function extractCompactUsage(source: string, name: string): string | undefined {
   const body = stripDemoBoilerplate(source);
   if (body === "") return undefined;
-  const match = new RegExp(`<${name}\\b`).exec(body);
+  const match = new RegExp(`<(${name}(?:\\.[A-Z]\\w*)?)\\b`).exec(body);
   if (!match) return undefined;
   const rest = body.slice(match.index);
-  const matched = extractBoundedUsage(rest, name);
-  if (matched) return matched;
-  const preview = rest.split("\n").slice(0, 3).join("\n").trim();
-  return preview.length <= EXAMPLE_MAX_CHARS ? preview : undefined;
+  return extractBoundedUsage(rest, match[1] ?? name);
 }
 
 function extractForPiece(piece: RosterPiece, source: string, kind: "svelte" | "astro"): string | undefined {
@@ -797,6 +797,30 @@ const sitePropsFor = (props: PropsTable): PropsTable => {
   return Object.fromEntries(Object.entries(props).filter(([name]) => used.has(name)));
 };
 
+const compactKitList = (entry: KitParts | KitSlots | undefined): readonly string[] | KitParts | undefined => {
+  if (!entry) return undefined;
+  if (entry.svelte && entry.astro && JSON.stringify(entry.svelte) === JSON.stringify(entry.astro)) {
+    return entry.svelte;
+  }
+  return entry;
+};
+
+const compactPieceDetails = (
+  details: Record<string, Record<string, unknown>>,
+): Record<string, Record<string, unknown>> =>
+  Object.fromEntries(
+    Object.entries(details).map(([name, detail]) => {
+      const next: Record<string, unknown> = { ...detail };
+      if (next.propsType === `${name}Props`) delete next.propsType;
+      else if (Array.isArray(next.props) && next.propsType === undefined) next.comp = 1;
+      const parts = compactKitList(next.parts as KitParts | undefined);
+      if (parts !== undefined) next.parts = parts;
+      const slots = compactKitList(next.slots as KitSlots | undefined);
+      if (slots !== undefined) next.slots = slots;
+      return [name, next];
+    }),
+  );
+
 const outputs = (): { path: string; text: string }[] => {
   const moduleExports = createModuleExports(CORE_PROPS_FILE);
   const props = propsFor(moduleExports);
@@ -812,11 +836,16 @@ const outputs = (): { path: string; text: string }[] => {
   const kit: KitExports = { ...baseKit, types, examples };
   const registry = registryData(composes, props, snippets, kit);
   const cliRegistry = splitCliRegistry(cliRegistryData(composes, props, snippets, kit, registry));
+  const { families, keywords, pieces, pageSlugs } = cliRegistry.index;
+  const compactedPieces = compactPieceDetails(cliRegistry.details.pieceDetails ?? {});
   return [
     { path: propsPath, text: JSON.stringify(sitePropsFor(props), null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },
-    { path: cliRegistryIndexPath, text: JSON.stringify(cliRegistry.index) + "\n" },
-    { path: cliRegistryDetailsPath, text: JSON.stringify(cliRegistry.details) + "\n" },
+    { path: cliRegistryFamiliesPath, text: JSON.stringify(families) + "\n" },
+    { path: cliRegistryIndexPath, text: JSON.stringify({ keywords, pieces, pageSlugs }) + "\n" },
+    { path: cliRegistryPiecesPath, text: JSON.stringify(compactedPieces) + "\n" },
+    { path: cliRegistryPagesPath, text: JSON.stringify(cliRegistry.details.pages) + "\n" },
+    { path: cliRegistryTypesPath, text: JSON.stringify(cliRegistry.details.types ?? {}) + "\n" },
     { path: piecesSchemaPath, text: piecesSchemaText() },
     { path: llmsPath, text: llmsIndex(isBuiltDocsPage) },
     ...blockRegistryOutputs(registry),

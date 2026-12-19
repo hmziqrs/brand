@@ -42,8 +42,11 @@ const targets: readonly Target[] = [
       "tsconfig.json",
       "../../tsconfig.base.json",
       "tsup.config.ts",
+      "../brand-roster/cli-registry-families.json",
       "../brand-roster/cli-registry-index.json",
-      "../brand-roster/cli-registry-details.json",
+      "../brand-roster/cli-registry-pieces.json",
+      "../brand-roster/cli-registry-pages.json",
+      "../brand-roster/cli-registry-types.json",
       "../../skills",
     ],
     steps: [["x", "tsup", "--out-dir", stage]],
@@ -182,8 +185,11 @@ function build(target: Target, force: boolean): number {
 
 const generatedDocs = [
   join(root, "packages/brand-roster/registry.json"),
+  join(root, "packages/brand-roster/cli-registry-families.json"),
   join(root, "packages/brand-roster/cli-registry-index.json"),
-  join(root, "packages/brand-roster/cli-registry-details.json"),
+  join(root, "packages/brand-roster/cli-registry-pieces.json"),
+  join(root, "packages/brand-roster/cli-registry-pages.json"),
+  join(root, "packages/brand-roster/cli-registry-types.json"),
   join(root, "apps/site/src/data/props.json"),
   join(root, "apps/site/src/data/llms.txt"),
 ];

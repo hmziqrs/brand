@@ -42,7 +42,7 @@ function fullBleed(
   symbol: string,
   { size, content }: { size: number; content: number },
   texture: IngotTexture | null,
-): Buffer {
+): Promise<Buffer> {
   const probe = symbolAndSquare(ctx, page, symbol, 100, texture ? "#fafafa" : undefined);
   const scale = (content * size) / Math.max(probe.ink.width, probe.ink.bottom - probe.ink.top);
   const x = size / 2 - (probe.ink.width * scale) / 2;
@@ -74,8 +74,14 @@ export async function packFiles(
   const material = site.material === undefined ? materialForSymbol(symbol) : site.material;
   const texture = material ? await loadIngotTexture(material) : null;
 
-  const faviconPngs = settings.faviconPngSizes.map((s) =>
-    png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s),
+  const faviconPngs = await Promise.all(
+    settings.faviconPngSizes.map((s) => png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s)),
+  );
+  const androidEntries = await Promise.all(
+    settings.androidSizes.map(
+      async (s) =>
+        [`icon-${s}.png`, await png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s)] as const,
+    ),
   );
   const files: Record<string, Buffer | string> = {
     "favicon.svg": svgDocument(
@@ -94,20 +100,15 @@ export async function packFiles(
         }),
     ...Object.fromEntries(settings.faviconPngSizes.map((s, i) => [`favicon-${s}.png`, faviconPngs[i]])),
     "favicon.ico": await ctx.pngToIco(faviconPngs),
-    "apple-touch-icon.png": fullBleed(
+    "apple-touch-icon.png": await fullBleed(
       ctx,
       page,
       symbol,
       { size: settings.appleTouch.size, content: settings.appleTouch.content },
       texture,
     ),
-    ...Object.fromEntries(
-      settings.androidSizes.map((s) => [
-        `icon-${s}.png`,
-        png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s),
-      ]),
-    ),
-    "maskable-512.png": fullBleed(
+    ...Object.fromEntries(androidEntries),
+    "maskable-512.png": await fullBleed(
       ctx,
       page,
       symbol,

@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "27c67269ee29816e03e6a1b7090b6b9b129cdbf7360f23ab0b1c1a7d33cfa606",
+  "digest": "fe90e2060ddf8beac140699baeb5b1cf3fd1537c01275ae3a1909883a8378207",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -216,8 +216,12 @@
       "sha256": "764419ba410f446c093eb5a5a69207295ff825e53774616bc8ce18729f7c738c"
     },
     {
+      "path": "packages/brand-core/src/motion/line-art-kinds.ts",
+      "sha256": "f7369075bf4167a77aeb23b05cef2562c42b4f1deb2dcc65b096397626da8a57"
+    },
+    {
       "path": "packages/brand-core/src/motion/line-art.ts",
-      "sha256": "730f0276cc128a3c877befd6110b727c8a8cd0e258a031c5d6cb4d7805957def"
+      "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
     },
     {
       "path": "packages/brand-core/src/motion/pixel-name.ts",

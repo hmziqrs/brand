@@ -6,8 +6,9 @@ import {
   docsUrl,
   pieceNamed,
   primitiveOf,
-  registryDetails,
+  registryFamilies,
   registryIndex,
+  registryPieceDetails,
   type Family,
   type Piece,
   type Recipe,
@@ -262,8 +263,9 @@ function familyEntries(rawNeed: string, query: readonly string[], family: Family
 
 function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
   const index = registryIndex();
-  const replaced = new Set(index.families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
-  const familyPrimitives = new Set(index.families.map((family) => family.primitive.toLowerCase()));
+  const families = registryFamilies();
+  const replaced = new Set(families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
+  const familyPrimitives = new Set(families.map((family) => family.primitive.toLowerCase()));
   return index.pieces
     .filter((piece) => {
       if (piece.role === "internal" || piece.role === "deprecated") return false;
@@ -309,7 +311,7 @@ function frameworkImport(primitive: Piece | null, framework: Framework, side: "s
 
 function toMatch(entry: Entry, framework: Framework, withProps = false): Match {
   const { primitive } = entry;
-  const props = withProps && primitive ? registryDetails().pieceDetails?.[primitive.name]?.props : undefined;
+  const props = withProps && primitive ? registryPieceDetails()[primitive.name]?.props : undefined;
   return {
     title: entry.label,
     name: primitive?.name ?? entry.label,
@@ -333,7 +335,7 @@ export function findMatches(
   const query = queryWords(need);
   if (query.length === 0) return [];
   const ranked = [
-    ...registryIndex().families.flatMap((family) => familyEntries(need, query, family)),
+    ...registryFamilies().flatMap((family) => familyEntries(need, query, family)),
     ...pieceEntries(need, query),
   ]
     .filter((entry) => entry.score >= minimumScore && supportsFramework(entry, framework))

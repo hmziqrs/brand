@@ -423,6 +423,9 @@
 @hmziqrs/brand-astro/starwind/tooltip/index.ts
 @hmziqrs/brand-astro/starwind/tooltip/variants.ts
 @hmziqrs/brand-astro/styles/base.css
+@hmziqrs/brand-astro/styles/fonts-arabic.css
+@hmziqrs/brand-astro/styles/fonts-mono.css
+@hmziqrs/brand-astro/styles/fonts-sans.css
 @hmziqrs/brand-astro/styles/fonts.css
 @hmziqrs/brand-astro/styles/index.css
 @hmziqrs/brand-astro/styles/kit.css

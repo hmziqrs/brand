@@ -361,7 +361,10 @@ class DonateCard {
     const account = await w.account(r).catch(() => undefined);
     if (w !== this.pickWallet() || r !== this.current().route) return;
     this.holder = account ? { account } : undefined;
-    if (!account) return this.renderWallet();
+    if (!account) {
+      this.renderWallet();
+      return;
+    }
     this.renderWallet();
     const balance = await w.balance(r, account).catch(() => undefined);
     if (w === this.pickWallet() && r === this.current().route && this.holder?.account === account)
@@ -711,7 +714,8 @@ class DonateCard {
     const units = toUnits(this.amount, route.decimals);
     if (!units) {
       this.status = { kind: "error", text: this.say("labelEnterAmount", { ticker: coin.ticker }) };
-      return this.renderWallet();
+      this.renderWallet();
+      return;
     }
     if (this.holder?.balance !== undefined && units > this.holder.balance) {
       this.status = {
@@ -722,7 +726,8 @@ class DonateCard {
           chain: route.chain.name,
         }),
       };
-      return this.renderWallet();
+      this.renderWallet();
+      return;
     }
     const r = route;
     try {
@@ -771,7 +776,10 @@ class DonateCard {
     const anchor = this.view.querySelector<HTMLTemplateElement>("template[data-donate-chains]");
     const existing = this.view.querySelector('[data-slot="donate-chains"]');
     if (!anchor) return;
-    if (coin.routes.length <= 1) return existing?.remove();
+    if (coin.routes.length <= 1) {
+      existing?.remove();
+      return;
+    }
     const block = needChild(anchor.content).cloneNode(true) as HTMLElement;
     need(block, "p").textContent = fill(pickPlural(this.root.dataset.labelChainsPrompt, coin.routes.length, lang()), {
       ticker: coin.ticker,
@@ -794,7 +802,10 @@ class DonateCard {
   private emptyMessage(host: Element | null, tpl: HTMLTemplateElement | null, on: boolean) {
     if (!host || !tpl) return;
     let message = host.querySelector<HTMLElement>("[data-donate-empty-message]");
-    if (!on) return message?.remove();
+    if (!on) {
+      message?.remove();
+      return;
+    }
     if (!message) {
       message = needChild(tpl.content).cloneNode(true) as HTMLElement;
       message.setAttribute("data-donate-empty-message", "");
@@ -816,7 +827,10 @@ class DonateCard {
     need(trigger, "[data-donate-coin-ticker]").textContent = coin.ticker;
     need(trigger, "path").setAttribute("d", coin.icon.path);
     const panel = wrap.querySelector<HTMLElement>("[data-donate-picker-panel]");
-    if (!this.state.picker) return panel?.remove();
+    if (!this.state.picker) {
+      panel?.remove();
+      return;
+    }
     if (panel) return;
     const shell = need<HTMLTemplateElement>(wrap, "template[data-donate-picker]");
     const item = need<HTMLTemplateElement>(wrap, "template[data-donate-picker-option]");
@@ -986,24 +1000,27 @@ class DonateCard {
     const coinButton = target.closest<HTMLElement>("[data-donate-coin]");
     if (coinButton) {
       this.pick(coinButton.dataset.donateCoin ?? "");
-      return this.render();
+      this.render();
+      return;
     }
     const chainButton = target.closest<HTMLElement>("[data-donate-chain]");
     if (chainButton) {
       this.state.chain = chainButton.dataset.donateChain ?? "";
-      return this.render();
+      this.render();
+      return;
     }
     const row = target.closest<HTMLElement>("[data-donate-row]");
     if (row) {
       const id = row.dataset.donateRow ?? "";
       this.state.rowsOpen = !(this.state.rowsOpen && id === this.state.coin);
       this.pick(id);
-      return this.render();
+      this.render();
+      return;
     }
     const trigger = target.closest<HTMLElement>("[data-donate-picker-trigger]");
     if (trigger) {
       this.state.picker = !this.state.picker;
-      return this.render();
+      this.render();
     }
   }
 

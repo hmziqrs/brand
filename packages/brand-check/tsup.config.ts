@@ -1,6 +1,16 @@
-import { cpSync } from "node:fs";
+import { chmodSync, cpSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Options } from "tsup";
+
+const REGISTRY_FILES = [
+  "cli-registry-families.json",
+  "cli-registry-index.json",
+  "cli-registry-pieces.json",
+  "cli-registry-pages.json",
+  "cli-registry-types.json",
+];
+
+const SHEBANG = "#!/usr/bin/env node\n";
 
 export default defineConfig((options): Options => {
   const outDir = options.outDir ?? "dist";
@@ -17,11 +27,15 @@ export default defineConfig((options): Options => {
     external: ["@hmziqrs/brand-core", "htmlparser2", "picomatch"],
     outDir,
     clean: false,
-    banner: { js: "#!/usr/bin/env node" },
     onSuccess() {
+      const binPath = join(outDir, "bin/hmziq-brand.js");
+      const binSource = readFileSync(binPath, "utf8");
+      if (!binSource.startsWith("#!")) writeFileSync(binPath, `${SHEBANG}${binSource}`);
+      chmodSync(binPath, 0o755);
       cpSync("../../skills", join(outDir, "skills"), { recursive: true });
-      cpSync("../brand-roster/cli-registry-index.json", join(outDir, "cli-registry-index.json"));
-      cpSync("../brand-roster/cli-registry-details.json", join(outDir, "cli-registry-details.json"));
+      for (const file of REGISTRY_FILES) {
+        cpSync(`../brand-roster/${file}`, join(outDir, file));
+      }
       return Promise.resolve();
     },
   };
