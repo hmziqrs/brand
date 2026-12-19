@@ -118,7 +118,7 @@ export type Workspace = {
 };
 
 export type CodeLanguage =
-  "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "text";
+  "astro" | "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "text";
 
 export type RowActionItem = {
   label: string;

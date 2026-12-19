@@ -1,0 +1,52 @@
+---
+import Prose from "#brand/blocks/site/prose.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import DataTable from "#brand/components/data-table.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import { CONFIG_EXAMPLE, CONFIG_FIELDS, docsPage, SCOPE_FIELDS } from "@hmziqrs/brand-roster/docs";
+
+const page = docsPage("config");
+if (!page) throw new Error("The config guide is missing from DOCS_GROUPS.");
+
+const sections = [
+  { id: "config-files", label: "Config files" },
+  { id: "top-level-fields", label: "Top-level fields" },
+  { id: "scope-fields", label: "Scope fields" },
+  { id: "example", label: "Example" },
+];
+---
+
+<DocsLayout page={page} sections={sections}>
+  <section class="flex min-w-0 flex-col gap-6 first:pt-16">
+    <SectionHead as="h2" id="config-files" title="Config files" size="md" />
+    <Prose>
+      <p>
+        <code>hmziq-brand</code> searches upward from the current directory (stopping at <code>.git</code>) for{" "}
+        <code>brand.config.ts</code>, <code>brand.config.js</code>, <code>brand.config.mjs</code>,{" "}
+        <code>brand.config.json</code>, or a <code>brand</code> key in <code>package.json</code>. TypeScript configs
+        require Bun or Node &gt;= 22.18.
+      </p>
+    </Prose>
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="top-level-fields" title="Top-level fields" size="md" />
+    <DataTable
+      class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all"
+      columns={["Field", "Type", "Description"]}
+      rows={CONFIG_FIELDS.map((item) => [item.field, item.type, item.description])}
+    />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="scope-fields" title="Scope fields" size="md" />
+    <DataTable
+      class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all"
+      columns={["Field", "Type", "Description"]}
+      rows={SCOPE_FIELDS.map((item) => [item.field, item.type, item.description])}
+    />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="example" title="Example" size="md" />
+    <CodeBlock lang="typescript" code={CONFIG_EXAMPLE} />
+  </section>
+</DocsLayout>

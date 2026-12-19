@@ -2,6 +2,7 @@ export type { CodeLanguage, Token } from "./data.ts";
 import type { CodeLanguage, Token } from "./data.ts";
 import { createHighlighterCoreSync } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
+import astro from "shiki/langs/astro.mjs";
 import bash from "shiki/langs/bash.mjs";
 import css from "shiki/langs/css.mjs";
 import html from "shiki/langs/html.mjs";
@@ -15,7 +16,7 @@ import { brandCode } from "./code-theme.ts";
 
 const highlighter = createHighlighterCoreSync({
   themes: [brandCode],
-  langs: [bash, css, html, json, python, rust, svelte, toml, typescript],
+  langs: [astro, bash, css, html, json, python, rust, svelte, toml, typescript],
   engine: createJavaScriptRegexEngine(),
 });
 

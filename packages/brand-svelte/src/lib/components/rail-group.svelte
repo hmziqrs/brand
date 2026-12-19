@@ -43,6 +43,7 @@
 					class={railGroupToggle}
 				>
 					<span class="truncate">{title}</span>
+					<span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-primary opacity-0 transition-opacity group-aria-[expanded=false]/toggle:group-has-[[aria-current]]/rail:opacity-100 motion-reduce:transition-none"></span>
 					{#if badge}<Tag>{badge}</Tag>{/if}
 					<ChevronDown class="lucide ms-auto size-4 shrink-0 group-aria-expanded/toggle:rotate-180" aria-hidden="true" />
 				</button>

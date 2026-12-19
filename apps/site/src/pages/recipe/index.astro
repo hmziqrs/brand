@@ -131,13 +131,9 @@ const parts = [
 
 <style>
   .recipe-step .recipe-rings {
-    --line: color-mix(in oklab, var(--foreground) 50%, transparent);
     --fade: 300ms;
     opacity: 0;
     transition: opacity var(--fade) ease-out;
-  }
-  .recipe-step .recipe-rings :global(circle) {
-    vector-effect: non-scaling-stroke;
   }
   .recipe-step:hover .recipe-rings,
   .recipe-step:focus-within .recipe-rings {

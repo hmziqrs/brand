@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "3f392ae10d81dbc1df71e772741438f89986a18ee5dbdb91b1293459ece8b009",
+  "digest": "0d775bcc1f68ee3fc56eb3bd54c508eabe556feee677578fcc438ccf7f86c71d",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -165,7 +165,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
-      "sha256": "52095e85ab7ee1053b11aae2e2c93406c420d74e48b7db50de1c9cd97a0c5034"
+      "sha256": "c3adbdcf1ea8fd70502b67248d11ed70c5adb03c6e7aeefa56415901b7b5dfa6"
     },
     {
       "path": "packages/brand-core/src/motion/canvas.ts",

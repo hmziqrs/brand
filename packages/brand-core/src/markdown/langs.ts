@@ -1,4 +1,5 @@
 import type { LanguageInput } from "shiki/core";
+import astro from "shiki/langs/astro.mjs";
 import bash from "shiki/langs/bash.mjs";
 import batch from "shiki/langs/batch.mjs";
 import c from "shiki/langs/c.mjs";
@@ -59,6 +60,7 @@ export const brandLangGrammars = {
   toml,
   markdown,
   diff,
+  astro,
   svelte,
   vue,
   graphql,

@@ -88,11 +88,11 @@ const APPENDIX_A_PAGE_SLUGS = [
 const pagesOf = (kind: string) => DOCS_GROUPS.flatMap((group) => group.pages).filter((page) => page.kind === kind);
 
 describe("DOCS_GROUPS", () => {
-  test("has 4 guides, 4 foundations and 55 component pages", () => {
-    expect(pagesOf("guide")).toHaveLength(4);
+  test("has 7 guides, 4 foundations and 55 component pages", () => {
+    expect(pagesOf("guide")).toHaveLength(7);
     expect(pagesOf("foundation")).toHaveLength(4);
     expect(pagesOf("component")).toHaveLength(55);
-    expect(docsPages()).toHaveLength(63);
+    expect(docsPages()).toHaveLength(66);
   });
 
   test("component and foundation slugs match Appendix A of the architecture plan", () => {
@@ -104,7 +104,15 @@ describe("DOCS_GROUPS", () => {
 
   test("lists the getting started guides in order", () => {
     const guides = DOCS_GROUPS[0]?.pages.map((page) => page.href);
-    expect(guides).toEqual(["/docs/", "/docs/install/", "/docs/setup/", "/docs/agents/"]);
+    expect(guides).toEqual([
+      "/docs/",
+      "/docs/install/",
+      "/docs/setup/",
+      "/docs/packages/",
+      "/docs/config/",
+      "/docs/upgrade/",
+      "/docs/agents/",
+    ]);
   });
 
   test("every piece name is placed once", () => {

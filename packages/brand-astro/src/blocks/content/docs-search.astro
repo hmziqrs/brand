@@ -68,7 +68,7 @@ const uid = pageId(Astro.locals, "docs-search");
   <dialog
     data-docs-search-dialog
     aria-label={text}
-    class="fixed top-[14vh] start-0 end-0 z-50 mx-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
+    class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
   >
     <Glass
       variant="smoke"
@@ -82,7 +82,7 @@ const uid = pageId(Astro.locals, "docs-search");
       data-label-nothing={nothingText}
       data-label-open={openText}
       data-uid={uid}
-      class="relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay"
+      class="relative flex flex-col overflow-hidden rounded-overlay shadow-overlay"
     >
       <label for={`${uid}-input`} class="sr-only">{text}</label>
       <div class="flex h-14 items-center gap-3 px-6">
@@ -99,7 +99,7 @@ const uid = pageId(Astro.locals, "docs-search");
           autocorrect="off"
           spellcheck="false"
           value={valueProp}
-          class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+          class="h-full min-w-0 flex-1 border-0 bg-transparent text-base ring-0 outline-none placeholder:text-muted-foreground focus:border-transparent focus:ring-0 focus:outline-none"
         />
         <span class="flex shrink-0 gap-1" aria-hidden="true"><Kbd class="bg-foreground/8">esc</Kbd></span>
         <button
@@ -108,7 +108,7 @@ const uid = pageId(Astro.locals, "docs-search");
           aria-label={closeText}
           class="inline-flex size-8 shrink-0 items-center justify-center rounded-control outline-none transition-colors hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <X aria-hidden="true" />
+          <X class="lucide" aria-hidden="true" />
         </button>
       </div>
       <div
@@ -264,7 +264,8 @@ const uid = pageId(Astro.locals, "docs-search");
     private async runSearch() {
       const query = this.input.value;
       if (query.trim().length < 2) {
-        this.results = [];
+        this.results = this.fallback("");
+        this.active = 0;
         this.render();
         return;
       }
@@ -302,7 +303,15 @@ const uid = pageId(Astro.locals, "docs-search");
         empty.textContent = this.nothingText();
         this.list.append(empty);
       }
+      let lastGroup = "";
       this.results.forEach((result, i) => {
+        if (result.group && result.group !== lastGroup) {
+          lastGroup = result.group;
+          const groupHeading = document.createElement("div");
+          groupHeading.className = "px-3 pt-2 pb-2 text-xs font-medium text-muted-foreground";
+          groupHeading.textContent = result.group;
+          this.list.append(groupHeading);
+        }
         const anchor = document.createElement("a");
         anchor.id = `${this.uid}-option-${i}`;
         anchor.href = result.url;
@@ -317,12 +326,6 @@ const uid = pageId(Astro.locals, "docs-search");
         title.className = "truncate font-medium";
         title.innerHTML = result.titleHtml;
         heading.append(title);
-        if (result.group) {
-          const group = document.createElement("span");
-          group.className = "shrink-0 truncate text-xs text-muted-foreground";
-          group.textContent = result.group;
-          heading.append(group);
-        }
         anchor.append(heading);
         if (result.excerptHtml) {
           const excerpt = document.createElement("span");
@@ -369,6 +372,10 @@ const uid = pageId(Astro.locals, "docs-search");
       this.dialog.showModal();
       this.trigger.setAttribute("aria-expanded", "true");
       this.dispatch();
+      if (this.input.value.trim().length < 2) {
+        this.results = this.fallback("");
+        this.active = 0;
+      }
       this.render();
       this.input.focus();
       if (this.input.value.trim().length >= 2) this.schedule();

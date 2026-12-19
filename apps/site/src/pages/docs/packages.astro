@@ -1,0 +1,40 @@
+---
+import Bullets from "#brand/blocks/site/bullets.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import DataTable from "#brand/components/data-table.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import { docsPage, PACKAGES_OVERVIEW } from "@hmziqrs/brand-roster/docs";
+
+const page = docsPage("packages");
+if (!page) throw new Error("The packages guide is missing from DOCS_GROUPS.");
+
+const sections = [
+  { id: "packages", label: "Packages" },
+  { id: "install-by-framework", label: "Install by framework" },
+];
+---
+
+<DocsLayout page={page} sections={sections}>
+  <section class="flex min-w-0 flex-col gap-6 first:pt-16">
+    <SectionHead as="h2" id="packages" title="Packages" size="md" />
+    <Prose>
+      <p>All packages are published under <code>@hmziqrs/*</code> at matching versions.</p>
+    </Prose>
+    <DataTable
+      class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all"
+      columns={["Package", "Role", "Exports"]}
+      rows={PACKAGES_OVERVIEW.map((pkg) => [pkg.name, pkg.role, pkg.exports])}
+    />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="install-by-framework" title="Install by framework" size="md" />
+    <Bullets
+      items={[
+        "Astro: bun add @hmziqrs/brand-core @hmziqrs/brand-astro and bun add -D @hmziqrs/brand-check",
+        "SvelteKit: bun add @hmziqrs/brand-core @hmziqrs/brand-svelte and bun add -D @hmziqrs/brand-check",
+        "Static shader posters (optional): bun add @hmziqrs/brand-textures",
+      ]}
+    />
+  </section>
+</DocsLayout>
