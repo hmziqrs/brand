@@ -9,6 +9,7 @@ import { ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExempti
 import type { LoadedConfig, ResolvedScope } from "../config.ts";
 import type { Finding, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
+import { ruleFixes } from "./fix.ts";
 import { prepareLint } from "./lint.ts";
 
 export const hookUsage = `Usage: hmziq-brand hook [options]
@@ -223,9 +224,19 @@ function dedupeFindings(findings: readonly LevelledFinding[]): LevelledFinding[]
   return [...seen.values()];
 }
 
+function printHookRules(ruleNotes: ReadonlyMap<Rule, string>): void {
+  if (ruleNotes.size === 0) return;
+  console.error("Rules:");
+  for (const [rule, message] of ruleNotes) {
+    console.error(`  ${rule}: ${message}`);
+    const fix = ruleFixes[rule];
+    if (fix !== undefined) console.error(`  fix: ${fix}`);
+  }
+}
+
 function report(reports: readonly Report[]): number {
   let failed = false;
-  const ruleNotes = new Map<string, string>();
+  const ruleNotes = new Map<Rule, string>();
   for (const item of reports) {
     if (item.oxlint !== undefined) {
       failed = true;
@@ -248,10 +259,7 @@ function report(reports: readonly Report[]): number {
       for (const finding of list) console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}`);
     }
   }
-  if (ruleNotes.size > 0) {
-    console.error("Rules:");
-    for (const [rule, message] of ruleNotes) console.error(`  ${rule}: ${message}`);
-  }
+  printHookRules(ruleNotes);
   return failed ? 2 : 0;
 }
 

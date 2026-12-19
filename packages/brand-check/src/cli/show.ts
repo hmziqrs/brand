@@ -29,6 +29,7 @@ piece; pass --full for the whole page.
 
 Options:
   --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
+  --all                           alias for --framework all
   --compact                       omit sections prose and Docs URL footer
   --props                         print only Import, Parts, Props, Component props, Slots and Types
   --full                          print the full parent docs page even for a secondary piece
@@ -478,6 +479,7 @@ function parse(argv: string[]) {
     options: {
       help: { type: "boolean", short: "h", default: false },
       framework: { type: "string" },
+      all: { type: "boolean", default: false },
       compact: { type: "boolean", default: false },
       props: { type: "boolean", default: false },
       full: { type: "boolean", default: false },
@@ -578,7 +580,7 @@ function execute(argv: string[], cwd: string): number {
   }
   let framework: Framework;
   try {
-    framework = parseFramework(values.framework, cwd);
+    framework = parseFramework(values.all ? "all" : values.framework, cwd);
   } catch (error) {
     return usageError(error, showUsage);
   }

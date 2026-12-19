@@ -18,6 +18,11 @@ const commands: readonly CommandEntry[] = [
     load: async () => (await import("../src/cli/contrast.ts")).contrast,
   },
   {
+    name: "doctor",
+    summary: "check project config, packages, stylesheet, tools, registry, and runtime",
+    load: async () => (await import("../src/cli/doctor.ts")).doctor,
+  },
+  {
     name: "families",
     summary: "list the component families and their drivers",
     load: async () => (await import("../src/cli/families.ts")).families,

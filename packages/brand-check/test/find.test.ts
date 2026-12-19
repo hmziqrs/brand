@@ -584,4 +584,14 @@ describe("registration", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("Usage: hmziq-brand find <need>");
   });
+
+  test("show --all aliases --framework all", () => {
+    const dir = makeProjectDir({ "AGENTS.md": "Framework: astro\n" });
+    const withAll = run(["show", "Rail", "--all", "--compact"], dir);
+    const withFlag = run(["show", "Rail", "--framework", "all", "--compact"], dir);
+    expect(withAll.status).toBe(0);
+    expect(withAll.stdout).toBe(withFlag.stdout);
+    expect(withAll.stdout).toContain("@hmziqrs/brand-svelte/");
+    expect(withAll.stdout).toContain("@hmziqrs/brand-astro/");
+  });
 });

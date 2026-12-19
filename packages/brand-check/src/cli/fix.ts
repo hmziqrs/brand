@@ -1,0 +1,27 @@
+import type { Rule } from "../types.ts";
+
+export const ruleFixes: Partial<Record<Rule, string>> = {
+  colors: "replace raw color with a theme token (bg-surface, text-foreground, border-border)",
+  motion: "remove hover/focus movement, scale, translate, or weight shifts; use color/border tokens",
+  controls: "replace raw form/button elements or styling with the matching kit component (run hmziq-brand find)",
+  labels: "use text-sm font-medium text-muted-foreground instead of mono or tracked uppercase labels",
+  scale: "snap spacing, size, type, and weight values to the theme scale (no half-steps or arbitrary px)",
+  "scale-names": "use semantic token names from brand-core instead of custom scale names",
+  "radius-nesting": "set inner radius to outer radius minus padding (or use theme radius tokens)",
+  classes: "fix unknown Tailwind classes or check @hmziqrs/brand-core import in your stylesheet",
+  "primitive-copy": "import the kit primitive instead of copying its implementation (run hmziq-brand find)",
+  wrapper: "remove thin wrapper component; use the family recipe (run hmziq-brand show <Name> --section recipes)",
+  "grey-surface": "replace grey/neutral fill with bg-surface, bg-muted, or bg-card",
+  comments: "delete comments; keep only single-line `why:` external-fact invariants or `@deprecated`",
+  suppressions: "remove lint/brand-check suppressions and fix the underlying finding",
+  "literal-text": "move user-facing string into a message key (m.key())",
+  rtl: "use logical CSS/Tailwind properties (ps-/pe-, ms-/me-, text-start/end)",
+  intl: "format dates, numbers, and lists with Intl APIs using the active locale",
+  messages: "use the matching brand message pack key or add the missing translation key",
+  "locale-links": "localize internal links with localizeHref() / getLocale()",
+  "kit-shadow": "rename or remove the local file/export shadowing a kit component",
+  sources: "point source imports at the published package or valid kit path",
+  "above-h1": "move eyebrows, tags, or badges below the page h1 (or keep only the nav above it)",
+  "footer-form": "remove or move the newsletter/contact form out of the footer",
+  "duplicate-lede": "remove the repeated lede/intro copy below the heading",
+};

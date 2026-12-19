@@ -660,3 +660,33 @@ describe("parseJsonc", () => {
     expect(value).toEqual({ a: "// not a comment", b: 2 });
   });
 });
+
+describe("check fix hints", () => {
+  test("prints fix hint once per rule in text mode, includes fixes in json, and stays silent when passing", () => {
+    const dir = fixture();
+    write(dir, "src/bad.astro", '<p class="bg-green-500">a</p>\n<p class="bg-red-500">b</p>\n');
+    write(dir, "src/clean.ts", "export const ok = 1;\n");
+
+    const text = run(dir, ["check", "src/bad.astro", "--rules", "colors"]);
+    expect(text.status).toBe(1);
+    expect(text.output.match(/ {4}fix: /g)).toHaveLength(1);
+    expect(text.output).toContain("    fix: replace raw color with a theme token");
+
+    const jsonResult = run(dir, ["check", "src/bad.astro", "--rules", "colors", "--json"]);
+    expect(jsonResult.status).toBe(1);
+    const payload = JSON.parse(jsonResult.output) as { fixes: Record<string, string>; findings: unknown[] };
+    expect(Object.keys(payload.fixes)).toEqual(["colors"]);
+    expect(payload.fixes.colors).toContain("theme token");
+    expect(payload.findings.length).toBeGreaterThan(0);
+
+    const cleanText = run(dir, ["check", "src/clean.ts", "--rules", "colors"]);
+    expect(cleanText.status).toBe(0);
+    expect(cleanText.output).not.toContain("fix:");
+
+    const cleanJson = run(dir, ["check", "src/clean.ts", "--rules", "colors", "--json"]);
+    expect(cleanJson.status).toBe(0);
+    const cleanPayload = JSON.parse(cleanJson.output) as { fixes: Record<string, string>; findings: unknown[] };
+    expect(cleanPayload.fixes).toEqual({});
+    expect(cleanPayload.findings).toEqual([]);
+  });
+});
