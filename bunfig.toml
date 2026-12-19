@@ -25,6 +25,7 @@ ignorePatterns = [
   "packages/brand-roster/cli-registry-*.json",
   "packages/brand-svelte/registry.json",
   "packages/brand-core/shader-posters*",
+  "packages/brand-textures/shader-posters*",
   "packages/brand-core/src/tokens.json",
   "scripts/examples/**",
 ]

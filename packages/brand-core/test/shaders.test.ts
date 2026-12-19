@@ -97,19 +97,19 @@ describe("shader recipe imports", () => {
   });
 
   it("ships responsive poster files for every preset", () => {
-    const core = new URL("../", import.meta.url);
-    const manifest = readFileSync(new URL("shader-posters.js", core), "utf8");
+    const textures = new URL("../../brand-textures/", import.meta.url);
+    const manifest = readFileSync(new URL("shader-posters.js", textures), "utf8");
     for (const look of shaderLooks) {
       expect(manifest).toContain(`'${look.id}':`);
       for (const width of [480, 960])
-        expect(existsSync(new URL(`shader-textures/${look.id}-${width}.webp`, core))).toBe(true);
+        expect(existsSync(new URL(`shader-textures/${look.id}-${width}.webp`, textures))).toBe(true);
     }
   });
 
   it("detects drift in generated poster outputs", () => {
     const root = new URL("../../../", import.meta.url);
     const manifest: { presetIds: string[]; generatedFiles: { path: string; sha256: string }[] } = JSON.parse(
-      readFileSync(new URL("packages/brand-core/shader-posters-manifest.json", root), "utf8"),
+      readFileSync(new URL("packages/brand-textures/shader-posters-manifest.json", root), "utf8"),
     );
     const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
     expect(manifest.presetIds).toEqual(shaderLooks.map((look) => look.id));

@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { BRAND_PACKS } from "../packages/brand-core/src/i18n/packs.ts";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
-export const packages = ["brand-core", "brand-check", "brand-astro", "brand-svelte"] as const;
+export const packages = ["brand-core", "brand-textures", "brand-check", "brand-astro", "brand-svelte"] as const;
 export type PackageName = (typeof packages)[number];
 export type Manifest = {
   name: string;

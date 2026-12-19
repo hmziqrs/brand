@@ -49,6 +49,7 @@ export default defineSite({
     { platform: "x", href: "https://x.com/hmziqrs" },
   ],
   contactEmail: "hmziqrs@gmail.com",
+  icons: { dir: "./icons" },
   sitemap: "/sitemap.xml",
   firebase: {
     apiKey: "AIzaSyByZub3oOlSm5Xt-i7RHvzHtcxFA-WDBeI",

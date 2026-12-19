@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { ingotScrim, logoDefaults } from "../../../packages/brand-core/src/logo.ts";
 
-const texturesDir = fileURLToPath(new URL("../../../packages/brand-core/shader-textures/", import.meta.url));
+const texturesDir = fileURLToPath(new URL("../../../packages/brand-textures/shader-textures/", import.meta.url));
 
 export type IngotTexture = {
   id: string;

@@ -330,7 +330,7 @@ function writeSiteModule(): void {
 function writeCopySources(kitDir: string): void {
   const file = join(kitDir, "styles/sources.css");
   if (!existsSync(join(kitDir, "styles"))) return;
-  writeFileSync(file, ['@source "../";', '@source "../../../../node_modules/@hmziqrs/brand-core/src";', ""].join("\n"));
+  writeFileSync(file, ['@source "../";', '@import "@hmziqrs/brand-core/sources.css";', ""].join("\n"));
 }
 
 function projectLocales(): { baseLocale: string; locales: string[] } {

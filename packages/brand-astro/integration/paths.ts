@@ -12,6 +12,8 @@ const require = createRequire(join(kitRoot, "package.json"));
 
 export const coreRoot = packageRoot(require.resolve("@hmziqrs/brand-core/site"), "@hmziqrs/brand-core");
 export const coreSrc = join(coreRoot, "src");
+export const coreDist = join(coreRoot, "dist");
+export const coreSources = existsSync(coreSrc) ? coreSrc : coreDist;
 
 function packageRoot(file: string, name: string) {
   let dir = dirname(realpathSync(file));

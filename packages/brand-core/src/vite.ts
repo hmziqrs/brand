@@ -1,7 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { isAbsolute, join, resolve } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REQUIRED_PACKS } from "./i18n/packs.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
@@ -37,7 +38,16 @@ function coreRoot(): string {
 
 const core = coreRoot();
 
-export const texturesDir: string = join(core, "shader-textures");
+function resolveTexturesDir(): string {
+  try {
+    const pkg = createRequire(import.meta.url).resolve("@hmziqrs/brand-textures/package.json");
+    return join(dirname(pkg), "shader-textures");
+  } catch {
+    return "";
+  }
+}
+
+export const texturesDir: string = resolveTexturesDir();
 
 export const coreVersion: string = JSON.parse(readFileSync(join(core, "package.json"), "utf8")).version ?? "0.0.0";
 
@@ -142,22 +152,6 @@ export interface BrandSiteOptions {
   icons?: ResolvedIcons | false;
 }
 
-export const iconsDir: string = join(core, "icons");
-
-export function iconPacks(): Record<string, { files: string[]; light: boolean }> {
-  const packs: Record<string, { files: string[]; light: boolean }> = {};
-  if (!existsSync(iconsDir)) return packs;
-  for (const id of readdirSync(iconsDir)) {
-    const dir = join(iconsDir, id);
-    if (!statSync(dir).isDirectory()) continue;
-    const files = readdirSync(dir)
-      .filter((name) => !name.startsWith("."))
-      .toSorted();
-    packs[id] = { files, light: files.includes("favicon-light.svg") };
-  }
-  return packs;
-}
-
 function siteSource(options: BrandSiteOptions, warn: (message: string) => void): string {
   const define = join(core, "dist/site.js");
   if (!options.site) {
@@ -179,8 +173,7 @@ function siteSource(options: BrandSiteOptions, warn: (message: string) => void):
 
 function iconsExpression(options: BrandSiteOptions): string {
   if (options.icons !== undefined) return JSON.stringify(options.icons ? { light: options.icons.light } : false);
-  const packs = Object.fromEntries(Object.entries(iconPacks()).map(([id, pack]) => [id, pack.light]));
-  return `((p) => site.icons === false ? false : typeof site.icons === "object" ? { light: false } : site.entry && Object.hasOwn(p, site.id) ? { light: p[site.id] } : false)(${JSON.stringify(packs)})`;
+  return `site.icons === false ? false : typeof site.icons === "object" ? { light: false } : false`;
 }
 
 function iconsServerSource(options: BrandSiteOptions): string {
@@ -188,15 +181,13 @@ function iconsServerSource(options: BrandSiteOptions): string {
     const icons = options.icons || { dir: null, files: [] };
     return `export const dir = ${JSON.stringify(icons.dir && slash(icons.dir))};\nexport const files = ${JSON.stringify(icons.files)};\n`;
   }
-  const packs = iconPacks();
   return [
     'import { existsSync, readdirSync } from "node:fs";',
     'import { resolve } from "node:path";',
     `import { site } from ${JSON.stringify(SITE_ID)};`,
-    `const packs = ${JSON.stringify(Object.fromEntries(Object.entries(packs).map(([id, pack]) => [id, pack.files])))};`,
     `const custom = typeof site.icons === "object" && site.icons ? resolve(${JSON.stringify(slash(options.root))}, site.icons.dir) : null;`,
-    `export const dir = site.icons === false ? null : custom ?? (site.entry && Object.hasOwn(packs, site.id) ? ${JSON.stringify(slash(iconsDir))} + "/" + site.id : null);`,
-    'export const files = !dir ? [] : custom ? (existsSync(custom) ? readdirSync(custom).filter((f) => !f.startsWith(".")).sort() : []) : packs[site.id];',
+    "export const dir = site.icons === false ? null : custom;",
+    'export const files = !dir || !existsSync(dir) ? [] : readdirSync(dir).filter((f) => !f.startsWith(".")).sort();',
     "",
   ].join("\n");
 }

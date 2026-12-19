@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { coreRoot, kitRoot } from "./paths.ts";
+import { kitRoot } from "./paths.ts";
 import type { Site } from "@hmziqrs/brand-core/site";
 import type { ResolvedIcons } from "@hmziqrs/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
@@ -20,9 +20,8 @@ export const ICON_FILES = [
 ];
 
 export function resolveIcons({ site, root }: { site: Site; root: string }): ResolvedIcons | false {
-  if (site.icons === false) return false;
-  if (typeof site.icons !== "object" && !site.entry) return false;
-  const dir = typeof site.icons === "object" ? resolve(root, site.icons.dir) : join(coreRoot, "icons", site.id);
+  if (typeof site.icons !== "object" || !site.icons) return false;
+  const dir = resolve(root, site.icons.dir);
   if (!existsSync(dir)) return false;
   const files = readdirSync(dir)
     .filter((name) => ICON_FILES.includes(name))

@@ -4,7 +4,7 @@ import { describe, expect, it } from "bun:test";
 import { hmziqSites as family } from "../src/presets/hmziq";
 import { iconContentType, iconPackFiles, webManifest } from "../src/icon-pack";
 
-const iconsDir = (id: string) => fileURLToPath(new URL(`../icons/${id}/`, import.meta.url));
+const iconsDir = (id: string) => fileURLToPath(new URL(`../../../assets/logos/exports/${id}/`, import.meta.url));
 
 describe("icon pack", () => {
   it("names a content type for every pack file", () => {
@@ -44,7 +44,7 @@ describe("icon pack", () => {
     expect(JSON.parse(webManifest(pack, { name: "X" }))).toMatchObject({ short_name: "X", start_url: "/" });
   });
 
-  it("ships every roster site's served files in core", () => {
+  it("ships every roster site's served files in logo exports", () => {
     for (const site of family) {
       for (const file of iconPackFiles) {
         const expected = file !== "favicon-light.svg" || site.material === null;

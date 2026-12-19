@@ -1,0 +1,36 @@
+{
+  "name": "@hmziqrs/brand-textures",
+  "version": "0.2.7",
+  "description": "Pre-rendered shader poster textures and manifest for @hmziqrs/brand-core.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://brand.hmziq.rs",
+  "bugs": {
+    "url": "https://github.com/hmziqrs/brand/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hmziqrs/brand.git",
+    "directory": "packages/brand-textures"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "shader-textures",
+    "shader-posters.js",
+    "shader-posters.d.ts",
+    "shader-posters-manifest.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    "./shader-textures/*": "./shader-textures/*",
+    "./posters": {
+      "types": "./shader-posters.d.ts",
+      "default": "./shader-posters.js"
+    },
+    "./manifest": "./shader-posters-manifest.json",
+    "./package.json": "./package.json"
+  }
+}

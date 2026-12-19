@@ -475,7 +475,6 @@
 @hmziqrs/brand-core/i18n/plural
 @hmziqrs/brand-core/i18n/routing
 @hmziqrs/brand-core/icon-pack
-@hmziqrs/brand-core/icons/*
 @hmziqrs/brand-core/interactive
 @hmziqrs/brand-core/legal-page
 @hmziqrs/brand-core/live-carousel
@@ -552,7 +551,6 @@
 @hmziqrs/brand-core/rich-blocks
 @hmziqrs/brand-core/rings.css
 @hmziqrs/brand-core/scroll-spy
-@hmziqrs/brand-core/shader-textures/*
 @hmziqrs/brand-core/shaders/catalog
 @hmziqrs/brand-core/shaders/materials
 @hmziqrs/brand-core/shaders/mount

@@ -13,7 +13,7 @@ A site without a kit imports the theme straight from here:
 
 ```css
 @import "@hmziqrs/brand-core/theme.css";
-@source "../node_modules/@hmziqrs/brand-core/src";
+@import "@hmziqrs/brand-core/sources.css";
 ```
 
 `tones.ts`, `recipes.ts`, `site.ts` and `social.ts` hold class names Tailwind
@@ -41,7 +41,6 @@ can fetch the same file from `/theme.css` on the brand's Pages site (published b
 | `/tokens`          | The theme precomputed for code that can't read CSS (Workers, React Native, email, OG renderers): `light` and `dark` colors as `hex`, `rgb`, `oklch`, `alpha` and `solid` (flattened over the background), `cssVars` (a token map the social renderers take), `radii`, `fontWeights`, `fontStacks`, `fonts` and `fontFiles()`         |
 | `/email`           | Email-safe inline styles (`emailTokens`, `emailStyles`, `emailFonts`), `emailButton` and `renderEmailShell({ subject, siteName, siteUrl, unsubscribeUrl, bodyHtml, strings, preheader?, lang? })`, where `strings` is `{ reason(siteName), unsubscribe }` and the caller translates it. No Node or DOM: runs in Workers and browsers |
 | `/icon-pack`       | `iconPackFiles`, `webManifest`                                                                                                                                                                                                                                                                                                       |
-| `/icons/<id>/*`    | The rendered icon pack for each site in the hmziq preset (served only to sites using it)                                                                                                                                                                                                                                             |
 | `/consent`         | `readConsent`, `writeConsent`, `onConsent`                                                                                                                                                                                                                                                                                           |
 | `/format`          | `formatDate`, `isoDate`                                                                                                                                                                                                                                                                                                              |
 | `/vite`            | `brandSite()` (serves `virtual:hmziq/site`) and `brandTextures()` for sites without the Astro integration                                                                                                                                                                                                                            |

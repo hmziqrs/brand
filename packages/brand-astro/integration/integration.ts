@@ -73,8 +73,7 @@ function configureIcons(
   if (!site) return { icons: undefined, roots: [] };
   const icons = resolveIcons({ site, root });
   if (!icons) {
-    if (site.icons !== false)
-      logger.info(`No icon pack for "${site.id}" (core icons/${site.id}/ or site.icons.dir), so no icon routes.`);
+    if (site.icons !== false) logger.info(`No icon pack for "${site.id}" (site.icons.dir), so no icon routes.`);
     return { icons: undefined, roots: [] };
   }
   const served = injectIconRoutes({ icons, publicDir: config.publicDir, injectRoute, logger });

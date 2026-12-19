@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "fe90e2060ddf8beac140699baeb5b1cf3fd1537c01275ae3a1909883a8378207",
+  "digest": "3f392ae10d81dbc1df71e772741438f89986a18ee5dbdb91b1293459ece8b009",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -156,22 +156,6 @@
       "sha256": "92bbfe8fa2ca8ee2aa4e22d55c24cf8b40dd7ee2e787ab01dc43c8aed9d72c92"
     },
     {
-      "path": "packages/brand-core/shader-textures/brushed-alloy-480.webp",
-      "sha256": "817eaeeeaa56c4a898d00aef96d4b1af3c5283d958d37a7cd4c0c3641e3b59d0"
-    },
-    {
-      "path": "packages/brand-core/shader-textures/carbon-twill-480.webp",
-      "sha256": "d7a80f0b5b7b29a492df926aeab0b4f45fca1160142fcce062bf0c09303053fb"
-    },
-    {
-      "path": "packages/brand-core/shader-textures/copper-sweep-480.webp",
-      "sha256": "001f1e2a9df4d7cdbc4ae86e4e238aa1e19df17defa1cb5a6e5fab5e97bc8ea5"
-    },
-    {
-      "path": "packages/brand-core/shader-textures/oxide-bloom-480.webp",
-      "sha256": "0ab6913a44c915df0beb32fd7ea96f5d6a8f73ee2fb8f7598df57cf545fee4d1"
-    },
-    {
       "path": "packages/brand-core/src/color.ts",
       "sha256": "032a299729d53cd3d5e24e754f8acc565016484f604a8d1107c744edf77e9390"
     },
@@ -316,8 +300,24 @@
       "sha256": "19f473c00e7b7e2cb7385bc99a02db494a6a4a3f83b94e6bf72aed59b1cbe77d"
     },
     {
+      "path": "packages/brand-textures/shader-textures/brushed-alloy-480.webp",
+      "sha256": "817eaeeeaa56c4a898d00aef96d4b1af3c5283d958d37a7cd4c0c3641e3b59d0"
+    },
+    {
+      "path": "packages/brand-textures/shader-textures/carbon-twill-480.webp",
+      "sha256": "d7a80f0b5b7b29a492df926aeab0b4f45fca1160142fcce062bf0c09303053fb"
+    },
+    {
+      "path": "packages/brand-textures/shader-textures/copper-sweep-480.webp",
+      "sha256": "001f1e2a9df4d7cdbc4ae86e4e238aa1e19df17defa1cb5a6e5fab5e97bc8ea5"
+    },
+    {
+      "path": "packages/brand-textures/shader-textures/oxide-bloom-480.webp",
+      "sha256": "0ab6913a44c915df0beb32fd7ea96f5d6a8f73ee2fb8f7598df57cf545fee4d1"
+    },
+    {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "7a3f80aacc97a2b325d9bf326f834fab59484a999bdc02359ce14f41c4b6d934"
+      "sha256": "1028790c29729e09bd12d162384d970b3d2f1bfb9263814b69a25e9c7491baad"
     },
     {
       "path": "scripts/assets/render-assets.ts",

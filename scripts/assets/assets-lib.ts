@@ -12,7 +12,6 @@ import * as socialPostCover from "../../assets/social/source/post-cover.ts";
 import * as socialThumbnail from "../../assets/social/source/thumbnail.ts";
 import { settings as socialSettings } from "../../assets/social/source/settings.ts";
 import { render as logosRender } from "../../assets/logos/source/logos.ts";
-import { hmziqSites as family } from "../../packages/brand-core/src/presets/hmziq.ts";
 import { settings as logosSettings } from "../../assets/logos/source/settings.ts";
 
 export const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -77,10 +76,10 @@ const baseInputs: string[] = [
   "packages/brand-core/src/color.ts",
   "packages/brand-core/src/presets/hmziq.ts",
   "packages/brand-core/src/logo.ts",
-  "packages/brand-core/shader-textures/copper-sweep-480.webp",
-  "packages/brand-core/shader-textures/brushed-alloy-480.webp",
-  "packages/brand-core/shader-textures/oxide-bloom-480.webp",
-  "packages/brand-core/shader-textures/carbon-twill-480.webp",
+  "packages/brand-textures/shader-textures/copper-sweep-480.webp",
+  "packages/brand-textures/shader-textures/brushed-alloy-480.webp",
+  "packages/brand-textures/shader-textures/oxide-bloom-480.webp",
+  "packages/brand-textures/shader-textures/carbon-twill-480.webp",
   "scripts/assets/assets-lib.ts",
   "scripts/assets/render-assets.ts",
 ];
@@ -121,12 +120,12 @@ export const servedIconFiles = (material: string | null): string[] => [
 ];
 
 export const publicCopies: PublicCopy[] = [
-  ...family.map((site) => ({
-    id: `icons/${site.id}`,
-    from: `assets/logos/exports/${site.id}`,
-    to: `packages/brand-core/icons/${site.id}`,
-    files: servedIconFiles(site.material),
-  })),
+  {
+    id: "site-icons",
+    from: "assets/logos/exports/hmziq",
+    to: "apps/site/icons",
+    files: servedIconFiles(null),
+  },
   {
     id: "svelte-static",
     from: "assets/logos/exports/hmziq",
