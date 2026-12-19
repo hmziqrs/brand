@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
-import { docsUrl, registryIndex } from "./registry.ts";
+import { docsUrl, registryFamilies } from "./registry.ts";
 
 export const familiesUsage = `Usage: hmziq-brand families [options]
 
@@ -45,7 +45,7 @@ function execute(argv: string[]): number {
     console.log(familiesUsage);
     return 0;
   }
-  const rows = registryIndex().families.map((family) => ({
+  const rows = registryFamilies().map((family) => ({
     family: family.family,
     primitive: family.primitive,
     drivers: Object.keys(family.drivers),

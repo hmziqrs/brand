@@ -347,7 +347,8 @@ describe("show", () => {
 
     const inputSvelte = run(["show", "Input", "--full", "--framework", "svelte"]);
     expect(inputSvelte.status).toBe(0);
-    expect(inputSvelte.stdout).toContain("InputGroup (svelte):");
+    expect(inputSvelte.stdout).toContain("- InputGroup:");
+    expect(inputSvelte.stdout).not.toContain("(svelte):");
     expect(inputSvelte.stdout).not.toContain("(astro):");
   });
 
@@ -488,16 +489,18 @@ describe("show", () => {
 
     const bubble = run(["show", "Bubble", "--props", "--framework", "svelte"]);
     expect(bubble.status).toBe(0);
-    expect(bubble.stdout).toContain("- Bubble (svelte):");
-    expect(bubble.stdout).not.toContain("- Message (svelte):");
-    expect(bubble.stdout).not.toContain("- Questionnaire (svelte):");
+    expect(bubble.stdout).toContain("- Bubble: Bubble,");
+    expect(bubble.stdout).not.toContain("(svelte):");
+    expect(bubble.stdout).not.toContain("- Message:");
+    expect(bubble.stdout).not.toContain("- Questionnaire:");
 
     const dialog = run(["show", "Dialog", "--props", "--framework", "svelte"]);
     expect(dialog.status).toBe(0);
-    expect(dialog.stdout).toContain("- Dialog (svelte):");
-    expect(dialog.stdout).not.toContain("- AlertDialog (svelte):");
-    expect(dialog.stdout).not.toContain("- Sheet (svelte):");
-    expect(dialog.stdout).not.toContain("- Drawer (svelte):");
+    expect(dialog.stdout).toContain("- Dialog: Dialog,");
+    expect(dialog.stdout).not.toContain("(svelte):");
+    expect(dialog.stdout).not.toContain("- AlertDialog:");
+    expect(dialog.stdout).not.toContain("- Sheet:");
+    expect(dialog.stdout).not.toContain("- Drawer:");
   });
 
   test("reports Svelte only and omits Svelte props for svelte-only pieces viewed with --framework astro", () => {

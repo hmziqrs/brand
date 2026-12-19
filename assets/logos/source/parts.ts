@@ -202,6 +202,7 @@ export function svgDocument(width: number, height: number, body: string): string
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${round(width)} ${round(height)}">\n${body}\n</svg>\n`;
 }
 
-export function png(ctx: Ctx, svg: string, width: number): Buffer {
-  return new ctx.Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
+export function png(ctx: Ctx, svg: string, width: number): Promise<Buffer> {
+  const raw = new ctx.Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
+  return sharp(raw).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer();
 }

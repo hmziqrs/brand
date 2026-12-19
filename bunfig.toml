@@ -28,3 +28,127 @@ ignorePatterns = [
   "packages/brand-core/src/tokens.json",
   "scripts/examples/**",
 ]
+
+[lint]
+typeAware = true
+denyWarnings = true
+
+[lint.categories]
+correctness = "off"
+suspicious = "off"
+pedantic = "off"
+perf = "off"
+style = "off"
+restriction = "off"
+nursery = "off"
+
+[lint.rules]
+"typescript/no-explicit-any" = "error"
+"typescript/ban-ts-comment" = [
+  "error",
+  { "ts-expect-error" = "allow-with-description", "ts-ignore" = true, "ts-nocheck" = true, "ts-check" = false },
+]
+"typescript/consistent-type-imports" = ["error", { disallowTypeAnnotations = false }]
+"typescript/no-extra-non-null-assertion" = "error"
+"typescript/no-wrapper-object-types" = "error"
+"typescript/no-unsafe-declaration-merging" = "error"
+"typescript/no-namespace" = "error"
+"typescript/no-this-alias" = "error"
+"typescript/no-non-null-assertion" = "error"
+"typescript/no-empty-object-type" = "error"
+"typescript/no-inferrable-types" = "error"
+"no-empty" = ["error", { allowEmptyCatch = true }]
+"no-unused-vars" = ["error", { caughtErrors = "none" }]
+"no-useless-catch" = "error"
+"no-throw-literal" = "off"
+"unicorn/throw-new-error" = "error"
+"unicorn/error-message" = "error"
+eqeqeq = ["error", "always", { null = "ignore" }]
+"no-eval" = "error"
+"no-new-func" = "error"
+"no-param-reassign" = "error"
+"no-implicit-coercion" = "error"
+"no-shadow" = "error"
+"prefer-const" = "error"
+"no-else-return" = "error"
+"no-lonely-if" = "error"
+"no-unneeded-ternary" = "error"
+"no-useless-return" = "error"
+"unicorn/no-useless-spread" = "error"
+"unicorn/no-useless-fallback-in-spread" = "error"
+"import/no-duplicates" = "error"
+"require-await" = "error"
+"promise/no-nesting" = "error"
+complexity = ["error", { max = 15 }]
+"max-depth" = ["error", { max = 3 }]
+"max-lines-per-function" = ["error", { max = 100, skipBlankLines = true, skipComments = true }]
+"max-params" = ["error", { max = 5 }]
+"import/no-cycle" = "error"
+"typescript/switch-exhaustiveness-check" = [
+  "error",
+  { considerDefaultExhaustiveForUnions = false, requireDefaultForNonUnion = false },
+]
+"typescript/no-floating-promises" = "error"
+"typescript/await-thenable" = "error"
+"typescript/no-unnecessary-type-assertion" = "error"
+"typescript/no-unsafe-argument" = "error"
+"typescript/no-redundant-type-constituents" = "error"
+"typescript/no-duplicate-type-constituents" = "error"
+"typescript/no-unnecessary-boolean-literal-compare" = "error"
+"typescript/restrict-template-expressions" = "error"
+"typescript/no-base-to-string" = "error"
+"typescript/no-misused-promises" = "error"
+"typescript/only-throw-error" = "error"
+"typescript/return-await" = ["error", "in-try-catch"]
+"typescript/consistent-return" = "error"
+"typescript/no-unsafe-return" = "error"
+"typescript/prefer-nullish-coalescing" = "error"
+"typescript/no-misused-spread" = "off"
+"typescript/no-meaningless-void-operator" = "off"
+
+[[lint.overrides]]
+files = ["**/src/**"]
+[lint.overrides.rules]
+"no-console" = "error"
+
+[[lint.overrides]]
+files = ["**/*.test.ts", "**/scripts/**", "**/brand-dev-check.*"]
+[lint.overrides.rules]
+"no-console" = "off"
+"max-lines-per-function" = "off"
+
+[[lint.overrides]]
+files = ["packages/brand-check/src/cli/**", "assets/**/source/**", "packages/brand-core/src/vite.ts"]
+[lint.overrides.rules]
+"no-console" = "off"
+
+[[lint.overrides]]
+files = ["apps/*/scripts/**", "packages/*/scripts/**"]
+[lint.overrides.rules]
+"max-lines-per-function" = ["error", { max = 100, skipBlankLines = true, skipComments = true }]
+
+[[lint.overrides]]
+files = ["packages/brand-core/src/theme.ts", "packages/brand-core/src/tweaks.ts"]
+[lint.overrides.rules]
+"max-lines-per-function" = "off"
+
+[[lint.overrides]]
+files = [
+  "scripts/lint-brand.ts",
+  "scripts/check-parity.ts",
+  "packages/brand-check/index.ts",
+  "packages/brand-check/bin/brand.ts",
+  "packages/brand-check/src/files.ts",
+]
+[lint.overrides.rules]
+"typescript/consistent-type-assertions" = ["error", { assertionStyle = "never" }]
+"typescript/no-unsafe-type-assertion" = "error"
+"typescript/strict-boolean-expressions" = "error"
+"typescript/no-unnecessary-condition" = "error"
+"no-nested-ternary" = "error"
+"no-empty-function" = "error"
+"unicorn/no-useless-undefined" = "error"
+complexity = ["error", { max = 8 }]
+"max-params" = ["error", { max = 3 }]
+"max-lines-per-function" = ["error", { max = 50, skipBlankLines = true, skipComments = true }]
+"max-lines" = ["error", { max = 300, skipBlankLines = true, skipComments = true }]

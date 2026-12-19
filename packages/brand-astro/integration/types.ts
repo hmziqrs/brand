@@ -4,7 +4,7 @@ import type { Site } from "@hmziqrs/brand-core/site";
 export interface BrandOptions {
   site?: string;
   markdown?: boolean;
-  fonts?: boolean;
+  fonts?: boolean | BrandFontOptions;
   tailwind?: boolean;
   css?: "auto" | "all";
   aliases?: Readonly<Record<string, string>>;
@@ -15,6 +15,18 @@ export interface BrandOptions {
   extensions?: readonly BrandExtension[];
   i18n?: false | "auto" | BrandI18nSetting;
   search?: boolean | BrandSearchOptions;
+}
+
+export interface BrandFontOptions {
+  sans?: boolean;
+  mono?: boolean;
+  arabic?: boolean;
+}
+
+export interface ResolvedBrandFontOptions {
+  sans: boolean;
+  mono: boolean;
+  arabic: boolean;
 }
 
 export interface BrandSearchOptions {
@@ -32,7 +44,7 @@ export interface BrandI18nSetting {
 export interface ResolvedBrandOptions {
   site?: string;
   markdown: boolean;
-  fonts: boolean;
+  fonts: boolean | ResolvedBrandFontOptions;
   tailwind: boolean;
   css: "auto" | "all";
   aliases: Readonly<Record<string, string>>;

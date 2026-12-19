@@ -28,6 +28,10 @@
       "default": "./dist/integration/index.js"
     },
     "./package.json": "./package.json",
+    "./styles/fonts.css": "./src/styles/fonts.css",
+    "./styles/fonts-sans.css": "./src/styles/fonts-sans.css",
+    "./styles/fonts-mono.css": "./src/styles/fonts-mono.css",
+    "./styles/fonts-arabic.css": "./src/styles/fonts-arabic.css",
     "./*": "./src/*"
   },
   "imports": {
@@ -38,6 +42,7 @@
     "integration/icon-route.ts",
     "integration/routes",
     "dist/integration",
+    "!dist/integration/**/*.map",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md"
   ],

@@ -269,7 +269,10 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     })
       .then((mounted) => {
         if (!mounted) return;
-        if (signal.aborted || !shader.isConnected) return mounted.dispose();
+        if (signal.aborted || !shader.isConnected) {
+          mounted.dispose();
+          return;
+        }
         handle = mounted;
         push();
         setExport((width) => mounted.png(width));

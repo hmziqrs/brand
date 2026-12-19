@@ -10,8 +10,10 @@ import {
   pathOnly,
   pieceNamed,
   primitiveOf,
-  registryDetails,
+  registryFamilies,
   registryIndex,
+  registryPieceDetails,
+  registryTypes,
   type CliPieceDetail,
   type Family,
   type KitSlots,
@@ -70,15 +72,13 @@ function resolveTarget(name: string): ResolvedTarget {
 function hasPieceView(piece: Piece): boolean {
   if (piece.role === "internal" || piece.role === "deprecated") return false;
   return (
-    Boolean(piece.svelte?.import) ||
-    Boolean(piece.astro?.import) ||
-    registryDetails().pieceDetails?.[piece.name] !== undefined
+    Boolean(piece.svelte?.import) || Boolean(piece.astro?.import) || registryPieceDetails()[piece.name] !== undefined
   );
 }
 
 function familyForPage(page: Page): Family | undefined {
   const key = pathOnly(page.href);
-  return registryIndex().families.find((item) => item.docs !== null && pathOnly(item.docs) === key);
+  return registryFamilies().find((item) => item.docs !== null && pathOnly(item.docs) === key);
 }
 
 function isPrimaryPiece(piece: Piece, page: Page): boolean {
@@ -113,8 +113,8 @@ function filterMarkdown(md: string, framework: Framework): string {
 }
 
 function collectReferencedTypes(text: string): string[] {
-  const available = registryDetails().types;
-  if (!available) return [];
+  const available = registryTypes();
+  if (Object.keys(available).length === 0) return [];
   const found = new Set<string>();
   const queue: string[] = [];
   const addFrom = (chunk: string) => {
@@ -211,7 +211,7 @@ function renderOtherFrameworkMarkdown(piece: Piece, label: string): string {
 function renderPieceMarkdown(piece: Piece, framework: Framework): string {
   const otherLabel = otherFrameworkLabel(piece, framework);
   if (otherLabel) return renderOtherFrameworkMarkdown(piece, otherLabel);
-  const detail = registryDetails().pieceDetails?.[piece.name];
+  const detail = registryPieceDetails()[piece.name];
   const family = familyForPiece(piece);
   const blocks: string[] = [`# ${piece.name}`];
   if (piece.visual) blocks.push(piece.visual);
@@ -271,6 +271,16 @@ function hasMultiParts(detail: CliPieceDetail | undefined): boolean {
   return (parts?.svelte?.length ?? 0) > 1 || (parts?.astro?.length ?? 0) > 1;
 }
 
+function formatPartLine(
+  pieceName: string,
+  list: readonly string[],
+  fw: "svelte" | "astro",
+  opts: { named: boolean; omitFw: boolean },
+): string {
+  const label = opts.omitFw ? (opts.named ? pieceName : "") : opts.named ? `${pieceName} (${fw})` : fw;
+  return label ? `- ${label}: ${list.join(", ")}` : `- ${list.join(", ")}`;
+}
+
 function piecePartLines(
   piece: Piece,
   detail: CliPieceDetail | undefined,
@@ -278,20 +288,19 @@ function piecePartLines(
   named: boolean,
 ): string[] {
   const parts = detail?.parts;
-  const prefix = named ? `${piece.name} (` : "";
-  const suffix = named ? ")" : "";
+  const opts = { named, omitFw: framework !== "all" || Boolean(piece.svelte?.import) !== Boolean(piece.astro?.import) };
   const out: string[] = [];
   if (framework !== "astro" && parts?.svelte && parts.svelte.length > 1) {
-    out.push(`- ${prefix}svelte${suffix}: ${parts.svelte.join(", ")}`);
+    out.push(formatPartLine(piece.name, parts.svelte, "svelte", opts));
   }
   if (framework !== "svelte" && parts?.astro && parts.astro.length > 1) {
-    out.push(`- ${prefix}astro${suffix}: ${parts.astro.join(", ")}`);
+    out.push(formatPartLine(piece.name, parts.astro, "astro", opts));
   }
   return out;
 }
 
 function formatPageParts(scoped: readonly Piece[], all: readonly Piece[], framework: Framework): string | undefined {
-  const details = registryDetails().pieceDetails ?? {};
+  const details = registryPieceDetails();
   const named = all.filter((entry) => hasMultiParts(details[entry.name])).length > 1;
   const lines = scoped.flatMap((entry) => piecePartLines(entry, details[entry.name], framework, named));
   return lines.length > 0 ? `## Parts\n\n${lines.join("\n")}` : undefined;
@@ -320,7 +329,7 @@ function scopedPiecesFor(page: Page, scopePiece: Piece | undefined): Piece[] {
 }
 
 function buildPropsSections(scoped: readonly Piece[]): { blocks: string[]; text: string } {
-  const details = registryDetails().pieceDetails ?? {};
+  const details = registryPieceDetails();
   const propLines: string[] = [];
   const compPropLines: string[] = [];
   for (const entry of scoped) {
@@ -340,7 +349,7 @@ function buildDynamicSections(
   scopePiece: Piece | undefined,
   framework: Framework,
 ): { middle: string[]; propsText: string } {
-  const details = registryDetails().pieceDetails ?? {};
+  const details = registryPieceDetails();
   const family = familyForPage(page);
   const all = pagePieces(page);
   const scoped = scopedPiecesFor(page, scopePiece);
@@ -364,6 +373,34 @@ function buildDynamicSections(
   return { middle, propsText: props.text };
 }
 
+function headerSummary(headBlock: string): string | undefined {
+  const lines = headBlock.split(/\r?\n/).map((line) => line.trim());
+  const titleIndex = lines.findIndex((line) => line.startsWith("# "));
+  if (titleIndex === -1) return undefined;
+  return lines.slice(titleIndex + 1).find((line) => line !== "" && !line.startsWith("Import:"));
+}
+
+function dedupeSectionsBlock(block: string, summary: string): string | undefined {
+  const lines = block.split(/\r?\n/);
+  const heading = lines[0];
+  const body = lines.slice(1).filter((line) => {
+    const match = /^[-*]\s+[^:]+:\s*(.+)$/.exec(line.trim());
+    return match === null || (match[1]?.trim() ?? "") !== summary;
+  });
+  if (!body.some((line) => line.trim() !== "")) return undefined;
+  return [heading, ...body].join("\n").trimEnd();
+}
+
+function dedupeHeadSections(head: readonly string[]): string[] {
+  const summary = head[0] ? headerSummary(head[0]) : undefined;
+  if (!summary) return [...head];
+  return head.flatMap((block) => {
+    if (!/^##\s+sections\b/i.test(block)) return [block];
+    const next = dedupeSectionsBlock(block, summary);
+    return next !== undefined ? [next] : [];
+  });
+}
+
 function renderPageMarkdown(
   page: Page,
   scopePiece: Piece | undefined,
@@ -377,7 +414,8 @@ function renderPageMarkdown(
     const match = /^##\s+([^:\n]+)/.exec(block);
     return match !== null && TRAILING_PAGE_SECTIONS.has(match[1]?.trim().toLowerCase() ?? "");
   });
-  const head = splitIndex === -1 ? baseBlocks : baseBlocks.slice(0, splitIndex);
+  const rawHead = splitIndex === -1 ? baseBlocks : baseBlocks.slice(0, splitIndex);
+  const head = dedupeHeadSections(rawHead);
   const tail = splitIndex === -1 ? [] : baseBlocks.slice(splitIndex);
   const blocks = [...head, ...middle, ...tail];
   if (propsText !== "") {
@@ -385,7 +423,7 @@ function renderPageMarkdown(
     if (typeLines.length > 0) blocks.push(`## Types\n\n${typeLines.join("\n")}`);
   }
   if (primaryName) {
-    const examples = formatExample(registryDetails().pieceDetails?.[primaryName], framework);
+    const examples = formatExample(registryPieceDetails()[primaryName], framework);
     if (examples.length > 0) blocks.push(`## Example\n\n${examples.join("\n\n")}`);
   }
   return `${blocks.join("\n\n")}\n`;

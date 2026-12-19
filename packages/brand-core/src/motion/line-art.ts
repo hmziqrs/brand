@@ -1,46 +1,6 @@
-export type PostArtKind = "laptop" | "request" | "modules" | "plan" | "queue" | "tools" | "pipeline" | "endpoints";
+import { lineArtKinds, postArtKinds, type LineArtKind, type PostArtKind } from "./line-art-kinds.ts";
 
-export type LineArtKind =
-  | "lanes"
-  | "rings"
-  | "fan"
-  | "bars"
-  | "window"
-  | "surfaces"
-  | "phone"
-  | "webview"
-  | "native"
-  | "edge"
-  | "database"
-  | "terminal"
-  | PostArtKind;
-
-export const postArtKinds: PostArtKind[] = [
-  "laptop",
-  "request",
-  "modules",
-  "plan",
-  "queue",
-  "tools",
-  "pipeline",
-  "endpoints",
-];
-
-export const lineArtKinds: LineArtKind[] = [
-  "lanes",
-  "rings",
-  "fan",
-  "bars",
-  "window",
-  "surfaces",
-  "phone",
-  "webview",
-  "native",
-  "edge",
-  "database",
-  "terminal",
-  ...postArtKinds,
-];
+export { lineArtKinds, postArtKinds, type LineArtKind, type PostArtKind };
 
 export function artFor(seed: string | number, kinds: readonly LineArtKind[] = postArtKinds): LineArtKind {
   const list = kinds.length ? kinds : postArtKinds;

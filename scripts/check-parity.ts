@@ -163,7 +163,10 @@ function checkBlockAnchor(piece: Piece, slug: string, kits: Kits): void {
 }
 
 function checkDocsAnchor(piece: Piece, kits: Kits): void {
-  if (piece.docs === undefined) return checkMissingDocs(piece);
+  if (piece.docs === undefined) {
+    checkMissingDocs(piece);
+    return;
+  }
   const [path = "", section] = piece.docs.split("#");
   const block = BLOCK_PAGE.exec(path)?.[1];
   const slug = DOCS_PAGE.exec(path)?.[1];

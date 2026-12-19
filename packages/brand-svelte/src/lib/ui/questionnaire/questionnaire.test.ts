@@ -32,7 +32,7 @@ test("Validate Navigate And Submit", async () => {
   await fireEvent.click(screen.getByRole("checkbox", { name: "Visual review" }));
 
   await fireEvent.click(button("Previous"));
-  expect((screen.getByRole("textbox", { name: "Another approach" }) as HTMLInputElement).value).toBe(
+  expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Another approach" }).value).toBe(
     "Keep the public API stable",
   );
 

@@ -33,6 +33,7 @@
     "src",
     "dist",
     "!dist/**/*.map",
+    "!dist/.source-hash",
     "README.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
@@ -600,7 +601,6 @@
   },
   "dependencies": {
     "rehype-sanitize": "^6.0.0",
-    "rehype-stringify": "^10.0.1",
     "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
@@ -648,6 +648,7 @@
     "@types/unist": "^3.0.3",
     "@webgpu/types": "^0.1.74",
     "happy-dom": "^21.0.4",
+    "rehype-stringify": "^10.0.1",
     "tsup": "8.5.1",
     "uqr": "^0.1.3"
   }

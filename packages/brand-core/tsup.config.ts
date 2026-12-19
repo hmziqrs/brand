@@ -20,7 +20,7 @@ export default defineConfig({
   dts: true,
   splitting: true,
   clean: true,
-  sourcemap: true,
+  sourcemap: process.env.SOURCEMAP === "1",
   external: [
     "shiki",
     "simple-icons",

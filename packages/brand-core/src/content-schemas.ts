@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { lineArtKinds, type LineArtKind } from "./motion/line-art.ts";
+import { lineArtKinds, type LineArtKind } from "./motion/line-art-kinds.ts";
 
 const isoPattern = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
 

@@ -38,7 +38,7 @@ packages/brand-astro/
 @import "#brand/styles/index.css";
 ```
 
-`index.css` imports `@hmziqrs/brand-core/theme.css` and `base.css`, which loads `tw-animate-css`, `fonts.css`, `kit.css`, and `sources.css`. With `brand()`, `sources.css` lists only imported files (`@source` per file) and `fonts: false` empties `fonts.css`. Without it, `sources.css` scans all of the kit and `brand-core/src`.
+`index.css` imports `@hmziqrs/brand-core/theme.css` and `base.css`, which loads `tw-animate-css`, `fonts.css`, `kit.css`, and `sources.css`. With `brand()`, `sources.css` lists only imported files (`@source` per file) and `fonts: false` empties `fonts.css`. Without it, `sources.css` scans all of the kit and imports `@hmziqrs/brand-core/sources.css`.
 
 Colors come only from `@hmziqrs/brand-core/theme.css`. `kit.css` drops Starwind's palette, `@custom-variant dark`, and `--radius-*` (keeping `--radius-xs`) so core's dark-band and corner rules win, and maps `--error`, `--outline`, and siblings to core tokens.
 
