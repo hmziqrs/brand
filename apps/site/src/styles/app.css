@@ -2,4 +2,5 @@
 @import "#brand/styles/index.css";
 @import "@hmziqrs/brand-svelte/styles/variants.css";
 @source "../../node_modules/@hmziqrs/brand-svelte/dist";
-@source "../../../../packages/brand-svelte/src/lib/templates";
+@source not "../data";
+@source not "../../node_modules/@hmziqrs/brand-svelte/dist/**/*.d.ts";

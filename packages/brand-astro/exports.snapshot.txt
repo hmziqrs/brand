@@ -440,6 +440,7 @@
 @hmziqrs/brand-core/assets/*
 @hmziqrs/brand-core/banner
 @hmziqrs/brand-core/book.css
+@hmziqrs/brand-core/brand-icons
 @hmziqrs/brand-core/brand-utils
 @hmziqrs/brand-core/changelog
 @hmziqrs/brand-core/charts

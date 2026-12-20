@@ -31,3 +31,32 @@ const count = `${category.entries.length} ${category.entries.length === 1 ? "blo
     )
   }
 </div>
+
+<script>
+  const observers = new WeakMap<HTMLIFrameElement, ResizeObserver>();
+
+  function fitFrame(frame: HTMLIFrameElement, root: HTMLElement): void {
+    frame.style.height = `${Math.ceil(root.getBoundingClientRect().height)}px`;
+    frame.removeAttribute("data-pending");
+  }
+
+  function observeFrame(frame: HTMLIFrameElement): void {
+    const root = frame.contentDocument?.documentElement;
+    if (!root) return;
+    observers.get(frame)?.disconnect();
+    fitFrame(frame, root);
+    const observer = new ResizeObserver(() => fitFrame(frame, root));
+    observer.observe(root);
+    observers.set(frame, observer);
+  }
+
+  function watchFrame(frame: HTMLIFrameElement): void {
+    frame.addEventListener("load", () => observeFrame(frame));
+    const doc = frame.contentDocument;
+    if (doc?.readyState === "complete" && doc.URL !== "about:blank") {
+      observeFrame(frame);
+    }
+  }
+
+  document.querySelectorAll<HTMLIFrameElement>("iframe[data-block-frame]").forEach(watchFrame);
+</script>

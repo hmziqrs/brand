@@ -5,7 +5,7 @@
 	import Clock from "@lucide/svelte/icons/clock";
 	import Globe from "@lucide/svelte/icons/globe";
 	import Video from "@lucide/svelte/icons/video";
-	import { siApple, siGooglecalendar } from "simple-icons";
+	import { siApple, siGooglecalendar } from "@hmziqrs/brand-core/brand-icons";
 	import { cn } from "$brand/brand-utils.js";
 	import { hash } from "@hmziqrs/brand-core/motion/rings";
 	import { formatDate } from "@hmziqrs/brand-core/i18n/format";

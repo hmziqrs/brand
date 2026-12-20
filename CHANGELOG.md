@@ -6,8 +6,14 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
+_Leaner kits, lazy syntax highlighting, built-in brand icons, and faster parallel checks._
+
 ### Added
 
+- `@hmziqrs/brand-core/brand-icons` exports 41 built-in CC0 brand and chain SVG glyphs (`BrandIconGlyph`, `si*`) used across the kits.
+- `@hmziqrs/brand-core/code-tokenize` adds a `"browser"` conditional export (`code-tokenize-browser`) and `loadCodeLanguage(lang)`: SSR highlights all 10 languages synchronously, while browser bundles load Shiki and each language grammar dynamically on demand.
 - Every component and foundation page on the brand site has a Props section. Pieces with no props type in the roster say so.
 - The Blocks wall and each block's frame show a Svelte preview under the Astro preview for every block that has both kits. Blocks with only an Astro twin show the Astro preview alone.
 - The Blocks wall shows a Svelte preview for the Svelte-only app blocks (auth forms, shell, settings, details and collection pieces) and for the System overview template, in place of "Preview not available".
@@ -77,6 +83,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Changed
 
+- **Breaking:** Removed `simple-icons` from the runtime `dependencies` of `@hmziqrs/brand-core`, `@hmziqrs/brand-astro`, and `@hmziqrs/brand-svelte` (replaced internally by `@hmziqrs/brand-core/brand-icons`).
+  - Migrate: import built-in glyphs from `@hmziqrs/brand-core/brand-icons`, or run `bun add simple-icons` in your app if you import extra logos directly from `simple-icons`.
+- **Breaking (Svelte only):** Removed `@fontsource-variable/onest`, `@fontsource-variable/jetbrains-mono`, and `@fontsource-variable/noto-sans-arabic` from `@hmziqrs/brand-svelte` runtime `dependencies` (only `@fontsource/doto` remains bundled).
+  - Migrate: add whichever `@fontsource-variable/*` packages your SvelteKit app imports directly to your app's `package.json`.
+- `INGOT_FLAT_MAX` lowered from `24` to `20` in `@hmziqrs/brand-core/logo`: ingot `Mark` tiles render textured above `20px` (centered `cover` at `<= 24px`, `ingotTone` fallback background, `textShadow` at all sizes) and flat at `<= 20px`. `FooterFamily` bumps its marks from `20` to `24`.
+- `SiteFooter` `family` accepts `boolean | FooterFamilyProps` in both kits, forwarding object overrides to `FooterFamily`.
+- `DocsSearch` trigger renders as a `size-9` square icon button on narrow screens and expands to label + shortcut from `sm:`.
+- `CodeBlock` (Astro and Svelte) drops the redundant `data-code` attribute and sets `[tab-size:2]` on `<pre data-slot="code-panel">`, and Svelte `CodeBlock`/`CodeLines` load Shiki language grammars lazily in the browser.
+- `assets/logos/exports/` trimmed to `hmziq` only; `bun run render-assets --name ... --symbol ... --out ...` generates packs on demand for other sites (inheriting roster `material` when matched).
+- `@hmziqrs/brand-textures` re-encoded all 88 WebP shader posters (`q75` at 960px, `q72` at 480px, `effort: 6`), cutting texture payload from 8.22 MB to 5.80 MB (-29.5%).
+- `brand-core`, `brand-astro`, and `brand-check` build with `tsdown` and gate sourcemaps on `SOURCEMAP=1`; `brand-svelte` strips `*.test.*`/`*.spec.*` files from `dist/`.
+- Repo verification runs in parallel waves (`scripts/check-all.ts`, `scripts/test-all.ts`, `scripts/sync-kits.ts`), and `apps/site` splits template previews per template and lazy-loads block category previews via `/frame/` iframes.
 - `LegalDocument` moves its contents from the start column to the end column: a sticky rail from 60rem, with the same list inline above the body below that width (the `mobileEnd` slot). `PostArticle` gains a `contentsSide` prop (`"left"` by default, or `"right"`). With `"right"` its contents move to the end column, the start column stays reserved and empty, and the `aside` slot sits below the contents.
 - `hmziq-brand init` appends only the hmziq-brand rules that an existing `AGENTS.md` lacks, without `--force`, and a second run changes nothing. `--force` still overwrites the other files init writes.
 - `FilterChip`'s trigger composes the `Chip` recipe (`chip` from `@hmziqrs/brand-core/recipes`), and `@hmziqrs/brand-check` `primitive-copy` flags a `Badge` import from outside `ui/` or `starwind/`; use `Tag`.
@@ -201,6 +219,9 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Fixed
 
+- `DocsLayout` (Astro and Svelte) now puts `page.desc ?? page.lede` in `<head>` meta and passes a visible `lede` to `DocsTitle` only when `page.desc` and `page.lede` are both set and distinct, avoiding `duplicate-lede` failures on docs sites.
+- `apps/site` pre-bundles Three.js scene modules in `vite.optimizeDeps.include` so dev-server rebuilds of `brand-core` do not return `504 Outdated Optimize Dep` for dynamic `Scene` imports.
+- `packages/brand-core/book.css` delays `visibility: hidden` on the back face during flip transitions (disabled under `prefers-reduced-motion: reduce`).
 - `ReadingShell` and `PostArticle` no longer reserve the end column's grid track below 60rem, where the end rail is hidden, so the article gets the full width on `LegalDocument` and `PostArticle` with an aside. The `PostArticle` aside in left mode no longer collapses to zero width.
 - The active item of a segmented `TabStrip` shows its label in `text-foreground` instead of `text-brand-ink`, so it meets WCAG AA contrast on the `bg-primary/10` fill. Line tab strips are unchanged.
 - The blocks wall on brand.hmziq.rs previews the 10 app templates (`groundwork-board` through `tunnel-share`) instead of saying "Preview not available". Each template has its own page under `/blocks/templates/<name>/`, rendered as a Svelte island from the kit source.
@@ -405,7 +426,11 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.4...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.0...HEAD
+[0.3.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.7...@hmziqrs/brand-core@0.3.0
+[0.2.7]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.6...@hmziqrs/brand-core@0.2.7
+[0.2.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.5...@hmziqrs/brand-core@0.2.6
+[0.2.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.4...@hmziqrs/brand-core@0.2.5
 [0.2.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.3...@hmziqrs/brand-core@0.2.4
 [0.2.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.2...@hmziqrs/brand-core@0.2.3
 [0.2.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.1...@hmziqrs/brand-core@0.2.2

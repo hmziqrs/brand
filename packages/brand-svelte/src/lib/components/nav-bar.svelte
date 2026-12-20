@@ -13,7 +13,7 @@
 <script lang="ts">
 	import Menu from "@lucide/svelte/icons/menu";
 	import X from "@lucide/svelte/icons/x";
-	import { siGithub } from "simple-icons";
+	import { siGithub } from "@hmziqrs/brand-core/brand-icons";
 	import type { NavBarProps } from "@hmziqrs/brand-core/props";
 	import { isCurrent } from "@hmziqrs/brand-core/site";
 	import { container, focusRing } from "@hmziqrs/brand-core/recipes";

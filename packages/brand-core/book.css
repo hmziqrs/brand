@@ -4,6 +4,18 @@
 
 [data-slot="book"][aria-pressed="false"] [data-part="back-face"] {
   visibility: hidden;
+  transition: visibility 0s linear 700ms;
+}
+
+[data-slot="book"][aria-pressed="true"] [data-part="back-face"] {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="book"] [data-part="back-face"] {
+    transition: none;
+  }
 }
 
 [data-slot="book"] [data-face="ink"] {

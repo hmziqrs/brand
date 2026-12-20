@@ -26,4 +26,8 @@ export function tokenize(code: string, lang: CodeLanguage): Token[][] {
   return highlighter.codeToTokens(code, { lang, theme: "brand", tokenizeTimeLimit }).tokens;
 }
 
+export function loadCodeLanguage(_lang: CodeLanguage): Promise<boolean> {
+  return Promise.resolve(false);
+}
+
 export type CodeFile = { label: string; code: string; lang?: CodeLanguage };

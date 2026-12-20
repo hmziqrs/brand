@@ -14,7 +14,7 @@
 	import { inPage } from '@hmziqrs/brand-core/rich-blocks';
 	import { faqMatches, faqNeedle, faqNumber, faqTopics } from '@hmziqrs/brand-core/faq-search';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
-	import { siGithub } from 'simple-icons';
+	import { siGithub } from "@hmziqrs/brand-core/brand-icons";
 	import { cn, delegateClicks } from '$brand/brand-utils.js';
 	import { brandSite } from '$brand/site.js';
 	import Section from '$brand/blocks/site/section.svelte';

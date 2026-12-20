@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "0d775bcc1f68ee3fc56eb3bd54c508eabe556feee677578fcc438ccf7f86c71d",
+  "digest": "ceba386bb242737c843b1fa2c3fd1fa9b987187b4f48bc52d8414cac89b7128a",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -161,7 +161,7 @@
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "d186f86279fb68bf595778990795f36baaa1063e8880e54060fb183d552bf7f0"
+      "sha256": "623aea635015fd0901f5230065a7a0c97d9ed982408657513bdf586b6f9f782a"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -301,19 +301,19 @@
     },
     {
       "path": "packages/brand-textures/shader-textures/brushed-alloy-480.webp",
-      "sha256": "817eaeeeaa56c4a898d00aef96d4b1af3c5283d958d37a7cd4c0c3641e3b59d0"
+      "sha256": "b978e9f6d95c817d0e83b8785c2c1495d53450b7dfba4a96baa2079e1d4ba101"
     },
     {
       "path": "packages/brand-textures/shader-textures/carbon-twill-480.webp",
-      "sha256": "d7a80f0b5b7b29a492df926aeab0b4f45fca1160142fcce062bf0c09303053fb"
+      "sha256": "ce595223e156afa78750f84bcedb41fa35377bd26ff8f2a1df2b439953e5dab1"
     },
     {
       "path": "packages/brand-textures/shader-textures/copper-sweep-480.webp",
-      "sha256": "001f1e2a9df4d7cdbc4ae86e4e238aa1e19df17defa1cb5a6e5fab5e97bc8ea5"
+      "sha256": "a2130fa3b716c67f93af9c12bc3ef43844297bdca75622eb6506310ea3b433d8"
     },
     {
       "path": "packages/brand-textures/shader-textures/oxide-bloom-480.webp",
-      "sha256": "0ab6913a44c915df0beb32fd7ea96f5d6a8f73ee2fb8f7598df57cf545fee4d1"
+      "sha256": "879381adb98919e6aa28da4c8ee4565654f3b8ba97f11307f84d85ab19777804"
     },
     {
       "path": "scripts/assets/assets-lib.ts",
@@ -321,7 +321,7 @@
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "14e567ee292ccb83b13072e108c2c18a1a4b0dfd2d0e80a743deb51a2d892061"
+      "sha256": "401ebdd7842756c0af8cd76cce4c3d1527b358d0fc8a06abd228ceead61caaef"
     }
   ],
   "files": [

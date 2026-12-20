@@ -68,7 +68,17 @@ const second: Step[] = [
   {
     title: 'Turn your rules into checks.',
     todo: "Once the look is settled, ask for a check for every rule you'd otherwise write down. Keep the file your agents read short, and delete the docs they don't need.",
-    links: [{ label: 'My four-line file', href: links.rules }, { label: 'The checks', href: '/rules/#the-checks' }],
+    links: [{ label: 'My agent rules', href: links.rules }, { label: 'The checks', href: '/rules/#the-checks' }],
+  },
+  {
+    title: 'Make the kit discoverable, not readable.',
+    todo: 'Put a small CLI in front of split JSON registries so agents query only the piece they need instead of loading barrels or docs. Turn repeated compositions into family recipes instead of thin wrapper components.',
+    links: [{ label: 'Agent CLI', href: '/docs/agents/' }, { label: 'Packages', href: '/docs/packages/' }],
+  },
+  {
+    title: 'Keep the runtime lean by default.',
+    todo: 'Inline the few brand glyphs your kit uses instead of shipping a full icon pack, split heavy code like syntax highlighters and previews to load on demand, and run checks in parallel waves.',
+    links: [{ label: 'What I measured', href: '/rules/#what-i-measured' }],
   },
 ];
 

@@ -10,6 +10,7 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 - Run `bunx hmziq-brand find "<need>" --compact` (or repeatable `--need "<q>"`, `--limit <n>`, `--with-props`) before writing any component or UI markup. Framework is auto-detected from `AGENTS.md`, config files, or `package.json` (`--framework svelte|astro|all` overrides). Use `bunx hmziq-brand families --compact` if nothing matches.
 - Run `bunx hmziq-brand show <Name> [Name2 ...] --props` (or `--compact`, `--section <name>`, `--full`) for props, sub-parts, slots, drivers, variants, types, and demo examples instead of opening component source files.
 - Import components directly by subpath (`@hmziqrs/brand-svelte/components/*.svelte`, `@hmziqrs/brand-svelte/ui/*`, `#brand/components/*.astro`). Do not read kit barrels or `pieces.json`.
+- Import built-in company/chain logos from `@hmziqrs/brand-core/brand-icons` (41 glyphs) for `<BrandIcon>`; install `simple-icons` in the app only when a logo is not included.
 - Never wrap a kit component only to preset props (`wrapper`); compose it directly or add a recipe to `families.json`.
 - Never copy kit primitives (`Chip`, `TabStrip`, `Rail`) or import vendored `ui/badge` (use `Tag`) or `ui/tabs` (use `TabStrip driver="panel"`) (`primitive-copy`).
 - Never hand-roll padded rounded neutral boxes (`rounded-* bg-muted|secondary p-*`); compose `Card`, `Glass`, or `OutlineCard` (`grey-surface`).
@@ -21,6 +22,7 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 - **Concentric radii (`radius-nesting`):** `rounded-control` + `p-1` → `rounded-control-inner`; `rounded-card`/`overlay` + `p-1` → `rounded-overlay-inner`; `p-2` → `rounded-card-inner`; `rounded-control` + `p-2` → `rounded-none`.
 - **Controls (`controls`) and labels (`labels`):** No `rounded-pill` on controls (except `role="switch"`). No `uppercase` with `font-mono` or positive `tracking-*` (use `type.label` / `type.small`).
 - **Motion (`motion`):** Feedback is color-only. No translate, scale, rotate, or border/padding/font-weight changes on hover, focus, active, or state; no `zoom-*`; `slide-*` only in `sheet`/`drawer`.
+- **Lean runtime:** Shader textures live in optional `@hmziqrs/brand-textures`. Ingot `Mark` tiles render flat at `<= 20px` (`INGOT_FLAT_MAX = 20`) and textured above `20px` (e.g. `24px` in `FooterFamily`); `SiteFooter` `family` accepts `boolean | FooterFamilyProps`. `CodeBlock` and `CodeLines` highlight synchronously on SSR and lazy-load Shiki and each language grammar on demand in the browser.
 
 ## 3. Page Structure, i18n, and Hygiene
 
@@ -31,4 +33,4 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 
 ## 4. Verify
 
-- Run `bunx hmziq-brand lint` and `bunx hmziq-brand check --compact` (with built HTML so `above-h1`, `labels`, `footer-form`, and `duplicate-lede` run). Use `--errors-only` or `--max <n>` to trim output.
+- Run `bunx hmziq-brand doctor`, `bunx hmziq-brand lint`, and `bunx hmziq-brand check --compact` (with built HTML so `above-h1`, `labels`, `footer-form`, and `duplicate-lede` run). Use `--errors-only` or `--max <n>` to trim output.

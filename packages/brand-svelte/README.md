@@ -21,6 +21,8 @@ Install Tailwind CSS v4 (peer dependency), then import in this order so Tailwind
 
 Import pieces directly by subpath, for example `import { Button } from "@hmziqrs/brand-svelte/ui/button";`.
 
+Install `@fontsource-variable/onest`, `@fontsource-variable/jetbrains-mono`, and `@fontsource-variable/noto-sans-arabic` directly in your app as needed (`@hmziqrs/brand-svelte` only bundles `@fontsource/doto`).
+
 `package.json` exports `./site`, `./i18n`, `./i18n/*`, `./pages`, `./brand-utils`, `./components/*.svelte`, `./components/*.js`, `./blocks/*.svelte`, `./blocks/*.js`, `./ui/*`, `./ui/*.svelte`, `./styles/kit.css`, `./styles/sources.css`, and `./styles/variants.css`.
 
 ## Layout

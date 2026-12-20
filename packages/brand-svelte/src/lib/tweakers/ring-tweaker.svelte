@@ -3,7 +3,7 @@
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-	import { siGithub } from "simple-icons";
+	import { siGithub } from "@hmziqrs/brand-core/brand-icons";
 	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Rings from "$brand/components/rings.svelte";

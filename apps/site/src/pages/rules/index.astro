@@ -1,7 +1,7 @@
 ---
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import { siGithub } from "simple-icons";
+import { siGithub } from "@hmziqrs/brand-core/brand-icons";
 import PageHero from "../../components/page/page-hero.astro";
 import PageSection from "../../components/page/page-section.astro";
 import Site from "../../layouts/Site.astro";
@@ -11,7 +11,7 @@ const file = [
   ["Use Bun for everything.", "One tool, one lockfile. A check fails if another lockfile shows up."],
   ["Run the checks after every edit.", "Lint after each change, the full check before calling it done. Never pass --fix: a check reports, I decide what changes."],
   ["No other docs.", "Read the code, its types and the check output. Agents did worse with 754 KB of docs than with a three-line file."],
-  ["Use the kit before writing markup.", "Read the kit's index first and compose what's already there."],
+  ["Use the kit before writing markup.", "Query the CLI (hmziq-brand find and show --props) and import components by direct subpath. Never read barrels or hand-roll what already exists."],
 ];
 
 const checks = [
@@ -22,6 +22,8 @@ const checks = [
   ["No comments, no suppressions.", "If code needs a comment, the names or types are wrong. Nothing can switch a check off."],
   ["Text passes contrast in both modes.", "Every text and background pair is measured in light and dark."],
   ["Svelte and Astro stay twins.", "The same component renders the same markup in both kits."],
+  ["No thin wrappers, copied primitives or grey boxes.", "Presetting a prop belongs in a family recipe, not a new component. Primitives come from the kit, and surfaces use Card, Glass or OutlineCard."],
+  ["Clean page openings and footers.", "Nothing sits above h1 inside main, utility pages do not duplicate their meta description in a lede, and SiteFooter holds no forms."],
 ];
 
 const measured = [
@@ -29,6 +31,9 @@ const measured = [
   ["207 KB of comments scored 20 of 20. No comments scored 20 too.", "Nine more copies, identical code, only the comments removed. Every run passed a hidden 28-part test."],
   ["2,564 off-scale values became 0.", "Across 459 files, once the token set was closed and checked."],
   ["Every edit an agent makes is checked in under 100 ms.", "A hook runs the same rules as the lint and hands back the file, line and fix."],
+  ["28 check gates run in ~32 seconds.", "Parallel waves run lint, typechecks, tests, contrast, assets, a11y, markup parity and packed tarball checks together."],
+  ["963 KB of client syntax highlighting became 2.1 KB.", "SSR highlights synchronously; the browser loads Shiki and each language grammar only when a code block mounts."],
+  ["41 inlined glyphs replaced a 25 MB icon dependency.", "Built-in logos ship from brand-core/brand-icons. Apps install simple-icons only when they need extra company logos."],
 ];
 
 const groups = [
@@ -78,7 +83,7 @@ const sections = [
 ];
 ---
 
-<Site title="My AI rules" description="The four-line file every agent reads, the checks that replaced the rest, and what I measured.">
+<Site title="My AI rules" description="The short file every agent reads, the checks that replaced the rest, and what I measured.">
   <PageHero title="The rules I give every agent.">
     <div><Button href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</Button></div>
   </PageHero>

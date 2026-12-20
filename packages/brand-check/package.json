@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-check",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
   "homepage": "https://brand.hmziq.rs",
@@ -57,7 +57,7 @@
     "build": "rm -rf dist && tsdown",
     "prepack": "bun run build",
     "test": "bun test",
-    "test:dist": "bun run build && node dist/bin/hmziq-brand.js --help",
+    "test:dist": "bun ../../scripts/ensure-built.ts --only=brand-check && node dist/bin/hmziq-brand.js --help",
     "typecheck": "bun check --no-script -p tsconfig.json"
   },
   "dependencies": {

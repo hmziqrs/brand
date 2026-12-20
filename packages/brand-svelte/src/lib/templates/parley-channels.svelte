@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Mail from "@lucide/svelte/icons/mail";
-	import { siWhatsapp } from "simple-icons";
+	import { siWhatsapp } from "@hmziqrs/brand-core/brand-icons";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import TabStrip from "$brand/components/tab-strip.svelte";
 	import { Bubble, BubbleContent } from "$brand/ui/bubble/index.js";

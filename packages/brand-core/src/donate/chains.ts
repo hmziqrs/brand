@@ -17,7 +17,7 @@ import {
   siTon,
   siXrp,
   siZcash,
-} from "simple-icons";
+} from "../brand-icons.ts";
 
 type Icon = { path: string };
 

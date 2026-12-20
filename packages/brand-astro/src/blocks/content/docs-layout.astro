@@ -82,6 +82,8 @@ const reviewedText = page.reviewed
   ? (labels?.reviewed?.(formatDate(page.reviewed, { locale: resolvedLocale })) ??
     brandkit_kit_docs_reviewed({ date: formatDate(page.reviewed, { locale: resolvedLocale }) }))
   : undefined;
+const metaDescription = page.desc ?? page.lede;
+const visibleLede = page.desc && page.lede && page.desc !== page.lede ? page.lede : undefined;
 const editHref = page.edit ?? (site.github ? site.github : undefined);
 const editText = page.edit
   ? (labels?.edit ?? brandkit_kit_docs_edit())
@@ -93,7 +95,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
 ---
 
 <SiteLayout
-  head={{ title: page.title, description: page.lede ?? page.desc, canonical: false, pathname: pathResolved }}
+  head={{ title: page.title, description: metaDescription, canonical: false, pathname: pathResolved }}
   path={pathResolved}
   rhythm="flush"
   nav={false}
@@ -162,7 +164,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
         <Fragment slot="leading">
           {groupText && <span class="sr-only" data-pagefind-meta="group">{groupText}</span>}
           <span class="sr-only" data-pagefind-meta="locale" data-pagefind-filter={`locale:${resolvedLocale}`}>{resolvedLocale}</span>
-          <DocsTitle title={page.title} lede={page.lede} trail={trailResolved} seed={site.product} thin />
+          <DocsTitle title={page.title} lede={visibleLede} trail={trailResolved} seed={site.product} thin />
           {
             (page.applies || updatedText || reviewedText) && (
               <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">

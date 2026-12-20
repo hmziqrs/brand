@@ -3,7 +3,17 @@ import { astroBlocks } from "./kit-astro.ts";
 import type { Entry } from "./catalog.ts";
 import { inertPreview } from "./inert-preview.ts";
 import BlockPreviewSvelte from "./block-preview-svelte.svelte";
-import TemplatePreview from "./template-preview.svelte";
+import GroundworkBoard from "#templates/groundwork-board.svelte";
+import GroundworkExplorer from "#templates/groundwork-explorer.svelte";
+import HooklineDelivery from "#templates/hookline-delivery.svelte";
+import OpenslotBooking from "#templates/openslot-booking.svelte";
+import OpenslotTimezones from "#templates/openslot-timezones.svelte";
+import OxiwakeSwitch from "#templates/oxiwake-switch.svelte";
+import ParleyChannels from "#templates/parley-channels.svelte";
+import ParleyChat from "#templates/parley-chat.svelte";
+import SightlineDashboard from "#templates/sightline-dashboard.svelte";
+import SystemOverview from "#templates/system-overview.svelte";
+import TunnelShare from "#templates/tunnel-share.svelte";
 
 type Renderer = (props: Record<string, unknown>) => unknown;
 
@@ -22,7 +32,19 @@ const previews = [{ label: undefined, caption: "", fixture: entry.fixture }, ...
 
 {
   entry.category === "templates" ? (
-    <TemplatePreview client:visible name={entry.name} />
+    <>
+      {entry.name === "groundwork-board" && <GroundworkBoard client:visible />}
+      {entry.name === "groundwork-explorer" && <GroundworkExplorer client:visible />}
+      {entry.name === "hookline-delivery" && <HooklineDelivery client:visible />}
+      {entry.name === "openslot-booking" && <OpenslotBooking client:visible />}
+      {entry.name === "openslot-timezones" && <OpenslotTimezones client:visible />}
+      {entry.name === "oxiwake-switch" && <OxiwakeSwitch client:visible />}
+      {entry.name === "parley-channels" && <ParleyChannels client:visible />}
+      {entry.name === "parley-chat" && <ParleyChat client:visible />}
+      {entry.name === "sightline-dashboard" && <SightlineDashboard client:visible />}
+      {entry.name === "system-overview" && <SystemOverview client:visible />}
+      {entry.name === "tunnel-share" && <TunnelShare client:visible />}
+    </>
   ) : (
     <div class="flex min-w-0 flex-col">
       {previews.map(({ label, caption, props, slots }) => {

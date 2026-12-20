@@ -107,7 +107,7 @@ export function packPackages(
   const tarballs: Record<string, string> = {};
   for (const name of packages) {
     const source = join(root, "packages", name);
-    if (name === "brand-svelte") run("bun", ["run", "prepack"], source);
+    if (name === "brand-svelte") run("bun", ["run", "publint"], source);
     const before = new Set(readdirSync(dir));
     run("bun", ["pm", "pack", "--ignore-scripts", "--destination", dir], source);
     const made = readdirSync(dir).find((file) => !before.has(file) && file.endsWith(".tgz"));

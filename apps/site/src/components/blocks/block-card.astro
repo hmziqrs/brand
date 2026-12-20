@@ -23,7 +23,18 @@ const { entry } = Astro.props;
   {
     entry.previewable ? (
       <div data-pagefind-ignore="all" class="min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10">
-        <BlockPreview entry={entry} />
+        {entry.href ? (
+          <iframe
+            data-block-frame
+            loading="lazy"
+            src={`${entry.href}frame/`}
+            title={entry.name}
+            data-pending
+            class="block w-full border-0 data-[pending]:min-h-48"
+          />
+        ) : (
+          <BlockPreview entry={entry} />
+        )}
       </div>
     ) : (
       <p class="rounded-card border border-dashed border-foreground/20 p-6 text-sm text-muted-foreground">

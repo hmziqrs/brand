@@ -13,7 +13,21 @@ const shown = (file: string): string => {
 const stage = "dist.next";
 const retired = "dist.old";
 
-type Target = { name: string; dir: string; inputs: readonly string[]; steps: readonly (readonly string[])[] };
+type Target = {
+  name: string;
+  dir: string;
+  inputs: readonly string[];
+  steps: readonly (readonly string[])[];
+  cleanStaged?: (dir: string) => void;
+};
+
+function stripTestFiles(dir: string): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) stripTestFiles(path);
+    else if (/\.(test|spec)\./.test(entry.name)) rmSync(path, { force: true });
+  }
+}
 
 const targets: readonly Target[] = [
   {
@@ -62,6 +76,7 @@ const targets: readonly Target[] = [
     dir: join(root, "packages/brand-svelte"),
     inputs: ["src", "static", "package.json", "tsconfig.json", "vite.config.ts"],
     steps: [["x", "svelte-package", "-o", stage]],
+    cleanStaged: stripTestFiles,
   },
 ];
 
@@ -103,30 +118,32 @@ function alive(pid: number): boolean {
   }
 }
 
-function lock(target: Target): () => void {
+function staleLock(file: string): boolean {
+  let holder: number;
+  try {
+    holder = Number(readFileSync(file, "utf8"));
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "ENOENT";
+  }
+  if (holder > 0) return !alive(holder);
+  const mtime = statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? Date.now();
+  return Date.now() - mtime > 10_000;
+}
+
+async function lock(target: Target): Promise<() => void> {
   mkdirSync(join(target.dir, "node_modules"), { recursive: true });
-  const pause = new Int32Array(new SharedArrayBuffer(4));
+  const file = lockFile(target);
   const deadline = Date.now() + 120_000;
   for (;;) {
     try {
-      writeFileSync(lockFile(target), String(process.pid), { flag: "wx" });
-      return () => rmSync(lockFile(target), { force: true });
+      writeFileSync(file, String(process.pid), { flag: "wx" });
+      return () => rmSync(file, { force: true });
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
     }
-    if (Date.now() > deadline) throw new Error(`Timed out waiting for build lock ${lockFile(target)}`);
-    let holder: number;
-    try {
-      holder = Number(readFileSync(lockFile(target), "utf8"));
-    } catch {
-      continue;
-    }
-    const orphan =
-      holder > 0
-        ? !alive(holder)
-        : Date.now() - (statSync(lockFile(target), { throwIfNoEntry: false })?.mtimeMs ?? Date.now()) > 10_000;
-    if (orphan) rmSync(lockFile(target), { force: true });
-    else Atomics.wait(pause, 0, 0, 200);
+    if (Date.now() > deadline) throw new Error(`Timed out waiting for build lock ${file}`);
+    if (staleLock(file)) rmSync(file, { force: true });
+    else await Bun.sleep(200);
   }
 }
 
@@ -151,26 +168,19 @@ function swap(target: Target): void {
   rmSync(previous, { recursive: true, force: true });
 }
 
-function build(target: Target, force: boolean): number {
-  const { want, have, fresh } = stamped(target);
-  if (fresh && !force) return 0;
-  console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
-  const staged = join(target.dir, stage);
-  rmSync(staged, { recursive: true, force: true });
-  for (const step of target.steps) {
-    const result = spawnSync("bun", [...step], { cwd: target.dir, stdio: "inherit" });
-    if (result.status !== 0) {
-      rmSync(staged, { recursive: true, force: true });
-      console.error(`${target.name} build failed.`);
-      return result.status ?? 1;
-    }
-  }
-  if (sourceHash(target) !== want) {
-    rmSync(staged, { recursive: true, force: true });
-    console.log(`${target.name} source changed during the build; kept the previous dist so the next run rebuilds.`);
-    return 0;
-  }
-  writeFileSync(join(staged, ".source-hash"), `${want}\n`);
+async function runStep(target: Target, step: readonly string[]): Promise<number> {
+  const proc = Bun.spawn(["bun", ...step], { cwd: target.dir, stdout: "pipe", stderr: "pipe" });
+  const [stdout, stderr, code] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  if (stdout) process.stdout.write(stdout);
+  if (stderr) process.stderr.write(stderr);
+  return code;
+}
+
+function commitStage(target: Target, staged: string): number {
   try {
     swap(target);
   } catch (error) {
@@ -181,6 +191,40 @@ function build(target: Target, force: boolean): number {
   }
   console.log(`${target.name} is built.`);
   return 0;
+}
+
+async function build(target: Target, force: boolean): Promise<number> {
+  const { want, have, fresh } = stamped(target);
+  if (fresh && !force) return 0;
+  console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
+  const staged = join(target.dir, stage);
+  rmSync(staged, { recursive: true, force: true });
+  for (const step of target.steps) {
+    const code = await runStep(target, step);
+    if (code !== 0) {
+      rmSync(staged, { recursive: true, force: true });
+      console.error(`${target.name} build failed.`);
+      return code;
+    }
+  }
+  if (sourceHash(target) !== want) {
+    rmSync(staged, { recursive: true, force: true });
+    console.log(`${target.name} source changed during the build; kept the previous dist so the next run rebuilds.`);
+    return 0;
+  }
+  target.cleanStaged?.(staged);
+  writeFileSync(join(staged, ".source-hash"), `${want}\n`);
+  return commitStage(target, staged);
+}
+
+async function buildTarget(target: Target, force: boolean): Promise<number> {
+  if (!force && stamped(target).fresh) return 0;
+  const release = await lock(target);
+  try {
+    return await build(target, force);
+  } finally {
+    release();
+  }
 }
 
 const generatedDocs = [
@@ -212,36 +256,40 @@ function ensureGenerated(): void {
   }
 }
 
+function checkStale(): never {
+  const stale = targets.map((target) => ({ target, state: stamped(target) })).filter(({ state }) => !state.fresh);
+  for (const { target, state } of stale) {
+    console.error(
+      `${target.name} dist is ${state.have ? "stale" : "missing or unstamped"}: run bun ${shown(fileURLToPath(import.meta.url))}`,
+    );
+  }
+  process.exit(stale.length === 0 ? 0 : 1);
+}
+
+async function runBuilds(selected: readonly Target[], force: boolean): Promise<void> {
+  const core = selected.find((target) => target.name === "@hmziqrs/brand-core");
+  const rest = selected.filter((target) => target.name !== "@hmziqrs/brand-core");
+  if (core !== undefined) {
+    const status = await buildTarget(core, force);
+    if (status !== 0) process.exit(status);
+  }
+  const statuses = await Promise.all(rest.map((target) => buildTarget(target, force)));
+  const failed = statuses.find((status) => status !== 0);
+  if (failed !== undefined) process.exit(failed);
+}
+
 if (import.meta.main) {
   const check = process.argv.includes("--check");
   const force = process.argv.includes("--force");
   if (!check) ensureGenerated();
-  if (check) {
-    const stale = targets.map((target) => ({ target, state: stamped(target) })).filter(({ state }) => !state.fresh);
-    for (const { target, state } of stale) {
-      console.error(
-        `${target.name} dist is ${state.have ? "stale" : "missing or unstamped"}: run bun ${shown(fileURLToPath(import.meta.url))}`,
-      );
-    }
-    process.exit(stale.length === 0 ? 0 : 1);
-  }
+  if (check) checkStale();
   const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
   const selected = only === undefined ? targets : targets.filter((target) => target.name.endsWith(`/${only}`));
   if (selected.length === 0) {
     console.error(`No build target named ${only}.`);
     process.exit(1);
   }
-  for (const target of selected) {
-    if (!force && stamped(target).fresh) continue;
-    const release = lock(target);
-    let status = 1;
-    try {
-      status = build(target, force);
-    } finally {
-      release();
-    }
-    if (status !== 0) process.exit(status);
-  }
+  await runBuilds(selected, force);
   const { compileI18n } = await import("./compile-i18n.ts");
   const compiled = await compileI18n({ force });
   if (compiled.length) console.log(`Compiled messages: ${compiled.join(", ")}`);

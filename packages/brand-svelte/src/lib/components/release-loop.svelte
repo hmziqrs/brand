@@ -24,7 +24,7 @@
 	import type { ReleaseLoopProps } from "@hmziqrs/brand-core/props";
 	import Check from "@lucide/svelte/icons/check";
 	import KeyRound from "@lucide/svelte/icons/key-round";
-	import { siApple, siLinux } from "simple-icons";
+	import { siApple, siLinux, siWindows } from "@hmziqrs/brand-core/brand-icons";
 	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { advanceLoop, bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziqrs/brand-core/motion/release-loop";
@@ -46,7 +46,6 @@
 	const label = $derived(labelProp ?? labels?.label ?? brandkit_kit_release_loop_label());
 	const listLabel = $derived(listLabelProp ?? labels?.installers ?? brandkit_kit_release_loop_installers());
 
-	const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 	const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);
 
 	let progress = $state(loopStart);

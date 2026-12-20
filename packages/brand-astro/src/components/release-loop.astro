@@ -1,6 +1,6 @@
 ---
 import { Check, KeyRound } from "@lucide/astro";
-import { siApple, siLinux } from "simple-icons";
+import { siApple, siLinux, siWindows } from "@hmziqrs/brand-core/brand-icons";
 import { bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth } from "@hmziqrs/brand-core/motion/release-loop";
 import { type } from "@hmziqrs/brand-core/recipes";
 import type { ReleaseLoopProps } from "@hmziqrs/brand-core/props";
@@ -36,7 +36,6 @@ const { version = "0.3.1", steps = releaseSteps, installers = releaseInstallers,
 const label = labelProp ?? labels?.label ?? brandkit_kit_release_loop_label();
 const listLabel = listLabelProp ?? labels?.installers ?? brandkit_kit_release_loop_installers();
 
-const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);
 const previous = bumpPatch(version, -1);
 const stage = loopStage(loopStart);

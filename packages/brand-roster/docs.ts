@@ -477,9 +477,9 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
 export const PACKAGES_OVERVIEW: readonly { name: string; role: string; exports: string }[] = [
   {
     name: "@hmziqrs/brand-core",
-    role: "Framework-free tokens, stylesheets (theme.css, system.css, palette.css, prose.css, glass.css, materials.css), color and contrast math, logo and ring art, Shiki code theme, Markdown plugins, i18n helpers and Vite plugins.",
+    role: "Framework-free tokens, stylesheets (theme.css, system.css, palette.css, prose.css, glass.css, materials.css), color and contrast math, logo and ring art, 41 built-in brand glyphs, lazy browser Shiki tokenizer, Markdown plugins, i18n helpers and Vite plugins.",
     exports:
-      "Subpaths such as ./theme.css, ./system.css, ./palette.css, ./site, ./color, ./contrast, ./vite, ./markdown/*, ./motion/*, ./shaders/*, ./i18n/*, ./messages/*.",
+      "Subpaths such as ./theme.css, ./system.css, ./palette.css, ./site, ./brand-icons, ./code-tokenize, ./color, ./contrast, ./vite, ./markdown/*, ./motion/*, ./shaders/*, ./i18n/*, ./messages/*.",
   },
   {
     name: "@hmziqrs/brand-astro",
@@ -488,7 +488,7 @@ export const PACKAGES_OVERVIEW: readonly { name: string; role: string; exports: 
   },
   {
     name: "@hmziqrs/brand-svelte",
-    role: "SvelteKit components, blocks and shadcn-svelte UI primitives on bits-ui.",
+    role: "SvelteKit components, blocks and shadcn-svelte UI primitives on bits-ui. Apps install variable font packages directly; only @fontsource/doto is bundled.",
     exports:
       "./components/*.svelte, ./blocks/*.svelte, ./ui/*, ./styles/kit.css, ./styles/sources.css, ./styles/variants.css, ./site, ./i18n, ./pages.",
   },

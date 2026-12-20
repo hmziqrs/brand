@@ -11,7 +11,8 @@ Migrate an existing Astro or SvelteKit project onto `@hmziqrs/brand-core`, `@hmz
 
 - **Bun only:** `bun install`, `bun add`, `bun run`, `bunx`. Never `npm`, `npx`, `yarn`, `pnpm`, or `node`.
 - **Node floor:** `.nvmrc` at `22.18+` for Node type stripping (`brand.config.ts`, `oxlint.config.ts`), or `22.23+` for `cf` deploys (kits declare `>=22.12`).
-- **Matched versions:** pin `@hmziqrs/brand-core`, `@hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte`), and `@hmziqrs/brand-check` (devDependency) to one version (workspace `catalog` in monorepos).
+- **Matched versions:** pin `@hmziqrs/brand-core`, `@hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte`), and `@hmziqrs/brand-check` (devDependency) to one version (workspace `catalog` in monorepos). Install `@hmziqrs/brand-textures` only if using shader textures.
+- **Icons and fonts on demand:** import the 41 built-in glyphs from `@hmziqrs/brand-core/brand-icons`; install `simple-icons` only if extra company logos are needed. SvelteKit apps install `@fontsource-variable/onest`, `@fontsource-variable/jetbrains-mono`, and `@fontsource-variable/noto-sans-arabic` directly as needed (`@hmziqrs/brand-svelte` only bundles `@fontsource/doto`).
 - **Astro imports:** map `"#brand/*": "@hmziqrs/brand-astro/*"` in `package.json` `imports`.
 - **Cleanup:** remove `daisyui`, `tailwind.config.*`, `@astrojs/tailwind`, and hand-rolled `public/favicon*` / `public/site.webmanifest`. Never edit `node_modules/@hmziqrs`; fix kit gaps in `hmziqrs/brand`.
 
@@ -21,11 +22,11 @@ Migrate an existing Astro or SvelteKit project onto `@hmziqrs/brand-core`, `@hmz
 - **`astro.config.ts`:** wire `brand({ site: "./src/site.ts", check: "error" })`; keep dev-only tools (e.g. `og-lab`) outside `src/` via `brand({ extensions: [...] })`.
 - **`brand.config.ts`:** `web` scope (`paths`, `html: "dist"`, `stylesheet`, `profile: "hmziq"`, `enable: ["comments"]`) and `repo` scope for `["comments", "suppressions"]`.
 - **Lint, format, types:** extend `@hmziqrs/brand-check/oxlint` + `oxlint/type-aware` in `oxlint.config.ts`, `@hmziqrs/brand-check/oxfmt.json` (print width 120; repeat preset keys for editors) in `.oxfmtrc.json`, and `@hmziqrs/brand-check/tsconfig.strict.json` in `tsconfig.json`.
-- **Scripts:** `lint` (`hmziq-brand lint`), `fmt` (`hmziq-brand fmt`), `fmt:check` (`hmziq-brand fmt --check`), `brand:check` (`hmziq-brand check --compact`), `brand:check:source` (`hmziq-brand check --no-html --compact`), `check-types`, `test`.
+- **Scripts:** `lint` (`hmziq-brand lint`), `fmt` (`hmziq-brand fmt`), `fmt:check` (`hmziq-brand fmt --check`), `brand:check` (`hmziq-brand check --compact`), `brand:check:source` (`hmziq-brand check --no-html --compact`), `doctor` (`hmziq-brand doctor`), `check-types`, `test`.
 
 ## 3. Stylesheet & Tokens
 
-- Tailwind v4 CSS only. Astro: `@import "tailwindcss";` + `@import "#brand/styles/index.css";`. SvelteKit: `@import "tailwindcss";`, `@import "tw-animate-css";`, `@import "@hmziqrs/brand-core/theme.css";`, `@import "@hmziqrs/brand-svelte/styles/sources.css";`.
+- Tailwind v4 CSS only. Astro: `@import "tailwindcss";` + `@import "#brand/styles/index.css";`. SvelteKit: `@import "tailwindcss";`, `@import "tw-animate-css";`, `@import "@hmziqrs/brand-core/theme.css";`, `@import "@hmziqrs/brand-svelte/styles/sources.css";`. Use `@source not` to exclude non-markup data or `.d.ts` folders from scanning.
 - Follow `skills/brand-ui/SKILL.md` §2 for tokens, radii, concentric nesting, and zero motion; remove legacy `base-*` classes.
 - Default dark mode (`<html class="dark">`); light mode must work cleanly.
 

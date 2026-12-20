@@ -9,6 +9,7 @@ Each keeps its own license, and that license wins for those files.
 | JetBrains Mono typeface           | `assets/fonts/jetbrains-mono-*`                                                     | SIL Open Font License 1.1, see `assets/fonts/LICENSE-JetBrains-Mono.txt`                |
 | Starwind UI components, adapted   | `packages/brand-astro/src/starwind/`                                                | MIT, Copyright (c) 2024 Branden (Boston343), https://github.com/starwind-ui/starwind-ui |
 | shadcn-svelte components, adapted | `packages/brand-svelte/src/lib/ui/`, `packages/brand-svelte/src/lib/styles/kit.css` | MIT, Copyright (c) 2023 Hunter Johnston, https://github.com/huntabyte/shadcn-svelte     |
+| Simple Icons SVG paths            | `packages/brand-core/src/brand-icons.ts`                                            | CC0 1.0 Universal, https://simpleicons.org                                              |
 
 npm dependencies keep the licenses stated in their own packages.
 

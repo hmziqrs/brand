@@ -101,6 +101,8 @@
 			})),
 	);
 	const menuLabel = $derived(labels?.sidebar?.label ?? brandkit_kit_docs_menu());
+	const metaDescription = $derived(page.desc ?? page.lede);
+	const visibleLede = $derived(page.desc && page.lede && page.desc !== page.lede ? page.lede : undefined);
 
 	const updatedText = $derived(
 		page.updated
@@ -218,7 +220,7 @@
 {#snippet docsLeading()}
 	{#if groupText}<span class="sr-only" data-pagefind-meta="group">{groupText}</span>{/if}
 	<span class="sr-only" data-pagefind-meta="locale" data-pagefind-filter={"locale:" + resolvedLocale}>{resolvedLocale}</span>
-	<DocsTitle title={page.title} lede={page.lede} trail={trailResolved} seed={site.product} thin />
+	<DocsTitle title={page.title} lede={visibleLede} trail={trailResolved} seed={site.product} thin />
 	{#if page.applies || updatedText || reviewedText}
 		<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
 			{#if page.applies}<Tag tone="brand" marker>{page.applies}</Tag>{/if}
@@ -255,7 +257,7 @@
 
 <LocalizedHead path={pathResolved} locale={resolvedLocale} locales={alternateLocales} />
 <SiteLayout
-	head={{ title: page.title, description: page.lede ?? page.desc, canonical: false, pathname: pathResolved }}
+	head={{ title: page.title, description: metaDescription, canonical: false, pathname: pathResolved }}
 	path={pathResolved}
 	rhythm="flush"
 	nav={false}

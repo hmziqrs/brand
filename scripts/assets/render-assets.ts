@@ -91,8 +91,8 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
   const inRoster = family.find(
     (f) => f.name.toLowerCase() === packName.toLowerCase() || f.id === packName.toLowerCase(),
   );
-  if (inRoster) {
-    console.error(`${packName} is in the roster; its pack is already rendered at assets/logos/exports/${inRoster.id}/`);
+  if (inRoster?.id === "hmziq") {
+    console.error(`${packName} is already rendered at assets/logos/exports/hmziq/`);
     process.exit(1);
   }
   const primaryLogoFont = logosFontFiles[0];
@@ -108,7 +108,7 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
       pngToIco,
       fontFiles: logosFontFiles,
     },
-    { name: packName, symbol: packSymbol },
+    { name: packName, symbol: packSymbol, material: inRoster?.material },
   );
   mkdirSync(packOut, { recursive: true });
   for (const [name, content] of Object.entries(files)) {
