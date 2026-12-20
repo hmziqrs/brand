@@ -1,4 +1,8 @@
 ---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { changelogSummary } from "@hmziqrs/brand-core/changelog";
+import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
 import "../styles/app.css";
 import Rings from "#brand/components/rings.astro";
 import NavBar from "#brand/components/nav-bar.astro";
@@ -9,6 +13,7 @@ import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import "../lib/brand-site";
 import { ogImage } from "../lib/og-pages";
+import { root } from "../lib/repo-root";
 
 interface Props {
   title: string;
@@ -19,6 +24,8 @@ interface Props {
 
 const { title, description, closing = true, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
+const { latest } = changelogSummary(readFileSync(join(root, "CHANGELOG.md"), "utf8"));
+const status = latest ? { label: `${brandkit_kit_changelog_latest_release()} ${latest.v}`, href: "/changelog/" } : undefined;
 const next = [
   { label: "Read the recipe", href: "/recipe/" },
   { label: "Read my rules", href: "/rules/" },
@@ -46,7 +53,7 @@ const next = [
         </section>
       )
     }
-    <SiteFooter />
+    <SiteFooter status={status} />
   </Fragment>
 </SiteLayout>
 
