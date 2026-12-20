@@ -1,8 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { ReleaseHeadProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_changelog_breaking } from "$paraglide/messages/brandkit_kit_changelog_breaking.js";
 import { cn } from "#brand/brand-utils.ts";
-import { dateTime, KIND_TONE } from "@hmziqrs/brand-core/changelog";
+import { breakingCount, dateTime, KIND_TONE } from "@hmziqrs/brand-core/changelog";
 import { formatDate } from "@hmziqrs/brand-core/i18n/format";
 import { getLocale } from "$paraglide/runtime.js";
 import Tag from "#brand/components/tag.astro";
@@ -13,16 +14,26 @@ interface Props extends ReleaseHeadProps, Omit<HTMLAttributes<"div">, keyof Rele
   class?: string;
 }
 
-const { release, level = 3, longDate = false, class: className, ...rest } = Astro.props;
+const { release, level = 3, longDate = false, anchor = false, labels, class: className, ...rest } = Astro.props;
 
 const H = level === 2 ? "h2" : "h3";
 const locale = getLocale();
+const breakingLabel = labels?.breaking ?? brandkit_kit_changelog_breaking();
+const breaking = breakingCount(release);
+const versionId = anchor ? `v${release.v}` : undefined;
 ---
 
-<div {...rest} data-slot="release-head" class={cn("flex flex-wrap items-baseline gap-x-4 gap-y-2", className)}>
-  <H class="text-lg font-medium tabular-nums"><bdi>v{release.v}</bdi></H>
+<div {...rest} id={versionId} data-slot="release-head" class={cn("flex flex-wrap items-baseline gap-x-4 gap-y-2", anchor && "scroll-mt-[calc(var(--nav-h,0px)+2rem)]", className)}>
+  <H class="text-lg font-medium tabular-nums">
+    {anchor ? <a href={`#v${release.v}`} class="hover:underline decoration-brand-ink/60 decoration-1 underline-offset-4"><bdi>v{release.v}</bdi></a> : <bdi>v{release.v}</bdi>}
+  </H>
   <span class="text-sm text-muted-foreground">{longDate ? <bdi><time datetime={dateTime(release.date)}>{formatDate(release.date, locale)}</time></bdi> : release.date}</span>
   <span class="inline-flex flex-wrap gap-2">
+    {breaking > 0 && (
+      <span data-head-breaking={breakingLabel} class="contents">
+        <Tag tone="red" variant="outline" data-kind="breaking">{breakingLabel}{` ${breaking}`}</Tag>
+      </span>
+    )}
     {release.groups.map(([kind, items]) => (
       <span data-head-kind={kind} class="contents">
         <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>

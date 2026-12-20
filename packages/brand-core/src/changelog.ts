@@ -90,6 +90,17 @@ export function kindsOf(releases: readonly ChangeRelease[]): string[] {
 export const itemMatches = (item: ChangeItem, query: string): boolean => matchesSearch(itemWords(item), query);
 
 export const ALL_KINDS = "all";
+export const BREAKING_KIND = "breaking";
+
+const BREAKING_PATTERN = /^\*\*Breaking(?:\s*\([^)]*\))?:\*\*/i;
+
+export const isBreaking = (item: ChangeItem): boolean => BREAKING_PATTERN.test(itemText(item).trim());
+
+export const breakingCount = (release: ChangeRelease): number =>
+  release.groups.reduce((n, [, items]) => n + items.filter(isBreaking).length, 0);
+
+export const totalBreakingCount = (releases: readonly ChangeRelease[]): number =>
+  releases.reduce((n, r) => n + breakingCount(r), 0);
 
 export function narrowReleases<R extends ChangeRelease>(releases: readonly R[], kind: string, query: string): R[] {
   const q = foldForSearch(query);
@@ -97,8 +108,11 @@ export function narrowReleases<R extends ChangeRelease>(releases: readonly R[], 
     .map((r) => ({
       ...r,
       groups: r.groups
-        .filter(([k]) => kind === ALL_KINDS || k === kind)
-        .map(([k, items]): ChangeGroup => [k, items.filter((i) => itemMatches(i, q))])
+        .filter(([k]) => kind === ALL_KINDS || kind === BREAKING_KIND || k === kind)
+        .map(([k, items]): ChangeGroup => [
+          k,
+          items.filter((i) => (kind !== BREAKING_KIND || isBreaking(i)) && itemMatches(i, q)),
+        ])
         .filter(([, items]) => items.length),
     }))
     .filter((r) => r.groups.length);

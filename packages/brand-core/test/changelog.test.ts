@@ -1,13 +1,17 @@
 import { describe, expect, it } from "bun:test";
 import {
+  breakingCount,
   changeSegments,
   dateLabel,
   dragClamp,
+  isBreaking,
   kindsOf,
   ALL_KINDS,
+  BREAKING_KIND,
   narrowReleases,
   hasRelease,
   parseChangelog,
+  totalBreakingCount,
   unreleasedChanges,
   changelogPage,
   changelogSummary,
@@ -239,6 +243,50 @@ describe("changelogSummary", () => {
   it("gives the latest release and the totals", () => {
     expect(changelogSummary(releases)).toEqual({ latest: releases[0], releases: 2, changes: 4 });
     expect(changelogSummary("")).toEqual({ latest: undefined, releases: 0, changes: 0 });
+  });
+});
+
+describe("breaking changes", () => {
+  const sample: ChangeRelease[] = [
+    {
+      v: "2.0.0",
+      date: "2026-12-20",
+      groups: [
+        [
+          "Changed",
+          [{ text: "**Breaking:** removed `oldProp`.", sub: ["Migrate: use `newProp`."] }, "Kept regular change."],
+        ],
+        ["Removed", ["**Breaking (Astro only):** dropped `OldBox`."]],
+      ],
+    },
+    {
+      v: "1.9.0",
+      date: "2026-12-01",
+      groups: [["Fixed", ["Fixed **Breaking:** in the middle of a sentence."]]],
+    },
+  ];
+
+  it("matches leading Breaking markers with optional scope", () => {
+    expect(isBreaking({ text: "**Breaking:** removed `oldProp`.", sub: [] })).toBe(true);
+    expect(isBreaking("**Breaking (Astro only):** dropped `OldBox`.")).toBe(true);
+    expect(isBreaking("Fixed **Breaking:** in the middle of a sentence.")).toBe(false);
+    expect(isBreaking("Kept regular change.")).toBe(false);
+  });
+
+  it("counts breaking items per release and across releases", () => {
+    const [first, second] = sample;
+    expect(first && breakingCount(first)).toBe(2);
+    expect(second && breakingCount(second)).toBe(0);
+    expect(totalBreakingCount(sample)).toBe(2);
+  });
+
+  it("narrows releases to breaking items when kind is BREAKING_KIND", () => {
+    const [only] = narrowReleases(sample, BREAKING_KIND, "");
+    expect(only?.v).toBe("2.0.0");
+    expect(only?.groups).toEqual([
+      ["Changed", [{ text: "**Breaking:** removed `oldProp`.", sub: ["Migrate: use `newProp`."] }]],
+      ["Removed", ["**Breaking (Astro only):** dropped `OldBox`."]],
+    ]);
   });
 });
 

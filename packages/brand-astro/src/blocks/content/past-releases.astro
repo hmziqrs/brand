@@ -9,11 +9,11 @@ interface Props extends PastReleasesProps, Omit<HTMLAttributes<"div">, keyof Pas
   class?: string;
 }
 
-const { release, fold = true, open = false, level = 3, longDate = false, spots, full, class: className, ...rest } = Astro.props;
+const { release, fold = true, collapsible = false, open = false, level = 3, longDate = false, anchor = false, spots, full, class: className, ...rest } = Astro.props;
 ---
 
 <div {...rest} data-slot="past-releases" class={className}>
-  <ReleaseHead release={release} level={level} longDate={longDate} />
+  <ReleaseHead release={release} level={level} longDate={longDate} anchor={anchor} />
 {release.title && <p class="mt-3 text-xl font-medium text-balance text-foreground">{release.title}</p>}
-<ReleaseNotes release={release} variant={fold ? "summary" : "grouped"} open={open} spots={spots} full={full} />
+<ReleaseNotes release={release} variant={fold ? "summary" : "grouped"} collapsible={collapsible} open={open} spots={spots} full={full} />
 </div>

@@ -148,10 +148,16 @@ export type PullQuoteProps = {
   labels?: Partial<PullQuoteLabels>;
 };
 
+export type ReleaseHeadLabels = {
+  breaking: string;
+};
+
 export type ReleaseHeadProps = {
   release: ChangeRelease;
   level?: 2 | 3;
   longDate?: boolean;
+  anchor?: boolean;
+  labels?: Partial<ReleaseHeadLabels>;
 };
 
 export type ReleasePictureProps = {
@@ -222,8 +228,10 @@ export type NotFoundPageProps = {
 export type PastReleasesProps = {
   release: ChangeRelease;
   fold?: boolean;
+  collapsible?: boolean;
   level?: 2 | 3;
   longDate?: boolean;
+  anchor?: boolean;
   spots?: ChangeSpots;
   full?: ChangeRelease;
 };
@@ -271,6 +279,7 @@ export type PostMetaProps = {
 export type ReleaseNotesProps = {
   release: ChangeRelease;
   variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
+  collapsible?: boolean;
   spots?: ChangeSpots;
   full?: ChangeRelease;
   labels?: Partial<ReleaseNotesLabels>;
@@ -310,6 +319,8 @@ export type ReleaseDeskProps = {
   links?: Link[];
   search?: string;
   latest?: boolean;
+  anchors?: boolean;
+  syncUrl?: boolean;
   labels?: Partial<ReleaseDeskLabels>;
 };
 
@@ -331,6 +342,7 @@ export type ReleaseFiltersProps = {
 
 export type ReleaseFiltersLabels = {
   search: string;
+  breaking: string;
   openOlder: (count: number) => string;
   fold: string;
 };
@@ -483,6 +495,8 @@ export type ReleaseTimelinePageProps = {
   search?: string;
   latest?: boolean;
   bare?: boolean;
+  anchors?: boolean;
+  syncUrl?: boolean;
   labels?: Partial<ReleaseTimelinePageLabels>;
 };
 

@@ -5,7 +5,7 @@
 		import { brandkit_kit_changelog_latest } from "$paraglide/messages/brandkit_kit_changelog_latest.js";
 	import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_changelog_empty.js";
 	import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
-	import type { Snippet } from "svelte";
+	import { onMount, type Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { ALL_KINDS, dateTime, narrowReleases, type ChangeSpots } from "@hmziqrs/brand-core/changelog";
 	import { type } from "@hmziqrs/brand-core/recipes";
@@ -37,6 +37,8 @@
 		links,
 		search,
 		latest: latestLine = true,
+		anchors = false,
+		syncUrl = false,
 		labels,
 		class: className, ...rest
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ReleaseDeskProps & { window: Snippet<[spot: SpotState]>; class?: string } = $props();
@@ -66,6 +68,27 @@
 	const full = (v: string) => releases.find((r) => r.v === v);
 	const folds = $derived(searching ? [] : list.slice(open));
 	const allOpen = $derived(folds.length > 0 && folds.every((r) => opened[r.v]));
+
+	onMount(() => {
+		if (!syncUrl) return;
+		const params = new URLSearchParams(window.location.search);
+		const k = params.get("kind");
+		const q = params.get("q");
+		if (k) kind = k;
+		if (q) query = q;
+	});
+
+	$effect(() => {
+		if (!syncUrl || typeof window === "undefined") return;
+		const params = new URLSearchParams(window.location.search);
+		if (kind && kind !== ALL_KINDS) params.set("kind", kind);
+		else params.delete("kind");
+		if (query.trim()) params.set("q", query);
+		else params.delete("q");
+		const next = params.toString();
+		const url = `${window.location.pathname}${next ? `?${next}` : ""}${window.location.hash}`;
+		window.history.replaceState(null, "", url);
+	});
 </script>
 
 <div {...rest} data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
@@ -96,11 +119,11 @@
 					class="group/release grid gap-x-12 gap-y-4 border-t border-border pt-8 pb-12 data-[shut]:pt-6 data-[shut]:pb-8 md:grid-cols-[13rem_minmax(0,1fr)] md:pb-16 md:data-[shut]:pb-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
 				>
 					<div class="md:sticky md:top-[calc(var(--nav-h,0px)+2rem)] md:self-start">
-						<ReleaseHead release={r} level={top ? 2 : 3} longDate class="md:flex-col md:items-start md:gap-2" />
+						<ReleaseHead release={r} level={top ? 2 : 3} longDate anchor={anchors} class="md:flex-col md:items-start md:gap-2" />
 					</div>
 					<div class="min-w-0">
 						{#if r.title}<p class="text-xl font-medium text-balance text-foreground">{r.title}</p>{/if}
-						<ReleaseNotes release={r} variant={folded ? "summary" : "grouped"} full={full(r.v)} spots={linked} bind:spot bind:open={() => opened[r.v] ?? false, (value) => (opened[r.v] = value)} class={r.title ? undefined : "mt-0"} />
+						<ReleaseNotes release={r} variant={folded ? "summary" : "grouped"} collapsible full={full(r.v)} spots={linked} bind:spot bind:open={() => opened[r.v] ?? !folded, (value) => (opened[r.v] = value)} class={r.title ? undefined : "mt-0"} />
 					</div>
 				</li>
 			{/each}

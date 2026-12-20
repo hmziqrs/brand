@@ -36,6 +36,8 @@ const {
   search,
   bare = false,
   latest: latestLine = true,
+  anchors = false,
+  syncUrl = false,
   labels,
   class: className,
   ...rest
@@ -54,7 +56,7 @@ const intro = !bare && title !== undefined;
 const Wrap = bare ? "div" : Section;
 ---
 
-<Wrap {...rest} data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare ? "flex flex-col gap-12" : "pt-16 pb-24 md:pt-24 md:pb-32", className)}>
+<Wrap {...rest} data-slot="release-timeline-page" data-releases data-spots data-keep={open} data-sync-url={syncUrl || undefined} class={cn(bare ? "flex flex-col gap-12" : "pt-16 pb-24 md:pt-24 md:pb-32", className)}>
   {
     intro && (
       <PageIntro title={title} accent={accent} lede={lede}>
@@ -77,7 +79,7 @@ const Wrap = bare ? "div" : Section;
         return (
           <div data-release={r.v} class={cn("group/release", pic && "grid items-start gap-x-16 gap-y-8 group-data-[folded]/release:block lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
             <div class="min-w-0">
-              <PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} spots={spots} full={r} />
+              <PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate anchor={anchors} fold={folded} collapsible open={!folded} spots={spots} full={r} />
             </div>
             {pic && (
               <div data-release-picture hidden={folded} class="contents">
@@ -109,8 +111,15 @@ const Wrap = bare ? "div" : Section;
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
-  import { applyReleases, wireReleases } from "./release-list";
+  import { applyFilterFromUrl, applyReleases, wireReleases } from "./release-list";
 
   wireReleases();
-  mountEach<HTMLElement>("[data-slot='release-timeline-page'][data-releases]", (root) => applyReleases(root), { skipIslands: true });
+  mountEach<HTMLElement>(
+    "[data-slot='release-timeline-page'][data-releases]",
+    (root) => {
+      applyFilterFromUrl(root);
+      applyReleases(root);
+    },
+    { skipIslands: true },
+  );
 </script>

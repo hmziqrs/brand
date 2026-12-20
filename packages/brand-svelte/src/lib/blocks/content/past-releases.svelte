@@ -7,9 +7,11 @@
 	let {
 		release,
 		fold = true,
+		collapsible = false,
 		open = $bindable(false),
 		level = 3,
 		longDate = false,
+		anchor = false,
 		spots,
 		full,
 		spot = $bindable(null), class: className, ...rest
@@ -21,7 +23,7 @@
 </script>
 
 <div {...rest} data-slot="past-releases" class={className}>
-	<ReleaseHead {release} {level} {longDate} />
+	<ReleaseHead {release} {level} {longDate} {anchor} />
 {#if release.title}<p class="mt-3 text-xl font-medium text-balance text-foreground">{release.title}</p>{/if}
-<ReleaseNotes {release} variant={fold ? "summary" : "grouped"} {spots} {full} bind:spot bind:open />
+<ReleaseNotes {release} variant={fold ? "summary" : "grouped"} {collapsible} {spots} {full} bind:spot bind:open />
 </div>

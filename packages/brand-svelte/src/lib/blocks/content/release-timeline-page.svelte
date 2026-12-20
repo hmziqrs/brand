@@ -4,7 +4,7 @@
 		import { brandkit_kit_changelog_latest } from "$paraglide/messages/brandkit_kit_changelog_latest.js";
 	import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_changelog_empty.js";
 	import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
-	import type { Snippet } from "svelte";
+	import { onMount, type Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { ALL_KINDS, dateTime, narrowReleases } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/brand-utils.js";
@@ -36,6 +36,8 @@
 		search,
 		bare = false,
 		latest: showLatest = true,
+		anchors = false,
+		syncUrl = false,
 		labels,
 		class: className,
 		...rest
@@ -65,6 +67,27 @@
 	const full = (v: string) => releases.find((r) => r.v === v);
 	const folds = $derived(searching ? [] : list.slice(open));
 	const allOpen = $derived(folds.length > 0 && folds.every((r) => opened[r.v]));
+
+	onMount(() => {
+		if (!syncUrl) return;
+		const params = new URLSearchParams(window.location.search);
+		const k = params.get("kind");
+		const q = params.get("q");
+		if (k) kind = k;
+		if (q) query = q;
+	});
+
+	$effect(() => {
+		if (!syncUrl || typeof window === "undefined") return;
+		const params = new URLSearchParams(window.location.search);
+		if (kind && kind !== ALL_KINDS) params.set("kind", kind);
+		else params.delete("kind");
+		if (query.trim()) params.set("q", query);
+		else params.delete("q");
+		const next = params.toString();
+		const url = `${window.location.pathname}${next ? `?${next}` : ""}${window.location.hash}`;
+		window.history.replaceState(null, "", url);
+	});
 </script>
 
 {#snippet top()}
@@ -86,7 +109,7 @@
 			{@const pic = folded || !picture ? undefined : pictures[r.v]}
 			<div class={cn(pic && "grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
 				<div class="min-w-0">
-					<PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} bind:open={() => opened[r.v] ?? false, (value) => (opened[r.v] = value)} {spots} full={full(r.v)} bind:spot />
+					<PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate anchor={anchors} fold={folded} collapsible bind:open={() => opened[r.v] ?? !folded, (value) => (opened[r.v] = value)} {spots} full={full(r.v)} bind:spot />
 				</div>
 				{#if pic && picture}
 					<ReleasePicture tag={pic.tag} caption={pic.caption} drawing={pic.drawing} class="lg:sticky lg:top-[calc(var(--nav-h,0px)+2rem)]">

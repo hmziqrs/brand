@@ -1,11 +1,12 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
 	import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+	import { brandkit_kit_changelog_breaking } from "$paraglide/messages/brandkit_kit_changelog_breaking.js";
 	import { brandkit_kit_changelog_search } from "$paraglide/messages/brandkit_kit_changelog_search.js";
 	import { brandkit_kit_changelog_open_older } from "$paraglide/messages/brandkit_kit_changelog_open_older.js";
 	import { brandkit_kit_changelog_fold } from "$paraglide/messages/brandkit_kit_changelog_fold.js";
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
-	import { ALL_KINDS, KIND_TONE, kindsOf } from "@hmziqrs/brand-core/changelog";
+	import { ALL_KINDS, BREAKING_KIND, KIND_TONE, kindsOf, totalBreakingCount } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/brand-utils.js";
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
@@ -25,18 +26,21 @@
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ReleaseFiltersProps & { onOpen?: (open: boolean) => void; class?: string } = $props();
 
 	const all = brandkit_common_all();
+	const breakingLabel = $derived(labels?.breaking ?? brandkit_kit_changelog_breaking());
 	const searchLabel = $derived(search ?? labels?.search ?? brandkit_kit_changelog_search());
 	const openOlder = (count: number) => (labels?.openOlder ? labels.openOlder(count) : brandkit_kit_changelog_open_older({ count }));
 	const fold = $derived(labels?.fold ?? brandkit_kit_changelog_fold());
-	const kinds = $derived([ALL_KINDS, ...kindsOf(releases)]);
-	const itemText = (k: string) => (k === ALL_KINDS ? all : k);
+	const hasBreaking = $derived(totalBreakingCount(releases) > 0);
+	const kinds = $derived([ALL_KINDS, ...(hasBreaking ? [BREAKING_KIND] : []), ...kindsOf(releases)]);
+	const itemText = (k: string) => (k === ALL_KINDS ? all : k === BREAKING_KIND ? breakingLabel : k);
+	const toneOf = (k: string) => (k === ALL_KINDS ? undefined : k === BREAKING_KIND ? "red" : KIND_TONE[k]);
 </script>
 
-<div {...rest} data-slot="release-filters" data-all={ALL_KINDS} class={cn("flex flex-wrap items-center gap-3", className)}>
+<div {...rest} data-slot="release-filters" data-all={ALL_KINDS} data-breaking={BREAKING_KIND} class={cn("flex flex-wrap items-center gap-3", className)}>
 	<div data-release-search class="contents">
 		<SearchBox label={searchLabel} value={query} onChange={(v) => (query = v)} class="w-full sm:w-auto sm:min-w-72" />
 	</div>
-	<TopicChips items={kinds} value={kind} itemText={itemText} onChange={(v) => (kind = v)} tone={(k) => (k === ALL_KINDS ? undefined : KIND_TONE[k])} />
+	<TopicChips items={kinds} value={kind} itemText={itemText} onChange={(v) => (kind = v)} tone={toneOf} />
 	<Chip
 		pressed={open}
 		data-release-open-all

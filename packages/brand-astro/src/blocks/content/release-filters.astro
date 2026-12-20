@@ -1,9 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ChevronsUpDown } from "@lucide/astro";
-import { ALL_KINDS, KIND_TONE, kindsOf } from "@hmziqrs/brand-core/changelog";
+import { ALL_KINDS, BREAKING_KIND, KIND_TONE, kindsOf, totalBreakingCount } from "@hmziqrs/brand-core/changelog";
 import type { ReleaseFiltersProps } from "@hmziqrs/brand-core/props";
 import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+import { brandkit_kit_changelog_breaking } from "$paraglide/messages/brandkit_kit_changelog_breaking.js";
 import { brandkit_kit_changelog_search } from "$paraglide/messages/brandkit_kit_changelog_search.js";
 import { brandkit_kit_changelog_open_older } from "$paraglide/messages/brandkit_kit_changelog_open_older.js";
 import { brandkit_kit_changelog_fold } from "$paraglide/messages/brandkit_kit_changelog_fold.js";
@@ -21,19 +22,22 @@ interface Props extends ReleaseFiltersProps, Omit<HTMLAttributes<"div">, keyof R
 const { releases, folds = 0, search, kind, query = "", open = false, labels, class: className, ...rest } = Astro.props;
 
 const all = brandkit_common_all();
+const breakingLabel = labels?.breaking ?? brandkit_kit_changelog_breaking();
 const searchLabel = search ?? labels?.search ?? brandkit_kit_changelog_search();
 const activeKind = kind ?? ALL_KINDS;
 const openOlder = (count: number) => (labels?.openOlder ? labels.openOlder(count) : brandkit_kit_changelog_open_older({ count }));
 const fold = labels?.fold ?? brandkit_kit_changelog_fold();
-const kinds = [ALL_KINDS, ...kindsOf(releases)];
-const itemText = (k: string) => (k === ALL_KINDS ? all : k);
+const hasBreaking = totalBreakingCount(releases) > 0;
+const kinds = [ALL_KINDS, ...(hasBreaking ? [BREAKING_KIND] : []), ...kindsOf(releases)];
+const itemText = (k: string) => (k === ALL_KINDS ? all : k === BREAKING_KIND ? breakingLabel : k);
+const toneOf = (k: string) => (k === ALL_KINDS ? undefined : k === BREAKING_KIND ? "red" : KIND_TONE[k]);
 ---
 
-<div {...rest} data-slot="release-filters" data-all={ALL_KINDS} class={cn("flex flex-wrap items-center gap-3", className)}>
+<div {...rest} data-slot="release-filters" data-all={ALL_KINDS} data-breaking={BREAKING_KIND} class={cn("flex flex-wrap items-center gap-3", className)}>
   <div data-release-search class="contents">
     <SearchBox label={searchLabel} value={query || undefined} class="w-full sm:w-auto sm:min-w-72" />
   </div>
-  <TopicChips items={kinds} value={activeKind} itemText={itemText} tone={(k) => (k === ALL_KINDS ? undefined : KIND_TONE[k])} />
+  <TopicChips items={kinds} value={activeKind} itemText={itemText} tone={toneOf} />
   <Chip
     pressed={open}
     data-release-open-all

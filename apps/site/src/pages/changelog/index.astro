@@ -18,6 +18,8 @@ const markdown = readFileSync(join(root, "CHANGELOG.md"), "utf8");
     <ReleaseTimelinePage
       {...changelogPage(markdown)}
       bare
+      anchors
+      syncUrl
       links={[
         { label: "CHANGELOG.md", href: `${links.github}/blob/master/CHANGELOG.md`, external: true },
         { label: "On npm", href: "https://www.npmjs.com/package/@hmziqrs/brand-core", external: true },
