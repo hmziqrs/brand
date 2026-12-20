@@ -86,7 +86,7 @@
         },
         {
           "need": "Legal document with a contents rail",
-          "compose": "LegalDocument (end PostContents)"
+          "compose": "LegalDocument (start PostContents)"
         },
         {
           "need": "FAQ page with a topic rail",

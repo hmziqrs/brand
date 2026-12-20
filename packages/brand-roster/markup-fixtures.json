@@ -3536,7 +3536,7 @@
       }
     },
     "LegalDocument": {
-      "expect": ["data-slot=\"reading-shell-end\"", "data-slot=\"toc\""],
+      "expect": ["data-slot=\"reading-shell-start\"", "data-slot=\"toc\""],
       "props": {
         "doc": {
           "id": "privacy",
