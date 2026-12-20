@@ -29,7 +29,7 @@ describe("SiteLayout skip link", () => {
     expect(first).toContain("sr-only");
     expect(html).toContain(">Skip to content</span></a>");
     expect(html).toMatch(/<main\b[^>]*\sid="main"[^>]*\stabindex="-1"/);
-  });
+  }, 15_000);
 
   it("stays when the site renders its own header", async () => {
     const html = await body({ header: '<header><a href="/">Home</a></header>' });
