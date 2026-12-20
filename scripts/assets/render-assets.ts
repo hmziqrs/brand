@@ -80,11 +80,15 @@ const logosFontFiles: string[] = logosSettings.fonts.map((name) => join(fontsDir
 
 const packName = arg("name");
 const packSymbol = arg("symbol");
+const packIcon = arg("icon");
+const packBg = arg("bg");
+const packFg = arg("fg");
+const packScale = arg("scale");
 const packOut = arg("out");
-if (packName !== undefined || packSymbol !== undefined || packOut !== undefined) {
-  if (!packName || !packSymbol || !packOut) {
+if (packName !== undefined || packSymbol !== undefined || packIcon !== undefined || packOut !== undefined) {
+  if (!packName || (!packSymbol && !packIcon) || !packOut) {
     console.error(
-      'render-assets: --name, --symbol and --out go together — bun run render-assets --name "Paperplane" --symbol Pp --out <folder>',
+      'render-assets: pass --name, --out, and either --symbol or --icon — bun run render-assets --name "Paperplane" --symbol Pp --out <folder>',
     );
     process.exit(1);
   }
@@ -95,6 +99,14 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
     console.error(`${packName} is already rendered at assets/logos/exports/hmziq/`);
     process.exit(1);
   }
+  const scale = packScale === undefined ? undefined : Number(packScale);
+  if (scale !== undefined && (!Number.isFinite(scale) || scale <= 0 || scale > 1)) {
+    console.error(`render-assets: --scale must be a number between 0 and 1, got ${packScale}`);
+    process.exit(1);
+  }
+  const icon = packIcon
+    ? { svg: readFileSync(packIcon, "utf8"), bg: packBg, fg: packFg, scale }
+    : undefined;
   const primaryLogoFont = logosFontFiles[0];
   if (!primaryLogoFont) throw new Error("render-assets: logos settings has no fonts");
   const files = await packFiles(
@@ -108,7 +120,7 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
       pngToIco,
       fontFiles: logosFontFiles,
     },
-    { name: packName, symbol: packSymbol, material: inRoster?.material },
+    { name: packName, symbol: packSymbol, material: inRoster?.material, icon },
   );
   mkdirSync(packOut, { recursive: true });
   for (const [name, content] of Object.entries(files)) {

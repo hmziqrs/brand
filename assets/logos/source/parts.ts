@@ -149,6 +149,68 @@ export function ingotBackdrop(size: number, rx: number, texture: IngotTexture, f
   ].join("\n");
 }
 
+export type IconArtwork = {
+  viewBox: { minX: number; minY: number; width: number; height: number };
+  body: string;
+};
+
+export type IconSpec = {
+  svg: string;
+  bg?: string;
+  fg?: string;
+  scale?: number;
+};
+
+const ICON_VIEWBOX_RE = /\bviewBox\s*=\s*["']([^"']+)["']/i;
+const ICON_DIM_RE = (name: "width" | "height") => new RegExp(`\\b${name}\\s*=\\s*["']([0-9.]+)(?:px)?["']`, "i");
+const ICON_SVG_RE = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/i;
+
+type SvgViewBox = IconArtwork["viewBox"];
+
+function parseViewBoxAttr(attrs: string): SvgViewBox | undefined {
+  const parts = attrs.match(ICON_VIEWBOX_RE)?.[1]?.trim().split(/[\s,]+/).map(Number);
+  if (parts?.length !== 4 || !parts.every((n) => Number.isFinite(n))) return undefined;
+  const [minX = 0, minY = 0, width = 0, height = 0] = parts;
+  return width > 0 && height > 0 ? { minX, minY, width, height } : undefined;
+}
+
+function parseDimensionAttrs(attrs: string): SvgViewBox | undefined {
+  const width = Number(attrs.match(ICON_DIM_RE("width"))?.[1]);
+  const height = Number(attrs.match(ICON_DIM_RE("height"))?.[1]);
+  return Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0
+    ? { minX: 0, minY: 0, width, height }
+    : undefined;
+}
+
+export function parseSvgArtwork(raw: string): IconArtwork {
+  const match = raw.match(ICON_SVG_RE);
+  if (!match) throw new Error("parseSvgArtwork: input does not contain an <svg> element");
+  const attrs = match[1] ?? "";
+  const viewBox = parseViewBoxAttr(attrs) ?? parseDimensionAttrs(attrs);
+  if (!viewBox) throw new Error("parseSvgArtwork: <svg> is missing a valid viewBox or width/height");
+  return { viewBox, body: (match[2] ?? "").trim() };
+}
+
+export function iconGlyph(artwork: IconArtwork, size: number, scale: number, fg: string): string {
+  const { minX, minY, width, height } = artwork.viewBox;
+  const s = (size * scale) / Math.max(width, height);
+  const x = (size - width * s) / 2 - minX * s;
+  const y = (size - height * s) / 2 - minY * s;
+  return `<g transform="translate(${round(x)} ${round(y)}) scale(${Number(s.toFixed(4))})" fill="${fg}" color="${fg}">${artwork.body}</g>`;
+}
+
+export function iconTile(
+  artwork: IconArtwork,
+  size: number,
+  opts: { bg: string; fg: string; scale: number; rx?: number; texture?: IngotTexture | null },
+): string {
+  const rx = opts.rx ?? (logoDefaults.corner / 100) * size;
+  const bg = opts.texture
+    ? ingotBackdrop(size, rx, opts.texture, rx === 0)
+    : `<rect x="0" y="0" width="${round(size)}" height="${round(size)}"${rx > 0 ? ` rx="${round(rx)}"` : ""} fill="${opts.bg}"/>`;
+  return [bg, iconGlyph(artwork, size, opts.scale, opts.fg)].join("\n");
+}
+
 export function tile(
   ctx: Ctx,
   page: Record<string, string>,
