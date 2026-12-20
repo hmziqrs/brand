@@ -1,11 +1,12 @@
 ---
 import Bullets from "#brand/blocks/site/bullets.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
 import DataTable from "#brand/components/data-table.astro";
 import Tag from "#brand/components/tag.astro";
 import type { DocsPage } from "@hmziqrs/brand-roster/docs";
 import Preview from "./preview.astro";
-import { componentCopy, componentSlots, demoExists, importParts, propTables } from "./catalog.ts";
+import { componentCopy, componentSlots, demoExists, importFiles, propTables } from "./catalog.ts";
 
 interface Props {
   page: DocsPage;
@@ -14,14 +15,17 @@ interface Props {
 const { page } = Astro.props;
 const tables = propTables(page).filter(({ rows }) => rows.length > 0);
 const slots = componentSlots(page);
-const imports = importParts(page);
+const imports = importFiles(page);
 ---
 
 {
-  imports.length > 0 && (
-    <p class="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">
-      {imports.map((part) => (part.code ? <code dir="ltr" class="text-foreground">{part.text}</code> : part.text))}
-    </p>
+  imports.length === 1 && (
+    <CodeBlock lang={imports[0].lang} label={imports[0].label} code={imports[0].code} />
+  )
+}
+{
+  imports.length > 1 && (
+    <CodeBlock files={imports} labels={{ versions: componentCopy.importLabel }} />
   )
 }
 
@@ -31,7 +35,7 @@ const imports = importParts(page);
   page.sections.map((section) => (
     <section class="flex min-w-0 flex-col gap-6">
       <div class="flex min-w-0 items-start justify-between gap-4">
-        <SectionHead as="h2" id={section.id} title={section.title} lede={section.text} size="md" />
+        <SectionHead as="h2" id={section.id} title={section.title} lede={section.text} size="md" layout="stack" />
         <button
           type="button"
           data-copy-anchor={section.id}
@@ -49,7 +53,7 @@ const imports = importParts(page);
 }
 
 <section class="flex min-w-0 flex-col gap-6">
-  <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" />
+  <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" layout="stack" />
   {
     page.recipes.length > 0 ? (
       <DataTable
@@ -70,7 +74,7 @@ const imports = importParts(page);
 {
   page.replaces.length > 0 && (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="replaces" title={componentCopy.replaces} size="md" />
+      <SectionHead as="h2" id="replaces" title={componentCopy.replaces} size="md" layout="stack" />
       <div class="flex flex-wrap gap-2">
         {page.replaces.map((name) => (
           <Tag>{name}</Tag>
@@ -83,7 +87,7 @@ const imports = importParts(page);
 {
   tables.length > 0 ? (
     <section class="flex min-w-0 flex-col gap-8">
-      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
+      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" layout="stack" />
       {tables.map(({ type, rows }) => {
         const hasDefaults = rows.some((row) => row.default !== undefined && row.default !== "");
         const columns = hasDefaults
@@ -97,7 +101,7 @@ const imports = importParts(page);
         });
         return (
         <div class="flex min-w-0 flex-col gap-4">
-          <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" />
+          <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" layout="stack" />
           <DataTable
             class="hidden sm:block [&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
             accent={0}
@@ -140,7 +144,7 @@ const imports = importParts(page);
     </section>
   ) : (
     <section class="flex min-w-0 flex-col gap-8">
-      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
+      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" layout="stack" />
       <Bullets items={[componentCopy.noProps]} />
     </section>
   )
@@ -149,7 +153,7 @@ const imports = importParts(page);
 {
   slots.length > 0 && (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="slots" title={componentCopy.slots} size="md" />
+      <SectionHead as="h2" id="slots" title={componentCopy.slots} size="md" layout="stack" />
       <DataTable
         class="[&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
         accent={0}
@@ -161,14 +165,14 @@ const imports = importParts(page);
 }
 
 <section class="flex min-w-0 flex-col gap-6">
-  <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" />
+  <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" layout="stack" />
   <Bullets items={page.invariants.length > 0 ? [...page.invariants] : [componentCopy.noInvariants]} />
 </section>
 
 {
   page.doNot.length > 0 && (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="do-not" title={componentCopy.doNot} size="md" />
+      <SectionHead as="h2" id="do-not" title={componentCopy.doNot} size="md" layout="stack" />
       <Bullets items={[...page.doNot]} />
     </section>
   )

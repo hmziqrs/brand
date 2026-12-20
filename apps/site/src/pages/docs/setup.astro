@@ -12,8 +12,8 @@ if (!page) throw new Error("The setup guide is missing from DOCS_GROUPS.");
 <DocsLayout page={page}>
   {
     SETUP_STEPS.map((step) => (
-      <section class="flex min-w-0 flex-col gap-6 first:pt-16">
-        <SectionHead as="h2" id={kebab(step.piece)} title={step.piece} lede={step.text} size="md" class="lg:items-start" />
+      <section class="flex min-w-0 flex-col gap-6">
+        <SectionHead as="h2" id={kebab(step.piece)} title={step.piece} lede={step.text} size="md" layout="stack" />
         <Prose>
           <p>{step.where}</p>
         </Prose>

@@ -42,6 +42,6 @@
 			</nav>
 		{/if}
 		<h1 data-pagefind-meta="title" class="text-headline font-medium text-balance [overflow-wrap:anywhere]">{title}</h1>
-		{#if lede}<p class={cn("mt-4 max-w-[34rem] text-muted-foreground", type.lede)}>{lede}</p>{/if}
+		{#if lede}<p data-slot="docs-title-lede" class={cn("mt-4 max-w-[34rem] text-muted-foreground", type.lede)}>{lede}</p>{/if}
 	</div>
 </div>

@@ -29,9 +29,9 @@ const neighbors = docsNeighbors(page.slug);
         <DocsSidebar menu={sidebarMenu()} currentSlug={page.slug} hrefForSlug={hrefForSlug} />
       </Fragment>
       <Fragment slot="leading">
-        <DocsTitle title={page.title} lede={page.visual} />
+        <DocsTitle title={page.title} />
       </Fragment>
-      <div class="flex min-w-0 flex-col gap-16">
+      <div class="mt-8 flex min-w-0 flex-col gap-16">
         <slot />
       </div>
       <DocsPager prev={neighbors.prev} next={neighbors.next} class="mt-16" />

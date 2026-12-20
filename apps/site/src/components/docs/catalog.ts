@@ -1,5 +1,6 @@
-import { DOCS_GROUPS, docsPages, importSegments, type DocsPage, type PropsTable } from "@hmziqrs/brand-roster/docs";
+import { DOCS_GROUPS, docsPages, type DocsPage, type PropsTable } from "@hmziqrs/brand-roster/docs";
 import registry from "@hmziqrs/brand-roster/registry.json";
+import type { CodeFile } from "@hmziqrs/brand-core/code-tokenize";
 import type { DocsMenuGroup } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsSearchItem } from "@hmziqrs/brand-core/props";
 import propsJson from "../../data/props.json";
@@ -63,6 +64,7 @@ export const componentCopy = {
   requirement: "Requirement",
   copyLink: "Copy link",
   copiedLink: "Copied",
+  importLabel: "Import",
   slots: "Slots",
   slot: "Slot",
   piece: "Component",
@@ -166,9 +168,22 @@ export function hrefForSlug(slug: string): string {
   return docsPages().find((page) => page.slug === slug)?.href ?? "/docs/";
 }
 
-export function importParts(page: DocsPage): { code: boolean; text: string }[] {
+const IMPORT_ENTRY_PATTERN = /^(svelte|astro)\s+`([^`]+)`$/i;
+
+export function importFiles(page: DocsPage): CodeFile[] {
   const line = registry.pages.find((entry) => entry.href === page.href)?.importLine;
-  return line ? importSegments(line) : [];
+  if (!line || !line.startsWith("Import:")) return [];
+  return line
+    .slice("Import:".length)
+    .split("·")
+    .flatMap((part) => {
+      const match = IMPORT_ENTRY_PATTERN.exec(part.trim());
+      if (!match) return [];
+      const [, framework, code] = match;
+      if (!framework || !code) return [];
+      const label = framework.toLowerCase() === "svelte" ? previewCopy.svelte : previewCopy.astro;
+      return [{ label, code, lang: "typescript" as const }];
+    });
 }
 
 function parseCliProp(raw: string): PropsTable[string][number] | undefined {

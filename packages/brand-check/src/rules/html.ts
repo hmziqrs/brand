@@ -171,6 +171,15 @@ function footerForm(file: string, source: string, root: Node): Finding[] {
 }
 
 const utilityPageSlots = new Set(["site-page", "legal-document"]);
+const docsTitleSlots = new Set(["docs-title"]);
+
+function duplicateLedeSlot(node: Node): string | null {
+  const slot = node.attribs?.["data-slot"];
+  if (slot === "page-intro-lede" && insideSlot(node.parent, utilityPageSlots)) return "page-intro-lede";
+  if (slot === "docs-title-lede") return "docs-title-lede";
+  if (node.name === "p" && insideSlot(node.parent, docsTitleSlots)) return "docs-title";
+  return null;
+}
 
 function duplicateLede(file: string, source: string, root: Node): Finding[] {
   const meta = find(root, (n) => n.name === "meta" && (n.attribs?.name ?? "").toLowerCase() === "description");
@@ -180,16 +189,17 @@ function duplicateLede(file: string, source: string, root: Node): Finding[] {
   const visit = (node: Node) => {
     for (const child of node.children ?? []) {
       if (child.type !== "tag") continue;
-      if (child.attribs?.["data-slot"] === "page-intro-lede" && insideSlot(child.parent, utilityPageSlots)) {
+      const slot = duplicateLedeSlot(child);
+      if (slot) {
         const text = textOf(child).replace(/\s+/g, " ").trim();
         if (text === description) {
           found.push({
             rule: "duplicate-lede",
             file,
             line: lineAt(source, child.startIndex ?? 0),
-            message: "page lede duplicates meta description; keep utility page descriptions in <head> only",
+            message: "page lede duplicates meta description; keep page descriptions in <head> only",
             snippet: text.length > 140 ? `${text.slice(0, 137)}...` : text,
-            slot: "page-intro-lede",
+            slot,
           });
         }
       }

@@ -413,7 +413,7 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
   },
   {
     name: "duplicate-lede",
-    stops: "A page-intro-lede that duplicates the page meta description.",
+    stops: "A page-intro-lede or docs-title-lede that duplicates the page meta description.",
     where: "hmziq-brand check (default, HTML).",
   },
   {

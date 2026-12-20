@@ -289,6 +289,29 @@ describe("checkHtml", () => {
     expect(found).toHaveLength(1);
     expect(found[0]).toMatchObject({ rule: "duplicate-lede", slot: "page-intro-lede" });
   });
+
+  test("duplicate-lede reports docs-title lede matching meta description", async () => {
+    write(
+      "html/dup-docs-lede/index.html",
+      '<!doctype html><html><head><meta name="description" content="Empty block with actions." /></head><body><main><div data-slot="docs-title"><h1>Empty state</h1><p data-slot="docs-title-lede">Empty block with actions.</p></div></main></body></html>',
+    );
+    write(
+      "html/dup-docs-lede-legacy/index.html",
+      '<!doctype html><html><head><meta name="description" content="Empty block with actions." /></head><body><main><div data-slot="docs-title"><h1>Empty state</h1><p>Empty block with actions.</p></div></main></body></html>',
+    );
+    write(
+      "html/dup-docs-lede-distinct/index.html",
+      '<!doctype html><html><head><meta name="description" content="Empty block with actions." /></head><body><main><div data-slot="docs-title"><h1>Empty state</h1><p data-slot="docs-title-lede">Shown when a list has no items.</p></div></main></body></html>',
+    );
+    const modern = await checkHtml(join(dir, "html/dup-docs-lede"), { rules: ["duplicate-lede"] });
+    expect(modern).toHaveLength(1);
+    expect(modern[0]).toMatchObject({ rule: "duplicate-lede", slot: "docs-title-lede" });
+    const legacy = await checkHtml(join(dir, "html/dup-docs-lede-legacy"), { rules: ["duplicate-lede"] });
+    expect(legacy).toHaveLength(1);
+    expect(legacy[0]).toMatchObject({ rule: "duplicate-lede", slot: "docs-title" });
+    const distinct = await checkHtml(join(dir, "html/dup-docs-lede-distinct"), { rules: ["duplicate-lede"] });
+    expect(distinct).toHaveLength(0);
+  });
 });
 
 describe("cli", () => {

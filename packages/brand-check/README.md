@@ -193,7 +193,7 @@ bunx hmziq-brand families --compact              # each family, its primitive an
 | `locale-links`   | source       | Internal links missing locale helpers (opt-in)                       |
 | `above-h1`       | source, HTML | Text above a page's h1, outside header, nav and aside                |
 | `footer-form`    | HTML         | A `<form>` inside `SiteFooter`                                       |
-| `duplicate-lede` | HTML         | Utility page repeating `<meta name="description">` in its lede       |
+| `duplicate-lede` | HTML         | Page repeating `<meta name="description">` in its lede               |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,
