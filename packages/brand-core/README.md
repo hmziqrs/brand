@@ -135,7 +135,7 @@ config (`signedPath(url, site)` gives the path in the corner). `ctx` takes
 ## Built, not source
 
 The export map points at `dist/`, built by `bun run --filter @hmziqrs/brand-core
-build` (tsup): the published package has to load in plain Node. A site's
+build` (tsdown): the published package has to load in plain Node. A site's
 `astro.config.ts` imports the Markdown plugins there, and Node refuses to
 strip types from anything under `node_modules`. `bun install` builds it
 (`prepare`). In a workspace, rebuild with `bun run --filter @hmziqrs/brand-core

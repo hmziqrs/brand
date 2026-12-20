@@ -9,7 +9,7 @@ const coreInputs = [
   "package.json",
   "tsconfig.json",
   "../../tsconfig.base.json",
-  "tsup.config.ts",
+  "tsdown.config.ts",
   "scripts/sync-assets.ts",
   "../../assets/fonts",
   "../../assets/social/source",

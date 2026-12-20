@@ -52,7 +52,7 @@
     "./src/blocks/site/pricing-mode.ts"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsdown",
     "prepack": "bun run build",
     "typecheck": "bun check --no-script -p integration/tsconfig.json && astro check --minimumFailingSeverity hint",
     "test": "bun test test"
@@ -79,7 +79,7 @@
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",
     "tailwindcss": "^4.3.0",
-    "tsup": "8.5.1",
+    "tsdown": "0.23.11",
     "typescript": "~6.0.3"
   },
   "peerDependencies": {

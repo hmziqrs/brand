@@ -54,7 +54,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsup",
+    "build": "rm -rf dist && tsdown",
     "prepack": "bun run build",
     "test": "bun test",
     "test:dist": "bun run build && node dist/bin/hmziq-brand.js --help",
@@ -67,7 +67,7 @@
   "devDependencies": {
     "@hmziqrs/brand-core": "workspace:*",
     "@types/picomatch": "^4.0.0",
-    "tsup": "8.5.1"
+    "tsdown": "0.23.11"
   },
   "peerDependencies": {
     "@hmziqrs/brand-core": "workspace:^",

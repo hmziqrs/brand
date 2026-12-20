@@ -588,7 +588,7 @@
     "typecheck": "bun check --no-script -p tsconfig.json",
     "tokens": "bun scripts/generate-tokens.ts",
     "prepack": "bun ../../scripts/ensure-built.ts --force",
-    "build": "bun scripts/sync-assets.ts && tsup",
+    "build": "bun scripts/sync-assets.ts && tsdown",
     "prepare": "bun ../../scripts/ensure-built.ts"
   },
   "dependencies": {
@@ -642,7 +642,7 @@
     "@webgpu/types": "^0.1.74",
     "happy-dom": "^21.0.4",
     "rehype-stringify": "^10.0.1",
-    "tsup": "8.5.1",
+    "tsdown": "0.23.11",
     "uqr": "^0.1.3"
   }
 }

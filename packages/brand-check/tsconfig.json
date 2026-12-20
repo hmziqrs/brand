@@ -5,5 +5,5 @@
     "resolveJsonModule": true,
     "types": ["bun"]
   },
-  "include": ["index.ts", "bin/*.ts", "src/**/*.ts", "test/**/*.ts", "tsup.config.ts", "oxlint.d.ts", "oxlint/*.d.ts"]
+  "include": ["index.ts", "bin/*.ts", "src/**/*.ts", "test/**/*.ts", "tsdown.config.ts", "oxlint.d.ts", "oxlint/*.d.ts"]
 }
