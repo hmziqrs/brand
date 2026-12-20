@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import {
   buildRegistries,
   isCoreOnNpm,
+  packCheck,
   packCore,
   packTextures,
   serveRegistries,
@@ -16,7 +17,7 @@ import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
-  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--no-install] [--keep-failed]';
+  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--check <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
   name: string;
@@ -50,6 +51,7 @@ const { values: flags, positionals } = (() => {
         registry: { type: "string" },
         core: { type: "string" },
         textures: { type: "string" },
+        check: { type: "string" },
         "no-install": { type: "boolean", default: false },
         "keep-failed": { type: "boolean", default: false },
       },
@@ -106,6 +108,7 @@ if (redirectsFile) {
 const install = !flags["no-install"];
 const coreVersion = readJson<PkgJson>(join(root, "packages/brand-core/package.json")).version;
 const texturesVersion = readJson<PkgJson>(join(root, "packages/brand-textures/package.json")).version;
+const checkVersion = readJson<PkgJson>(join(root, "packages/brand-check/package.json")).version;
 const boilerplate = join(root, "boilerplates", `${kind}-app`);
 const assetsFolder = join(dest, kind === "astro" ? "public" : "static");
 const copyIntegration = join(root, "packages/brand-astro/integration/copy.ts");
@@ -116,11 +119,13 @@ if (install && !flags.local) await checkSources();
 let server: RegistryServer | undefined;
 let packed: PackedCore | undefined;
 let packedTextures: PackedCore | undefined;
+let packedCheck: PackedCore | undefined;
 let finished = false;
 const created = !existsSync(dest);
 try {
   let coreSpec = flags.core ?? `^${coreVersion}`;
   let texturesSpec = flags.textures ?? `^${texturesVersion}`;
+  let checkSpec = flags.check ?? `^${checkVersion}`;
   let registry = (flags.registry ?? REGISTRY_BASE).replace(/\/+$/, "");
   const serverArgs: string[] = [];
 
@@ -133,6 +138,10 @@ try {
     if (!flags.textures) {
       packedTextures = packTextures();
       texturesSpec = packedTextures.spec;
+    }
+    if (!flags.check) {
+      packedCheck = packCheck();
+      checkSpec = packedCheck.spec;
     }
     buildRegistries();
     serverArgs.push("--without-core");
@@ -162,12 +171,14 @@ try {
   delete pkg.description;
   const core = vendorCore(coreSpec);
   const textures = vendorCore(texturesSpec);
+  const check = vendorCore(checkSpec);
   for (const section of [pkg.dependencies, pkg.devDependencies]) {
     if (section?.["@hmziqrs/brand-core"]) section["@hmziqrs/brand-core"] = core;
     if (section?.["@hmziqrs/brand-textures"]) section["@hmziqrs/brand-textures"] = textures;
   }
   console.log(`   @hmziqrs/brand-core: ${core}`);
   console.log(`   @hmziqrs/brand-textures: ${textures}`);
+  console.log(`   @hmziqrs/brand-check: ${check}`);
   pkg.trustedDependencies = ["esbuild", "sharp"];
   const { packageManager } = readJson<PkgJson>(join(root, "package.json"));
   if (packageManager) pkg.packageManager = packageManager;
@@ -184,7 +195,7 @@ try {
   log(kind === "astro" ? "Wiring #brand at the kit folder" : "Wiring $brand at the kit folder");
   wireKit();
   ensureStatic(pkgPath);
-  addProjectTooling(pkgPath);
+  addProjectTooling(pkgPath, check);
   writeCloudflareConfig(dest, { name: worker, domain });
   writeHeaders(dest, kind);
   writeRedirects(dest, redirectsFile);
@@ -224,6 +235,7 @@ try {
   server?.kill();
   packed?.cleanup();
   packedTextures?.cleanup();
+  packedCheck?.cleanup();
   if (!finished && created && existsSync(dest)) {
     if (flags["keep-failed"]) console.error(`Kept ${dest} for inspection.`);
     else {
@@ -529,12 +541,12 @@ function validateRedirectRules(content: string, label: string): void {
   if (rules > 2100) fail(`${label}: ${rules} redirect rules exceeds the 2100 rule limit.`);
 }
 
-function addProjectTooling(pkgPath: string): void {
+function addProjectTooling(pkgPath: string, brandCheckSpec: string): void {
   const pkg = readJson<PkgJson>(pkgPath);
   const brandCheckPkg = readJson<PkgJson & { peerDependencies?: Record<string, string> }>(
     join(root, "packages/brand-check/package.json"),
   );
-  pkg.devDependencies = { ...pkg.devDependencies, cf: "1.0.0", "@hmziqrs/brand-check": `^${brandCheckPkg.version}` };
+  pkg.devDependencies = { ...pkg.devDependencies, cf: "1.0.0", "@hmziqrs/brand-check": brandCheckSpec };
   for (const tool of ["oxlint", "oxfmt", "oxlint-tsgolint"]) {
     const version = brandCheckPkg.peerDependencies?.[tool];
     if (version) pkg.devDependencies[tool] = version;

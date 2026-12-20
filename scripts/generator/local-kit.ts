@@ -44,6 +44,10 @@ export function packTextures(): PackedCore {
   return packPackage("brand-textures");
 }
 
+export function packCheck(): PackedCore {
+  return packPackage("brand-check");
+}
+
 export function buildRegistries(): void {
   execFileSync("bun", [join(root, "scripts/generator/build-registries.ts")], { cwd: root, stdio: "pipe" });
 }

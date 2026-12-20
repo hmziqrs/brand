@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { packCore, packTextures, serveRegistries, type PackedCore } from "./local-kit.ts";
+import { packCheck, packCore, packTextures, serveRegistries, type PackedCore } from "./local-kit.ts";
 import { REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -30,8 +30,10 @@ run("bun", [join(root, "scripts/generator/build-registries.ts")], root);
 const forcedCore = parsed.values.core;
 const packed: PackedCore | undefined = forcedCore ? undefined : packCore();
 const packedTextures: PackedCore | undefined = forcedCore ? undefined : packTextures();
+const packedCheck: PackedCore | undefined = forcedCore ? undefined : packCheck();
 const coreSpec = forcedCore ?? packed?.spec ?? "";
 const texturesSpec = packedTextures?.spec;
+const checkSpec = packedCheck?.spec;
 const coreNote = forcedCore ? `forced to ${forcedCore}` : "this checkout, packed as publish would upload it";
 const serverArgs = forcedCore ? [] : ["--without-core"];
 console.log(`== @hmziqrs/brand-core: ${coreNote}`);
@@ -39,6 +41,7 @@ console.log(`== @hmziqrs/brand-core: ${coreNote}`);
 const server = await serveRegistries(serverArgs).catch((error) => {
   packed?.cleanup();
   packedTextures?.cleanup();
+  packedCheck?.cleanup();
   throw error;
 });
 const registry = server.url;
@@ -59,6 +62,7 @@ try {
       "--core",
       coreSpec,
       ...(texturesSpec ? ["--textures", texturesSpec] : []),
+      ...(checkSpec ? ["--check", checkSpec] : []),
       "--keep-failed",
       "--url",
       "https://fresh-copy.test",
@@ -90,6 +94,7 @@ try {
   server.kill();
   packed?.cleanup();
   packedTextures?.cleanup();
+  packedCheck?.cleanup();
 }
 
 function checkGeneratedCopy(copy: string, copyKind: string): void {
