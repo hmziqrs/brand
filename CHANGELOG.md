@@ -6,6 +6,14 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-20
+
+_Restore the left-hand contents rail on legal documents._
+
+### Fixed
+
+- `LegalDocument` (Astro and Svelte) moves its contents rail back from the `end` slot to the `start` slot of `ReadingShell`, matching `FaqPage` and the `PostArticle` default, and drops the duplicate `mobile-end` disclosure.
+
 ## [0.3.0] - 2026-12-20
 
 _Leaner kits, lazy syntax highlighting, built-in brand icons, and faster parallel checks._
