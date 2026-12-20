@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-svelte",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand kit for SvelteKit: the brand pieces and the site blocks, on shadcn-svelte.",
   "homepage": "https://brand.hmziq.rs",
@@ -162,7 +162,7 @@
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "^1.98.4",
     "@sveltejs/adapter-auto": "^8.0.0",
-    "@sveltejs/kit": "^3.1.0",
+    "@sveltejs/kit": "^3.5.3",
     "@sveltejs/package": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "@tailwindcss/vite": "^4.3.0",

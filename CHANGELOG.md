@@ -6,6 +6,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-20
+
+_Svelte 5.62 compatibility and Astro / SvelteKit upgrades._
+
+### Fixed
+
+- `@hmziqrs/brand-svelte` migrates deprecated `{@const}` tags to declaration tags with `$derived` and converts `use:` actions (`diagonal-hatch`, `carousel-content`) to `{@attach}`, clearing all Svelte 5.62 deprecation warnings under `svelte-check --fail-on-warnings`.
+- Workspaces updated to `svelte` `^5.62.0`, `@sveltejs/kit` `^3.5.3`, `astro` `^7.5.2`, and `@astrojs/check` `^0.9.12`.
+
 ## [0.3.1] - 2026-12-20
 
 _Restore the left-hand contents rail on legal documents._
