@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { page } from '$app/state';
 	import AuthFrame from '#lib/auth-frame.svelte';
 	import VerifyEmail from '$brand/blocks/app/auth/verify-email.svelte';
@@ -29,7 +30,7 @@
 	<form
 		method="POST"
 		action="?/verify"
-		use:enhance={({ formData }) => {
+		{@attach fromAction(enhance, () => ({ formData }) => {
 			const resend = formData.get('resend') !== null;
 			pending = true;
 			return async ({ result: kitResult }) => {
@@ -44,7 +45,7 @@
 					if (!resend) status = 'verified';
 				}
 			};
-		}}
+		})}
 	>
 		<VerifyEmail {email} {status} {result} {pending} resendAfter={RESEND_AFTER} continueHref="/app/overview" />
 	</form>

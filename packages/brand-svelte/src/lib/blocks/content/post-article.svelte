@@ -133,7 +133,7 @@
 					{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
 					{#if back}<PagerLink href={back.href} kind="prev" label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
 					{#if cta}
-						{@const panel = cta}
+						{const panel = $derived(cta)}
 						<CtaPanel title={panel.title} line={panel.line} class="mt-16">
 							{#snippet actions()}
 								{#if panel.href && panel.label}<Button href={panel.href} size="lg">{panel.label}</Button>{/if}

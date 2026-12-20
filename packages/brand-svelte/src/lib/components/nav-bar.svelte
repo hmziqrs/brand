@@ -127,7 +127,7 @@
 	<NavigationMenu.Root bind:ref={navRef} dir={navDirection.current} aria-label={label} class="hidden @5xl:flex" viewport={false}>
 		<NavigationMenu.List class={cn("gap-1", align === "end" && "justify-end")}>
 			{#each list as link, i (i)}
-				{@const items = link.children}
+				{const items = $derived(link.children)}
 				<NavigationMenu.Item>
 					{#if items.length}
 						<NavigationMenu.Trigger data-nav-aura class={linkClass}>{link.label}</NavigationMenu.Trigger>
@@ -181,7 +181,7 @@
 				<div class={cn("mx-auto w-full px-6", variant !== "floating" && container[size])}>
 					<nav aria-label={menuLabel} class="-mx-2 flex flex-col gap-6 py-6">
 						{#each links as link, i (i)}
-							{@const items = link.children}
+							{const items = $derived(link.children)}
 							{#if items.length}
 								<div class="flex flex-col gap-1">
 									<p class="px-2 text-xs font-medium text-muted-foreground">{link.label}</p>

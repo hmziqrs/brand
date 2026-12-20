@@ -41,7 +41,7 @@
         "astro": "^7.3.5",
         "bits-ui": "^2.18.0",
         "simple-icons": "16.32.0",
-        "svelte": "^5.57.1",
+        "svelte": "^5.62.0",
         "tailwindcss": "^4.3.0",
         "three": "^0.184.0",
       },
@@ -115,7 +115,7 @@
         "pagefind": "1.6.0",
         "shadcn-svelte": "^1.7.0",
         "simple-icons": "16.32.0",
-        "svelte": "^5.57.1",
+        "svelte": "^5.62.0",
         "svelte-check": "^4.7.5",
         "svelte-sonner": "^1.2.1",
         "tailwind-variants": "^3.3.1",
@@ -127,7 +127,7 @@
     },
     "packages/brand-astro": {
       "name": "@hmziqrs/brand-astro",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@astrojs/markdown-remark": "7.3.1",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
@@ -167,7 +167,7 @@
     },
     "packages/brand-check": {
       "name": "@hmziqrs/brand-check",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "bin": {
         "hmziq-brand": "./dist/bin/hmziq-brand.js",
       },
@@ -195,7 +195,7 @@
     },
     "packages/brand-core": {
       "name": "@hmziqrs/brand-core",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "rehype-sanitize": "^6.0.0",
         "remark-directive": "^4.0.0",
@@ -244,7 +244,7 @@
     },
     "packages/brand-svelte": {
       "name": "@hmziqrs/brand-svelte",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@fontsource/doto": "^5.3.0",
         "@hmziqrs/brand-core": "workspace:^",
@@ -275,7 +275,7 @@
         "happy-dom": "^21.0.4",
         "paneforge": "^1.0.2",
         "publint": "^0.3.21",
-        "svelte": "^5.57.1",
+        "svelte": "^5.62.0",
         "svelte-check": "^4.7.5",
         "tailwindcss": "^4.3.0",
         "typescript": "~6.0.3",
@@ -309,7 +309,7 @@
     },
     "packages/brand-textures": {
       "name": "@hmziqrs/brand-textures",
-      "version": "0.3.0",
+      "version": "0.3.1",
     },
   },
   "trustedDependencies": [
@@ -1163,7 +1163,7 @@
 
     "esprima": ["esprima@4.0.1", "", { "bin": { "esparse": "./bin/esparse.js", "esvalidate": "./bin/esvalidate.js" } }, "sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A=="],
 
-    "esrap": ["esrap@2.4.0", "", { "dependencies": { "@jridgewell/sourcemap-codec": "1.6.0" }, "peerDependencies": { "@typescript-eslint/types": "^8.2.0" }, "optionalPeers": ["@typescript-eslint/types"] }, "sha512-CQPcneEHw/czj32uwQC52nYnax8H4SXt25FCM+LIwGZ49cMIxpOj3bP8wmzcI+Z0HIy5KkClaPhRLfCySzwHPA=="],
+    "esrap": ["esrap@2.4.2", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.4.15" }, "peerDependencies": { "@typescript-eslint/types": "^8.2.0" }, "optionalPeers": ["@typescript-eslint/types"] }, "sha512-WpVZsWnSheHBy+fGrO/0duwnbe6ODZH1QyBbjupreSCJGojaBWRncrq+HVeIJ8eHQjEwSJg9hC4yPJyNVOrpqg=="],
 
     "estree-util-attach-comments": ["estree-util-attach-comments@3.0.0", "", { "dependencies": { "@types/estree": "1.0.9" } }, "sha512-cKUwm/HUcTDsYh/9FgnuFqpfquUbwIqwKM26BVCGDPVgvaCl/nDCCjUfiLlx6lsEZ3Z4RFxNbOQ60pkaEwFxGw=="],
 
@@ -1705,7 +1705,7 @@
 
     "supports-color": ["supports-color@10.2.2", "", {}, "sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g=="],
 
-    "svelte": ["svelte@5.57.1", "", { "dependencies": { "@jridgewell/remapping": "2.3.5", "@jridgewell/sourcemap-codec": "1.6.0", "@sveltejs/acorn-typescript": "1.0.13", "@types/estree": "1.0.9", "acorn": "8.18.0", "aria-query": "5.3.1", "axobject-query": "4.1.0", "clsx": "2.1.1", "devalue": "5.9.4", "esm-env": "1.2.2", "esrap": "2.4.0", "is-reference": "3.0.3", "locate-character": "3.0.0", "magic-string": "0.30.21", "zimmerframe": "1.1.5" } }, "sha512-Uqj49lWKB+iSSnneuwiYYJ7MZgkB+eXr0LXBhv4uDuAkXqnWmq65Sxflfvp0Lc6MdKjMUxGaeOKWJqz5SNiVIA=="],
+    "svelte": ["svelte@5.62.0", "", { "dependencies": { "@jridgewell/remapping": "^2.3.5", "@jridgewell/sourcemap-codec": "^1.6.0", "@sveltejs/acorn-typescript": "^1.0.13", "@types/estree": "^1.0.9", "acorn": "^8.18.0", "aria-query": "5.3.1", "axobject-query": "^4.1.0", "devalue": "^6.0.4", "esm-env": "^1.2.1", "esrap": "^2.4.2", "is-reference": "^3.0.3", "locate-character": "^3.0.0", "magic-string": "^0.30.11", "zimmerframe": "^1.1.2" } }, "sha512-L1nb+G4M1A5+1K6SPoCyTlW7wXLnt8TtwZQ9s2bUFetWw1ydMzMFpjeQNuGPetUfkV54c4z9IBw1Yf/2ZrvIzA=="],
 
     "svelte-app": ["svelte-app@workspace:boilerplates/svelte-app"],
 
@@ -2070,6 +2070,8 @@
     "strip-ansi/ansi-regex": ["ansi-regex@6.3.0", "", {}, "sha512-WpDfL7NO6j7tH88IDBNVdUJxDh9nmCteAVW9dsep846XdwF4naCBK+/tGLX3KJgcpgMRXCFlTM2hKGoK9FsdrQ=="],
 
     "svelte/aria-query": ["aria-query@5.3.1", "", {}, "sha512-Z/ZeOgVl7bcSYZ/u/rh0fOpvEpq//LZmdbkXyc7syVzjPAhfOa9ebsdTSjEBDU4vs5nC98Kfduj1uFo0qyET3g=="],
+
+    "svelte/devalue": ["devalue@6.0.4", "", {}, "sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA=="],
 
     "svelte-app/zod": ["zod@4.6.5", "", {}, "sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q=="],
 

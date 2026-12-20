@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { page } from '$app/state';
 	import ConfirmAction from '$brand/blocks/app/actions/confirm-action.svelte';
 	import FormActions from '$brand/blocks/app/settings/form-actions.svelte';
@@ -93,7 +94,7 @@
 			method="POST"
 			action="?/save"
 			aria-busy={form.pending || undefined}
-			use:enhance={() => {
+			{@attach fromAction(enhance, () => () => {
 			form.markSubmitted();
 			if (!form.valid()) {
 				form.focusFirstInvalid();
@@ -113,7 +114,7 @@
 					}
 				}
 			};
-		}}
+		})}
 	>
 		<SettingsSection
 			title="Workspace"

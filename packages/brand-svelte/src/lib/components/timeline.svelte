@@ -66,7 +66,7 @@
 		<span aria-hidden="true" class="absolute start-[calc(0.40625rem-0.5px)] w-px bg-primary" style:top="{line.top}px" style:height="{line.fill}px"></span>
 	{/if}
 	{#each items as entry, i (i)}
-		{@const on = current?.(entry, i) ?? false}
+		{const on = $derived(current?.(entry, i) ?? false)}
 		<li class={cn("relative", variant === "rail" && "pb-16 ps-8 last:pb-0 md:pb-24 md:ps-12", variant === "stack" && "pb-12 ps-8 last:pb-0 before:absolute before:top-[0.42rem] before:start-0 before:z-10 before:size-3.25 before:rounded-full before:border-[1.75px] before:border-primary before:bg-background", variant === "stack" && i < items.length - 1 && "after:absolute after:top-[1.45rem] after:bottom-1 after:start-[calc(0.4rem-0.5px)] after:w-px after:bg-border", variant === "axis" && "min-w-0 pt-8")}>
 			{#if variant === "axis"}<span aria-hidden="true" class="absolute top-[7px] -end-8 start-0 h-px bg-border"></span>{/if}
 			{#if variant !== "stack"}

@@ -40,7 +40,7 @@
 	{...restProps}
 >
 {#snippet child({ props, day })}
-	{@const named = dayLabel(String(props["aria-label"] ?? ""), props["data-today"] !== undefined, props["data-selected"] !== undefined)}
+	{const named = $derived(dayLabel(String(props["aria-label"] ?? ""), props["data-today"] !== undefined, props["data-selected"] !== undefined))}
 	<div {...props} aria-label={named}>{day}</div>
 {/snippet}
 </CalendarPrimitive.Day>

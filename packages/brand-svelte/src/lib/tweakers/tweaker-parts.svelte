@@ -50,6 +50,17 @@
 		return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 	}
 
+	function snapStep(value: number, min: number, step: number) {
+		const decimals = (String(step).split(".")[1] ?? "").length;
+		return Number((min + Math.ceil((value - min) / step - 0.5) * step).toFixed(decimals));
+	}
+
+	function colorMeta(value: string, options: readonly string[]) {
+		const custom = !options.includes(value);
+		const start = custom && /^#[0-9a-f]{6}$/i.test(value) ? value : toHex(paint(value));
+		return { custom, start };
+	}
+
 	export { ColorSetting, Group, Setting, Toggle, TweakerPage };
 </script>
 
@@ -107,64 +118,65 @@
 {/snippet}
 
 {#snippet Setting({ label, value, min, max, step, format, onChange }: SettingProps)}
-	{@const id = nextId()}
-	{@const decimals = (String(step).split(".")[1] ?? "").length}
-	{@const shown = Number((min + Math.ceil((value - min) / step - 0.5) * step).toFixed(decimals))}
-	<div class="flex flex-col gap-3">
-		<div class="flex items-baseline justify-between gap-4 text-sm">
-			<span id={id} class="text-muted-foreground">{label}</span>
-			<span class="tabular-nums">{format(value)}</span>
+	{#each [nextId()] as id (id)}
+		<div class="flex flex-col gap-3">
+			<div class="flex items-baseline justify-between gap-4 text-sm">
+				<span id={id} class="text-muted-foreground">{label}</span>
+				<span class="tabular-nums">{format(value)}</span>
+			</div>
+			<Slider type="single" aria-labelledby={id} {min} {max} {step} value={snapStep(value, min, step)} onValueChange={onChange} />
 		</div>
-		<Slider type="single" aria-labelledby={id} {min} {max} {step} value={shown} onValueChange={onChange} />
-	</div>
+	{/each}
 {/snippet}
 
 {#snippet ColorSetting({ label, value, options, onChange }: ColorSettingProps)}
-	{@const id = nextId()}
-	{@const custom = !options.includes(value)}
-	{@const start = custom && /^#[0-9a-f]{6}$/i.test(value) ? value : toHex(paint(value))}
-	<div class="flex flex-col gap-3">
-		<div class="flex items-baseline justify-between gap-4 text-sm">
-			<span id={id} class="text-muted-foreground">{label}</span>
-			<span class="font-mono text-sm">{value}</span>
-		</div>
-		<div role="group" aria-labelledby={id} class="flex flex-wrap gap-2">
-			{#each options as o (o)}
-				<button
-					type="button"
-					aria-pressed={o === value}
-					aria-label={o === "current" ? "current (the text color around it)" : o}
-					title={o === "current" ? "current (the text color around it)" : o}
-					onclick={() => onChange(o)}
-					style:background={o === "none" ? undefined : paint(o)}
-					class="grid size-6 place-items-center rounded-control border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-2 aria-pressed:ring-foreground"
-				>
-					{#if o === "none"}<Ban class="lucide size-4 text-muted-foreground" />{/if}
-				</button>
-			{/each}
-			<label
-				title="Any color"
-				style:background={custom ? value : undefined}
-				class={cn(
-					"relative grid size-6 cursor-pointer place-items-center rounded-control border ring-offset-2 ring-offset-background has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-					custom && "ring-2 ring-foreground",
-				)}
-			>
-				{#if !custom}<Pipette class="lucide size-4 text-muted-foreground" />{/if}
-				{#if start}
-					<input type="color" aria-label={`${label}: any color`} value={start} onchange={(e) => onChange(e.currentTarget.value)} class="sr-only" />
-				{/if}
-			</label>
-		</div>
-	</div>
+	{#each [nextId()] as id (id)}
+		{#each [colorMeta(value, options)] as meta (id)}
+			<div class="flex flex-col gap-3">
+				<div class="flex items-baseline justify-between gap-4 text-sm">
+					<span id={id} class="text-muted-foreground">{label}</span>
+					<span class="font-mono text-sm">{value}</span>
+				</div>
+				<div role="group" aria-labelledby={id} class="flex flex-wrap gap-2">
+					{#each options as o (o)}
+						<button
+							type="button"
+							aria-pressed={o === value}
+							aria-label={o === "current" ? "current (the text color around it)" : o}
+							title={o === "current" ? "current (the text color around it)" : o}
+							onclick={() => onChange(o)}
+							style:background={o === "none" ? undefined : paint(o)}
+							class="grid size-6 place-items-center rounded-control border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-2 aria-pressed:ring-foreground"
+						>
+							{#if o === "none"}<Ban class="lucide size-4 text-muted-foreground" />{/if}
+						</button>
+					{/each}
+					<label
+						title="Any color"
+						style:background={meta.custom ? value : undefined}
+						class={cn(
+							"relative grid size-6 cursor-pointer place-items-center rounded-control border ring-offset-2 ring-offset-background has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+							meta.custom && "ring-2 ring-foreground",
+						)}
+					>
+						{#if !meta.custom}<Pipette class="lucide size-4 text-muted-foreground" />{/if}
+						{#if meta.start}
+							<input type="color" aria-label={`${label}: any color`} value={meta.start} onchange={(e) => onChange(e.currentTarget.value)} class="sr-only" />
+						{/if}
+					</label>
+				</div>
+			</div>
+		{/each}
+	{/each}
 {/snippet}
 
 {#snippet Toggle({ label, checked, onChange }: ToggleProps)}
-	{@const id = nextId()}
-	<div class="flex items-center justify-between gap-4 text-sm">
-		<label for={id} class="text-muted-foreground">{label}</label>
-		<Switch {id} {checked} onCheckedChange={onChange} />
-	</div>
+	{#each [nextId()] as id (id)}
+		<div class="flex items-center justify-between gap-4 text-sm">
+			<label for={id} class="text-muted-foreground">{label}</label>
+			<Switch {id} {checked} onCheckedChange={onChange} />
+		</div>
+	{/each}
 {/snippet}
 
 {#snippet Group({ title, note, children }: GroupProps)}

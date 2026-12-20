@@ -90,14 +90,14 @@
 
 		{#if data.groups}
 			{#each data.groups as group, gi (group.id ?? gi)}
-				{@const headingId = group.heading ? `about-group-${group.id ?? gi}` : undefined}
+				{const headingId = $derived(group.heading ? `about-group-${group.id ?? gi}` : undefined)}
 				<section aria-labelledby={headingId} class={group.cols === 3 ? c.sectionWide : c.section}>
 					{#if group.heading}
 						<h2 id={headingId} class={cn(recipes.type.section, "text-foreground")}>{group.heading}</h2>
 					{/if}
 					<ul class={group.cols === 3 ? c.grid3 : c.grid2}>
 						{#each group.items as item, ii (item.id ?? ii)}
-							{@const CardIcon = item.icon ? ICONS[item.icon] : undefined}
+							{const CardIcon = $derived(item.icon ? ICONS[item.icon] : undefined)}
 							<li class="flex">
 								<OutlineCard class={c.card}>
 									{#if CardIcon}
@@ -170,7 +170,7 @@
 		{/if}
 
 		{#if data.cta}
-			{@const cta = data.cta}
+			{const cta = $derived(data.cta)}
 			<CtaPanel title={cta.title} line={cta.line}>
 				{#snippet actions()}
 					{#if cta.href && cta.label}<Button href={cta.href} size="lg">{cta.label}</Button>{/if}

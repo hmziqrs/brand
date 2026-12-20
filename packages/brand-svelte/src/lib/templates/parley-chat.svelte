@@ -102,7 +102,7 @@
 
 	<div bind:this={scroller} class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4" role="log" aria-label="Chat" aria-live="polite">
 		{#each lines as l, i (i)}
-			{@const customer = l.from === "customer"}
+			{const customer = $derived(l.from === "customer")}
 			<Bubble align={customer ? "end" : "start"} variant={customer ? "default" : "outline"} class="max-w-[88%]">
 				{#if !customer}<span class="px-1 text-xs text-muted-foreground">Tidewater assistant</span>{/if}
 				<BubbleContent class={cn(!customer && "border-border")}>{l.text}</BubbleContent>

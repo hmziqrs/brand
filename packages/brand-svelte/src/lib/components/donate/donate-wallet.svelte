@@ -177,7 +177,7 @@
 </script>
 
 {#snippet explorerLink(hash: string)}
-	{@const url = txUrl(route.chain, hash)}
+	{const url = $derived(txUrl(route.chain, hash))}
 	{#if url}
 		<Button href={url} target="_blank" rel="noreferrer" variant="outline" size="sm">{t.viewOn(new URL(url).host)}<ArrowUpRight class="lucide" /></Button>
 	{/if}
@@ -210,9 +210,9 @@
 			</div>
 		{/if}
 		{#if status.kind === "busy"}
-			{@const step = status.step}
-			{@const hash = status.hash}
-			{@const at = steps.findIndex((s) => s.id === step)}
+			{const step = $derived(status.step)}
+			{const hash = $derived(status.hash)}
+			{const at = $derived(steps.findIndex((s) => s.id === step))}
 			<div class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10" aria-live="polite">
 				<ol class="flex flex-col gap-2">
 					{#each steps as s, i (s.id)}
@@ -252,8 +252,8 @@
 				<p class="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground">
 					<span class="truncate">{t.from(shortAddress(holder.account))}</span>
 					{#if holder.balance !== undefined}
-						{@const balance = holder.balance}
-						{@const held = t.available(fmt(fromUnits(balance, route.decimals)), coin.ticker)}
+						{const balance = $derived(holder.balance)}
+						{const held = $derived(t.available(fmt(fromUnits(balance, route.decimals)), coin.ticker))}
 						<span aria-hidden="true">·</span>
 						{#if route.token}
 							<button type="button" class="shrink-0 underline-offset-3 transition-colors outline-none hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none" onclick={() => (amount = fromUnits(balance, route.decimals, route.decimals))} title={t.sendAll}>{held}</button>

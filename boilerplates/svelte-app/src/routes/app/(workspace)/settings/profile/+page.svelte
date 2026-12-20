@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { page } from '$app/state';
 	import Notice from '$brand/components/notice.svelte';
 	import FormActions from '$brand/blocks/app/settings/form-actions.svelte';
@@ -72,7 +73,7 @@
 			method="POST"
 			action="?/save"
 			aria-busy={form.pending || undefined}
-			use:enhance={({ cancel }) => {
+			{@attach fromAction(enhance, () => ({ cancel }) => {
 			form.markSubmitted();
 			if (!form.valid()) {
 				cancel();
@@ -99,7 +100,7 @@
 					form.pending = false;
 				}
 			};
-		}}
+		})}
 	>
 		<SettingsSection
 			title="Profile"

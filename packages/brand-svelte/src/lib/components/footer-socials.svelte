@@ -26,8 +26,8 @@
 {#if shown.length > 0}
 	<ul data-slot="footer-socials" aria-label={socialsLabel} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
 		{#each shown as s, i (`${s.platform}:${s.href}:${i}`)}
-			{@const label = s.label ?? socialLabel(s.platform)}
-			{@const named = socialIcon(s.platform).kind === "name"}
+			{const label = $derived(s.label ?? socialLabel(s.platform))}
+			{const named = $derived(socialIcon(s.platform).kind === "name")}
 			<li>
 				<a
 					href={s.href}

@@ -48,7 +48,7 @@
 		<nav aria-label={text.breadcrumb} class={back ? "hidden md:block" : undefined}>
 			<ol class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm sm:gap-3">
 				{#each breadcrumbs as crumb, at (at)}
-					{@const last = at === breadcrumbs.length - 1}
+					{const last = $derived(at === breadcrumbs.length - 1)}
 					<li data-slot="breadcrumb-item" class="inline-flex items-center gap-2">
 						{#if crumb.href && !last}
 							<a

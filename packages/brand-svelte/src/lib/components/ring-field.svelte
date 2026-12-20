@@ -21,7 +21,7 @@
 <div bind:this={host} data-slot="ring-field" aria-hidden="true" class={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} {...rest}>
 	<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full">
 		{#each ringFieldStars as s, i (i)}
-			{@const at = starAt(s, mx, my)}
+			{const at = $derived(starAt(s, mx, my))}
 			<circle data-star={i} cx={at.cx} cy={at.cy} r={s.r} class="fill-foreground/40" />
 		{/each}
 		{#each ringFieldSets as set, i (i)}

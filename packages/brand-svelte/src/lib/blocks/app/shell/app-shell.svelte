@@ -83,7 +83,7 @@
 				</button>
 				<nav aria-label={text.mainNav} class="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto md:flex">
 					{#each links as item, i (i)}
-						{@const active = isActive(item.href, currentPath, item.exact)}
+						{const active = $derived(isActive(item.href, currentPath, item.exact))}
 						<a
 							href={item.href}
 							aria-current={active ? "page" : undefined}
@@ -115,7 +115,7 @@
 			</Sheet.Header>
 			<nav aria-label={text.mainNav} class="flex flex-col gap-1 p-2">
 				{#each links as item, i (i)}
-					{@const active = isActive(item.href, currentPath, item.exact)}
+					{const active = $derived(isActive(item.href, currentPath, item.exact))}
 					<a
 						href={item.href}
 						aria-current={active ? "page" : undefined}

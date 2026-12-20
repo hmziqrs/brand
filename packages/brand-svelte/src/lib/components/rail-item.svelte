@@ -87,8 +87,8 @@
 {/snippet}
 
 {#snippet entryRow(entry: RailItemData, index: number, nested: boolean)}
-	{@const href = hrefOf(entry)}
-	{@const listed = !nested && hasList}
+	{const href = $derived(hrefOf(entry))}
+	{const listed = $derived(!nested && hasList)}
 	{#if href !== undefined}
 		{#if listed}
 			<div class="flex items-center gap-2">

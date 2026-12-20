@@ -19,8 +19,8 @@
 
 <div data-slot="provider-buttons" class={cn("flex flex-col gap-2", className)} {...rest}>
 	{#each providers as provider (provider.id)}
-		{@const picked = chosen === provider.id}
-		{@const others = chosen !== undefined && !picked}
+		{const picked = $derived(chosen === provider.id)}
+		{const others = $derived(chosen !== undefined && !picked)}
 		<Button
 			variant="outline"
 			href={provider.href}

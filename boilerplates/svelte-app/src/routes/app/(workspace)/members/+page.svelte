@@ -400,7 +400,7 @@
 			</TableStateRow>
 		{:else}
 			{#each rows as row (row.id)}
-				{@const member = row.original}
+				{const member = $derived(row.original)}
 				<Row data-state={row.getIsSelected() ? 'selected' : undefined}>
 					<Cell class="px-4">{@render memberCell(member)}</Cell>
 					<Cell class="px-4">{member.role}</Cell>

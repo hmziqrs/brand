@@ -57,7 +57,7 @@
 		<MessageScrollerViewport>
 			<MessageScrollerContent>
 				{#each messages as message (message.id)}
-					{@const isUser = message.role === "user"}
+					{const isUser = $derived(message.role === "user")}
 					<MessageScrollerItem messageId={message.id} scrollAnchor={isUser}>
 						<Message align={isUser ? "end" : "start"}>
 							<MessageContent>

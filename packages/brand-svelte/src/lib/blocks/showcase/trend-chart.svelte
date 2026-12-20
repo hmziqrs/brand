@@ -99,7 +99,7 @@
 			{/if}
 		</svg>
 		{#if hover !== null}
-			{@const p = points[hover]}
+			{const p = $derived(points[hover])}
 			<div class="pointer-events-none absolute top-1 min-w-32 rounded-overlay border bg-background px-3 py-2 text-xs shadow-overlay" style:left={`${Math.min(Math.max(xAt(hover) + 12, 4), Math.max(4, width - 150))}px`}>
 				<p class="font-medium">{p.label}</p>
 				<p class="flex justify-between gap-4"><span class="text-muted-foreground">{names[0]}</span><span class="font-medium tabular-nums">{format(p.value)}</span></p>

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { page } from '$app/state';
 	import AuthFrame from '#lib/auth-frame.svelte';
 	import ResetPasswordForm from '$brand/blocks/app/auth/reset-password-form.svelte';
@@ -29,7 +30,7 @@
 	<form
 		method="POST"
 		action="?/reset"
-		use:enhance={() => {
+		{@attach fromAction(enhance, () => () => {
 			pending = true;
 			return async ({ result: kitResult }) => {
 				pending = false;
@@ -43,7 +44,7 @@
 					status = 'done';
 				}
 			};
-		}}
+		})}
 	>
 		<ResetPasswordForm {result} {pending} {status} links={{ forgotPassword: '/app/forgot-password', signIn: '/app/sign-in' }} />
 	</form>

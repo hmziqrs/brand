@@ -48,7 +48,7 @@
 	</div>
 	<div class="grid grid-cols-[repeat(3,minmax(10.5rem,1fr))] divide-x overflow-x-auto">
 		{#each columns as col (col.key)}
-			{@const list = tasks.filter((t) => t.column === col.key)}
+			{const list = $derived(tasks.filter((t) => t.column === col.key))}
 			<section aria-label={col.label} class="flex min-w-0 flex-col">
 				<p class="flex items-center justify-between px-3 pt-3 pb-2 text-xs font-medium text-muted-foreground">
 					{col.label}

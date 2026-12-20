@@ -14,7 +14,7 @@
 <Section {...rest} data-slot="commitment-cards" title={data.title} layout="stack" class={className}>
 	<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each data.items as item, i (i)}
-			{@const lead = accent && i === 0}
+			{const lead = $derived(accent && i === 0)}
 			<li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", lead ? "band-brand" : "ring-1 ring-foreground/10")}>
 				{#if lead}<Rings placement="corner" seed={data.seed} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 				<span class="flex items-start justify-between gap-3">

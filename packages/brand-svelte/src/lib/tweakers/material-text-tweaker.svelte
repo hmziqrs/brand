@@ -75,7 +75,7 @@
 </script>
 
 {#snippet choice(label: string, value: string, options: readonly { value: string; label: string }[], onChange: (value: string) => void)}
-  {@const controlId = `${id}-${label.toLowerCase().replaceAll(" ", "-")}`}
+  {const controlId = $derived(`${id}-${label.toLowerCase().replaceAll(" ", "-")}`)}
   <div class="flex min-w-0 flex-col gap-2"><Label for={controlId}>{label}</Label><Select.Root type="single" {value} onValueChange={(next) => { if (next) onChange(next); }}><Select.Trigger id={controlId} class="w-full">{options.find(option => option.value === value)?.label ?? value}</Select.Trigger><Select.Content>{#each options as option (option.value)}<Select.Item value={option.value} label={option.label} />{/each}</Select.Content></Select.Root></div>
 {/snippet}
 

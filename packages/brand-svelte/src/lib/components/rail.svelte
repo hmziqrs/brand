@@ -214,7 +214,7 @@
 
 {#snippet rowItems(list: RowList)}
 	{#each list.rows as row (row.key)}
-		{@const id = listIdOf(list.gi, row.key)}
+		{const id = $derived(listIdOf(list.gi, row.key))}
 		<RailItem
 			item={row.entry}
 			{driver}

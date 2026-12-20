@@ -190,7 +190,7 @@
 					<div class="flex flex-col gap-4">
 						<ul class="grid gap-px overflow-hidden rounded-card border bg-border sm:grid-cols-3">
 							{#each stats as s, i (i)}
-								{@const up = s.delta >= 0}
+								{const up = $derived(s.delta >= 0)}
 								<li class="flex flex-col gap-1 bg-background px-4 py-3">
 									<span class="text-xs text-muted-foreground">{s.label}</span>
 									<span class="flex flex-wrap items-baseline gap-x-2">
@@ -219,9 +219,9 @@
 									{#if hover !== null}<line x1={xAt(hover)} x2={xAt(hover)} y1={mTop} y2={mTop + plotH} stroke="var(--border)"></line>{/if}
 								</svg>
 								{#if hover !== null}
-									{@const point = data[hover]}
-									{@const left = Math.min(Math.max(mx + 14, 4), Math.max(4, width - 168))}
-									{@const top = Math.min(Math.max(my - 28, 4), 84)}
+									{const point = $derived(data[hover])}
+									{const left = $derived(Math.min(Math.max(mx + 14, 4), Math.max(4, width - 168)))}
+									{const top = $derived(Math.min(Math.max(my - 28, 4), 84))}
 									<div class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-overlay border border-border/50 bg-background px-3 py-2 text-xs shadow-overlay" style="left: {left}px; top: {top}px;">
 										<div class="font-medium">{point.day}</div>
 										<div class="grid gap-2">
@@ -249,8 +249,8 @@
 						<p class="text-xs text-muted-foreground">From the pricing page to a team, last 30 days</p>
 						<ol class="flex flex-col gap-4">
 							{#each funnel as [step_, n], i (step_)}
-								{@const prev = i ? funnel[i - 1][1] : n}
-								{@const kept = Math.round((n / prev) * 100)}
+								{const prev = $derived(i ? funnel[i - 1][1] : n)}
+								{const kept = $derived(Math.round((n / prev) * 100))}
 								<li class="flex flex-col gap-2">
 									<span class="flex items-baseline justify-between gap-3 text-xs">
 										<span><span class="me-2 text-muted-foreground tabular-nums">{i + 1}</span>{step_}</span>
@@ -279,7 +279,7 @@
 										<tr>
 											<th scope="row" class="pe-2 text-start font-normal whitespace-nowrap text-muted-foreground">{week}</th>
 											{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}
-												{@const v = values[i]}
+												{const v = $derived(values[i])}
 												<td class={cn("h-8 min-w-10 rounded-control", v === undefined ? "" : heat(v))}>{v === undefined ? "" : `${v}%`}</td>
 											{/each}
 										</tr>

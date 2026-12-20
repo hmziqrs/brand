@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import { page } from '$app/state';
 	import AuthFrame from '#lib/auth-frame.svelte';
 	import SignInForm from '$brand/blocks/app/auth/sign-in-form.svelte';
@@ -29,7 +30,7 @@
 	<form
 		method="POST"
 		action="?/signIn"
-		use:enhance={() => {
+		{@attach fromAction(enhance, () => () => {
 			pending = true;
 			return async ({ result: kitResult, update }) => {
 				pending = false;
@@ -43,7 +44,7 @@
 					values = { email: body?.values?.email ?? values.email };
 				}
 			};
-		}}
+		})}
 	>
 		{#snippet githubIcon()}
 			<BrandIcon icon={siGithub} />

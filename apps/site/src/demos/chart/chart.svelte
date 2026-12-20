@@ -116,7 +116,7 @@
 				<path d={strokeDesktop} fill="none" stroke="var(--color-desktop)"></path>
 			</svg>
 			{#if hover.area}
-				{@const point = months[hover.area.i]}
+				{const point = $derived(months[hover.area.i])}
 				{#snippet rows()}
 					{@render row("var(--color-mobile)", "Mobile", point.mobile)}
 					{@render row("var(--color-desktop)", "Desktop", point.desktop)}
@@ -147,7 +147,7 @@
 				{/each}
 			</svg>
 			{#if hover.bar}
-				{@const point = months[hover.bar.i]}
+				{const point = $derived(months[hover.bar.i])}
 				{#snippet rows()}
 					{@render row("var(--color-desktop)", "Desktop", point.desktop, true)}
 					{@render row("var(--color-mobile)", "Mobile", point.mobile, true)}
@@ -176,7 +176,7 @@
 				<path d={lineMobile} fill="none" stroke="var(--color-mobile)" stroke-width="2"></path>
 			</svg>
 			{#if hover.line}
-				{@const point = months[hover.line.i]}
+				{const point = $derived(months[hover.line.i])}
 				{#snippet rows()}
 					{@render row("var(--color-desktop)", "Desktop", point.desktop)}
 					{@render row("var(--color-mobile)", "Mobile", point.mobile)}

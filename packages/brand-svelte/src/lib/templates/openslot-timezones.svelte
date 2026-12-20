@@ -47,7 +47,7 @@
 		</div>
 		<ul class="divide-y">
 			{#each slots as s (s)}
-				{@const g = shift(s, offset)}
+				{const g = $derived(shift(s, offset))}
 				<li class="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] items-center gap-3 px-6 py-3 text-sm">
 					<span class="tabular-nums">Tue {s}</span>
 					<ArrowRight class="lucide size-3.75 text-muted-foreground" aria-hidden="true" />

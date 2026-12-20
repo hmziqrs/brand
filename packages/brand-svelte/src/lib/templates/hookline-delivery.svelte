@@ -107,7 +107,7 @@
 	<div class="grid md:h-[25rem] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
 		<ul class="h-60 overflow-auto border-b md:h-auto md:border-e md:border-b-0" aria-label="Events">
 			{#each events as e (e.id)}
-				{@const s = status(e, shown[e.id] ?? e.attempts.length)}
+				{const s = $derived(status(e, shown[e.id] ?? e.attempts.length))}
 				<li class="border-b last:border-b-0">
 					<button
 						type="button"

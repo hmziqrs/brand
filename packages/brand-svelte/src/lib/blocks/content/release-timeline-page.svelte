@@ -105,8 +105,8 @@
 {#snippet timeline()}
 	<ReleaseTimeline releases={list} rail latest={latest?.v}>
 		{#snippet item(r, i)}
-			{@const folded = !searching && i >= open}
-			{@const pic = folded || !picture ? undefined : pictures[r.v]}
+			{const folded = $derived(!searching && i >= open)}
+			{const pic = $derived(folded || !picture ? undefined : pictures[r.v])}
 			<div class={cn(pic && "grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
 				<div class="min-w-0">
 					<PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate anchor={anchors} fold={folded} collapsible bind:open={() => opened[r.v] ?? !folded, (value) => (opened[r.v] = value)} {spots} full={full(r.v)} bind:spot />

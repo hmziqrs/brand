@@ -110,8 +110,8 @@
 
 		<ol class={cn(filters ? "mt-8" : "mt-0")}>
 			{#each list as r, i (r.v)}
-				{@const top = r.v === latest?.v}
-				{@const folded = !searching && i >= open}
+				{const top = $derived(r.v === latest?.v)}
+				{const folded = $derived(!searching && i >= open)}
 				<li
 					data-release={r.v}
 					data-folded={folded || undefined}

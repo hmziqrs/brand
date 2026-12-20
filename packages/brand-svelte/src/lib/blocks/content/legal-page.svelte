@@ -68,7 +68,7 @@
 
 <div bind:this={root} data-slot="legal-page" class={cn("flex flex-col", className)} {...rest}>
 	{#each docs as d (d.id)}
-		{@const other = many ? legalOther(docs, d.id) : undefined}
+		{const other = $derived(many ? legalOther(docs, d.id) : undefined)}
 		{#snippet tabs()}
 			<nav aria-label={documentsLabel} class="flex flex-wrap gap-2">
 				{#each docs as tab (tab.id)}

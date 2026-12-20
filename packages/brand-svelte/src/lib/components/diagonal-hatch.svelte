@@ -17,15 +17,8 @@
 	const corners = $derived<NonNullable<HatchOptions["from"]>[]>(frame ? ["top-right", "bottom-left"] : ["top-right"]);
 	const options = $derived({ spacing, angle, reach: reach ?? (frame ? 200 : 190), bend: bend ?? (frame ? 0.4 : 0.38) });
 
-	function hatch(canvas: HTMLCanvasElement, params: HatchOptions) {
-		let destroy = mountDiagonalHatch(canvas, params);
-		return {
-			update(next: HatchOptions) {
-				destroy();
-				destroy = mountDiagonalHatch(canvas, next);
-			},
-			destroy: () => destroy(),
-		};
+	function hatch(params: HatchOptions) {
+		return (canvas: HTMLCanvasElement) => mountDiagonalHatch(canvas, params);
 	}
 </script>
 
@@ -39,6 +32,6 @@
 		className,
 	)} {...rest}>
 	{#each corners as from (from)}
-		<div class="absolute inset-0"><canvas use:hatch={{ ...options, from }} class="absolute inset-0 h-full w-full"></canvas></div>
+		<div class="absolute inset-0"><canvas {@attach hatch({ ...options, from })} class="absolute inset-0 h-full w-full"></canvas></div>
 	{/each}
 </div>

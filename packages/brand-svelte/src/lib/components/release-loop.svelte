@@ -109,7 +109,7 @@
 				<circle cx={point.x} cy={point.y} r="4.5" fill="var(--primary)" />
 			</svg>
 			{#each steps as step, n (n)}
-				{@const s = loopStops[n]}
+				{const s = $derived(loopStops[n])}
 				<div
 					class={cn(
 						"pointer-events-none absolute w-40 -translate-x-1/2 text-center",
@@ -151,7 +151,7 @@
 
 	<ul class="flex min-w-0 flex-col gap-2" aria-label={listLabel}>
 		{#each installers as r, i (i)}
-			{@const st = installerView(stage.active, stage.phase, i)}
+			{const st = $derived(installerView(stage.active, stage.phase, i))}
 			<li
 				data-state={st.state}
 				data-busy={st.busy || undefined}

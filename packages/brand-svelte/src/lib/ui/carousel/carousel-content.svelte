@@ -1,5 +1,6 @@
 <script lang="ts">
 	import emblaCarouselSvelte from "embla-carousel-svelte";
+	import { fromAction } from "svelte/attachments";
 	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import { getEmblaContext } from "./context.js";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -19,23 +20,34 @@
 	$effect(() => {
 		rtl = node ? getComputedStyle(node).direction === "rtl" : false;
 	});
+
+	function attachEmbla(element: HTMLDivElement) {
+		const listener = (event: Event) => {
+			if (event instanceof CustomEvent) emblaCtx.onInit(event);
+		};
+		element.addEventListener("emblaInit", listener);
+		const cleanup = fromAction(emblaCarouselSvelte, () => ({
+			options: {
+				container: "[data-embla-container]",
+				slides: "[data-embla-slide]",
+				...emblaCtx.options,
+				axis: emblaCtx.orientation === "horizontal" ? ("x" as const) : ("y" as const),
+				direction: rtl ? ("rtl" as const) : ("ltr" as const),
+			},
+			plugins: emblaCtx.plugins,
+		}))(element);
+		return () => {
+			element.removeEventListener("emblaInit", listener);
+			cleanup?.();
+		};
+	}
 </script>
 
 <div
 	bind:this={node}
 	data-slot="carousel-content"
 	class="overflow-hidden"
-	use:emblaCarouselSvelte={{
-		options: {
-			container: "[data-embla-container]",
-			slides: "[data-embla-slide]",
-			...emblaCtx.options,
-			axis: emblaCtx.orientation === "horizontal" ? "x" : "y",
-			direction: rtl ? "rtl" : "ltr",
-		},
-		plugins: emblaCtx.plugins,
-	}}
-	onemblaInit={emblaCtx.onInit}
+	{@attach attachEmbla}
 >
 	<div
 		bind:this={ref}

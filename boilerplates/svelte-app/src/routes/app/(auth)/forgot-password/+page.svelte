@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 	import AuthFrame from '#lib/auth-frame.svelte';
 	import ForgotPasswordForm from '$brand/blocks/app/auth/forgot-password-form.svelte';
 	import { seededAction, type FormResult } from '#lib/auth-form.svelte.js';
@@ -26,7 +27,7 @@
 	<form
 		method="POST"
 		action="?/send"
-		use:enhance={() => {
+		{@attach fromAction(enhance, () => () => {
 			pending = true;
 			return async ({ result: kitResult }) => {
 				pending = false;
@@ -41,7 +42,7 @@
 					sentTo = body?.values?.email ?? sentTo;
 				}
 			};
-		}}
+		})}
 	>
 		<ForgotPasswordForm {result} {pending} {sentTo} resendAfter={RESEND_AFTER} links={{ signIn: '/app/sign-in' }} />
 	</form>

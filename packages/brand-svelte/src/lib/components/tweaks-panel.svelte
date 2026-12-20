@@ -80,8 +80,8 @@
 			<Button type="button" variant="ghost" size="sm" onclick={reset}>{resetLabel}</Button>
 		</div>
 		{#each fields as field (field.key)}
-			{@const id = `${uid}-${field.key}`}
-			{@const current = state[field.key]}
+			{const id = $derived(`${uid}-${field.key}`)}
+			{const current = $derived(state[field.key])}
 			<div data-tweak-field={field.key} data-tweak-kind={field.kind} class="flex flex-col gap-2">
 				{#if field.kind === "segmented"}
 					<span id={`${id}-label`} class="text-sm font-medium text-foreground">{field.label}</span>

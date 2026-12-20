@@ -94,7 +94,7 @@
 	{/snippet}
 	{#snippet endRails()}
 		{#each railed as page (pageId(page))}
-			{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
+			{const toc = $derived(docsHeadings(page, prefix).filter((h) => h.level === 2))}
 			<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
 				<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
 					<PostContents items={toc} variant="rail" />
@@ -111,8 +111,8 @@
 				</nav>
 			{/snippet}
 {#each pages as page (pageId(page))}
-				{@const near = docsNeighbours(view, pageId(page))}
-				{@const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ")}
+				{const near = $derived(docsNeighbours(view, pageId(page)))}
+				{const stamp = $derived([page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · "))}
 				<article data-docs-page-body={pageId(page)} class={cn("max-w-[46rem] min-w-0", pageId(page) !== key && "hidden")}>
 					<DocsTitle title={page.title} seed={site.product} thin />
 					{#if page.applies}<Tag marker tone="brand" class="relative mt-6">{page.applies}</Tag>{/if}

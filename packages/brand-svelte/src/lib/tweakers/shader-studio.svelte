@@ -232,7 +232,7 @@
 </script>
 
 {#snippet choice(label: string, value: string, options: Option[], onChange: (value: string) => void)}
-	{@const controlId = `${id}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+	{const controlId = $derived(`${id}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`)}
 	<div class="flex flex-col gap-2">
 		<Label for={controlId}>{label}</Label>
 		<Select.Root type="single" {value} onValueChange={(next) => { if (next) onChange(next); }}>

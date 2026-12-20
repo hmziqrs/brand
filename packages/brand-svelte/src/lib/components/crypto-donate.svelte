@@ -162,7 +162,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		<DonateSearch labels={searchLabels} bind:value={s.query} class="max-w-[28rem]" />
 		<ul class="border-t">
 			{#each s.results as c (c.id)}
-				{@const open = rowsOpen && c.id === s.coin.id}
+				{const open = $derived(rowsOpen && c.id === s.coin.id)}
 				<li class="border-b">
 					<button
 						type="button"

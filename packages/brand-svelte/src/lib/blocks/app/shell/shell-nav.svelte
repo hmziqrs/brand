@@ -42,8 +42,8 @@
 		<Sidebar.Menu>
 			{#each group.items as item, i (i)}
 				<Sidebar.MenuItem>
-					{@const active = selfActive(item)}
-					{@const Icon = item.icon}
+					{const active = $derived(selfActive(item))}
+					{const Icon = $derived(item.icon)}
 					<Sidebar.MenuButton
 						isActive={active}
 						tooltipContent={item.label}
@@ -65,7 +65,7 @@
 					{#if open(item)}
 						<Sidebar.MenuSub>
 							{#each item.items ?? [] as sub, i (i)}
-								{@const subActive = isActive(sub.href, currentPath, sub.exact)}
+								{const subActive = $derived(isActive(sub.href, currentPath, sub.exact))}
 								<Sidebar.MenuSubItem>
 									<Sidebar.MenuSubButton
 										isActive={subActive}

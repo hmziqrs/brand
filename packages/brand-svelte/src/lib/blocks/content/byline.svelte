@@ -62,8 +62,8 @@
 			<span class="flex items-center gap-1">
 				<span class="mx-2 h-6 w-px bg-border" aria-hidden="true"></span>
 				{#each socials as s, i (i)}
-					{@const glyph = socialIcon(s.platform)}
-					{@const words = authorOn(author.name, s.label ?? socialLabel(s.platform))}
+					{const glyph = $derived(socialIcon(s.platform))}
+					{const words = $derived(authorOn(author.name, s.label ?? socialLabel(s.platform)))}
 					<Button
 						href={s.href}
 						target="_blank"

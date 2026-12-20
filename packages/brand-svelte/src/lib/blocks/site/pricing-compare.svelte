@@ -94,7 +94,7 @@
 		</div>
 
 		{#each compare.groups as g, i (i)}
-			{@const rows = g.rows.filter(([, ...cells]) => !only || differs(cells))}
+			{const rows = $derived(g.rows.filter(([, ...cells]) => !only || differs(cells)))}
 			{#if rows.length}
 				<div role="rowgroup" class="mt-12">
 					<div role="row" class={cn("flex items-center gap-3 border-b border-foreground/70 pb-3", type.label, "text-foreground")}>

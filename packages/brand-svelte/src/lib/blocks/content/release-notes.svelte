@@ -49,7 +49,7 @@
 {#snippet words(segments: ChangeSegment[])}{#each segments as s, i (i)}{#if s.kind === "code"}<InlineCode>{s.value}</InlineCode>{:else if s.kind === "bold"}<strong class="font-semibold text-foreground">{@render words(s.inner ?? [])}</strong>{:else if s.kind === "link"}<a href={s.href} target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-brand-ink/60 decoration-1 underline-offset-4 hover:decoration-brand-ink">{s.value}</a>{:else}{s.value}{/if}{/each}{/snippet}
 
 {#snippet body(item: ChangeItem)}
-	{@const breaking = isBreaking(item)}
+	{const breaking = $derived(isBreaking(item))}
 	{@render words(changeSegments(itemText(item)))}
 	{#if typeof item !== "string"}
 		<ul class={cn("mt-2 flex flex-col gap-1 border-s ps-3 text-sm text-foreground/85", breaking ? "border-destructive/45" : "border-border")}>
@@ -59,8 +59,8 @@
 {/snippet}
 
 {#snippet change(kind: string, item: ChangeItem)}
-	{@const part = partOf(kind, item)}
-	{@const breaking = isBreaking(item)}
+	{const part = $derived(partOf(kind, item))}
+	{const breaking = $derived(isBreaking(item))}
 	<li
 		data-change
 		data-breaking={breaking || undefined}
@@ -96,7 +96,7 @@
 
 {#snippet rows()}
 	{#each release.groups as [kind, items] (kind)}
-		{@const isOpen = !groupClosed[kind]}
+		{const isOpen = $derived(!groupClosed[kind])}
 		<div data-group={kind} data-closed={!isOpen || undefined} class="grid items-start gap-x-4 gap-y-2 group-data-[variant=summary]/notes:mt-4 md:grid-cols-[7.5rem_minmax(0,1fr)]">
 			<button
 				type="button"
