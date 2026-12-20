@@ -28,7 +28,7 @@ const current = panels[0];
         {panels.map((f, i) => (
           <Fragment slot={`panel-${i}`}>
             <div class="flex items-start" dir="ltr">
-              <pre data-slot="code-panel" dir="ltr" data-code={f.code} tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
+              <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
               <div class="flex shrink-0 items-center gap-2 p-2">
                 {langChip && f.lang && <span class={chip}>{f.lang}</span>}
                 {copy && <CopyButton text={f.code} class="rounded-card-inner" />}
@@ -49,7 +49,7 @@ const current = panels[0];
           </div>
         )}
         <div dir="ltr" class={copy && !bar ? "flex items-start" : undefined}>
-          <pre data-slot="code-panel" dir="ltr" data-code={current.code} tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{current.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < current.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
+          <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{current.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < current.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
           {copy && !bar && (
             <div class="shrink-0 p-2">
               <CopyButton text={current.code} class="rounded-card-inner" />

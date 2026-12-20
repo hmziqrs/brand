@@ -92,6 +92,12 @@ const followSegments = labels?.followRss ? [{ text: labels.followRss, link: true
 
 const calm = variant === "calm";
 const full = calm || variant === "columns";
+const resolvedFamily =
+  !full || family === false
+    ? false
+    : typeof family === "object"
+      ? { site: backdropOn ? wordmark : undefined, ...family }
+      : { site: backdropOn ? wordmark : undefined };
 const clean = (value: string) => (value.trim() === "" ? "" : value);
 const stageHtml = Astro.slots.has("stage") ? (await Astro.slots.render("stage")).trim() : "";
 const legalHtml = Astro.slots.has("legal") ? clean(await Astro.slots.render("legal")) : "";
@@ -110,7 +116,7 @@ const materialStage = backdrop === "material" && !stageHtml;
   data-variant={variant}
   data-backdrop={backdropOn ? backdrop : undefined}
   data-pointer-host={stageHtml || calm || backdrop === "dot" ? "" : undefined}
-  family={full && family ? { site: backdropOn ? wordmark : undefined } : false}
+  family={resolvedFamily}
   size={size}
   credit={creditProp}
   class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && "dark", className ?? undefined)}

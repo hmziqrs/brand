@@ -2,19 +2,31 @@ import { describe, expect, it } from "bun:test";
 import { INGOT_FLAT_MAX, ingotStyle, ingotTone } from "../src/logo";
 
 describe("ingotStyle", () => {
-  it("wears the flat tone and no image at 24px and under", () => {
+  it("wears the flat tone and no image at 20px and under", () => {
     const small = ingotStyle("copper-sweep", "/poster.webp", INGOT_FLAT_MAX);
     expect(small.backgroundImage).not.toContain("url(");
     expect(small.backgroundColor).toBe(ingotTone("copper-sweep"));
     expect(small.boxShadow).toContain("inset");
   });
 
+  it("wears the centered cover texture at 24px", () => {
+    const mid = ingotStyle("copper-sweep", "/poster.webp", 24);
+    expect(mid.backgroundImage).toContain('url("/poster.webp")');
+    expect(mid.backgroundSize).toBe("100% 100%, cover");
+    expect(mid.backgroundPosition).toBe("0 0, 50% 50%");
+    expect(mid.backgroundColor).toBe(ingotTone("copper-sweep"));
+    expect(mid.textShadow).toBeTruthy();
+  });
+
   it("wears the texture above 24px", () => {
     const big = ingotStyle("copper-sweep", "/poster.webp", 32);
     expect(big.backgroundImage).toContain('url("/poster.webp")');
+    expect(big.backgroundSize).toBe("100% 100%, auto 182%");
   });
 
   it("falls back to a flat tone when there is no poster", () => {
-    expect(ingotStyle("unknown", undefined, 48).backgroundImage).not.toContain("url(");
+    const flat = ingotStyle("unknown", undefined, 48);
+    expect(flat.backgroundImage).not.toContain("url(");
+    expect(flat.backgroundColor).toBe(ingotTone("unknown"));
   });
 });

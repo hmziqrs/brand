@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "bun:test";
-import { hmziqSites as family } from "../src/presets/hmziq";
 import { iconContentType, iconPackFiles, webManifest } from "../src/icon-pack";
 
 const iconsDir = (id: string) => fileURLToPath(new URL(`../../../assets/logos/exports/${id}/`, import.meta.url));
@@ -44,19 +43,16 @@ describe("icon pack", () => {
     expect(JSON.parse(webManifest(pack, { name: "X" }))).toMatchObject({ short_name: "X", start_url: "/" });
   });
 
-  it("ships every roster site's served files in logo exports", () => {
-    for (const site of family) {
-      for (const file of iconPackFiles) {
-        const expected = file !== "favicon-light.svg" || site.material === null;
-        expect(existsSync(iconsDir(site.id) + file), `${site.id}/${file}`).toBe(expected);
-      }
-      const manifest = JSON.parse(readFileSync(`${iconsDir(site.id)}site.webmanifest`, "utf8"));
-      for (const icon of manifest.icons) expect(icon.src.startsWith("/")).toBe(false);
+  it("ships hmziq's served files in logo exports", () => {
+    for (const file of iconPackFiles) {
+      expect(existsSync(iconsDir("hmziq") + file), `hmziq/${file}`).toBe(true);
     }
+    const manifest = JSON.parse(readFileSync(`${iconsDir("hmziq")}site.webmanifest`, "utf8"));
+    for (const icon of manifest.icons) expect(icon.src.startsWith("/")).toBe(false);
   });
 
-  it("gives the blog a dark light-page favicon", () => {
-    const svg = readFileSync(`${iconsDir("blog")}favicon-light.svg`, "utf8");
+  it("gives hmziq a dark light-page favicon", () => {
+    const svg = readFileSync(`${iconsDir("hmziq")}favicon-light.svg`, "utf8");
     expect(svg).toMatch(/<rect [^>]*rx="[\d.]+" fill="#0A0A0A"\/>/);
     expect(svg).toMatch(/<path [^>]*fill="#FAFAFA"\/>/);
   });

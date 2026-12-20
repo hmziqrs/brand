@@ -39,34 +39,26 @@ function lockupSvg(
 }
 
 export async function render(ctx: FullCtx): Promise<Record<string, Buffer | string>> {
+  const site = family.find((s) => s.id === "hmziq");
+  if (!site) throw new Error("logos: hmziq is missing from hmziqSites");
   const page = ctx.theme.dark;
-  const files: Record<string, Buffer | string> = {};
-
-  for (const site of family) {
-    const folder = `${site.id}/`;
-    const texture = site.material ? await loadIngotTexture(site.material) : null;
-    files[`${folder}tile.svg`] = tileSvg(ctx, page, site.symbol, texture);
-    files[`${folder}wordmark.svg`] = wordmarkSvg(ctx, page, site.name);
-    files[`${folder}lockup.svg`] = lockupSvg(ctx, page, site.name, site.symbol, texture);
-    files[`${folder}lockup-light.svg`] = lockupSvg(ctx, ctx.theme.light, site.name, site.symbol, texture);
-    for (const size of settings.markSizes) {
-      files[`${folder}mark-${size}.png`] = await png(
-        ctx,
-        svgDocument(size, size, tile(ctx, page, site.symbol, size, texture)),
-        size,
-      );
-    }
-    for (const wide of settings.wideSizes) {
-      files[`${folder}wordmark-${wide}.png`] = await png(ctx, wordmarkSvg(ctx, page, site.name), wide);
-      files[`${folder}lockup-${wide}.png`] = await png(
-        ctx,
-        lockupSvg(ctx, page, site.name, site.symbol, texture),
-        wide,
-      );
-    }
-    for (const [name, content] of Object.entries(await packFiles(ctx, site))) {
-      files[folder + name] = content;
-    }
+  const folder = `${site.id}/`;
+  const texture = site.material ? await loadIngotTexture(site.material) : null;
+  const pack = await packFiles(ctx, site);
+  const files: Record<string, Buffer | string> = {
+    [`${folder}tile.svg`]: tileSvg(ctx, page, site.symbol, texture),
+    [`${folder}wordmark.svg`]: wordmarkSvg(ctx, page, site.name),
+    [`${folder}lockup.svg`]: lockupSvg(ctx, page, site.name, site.symbol, texture),
+    [`${folder}lockup-light.svg`]: lockupSvg(ctx, ctx.theme.light, site.name, site.symbol, texture),
+    [`${folder}mark-1024.png`]: await png(
+      ctx,
+      svgDocument(1024, 1024, tile(ctx, page, site.symbol, 1024, texture)),
+      1024,
+    ),
+    [`${folder}wordmark-1024.png`]: await png(ctx, wordmarkSvg(ctx, page, site.name), 1024),
+  };
+  for (const [name, content] of Object.entries(pack)) {
+    files[folder + name] = content;
   }
   return files;
 }

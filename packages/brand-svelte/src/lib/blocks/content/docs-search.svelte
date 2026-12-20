@@ -204,7 +204,7 @@
 	aria-haspopup="dialog"
 	aria-expanded={open}
 	onclick={openSearch}
-	class={cn("flex h-9 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+	class={cn("flex size-9 items-center justify-center gap-2 rounded-control border border-input text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-auto sm:justify-start sm:pe-2 sm:ps-3", className)}
 >
 	<Search class="lucide size-3.75 shrink-0" aria-hidden="true" />
 	<span class="hidden min-w-0 flex-1 truncate text-start sm:inline">{searchLabel}</span>

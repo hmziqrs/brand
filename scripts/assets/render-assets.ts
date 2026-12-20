@@ -130,7 +130,7 @@ function pruneEmptyFolders(dir: string): void {
     if (!entry.isDirectory()) continue;
     const path = join(dir, entry.name);
     pruneEmptyFolders(path);
-    if (readdirSync(path).length === 0) rmSync(path);
+    if (readdirSync(path).length === 0) rmSync(path, { recursive: true });
   }
 }
 

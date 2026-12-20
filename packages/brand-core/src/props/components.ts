@@ -515,7 +515,7 @@ export type SiteFooterProps = {
   note?: string;
   rss?: string | false;
   maker?: string | false;
-  family?: boolean;
+  family?: boolean | FooterFamilyProps;
   credit?: boolean;
   signature?: string | false;
   edit?: Link;

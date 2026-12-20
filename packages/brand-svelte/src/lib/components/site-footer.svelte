@@ -111,6 +111,13 @@
 
 	const calm = $derived(variant === "calm");
 	const full = $derived(calm || variant === "columns");
+	const resolvedFamily = $derived(
+		!full || family === false
+			? false
+			: typeof family === "object"
+				? { site: backdropOn ? wordmark : undefined, ...family }
+				: { site: backdropOn ? wordmark : undefined },
+	);
 	const signed = $derived(full && Boolean(signature) && !backdropOn);
 	const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-control", focusRing);
 </script>
@@ -212,7 +219,7 @@
 	data-variant={variant}
 	data-backdrop={backdropOn ? backdrop : undefined}
 	data-pointer-host={stageProp || calm || backdrop === "dot" ? "" : undefined}
-	family={full && family ? { site: backdropOn ? wordmark : undefined } : false}
+	family={resolvedFamily}
 	{size}
 	{credit}
 	legal={legalProp}

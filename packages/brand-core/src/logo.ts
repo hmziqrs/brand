@@ -193,7 +193,7 @@ export const FIT_NAME_CLASS = "block leading-[0.9] tracking-[-0.045em]";
 export const SIGNATURE_BLOCK_CLASS = "block pb-[0.2em] leading-[0.74]";
 export const SIGNATURE_CLASS = "block pb-[0.2em] leading-[0.74] tracking-[-0.05em]";
 
-export const INGOT_FLAT_MAX = 24;
+export const INGOT_FLAT_MAX = 20;
 
 const INGOT_FALLBACK_TONE = "rgb(64 64 64)";
 
@@ -203,6 +203,7 @@ export function ingotStyle(material: string, src: string | undefined, size = 20)
   const { center, edge } = ingotScrim(material);
   const scrim = `radial-gradient(circle at 50% 50%, rgb(0 0 0 / ${center}) 8%, rgb(0 0 0 / ${edge}) 100%)`;
   const flat = size <= INGOT_FLAT_MAX || !src;
+  const small = size <= 24;
   const styles: Record<string, string> = flat
     ? {
         backgroundImage: scrim,
@@ -210,16 +211,14 @@ export function ingotStyle(material: string, src: string | undefined, size = 20)
       }
     : {
         backgroundImage: `${scrim}, url(${JSON.stringify(src)})`,
-        backgroundSize: "100% 100%, auto 182%",
-        backgroundPosition: "0 0, 0% 0%",
+        backgroundSize: small ? "100% 100%, cover" : "100% 100%, auto 182%",
+        backgroundPosition: small ? "0 0, 50% 50%" : "0 0, 0% 0%",
         backgroundRepeat: "no-repeat",
-        backgroundColor: "rgb(10 10 10)",
+        backgroundColor: ingotTone(material),
       };
   styles.color = "rgb(250 250 250)";
   styles.boxShadow = "inset 1px 1px 0 rgb(255 255 255 / 0.26), inset -1px -1px 0 rgb(0 0 0 / 0.42)";
-  if (size > 20) {
-    styles.textShadow = "0 0.012em 0.045em rgb(0 0 0 / 0.55)";
-  }
+  styles.textShadow = "0 0.012em 0.045em rgb(0 0 0 / 0.55)";
   return styles;
 }
 
