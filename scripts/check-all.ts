@@ -14,7 +14,6 @@ const wave0: readonly Task[] = [
 const wave1: readonly Task[] = [
   { name: "check:packed", command: ["bun", "run", "check:packed"] },
   { name: "test:svelte", command: ["bun", "run", "--filter", "@hmziqrs/brand-svelte", "test"] },
-  { name: "check:a11y", command: ["bun", "run", "check:a11y"] },
   { name: "typecheck:kit", command: ["bun", "run", "typecheck:kit"] },
   { name: "typecheck:site", command: ["bun", "run", "typecheck:site"] },
   { name: "test:check", command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test"] },
@@ -73,7 +72,11 @@ const wave1: readonly Task[] = [
   { name: "check:families", command: ["bun", "run", "check:families"] },
 ];
 
-const wave2: readonly Task[] = [{ name: "check:markup", command: ["bun", "run", "check:markup"] }];
+// why: check:a11y builds apps/site, and typecheck:site rewrites the same src/paraglide files.
+const wave2: readonly Task[] = [
+  { name: "check:markup", command: ["bun", "run", "check:markup"] },
+  { name: "check:a11y", command: ["bun", "run", "check:a11y"] },
+];
 
 function formatMs(ms: number): string {
   return `${(ms / 1000).toFixed(1)}s`;
