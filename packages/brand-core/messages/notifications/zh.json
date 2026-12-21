@@ -1,0 +1,15 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_notifications_list_mark_all_read": "全部标为已读",
+  "brandkit_notifications_list_new_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 条新通知"
+      }
+    }
+  ],
+  "brandkit_notifications_list_title": "通知",
+  "brandkit_notifications_list_unread": "未读"
+}

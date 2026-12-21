@@ -77,7 +77,6 @@ const toc = [
 ];
 
 const lead = blogPosts[7];
-const rows = blogPosts.map((p, i) => ({ ...p, number: blogPosts.length - i, updated: undefined }));
 const shelf = blogTopics.map((topic) => {
   const mine = blogPosts.filter((p) => p.topic === topic);
   return { topic, count: mine.length, minutes: mine.reduce((sum, p) => sum + (p.minutes ?? 0), 0), latest: mine[0]?.title };
@@ -342,8 +341,8 @@ const galleryChannels: ReleaseChannel[] = [
         <PostList posts={posts} variant="archive" />
       </div>
       <div class="flex flex-col gap-3">
-        <p class={type.small}>Rows, numbered, each one floating its drawing beside the cursor</p>
-        <PostList posts={rows} variant="rows" />
+        <p class={type.small}>Pictures</p>
+        <PostList posts={posts} variant="pictures" />
       </div>
     </section>
 

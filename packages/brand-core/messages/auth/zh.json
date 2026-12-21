@@ -1,0 +1,63 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_auth_agree_terms": "创建账户即表示你同意我们的{#terms}条款{/terms}和{#privacy}隐私政策{/privacy}。",
+  "brandkit_auth_already_account": "已有账户？{#signIn}登录{/signIn}",
+  "brandkit_auth_ask_new_link": "获取新链接",
+  "brandkit_auth_change_password": "修改密码",
+  "brandkit_auth_changing_password": "正在修改密码…",
+  "brandkit_auth_code": "验证码",
+  "brandkit_auth_code_expired": "该验证码已过期",
+  "brandkit_auth_code_expired_line": "重新发送验证码后再试。",
+  "brandkit_auth_code_sent": [
+    {
+      "declarations": ["input email", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "我们已向 {email} 发送 {count} 位验证码，请在下方输入。"
+      }
+    }
+  ],
+  "brandkit_auth_continue_with": "使用 {provider} 继续",
+  "brandkit_auth_create_account": "创建账户",
+  "brandkit_auth_creating_account": "正在创建账户…",
+  "brandkit_auth_email": "电子邮件",
+  "brandkit_auth_email_placeholder": "you@example.com",
+  "brandkit_auth_email_verified": "你的电子邮件已验证",
+  "brandkit_auth_forgot_password": "忘记密码？",
+  "brandkit_auth_forgot_password_sent": "如果 {email} 已注册账户，我们已向其发送重置密码的链接。",
+  "brandkit_auth_forgot_password_submit": "发送重置链接",
+  "brandkit_auth_hide_password": "隐藏密码",
+  "brandkit_auth_link_expired": "此链接已过期",
+  "brandkit_auth_link_expired_line": "重新发送链接后再试。",
+  "brandkit_auth_link_invalid": "此链接无效",
+  "brandkit_auth_link_invalid_line": "它可能已被使用，或在复制时被截断。",
+  "brandkit_auth_name": "姓名",
+  "brandkit_auth_name_placeholder": "Ada Lovelace",
+  "brandkit_auth_new_password": "新密码",
+  "brandkit_auth_no_account": "还没有账户？{#signUp}立即创建{/signUp}",
+  "brandkit_auth_or": "或",
+  "brandkit_auth_password": "密码",
+  "brandkit_auth_password_changed": "你的密码已修改",
+  "brandkit_auth_password_changed_line": "下次登录时请使用新密码。",
+  "brandkit_auth_password_rules": "密码规则",
+  "brandkit_auth_remembered_password": "想起密码了？{#signIn}登录{/signIn}",
+  "brandkit_auth_send_again_in": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 秒后重新发送"
+      }
+    }
+  ],
+  "brandkit_auth_send_code_again": "重新发送验证码",
+  "brandkit_auth_send_link_again": "重新发送链接",
+  "brandkit_auth_send_new_code": "发送新验证码",
+  "brandkit_auth_sending": "发送中…",
+  "brandkit_auth_show_password": "显示密码",
+  "brandkit_auth_sign_in": "登录",
+  "brandkit_auth_signing_in": "登录中…",
+  "brandkit_auth_verify_email": "验证电子邮件",
+  "brandkit_auth_verifying": "验证中…",
+  "brandkit_auth_welcome": "欢迎加入。"
+}

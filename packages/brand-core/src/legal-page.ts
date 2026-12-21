@@ -64,12 +64,13 @@ export const legalContents = (doc: LegalDocument): TocItem[] => {
 };
 
 export function toLegalDocument(doc: LegalDoc): LegalDocument {
-  const [title, accent] = doc.title;
+  const title = doc.title.join("").trim();
+  const accent = doc.title[1].trim();
   const ids = slugs(doc.sections.map((s) => s.title));
   return {
     id: doc.id,
-    title: title.trim(),
-    accent: accent.trim() || undefined,
+    title,
+    accent: accent || undefined,
     updated: doc.updated,
     lede: doc.short || undefined,
     sections: doc.sections.map((s, i) => ({ id: ids[i], title: s.title, blocks: s.blocks })),

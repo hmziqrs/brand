@@ -1,0 +1,82 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_donate_address_label": "你在 {chain} 上的 {ticker} 地址",
+  "brandkit_donate_amount_label": "{ticker} 数量",
+  "brandkit_donate_available": "可用 {amount} {ticker}",
+  "brandkit_donate_bitcoin_pending": "比特币大约需要 10 分钟打包确认。",
+  "brandkit_donate_chain_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 条链"
+      }
+    }
+  ],
+  "brandkit_donate_chain_group": "链",
+  "brandkit_donate_chain_pending": "{chain} 尚未打包确认；确认后可在区块浏览器中查看。",
+  "brandkit_donate_chain_unnamed": "链 {id}",
+  "brandkit_donate_chains_prompt": [
+    {
+      "declarations": ["input ticker", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{ticker} 支持 {count} 条链。请选择你的钱包使用的那一条。"
+      }
+    }
+  ],
+  "brandkit_donate_coin_group": "币种",
+  "brandkit_donate_coin_picker": "币种：{name}",
+  "brandkit_donate_connect_body": "它将看到你的地址，并可请求你批准付款。未经你的确认，它无法转移任何资产。",
+  "brandkit_donate_connect_title": "连接到此网站？",
+  "brandkit_donate_copy_address": "复制地址",
+  "brandkit_donate_demo_wallet_name": "演示钱包",
+  "brandkit_donate_enter_amount": "请输入 {ticker} 数量。",
+  "brandkit_donate_from": "付款地址：{account}",
+  "brandkit_donate_intro": "先选择币种，再选择钱包发送所使用的链。扫描二维码或复制地址。",
+  "brandkit_donate_no_match": "没有名为“{query}”的币种或链。",
+  "brandkit_donate_open_wallet_app": "在钱包应用中打开",
+  "brandkit_donate_pay_from_app": "使用此设备上的钱包应用付款，或用手机扫描二维码。",
+  "brandkit_donate_pending": "待确认",
+  "brandkit_donate_picker_empty": "没有该名称的币种或链。",
+  "brandkit_donate_picker_placeholder": "搜索币种或链…",
+  "brandkit_donate_qr_label": "{chain} 上的 {ticker} 地址二维码",
+  "brandkit_donate_rejected": "{chain} 拒绝了该笔付款。仅消耗了网络手续费。",
+  "brandkit_donate_search_label": "搜索币种或链",
+  "brandkit_donate_search_placeholder": "搜索币种或链：USDT、Tron、Base…",
+  "brandkit_donate_send": "发送",
+  "brandkit_donate_send_all": "全部发送",
+  "brandkit_donate_send_another": "再发一笔",
+  "brandkit_donate_send_from_browser": "或使用浏览器钱包在 {chain} 上发送 {ticker}",
+  "brandkit_donate_sent": "已在 {chain} 上发送 {amount} {ticker}。谢谢！",
+  "brandkit_donate_step_approve": "在钱包中批准付款",
+  "brandkit_donate_step_chain": "等待 {chain} 打包确认",
+  "brandkit_donate_step_connect": "连接 {wallet}",
+  "brandkit_donate_step_connect_any": "连接你的钱包",
+  "brandkit_donate_step_network": "切换到 {chain}",
+  "brandkit_donate_switch_body": "该网站希望使用 {to}。你当前在 {from}。",
+  "brandkit_donate_switch_title": "切换到 {chain}？",
+  "brandkit_donate_testnet": "测试网络 · 这些币没有任何价值",
+  "brandkit_donate_title": "发送加密货币",
+  "brandkit_donate_token_contract": "代币合约",
+  "brandkit_donate_view_on": "在 {host} 上查看",
+  "brandkit_donate_waiting": "等待中",
+  "brandkit_donate_wallet_add_chain": "请先将 {chain} 添加到你的钱包。",
+  "brandkit_donate_wallet_approve": "批准",
+  "brandkit_donate_wallet_approve_payment": "批准付款",
+  "brandkit_donate_wallet_cancelled": "已在钱包中取消。",
+  "brandkit_donate_wallet_connect": "连接",
+  "brandkit_donate_wallet_group": "钱包",
+  "brandkit_donate_wallet_holds": "此钱包在 {chain} 上持有 {amount} {ticker}。",
+  "brandkit_donate_wallet_insufficient": "此钱包中的 {ticker} 余额不足。",
+  "brandkit_donate_wallet_insufficient_fee": "此钱包中的 {ticker} 或用于手续费的 {native} 余额不足。",
+  "brandkit_donate_wallet_missing": "此浏览器中没有支持 {chain} 的 {family} 钱包。请使用 {wallets} 发送，或用手机钱包扫描二维码。",
+  "brandkit_donate_wallet_network": "网络",
+  "brandkit_donate_wallet_network_fee": "网络手续费",
+  "brandkit_donate_wallet_not_allowed": "钱包尚未允许此网站使用 {chain}。请再次点击“发送”并批准提示。",
+  "brandkit_donate_wallet_refused": "钱包已拒绝。",
+  "brandkit_donate_wallet_reject": "拒绝",
+  "brandkit_donate_wallet_switch": "切换",
+  "brandkit_donate_wallet_to": "收款方",
+  "brandkit_donate_warning": "请仅在 {chain} 上发送 {ticker}。若发送到其他链，可能会丢失。"
+}

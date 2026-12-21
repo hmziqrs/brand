@@ -362,35 +362,35 @@ describe("standard not found and faq pages", () => {
 });
 
 describe("pages message pack", () => {
-  it("keeps en and ar keys and placeholder sets identical", () => {
+  it.each(["ar", "zh"])("keeps en and %s keys and placeholder sets identical", (locale) => {
     const en = readPack("en");
-    const ar = readPack("ar");
+    const translated = readPack(locale);
     const enKeys = Object.keys(en)
       .filter((key) => key !== "$schema")
       .sort();
-    const arKeys = Object.keys(ar)
+    const translatedKeys = Object.keys(translated)
       .filter((key) => key !== "$schema")
       .sort();
-    expect(en.$schema).toBe(ar.$schema);
+    expect(en.$schema).toBe(translated.$schema);
     expect(enKeys).toHaveLength(120);
-    expect(arKeys).toEqual(enKeys);
+    expect(translatedKeys).toEqual(enKeys);
     for (const key of enKeys) {
       const enVariants = variantList(en[key]);
-      const arVariants = variantList(ar[key]);
-      expect(Boolean(enVariants), key).toBe(Boolean(arVariants));
+      const translatedVariants = variantList(translated[key]);
+      expect(Boolean(enVariants), key).toBe(Boolean(translatedVariants));
       if (!enVariants) expect(typeof en[key], key).toBe("string");
-      if (!arVariants) expect(typeof ar[key], key).toBe("string");
-      expect(placeholders(en[key]), key).toEqual(placeholders(ar[key]));
-      if (enVariants && arVariants) {
+      if (!translatedVariants) expect(typeof translated[key], key).toBe("string");
+      expect(placeholders(en[key]), key).toEqual(placeholders(translated[key]));
+      if (enVariants && translatedVariants) {
         expect(
-          arVariants.map((variant) => variant.selectors),
+          translatedVariants.map((variant) => variant.selectors),
           key,
         ).toEqual(enVariants.map((variant) => variant.selectors));
       }
     }
     expect(en.brandkit_pages_privacy_contact_body).toContain("[{contactEmail}](mailto:{contactEmail})");
-    expect(ar.brandkit_pages_privacy_contact_body).toContain("[{contactEmail}](mailto:{contactEmail})");
+    expect(translated.brandkit_pages_privacy_contact_body).toContain("[{contactEmail}](mailto:{contactEmail})");
     expect(en.brandkit_pages_terms_contact_body).toContain("[{contactEmail}](mailto:{contactEmail})");
-    expect(ar.brandkit_pages_terms_contact_body).toContain("[{contactEmail}](mailto:{contactEmail})");
+    expect(translated.brandkit_pages_terms_contact_body).toContain("[{contactEmail}](mailto:{contactEmail})");
   });
 });

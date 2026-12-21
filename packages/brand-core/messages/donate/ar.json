@@ -20,7 +20,7 @@
   ],
   "brandkit_donate_chain_group": "الشبكة",
   "brandkit_donate_chain_pending": "لم يُدرج {chain} العملية بعد؛ يعرض مستكشف الكتل ذلك حين يحدث.",
-  "brandkit_donate_chain_unnamed": "السلسلة {id}",
+  "brandkit_donate_chain_unnamed": "الشبكة {id}",
   "brandkit_donate_chains_prompt": [
     {
       "declarations": ["input ticker", "input count", "local countPlural = count: plural"],

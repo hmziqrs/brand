@@ -6,6 +6,38 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-21
+
+_Simplified Chinese, corrected Arabic wording, and stacked section headings._
+
+### Added
+
+- `@hmziqrs/brand-core` ships Simplified Chinese (`zh`) for every message pack, next to English and Arabic. `BRAND_LOCALES` includes `"zh"`.
+  - To use it, add `"zh"` to `locales` in `project.inlang/settings.json`. If you run `hmziq-brand i18n --strict`, also pass `--term previous`, because Chinese uses different words for a previous page and a previous set of shader looks.
+- The Astro and SvelteKit starters include Chinese sample docs, blog posts and feeds.
+- brand.hmziq.rs has a language switcher for English, Arabic and Chinese. It translates the shared navigation and footer labels. The page content is in English.
+
+### Changed
+
+- `Section` and `SectionHead` stack the heading and lede by default.
+- `MagazineIndex` shows its older posts as picture cards instead of numbered rows.
+- The dark `--card` color now matches `--background`.
+
+### Removed
+
+- **Breaking:** `Section` and `SectionHead` no longer accept `layout="split"`.
+  - Migrate: remove the prop, or use `layout="stack"` or `layout="center"`.
+- **Breaking:** `PostList` no longer accepts `variant="rows"`.
+  - Migrate: use `variant="pictures"` or `variant="cards"`.
+- **Breaking:** `MagazineIndex` no longer has the `furtherBackHint` label, and the `brandkit_kit_topics_further_back_hint` message is removed.
+  - Migrate: delete the label and any override of that message.
+
+### Fixed
+
+- `LegalPage` shows the whole title of a legal document. It showed only the first half, so the terms page was headed "Terms of".
+- Arabic: the privacy and FAQ page titles, the "opens in a new tab" note, the main navigation label, and the wording of five other messages.
+- `hmziq-brand i18n` recognizes Chinese script, ignores full-width punctuation when it compares terms, and no longer compares the two halves of a split page title as separate terms.
+
 ## [0.3.3] - 2026-12-21
 
 _Footer `legalAfter` slot forwarding, `doctor` / `init` fixes, and icon-based SVG logo packs._

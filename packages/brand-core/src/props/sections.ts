@@ -55,7 +55,7 @@ export type SectionHeadProps = {
   accent?: string;
   lede?: string;
   size?: "lg" | "md";
-  layout?: "split" | "stack" | "center";
+  layout?: "stack" | "center";
   as?: "h2" | "h3";
   id?: string;
   more?: Link;

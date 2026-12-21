@@ -1,0 +1,382 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_kit_app_mock_phone_title": "现场笔记",
+  "brandkit_kit_app_mock_terminal_title": "tunnel",
+  "brandkit_kit_app_mock_window_title": "Ledgerline",
+  "brandkit_kit_book_steps_show_cover": "显示封面",
+  "brandkit_kit_book_steps_turn": "翻到背面",
+  "brandkit_kit_book_turn": "翻转这本书",
+  "brandkit_kit_breadcrumb_label": "面包屑",
+  "brandkit_kit_calendar_label": "日历",
+  "brandkit_kit_calendar_next_month": "前往下个月",
+  "brandkit_kit_calendar_previous_month": "前往上个月",
+  "brandkit_kit_calendar_selected_day": "{date}，已选择",
+  "brandkit_kit_calendar_today_day": "今天，{date}",
+  "brandkit_kit_calendar_today_selected_day": "今天，{date}，已选择",
+  "brandkit_kit_carousel_next_slide": "下一张幻灯片",
+  "brandkit_kit_carousel_previous_slide": "上一张幻灯片",
+  "brandkit_kit_carousel_role": "轮播",
+  "brandkit_kit_carousel_slide": "幻灯片",
+  "brandkit_kit_changelog_breaking": "破坏性变更",
+  "brandkit_kit_changelog_empty": "没有变更匹配",
+  "brandkit_kit_changelog_fold": "折叠较早版本",
+  "brandkit_kit_changelog_hide": "隐藏变更",
+  "brandkit_kit_changelog_in": "（{kind}）",
+  "brandkit_kit_changelog_kinds": "变更类型",
+  "brandkit_kit_changelog_latest": "最新",
+  "brandkit_kit_changelog_latest_release": "最新版本",
+  "brandkit_kit_changelog_open_older": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "展开全部 {count} 个较早版本"
+      }
+    }
+  ],
+  "brandkit_kit_changelog_search": "搜索变更",
+  "brandkit_kit_changelog_show_all": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "显示全部 {count} 项变更"
+      }
+    }
+  ],
+  "brandkit_kit_code_versions": "版本列表",
+  "brandkit_kit_combobox_clear_selection": "清除选择",
+  "brandkit_kit_combobox_empty": "无结果。",
+  "brandkit_kit_combobox_placeholder": "请选择一个选项",
+  "brandkit_kit_combobox_search_placeholder": "搜索…",
+  "brandkit_kit_combobox_toggle_suggestions": "展开或收起建议",
+  "brandkit_kit_consent_accept": "全部接受",
+  "brandkit_kit_consent_acknowledge": "知道了",
+  "brandkit_kit_consent_analytics": "分析",
+  "brandkit_kit_consent_analytics_note": "统计访问量以便了解哪些页面有帮助。你可以在此处关闭。",
+  "brandkit_kit_consent_choose": "选择",
+  "brandkit_kit_consent_decline": "仅接受必要 Cookie",
+  "brandkit_kit_consent_essential": "必要",
+  "brandkit_kit_consent_essential_label": "必要，始终开启",
+  "brandkit_kit_consent_essential_note": "主题和网站必要功能。始终开启，无需账户。",
+  "brandkit_kit_consent_lede": "本网站使用必要 Cookie 以正常运行，并使用分析功能了解哪些页面有帮助。必要 Cookie 始终开启。你可以在此处关闭分析功能，无需账户。",
+  "brandkit_kit_consent_notice_lede": "本网站使用必要 Cookie 以维持运行，并使用分析功能了解哪些页面有帮助。必要 Cookie 始终开启。你可以在此处关闭分析功能。",
+  "brandkit_kit_consent_policy": "我们如何使用 Cookie",
+  "brandkit_kit_consent_save": "保存我的选择",
+  "brandkit_kit_consent_title": "Cookie 偏好",
+  "brandkit_kit_contact_cv": "简历",
+  "brandkit_kit_contact_elsewhere": "其他渠道",
+  "brandkit_kit_contact_form_busy": "尝试次数过多，请在 {time} 后重试。",
+  "brandkit_kit_contact_form_captcha": "请先完成按钮上方的验证，然后再试。",
+  "brandkit_kit_contact_form_done": "消息已发送。",
+  "brandkit_kit_contact_form_email_label": "电子邮件地址",
+  "brandkit_kit_contact_form_failed": "发送失败。请检查上方字段后重试。",
+  "brandkit_kit_contact_form_invalid": "请输入类似 you@example.com 的电子邮件地址。",
+  "brandkit_kit_contact_form_message_label": "消息",
+  "brandkit_kit_contact_form_message_placeholder": "输入你的消息…",
+  "brandkit_kit_contact_form_name_label": "你的姓名",
+  "brandkit_kit_contact_form_offline": "无法连接到服务器。请检查网络后重试。",
+  "brandkit_kit_contact_form_required": "请填写你的姓名、电子邮件地址和消息。",
+  "brandkit_kit_contact_form_sending": "发送中…",
+  "brandkit_kit_contact_form_subject_label": "主题",
+  "brandkit_kit_contact_form_submit": "发送消息",
+  "brandkit_kit_contact_opens_new_tab": "（在新标签页中打开）",
+  "brandkit_kit_docs_collapse_group": "折叠 {name}",
+  "brandkit_kit_docs_copy_heading_link": "复制此标题链接",
+  "brandkit_kit_docs_edit": "在 GitHub 上编辑此页",
+  "brandkit_kit_docs_expand_group": "展开 {name}",
+  "brandkit_kit_docs_github": "GitHub 上的 {product}",
+  "brandkit_kit_docs_menu": "页面",
+  "brandkit_kit_docs_nav": "文档",
+  "brandkit_kit_docs_no_match": "没有与“{query}”匹配的页面。",
+  "brandkit_kit_docs_pager": "上一页与下一页",
+  "brandkit_kit_docs_pages": "文档页面",
+  "brandkit_kit_docs_reviewed": "审阅于 {date}",
+  "brandkit_kit_docs_search": "搜索文档",
+  "brandkit_kit_docs_search_loading": "搜索中…",
+  "brandkit_kit_docs_search_placeholder": "搜索文档…",
+  "brandkit_kit_docs_updated": "最后更新于 {date}",
+  "brandkit_kit_docs_version": "版本",
+  "brandkit_kit_download_all_versions": "所有版本",
+  "brandkit_kit_download_assets_label": "资源",
+  "brandkit_kit_download_download": "下载",
+  "brandkit_kit_download_latest": "最新",
+  "brandkit_kit_download_other_platforms": "其他平台",
+  "brandkit_kit_download_size": "大小",
+  "brandkit_kit_download_stable": "稳定版",
+  "brandkit_kit_drag_window_drag": "拖动",
+  "brandkit_kit_drag_window_handle": "移动 {title}",
+  "brandkit_kit_drag_window_help": "方向键每次移动窗口 8 像素；按住 Shift 加方向键每次移动 40 像素；按 Home 或双击重置位置。",
+  "brandkit_kit_drag_window_role": "可拖动",
+  "brandkit_kit_faq_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 个问题"
+      }
+    }
+  ],
+  "brandkit_kit_faq_empty": "没有问题匹配",
+  "brandkit_kit_faq_empty_end": "请尝试其他关键词。",
+  "brandkit_kit_faq_reviewed": "审阅于",
+  "brandkit_kit_faq_search": "搜索问题",
+  "brandkit_kit_faq_shown_of": [
+    {
+      "declarations": ["input shown", "input total", "local totalPlural = total: plural"],
+      "selectors": ["totalPlural"],
+      "match": {
+        "totalPlural=other": "显示 {shown} / {total} 个问题"
+      }
+    }
+  ],
+  "brandkit_kit_faq_summary": "{questions} · {topics}",
+  "brandkit_kit_faq_topic_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 个主题"
+      }
+    }
+  ],
+  "brandkit_kit_faq_topics": "主题",
+  "brandkit_kit_feedback_label": "反馈",
+  "brandkit_kit_feedback_no": "否",
+  "brandkit_kit_feedback_question": "这有帮助吗？",
+  "brandkit_kit_feedback_thanks": "感谢你的反馈。",
+  "brandkit_kit_feedback_yes": "是",
+  "brandkit_kit_file_drop_label": "上传文件",
+  "brandkit_kit_file_drop_prompt": "将文件拖放到此处{#or}或{/or}{#choose}选择文件{/choose}",
+  "brandkit_kit_file_drop_remove": "移除 {name}",
+  "brandkit_kit_file_drop_uploading": "正在上传 {name}",
+  "brandkit_kit_footer_columns": "页脚",
+  "brandkit_kit_footer_family": "更多网站",
+  "brandkit_kit_footer_follow_rss": "或订阅 {#rss}RSS 源{/rss}",
+  "brandkit_kit_footer_rss": "RSS 源",
+  "brandkit_kit_footer_socials": "其他渠道",
+  "brandkit_kit_form_actions_save_changes": "保存更改",
+  "brandkit_kit_form_actions_unsaved": "你有未保存的更改",
+  "brandkit_kit_glyph_footer_hint": "将指针划过名称",
+  "brandkit_kit_horizon_asleep_label": "太阳已落到地平线下，繁星闪烁",
+  "brandkit_kit_horizon_awake_label": "太阳自地平线升起，周围环绕光环",
+  "brandkit_kit_install_docs": "文档说明",
+  "brandkit_kit_install_package_manager": "包管理器",
+  "brandkit_kit_install_version": "版本 {version}",
+  "brandkit_kit_legal_contents": "目录",
+  "brandkit_kit_legal_documents": "法律文档",
+  "brandkit_kit_legal_history": "每项变更都记录在 GitHub 历史中",
+  "brandkit_kit_legal_kind": "法律信息",
+  "brandkit_kit_legal_questions": "有疑问？",
+  "brandkit_kit_legal_summary": "内容概要",
+  "brandkit_kit_legal_updated": "最后更新于",
+  "brandkit_kit_locale_suggest_busy": "正在切换…",
+  "brandkit_kit_locale_suggest_stay": "留在此处",
+  "brandkit_kit_locale_suggest_switch": "切换",
+  "brandkit_kit_locale_suggest_title": "切换到{language}？",
+  "brandkit_kit_marquee_label": "跑马灯",
+  "brandkit_kit_message_scroller_messages": "消息列表",
+  "brandkit_kit_message_scroller_to_end": "滚动到底部",
+  "brandkit_kit_message_scroller_to_start": "滚动到顶部",
+  "brandkit_kit_nav_close_announcement": "关闭公告",
+  "brandkit_kit_nav_github": "GitHub",
+  "brandkit_kit_nav_main": "主导航",
+  "brandkit_kit_nav_skip": "跳到正文",
+  "brandkit_kit_newsletter_busy": "尝试次数过多，请在 {time} 后重试。",
+  "brandkit_kit_newsletter_captcha": "请先完成按钮上方的验证，然后再试。",
+  "brandkit_kit_newsletter_done": "即将完成。请查看收件箱并确认你的地址。",
+  "brandkit_kit_newsletter_failed": "未能成功提交。请检查地址后重试。",
+  "brandkit_kit_newsletter_invalid": "请输入类似 you@example.com 的电子邮件地址。",
+  "brandkit_kit_newsletter_label": "电子邮件地址",
+  "brandkit_kit_newsletter_offline": "无法连接到服务器。请检查网络后重试。",
+  "brandkit_kit_newsletter_placeholder": "you@example.com",
+  "brandkit_kit_newsletter_rss": "RSS",
+  "brandkit_kit_newsletter_sending": "订阅中…",
+  "brandkit_kit_newsletter_submit": "订阅",
+  "brandkit_kit_newsletter_title": "通过邮件接收下一篇文章。",
+  "brandkit_kit_not_found_next": "试试这些页面",
+  "brandkit_kit_pagination_label": "分页",
+  "brandkit_kit_pagination_more_pages": "更多页面",
+  "brandkit_kit_pagination_next_page": "前往下一页",
+  "brandkit_kit_pagination_previous_page": "前往上一页",
+  "brandkit_kit_parley_caption_chat": "在你的网站上",
+  "brandkit_kit_parley_caption_email": "在你的客服台中以邮件形式发送",
+  "brandkit_kit_parley_caption_whatsapp": "在 WhatsApp Business 上",
+  "brandkit_kit_parley_channel_chat": "网站聊天",
+  "brandkit_kit_parley_channel_email": "电子邮件",
+  "brandkit_kit_parley_channel_label": "渠道",
+  "brandkit_kit_parley_from": "发件人",
+  "brandkit_kit_parley_replies_fast": "几秒内回复",
+  "brandkit_kit_parley_send": "发送",
+  "brandkit_kit_parley_start_over": "重新开始",
+  "brandkit_kit_parley_subject": "主题",
+  "brandkit_kit_parley_try_question": "试试提问",
+  "brandkit_kit_parley_type_placeholder": "或输入你自己的问题",
+  "brandkit_kit_parley_writing": "助手正在输入…",
+  "brandkit_kit_parley_your_question": "你的问题",
+  "brandkit_kit_person_card_on": "{platform} 上的 {name}",
+  "brandkit_kit_post_author_on": "{platform} 上的 {name}",
+  "brandkit_kit_post_contents": "本页目录",
+  "brandkit_kit_post_empty": "没有匹配的文章。请尝试其他关键词或主题。",
+  "brandkit_kit_post_read": "阅读文章",
+  "brandkit_kit_post_reading_time": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "阅读约需 {count} 分钟"
+      }
+    }
+  ],
+  "brandkit_kit_post_related": "博客更多内容",
+  "brandkit_kit_post_tldr": "摘要",
+  "brandkit_kit_post_updated": "更新于",
+  "brandkit_kit_post_written_by": "作者",
+  "brandkit_kit_product_window_live": "实时",
+  "brandkit_kit_project_forks": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 个复刻"
+      }
+    }
+  ],
+  "brandkit_kit_project_kind": "类型",
+  "brandkit_kit_project_language": "语言",
+  "brandkit_kit_project_last_commit": "最后提交于 {date}",
+  "brandkit_kit_project_links_label": "链接",
+  "brandkit_kit_project_no_projects": "暂无可显示的项目。",
+  "brandkit_kit_project_rows_explore": "探索 {name}",
+  "brandkit_kit_project_rows_label": "项目",
+  "brandkit_kit_project_stars": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 个星标"
+      }
+    }
+  ],
+  "brandkit_kit_project_status": "状态",
+  "brandkit_kit_project_topics_label": "主题",
+  "brandkit_kit_provider_api_key": "API 密钥",
+  "brandkit_kit_provider_base_url": "基础 URL",
+  "brandkit_kit_provider_docs": "文档",
+  "brandkit_kit_provider_models": "模型",
+  "brandkit_kit_provider_pricing": "定价",
+  "brandkit_kit_provider_signup": "注册",
+  "brandkit_kit_pull_quote_source": "摘自本文",
+  "brandkit_kit_release_loop_installers": "此版本的安装包",
+  "brandkit_kit_release_loop_label": "发布版本",
+  "brandkit_kit_rings_label": "层叠的圆环，其中一环使用品牌色",
+  "brandkit_kit_scene_pause": "暂停动画",
+  "brandkit_kit_scene_play": "播放动画",
+  "brandkit_kit_services_nav_label": "服务",
+  "brandkit_kit_setting_row_save_failed": "无法保存。",
+  "brandkit_kit_setting_row_saving": "保存中",
+  "brandkit_kit_shader_clipboard_unavailable": "剪贴板不可用。请从“设置”标签页复制或下载配方。",
+  "brandkit_kit_shader_file_unreadable": "无法读取该文件。",
+  "brandkit_kit_shader_filter_all": "全部",
+  "brandkit_kit_shader_filter_label": "筛选初始外观",
+  "brandkit_kit_shader_filter_mono": "单色",
+  "brandkit_kit_shader_filter_new": "最新",
+  "brandkit_kit_shader_filter_original": "原版",
+  "brandkit_kit_shader_filter_previous": "上一批",
+  "brandkit_kit_shader_fullscreen_unavailable": "全屏不可用。",
+  "brandkit_kit_shader_gpu_unavailable": "GPU 不可用，正在显示预设快照。",
+  "brandkit_kit_shader_invalid_recipe": "无效的着色器配方。",
+  "brandkit_kit_shader_json_invalid": "该文件不是有效的 JSON。",
+  "brandkit_kit_shader_loaded": "已加载 {name}。",
+  "brandkit_kit_shader_look_saved": "外观已保存在此浏览器中。",
+  "brandkit_kit_shader_looks_restore_failed": "无法恢复已保存的外观。",
+  "brandkit_kit_shader_pause": "暂停着色器动画",
+  "brandkit_kit_shader_play": "播放着色器动画",
+  "brandkit_kit_shader_png_exported": "已导出 {width} × {height} 的 PNG。",
+  "brandkit_kit_shader_png_failed": "PNG 导出失败，请尝试更小的尺寸。",
+  "brandkit_kit_shader_poster_failed": "无法加载预设图片，页面内容仍可正常浏览。",
+  "brandkit_kit_shader_ready": "WebGPU 已就绪。",
+  "brandkit_kit_shader_recipe_copied": "配方已复制。",
+  "brandkit_kit_shader_recipe_invalid": "无法加载该配方。",
+  "brandkit_kit_shader_recipes_downloaded": "配方已下载。",
+  "brandkit_kit_shader_settings_restore_failed": "无法恢复之前的设置。",
+  "brandkit_kit_shader_starting": "正在启动 WebGPU。",
+  "brandkit_kit_shader_static_image": "静态图片。无着色器设备或动画循环。",
+  "brandkit_kit_shader_static_preview": "静态预设预览",
+  "brandkit_kit_shader_storage_unavailable": "浏览器存储不可用。请下载你的配方以保存。",
+  "brandkit_kit_shader_waiting": "等待着色器预览进入视图。",
+  "brandkit_kit_share_copy": "复制链接",
+  "brandkit_kit_share_label": "分享此文章",
+  "brandkit_kit_share_more": "或分享到",
+  "brandkit_kit_share_on": "分享到 {name}",
+  "brandkit_kit_share_sentence": "将此页面分享到",
+  "brandkit_kit_sheet_close": "关闭面板",
+  "brandkit_kit_sidebar_mobile_description": "移动端导航侧边栏",
+  "brandkit_kit_sidebar_title": "侧边栏",
+  "brandkit_kit_sidebar_toggle": "切换侧边栏",
+  "brandkit_kit_spinner_label": "加载中",
+  "brandkit_kit_switch_label": "切换",
+  "brandkit_kit_testimonials_label": "用户评价",
+  "brandkit_kit_testimonials_rating": "{value} 星（满分 5 星）",
+  "brandkit_kit_theme_to_dark": "切换到深色模式",
+  "brandkit_kit_theme_to_light": "切换到浅色模式",
+  "brandkit_kit_theme_toggle": "深色模式",
+  "brandkit_kit_toast_action": "操作",
+  "brandkit_kit_toast_description": "描述",
+  "brandkit_kit_toast_title": "标题",
+  "brandkit_kit_tooltip_default": "我的提示！",
+  "brandkit_kit_topics_empty": "{topic} 中暂无文章。",
+  "brandkit_kit_topics_further_back": "更早的文章",
+  "brandkit_kit_topics_group": "主题",
+  "brandkit_kit_topics_latest": "最新",
+  "brandkit_kit_topics_latest_title": "最新：{title}",
+  "brandkit_kit_topics_minutes": [
+    {
+      "declarations": ["input minutes", "local minutesPlural = minutes: plural"],
+      "selectors": ["minutesPlural"],
+      "match": {
+        "minutesPlural=other": "阅读约需 {minutes} 分钟"
+      }
+    }
+  ],
+  "brandkit_kit_topics_posts": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{count} 篇文章"
+      }
+    }
+  ],
+  "brandkit_kit_topics_search": "搜索文章",
+  "brandkit_kit_topics_shelf": "按分类阅读。",
+  "brandkit_kit_topics_shelf_lede": "选择一个分类以筛选最新文章，再次选择可查看全部。",
+  "brandkit_kit_topics_showing": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "显示 {count} 篇文章"
+      }
+    }
+  ],
+  "brandkit_kit_topics_start_here": "从这里开始",
+  "brandkit_kit_trend_chart_aria": [
+    {
+      "declarations": [
+        "input label",
+        "input total",
+        "input first",
+        "input last",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=other": "{label}：{count} 个数据点，总计 {total}，从 {first} 到 {last}。使用方向键浏览每个数据点。"
+      }
+    }
+  ],
+  "brandkit_kit_tweaks_label": "网站外观调整",
+  "brandkit_kit_tweaks_reset": "重置"
+}

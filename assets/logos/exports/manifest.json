@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "cb8c374357daf456b6fe9e9f5648ec839e18abae02ccaeac4a294430de68ef23",
+  "digest": "9b6ace0d56a3e02acdfc8ec97376e9a55135a4ed6fa909c53e1c41d07c55aaf4",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -89,7 +89,7 @@
     },
     {
       "path": "packages/brand-core/palette.css",
-      "sha256": "7e162be1e64f570d196a16d0b40c872e935da40afd4e5596044d980f64100ef6"
+      "sha256": "c1f0e813fc9322c8f8c22c245920b477544c5677b0c92bb0033400f14ec0e25c"
     },
     {
       "path": "packages/brand-core/rings.css",

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_command_dialog_description": "搜索要执行的命令…",
+  "brandkit_command_dialog_title": "命令面板",
+  "brandkit_command_palette_actions": "操作",
+  "brandkit_command_palette_actions_for": "“{title}”的操作",
+  "brandkit_command_palette_nothing_matches": "没有与“{search}”匹配的内容。",
+  "brandkit_command_palette_placeholder": "搜索页面、项目和命令…",
+  "brandkit_command_palette_search_actions": "搜索操作…",
+  "brandkit_command_palette_suggestions": "建议",
+  "brandkit_command_palette_title": "命令面板",
+  "brandkit_command_search_hint": "按 ↑↓ 移动，按 Enter 打开",
+  "brandkit_command_search_loading": "搜索中…",
+  "brandkit_command_search_results_label": "结果"
+}

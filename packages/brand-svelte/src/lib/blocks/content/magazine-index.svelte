@@ -7,7 +7,6 @@
 	import { brandkit_kit_topics_latest } from "$paraglide/messages/brandkit_kit_topics_latest.js";
 	import { brandkit_kit_topics_empty } from "$paraglide/messages/brandkit_kit_topics_empty.js";
 	import { brandkit_kit_topics_further_back } from "$paraglide/messages/brandkit_kit_topics_further_back.js";
-	import { brandkit_kit_topics_further_back_hint } from "$paraglide/messages/brandkit_kit_topics_further_back_hint.js";
 	import { brandkit_kit_topics_shelf } from "$paraglide/messages/brandkit_kit_topics_shelf.js";
 	import { brandkit_kit_topics_shelf_lede } from "$paraglide/messages/brandkit_kit_topics_shelf_lede.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
@@ -45,7 +44,6 @@
 		empty: labels?.empty ?? ((name: string) => brandkit_kit_topics_empty({ topic: name })),
 		read: labels?.read ?? brandkit_kit_post_read(),
 		furtherBack: labels?.furtherBack ?? brandkit_kit_topics_further_back(),
-		furtherBackHint: labels?.furtherBackHint ?? brandkit_kit_topics_further_back_hint(),
 		shelf: labels?.shelf ?? brandkit_kit_topics_shelf(),
 		shelfLede: labels?.shelfLede ?? brandkit_kit_topics_shelf_lede(),
 	});
@@ -61,7 +59,7 @@
 				list,
 				big: list.slice(0, 2),
 				mid: list.slice(2, 5),
-				tail: list.slice(5).map((p) => ({ ...p, updated: undefined, number: p.number ?? posts.length - posts.indexOf(p) })),
+				tail: list.slice(5).map((p) => ({ ...p, updated: undefined })),
 			};
 		}),
 	);
@@ -123,11 +121,8 @@
 				{/if}
 				{#if g.tail.length > 0}
 					<div class="mt-24">
-						<div class="mb-6 flex items-baseline justify-between gap-4">
-							<h2 class={sectionTitle}>{words.furtherBack}</h2>
-							<span class={cn("hidden md:inline", type.small)}>{words.furtherBackHint}</span>
-						</div>
-						<PostList posts={g.tail} variant="rows" {tone} />
+						<h2 class={cn("mb-12", sectionTitle)}>{words.furtherBack}</h2>
+						<PostList posts={g.tail} variant="pictures" {tone} />
 					</div>
 				{/if}
 			</div>

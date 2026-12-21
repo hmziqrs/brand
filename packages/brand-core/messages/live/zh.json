@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_live_bento_card_choose_scene": "选择场景",
+  "brandkit_live_bento_card_label": "动态卡片",
+  "brandkit_live_bento_card_pause": "暂停轮播",
+  "brandkit_live_bento_card_play": "播放轮播",
+  "brandkit_live_bento_card_roledescription": "轮播",
+  "brandkit_live_bento_card_show_scene": "显示 {title}",
+  "brandkit_live_bento_card_slide_position": "第 {index} 张，共 {total} 张",
+  "brandkit_live_bento_card_slide_roledescription": "幻灯片"
+}

@@ -185,6 +185,42 @@ describe("untranslated allowlist", () => {
   });
 });
 
+describe("glossary", () => {
+  const audit = async (name: string, english: Record<string, string>, chinese: Record<string, string>) => {
+    put(`${name}/node_modules/@hmziqrs/brand-core/messages/kit/en.json`, { $schema: schema, ...english });
+    put(`${name}/node_modules/@hmziqrs/brand-core/messages/kit/zh.json`, { $schema: schema, ...chinese });
+    const findings = await checkI18n({ cwd: project(name, [brand], ["en", "zh"]) });
+    return findings.filter((finding) => finding.code === "glossary").map((finding) => finding.message);
+  };
+
+  test("flags one English term with two translations", async () => {
+    const messages = await audit(
+      "glossary-term",
+      { brandkit_kit_one: "Privacy", brandkit_kit_two: "Privacy" },
+      { brandkit_kit_one: "隐私", brandkit_kit_two: "私隐" },
+    );
+    expect(messages).toHaveLength(1);
+  });
+
+  test("treats full-width punctuation as the same translation", async () => {
+    const messages = await audit(
+      "glossary-punctuation",
+      { brandkit_kit_one: "No results", brandkit_kit_two: "No results." },
+      { brandkit_kit_one: "无结果", brandkit_kit_two: "无结果。" },
+    );
+    expect(messages).toEqual([]);
+  });
+
+  test("skips the two halves of a split title, whose word order can change", async () => {
+    const messages = await audit(
+      "glossary-split",
+      { brandkit_kit_nav: "Privacy", brandkit_kit_page_title_a: "Privacy ", brandkit_kit_page_title_b: "Policy." },
+      { brandkit_kit_nav: "隐私", brandkit_kit_page_title_a: "政策：", brandkit_kit_page_title_b: "隐私。" },
+    );
+    expect(messages).toEqual([]);
+  });
+});
+
 describe("placeholdersIn", () => {
   test("lists the names in braces", () => {
     expect(placeholdersIn("Hi {name}, you have { count } new")).toEqual(["name", "count"]);

@@ -14,7 +14,7 @@
 		title,
 		accent,
 		lede,
-		layout = "split",
+		layout = "stack",
 		more,
 		rule = false,
 		pad = "none",

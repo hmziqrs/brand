@@ -4,16 +4,11 @@
 	import { brandLocale } from "$brand/i18n.js";
 	import { brandkit_kit_post_empty } from "$paraglide/messages/brandkit_kit_post_empty.js";
 	import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
-	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
-	import { on } from "svelte/events";
 	import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
-	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { artFor } from "@hmziqrs/brand-core/motion/line-art";
 	import EmptyState from "$brand/blocks/site/empty-state.svelte";
-	import LineArt from "$brand/components/line-art.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
-	import NumberedHeading from "$brand/components/numbered-heading.svelte";
 	import PostCard from "./post-card.svelte";
 	import PostMeta from "./post-meta.svelte";
 	import type { PostItem } from "./types.js";
@@ -50,27 +45,6 @@
 	const empty = $derived(emptyProp ?? labels?.empty ?? brandkit_kit_post_empty());
 	const readLabel = $derived(labels?.read ?? brandkit_kit_post_read());
 	const grid = $derived(columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3");
-
-	let box = $state<HTMLElement>();
-	let active = $state<string>();
-	let px = $state(0);
-	let py = $state(0);
-	let still = $state(false);
-	let fine = $state(false);
-
-	$effect(() => {
-		still = reducedMotion();
-		fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-	});
-
-	function move(e: PointerEvent) {
-		if (!box || e.pointerType === "touch") return;
-		const r = box.getBoundingClientRect();
-		px = Math.min(e.clientX - r.left + 28, r.width - 300);
-		py = e.clientY - r.top - 196;
-	}
-
-	const current = $derived(posts.find((p) => p.title === active));
 </script>
 
 {#if variant === "pictures"}
@@ -122,43 +96,6 @@
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each posts.slice(1) as post, i (i)}
 					<PostCard {post} {tone} />
-				{/each}
-			</div>
-		{/if}
-		<div data-empty hidden={!none}>
-			<EmptyState size="inline" title={empty} />
-		</div>
-	</div>
-{:else if variant === "rows"}
-	<div bind:this={box} {...rest} data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)} {@attach (node) => { const offMove = on(node, "pointermove", move); const offLeave = on(node, "pointerleave", () => (active = undefined)); return () => { offMove(); offLeave(); }; }}>
-		{#if !none}
-			<ul class="border-t border-border">
-				{#each posts as post, i (i)}
-					<li data-post data-topic={post.topic} data-search={searchable(post)}>
-						<a
-							href={post.href}
-							data-row={i}
-							onpointerenter={() => (active = post.title)}
-							onfocus={() => (active = post.title)}
-							onblur={() => (active = undefined)}
-							class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-6 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
-						>
-							<NumberedHeading number={post.number ?? i + 1} class={cn("text-sm", type.number)} />
-							<span class="text-xl font-medium text-balance text-foreground decoration-brand-ink decoration-1 underline-offset-4 group-hover:underline">{post.title}</span>
-							<PostMeta {post} {tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
-						</a>
-					</li>
-				{/each}
-			</ul>
-			<div
-				aria-hidden="true"
-				hidden={!fine || !current?.art}
-				class="pointer-events-none absolute top-0 start-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/15 md:block"
-				style:transform={`translate3d(${px}px, ${py}px, 0)`}
-				style:transition={still ? "none" : "transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1)"}
-			>
-				{#each posts as post, i (i)}
-					{#if post.art}<span hidden={post.title !== active}><LineArt kind={post.art} held /></span>{/if}
 				{/each}
 			</div>
 		{/if}

@@ -29,7 +29,7 @@
   "brandkit_auth_email_placeholder": "you@example.com",
   "brandkit_auth_email_verified": "تم التحقق من بريدك الإلكتروني",
   "brandkit_auth_forgot_password": "نسيت كلمة المرور؟",
-  "brandkit_auth_forgot_password_sent": "إذا كان هناك حساب مرتبطًا بـ {email}، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور.",
+  "brandkit_auth_forgot_password_sent": "إذا كان هناك حساب مرتبط بـ {email}، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور.",
   "brandkit_auth_forgot_password_submit": "إرسال رابط إعادة التعيين",
   "brandkit_auth_hide_password": "إخفاء كلمة المرور",
   "brandkit_auth_link_expired": "انتهت صلاحية هذا الرابط",

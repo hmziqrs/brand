@@ -59,7 +59,7 @@ describe("toLegalDocument", () => {
     const page = toLegalDocument(doc);
     expect(page).toMatchObject({
       id: "privacy",
-      title: "Privacy",
+      title: "Privacy Policy.",
       accent: "Policy.",
       updated: "2026-05-20",
       lede: "What we collect.",

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_cv_contact": "联系方式",
+  "brandkit_cv_experience": "工作经历",
+  "brandkit_cv_print": "打印此页",
+  "brandkit_cv_projects": "项目",
+  "brandkit_cv_projects_kind": "类型",
+  "brandkit_cv_skills": "技能",
+  "brandkit_cv_stack": "{org} 技术栈"
+}

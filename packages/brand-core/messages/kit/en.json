@@ -335,7 +335,6 @@
   "brandkit_kit_tooltip_default": "My tooltip!",
   "brandkit_kit_topics_empty": "No posts in {topic} yet.",
   "brandkit_kit_topics_further_back": "Further back",
-  "brandkit_kit_topics_further_back_hint": "Point at a title to see its drawing",
   "brandkit_kit_topics_group": "Topic",
   "brandkit_kit_topics_latest": "Latest",
   "brandkit_kit_topics_latest_title": "Latest: {title}",

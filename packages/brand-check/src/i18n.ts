@@ -408,7 +408,9 @@ function checkOutput(ctx: Ctx, base: string): void {
 
 function scriptOf(locale: string): string | undefined {
   try {
-    return new Intl.Locale(locale).maximize().script;
+    const script = new Intl.Locale(locale).maximize().script;
+    if (script === "Hans" || script === "Hant") return "Hani";
+    return script;
   } catch {
     return undefined;
   }
@@ -461,8 +463,13 @@ function checkTranslated(ctx: Ctx): void {
 const term = (text: string): string =>
   text
     .toLowerCase()
-    .replace(/[.…:!?،؟]+$/u, "")
+    .replace(/[.…:!?،؟。？！]+$/u, "")
     .trim();
+
+function isSplitTitleHalf(key: string, english: Record<string, unknown>): boolean {
+  const half = /^(.+_title_)([ab])$/.exec(key);
+  return half !== null && `${half[1]}${half[2] === "a" ? "b" : "a"}` in english;
+}
 
 function checkGlossary(ctx: Ctx): void {
   for (const locale of ctx.locales) {
@@ -472,6 +479,7 @@ function checkGlossary(ctx: Ctx): void {
     for (const [key, english] of Object.entries(ctx.english)) {
       const translated = have[key];
       if (typeof english !== "string" || typeof translated !== "string") continue;
+      if (isSplitTitleHalf(key, ctx.english)) continue;
       const words = term(english);
       if (!words || words.split(/\s+/).length > 3 || ctx.terms.has(words)) continue;
       const seen = byTerm.get(words) ?? new Map<string, string[]>();

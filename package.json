@@ -69,7 +69,7 @@
     "release": "bun scripts/release.ts",
     "release:dry": "bun scripts/release.ts --dry-run",
     "check:i18n-fixture": "bun scripts/check-i18n-fixture.ts",
-    "check:i18n": "bun packages/brand-check/bin/brand.ts i18n --project i18n/project.inlang --outdir i18n/paraglide --term search --strict"
+    "check:i18n": "bun packages/brand-check/bin/brand.ts i18n --project i18n/project.inlang --outdir i18n/paraglide --term search --term previous --strict"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

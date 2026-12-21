@@ -1,0 +1,5 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_questionnaire_progress": "第 {current} 题，共 {total} 题",
+  "brandkit_questionnaire_progress_label": "问卷进度"
+}

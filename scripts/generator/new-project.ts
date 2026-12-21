@@ -623,6 +623,8 @@ function headersText(headerKind: string): string {
     "/feed.atom",
     "/ar/feed.xml",
     "/ar/feed.atom",
+    "/zh/feed.xml",
+    "/zh/feed.atom",
     "/llms.txt",
     "/llms-full.txt",
   ])
@@ -719,7 +721,7 @@ function writeReadme(): void {
       "",
       "## Languages",
       "",
-      "`project.inlang/settings.json` is the source of truth for locales. The standard pages (privacy, terms, contact, FAQ intro, 404) come bilingual from the brand kit; your own strings go in `messages/{locale}.json`.",
+      "`project.inlang/settings.json` is the source of truth for locales. The standard pages (privacy, terms, contact, FAQ intro, 404) come in English, Arabic and Chinese from the brand kit; your own strings go in `messages/{locale}.json`.",
       "",
       "## Published endpoints",
       "",

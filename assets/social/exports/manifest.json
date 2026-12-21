@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "e7f042cc18934e340927b82eacdb68d6149f2805ab5813c4704f5083449ec23f",
+  "digest": "3b11f52cf7d621cef54ad29c02eb54fa6197ef93e3eb59bdcb77ea0fbaced327",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -149,7 +149,7 @@
     },
     {
       "path": "packages/brand-core/palette.css",
-      "sha256": "7e162be1e64f570d196a16d0b40c872e935da40afd4e5596044d980f64100ef6"
+      "sha256": "c1f0e813fc9322c8f8c22c245920b477544c5677b0c92bb0033400f14ec0e25c"
     },
     {
       "path": "packages/brand-core/rings.css",

@@ -14,7 +14,7 @@
 		accent,
 		lede,
 		size = "lg",
-		layout = "split",
+		layout = "stack",
 		as,
 		id,
 		more,
@@ -35,7 +35,6 @@
 	{...rest} data-slot="section-head"
 	class={cn(
 		"grid gap-6",
-		layout === "split" && "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-12",
 		layout === "center" && "justify-items-center text-center",
 		className,
 	)}
@@ -52,11 +51,10 @@
 		>
 			{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}
 		</svelte:element>
-		{#if lede && layout !== "split"}<p data-slot="section-head-lede" class={recipes.type.lede}>{lede}</p>{/if}
+		{#if lede}<p data-slot="section-head-lede" class={recipes.type.lede}>{lede}</p>{/if}
 	</div>
-	{#if (lede && layout === "split") || aside || more}
-		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-stretch", layout === "center" && "items-center")}>
-			{#if lede && layout === "split"}<p data-slot="section-head-lede" class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
+	{#if aside || more}
+		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "center" && "items-center")}>
 			{@render aside?.()}
 			{#if more}
 				<a

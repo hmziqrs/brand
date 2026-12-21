@@ -2,7 +2,7 @@ export const BRAND_KEY_PREFIX = "brandkit_";
 
 export const BRAND_BASE_LOCALE = "en";
 
-export const BRAND_LOCALES = ["en", "ar"] as const;
+export const BRAND_LOCALES = ["en", "ar", "zh"] as const;
 
 export type BrandLocale = (typeof BRAND_LOCALES)[number];
 

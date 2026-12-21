@@ -1,7 +1,6 @@
 ---
 import { artFor } from "@hmziqrs/brand-core/motion/line-art";
 import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
-import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { PostListProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
@@ -10,9 +9,7 @@ import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_kit_post_empty } from "$paraglide/messages/brandkit_kit_post_empty.js";
 import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
 import EmptyState from "#brand/blocks/site/empty-state.astro";
-import LineArt from "#brand/components/line-art.astro";
 import PictureCard from "#brand/components/picture-card.astro";
-import NumberedHeading from "#brand/components/numbered-heading.astro";
 import PostCard from "./post-card.astro";
 import PostMeta from "./post-meta.astro";
 
@@ -108,46 +105,6 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
-  ) : variant === "rows" ? (
-    <div {...rest} data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)}>
-      {!none && (
-        <ul class="border-t border-border">
-          {posts.map((post, i) => (
-            <li data-post data-topic={post.topic} data-search={searchable(post)}>
-              <a
-                href={post.href}
-                data-row={i}
-                class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-6 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
-              >
-                <NumberedHeading number={post.number ?? i + 1} class={cn("text-sm", recipes.type.number)} />
-                <span class="text-xl font-medium text-balance text-foreground decoration-brand-ink decoration-1 underline-offset-4 group-hover:underline">{post.title}</span>
-                <PostMeta post={post} tone={tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      {!none && (
-        <div
-          data-preview
-          aria-hidden="true"
-          hidden
-          class="pointer-events-none absolute top-0 start-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/15 md:block"
-          style="transform: translate3d(0px, 0px, 0); transition: transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1);"
-        >
-          {posts.map((post, i) =>
-            post.art ? (
-              <span data-art={i} hidden>
-                <LineArt kind={post.art} held />
-              </span>
-            ) : null,
-          )}
-        </div>
-      )}
-      <div data-empty hidden={!none}>
-        <EmptyState size="inline">{emptyLabel}</EmptyState>
-      </div>
-    </div>
   ) : (
     <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
       {!none && (
@@ -183,48 +140,3 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
     </div>
   )
 }
-
-<script>
-  import { mountEach } from "@hmziqrs/brand-core/page";
-  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
-
-  mountEach<HTMLElement>("[data-slot='post-list'][data-variant='rows']", (root) => {
-    const preview = root.querySelector<HTMLElement>("[data-preview]");
-    if (!preview) return;
-    if (reducedMotion()) preview.style.transition = "none";
-    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const show = (row: string | undefined) => {
-      let any = false;
-      for (const art of preview.querySelectorAll<HTMLElement>("[data-art]")) {
-        const on = art.dataset.art === row;
-        art.hidden = !on;
-        any ||= on;
-      }
-      preview.hidden = !(fine && any);
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      const r = root.getBoundingClientRect();
-      preview.style.transform = `translate3d(${Math.min(event.clientX - r.left + 28, r.width - 300)}px, ${event.clientY - r.top - 196}px, 0)`;
-    };
-    const leave = () => show(undefined);
-    const enter = (event: Event) => show((event.currentTarget as HTMLElement).dataset.row);
-    const rows = [...root.querySelectorAll<HTMLElement>("a[data-row]")];
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerleave", leave);
-    for (const a of rows) {
-      a.addEventListener("pointerenter", enter);
-      a.addEventListener("focus", enter);
-      a.addEventListener("blur", leave);
-    }
-    return () => {
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerleave", leave);
-      for (const a of rows) {
-        a.removeEventListener("pointerenter", enter);
-        a.removeEventListener("focus", enter);
-        a.removeEventListener("blur", leave);
-      }
-    };
-  }, { skipIslands: true });
-</script>

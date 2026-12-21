@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_comments_thread_add": "添加评论",
+  "brandkit_comments_thread_author": "作者",
+  "brandkit_comments_thread_markdown": "支持 Markdown。",
+  "brandkit_comments_thread_placeholder": "写点友善且有用的内容",
+  "brandkit_comments_thread_post": "发布",
+  "brandkit_comments_thread_reply": "回复",
+  "brandkit_comments_thread_replying_to": "回复 {name}",
+  "brandkit_comments_thread_title": "评论"
+}

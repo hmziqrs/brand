@@ -9,7 +9,6 @@ import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_re
 import { brandkit_kit_topics_latest } from "$paraglide/messages/brandkit_kit_topics_latest.js";
 import { brandkit_kit_topics_empty } from "$paraglide/messages/brandkit_kit_topics_empty.js";
 import { brandkit_kit_topics_further_back } from "$paraglide/messages/brandkit_kit_topics_further_back.js";
-import { brandkit_kit_topics_further_back_hint } from "$paraglide/messages/brandkit_kit_topics_further_back_hint.js";
 import { brandkit_kit_topics_shelf } from "$paraglide/messages/brandkit_kit_topics_shelf.js";
 import { brandkit_kit_topics_shelf_lede } from "$paraglide/messages/brandkit_kit_topics_shelf_lede.js";
 import Container from "#brand/blocks/site/container.astro";
@@ -38,7 +37,6 @@ const words = {
   empty: labels?.empty ?? ((topic: string) => brandkit_kit_topics_empty({ topic })),
   read: labels?.read ?? brandkit_kit_post_read(),
   furtherBack: labels?.furtherBack ?? brandkit_kit_topics_further_back(),
-  furtherBackHint: labels?.furtherBackHint ?? brandkit_kit_topics_further_back_hint(),
   shelf: labels?.shelf ?? brandkit_kit_topics_shelf(),
   shelfLede: labels?.shelfLede ?? brandkit_kit_topics_shelf_lede(),
 };
@@ -47,7 +45,7 @@ const latestId = `${pageId(Astro.locals, "magazine")}-latest`;
 const start = posts.find((p) => p.title === lead);
 const groups = [all, ...topics].map((topic) => {
   const list = topic === all ? posts.filter((p) => p !== start) : posts.filter((p) => p.topic === topic);
-  return { topic, list, big: list.slice(0, 2), mid: list.slice(2, 5), tail: list.slice(5).map((p) => ({ ...p, updated: undefined, number: p.number ?? posts.length - posts.indexOf(p) })) };
+  return { topic, list, big: list.slice(0, 2), mid: list.slice(2, 5), tail: list.slice(5).map((p) => ({ ...p, updated: undefined })) };
 });
 const shelf: TopicShelf[] = topics.map((t) => {
   const mine = posts.filter((p) => p.topic === t);
@@ -104,11 +102,8 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
           )}
           {g.tail.length > 0 && (
             <div class="mt-24">
-              <div class="mb-6 flex items-baseline justify-between gap-4">
-                <h2 class={sectionTitle}>{words.furtherBack}</h2>
-                <span class={cn("hidden md:inline", recipes.type.small)}>{words.furtherBackHint}</span>
-              </div>
-              <PostList posts={g.tail} variant="rows" tone={tone} />
+              <h2 class={cn("mb-12", sectionTitle)}>{words.furtherBack}</h2>
+              <PostList posts={g.tail} variant="pictures" tone={tone} />
             </div>
           )}
         </div>

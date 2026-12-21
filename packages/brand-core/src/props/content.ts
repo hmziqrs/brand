@@ -121,7 +121,6 @@ export type MagazineIndexLabels = {
   empty: (topic: string) => string;
   read: string;
   furtherBack: string;
-  furtherBackHint: string;
   shelf: string;
   shelfLede: string;
 };
@@ -416,7 +415,7 @@ export type PostListLabels = {
 
 export type PostListProps = {
   posts: readonly PostItem[];
-  variant?: "cards" | "list" | "archive" | "rows" | "pictures";
+  variant?: "cards" | "list" | "archive" | "pictures";
   empty?: string;
   lead?: boolean;
   leadAs?: HeadingLevel;

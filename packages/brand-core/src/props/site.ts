@@ -11,7 +11,7 @@ import type {
 } from "../data.ts";
 import type { HeadPage, HeadTwitter } from "../head.ts";
 import type { Tone } from "../tones.ts";
-import type { Layout, Link, Width } from "../vocabulary.ts";
+import type { Link, Width } from "../vocabulary.ts";
 import type { NavBarProps, SiteFooterProps } from "./components.ts";
 
 export type BigNumbersProps = {
@@ -166,7 +166,7 @@ export type SectionProps = {
   title?: string;
   accent?: string;
   lede?: string;
-  layout?: Layout;
+  layout?: "stack" | "center";
   more?: Link;
   rule?: boolean;
   pad?: "none" | "section";
