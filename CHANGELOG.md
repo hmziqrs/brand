@@ -6,6 +6,25 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-21
+
+_Footer `legalAfter` slot forwarding, `doctor` / `init` fixes, and icon-based SVG logo packs._
+
+### Added
+
+- `assets/logos` and `scripts/assets/render-assets.ts` support icon-based SVG logo packs (`feat(logos)`).
+
+### Changed
+
+- `skills/brand-migrate/SKILL.md` updated for Bun 1.5+ workspaces, `bunfig.toml` lint/format/type config, strict i18n checks, and expanded verification steps.
+
+### Fixed
+
+- `@hmziqrs/brand-astro` `FooterShell` renders `legal` and `legalAfter` slots via `set:html` so links and markup are not HTML-escaped.
+- `@hmziqrs/brand-astro` `SiteLayout` forwards `legal` (conditionally) and `legalAfter` slots to `SiteFooter`.
+- `@hmziqrs/brand-check` `doctor` accepts `#brand/styles/` imports alongside `@hmziqrs/brand-core` in Astro stylesheets.
+- `@hmziqrs/brand-check` `init` emits a plain `export default` object in generated `oxlint.config.mjs` instead of importing `defineConfig`.
+
 ## [0.3.2] - 2026-12-20
 
 _Svelte 5.62 compatibility and Astro / SvelteKit upgrades._

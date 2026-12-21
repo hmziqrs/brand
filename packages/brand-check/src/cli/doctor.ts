@@ -140,7 +140,9 @@ function inspectStylesheetContent(file: string, cwd: string): CheckResult {
   }
   const missing: string[] = [];
   if (!tailwindImport.test(content)) missing.push('@import "tailwindcss"');
-  if (!content.includes("@hmziqrs/brand-core")) missing.push("@hmziqrs/brand-core");
+  if (!content.includes("@hmziqrs/brand-core") && !content.includes("#brand/styles/")) {
+    missing.push("@hmziqrs/brand-core");
+  }
   if (missing.length > 0) {
     return {
       id: "stylesheet",

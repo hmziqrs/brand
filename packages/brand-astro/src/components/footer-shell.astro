@@ -32,8 +32,8 @@ const familyProps = typeof family === "object" ? family : {};
   <slot />
   <Container size={size} class="mt-12 pb-12">
     <FooterBottom credit={credit}>
-      {has("legal") && <Fragment slot="legal">{legalHtml}</Fragment>}
-      {has("legalAfter") && <Fragment slot="legalAfter">{legalAfterHtml}</Fragment>}
+      {has("legal") && <Fragment slot="legal" set:html={legalHtml} />}
+      {has("legalAfter") && <Fragment slot="legalAfter" set:html={legalAfterHtml} />}
       {has("end") && <Fragment slot="end"><slot name="end" /></Fragment>}
     </FooterBottom>
   </Container>

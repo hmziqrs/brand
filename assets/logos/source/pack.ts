@@ -99,10 +99,7 @@ function iconRenderOpts(
   };
 }
 
-export async function packFiles(
-  ctx: FullCtx,
-  site: PackSite,
-): Promise<Record<string, Buffer | string>> {
+export async function packFiles(ctx: FullCtx, site: PackSite): Promise<Record<string, Buffer | string>> {
   const page = ctx.theme.dark;
   const symbol = site.symbol;
   if (!symbol && !site.icon) throw new Error("packFiles: provide either symbol or icon");
@@ -113,7 +110,8 @@ export async function packFiles(
   const manifestBg = site.icon?.bg ?? ctx.toHex(ctx.color(page, "background").rgb);
 
   const renderTileSvg = (size: number, targetPage = page, targetTexture = texture): string => {
-    if (iconOpts) return svgDocument(size, size, iconTile(iconOpts.artwork, size, { ...iconOpts, texture: targetTexture }));
+    if (iconOpts)
+      return svgDocument(size, size, iconTile(iconOpts.artwork, size, { ...iconOpts, texture: targetTexture }));
     return svgDocument(size, size, tile(ctx, targetPage, symbol ?? "", size, targetTexture));
   };
   const renderFullBleed = ({ size, content }: { size: number; content: number }): Promise<Buffer> => {
@@ -124,9 +122,7 @@ export async function packFiles(
     return fullBleed(ctx, page, symbol ?? "", { size, content }, texture);
   };
 
-  const faviconPngs = await Promise.all(
-    settings.faviconPngSizes.map((s) => png(ctx, renderTileSvg(s), s)),
-  );
+  const faviconPngs = await Promise.all(settings.faviconPngSizes.map((s) => png(ctx, renderTileSvg(s), s)));
   const androidEntries = await Promise.all(
     settings.androidSizes.map(async (s) => [`icon-${s}.png`, await png(ctx, renderTileSvg(s), s)] as const),
   );

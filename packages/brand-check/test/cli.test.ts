@@ -326,7 +326,7 @@ describe("init", () => {
     write(dir, "src/clean.ts", 'export const accent = "text-foreground";\n');
     expect(runInit(["--non-ui"], dir, false)).toBe(0);
     expect(read(dir, "brand.config.mjs")).toContain("export default");
-    expect(read(dir, "oxlint.config.mjs")).toContain("defineConfig");
+    expect(read(dir, "oxlint.config.mjs")).toContain("export default");
     expect(() => read(dir, "brand.config.ts")).toThrow();
     expect(() => read(dir, "oxlint.config.ts")).toThrow();
     expect(run(dir, ["check", "src/clean.ts"]).status).toBe(0);

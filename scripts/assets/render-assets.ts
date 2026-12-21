@@ -104,9 +104,7 @@ if (packName !== undefined || packSymbol !== undefined || packIcon !== undefined
     console.error(`render-assets: --scale must be a number between 0 and 1, got ${packScale}`);
     process.exit(1);
   }
-  const icon = packIcon
-    ? { svg: readFileSync(packIcon, "utf8"), bg: packBg, fg: packFg, scale }
-    : undefined;
+  const icon = packIcon ? { svg: readFileSync(packIcon, "utf8"), bg: packBg, fg: packFg, scale } : undefined;
   const primaryLogoFont = logosFontFiles[0];
   if (!primaryLogoFont) throw new Error("render-assets: logos settings has no fonts");
   const files = await packFiles(

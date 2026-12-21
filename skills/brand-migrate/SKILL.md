@@ -9,20 +9,22 @@ Migrate an existing Astro or SvelteKit project onto `@hmziqrs/brand-core`, `@hmz
 
 ## 1. Runtime & Packages
 
-- **Bun only:** `bun install`, `bun add`, `bun run`, `bunx`. Never `npm`, `npx`, `yarn`, `pnpm`, or `node`.
-- **Node floor:** `.nvmrc` at `22.18+` for Node type stripping (`brand.config.ts`, `oxlint.config.ts`), or `22.23+` for `cf` deploys (kits declare `>=22.12`).
+- **Bun 1.5+ only:** `packageManager: "bun@1.5.0"`. Use `bun install`, `bun add`, `bun run`, `bunx`. Never `npm`, `npx`, `yarn`, `pnpm`, or `node`. Remove `.nvmrc` and `actions/setup-node` from CI workflows.
+- **Monorepo orchestration:** Use native Bun workspaces (`bun run --filter <pkg> <script>`). Remove Turborepo (`turbo`, `turbo.json`, `.turbo`).
 - **Matched versions:** pin `@hmziqrs/brand-core`, `@hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte`), and `@hmziqrs/brand-check` (devDependency) to one version (workspace `catalog` in monorepos). Install `@hmziqrs/brand-textures` only if using shader textures.
 - **Icons and fonts on demand:** import the 41 built-in glyphs from `@hmziqrs/brand-core/brand-icons`; install `simple-icons` only if extra company logos are needed. SvelteKit apps install `@fontsource-variable/onest`, `@fontsource-variable/jetbrains-mono`, and `@fontsource-variable/noto-sans-arabic` directly as needed (`@hmziqrs/brand-svelte` only bundles `@fontsource/doto`).
 - **Astro imports:** map `"#brand/*": "@hmziqrs/brand-astro/*"` in `package.json` `imports`.
-- **Cleanup:** remove `daisyui`, `tailwind.config.*`, `@astrojs/tailwind`, and hand-rolled `public/favicon*` / `public/site.webmanifest`. Never edit `node_modules/@hmziqrs`; fix kit gaps in `hmziqrs/brand`.
+- **Published packages only (`tsdown`):** Use `tsdown` (`dts: true`, `sourcemap: process.env.SOURCEMAP === "1"`) for published npm libraries emitting `dist/`; private internal TS workspaces do not need a build step.
+- **Cleanup:** remove `daisyui`, `tailwind.config.*`, `@astrojs/tailwind`, standalone `oxlint`/`oxlint-tsgolint`/`oxfmt` packages (`oxlint.config.*`, `.oxfmtrc.json`), `turbo`/`turbo.json`, `.nvmrc`, and hand-rolled `public/favicon*` / `public/site.webmanifest`. Never edit `node_modules/@hmziqrs`; fix kit gaps in `hmziqrs/brand`.
 
 ## 2. Config & Tooling
 
-- **`site.ts` (`defineSite`):** identity, `lang`, `url`, `basePath`, `nav`, `footer`, `socials`, `newsletter`, `feeds`, `og`, `icons: true`, `firebase`, `contactEmail`, and `sitemap: "/sitemap.xml"`. Use Paraglide message packs or component `labels` props for copy overrides.
+- **`site.ts` (`defineSite`):** identity, `lang`, `url`, `basePath`, `nav`, `footer`, `socials`, `newsletter`, `feeds`, `og`, `icons: { dir: "./icons" }` (or `true`), `firebase`, `contactEmail`, and `sitemap: "/sitemap.xml"`. Use Paraglide message packs (`project.inlang/settings.json` + `messages/brand/{locale}.json`) or component `labels` props for copy overrides.
 - **`astro.config.ts`:** wire `brand({ site: "./src/site.ts", check: "error" })`; keep dev-only tools (e.g. `og-lab`) outside `src/` via `brand({ extensions: [...] })`.
 - **`brand.config.ts`:** `web` scope (`paths`, `html: "dist"`, `stylesheet`, `profile: "hmziq"`, `enable: ["comments"]`) and `repo` scope for `["comments", "suppressions"]`.
-- **Lint, format, types:** extend `@hmziqrs/brand-check/oxlint` + `oxlint/type-aware` in `oxlint.config.ts`, `@hmziqrs/brand-check/oxfmt.json` (print width 120; repeat preset keys for editors) in `.oxfmtrc.json`, and `@hmziqrs/brand-check/tsconfig.strict.json` in `tsconfig.json`.
-- **Scripts:** `lint` (`hmziq-brand lint`), `fmt` (`hmziq-brand fmt`), `fmt:check` (`hmziq-brand fmt --check`), `brand:check` (`hmziq-brand check --compact`), `brand:check:source` (`hmziq-brand check --no-html --compact`), `doctor` (`hmziq-brand doctor`), `check-types`, `test`.
+- **Lint, format, types (`bunfig.toml`):** Put `[fmt]` and `[lint]` (`typeAware = true`, `denyWarnings = true`, matching `hmziqrs/brand/bunfig.toml`) in `bunfig.toml` instead of `oxlint.config.*` / `.oxfmtrc.json`. Extend `@hmziqrs/brand-check/tsconfig.strict.json` in `tsconfig.json`.
+- **Scripts:** `lint` (`bun lint --no-script --type-aware --deny-warnings --report-unused-disable-directives-severity=error`), `fmt` (`bun fmt --no-script`), `fmt:check` (`bun fmt --no-script --check`), `brand:check` (`bunx --bun hmziq-brand check`), `brand:check:source` (`bunx --bun hmziq-brand check --no-html`), `i18n:check` (`bunx --bun hmziq-brand i18n --project <inlang> --outdir <paraglide> --strict`), `doctor` (`bunx --bun hmziq-brand doctor`), `check-types` (`bun check --no-script -p tsconfig.json` for TS projects; `astro check --minimumFailingSeverity hint` for Astro), `test`.
+- **Agent rules & skills:** Ensure `AGENTS.md` (with `@AGENTS.md` in `CLAUDE.md`) and `.agents/skills/` + `.claude/skills/` copies of `brand-migrate` and `brand-ui` are present and up to date.
 
 ## 3. Stylesheet & Tokens
 
@@ -62,7 +64,9 @@ Follow `.github/REPOSITORY_STANDARD.md` for merge strategy, trigger trust bounda
 2. `bun run fmt:check`
 3. Production build (`astro build` / `vite build`)
 4. `bun run brand:check` (source and built HTML)
-5. `bun run check-types`
-6. `bun run test`
-7. Visual check (dark and light, desktop and mobile)
-8. Clean git status, no leftover branches or temp files
+5. `bun run i18n:check` (strict Paraglide catalog check when i18n is configured)
+6. `bun run doctor` (zero failures; zero unexpected warnings)
+7. `bun run check-types`
+8. `bun run test`
+9. Visual check: render built pages in a headless browser (dark and light, desktop and mobile) and inspect screenshots for layout, overflow, broken images, escaped HTML, and contrast
+10. Repo hygiene: zero legacy config files (`turbo.json`, `oxlint.config.*`, `.oxfmtrc.json`, `.nvmrc`), clean git status, no leftover branches or temp files

@@ -79,7 +79,8 @@ const footerProps: Partial<SiteFooterProps> | false = footer === false ? false :
         ) : (
           footerProps && (
             <SiteFooter {...footerProps}>
-              <slot name="legal" slot="legal" />
+              {Astro.slots.has("legal") && <slot name="legal" slot="legal" />}
+              {Astro.slots.has("legalAfter") && <slot name="legalAfter" slot="legalAfter" />}
             </SiteFooter>
           )
         )

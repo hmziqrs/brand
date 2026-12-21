@@ -35,4 +35,17 @@ describe("SiteLayout skip link", () => {
     const html = await body({ header: '<header><a href="/">Home</a></header>' });
     expect(FOCUSABLE.exec(html)?.[0]).toContain('href="#main"');
   });
+
+  it("forwards legal and legalAfter slots as unescaped HTML in footer-bottom", async () => {
+    const html = await body({
+      legal: '© 2026 <a href="/legal">Example</a>',
+      legalAfter: ' · <a href="/privacy">Privacy</a>',
+    });
+    const footerStart = html.indexOf('data-slot="footer-bottom"');
+    expect(footerStart).toBeGreaterThan(-1);
+    const footerHtml = html.slice(footerStart);
+    expect(footerHtml).toContain('<a href="/legal">Example</a>');
+    expect(footerHtml).toContain('<a href="/privacy">Privacy</a>');
+    expect(footerHtml).not.toContain("&lt;a href=");
+  });
 });

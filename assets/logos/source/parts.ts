@@ -168,7 +168,11 @@ const ICON_SVG_RE = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/i;
 type SvgViewBox = IconArtwork["viewBox"];
 
 function parseViewBoxAttr(attrs: string): SvgViewBox | undefined {
-  const parts = attrs.match(ICON_VIEWBOX_RE)?.[1]?.trim().split(/[\s,]+/).map(Number);
+  const parts = attrs
+    .match(ICON_VIEWBOX_RE)?.[1]
+    ?.trim()
+    .split(/[\s,]+/)
+    .map(Number);
   if (parts?.length !== 4 || !parts.every((n) => Number.isFinite(n))) return undefined;
   const [minX = 0, minY = 0, width = 0, height = 0] = parts;
   return width > 0 && height > 0 ? { minX, minY, width, height } : undefined;
