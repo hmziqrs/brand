@@ -8,6 +8,8 @@ import { brandI18n, brandLucide, brandSite, brandTextures } from "@hmziqrs/brand
 import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
 import { callout } from "@hmziqrs/brand-core/markdown/callout";
 import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
+import { fileTree } from "@hmziqrs/brand-core/markdown/file-tree";
+import { flow } from "@hmziqrs/brand-core/markdown/flow";
 import { table } from "@hmziqrs/brand-core/markdown/table";
 import type { AstroIntegration } from "astro";
 
@@ -36,7 +38,7 @@ export default function brand(options: {
             : {
                 markdown: {
                   syntaxHighlight: false,
-                  processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }),
+                  processor: unified({ rehypePlugins: [headingAnchor, callout, fileTree, flow, codeMeta, table] }),
                 },
               }),
           vite: {

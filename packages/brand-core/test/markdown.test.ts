@@ -12,6 +12,8 @@ import { codeMeta, parseFenceMeta } from "../src/markdown/code-meta";
 import { assignHeadingIds, headingAnchor } from "../src/markdown/heading-anchor";
 import { table } from "../src/markdown/table";
 import { figure } from "../src/markdown/figure";
+import { fileTree, parseFileTree } from "../src/markdown/file-tree";
+import { flow } from "../src/markdown/flow";
 import { createMarkdownProcessor } from "../src/markdown/processor";
 import { parseMarkdown, headingsFromHast } from "../src/markdown/extract";
 import { canonicalLang, brandLangs } from "../src/markdown/langs";
@@ -27,6 +29,8 @@ const render = (source: string) =>
     .use(remarkRehype)
     .use(headingAnchor)
     .use(callout)
+    .use(fileTree)
+    .use(flow)
     .use(codeMeta)
     .use(table)
     .use(figure)
@@ -204,6 +208,150 @@ describe("codeMeta", () => {
         [2, 2],
       ],
     });
+  });
+});
+
+describe("fileTree", () => {
+  const source = [
+    "app/",
+    "├── Cargo.toml   # Workspace root",
+    "├── src/",
+    "│   ├── main.rs  # Entry point",
+    "│   │",
+    "│   └── pages",
+    "│       └── home.rs",
+    "└── C#.md",
+  ].join("\n");
+
+  it("reads names, notes and nesting from the drawn branches", () => {
+    expect(parseFileTree(source)).toEqual([
+      {
+        name: "app/",
+        folder: true,
+        children: [
+          { name: "Cargo.toml", note: "Workspace root", folder: false, children: [] },
+          {
+            name: "src/",
+            folder: true,
+            children: [
+              { name: "main.rs", note: "Entry point", folder: false, children: [] },
+              { name: "pages", folder: true, children: [{ name: "home.rs", folder: false, children: [] }] },
+            ],
+          },
+          { name: "C#.md", folder: false, children: [] },
+        ],
+      },
+    ]);
+  });
+
+  it("reads a tree without a root line and the no-break spaces the tree command prints", () => {
+    const entries = parseFileTree("├── src\n│\u00a0\u00a0 └── main.rs\n└── LICENSE");
+    expect(entries?.map((entry) => entry.name)).toEqual(["src", "LICENSE"]);
+    expect(entries?.[0]?.children.map((entry) => entry.name)).toEqual(["main.rs"]);
+  });
+
+  it("rejects text that is not a tree, and a branch deeper than its parent", () => {
+    expect(parseFileTree("hello from the lab")).toBeUndefined();
+    expect(parseFileTree("app/\n├── a.rs\nthen some prose")).toBeUndefined();
+    expect(parseFileTree("app/\n│   │   └── lost.rs")).toBeUndefined();
+  });
+
+  it.each(["", "text", "tree"])("renders a %p fence that draws a tree as nested lists", async (lang) => {
+    const html = await render(`\`\`\`${lang}\n${source}\n\`\`\``);
+    expect(html).toContain('data-slot="file-tree"');
+    expect(html).not.toContain("<pre");
+    expect(html).not.toMatch(/[├└│]/);
+    expect(html.match(/<ul/g)).toHaveLength(4);
+    expect(html.match(/data-kind="folder"/g)).toHaveLength(3);
+  });
+
+  it("puts a fence title above the tree", async () => {
+    const html = await render(`\`\`\`tree title="Layout"\n${source}\n\`\`\``);
+    expect(html).toContain(">Layout</span>");
+  });
+
+  it("leaves a tree drawn in a highlighted language to the CodeBlock", async () => {
+    const html = await render(`\`\`\`bash\n${source}\n\`\`\``);
+    expect(html).toContain('data-slot="code-block"');
+    expect(html).not.toContain('data-slot="file-tree"');
+  });
+});
+
+describe("fileTree by indentation", () => {
+  const source = "src/\n  main.rs  # Entry point\n  pages\n    home.rs\nLICENSE";
+
+  it("reads indentation as nesting in a tree fence", async () => {
+    const html = await render(`\`\`\`tree\n${source}\n\`\`\``);
+    expect(html).toContain('data-slot="file-tree"');
+    expect(html.match(/<ul/g)).toHaveLength(3);
+    expect(html.match(/data-kind="folder"/g)).toHaveLength(2);
+    expect(html).toContain(">Entry point</span>");
+  });
+
+  it("leaves indented text without the tree language alone", async () => {
+    expect(await render(`\`\`\`text\n${source}\n\`\`\``)).not.toContain('data-slot="file-tree"');
+  });
+});
+
+describe("fileTree on input that is not a clean tree", () => {
+  const fence = (lang: string, body: string) => render(`\`\`\`${lang}\n${body}\n\`\`\``);
+
+  it.each([
+    ["the tree command's summary line", "app/\n├── a.rs\n└── b.rs\n\n1 directory, 2 files"],
+    ["ASCII branches", "app/\n|-- a.rs\n`-- b.rs"],
+  ])("leaves a tree fence with %s to the CodeBlock", async (_, body) => {
+    const html = await fence("tree", body);
+    expect(html).toContain('data-slot="code-block"');
+    expect(html).not.toContain('data-slot="file-tree"');
+  });
+
+  it("does not take dependency or error output for a folder tree", async () => {
+    expect(await fence("text", "myapp v0.1.0\n├── serde v1.0.0\n└── toml v0.8.0")).not.toContain('"file-tree"');
+    expect(await fence("text", "Error: no route\n└── caused by: network down")).not.toContain('"file-tree"');
+  });
+
+  it("reads CRLF line ends and the longer branches Windows draws", () => {
+    const names = (source: string) => parseFileTree(source)?.[0]?.children.map((entry) => entry.name);
+    expect(names("app/\r\n├── a.rs\r\n└── b.rs")).toEqual(["a.rs", "b.rs"]);
+    expect(names("C:.\n├───src\n└───docs")).toEqual(["src", "docs"]);
+  });
+
+  it("keeps a hash that is part of the name", () => {
+    expect(parseFileTree("app/\n└── Issue #4.md  # notes")?.[0]?.children[0]).toMatchObject({
+      name: "Issue #4.md",
+      note: "notes",
+    });
+  });
+});
+
+describe("flow", () => {
+  it("keeps a hash inside backticks as code", async () => {
+    const html = await render("```flow\nRun\n  `echo hi # comment`  # prints hi\n```");
+    expect(html).toContain('<code class="font-mono">echo hi # comment</code>');
+    expect(html).toContain(">prints hi</span>");
+  });
+
+  const source = [
+    "User presses Cmd+K",
+    "  -> `open_launcher()`  # builds the window",
+    "    cx.notify()",
+    "",
+    "Window closes",
+  ].join("\n");
+
+  it("renders stages with their steps nested, without the arrows", async () => {
+    const html = await render(`\`\`\`flow\n${source}\n\`\`\``);
+    expect(html).toContain('data-slot="flow"');
+    expect(html.match(/<ol/g)).toHaveLength(3);
+    expect(html.match(/<li/g)).toHaveLength(4);
+    expect(html).toContain('<code class="font-mono">open_launcher()</code>');
+    expect(html).toContain(">builds the window</span>");
+    expect(html).not.toContain("-&#x3E;");
+    expect(html).not.toContain("->");
+  });
+
+  it("only draws a fence tagged flow", async () => {
+    expect(await render(`\`\`\`\n${source}\n\`\`\``)).not.toContain('data-slot="flow"');
   });
 });
 
@@ -396,6 +544,12 @@ describe("createMarkdownProcessor", () => {
 });
 
 describe("parseMarkdown", () => {
+  it.each(["tree", "flow"])("keeps a %s fence out of the excerpt and the word count", async (lang) => {
+    const parsed = await parseMarkdown(`\`\`\`${lang}\napp/\n  main.rs  # Entry point\n\`\`\`\n\nIntro sentence.\n`);
+    expect(parsed.excerpt).toBe("Intro sentence.");
+    expect(parsed.words).toBe(2);
+  });
+
   it("strips frontmatter and extracts headings, excerpt, words and minutes", async () => {
     const parsed = await parseMarkdown(
       '---\ntitle: Hidden\n---\n# Hello\n\n## Part one\n\nSome words here {with} braces.\n\n```bash title="Run first"\nsecret fence words\n```\n\n## Part one\n\nMore prose follows.\n',

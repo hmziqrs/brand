@@ -7,8 +7,8 @@ import { brandCode } from "../code-theme.ts";
 import { el, text } from "./hast.ts";
 import { brandLangGrammars, canonicalLang, type BrandLang } from "./langs.ts";
 
-const blockClass = "relative overflow-hidden rounded-card border";
-const barClass = "flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4";
+export const blockClass = "relative overflow-hidden rounded-card border";
+export const barClass = "flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4";
 const preClass =
   "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)";
 
@@ -80,7 +80,7 @@ function copyButton(label: string, source: string): Element {
   );
 }
 
-function fenceMetaOf(code: Element): string | undefined {
+export function fenceMetaOf(code: Element): string | undefined {
   const data = code.data as { meta?: unknown } | undefined;
   if (typeof data?.meta === "string") return data.meta;
   const fromData = code.properties.dataMeta;

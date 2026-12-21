@@ -12,11 +12,12 @@ import rust from "shiki/langs/rust.mjs";
 import svelte from "shiki/langs/svelte.mjs";
 import toml from "shiki/langs/toml.mjs";
 import typescript from "shiki/langs/typescript.mjs";
+import yaml from "shiki/langs/yaml.mjs";
 import { brandCode } from "./code-theme.ts";
 
 const highlighter = createHighlighterCoreSync({
   themes: [brandCode],
-  langs: [astro, bash, css, html, json, python, rust, svelte, toml, typescript],
+  langs: [astro, bash, css, html, json, python, rust, svelte, toml, typescript, yaml],
   engine: createJavaScriptRegexEngine(),
 });
 

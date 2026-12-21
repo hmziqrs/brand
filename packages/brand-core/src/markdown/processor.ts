@@ -8,6 +8,8 @@ import { callout } from "./callout.ts";
 import { codeMeta, type CodeMetaOptions } from "./code-meta.ts";
 import { brandDirectiveHandlers } from "./directive.ts";
 import { figure } from "./figure.ts";
+import { fileTree } from "./file-tree.ts";
+import { flow } from "./flow.ts";
 import { headingAnchor, type HeadingAnchorOptions } from "./heading-anchor.ts";
 import { braceEscape, fenceMetaRehype, fenceMetaRemark } from "./meta.ts";
 import { table } from "./table.ts";
@@ -66,6 +68,8 @@ export function brandRehypePlugins(options: BrandMarkdownOptions = {}): BrandReh
     [rehypeSanitize, sanitizeSchema] as const,
     [headingAnchor, { locale: options.locale, label: options.headingLabel }] as const,
     callout,
+    fileTree,
+    flow,
     [codeMeta, { langs: options.langs, copyLabel: options.copyLabel }] as const,
     table,
     figure,
@@ -84,6 +88,8 @@ export function createMarkdownProcessor(options: BrandMarkdownOptions = {}) {
     .use(rehypeSanitize, sanitizeSchema)
     .use(headingAnchor, { locale: options.locale, label: options.headingLabel })
     .use(callout)
+    .use(fileTree)
+    .use(flow)
     .use(codeMeta, { langs: options.langs, copyLabel: options.copyLabel })
     .use(table)
     .use(figure)

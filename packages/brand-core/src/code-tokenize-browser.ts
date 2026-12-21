@@ -17,6 +17,7 @@ const langLoaders: Record<Exclude<CodeLanguage, "text">, GrammarLoader> = {
   svelte: () => import("shiki/langs/svelte.mjs"),
   toml: () => import("shiki/langs/toml.mjs"),
   typescript: () => import("shiki/langs/typescript.mjs"),
+  yaml: () => import("shiki/langs/yaml.mjs"),
 };
 
 let highlighterPromise: Promise<HighlighterCore> | undefined;

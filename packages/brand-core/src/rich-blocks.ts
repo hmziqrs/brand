@@ -1,6 +1,6 @@
 import { plainText } from "./changelog.ts";
 
-export type RichLang = "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "text";
+export type RichLang = "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "yaml" | "text";
 
 export type RichDef = readonly [term: string, text: string, href?: string];
 

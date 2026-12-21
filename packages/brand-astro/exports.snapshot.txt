@@ -490,6 +490,8 @@
 @hmziqrs/brand-core/markdown/directive
 @hmziqrs/brand-core/markdown/extract
 @hmziqrs/brand-core/markdown/figure
+@hmziqrs/brand-core/markdown/file-tree
+@hmziqrs/brand-core/markdown/flow
 @hmziqrs/brand-core/markdown/heading-anchor
 @hmziqrs/brand-core/markdown/langs
 @hmziqrs/brand-core/markdown/meta

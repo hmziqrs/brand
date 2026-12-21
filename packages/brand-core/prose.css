@@ -470,6 +470,8 @@
   :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"])
     > :is(
       [data-slot="code-block"],
+      [data-slot="file-tree"],
+      [data-slot="flow"],
       [data-slot="docs-code"],
       [data-slot="alert"],
       [data-slot="data-table"],
@@ -482,6 +484,8 @@
   :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]:first-child)
     > :first-child:is(
       [data-slot="code-block"],
+      [data-slot="file-tree"],
+      [data-slot="flow"],
       [data-slot="docs-code"],
       [data-slot="alert"],
       [data-slot="data-table"],

@@ -52,7 +52,7 @@ export type InstallStep = {
 export type PostBlock =
   | { kind: "p"; text: string }
   | { kind: "list"; items: string[] }
-  | { kind: "code"; text: string; lang?: "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "text" }
+  | { kind: "code"; text: string; lang?: "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "yaml" | "text" }
   | { kind: "links"; items: { label: string; href: string; text: string }[] };
 
 export type PostSection = { id: string; title: string; blocks: PostBlock[] };
@@ -118,7 +118,7 @@ export type Workspace = {
 };
 
 export type CodeLanguage =
-  "astro" | "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "text";
+  "astro" | "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "yaml" | "text";
 
 export type RowActionItem = {
   label: string;

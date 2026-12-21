@@ -11,6 +11,14 @@ describe("code-tokenize", () => {
     expect(lines[0]?.some((token) => Boolean(token.color))).toBe(true);
   });
 
+  it("colors yaml keys and strings differently", () => {
+    const [line = []] = tokenizeServer('title: "Home"', "yaml");
+    const colorOf = (part: string) => line.find((token) => token.content.includes(part))?.color;
+    expect(colorOf("title")).toBeDefined();
+    expect(colorOf("Home")).toBeDefined();
+    expect(colorOf("title")).not.toBe(colorOf("Home"));
+  });
+
   it("returns plain text for text language", () => {
     const lines = tokenizeServer("first\nsecond", "text");
     expect(lines).toEqual([[{ content: "first" }], [{ content: "second" }]]);
@@ -34,5 +42,11 @@ describe("code-tokenize-browser", () => {
 
     expect(await loadBrowserLanguage("typescript")).toBe(false);
     expect(await loadBrowserLanguage("text")).toBe(false);
+  });
+
+  it("highlights yaml once its grammar loads", async () => {
+    expect(await loadBrowserLanguage("yaml")).toBe(true);
+    const [line = []] = tokenizeBrowser('title: "Home"', "yaml");
+    expect(line.some((token) => Boolean(token.color))).toBe(true);
   });
 });

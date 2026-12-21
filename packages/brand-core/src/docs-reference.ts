@@ -792,12 +792,13 @@ const docTones: Record<string, DocsTone> = {
   WARNING: "caution",
   CAUTION: "danger",
 };
-const docLanguages = new Set(["bash", "css", "json", "python", "rust", "svelte", "toml", "typescript", "text"]);
+const docLanguages = new Set(["bash", "css", "json", "python", "rust", "svelte", "toml", "typescript", "yaml", "text"]);
 const docAliases: Record<string, string> = {
   ts: "typescript",
   sh: "bash",
   shell: "bash",
   py: "python",
+  yml: "yaml",
   rs: "rust",
   txt: "text",
 };

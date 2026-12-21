@@ -55,7 +55,7 @@ function classesOf(node: Element): string[] {
 
 function skipped(node: Element): boolean {
   if (node.tagName === "pre" || node.tagName === "script" || node.tagName === "style") return true;
-  if (node.properties.dataSlot === "code-block") return true;
+  if (["code-block", "file-tree", "flow"].includes(String(node.properties.dataSlot))) return true;
   const classes = classesOf(node);
   if (classes.includes("sr-only")) return true;
   return node.tagName === "a" && classes.includes("heading-anchor");

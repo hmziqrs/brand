@@ -6,6 +6,17 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-21
+
+_Folder trees, flow diagrams and YAML in Markdown and code blocks._
+
+### Added
+
+- A Markdown fence that draws a folder tree with `├──` and `└──` renders as a nested list with folder and file icons, and lines up the `#` notes in one column. It works in a `tree`, `text` or untagged fence, and a `tree` fence also reads plain indentation. The plugin is `fileTree` from `@hmziqrs/brand-core/markdown/file-tree`.
+- A `flow` Markdown fence draws a sequence: each unindented line is a stage on a vertical line, and indented lines are its steps. `#` starts a note and backticks mark code. The plugin is `flow` from `@hmziqrs/brand-core/markdown/flow`.
+- `brand()` and `createMarkdownProcessor` include both plugins. A site that passes its own `tree` or `flow` grammar no longer sees it used: those two fence names are now drawings.
+- `CodeBlock` and `CodeLines` highlight `yaml`.
+
 ## [0.3.4] - 2026-12-21
 
 _Simplified Chinese, corrected Arabic wording, and stacked section headings._

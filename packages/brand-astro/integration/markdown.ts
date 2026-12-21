@@ -1,12 +1,14 @@
 import { isUnifiedProcessor, unified, type RehypePlugins } from "@astrojs/markdown-remark";
 import { callout } from "@hmziqrs/brand-core/markdown/callout";
 import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
+import { fileTree } from "@hmziqrs/brand-core/markdown/file-tree";
+import { flow } from "@hmziqrs/brand-core/markdown/flow";
 import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
 import { table } from "@hmziqrs/brand-core/markdown/table";
 import type { AstroConfig, AstroIntegrationLogger } from "astro";
 import type { ConfigUpdate } from "./types.ts";
 
-export const corePlugins = (): RehypePlugins => [headingAnchor, callout, codeMeta, table];
+export const corePlugins = (): RehypePlugins => [headingAnchor, callout, fileTree, flow, codeMeta, table];
 
 const pluginOf = (entry: RehypePlugins[number]) => (Array.isArray(entry) ? entry[0] : entry);
 
