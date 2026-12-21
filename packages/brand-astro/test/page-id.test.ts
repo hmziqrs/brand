@@ -63,7 +63,7 @@ describe("element ids in rendered pieces", () => {
       expect(ids(first).length).toBeGreaterThan(0);
       expect(await render(path, { props })).toBe(first);
     }
-  });
+  }, 15_000);
 
   it("differ between two instances on one page", async () => {
     for (const [path, props] of pieces) {

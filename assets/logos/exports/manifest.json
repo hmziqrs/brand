@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "be76f4c1dc7f56fbfd905c577b0f74b4b0c057d0a40c54714b94e0ae1b4bd026",
+  "digest": "cb8c374357daf456b6fe9e9f5648ec839e18abae02ccaeac4a294430de68ef23",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -77,11 +77,11 @@
     },
     {
       "path": "assets/logos/source/pack.ts",
-      "sha256": "eabd7502a8b9893c76a6dc609004e8f6cfcc0b2e01adeb682c71a1f4bd298ae2"
+      "sha256": "e02c3ef9cea01a94a712fb32accea6aae85f53129520fbe637dd1804c4d1ce7a"
     },
     {
       "path": "assets/logos/source/parts.ts",
-      "sha256": "13fff105cecc86d0d4c4118fc48be61ef75f3a4fc87672f58fd89b7af3db04d8"
+      "sha256": "1947cc6fec087d52041304dc9b9c11790f5db37c9ba9c013c4e862855ff7ad4c"
     },
     {
       "path": "assets/logos/source/settings.ts",
@@ -261,7 +261,7 @@
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "c7334ad37a41abbdf26adea2f22e9e0c0ce23c53e418a133e3cbf37e1b746f9a"
+      "sha256": "669ba0f3d4e4baca2f8593174dfa79a645ea72010a11a58759a6c82917a2ce18"
     }
   ],
   "files": [
