@@ -1,15 +1,15 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import ContactDirect from "#brand/blocks/site/contact-direct.astro";
 import AboutEssay from "#brand/blocks/site/about-essay.astro";
 import BookSteps from "#brand/blocks/sections/book-steps.astro";
 import CommitmentCards from "#brand/blocks/sections/commitment-cards.astro";
 import Book from "#brand/components/book.astro";
 import LineArt from "#brand/components/line-art.astro";
-import "../../styles/app.css";
-import { aboutData, contactData } from "../../components/kit/company-data";
+import "#src/styles/app.css";
+import { aboutData, contactData } from "#src/components/kit/company-data";
 ---
 
 <SiteLayout rhythm="page" head={{ title: "Company pages · the kit", description: "The contact and about page blocks and their parts from the Astro kit.", canonical: "https://example.com/kit/company" }}>

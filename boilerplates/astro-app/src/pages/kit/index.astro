@@ -1,9 +1,9 @@
 ---
-import { siteGo } from "../../lib/site-chrome";
+import { siteGo } from "#src/lib/site-chrome";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
-import "../../styles/app.css";
+import SiteLayout from "#src/layouts/KitSite.astro";
+import "#src/styles/app.css";
 const go = await siteGo(Astro.locals as { locale?: string });
 
 const groups = [

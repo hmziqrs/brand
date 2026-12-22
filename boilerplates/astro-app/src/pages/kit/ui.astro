@@ -1,15 +1,15 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import { Alert, AlertDescription, AlertTitle } from "#brand/starwind/alert/index.ts";
 import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
 import Avatar from "#brand/starwind/avatar/index.ts";
 import { localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
 import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
-import { docsSite } from "../../lib/docs-site";
+import { docsSite } from "#src/lib/docs-site";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import siteConfig from "../../site";
+import siteConfig from "#src/site";
 import Chip from "#brand/components/chip.astro";
 import Tag from "#brand/components/tag.astro";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -34,7 +34,7 @@ import Table from "#brand/starwind/table/index.ts";
 import Tabs from "#brand/starwind/tabs/index.ts";
 import { Textarea } from "#brand/starwind/textarea/index.ts";
 import Tooltip from "#brand/starwind/tooltip/index.ts";
-import "../../styles/app.css";
+import "#src/styles/app.css";
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const go = localizedHrefFor(locale, { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash }, docsForLocale(await docsSite(), locale).pages);
 ---

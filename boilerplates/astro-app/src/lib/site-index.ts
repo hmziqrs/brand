@@ -3,8 +3,8 @@ import { groupTranslations, parseLocaleSuffix, toPostItem, type PostCoverInput }
 import type { SiteEntry } from "@hmziqrs/brand-core/site-index";
 import type { PostItem } from "@hmziqrs/brand-core/vocabulary";
 import { parseMarkdown } from "@hmziqrs/brand-core/markdown/extract";
-import settings from "../../project.inlang/settings.json";
-import site from "../site";
+import settings from "#root/project.inlang/settings.json";
+import site from "#src/site";
 
 export const locales: readonly string[] = (settings as { locales?: readonly string[] }).locales?.length
   ? (settings as { locales: readonly string[] }).locales

@@ -1,9 +1,9 @@
 import { localizedSitemap } from "@hmziqrs/brand-core/i18n/routing";
 import { docsPages } from "@hmziqrs/brand-roster/docs";
 import type { APIRoute } from "astro";
-import { CATEGORIES } from "../components/blocks/catalog.ts";
-import { isBuiltDocsPage } from "../components/docs/catalog.ts";
-import site from "../site.ts";
+import { CATEGORIES } from "#src/components/blocks/catalog.ts";
+import { isBuiltDocsPage } from "#src/components/docs/catalog.ts";
+import site from "#src/site.ts";
 
 const staticPaths = [
   "/",

@@ -3,9 +3,9 @@ import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import DataTable from "#brand/components/data-table.astro";
-import DocsLayout from "../../components/docs/docs-layout.astro";
+import DocsLayout from "#src/components/docs/docs-layout.astro";
 import { AGENT_CHECKS, AGENT_COMMANDS, docsPage } from "@hmziqrs/brand-roster/docs";
-import { toolsCopy } from "../../lib/tools";
+import { toolsCopy } from "#src/lib/tools.ts";
 
 const page = docsPage("agents");
 if (!page) throw new Error("The agents guide is missing from DOCS_GROUPS.");

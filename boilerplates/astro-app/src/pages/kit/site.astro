@@ -1,11 +1,11 @@
 ---
-import { siteGo } from "../../lib/site-chrome";
+import { siteGo } from "#src/lib/site-chrome";
 import { ArrowDown, ArrowRight, ArrowUpRight, Info, Mail, MailCheck } from "@lucide/astro";
 import { siApple, siGithub, siLinux, siX } from "simple-icons";
 import Container from "#brand/blocks/site/container.astro";
 import HeroShell from "#brand/blocks/site/hero-shell.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import Section from "#brand/blocks/site/section.astro";
 import SitePage from "#brand/blocks/site/site-page.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
@@ -21,7 +21,7 @@ import BigNumbers from "#brand/blocks/site/big-numbers.astro";
 import Bullets from "#brand/blocks/site/bullets.astro";
 import FaqSection from "#brand/blocks/site/faq-section.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
-import { productPricing } from "../../components/kit/pricing-data";
+import { productPricing } from "#src/components/kit/pricing-data";
 import EmptyState from "#brand/blocks/site/empty-state.astro";
 import Hero from "#brand/blocks/site/hero.astro";
 import HeroActions from "#brand/blocks/site/hero-actions.astro";
@@ -64,10 +64,10 @@ import SurfaceBento from "#brand/blocks/sections/surface-bento.astro";
 import ServicesPage from "#brand/blocks/sections/services-page.astro";
 import Testimonials from "#brand/blocks/sections/testimonials.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
-import StepDemo from "../../components/kit/step-demo.astro";
-import { glassPoints, playbooks, projects, providers, steps, surfaceCard, surfaces, work } from "../../components/kit/features-data";
+import StepDemo from "#src/components/kit/step-demo.astro";
+import { glassPoints, playbooks, projects, providers, steps, surfaceCard, surfaces, work } from "#src/components/kit/features-data";
 import TrendChart from "#brand/blocks/showcase/trend-chart.astro";
-import "../../styles/app.css";
+import "#src/styles/app.css";
 const go = await siteGo(Astro.locals as { locale?: string });
 
 const heroCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {

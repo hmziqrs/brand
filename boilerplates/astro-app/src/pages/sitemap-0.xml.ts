@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
 import { isDocsKind, isPostKind, type SiteEntry } from "@hmziqrs/brand-core/site-index";
 import { localizedSitemap } from "@hmziqrs/brand-core/i18n/routing";
-import site from "../site";
-import { baseLocale, locales, siteIndex } from "../lib/site-index";
+import site from "#src/site";
+import { baseLocale, locales, siteIndex } from "#src/lib/site-index";
 
 export const prerender = true;
 

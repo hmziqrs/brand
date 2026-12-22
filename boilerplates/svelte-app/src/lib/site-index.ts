@@ -11,7 +11,7 @@ import { stripFrontmatter, type SiteEntry, type SiteIndexInput } from "@hmziqrs/
 import { pageMarkdown, pageText, twinEntries, type TwinEntry } from "@hmziqrs/brand-core/twins";
 import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 import systemCss from "@hmziqrs/brand-core/system.css?raw";
-import settings from "../../project.inlang/settings.json";
+import settings from "#root/project.inlang/settings.json";
 import { allBlogEntries, allDocsEntries, groupTranslations, type BlogEntry, type DocsEntry } from "./content.ts";
 import site from "./site.ts";
 

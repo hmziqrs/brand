@@ -4,10 +4,10 @@
   import Play from "@lucide/svelte/icons/play";
   import Shuffle from "@lucide/svelte/icons/shuffle";
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-  import { materialTextDefaults, materialTextMaterials, materialTextRanges, normalizeMaterialText, type MaterialTextLook, type MaterialTextNumber } from "../material-text/material-text.ts";
+  import { materialTextDefaults, materialTextMaterials, materialTextRanges, normalizeMaterialText, type MaterialTextLook, type MaterialTextNumber } from "#src/lib/material-text/material-text.ts";
   import { logoColors } from "@hmziqrs/brand-core/logo";
   import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
-  import MaterialText from "../material-text/material-text.svelte";
+  import MaterialText from "#src/lib/material-text/material-text.svelte";
   import TabStrip from "$brand/components/tab-strip.svelte";
   import { Button } from "$brand/ui/button/index.js";
   import { Input } from "$brand/ui/input/index.js";

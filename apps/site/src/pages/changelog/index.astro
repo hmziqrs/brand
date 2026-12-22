@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { changelogPage } from "@hmziqrs/brand-core/changelog";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
 import Container from "#brand/blocks/site/container.astro";
-import PageHero from "../../components/page/page-hero.astro";
-import Site from "../../layouts/Site.astro";
-import { links } from "../../lib/links";
-import { root } from "../../lib/repo-root";
+import PageHero from "#src/components/page/page-hero.astro";
+import Site from "#src/layouts/Site.astro";
+import { links } from "#src/lib/links.ts";
+import { root } from "#src/lib/repo-root.ts";
 
 const markdown = readFileSync(join(root, "CHANGELOG.md"), "utf8");
 ---

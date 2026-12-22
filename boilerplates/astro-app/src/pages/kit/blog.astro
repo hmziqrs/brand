@@ -1,15 +1,15 @@
 ---
-import { siteGo } from "../../lib/site-chrome";
+import { siteGo } from "#src/lib/site-chrome";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import BlogIndex from "#brand/blocks/content/blog-index.astro";
 import MagazineIndex from "#brand/blocks/content/magazine-index.astro";
 import PostArticle from "#brand/blocks/content/post-article.astro";
 import type { PostItem } from "#brand/types.ts";
-import PostBody from "../../components/kit/post-body.astro";
-import "../../styles/app.css";
-import { blogArticle, blogAuthor, blogLead, blogLede, blogPosts, blogTopics, productArticle, productPosts, productTopics } from "../../components/kit/blog-data";
+import PostBody from "#src/components/kit/post-body.astro";
+import "#src/styles/app.css";
+import { blogArticle, blogAuthor, blogLead, blogLede, blogPosts, blogTopics, productArticle, productPosts, productTopics } from "#src/components/kit/blog-data";
 const go = await siteGo(Astro.locals as { locale?: string });
 
 const product = Astro.url.searchParams.get("post") === "product";

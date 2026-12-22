@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { localizedEntryPath } from "@hmziqrs/brand-core/site-index";
-import { ogPng } from "../../lib/og";
-import { baseLocale, ogEntries } from "../../lib/site-index";
+import { ogPng } from "#src/lib/og";
+import { baseLocale, ogEntries } from "#src/lib/site-index";
 
 export const prerender = true;
 

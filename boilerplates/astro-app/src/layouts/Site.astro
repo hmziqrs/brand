@@ -1,5 +1,5 @@
 ---
-import "../styles/app.css";
+import "#src/styles/app.css";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import LocalizedHead from "#brand/components/localized-head.astro";
@@ -9,8 +9,8 @@ import { OG_SIZE, ogPathFor } from "@hmziqrs/brand-core/og";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { announcement } from "../lib/example";
-import { siteChrome } from "../lib/site-chrome";
+import { announcement } from "#src/lib/example";
+import { siteChrome } from "#src/lib/site-chrome";
 
 interface Props {
   head: SiteHeadProps;

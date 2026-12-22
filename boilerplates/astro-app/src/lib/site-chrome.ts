@@ -2,7 +2,7 @@ import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
 import { localizedChrome, localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
 import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import site from "../site";
+import site from "#src/site";
 import { docsSite } from "./docs-site";
 import { latest } from "./release";
 

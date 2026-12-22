@@ -1,10 +1,10 @@
 ---
-import Site from "../../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import PostList from "#brand/blocks/content/post-list.astro";
-import { blogGroups, blogItems } from "../../lib/site-index";
-import siteConfig from "../../site";
+import { blogGroups, blogItems } from "#src/lib/site-index";
+import siteConfig from "#src/site";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";

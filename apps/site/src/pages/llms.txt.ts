@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import llmsTxt from "../data/llms.txt?raw";
+import llmsTxt from "#src/data/llms.txt?raw";
 
 export const prerender = true;
 

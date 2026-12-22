@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import { parseLocaleSuffix } from "@hmziqrs/brand-core/content";
 import { docsSiteFromEntries, type DocsEntryInput, type DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
-import site from "../site";
+import site from "#src/site";
 import { baseLocale, locales } from "./site-index";
 
 export function parseDocsId(id: string): { locale: string; slugPath: string; folder?: string } {

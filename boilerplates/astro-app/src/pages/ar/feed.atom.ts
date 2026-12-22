@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { atomFor } from "../../lib/feeds";
+import { atomFor } from "#src/lib/feeds";
 
 export const prerender = true;
 

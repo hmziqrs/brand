@@ -1,7 +1,7 @@
 import { atomFeed, feedItems, rssFeed, type FeedChannel } from "@hmziqrs/brand-core/feed";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import type { SiteEntry } from "@hmziqrs/brand-core/site-index";
-import site from "../site";
+import site from "#src/site";
 import { baseLocale, locales, siteIndex } from "./site-index";
 
 function localizedEntries(entries: readonly SiteEntry[], locale: string): SiteEntry[] {

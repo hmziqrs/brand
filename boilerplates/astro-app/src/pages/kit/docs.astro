@@ -1,16 +1,16 @@
 ---
-import { siteGo } from "../../lib/site-chrome";
+import { siteGo } from "#src/lib/site-chrome";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import DocsReference from "#brand/blocks/content/docs-reference.astro";
 import DocsBlocks from "#brand/blocks/content/docs-blocks.astro";
 import DocsLayout from "#brand/blocks/content/docs-layout.astro";
 import ReadingShell from "#brand/blocks/content/reading-shell.astro";
 import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
-import "../../styles/app.css";
-import { relayDocs, queryKitDocs } from "../../components/kit/docs-data";
+import "#src/styles/app.css";
+import { relayDocs, queryKitDocs } from "#src/components/kit/docs-data";
 const go = await siteGo(Astro.locals as { locale?: string });
 
 const same = (s: string) => s;

@@ -1,9 +1,9 @@
 ---
 import { render } from "astro:content";
-import Site from "../../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import PostArticle from "#brand/blocks/content/post-article.astro";
-import { blogGroups, blogItemFor, blogItems } from "../../lib/site-index";
-import siteConfig from "../../site";
+import { blogGroups, blogItemFor, blogItems } from "#src/lib/site-index";
+import siteConfig from "#src/site";
 import { prevNext, relatedPosts } from "@hmziqrs/brand-core/content";
 import { parseMarkdown } from "@hmziqrs/brand-core/markdown/extract";
 import { ogPathFor } from "@hmziqrs/brand-core/og";

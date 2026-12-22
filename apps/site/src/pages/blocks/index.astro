@@ -4,10 +4,10 @@ import Chip from "#brand/components/chip.astro";
 import Container from "#brand/blocks/site/container.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import { chipGroup, focusRing, type } from "@hmziqrs/brand-core/recipes";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import { CATEGORIES, kebab } from "../../components/blocks/catalog.ts";
-import Site from "../../layouts/Site.astro";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import { CATEGORIES, kebab } from "#src/components/blocks/catalog.ts";
+import Site from "#src/layouts/Site.astro";
 
 const items = ["all", ...CATEGORIES.map((category) => category.slug)];
 const titles: Record<string, string> = Object.fromEntries(

@@ -1,13 +1,13 @@
 ---
-import Site from "../../layouts/Site.astro";
-import LogoTweaker from "../../lib/tools/logo-tweaker.svelte";
-import LatticeTweaker from "../../lib/tools/lattice-tweaker.svelte";
-import RingTweaker from "../../lib/tools/ring-tweaker.svelte";
-import ShaderStudio from "../../lib/tools/shader-studio.svelte";
-import CarbonTweaker from "../../lib/tools/carbon-tweaker.svelte";
-import MaterialTextTweaker from "../../lib/tools/material-text-tweaker.svelte";
-import TweaksPanel from "../../lib/tools/tweaks-panel.svelte";
-import { tools, toolsCopy, tweaksDemoConfig } from "../../lib/tools";
+import Site from "#src/layouts/Site.astro";
+import LogoTweaker from "#src/lib/tools/logo-tweaker.svelte";
+import LatticeTweaker from "#src/lib/tools/lattice-tweaker.svelte";
+import RingTweaker from "#src/lib/tools/ring-tweaker.svelte";
+import ShaderStudio from "#src/lib/tools/shader-studio.svelte";
+import CarbonTweaker from "#src/lib/tools/carbon-tweaker.svelte";
+import MaterialTextTweaker from "#src/lib/tools/material-text-tweaker.svelte";
+import TweaksPanel from "#src/lib/tools/tweaks-panel.svelte";
+import { tools, toolsCopy, tweaksDemoConfig } from "#src/lib/tools.ts";
 
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -34,5 +34,5 @@ const { tool } = Astro.props;
 </Site>
 
 <script>
-  import "../../lib/brand-site";
+  import "#src/lib/brand-site.ts";
 </script>

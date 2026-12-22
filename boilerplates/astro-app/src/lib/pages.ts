@@ -6,7 +6,7 @@ import {
   type StandardPagesInput,
 } from "@hmziqrs/brand-core/pages";
 import { pagesMessages } from "#brand/pages.ts";
-import site from "../site";
+import site from "#src/site";
 
 export const LEGAL_UPDATED = "2026-12-16";
 

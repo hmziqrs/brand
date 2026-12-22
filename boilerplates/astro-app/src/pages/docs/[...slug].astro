@@ -1,11 +1,11 @@
 ---
 import { render } from "astro:content";
-import Docs from "../../layouts/Docs.astro";
+import Docs from "#src/layouts/Docs.astro";
 import { docsForLocale, docsNeighboursV2, docsTocFromMarkdown, docsTrail } from "@hmziqrs/brand-core/docs-reference";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { docsRawEntries, docsSite } from "../../lib/docs-site";
-import siteConfig from "../../site";
+import { docsRawEntries, docsSite } from "#src/lib/docs-site";
+import siteConfig from "#src/site";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
 import { brandkit_pages_nav_docs } from "$paraglide/messages/brandkit_pages_nav_docs.js";
 

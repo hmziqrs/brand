@@ -3,7 +3,7 @@ import registry from "@hmziqrs/brand-roster/registry.json";
 import type { CodeFile } from "@hmziqrs/brand-core/code-tokenize";
 import type { DocsMenuGroup } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsSearchItem } from "@hmziqrs/brand-core/props";
-import propsJson from "../../data/props.json";
+import propsJson from "#src/data/props.json";
 import cliPiecesJson from "../../../../../packages/brand-roster/cli-registry-pieces.json";
 
 type CliSlots = string[] | { svelte?: string[]; astro?: string[] };

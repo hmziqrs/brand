@@ -4,11 +4,11 @@ import CodeBlock from "#brand/components/code-block.astro";
 import CopyRow from "#brand/components/copy-row.astro";
 import Tag from "#brand/components/tag.astro";
 import { chipGroup } from "@hmziqrs/brand-core/recipes";
-import PageHero from "../../../components/page/page-hero.astro";
-import PageSection from "../../../components/page/page-section.astro";
-import { CATEGORIES, astroSnippet, blockCopy, svelteSnippet, type Category, type Entry } from "../../../components/blocks/catalog.ts";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import { CATEGORIES, astroSnippet, blockCopy, svelteSnippet, type Category, type Entry } from "#src/components/blocks/catalog.ts";
 import { Button } from "#brand/starwind/button/index.ts";
-import Site from "../../../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 
 export function getStaticPaths() {
   return CATEGORIES.flatMap((category) =>

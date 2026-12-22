@@ -6,12 +6,12 @@ import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "#brand/components/code-block.astro";
 import InlineCode from "#brand/components/inline-code.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import type { PromoFeedItem } from "../../components/promo-types";
-import PromoVariants from "../../components/promo-variants.astro";
-import Site from "../../layouts/Site.astro";
-import feed from "../../data/promos.json";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import type { PromoFeedItem } from "#src/components/promo-types.ts";
+import PromoVariants from "#src/components/promo-variants.astro";
+import Site from "#src/layouts/Site.astro";
+import feed from "#src/data/promos.json";
 
 const items = feed.items as PromoFeedItem[];
 const nutter = items.find((i) => i.id === "nutter-tools") ?? items[0];

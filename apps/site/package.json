@@ -5,7 +5,8 @@
   "type": "module",
   "description": "brand.hmziq.rs: the landing page for the hmziq brand, built from the Astro kit. Static output in dist/.",
   "imports": {
-    "#brand/*": "@hmziqrs/brand-astro/*"
+    "#brand/*": "@hmziqrs/brand-astro/*",
+    "#src/*": "./src/*"
   },
   "scripts": {
     "dev": "astro dev --port 4323",

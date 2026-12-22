@@ -5,7 +5,7 @@ const htmlDir = getTextDirection(htmlLang);
 import roster from "../../../../../../packages/brand-roster/pieces.json";
 import fixtures from "../../../../../../packages/brand-roster/markup-fixtures.json";
 import { markupFunction } from "../../../../../../packages/brand-roster/markup-functions.ts";
-import "../../../styles/app.css";
+import "#src/styles/app.css";
 
 type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string; wrap?: string; expect?: string[] };
 const table: Record<string, Fixture> = fixtures.fixtures;

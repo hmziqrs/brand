@@ -1,17 +1,17 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 import DragWindow from "#brand/components/drag-window.astro";
 import ReleaseFilters from "#brand/blocks/content/release-filters.astro";
 import ReleasePicture from "#brand/blocks/content/release-picture.astro";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
-import "../../styles/app.css";
-import ChangelogEndpoints from "../../components/kit/changelog-endpoints.astro";
-import ChangelogSettings from "../../components/kit/changelog-settings.astro";
-import ChangelogTemplates from "../../components/kit/changelog-templates.astro";
-import { multiChangelog, multiReleases } from "../../components/kit/changelog-data";
+import "#src/styles/app.css";
+import ChangelogEndpoints from "#src/components/kit/changelog-endpoints.astro";
+import ChangelogSettings from "#src/components/kit/changelog-settings.astro";
+import ChangelogTemplates from "#src/components/kit/changelog-templates.astro";
+import { multiChangelog, multiReleases } from "#src/components/kit/changelog-data";
 
 const pic = multiChangelog.pictures["0.13.2"];
 ---

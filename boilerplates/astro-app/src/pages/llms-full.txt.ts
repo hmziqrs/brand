@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { llmsFullText } from "@hmziqrs/brand-core/llms";
-import site from "../site";
-import { baseLocale, siteIndex } from "../lib/site-index";
+import site from "#src/site";
+import { baseLocale, siteIndex } from "#src/lib/site-index";
 
 export const prerender = true;
 

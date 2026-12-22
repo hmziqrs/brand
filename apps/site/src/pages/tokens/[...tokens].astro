@@ -3,12 +3,12 @@ import { env } from "node:process";
 import Container from "#brand/blocks/site/container.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import { scaleOrder, styleFor, styleText } from "../../components/tokens/specimen";
-import TokenRow from "../../components/tokens/token-row.astro";
-import Site from "../../layouts/Site.astro";
-import { typeUsage, type Combo, type TokenKind, type TokenRow as Row } from "../../lib/type-usage";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import { scaleOrder, styleFor, styleText } from "#src/components/tokens/specimen.ts";
+import TokenRow from "#src/components/tokens/token-row.astro";
+import Site from "#src/layouts/Site.astro";
+import { typeUsage, type Combo, type TokenKind, type TokenRow as Row } from "#src/lib/type-usage.ts";
 
 export function getStaticPaths() {
   return import.meta.env.DEV || env.SITE_DEV_PAGES === "1" ? [{ params: { tokens: undefined } }] : [];

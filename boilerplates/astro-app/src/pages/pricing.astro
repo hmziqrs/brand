@@ -1,10 +1,10 @@
 ---
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
-import { pricing } from "../lib/example";
+import { pricing } from "#src/lib/example";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import siteConfig from "../site";
+import siteConfig from "#src/site";
 import { brandkit_pages_head_pricing_description } from "$paraglide/messages/brandkit_pages_head_pricing_description.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
 import { brandkit_pages_nav_pricing } from "$paraglide/messages/brandkit_pages_nav_pricing.js";

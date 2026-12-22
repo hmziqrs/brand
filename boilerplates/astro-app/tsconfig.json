@@ -8,7 +8,9 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "$paraglide/*": ["./src/paraglide/*"]
+      "$paraglide/*": ["./src/paraglide/*"],
+      "#src/*": ["./src/*"],
+      "#root/*": ["./*"]
     }
   }
 }

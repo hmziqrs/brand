@@ -6,6 +6,16 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.7] - 2026-12-23
+
+_Subpath alias imports across apps and starters._
+
+### Changed
+
+- `apps/site`, `boilerplates/astro-app`, and `boilerplates/svelte-app` use package subpath imports (`#src/*`, `#root/*`, `#lib/*`, `#brand/*`) instead of parent-relative (`../`) imports.
+- Added the no-parent-relative-imports rule to `AGENTS.md` and enforced it in `scripts/check-parity.ts` (exempting `kit/visual/`, generated `paraglide/`, and `apps/site/src/components/docs/catalog.ts`).
+- Regenerated `packages/brand-astro/registry.json`, `packages/brand-svelte/registry.json`, and `packages/brand-roster/registry.json`.
+
 ## [0.4.6] - 2026-12-23
 
 _Sitemap defaults point to sitemap-index.xml._

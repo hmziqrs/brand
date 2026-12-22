@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { ogPng } from "../lib/og";
+import { ogPng } from "#src/lib/og";
 
 export const prerender = true;
 

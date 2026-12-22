@@ -1,7 +1,7 @@
 ---
 import Container from '#brand/blocks/site/container.astro';
-import AfterPage, { type AfterBusiness } from '../after-page.astro';
-import SlopPage, { type SlopSkin } from '../slop-page.astro';
+import AfterPage, { type AfterBusiness } from '#src/components/after-page.astro';
+import SlopPage, { type SlopSkin } from '#src/components/slop-page.astro';
 
 interface Props {
   businesses: readonly (readonly [AfterBusiness, SlopSkin])[];
@@ -82,7 +82,7 @@ const { businesses } = Astro.props;
 
 <script>
   import { mountEach } from '@hmziqrs/brand-core/page';
-  import { mountRust, restful } from '../../lib/rust';
+  import { mountRust, restful } from '#src/lib/rust.ts';
 
   mountEach<HTMLElement>("[data-slot='home-six']", (host) => {
     const wall = host.querySelector<HTMLElement>('[data-wall]');

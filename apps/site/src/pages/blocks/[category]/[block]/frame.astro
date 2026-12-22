@@ -1,9 +1,9 @@
 ---
-import "../../../../styles/app.css";
+import "#src/styles/app.css";
 import SiteHead from "#brand/blocks/site/site-head.astro";
 import ThemeInit from "#brand/components/theme-init.astro";
-import BlockPreview from "../../../../components/blocks/block-preview.astro";
-import { CATEGORIES, type Category, type Entry } from "../../../../components/blocks/catalog.ts";
+import BlockPreview from "#src/components/blocks/block-preview.astro";
+import { CATEGORIES, type Category, type Entry } from "#src/components/blocks/catalog.ts";
 
 export function getStaticPaths() {
   return CATEGORIES.flatMap((category) =>

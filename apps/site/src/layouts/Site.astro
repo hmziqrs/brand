@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { changelogSummary } from "@hmziqrs/brand-core/changelog";
 import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
-import "../styles/app.css";
+import "#src/styles/app.css";
 import Rings from "#brand/components/rings.astro";
 import NavBar from "#brand/components/nav-bar.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
@@ -12,9 +12,9 @@ import { Button } from "#brand/starwind/button/index.ts";
 import Container from "#brand/blocks/site/container.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
-import "../lib/brand-site";
-import { ogImage } from "../lib/og-pages";
-import { root } from "../lib/repo-root";
+import "#src/lib/brand-site.ts";
+import { ogImage } from "#src/lib/og-pages.ts";
+import { root } from "#src/lib/repo-root.ts";
 
 interface Props {
   title: string;
@@ -68,7 +68,7 @@ const next = [
 </style>
 
 <script>
-  import { installSiteLocaleSwitcher } from "../lib/site-locale";
+  import { installSiteLocaleSwitcher } from "#src/lib/site-locale.ts";
 
   installSiteLocaleSwitcher();
 </script>

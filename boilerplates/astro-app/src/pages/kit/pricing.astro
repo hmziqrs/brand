@@ -1,15 +1,15 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
 import DotField from "#brand/components/dot-field.astro";
 import FaqSection from "#brand/blocks/site/faq-section.astro";
 import PricingCard from "#brand/blocks/site/pricing-card.astro";
 import PricingCompare from "#brand/blocks/site/pricing-compare.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
-import "../../styles/app.css";
-import { productPricing, studioPricing } from "../../components/kit/pricing-data";
+import "#src/styles/app.css";
+import { productPricing, studioPricing } from "#src/components/kit/pricing-data";
 ---
 
 <SiteLayout rhythm="page" head={{ title: "Pricing pages · the kit", description: "The pricing page block and its parts from the Astro kit.", canonical: "https://example.com/kit/pricing" }}>

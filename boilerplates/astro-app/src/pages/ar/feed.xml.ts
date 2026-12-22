@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { rssFor } from "../../lib/feeds";
+import { rssFor } from "#src/lib/feeds";
 
 export const prerender = true;
 

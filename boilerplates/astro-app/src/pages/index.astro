@@ -1,7 +1,7 @@
 ---
 import { ArrowRight } from "@lucide/astro";
 import { siGithub } from "simple-icons";
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import Section from "#brand/blocks/site/section.astro";
 import HeroShell from "#brand/blocks/site/hero-shell.astro";
@@ -13,11 +13,11 @@ import CopyRow from "#brand/components/copy-row.astro";
 import ProductWindow from "#brand/components/product-window.astro";
 import StatTile from "#brand/components/stat-tile.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import StepDemo from "../components/step-demo.astro";
-import { landing } from "../lib/example";
-import siteConfig from "../site";
-import siteSource from "../site.ts?raw";
-import { siteGo } from "../lib/site-chrome";
+import StepDemo from "#src/components/step-demo.astro";
+import { landing } from "#src/lib/example";
+import siteConfig from "#src/site";
+import siteSource from "#src/site.ts?raw";
+import { siteGo } from "#src/lib/site-chrome";
 
 const go = await siteGo(Astro.locals as { locale?: string });
 const onMaterial = Boolean(siteConfig.material);

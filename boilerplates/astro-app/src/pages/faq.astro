@@ -1,9 +1,9 @@
 ---
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import FaqPage from "#brand/blocks/content/faq-page.astro";
-import { faqEntries } from "../lib/example";
-import { faqIntro } from "../lib/pages";
-import siteConfig from "../site";
+import { faqEntries } from "#src/lib/example";
+import { faqIntro } from "#src/lib/pages";
+import siteConfig from "#src/site";
 import { localizedPath, localizeMarkdownLinks } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_faq_description } from "$paraglide/messages/brandkit_pages_head_faq_description.js";

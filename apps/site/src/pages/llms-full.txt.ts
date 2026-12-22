@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { llmsFull } from "@hmziqrs/brand-roster/docs";
 import registry from "@hmziqrs/brand-roster/registry.json";
-import { isBuiltDocsPage } from "../components/docs/catalog.ts";
+import { isBuiltDocsPage } from "#src/components/docs/catalog.ts";
 
 export const prerender = true;
 
