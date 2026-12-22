@@ -1,17 +1,8 @@
-import { parseDocument } from "htmlparser2";
 import { lineAt } from "../files.ts";
+import { find, insideSlot, slotOf, textOf, type Node } from "./dom.ts";
 import { isLabel, message as labelMessage, snippetOf } from "./labels.ts";
-import type { Finding } from "../types.ts";
-
-export type Node = {
-  type: string;
-  name?: string;
-  data?: string;
-  attribs?: Record<string, string>;
-  children?: Node[];
-  parent?: Node | null;
-  startIndex?: number | null;
-};
+import type { Page } from "./page.ts";
+import type { Finding, HtmlRule } from "../types.ts";
 
 const skippedTags = new Set([
   "header",
@@ -34,20 +25,6 @@ function hiddenFromReaders(node: Node) {
   if (classes.includes("sr-only") || classes.includes("hidden")) return true;
   if (/display\s*:\s*none/i.test(a.style ?? "")) return true;
   return false;
-}
-
-function slotOf(node: Node | null | undefined) {
-  for (let n = node; n; n = n.parent) if (n.attribs?.["data-slot"]) return n.attribs["data-slot"];
-  return undefined;
-}
-
-function find(node: Node, test: (n: Node) => boolean): Node | undefined {
-  for (const child of node.children ?? []) {
-    if (child.type === "tag" && test(child)) return child;
-    const hit = find(child, test);
-    if (hit) return hit;
-  }
-  return undefined;
 }
 
 type Group = { at: number; texts: string[]; slot?: string };
@@ -133,19 +110,6 @@ function labelsHtml(file: string, source: string, root: Node): Finding[] {
   return found;
 }
 
-function textOf(node: Node): string {
-  if (node.type === "text") return node.data ?? "";
-  return (node.children ?? []).map(textOf).join("");
-}
-
-function insideSlot(node: Node | null | undefined, slots: ReadonlySet<string>): boolean {
-  for (let n = node; n; n = n.parent) {
-    const slot = n.attribs?.["data-slot"];
-    if (slot && slots.has(slot)) return true;
-  }
-  return false;
-}
-
 function footerForm(file: string, source: string, root: Node): Finding[] {
   const found: Finding[] = [];
   const visit = (node: Node, inFooter: boolean) => {
@@ -210,12 +174,13 @@ function duplicateLede(file: string, source: string, root: Node): Finding[] {
   return found;
 }
 
-export function checkPage(file: string, source: string, rules: ReadonlySet<string>) {
-  const root = parseDocument(source, { withStartIndices: true }) as Node;
-  return [
-    ...(rules.has("above-h1") ? aboveH1(file, source, root) : []),
-    ...(rules.has("labels") ? labelsHtml(file, source, root) : []),
-    ...(rules.has("footer-form") ? footerForm(file, source, root) : []),
-    ...(rules.has("duplicate-lede") ? duplicateLede(file, source, root) : []),
-  ];
+const pageRules: Partial<Record<HtmlRule, (file: string, source: string, root: Node) => Finding[]>> = {
+  "above-h1": aboveH1,
+  labels: labelsHtml,
+  "footer-form": footerForm,
+  "duplicate-lede": duplicateLede,
+};
+
+export function checkPage(page: Page, rules: ReadonlySet<HtmlRule>): Finding[] {
+  return [...rules].flatMap((rule) => pageRules[rule]?.(page.file, page.source, page.root) ?? []);
 }

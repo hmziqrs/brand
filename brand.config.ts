@@ -236,6 +236,14 @@ export default defineConfig({
       rules: ["above-h1", "labels", "footer-form", "duplicate-lede"],
     },
     {
+      name: "html-site-materials",
+      paths: [],
+      html: "apps/site/dist",
+      rules: ["material-use"],
+      warn: ["material-use"],
+      exempt: { "material-use": ["apps/site/dist/docs/**", "apps/site/dist/blocks/**"] },
+    },
+    {
       name: "html-astro-app",
       paths: [],
       html: "boilerplates/astro-app/dist/client",

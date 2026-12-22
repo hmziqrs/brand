@@ -9,6 +9,8 @@ import {
   registryFamilies,
   registryIndex,
   registryPieceDetails,
+  usageOf,
+  type Choice,
   type Family,
   type Piece,
   type Recipe,
@@ -19,6 +21,8 @@ export const findUsage = `Usage: hmziq-brand find <need> [options]
 Finds the primitive and driver for a UI need in the bundled registry. Matches
 curated keywords, component and family names, replaced names, recipes, drivers,
 visuals and jobs. Prints the top 3 matches, each with its recipe, imports and docs URL.
+When the brand has one answer for the need (posts, changelog, FAQ, cards, hero, section
+headings, materials, glass), prints only that answer, marked USE, with its rule.
 
 Options:
   --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
@@ -85,6 +89,8 @@ type Match = {
   docs: string | null;
   props?: readonly string[];
   score: number;
+  use?: string;
+  rule?: string;
 };
 
 function stem(word: string): string {
@@ -184,6 +190,39 @@ function keywordsScore(rawNeed: string, query: readonly string[], keywords: read
   return best;
 }
 
+const needWords = (need: string): string[] => {
+  const kept = queryWords(need);
+  return (kept.length > 0 ? kept : rawWords(need)).map(stem);
+};
+
+function choiceFit(wanted: readonly string[], need: string): number {
+  const needed = needWords(need);
+  if (!needed.every((word) => wanted.includes(word))) return 0;
+  return needed.length > 1 || wanted.length === 1 ? needed.length : 0;
+}
+
+function choiceFor(need: string): Choice | undefined {
+  const wanted = needWords(need);
+  let best: Choice | undefined;
+  let bestFit = 0;
+  for (const choice of registryIndex().choices) {
+    const fit = Math.max(...choice.needs.map((candidate) => choiceFit(wanted, candidate)));
+    if (fit <= bestFit) continue;
+    best = choice;
+    bestFit = fit;
+  }
+  return best;
+}
+
+function choiceMatches(choice: Choice, framework: Framework, withProps: boolean): Match[] {
+  return choice.use.flatMap((use) => {
+    const primitive = pieceNamed(use.piece) ?? null;
+    const entry = { label: usageOf(use), primitive, replaces: [], driver: null, recipe: null, score: 100 };
+    if (!supportsFramework(entry, framework)) return [];
+    return [{ ...toMatch(entry, framework, withProps), use: use.for, rule: choice.rule }];
+  });
+}
+
 function driverFor(family: Family, piece: Piece): string | null {
   const visual = words(piece.visual ?? "");
   const inferred = Object.entries(family.drivers).find(
@@ -264,12 +303,13 @@ function familyEntries(rawNeed: string, query: readonly string[], family: Family
 function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
   const index = registryIndex();
   const families = registryFamilies();
+  const avoided = new Set(index.choices.flatMap((choice) => choice.avoid));
   const replaced = new Set(families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
   const familyPrimitives = new Set(families.map((family) => family.primitive.toLowerCase()));
   return index.pieces
     .filter((piece) => {
       if (piece.role === "internal" || piece.role === "deprecated") return false;
-      if (forbiddenStock.has(piece.name)) return false;
+      if (forbiddenStock.has(piece.name) || avoided.has(piece.name)) return false;
       if (replaced.has(piece.name.toLowerCase())) return false;
       if (familyPrimitives.has(piece.name.toLowerCase())) return false;
       if (piece.svelte?.import === null && piece.astro?.import === null) return false;
@@ -328,10 +368,13 @@ function toMatch(entry: Entry, framework: Framework, withProps = false): Match {
 
 export function findMatches(
   need: string,
-  limit = defaultLimit,
+  limit: number | undefined = undefined,
   framework: Framework = "all",
   withProps = false,
 ): Match[] {
+  const choice = choiceFor(need);
+  const chosen = choice === undefined ? [] : choiceMatches(choice, framework, withProps);
+  if (chosen.length > 0) return chosen.slice(0, limit);
   const query = queryWords(need);
   if (query.length === 0) return [];
   const ranked = [
@@ -344,7 +387,7 @@ export function findMatches(
   const floor = top >= 12 ? Math.max(4, Math.floor(top * 0.35)) : minimumScore;
   return ranked
     .filter((entry) => entry.score >= floor)
-    .slice(0, limit)
+    .slice(0, limit ?? defaultLimit)
     .map((entry) => toMatch(entry, framework, withProps));
 }
 
@@ -386,9 +429,16 @@ function groupSiblingDrivers(matches: readonly Match[]): GroupedMatch[] {
   return out;
 }
 
+const useNote = (match: Match): string => (match.use === undefined ? "" : `  USE for ${match.use}`);
+
+function withRule(matches: readonly Match[], text: string): string {
+  const rule = matches[0]?.rule;
+  return rule === undefined ? text : `${text}\nRule: ${rule}`;
+}
+
 function format(match: Match, rank: number): string[] {
   const annotation = match.replaces.length > 0 ? ` (replaces ${match.replaces.join(", ")})` : "";
-  const lines = [`${rank}. ${match.title}${annotation}`];
+  const lines = [`${rank}. ${match.title}${annotation}${useNote(match)}`];
   if (match.recipe !== null) lines.push(`   recipe: ${match.recipe}`);
   if (match.svelte !== null) lines.push(`   svelte: ${match.svelte}`);
   if (match.astro !== null) lines.push(`   astro:  ${match.astro}`);
@@ -400,7 +450,7 @@ function format(match: Match, rank: number): string[] {
 function formatCompact(match: GroupedMatch, rank: number): string {
   const title = match.drivers.length > 1 ? `${match.name} [${match.drivers.join(", ")}]` : match.title;
   const replaces = match.replaces.length > 0 ? ` (replaces ${match.replaces.join(", ")})` : "";
-  const parts = [`${rank}. ${title}${replaces}`];
+  const parts = [`${rank}. ${title}${replaces}${useNote(match)}`];
   if (match.recipe !== null) parts.push(`recipe: ${match.recipe}`);
   if (match.svelte !== null) parts.push(`svelte: ${compactImport(match.svelte)}`);
   if (match.astro !== null) parts.push(`astro: ${compactImport(match.astro)}`);
@@ -414,7 +464,7 @@ function formatListRow(match: GroupedMatch): string {
   const path = match.docs?.replace(/^https:\/\/brand\.hmziq\.rs/, "") ?? "";
   const target = match.svelte ?? match.astro ?? "";
   const props = match.props?.length ? `props: ${match.props.join(", ")}` : "";
-  return [title, target ? compactImport(target) : "", path, props].filter(Boolean).join("  ");
+  return [`${title}${useNote(match)}`, target ? compactImport(target) : "", path, props].filter(Boolean).join("  ");
 }
 
 export const find: Command = {
@@ -443,8 +493,8 @@ function parse(argv: string[]) {
   });
 }
 
-function parseLimit(raw: string | undefined, isList: boolean): number {
-  if (raw === undefined) return isList ? listLimit : defaultLimit;
+function parseLimit(raw: string | undefined, isList: boolean): number | undefined {
+  if (raw === undefined) return isList ? listLimit : undefined;
   const parsed = Number.parseInt(raw, 10);
   if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`Invalid --limit "${raw}".`);
   return parsed;
@@ -461,13 +511,12 @@ function renderSingleNeed(
       hints.length > 0 ? ` Closest: ${hints.join(", ")}.` : " Run hmziq-brand families to see the families.";
     return `No match for "${need}".${suffix}`;
   }
-  if (values.list) return groupSiblingDrivers(matches).map(formatListRow).join("\n");
+  if (values.list) return withRule(matches, groupSiblingDrivers(matches).map(formatListRow).join("\n"));
   if (values.compact) {
-    return groupSiblingDrivers(matches)
-      .map((match, index) => formatCompact(match, index + 1))
-      .join("\n");
+    const lines = groupSiblingDrivers(matches).map((match, index) => formatCompact(match, index + 1));
+    return withRule(matches, lines.join("\n"));
   }
-  return matches.flatMap((match, index) => format(match, index + 1)).join("\n");
+  return withRule(matches, matches.flatMap((match, index) => format(match, index + 1)).join("\n"));
 }
 
 function resolveNeeds(batch: readonly string[] | undefined, positionals: readonly string[]): string[] {
@@ -490,7 +539,7 @@ function execute(argv: string[], cwd: string): number {
     return 0;
   }
   let framework: Framework;
-  let limit: number;
+  let limit: number | undefined;
   try {
     framework = parseFramework(values.framework, cwd);
     limit = parseLimit(values.limit, values.list);

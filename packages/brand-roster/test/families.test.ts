@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { familyProblems, type Family, type Piece } from "../../../scripts/check-families.ts";
+import {
+  choiceProblems,
+  familyProblems,
+  type Choice,
+  type Family,
+  type Piece,
+} from "../../../scripts/check-families.ts";
 
 const card: Piece = { name: "Card", role: "primitive", family: "card" };
 const tabs: Piece = { name: "Tabs", role: "recipe", family: "rail" };
@@ -91,6 +97,23 @@ describe("familyProblems", () => {
     const tabsDriver = { ...railFamily, recipes: [{ compose: "Tabs driver=missing and Rail" }] };
     expect(familyProblems(base({ families: [tabsDriver, cardFamily] }))).toEqual([
       'rail: recipe "Tabs driver=missing and Rail" uses driver=missing on Tabs, which family rail does not define',
+    ]);
+  });
+});
+
+describe("choiceProblems", () => {
+  const choice: Choice = { job: "toc", needs: ["toc"], use: [{ piece: "Rail" }], avoid: ["Tabs"] };
+
+  test("accepts choices that name known pieces and share no need", () => {
+    expect(choiceProblems([choice], [card, tabs, rail])).toEqual([]);
+  });
+
+  test("reports an unknown piece, a shared need and a piece both used and avoided", () => {
+    const other: Choice = { job: "cards", needs: ["toc"], use: [{ piece: "Ghost" }], avoid: ["Rail"] };
+    expect(choiceProblems([choice, other], [card, tabs, rail])).toEqual([
+      "choices: cards names unknown piece Ghost",
+      "choices: cards avoids Rail, which another choice uses",
+      'choices: "toc" belongs to both toc and cards',
     ]);
   });
 });

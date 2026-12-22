@@ -15,6 +15,12 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
 - The hmziq family lists gpui-form.
 - `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
+- `hmziq-brand review` screenshots the built site at 1440 and 390 wide, in dark and light, and puts its header and footer next to the reference sites. It fails on sideways scrolling, console errors, a heading with its text beside it, glass on the plain page and glass inside glass.
+- `hmziq-brand check` has 15 new rules, on by default in the `hmziq` profile: `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `section-lede-prop`, `split-heading`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset` and `empty-search`.
+  - The `brand()` Astro integration runs all of them except `missing-asset` and `empty-search`, so an Astro build can fail on them. To delay one, list it under `warn` or `exempt` in `brand.config`. `glass-ground` is always a warning.
+- `hmziq-brand find` prints one answer for posts, changelog, FAQ, cards, hero, section headings, materials and glass, marked `USE` and followed by its rule. `hmziq-brand show` says when a piece is not the one to use.
+- `hmziq-brand upgrade` moves every `@hmziqrs/brand-*` package to the latest version, clears the build caches, refreshes the copied skills, runs the type check, build, `check` and `doctor`, and lists what the new version rejects. It needs a clean git tree and never commits. `--dry-run` prints the steps.
+- `hmziq-brand doctor` checks the hmziq preset and maker, `@hmziqrs/brand-textures`, the favicon, the web manifest's name, the sitemap and robots.txt, and the dark `--card` color. It warns when a brand package is behind the latest version on npm.
 
 ### Changed
 
@@ -42,6 +48,8 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `FaqPage` has the page padding built in. A `class` with your own padding still replaces it.
 - The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
+- A finding that repeats on many pages is printed once, with the number of other pages.
+- The `grey-surface` message suggests `OutlineCard` or `Glass`. It no longer suggests a gray fill.
 
 ### Removed
 

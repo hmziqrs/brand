@@ -11,7 +11,7 @@ const classCallStart = /\b(?:cn|clsx|cva|tv|twMerge)\(/g;
 
 export const pillMessage = "use rounded-control on controls, not rounded-pill";
 
-function readTagEnd(src: string, from: number): number {
+export function readTagEnd(src: string, from: number): number {
   let quote = "";
   let braces = 0;
   for (let i = from; i < src.length; i++) {

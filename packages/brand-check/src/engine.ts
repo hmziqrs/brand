@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import {
   changedSince,
   collectWithCache,
@@ -17,13 +18,17 @@ import { controls } from "./rules/controls.ts";
 import { intl, literalText, localeLinks, messages, rtl } from "./rules/i18n.ts";
 import { kitMap, kitShadow, sourcesFindings } from "./rules/kit.ts";
 import { checkPage } from "./rules/html.ts";
+import { checkSite } from "./rules/site.ts";
 import { labels } from "./rules/labels.ts";
 import { motion } from "./rules/motion.ts";
 import { wrapper } from "./rules/wrapper.ts";
 import { primitiveCopy } from "./rules/primitive-copy.ts";
 import { radiusNesting } from "./rules/radius.ts";
 import { scanScale } from "./rules/scale.ts";
-import { htmlRules, optInRules, sourceRules } from "./rules.ts";
+import { sectionLedeProp } from "./rules/section-lede-prop.ts";
+import { splitHeading } from "./rules/split-heading.ts";
+import { finishedBuildRules, htmlRules, optInRules, sourceRules, warningRules } from "./rules.ts";
+import { pageOf } from "./rules/page.ts";
 import { suppressions } from "./rules/suppressions.ts";
 import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceOptions } from "./types.ts";
 
@@ -42,6 +47,8 @@ const scanners = {
   "primitive-copy": primitiveCopy,
   wrapper,
   "grey-surface": greySurface,
+  "section-lede-prop": sectionLedeProp,
+  "split-heading": splitHeading,
 };
 const gates = { comments, suppressions };
 
@@ -240,16 +247,19 @@ async function checkBrand(ctx: RunCtx, requested: readonly Rule[]): Promise<Find
 export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise<Finding[]> {
   const cwd = options.cwd ?? process.cwd();
   const cache = options.cache ?? createScanCache();
-  const rules = new Set((options.rules ?? htmlRules).filter(isHtmlRule));
+  const requested = (options.rules ?? htmlRules.filter((rule) => !warningRules.includes(rule))).filter(isHtmlRule);
+  const rules = requested.filter((rule) => options.finished === true || !finishedBuildRules.includes(rule));
   const exempt = exemption(options.exempt, cwd);
   const files = await collectWithCache([dir], (file) => file.endsWith(".html"), { cwd, cache });
   const contents = await readFiles(files, cache);
-  const findings: Finding[] = [];
-  for (const file of files) {
-    const allowed = [...rules].filter((rule) => !exempt(file, rule));
-    if (allowed.length > 0) findings.push(...checkPage(file, contents.get(file) ?? "", new Set(allowed)));
-  }
-  return findings;
+  const target = resolve(cwd, dir);
+  const root = target.endsWith(".html") ? dirname(target) : target;
+  const pages = files.map((file) => pageOf(root, file, contents.get(file) ?? ""));
+  const found = pages.flatMap((page) => checkPage(page, new Set(rules.filter((rule) => !exempt(page.file, rule)))));
+  return [
+    ...found,
+    ...checkSite(root, pages, { rules, exempt, siteMaterial: options.siteMaterial, family: options.family }),
+  ];
 }
 
 export { isLabel } from "./rules/labels.ts";
