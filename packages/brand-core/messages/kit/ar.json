@@ -102,6 +102,7 @@
   "brandkit_kit_docs_pages": "صفحات التوثيق",
   "brandkit_kit_docs_reviewed": "رُوجع {date}",
   "brandkit_kit_docs_search": "ابحث في الوثائق",
+  "brandkit_kit_docs_search_empty": "لا توجد صفحات للبحث فيها بعد.",
   "brandkit_kit_docs_search_loading": "جارٍ البحث…",
   "brandkit_kit_docs_search_placeholder": "ابحث في الوثائق…",
   "brandkit_kit_docs_updated": "آخر تحديث {date}",

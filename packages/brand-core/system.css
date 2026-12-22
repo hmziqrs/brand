@@ -70,7 +70,7 @@
 }
 
 @utility frost {
-  background-color: color-mix(in oklab, var(--background) 68%, transparent);
+  background-color: color-mix(in oklab, var(--background) var(--frost-fill, 68%), transparent);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   backdrop-filter: blur(22px) saturate(1.5);
 

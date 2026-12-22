@@ -86,5 +86,9 @@ export const copyRow = {
     card: "min-w-0 flex-1 break-words",
     control: "min-w-0 flex-1 break-words py-1",
   },
+  command: {
+    card: "min-w-0 flex-1 overflow-x-auto text-ellipsis whitespace-nowrap [scrollbar-width:none]",
+    control: "min-w-0 flex-1 overflow-x-auto text-ellipsis whitespace-nowrap py-1 [scrollbar-width:none]",
+  },
   url: "min-w-0 flex-1 truncate text-start font-mono text-sm",
 } as const;

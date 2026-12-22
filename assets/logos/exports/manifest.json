@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "9f5059f3b1daf07fb1ff216c460323995aa9ea0f05485bbc67a2e58e17c837b6",
+  "digest": "b1998b92101bfbefb901ca547f69f7171958ee4e5bf4a23067c3391a0af9a51e",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -221,7 +221,7 @@
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "129c1f895a86a0ae763610efc113f824c331fc0045cdd54ace435643f59c9d7a"
+      "sha256": "86b4328ba981f959d59fba3685a9964319cc14d417e4bcfa1e95b5cbb096173f"
     },
     {
       "path": "packages/brand-core/theme.css",

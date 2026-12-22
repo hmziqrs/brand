@@ -92,6 +92,7 @@
   "brandkit_kit_docs_pages": "文档页面",
   "brandkit_kit_docs_reviewed": "审阅于 {date}",
   "brandkit_kit_docs_search": "搜索文档",
+  "brandkit_kit_docs_search_empty": "还没有可搜索的页面。",
   "brandkit_kit_docs_search_loading": "搜索中…",
   "brandkit_kit_docs_search_placeholder": "搜索文档…",
   "brandkit_kit_docs_updated": "最后更新于 {date}",

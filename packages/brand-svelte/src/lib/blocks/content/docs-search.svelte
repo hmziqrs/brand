@@ -11,6 +11,7 @@
 	import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
 	import { brandkit_common_open } from "$paraglide/messages/brandkit_common_open.js";
 	import { brandkit_kit_docs_search } from "$paraglide/messages/brandkit_kit_docs_search.js";
+	import { brandkit_kit_docs_search_empty } from "$paraglide/messages/brandkit_kit_docs_search_empty.js";
 	import { brandkit_kit_docs_search_loading } from "$paraglide/messages/brandkit_kit_docs_search_loading.js";
 	import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandkit_kit_docs_search_placeholder.js";
 	import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
@@ -51,6 +52,7 @@
 	const placeholderText = $derived(placeholder ?? labels?.placeholder ?? brandkit_kit_docs_search_placeholder());
 	const loadingText = $derived(labels?.loading ?? brandkit_kit_docs_search_loading());
 	const closeText = $derived(labels?.close ?? brandkit_kit_sheet_close());
+	const emptyText = $derived(labels?.empty ?? brandkit_kit_docs_search_empty());
 	const openText = $derived(brandkit_common_open());
 	const nothingText = (query: string) =>
 		labels?.nothingMatches?.(query) ?? brandkit_command_palette_nothing_matches({ search: query });
@@ -258,6 +260,8 @@
 						<p class="px-3 py-12 text-center text-sm text-muted-foreground" aria-live="polite">{loadingText}</p>
 					{:else if value.trim().length >= 2 && !results.length}
 						<p class="px-3 py-12 text-center text-sm text-muted-foreground" aria-live="polite">{nothingText(value)}</p>
+					{:else if !results.length}
+						<p class="px-3 py-12 text-center text-sm text-muted-foreground">{emptyText}</p>
 					{:else}
 						{#each results as result, i (result.url + i)}
 							<a

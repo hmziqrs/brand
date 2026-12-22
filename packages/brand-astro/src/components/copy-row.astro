@@ -17,6 +17,6 @@ const copyLabel = labels?.copy ?? (kind === "url" ? brandkit_kit_share_copy() : 
 ---
 
 <div data-slot={slot} class={cn(copyRow.base, copyRow.width[width], copyRow.frame[size], copy === "none" ? copyRow.edge[size].bare : copyRow.edge[size].button, className)} {...rest}>
-  {kind === "url" ? <code dir="ltr" class={copyRow.url}>{display}</code> : kind === "text" ? <span class={copyRow.value[size]}>{display}</span> : <div dir="ltr" class={copyRow.value[size]}><Command command={value} /></div>}
+  {kind === "url" ? <code dir="ltr" class={copyRow.url}>{display}</code> : kind === "text" ? <span class={copyRow.value[size]}>{display}</span> : <div dir="ltr" class={copyRow.command[size]}><Command command={value} /></div>}
   {copy !== "none" && <CopyButton text={value} label={copy === "label" ? copyLabel : undefined} labels={copy === "icon" ? { copy: copyLabel } : undefined} class={copyRow.button[size]} />}
 </div>

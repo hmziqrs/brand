@@ -459,6 +459,9 @@
         [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
       )
     ) {
+    display: inline-block;
+    max-width: 100%;
+    word-break: break-all;
     border-radius: var(--radius-control);
     background: var(--muted);
     padding: 0 0.25rem;
@@ -711,6 +714,10 @@
     border-bottom: 1px solid var(--border);
     vertical-align: top;
     color: var(--muted-foreground);
+  }
+
+  .heading-anchor::before {
+    content: "#";
   }
 
   [data-slot="prose"] .heading-anchor {

@@ -94,6 +94,7 @@
   "brandkit_kit_docs_pages": "Docs pages",
   "brandkit_kit_docs_reviewed": "Reviewed {date}",
   "brandkit_kit_docs_search": "Search the docs",
+  "brandkit_kit_docs_search_empty": "No pages to search yet.",
   "brandkit_kit_docs_search_loading": "Searching…",
   "brandkit_kit_docs_search_placeholder": "Search docs…",
   "brandkit_kit_docs_updated": "Last updated {date}",

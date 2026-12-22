@@ -202,6 +202,7 @@ export type DocsSearchLabels = {
   placeholder: string;
   loading: string;
   nothingMatches: (query: string) => string;
+  empty?: string;
   open: string;
   close: string;
 };
