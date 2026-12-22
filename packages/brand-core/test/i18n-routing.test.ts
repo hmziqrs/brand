@@ -235,18 +235,18 @@ describe("sitemap twins, priority, and robots", () => {
   });
 
   it("builds robots text with allow, disallow, extra lines, and the sitemap", () => {
-    expect(robotsText({ sitemapUrl: "https://brand.example/sitemap.xml" })).toBe(
-      "User-agent: *\nAllow: /\nSitemap: https://brand.example/sitemap.xml\n",
+    expect(robotsText({ sitemapUrl: "https://brand.example/sitemap-index.xml" })).toBe(
+      "User-agent: *\nAllow: /\nSitemap: https://brand.example/sitemap-index.xml\n",
     );
     expect(
       robotsText({
-        sitemapUrl: "https://brand.example/sitemap.xml",
+        sitemapUrl: "https://brand.example/sitemap-index.xml",
         allow: ["/docs/"],
         disallow: ["/admin/", "/drafts/"],
         extra: "Host: brand.example",
       }),
     ).toBe(
-      "User-agent: *\nAllow: /docs/\nDisallow: /admin/\nDisallow: /drafts/\nHost: brand.example\nSitemap: https://brand.example/sitemap.xml\n",
+      "User-agent: *\nAllow: /docs/\nDisallow: /admin/\nDisallow: /drafts/\nHost: brand.example\nSitemap: https://brand.example/sitemap-index.xml\n",
     );
   });
 });

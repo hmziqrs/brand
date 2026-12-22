@@ -71,7 +71,7 @@
 				twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
 				og: config.og,
 				feeds: feedList(localizedFeeds),
-				sitemap: config.sitemap === false ? false : typeof config.sitemap === "string" ? config.sitemap : "/sitemap.xml",
+				sitemap: config.sitemap === false ? false : typeof config.sitemap === "string" ? config.sitemap : "/sitemap-index.xml",
 			},
 			{
 				origin: config.url,

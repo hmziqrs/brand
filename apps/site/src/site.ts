@@ -49,7 +49,7 @@ export default defineSite({
   ],
   contactEmail: "hmziqrs@gmail.com",
   icons: { dir: "./icons" },
-  sitemap: "/sitemap.xml",
+  sitemap: "/sitemap-index.xml",
   firebase: {
     apiKey: "AIzaSyByZub3oOlSm5Xt-i7RHvzHtcxFA-WDBeI",
     authDomain: "hmziq-brand.firebaseapp.com",

@@ -6,7 +6,7 @@ export const GET: APIRoute = () =>
   new Response(
     robotsText({
       disallow: ["/media/raw/", "/tokens/"],
-      sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap.xml`,
+      sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap-index.xml`,
     }),
     { headers: { "Content-Type": "text/plain; charset=utf-8" } },
   );

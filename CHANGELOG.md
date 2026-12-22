@@ -6,6 +6,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-23
+
+_Sitemap defaults point to sitemap-index.xml._
+
+### Changed
+
+- `headTags`, `site-head.astro`, and `site-head.svelte` fall back to `/sitemap-index.xml` instead of `/sitemap.xml` when a site leaves `sitemap` unset.
+- `brand.hmziq.rs` serves `/sitemap-index.xml` and `/sitemap-0.xml`, names `/sitemap-index.xml` in `robots.txt`, and redirects `/sitemap.xml` to `/sitemap-index.xml`.
+
 ## [0.4.5] - 2026-12-22
 
 _Selected segmented tabs use the brand orange in light mode._

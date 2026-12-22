@@ -231,7 +231,7 @@ describe("head twins and sitemap", () => {
   it("emits markdown and text twins after feeds, then the sitemap link", () => {
     const out = headTags(
       { title: "Hello", twins: { md: "/notes/hello.md", txt: "/notes/hello.txt" } },
-      { ...site, sitemap: "/sitemap.xml" },
+      { ...site, sitemap: "/sitemap-index.xml" },
       ctx,
     );
     const twins = out.tags.filter((t) => t.attrs.type === "text/markdown" || t.attrs.type === "text/plain");
@@ -244,14 +244,14 @@ describe("head twins and sitemap", () => {
     expect(must(out.tags.find((t) => t.attrs.rel === "sitemap")).attrs).toEqual({
       rel: "sitemap",
       type: "application/xml",
-      href: "https://blog.hmziq.rs/notes/sitemap.xml",
+      href: "https://blog.hmziq.rs/notes/sitemap-index.xml",
     });
   });
 
   it("suppresses twins with false and honours page and site sitemap flags", () => {
     const suppressed = headTags(
       { title: "A", twins: false, sitemap: false },
-      { ...site, sitemap: "/sitemap.xml" },
+      { ...site, sitemap: "/sitemap-index.xml" },
       ctx,
     );
     expect(suppressed.tags.some((t) => t.attrs.type === "text/markdown")).toBe(false);
@@ -262,7 +262,7 @@ describe("head twins and sitemap", () => {
 
     const pageOn = headTags({ title: "A", sitemap: true }, { ...site, sitemap: false }, ctx);
     expect(must(pageOn.tags.find((t) => t.attrs.rel === "sitemap")).attrs.href).toBe(
-      "https://blog.hmziq.rs/notes/sitemap.xml",
+      "https://blog.hmziq.rs/notes/sitemap-index.xml",
     );
 
     const plain = headTags({ title: "A" }, site, ctx);
