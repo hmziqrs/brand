@@ -246,6 +246,15 @@ describe("empty-search", () => {
     },
   );
 
+  test("reports an empty list even when the index is built", async () => {
+    const files = {
+      "index.html": panel('data-items="[]" data-index-url="/pagefind/pagefind.js"'),
+      "pagefind/pagefind.js": "",
+    };
+    const [finding] = await check("empty-search", files);
+    expect(finding?.text).toContain("docs search opens with an empty list");
+  });
+
   test("accepts items or a built index", async () => {
     const items = "[{&quot;title&quot;:&quot;Start&quot;}]";
     expect(await check("empty-search", { "index.html": panel(`data-items="${items}"`) })).toEqual([]);

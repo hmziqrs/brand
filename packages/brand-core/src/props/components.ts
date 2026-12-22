@@ -667,6 +667,7 @@ export type ThemeInitProps = {
 
 export type ThemedImageProps = {
   image: Picture;
+  dark?: Picture["src"];
   loading?: "lazy" | "eager";
   fetchpriority?: "high" | "low" | "auto";
   sizes?: string;

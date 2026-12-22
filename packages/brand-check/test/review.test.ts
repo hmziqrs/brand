@@ -2,8 +2,8 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import type { Browser, PageError, View } from "../src/cli/review/browser.ts";
-import { capture, realErrors, tileOffsets } from "../src/cli/review/capture.ts";
+import { isBusy, type Browser, type PageError, type View } from "../src/cli/review/browser.ts";
+import { capture, captureAll, realErrors, tileOffsets } from "../src/cli/review/capture.ts";
 import { measureLayout, type Layout } from "../src/cli/review/layout.ts";
 import { findPages } from "../src/cli/review/pages.ts";
 import { serveBuild } from "../src/cli/review/server.ts";
@@ -145,6 +145,52 @@ function fakeBrowser(
 
 const view: View = { width: 1440, height: 900, theme: "dark" };
 
+const BUSY = "agent-browser screenshot: Resource temporarily unavailable (os error 35)";
+
+function failingBrowser(fails: (path: string, tries: number) => boolean) {
+  const { browser } = fakeBrowser({ height: 900, overflow: 0, culprit: "" });
+  const tries = new Map<string, number>();
+  const tab = async () => ({
+    ...(await browser.tab(view)),
+    screenshot: (path: string) => {
+      const count = (tries.get(path) ?? 0) + 1;
+      tries.set(path, count);
+      return fails(path, count) ? Promise.reject(new Error(BUSY)) : Promise.resolve();
+    },
+  });
+  return { browser: { ...browser, tab }, tries };
+}
+
+test("a single agent-browser command is tried again only when the system was busy", () => {
+  expect(isBusy(new Error(BUSY))).toBe(true);
+  expect(isBusy(new Error("agent-browser open: net::ERR_CONNECTION_REFUSED"))).toBe(false);
+});
+
+describe("failed captures", () => {
+  const jobs = ["one", "two"].map((name) => ({
+    site: "site",
+    target: { ...target, name, path: `/${name}/` },
+    view,
+    dir: "/out",
+    maxTiles: 2,
+  }));
+
+  test("are tried again", async () => {
+    const { browser } = failingBrowser((path, count) => path.endsWith("one-1440-dark-01.png") && count < 3);
+    const { captures, failures } = await captureAll(browser, jobs, [0, 0]);
+    expect(captures).toHaveLength(2);
+    expect(failures).toEqual([]);
+  });
+
+  test("are named when they keep failing, and the other pages are kept", async () => {
+    const { browser, tries } = failingBrowser((path) => path.includes("one"));
+    const { captures, failures } = await captureAll(browser, jobs, [0, 0]);
+    expect(captures.map(({ shots }) => shots.target.name)).toEqual(["two"]);
+    expect(failures).toEqual([{ what: "site /one/ at 1440 dark", reason: BUSY }]);
+    expect(tries.get("/out/one-1440-dark-01.png")).toBe(3);
+  });
+});
+
 describe("capture", () => {
   const job = { site: "site", target, view, dir: "/out", maxTiles: 2 };
 
@@ -190,11 +236,28 @@ describe("contact sheets", () => {
       tiles: [join(out, site, "home-1440-dark-01.png")],
       footer: join(out, site, "home-1440-dark-footer.png"),
     });
-    const sheets = await writeSheets(browser, out, [shot("site"), shot("b.test")]);
+    const { sheets, failures } = await writeSheets(browser, out, [shot("site"), shot("b.test")]);
+    expect(failures).toEqual([]);
     expect(sheets.map((sheet) => sheet.part)).toEqual(["header", "footer"]);
     expect(shots).toEqual(sheets.map((sheet) => sheet.path));
-    expect(await writeSheets(browser, out, [shot("site")])).toEqual([]);
+    expect(await writeSheets(browser, out, [shot("site")])).toEqual({ sheets: [], failures: [] });
     expect(sheetHtml([{ label: "<b>", src: "/a.png" }], view, "footer")).toContain("&lt;b&gt;");
+  });
+
+  test("name a comparison image that cannot be drawn and go on", async () => {
+    const out = join(root, "sheets-lost");
+    mkdirSync(out);
+    const { browser } = failingBrowser((path) => path.includes("sheets/home-1440-dark"));
+    const shot = (site: string, width: number) => ({
+      site,
+      target,
+      view: { ...view, width },
+      tiles: [join(out, site, "01.png")],
+    });
+    const shots = [1440, 390].flatMap((width) => [shot("site", width), shot("b.test", width)]);
+    const { sheets, failures } = await writeSheets(browser, out, shots, [0]);
+    expect(sheets.map(({ path }) => path)).toEqual([join(out, "sheets/home-390-dark-header.png")]);
+    expect(failures).toEqual([{ what: "comparison image home-1440-dark", reason: BUSY }]);
   });
 });
 
@@ -244,8 +307,18 @@ describe("command", () => {
     }
   });
 
-  test("the reference sites are the ones the docs name", () => {
+  test("the reference sites are the ones the docs and the skill name", () => {
     const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-    for (const { url } of defaultReferences) expect(readme).toContain(url);
+    const skill = readFileSync(new URL("../../../skills/brand-migrate/SKILL.md", import.meta.url), "utf8");
+    for (const { url } of defaultReferences) {
+      expect(readme).toContain(url);
+      expect(skill).toContain(url);
+    }
+    expect(defaultReferences.map(({ url }) => url)).not.toContain("https://gpui-starter.freeoxide.com");
+  });
+
+  test("the landing page reference is captured in full", () => {
+    const landing = defaultReferences.find(({ url }) => url === "https://brand.hmziq.rs");
+    expect(landing).toEqual({ url: "https://brand.hmziq.rs", pages: ["home"], tiles: Number.POSITIVE_INFINITY });
   });
 });

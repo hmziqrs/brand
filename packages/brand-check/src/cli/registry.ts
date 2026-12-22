@@ -219,6 +219,13 @@ export function choiceAvoiding(name: string): Choice | undefined {
 
 export const usageOf = (use: Choice["use"][number]): string => use.as ?? use.piece;
 
+export function avoidNote(name: string): string | null {
+  const choice = choiceAvoiding(name);
+  if (choice === undefined) return null;
+  const instead = [...new Set(choice.use.map(usageOf))].join(" or ");
+  return `**Not the one to use.** Use ${instead} instead. ${choice.rule}`;
+}
+
 export function primitiveOf(family: Family): Piece | undefined {
   return pieceNamed(family.primitive);
 }

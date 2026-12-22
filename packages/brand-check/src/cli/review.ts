@@ -9,21 +9,22 @@ import { canonicalOf, pageOf } from "../rules/page.ts";
 import { usageError, type Command } from "./command.ts";
 import { buildDirOf, usesHmziqProfile } from "./doctor-site.ts";
 import { installMessage, openBrowser, type Browser, type BrowserChoice } from "./review/browser.ts";
-import { capture, pooled, views, type Capture, type CaptureJob } from "./review/capture.ts";
+import { captureAll, views, type Capture, type CaptureJob } from "./review/capture.ts";
 import { findPages, kindLabels, type Found, type PageKind } from "./review/pages.ts";
+import type { Failure } from "./review/retry.ts";
 import { serveBuild } from "./review/server.ts";
 import { writeSheets, type Sheet, type SheetPart } from "./review/sheet.ts";
 
-type Reference = { url: string; pages?: readonly PageKind[] };
+type Reference = { url: string; pages?: readonly PageKind[]; tiles?: number };
 
 export const defaultReferences: readonly Reference[] = [
   { url: "https://blog.hmziq.rs" },
-  { url: "https://gpui-starter.freeoxide.com" },
-  { url: "https://brand.hmziq.rs", pages: ["home"] },
+  { url: "https://brand.hmziq.rs", pages: ["home"], tiles: Number.POSITIVE_INFINITY },
 ];
 
 const DEFAULT_MAX_TILES = 8;
 const REFERENCE_TILES = 2;
+const OWN_SITE = "site";
 
 export const reviewUsage = `Usage: hmziq-brand review [options]
 
@@ -38,7 +39,7 @@ Options:
   --path <path>      also capture this page (repeatable)
   --against <url>    compare with this site (repeatable)
                      hmziq profile default: ${defaultReferences.map(({ url }) => url).join(", ")}
-                     (the last one for the landing page only)
+                     (the last one for the landing page only, captured from top to bottom)
   --no-against       capture the site alone
   --max-tiles <n>    tiles per page, default ${DEFAULT_MAX_TILES}; the output says when a page has more
   --out <dir>        where images go, default a new temp folder; a folder you name gets its own .gitignore
@@ -46,8 +47,9 @@ Options:
   -h, --help         show this
 
 At 1440 it also measures headings and glass in the page.
+A capture that fails is tried three times. The rest go on, and the output ends with those still missing.
 Exit 1 when a page of the site scrolls sideways, logs a console error, has a heading with its text beside it,
-or has glass on the plain page or inside glass. Exit 2 for usage errors or no browser.`;
+has glass on the plain page or inside glass, or when a capture is missing. Exit 2 for usage errors or no browser.`;
 
 type Options = {
   url?: string;
@@ -59,7 +61,7 @@ type Options = {
   browser?: BrowserChoice;
 };
 type Source = { base: string; built?: readonly string[]; origin?: string; close: () => void };
-type Collected = { site: string; found: Found };
+type Collected = { site: string; found: Found; tiles: number };
 
 const isHttp = (url: string): boolean => /^https?:\/\//.test(url) && URL.canParse(url);
 const withoutSlash = (url: string): string => url.replace(/\/+$/, "");
@@ -148,7 +150,7 @@ async function referencesOf(options: Options, source: Source, hmziq: boolean): P
   const defaults = hmziq ? defaultReferences.filter(({ url }) => new URL(url).origin !== source.origin) : [];
   const wanted: readonly Reference[] = options.against?.map((url) => ({ url })) ?? defaults;
   const found = await Promise.all(
-    wanted.map(async ({ url, pages: only }): Promise<Collected[]> => {
+    wanted.map(async ({ url, pages: only, tiles = REFERENCE_TILES }): Promise<Collected[]> => {
       try {
         const pages = await findPages(url, undefined);
         if (!pages.usesKit && options.against === undefined) {
@@ -158,7 +160,7 @@ async function referencesOf(options: Options, source: Source, hmziq: boolean): P
           return [];
         }
         const targets = pages.targets.filter(({ name }) => only?.some((kind) => kind === name) ?? true);
-        return [{ site: new URL(url).host.replace(":", "-"), found: { ...pages, targets } }];
+        return [{ site: new URL(url).host.replace(":", "-"), found: { ...pages, targets }, tiles }];
       } catch (error) {
         console.error(`warning: skipped ${url}: ${error instanceof Error ? error.message : String(error)}`);
         return [];
@@ -168,10 +170,10 @@ async function referencesOf(options: Options, source: Source, hmziq: boolean): P
   return found.flat();
 }
 
-function jobsFor({ site, found }: Collected, out: string, maxTiles: number): CaptureJob[] {
+function jobsFor({ site, found, tiles }: Collected, out: string): CaptureJob[] {
   const dir = join(out, site);
   mkdirSync(dir, { recursive: true });
-  return found.targets.flatMap((target) => views.map((view) => ({ site, target, view, dir, maxTiles })));
+  return found.targets.flatMap((target) => views.map((view) => ({ site, target, view, dir, maxTiles: tiles })));
 }
 
 const sheetTitles: Readonly<Record<SheetPart, string>> = {
@@ -211,14 +213,15 @@ function tileRange(tiles: readonly string[]): string {
   return tiles.length < 2 ? first : first.replace(/-\d+\.png$/, `-{${numbers.join(",")},footer}.png`);
 }
 
-function printPages(captures: readonly Capture[]): void {
+function printPages(heading: string, captures: readonly Capture[]): void {
+  if (captures.length === 0) return;
   const pages = new Map<string, Capture[]>();
   for (const item of captures) {
     const { name, path } = item.shots.target;
     const title = `${labelOf(name)} (${path})`;
     pages.set(title, [...(pages.get(title) ?? []), item]);
   }
-  console.log("\nTiles of each page, top to bottom; 02 is the first one after scrolling");
+  console.log(`\n${heading}`);
   for (const [title, items] of pages) {
     console.log(`\n${title}`);
     for (const { shots, unseenTiles } of items) {
@@ -228,8 +231,15 @@ function printPages(captures: readonly Capture[]): void {
   }
 }
 
-function printProblems(problems: readonly string[]): void {
+function printFailures(failures: readonly Failure[]): void {
+  if (failures.length === 0) return;
+  console.log(`\nNot captured after three tries (${failures.length}); run review again`);
+  for (const { what, reason } of failures) console.log(`  ${what}: ${reason}`);
+}
+
+function printProblems(problems: readonly string[], complete: boolean): void {
   if (problems.length === 0) {
+    if (!complete) return;
     console.log("\nNo sideways scrolling, console errors, split headings or glass on the plain page.");
     return;
   }
@@ -247,30 +257,33 @@ async function reviewSite(browser: Browser, source: Source, options: Options, hm
     url: `${source.base}${path}`,
     notFound: false,
   }));
-  const site: Collected = { site: "site", found: { ...found, targets: [...found.targets, ...extra] } };
+  const targets = [...found.targets, ...extra];
+  const site: Collected = { site: OWN_SITE, found: { ...found, targets }, tiles: options.maxTiles };
   const references = await referencesOf(options, source, hmziq);
-  const own = jobsFor(site, out, options.maxTiles);
+  const own = jobsFor(site, out);
   const names = new Set(own.map((job) => job.target.name));
-  const theirs = references
-    .flatMap((reference) => jobsFor(reference, out, REFERENCE_TILES))
-    .filter((job) => names.has(job.target.name));
-  const captures = await pooled([...own, ...theirs], browser.tabs, (job) => capture(browser, job));
-  const sheets = await writeSheets(
+  const theirs = references.flatMap((reference) => jobsFor(reference, out)).filter((job) => names.has(job.target.name));
+  const { captures, failures } = await captureAll(browser, [...own, ...theirs]);
+  const { sheets, failures: missingSheets } = await writeSheets(
     browser,
     out,
     captures.map((item) => item.shots),
   );
-  const mine = captures.slice(0, own.length);
+  const mine = captures.filter(({ shots }) => shots.site === OWN_SITE);
+  const full = captures.filter(({ shots }) => shots.site !== OWN_SITE && shots.tiles.length > REFERENCE_TILES);
   console.log(`Images: ${out} (${browser.name})`);
   if (found.missing.length > 0)
     console.log(
       `Not on this site: ${found.missing.map((kind) => kindLabels[kind]).join(", ")}. Add others with --path.`,
     );
   printSheets(sheets);
-  printPages(mine);
+  printPages("Tiles of each page, top to bottom; 02 is the first one after scrolling", mine);
+  printPages("Reference landing page, top to bottom", full);
   const problems = mine.flatMap((item) => item.problems);
-  printProblems(problems);
-  return problems.length > 0 ? 1 : 0;
+  const lost = [...failures, ...missingSheets];
+  printProblems(problems, lost.length === 0);
+  printFailures(lost);
+  return problems.length + lost.length > 0 ? 1 : 0;
 }
 
 export async function runReview(argv: string[], cwd: string): Promise<number> {

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -170,6 +170,47 @@ describe("dark-card", () => {
 
   test("a self-referencing token does not hang", () => {
     expect(darkTokens(".dark{--a:var(--b);--b:var(--a)}").size).toBe(2);
+  });
+});
+
+describe("a build older than its inputs", () => {
+  const gray = {
+    "dist/index.html": "",
+    "dist/app.css": ":root{--card:#fff;--background:#fff}.dark{--background:#0a0a0a;--card:#222}",
+  };
+  const builtAt = (dir: string, seconds: number) => utimesSync(join(dir, "dist/index.html"), seconds, seconds);
+  const darkCard = async (dir: string) => (await siteChecks(dir, null)).find(({ id }) => id === "dark-card");
+  const nextYear = Date.now() / 1000 + 365 * 24 * 60 * 60;
+
+  test("is told to rebuild when a source is newer", async () => {
+    const dir = project({ ...gray, "src/styles/global.css": "" });
+    builtAt(dir, nextYear);
+    utimesSync(join(dir, "src/styles/global.css"), nextYear + 1, nextYear + 1);
+    const result = await darkCard(dir);
+    expect(result?.status).toBe("fail");
+    expect(result?.detail).toBe("dist is older than src/styles/global.css");
+    expect(result?.fix).toContain("rebuild first");
+  });
+
+  test("is told to rebuild when the kit was installed later", async () => {
+    const dir = project(gray);
+    builtAt(dir, 1);
+    expect((await darkCard(dir))?.detail).toBe("dist is older than the installed @hmziqrs/brand-core");
+  });
+
+  test("reports the real failure once rebuilt, also when only generated messages are newer", async () => {
+    const dir = project({ ...gray, "src/paraglide/messages.js": "" });
+    builtAt(dir, nextYear);
+    utimesSync(join(dir, "src/paraglide/messages.js"), nextYear + 1, nextYear + 1);
+    expect((await darkCard(dir))?.detail).toContain("cards show as gray boxes");
+  });
+
+  test("still reports a wrong icon in the public folder", async () => {
+    const template = readFileSync(join(repo, "boilerplates/astro-app/icons/favicon.svg"), "utf8");
+    const dir = project({ ...gray, "dist/favicon.svg": template, "public/favicon.svg": template });
+    builtAt(dir, 1);
+    const favicon = (await siteChecks(dir, null)).find(({ id }) => id === "favicon");
+    expect(favicon?.detail).toBe("public/favicon.svg is still the starter template's icon");
   });
 });
 

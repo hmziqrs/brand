@@ -22,6 +22,7 @@ In the hmziq profile it also checks, when the site config or built pages exist:
   manifest   the web manifest's name is the site's name
   sitemap    the build has sitemap-index.xml and sitemap-0.xml, and robots.txt names the index
   dark-card  dark --card equals --background in the built CSS
+When one of these fails on a build older than the sources or the installed kit, it says to rebuild first.
 
 Options:
   --json      print compact JSON

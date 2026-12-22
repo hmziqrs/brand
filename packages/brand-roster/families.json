@@ -604,7 +604,21 @@
     },
     {
       "job": "hero",
-      "needs": ["hero", "hero section", "landing hero", "landing header", "above the fold", "main banner"],
+      "needs": [
+        "hero",
+        "hero section",
+        "landing hero",
+        "landing header",
+        "above the fold",
+        "main banner",
+        "product hero",
+        "launch hero",
+        "app hero",
+        "split hero",
+        "centered hero",
+        "hero window",
+        "hero screenshot"
+      ],
       "use": [
         {
           "piece": "HeroShell",
@@ -612,7 +626,30 @@
         }
       ],
       "rule": "The hero shows the product in a window. Its material is the site's own.",
-      "avoid": ["BrandHero", "PersonalHero", "ProductHero"]
+      "avoid": ["BrandHero", "Hero", "PersonalHero", "ProductHero"]
+    },
+    {
+      "job": "closing-call-to-action",
+      "needs": [
+        "call to action",
+        "closing call to action",
+        "closing cta",
+        "closing band",
+        "closing section",
+        "final cta",
+        "cta section",
+        "cta band",
+        "orange band"
+      ],
+      "use": [
+        {
+          "piece": "Section",
+          "as": "<Section band=\"orange\">",
+          "for": "the last section of a landing page"
+        }
+      ],
+      "rule": "A landing page ends in one flat orange band with a heading and its buttons. No material and no glass.",
+      "avoid": ["GlassBand"]
     },
     {
       "job": "section-heading",

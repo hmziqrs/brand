@@ -6,15 +6,32 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-22
+
+_Docs links keep their trailing slash, and review finishes when a screenshot fails._
+
 ### Added
 
 - `link-slash` warns about same-site links whose trailing slash differs from the linked page's canonical path.
 - `trailingSlash` in the docs site config and in the locale routing options.
 - `empty` in the `DocsSearch` labels.
+- `ThemedImage` takes `dark`, a second source shown in dark mode. `image` is then the light one.
+- `hmziq-brand find` has one answer for a closing call to action: `<Section band="orange">`.
+
+### Changed
+
+- `hmziq-brand review` captures the landing page of brand.hmziq.rs from top to bottom. It no longer compares with gpui-starter, whose live site does not use the kit yet.
+- `hmziq-brand find` leads more hero searches to `HeroShell`, and `Hero` is now a piece not to use. A search that names such a piece prints the warning from `show` and the piece to use instead.
+- `empty-search` fails a docs search whose list is empty, also when the search index is built.
+  - Migrate: pass `docsSearchItems(pages, locale, hrefFor)` to `DocsSearch`.
+- `hmziq-brand upgrade --dry-run` works on a git tree with changes.
+- The skills cover the footer's command and version, the hero and closing band, real app screenshots, testing an unpublished kit, social images per page, and Playwright for `review`.
 
 ### Fixed
 
-- `brandTextures()` prints a warning in a SvelteKit build that uses a material without `@hmziqrs/brand-textures` installed. Before, the marks rendered flat with no message.
+- `hmziq-brand review` tries a failed capture three times and goes on with the other pages. It lists the captures still missing at the end and exits 1. Before, the first failure stopped the whole run.
+- `hmziq-brand doctor` says to rebuild first when a check fails on a build older than the sources or the installed kit. Before, it reported a gray dark card that the new kit had already fixed.
+- `brandTextures()` prints a warning in a SvelteKit build when a page uses a material without its textures.
 - The badge on `PricingCard` sits beside the plan name. On a phone it covered the art.
 - Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
 - The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.

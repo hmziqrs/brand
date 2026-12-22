@@ -3,6 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { findMatches } from "../src/cli/find.ts";
+import { avoidNote, registryIndex } from "../src/cli/registry.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const bin = join(packageRoot, "bin/brand.ts");
@@ -284,6 +286,8 @@ describe("the owner's choices", () => {
     ["faq", ["FaqPage", "FaqSection"], "landing page gets FaqSection"],
     ["card", ["Card", "OutlineCard", "PersonCard", "PostCard"], "PersonCard is only for people"],
     ["hero", ["HeroShell"], "product in a window"],
+    ["product hero with window", ["HeroShell"], "product in a window"],
+    ["closing call to action", ["Section"], "one flat orange band"],
     ["section heading", ["SectionHead", "SectionHead"], "above its content, never beside it"],
     ["material", ["SurfaceTile", "ShaderMaterial"], "behind a real object"],
     ["glass", ["Glass"], "never on the plain page"],
@@ -328,6 +332,25 @@ describe("the owner's choices", () => {
       const { stdout } = run(["find", query, "--json"]);
       expect(stdout).not.toMatch(/"name":"(?:MagazineIndex|ReleaseNotes|CatalogCard)"/);
     }
+  });
+
+  test("a need that names a piece not to use gets the warning from show and the piece to use", () => {
+    const { choices } = registryIndex();
+    for (const { avoid, use } of choices) {
+      for (const name of avoid) {
+        const matches = findMatches(name);
+        expect(matches.map((match) => match.name)).toEqual(use.map(({ piece }) => piece));
+        expect(matches[0]?.warning).toBe(`${name}: ${avoidNote(name)}`);
+      }
+    }
+    const [warning, answer] = run(["find", "ProductHero", "--compact"]).stdout.split("\n");
+    expect(warning).toStartWith("ProductHero: **Not the one to use.** Use HeroShell instead.");
+    expect(answer).toStartWith("1. HeroShell  USE for");
+    expect(run(["show", "ProductHero"]).stdout).toContain("**Not the one to use.** Use HeroShell instead.");
+  });
+
+  test("a closing call to action names the orange band", () => {
+    expect(run(["find", "closing cta"]).stdout).toContain('1. <Section band="orange">  USE for');
   });
 
   test("show marks the chosen piece and points away from the others", () => {

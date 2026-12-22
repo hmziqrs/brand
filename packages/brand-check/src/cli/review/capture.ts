@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { analyticsHosts, type Browser, type PageError, type Tab, type Theme, type View } from "./browser.ts";
 import { checksLayout, layoutProblems, measureLayout, type Layout } from "./layout.ts";
 import type { Target } from "./pages.ts";
+import { attempt, type Failure } from "./retry.ts";
 
 export type Shots = { site: string; target: Target; view: View; tiles: string[]; scrolled?: string; footer?: string };
 export type Capture = { shots: Shots; problems: string[]; unseenTiles: number };
@@ -113,6 +114,21 @@ export async function capture(browser: Browser, job: CaptureJob): Promise<Captur
   } finally {
     await tab.close();
   }
+}
+
+export async function captureAll(
+  browser: Browser,
+  jobs: readonly CaptureJob[],
+  delays?: readonly number[],
+): Promise<{ captures: Capture[]; failures: Failure[] }> {
+  const attempts = await pooled(jobs, browser.tabs, (job) => {
+    const { site, target, view } = job;
+    return attempt(`${site} ${target.path} at ${view.width} ${view.theme}`, () => capture(browser, job), delays);
+  });
+  return {
+    captures: attempts.flatMap(({ done }) => done ?? []),
+    failures: attempts.flatMap(({ failed }) => failed ?? []),
+  };
 }
 
 export async function pooled<Job, Result>(

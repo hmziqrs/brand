@@ -8,6 +8,7 @@ import type { HtmlOptions } from "../types.ts";
 import { find, findAll, hasSlot } from "../rules/dom.ts";
 import { symbolOf } from "../rules/look.ts";
 import { pageOf } from "../rules/page.ts";
+import { staleReason } from "./stale-build.ts";
 import { hasPackage, holdsHtml } from "./tools.ts";
 
 export type Status = "ok" | "warn" | "fail";
@@ -257,6 +258,19 @@ function checkDarkCard({ dist }: SiteContext): CheckResult | undefined {
   };
 }
 
+function onBuild(
+  context: SiteContext,
+  check: (context: SiteContext) => CheckResult | undefined,
+): CheckResult | undefined {
+  const result = check(context);
+  if (result?.status !== "fail" || context.dist === undefined) return result;
+  const withoutBuild = check({ ...context, dist: undefined });
+  if (withoutBuild?.status === "fail") return withoutBuild;
+  const stale = staleReason(context.cwd, context.dist);
+  if (stale === undefined) return result;
+  return { id: result.id, status: "fail", detail: stale, fix: "rebuild first, then run doctor again" };
+}
+
 export async function siteChecks(cwd: string, config: LoadedConfig | null): Promise<CheckResult[]> {
   if (!usesHmziqProfile(config)) return [];
   const loaded = await loadSite(cwd);
@@ -267,11 +281,9 @@ export async function siteChecks(cwd: string, config: LoadedConfig | null): Prom
   const context: SiteContext = { cwd, dist: buildDirOf(cwd, config), loaded: site, icons };
   const checks = [
     failure ?? checkPreset(context, roster),
-    checkTextures(context),
-    checkFavicon(context),
-    checkManifest(context),
-    checkSitemap(context),
-    checkDarkCard(context),
+    ...[checkTextures, checkFavicon, checkManifest, checkSitemap, checkDarkCard].map((check) =>
+      onBuild(context, check),
+    ),
   ];
   return checks.filter((check) => check !== undefined);
 }
