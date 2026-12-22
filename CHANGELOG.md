@@ -19,6 +19,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `hmziq-brand check` has 15 new rules, on by default in the `hmziq` profile: `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `section-lede-prop`, `split-heading`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset` and `empty-search`.
   - The `brand()` Astro integration runs all of them except `missing-asset` and `empty-search`, so an Astro build can fail on them. To delay one, list it under `warn` or `exempt` in `brand.config`. `glass-ground` is always a warning.
 - `hmziq-brand find` prints one answer for posts, changelog, FAQ, cards, hero, section headings, materials and glass, marked `USE` and followed by its rule. `hmziq-brand show` says when a piece is not the one to use.
+- `hmziq-brand upgrade` moves every `@hmziqrs/brand-*` package to the latest version, clears the build caches, refreshes the copied skills, runs the type check, build, `check` and `doctor`, and lists what the new version rejects. It needs a clean git tree and never commits. `--dry-run` prints the steps.
 - `hmziq-brand doctor` checks the hmziq preset and maker, `@hmziqrs/brand-textures`, the favicon, the web manifest's name, the sitemap and robots.txt, and the dark `--card` color. It warns when a brand package is behind the latest version on npm.
 
 ### Changed

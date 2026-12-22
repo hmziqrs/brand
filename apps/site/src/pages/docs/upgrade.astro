@@ -10,6 +10,7 @@ const page = docsPage("upgrade");
 if (!page) throw new Error("The upgrade guide is missing from DOCS_GROUPS.");
 
 const sections = [
+  { id: "moving-to-a-new-version", label: "Moving to a new version" },
   { id: "adopting-in-an-existing-app", label: "Adopting in an existing app" },
   { id: "shader-textures", label: "Shader textures" },
   { id: "direct-imports", label: "Direct imports" },
@@ -17,6 +18,18 @@ const sections = [
 ---
 
 <DocsLayout page={page} sections={sections}>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="moving-to-a-new-version" title="Moving to a new version" size="md" />
+    <CopyRow value="bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade" kind="command" size="card" copy="label" class="w-full" />
+    <Bullets
+      items={[
+        "Run it from the site's folder on a clean git tree. It uses Bun, and never commits or pushes.",
+        "It moves every @hmziqrs/brand-* package to the latest version, clears the build caches and refreshes the copied brand skills.",
+        "It runs the type check, build, check and doctor, then lists what the new version rejects and the old one did not.",
+        "Add --dry-run to print the steps and change nothing.",
+      ]}
+    />
+  </section>
   <section class="flex min-w-0 flex-col gap-6">
     <SectionHead as="h2" id="adopting-in-an-existing-app" title="Adopting in an existing app" size="md" />
     <Bullets

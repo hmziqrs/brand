@@ -13,7 +13,7 @@ export function isBehind(installed: string, latest: string): boolean {
   return at !== -1 && (own[at] ?? 0) < (newest[at] ?? 0);
 }
 
-async function latestVersion(name: string): Promise<string> {
+export async function latestVersion(name: string): Promise<string> {
   const registry = (process.env.npm_config_registry ?? REGISTRY).replace(/\/+$/, "");
   const response = await fetch(`${registry}/${name.replace("/", "%2f")}/latest`, {
     signal: AbortSignal.timeout(TIMEOUT_MS),

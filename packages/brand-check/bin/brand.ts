@@ -67,6 +67,11 @@ const commands: readonly CommandEntry[] = [
     summary: "print a component's docs page as markdown",
     load: async () => (await import("../src/cli/show.ts")).show,
   },
+  {
+    name: "upgrade",
+    summary: "move the brand packages to the latest version and list what it rejects",
+    load: async () => (await import("../src/cli/upgrade.ts")).upgrade,
+  },
 ];
 
 const usage = `Usage: hmziq-brand <command> [paths...] [options]

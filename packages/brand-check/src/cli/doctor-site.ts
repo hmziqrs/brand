@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { resolveScopes, type LoadedConfig } from "../config.ts";
-import { hasPackage } from "./tools.ts";
+import { hasPackage, holdsHtml } from "./tools.ts";
 
 export type Status = "ok" | "warn" | "fail";
 export type CheckResult = { id: string; status: Status; detail: string; fix?: string };
@@ -37,7 +37,8 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 
 export function buildDirOf(cwd: string, loaded: LoadedConfig | null): string | undefined {
   const scoped = loaded === null ? [] : resolveScopes(loaded).flatMap((scope) => scope.html ?? []);
-  return [...scoped, ...buildDirs.map((dir) => join(cwd, dir))].find((dir) => existsSync(join(dir, "index.html")));
+  const own = scoped.filter((dir) => !relative(cwd, dir).startsWith(".."));
+  return [...own, ...buildDirs.map((dir) => join(cwd, dir)), ...scoped].find((dir) => holdsHtml(dir));
 }
 
 export function usesHmziqProfile(loaded: LoadedConfig | null): boolean {

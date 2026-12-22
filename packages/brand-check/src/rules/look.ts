@@ -3,6 +3,7 @@ import { attr, classesOf, closest, find, findAll, hasSlot, insideSlot, squash, t
 import { glassGround } from "./material.ts";
 import { reportOn, siteFooter, siteHeader, type Page } from "./page.ts";
 
+const familySlots = new Set(["footer-family"]);
 const stickyClasses = new Set(["sticky", "fixed"]);
 const rowVariants = new Set(["rows", "list", "archive"]);
 const articleSlots = new Set(["post-article", "post-header", "legal-document", "prose", "page-intro"]);
@@ -11,6 +12,7 @@ export const stickyMessage =
   "the site header scrolls away; set sticky on NavBar (or nav={{ sticky: true }} on SiteLayout)";
 export const flatMarkMessage =
   "family mark drawn flat; give its entry a material (family.sites in site.ts, or a newer hmziq preset) and install @hmziqrs/brand-textures";
+export const flatOwnMarkMessage = "the site's own mark is drawn flat; pass it the material set in the site config";
 export const sectionLedeMessage =
   "lede under a section heading; delete it, or move a fact readers need into the section body";
 export const grayBandMessage =
@@ -33,20 +35,20 @@ function stickyNav(page: Page): Finding[] {
   ];
 }
 
-function flatMark(page: Page): Finding[] {
-  const footer = siteFooter(page);
-  const family = footer === undefined ? undefined : find(footer, (n) => hasSlot(n, "footer-family"));
-  if (family === undefined) return [];
-  return findAll(family, (n) => hasSlot(n, "mark"))
-    .filter((mark) => !attr(mark, "data-material") && !/url\(/.test(attr(mark, "style") ?? ""))
-    .map((mark) => {
+const isFlat = (mark: Node): boolean => !attr(mark, "data-material") && !/url\(/.test(attr(mark, "style") ?? "");
+
+export function flatMark(page: Page, siteMaterial?: string): Finding[] {
+  const chrome = [siteHeader(page), siteFooter(page)].filter((node) => node !== undefined);
+  return chrome
+    .flatMap((node) => findAll(node, (n) => hasSlot(n, "mark")))
+    .filter(isFlat)
+    .flatMap((mark) => {
+      const inFamily = insideSlot(mark, familySlots);
+      if (!inFamily && siteMaterial === undefined) return [];
       const link = closest(mark, (n) => n.name === "a");
       const name = link === undefined ? "" : ` ${attr(link, "href") ?? ""}`;
-      return reportOn(page, "flat-mark", {
-        node: mark,
-        message: flatMarkMessage,
-        snippet: `${squash(textOf(mark))}${name}`,
-      });
+      const message = inFamily ? flatMarkMessage : flatOwnMarkMessage;
+      return [reportOn(page, "flat-mark", { node: mark, message, snippet: `${squash(textOf(mark))}${name}` })];
     });
 }
 
@@ -131,7 +133,6 @@ function emptyLink(page: Page): Finding[] {
 
 export const lookRules: Partial<Record<HtmlRule, (page: Page) => Finding[]>> = {
   "sticky-nav": stickyNav,
-  "flat-mark": flatMark,
   "section-lede": sectionLede,
   "gray-band": grayBand,
   "post-rows": postRows,

@@ -66,6 +66,23 @@ describe("flat-mark", () => {
   });
 });
 
+describe("flat-mark on the site's own mark", () => {
+  const ownMark = (mark: string) =>
+    build({ "index.html": `<html><body><header data-slot="nav-bar">${mark}</header></body></html>` });
+
+  test("reports it once the site has a material", async () => {
+    const dir = ownMark('<span data-slot="mark">Gs</span>');
+    const found = await checkHtml(dir, { rules: ["flat-mark"], siteMaterial: "copper-sweep" });
+    expect(found.map((finding) => finding.snippet)).toEqual(["Gs"]);
+    expect(await checkHtml(dir, { rules: ["flat-mark"] })).toEqual([]);
+  });
+
+  test("accepts a textured one", async () => {
+    const dir = ownMark('<span data-slot="mark" data-material="copper-sweep">Gs</span>');
+    expect(await checkHtml(dir, { rules: ["flat-mark"], siteMaterial: "copper-sweep" })).toEqual([]);
+  });
+});
+
 describe("section-lede", () => {
   const head = (tag: string) =>
     `<div data-slot="section-head"><${tag}>Why</${tag}><p data-slot="section-head-lede">Because.</p></div>`;

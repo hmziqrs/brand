@@ -330,6 +330,7 @@ export const AGENT_COMMANDS: readonly string[] = [
   "bunx hmziq-brand doctor",
   "bunx hmziq-brand check",
   "bunx hmziq-brand review",
+  "bunx hmziq-brand upgrade --dry-run",
   "bunx hmziq-brand lint",
   "bunx hmziq-brand fmt --check",
   "bunx hmziq-brand contrast",

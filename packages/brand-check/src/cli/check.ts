@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import {
@@ -18,6 +18,7 @@ import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceRule } from
 import type { Command } from "./command.ts";
 import { siteMaterialOf } from "./doctor-site.ts";
 import { ruleFixes } from "./fix.ts";
+import { holdsHtml } from "./tools.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
 
@@ -121,15 +122,6 @@ const show = (cwd: string, file: string): string => {
   const rel = relative(cwd, file);
   return rel !== "" && !rel.startsWith("..") ? rel : file;
 };
-
-function holdsHtml(dir: string): boolean {
-  if (!existsSync(dir) || !statSync(dir).isDirectory()) return false;
-  return readdirSync(dir, { withFileTypes: true }).some((entry) =>
-    entry.isDirectory()
-      ? !entry.name.startsWith(".") && entry.name !== "node_modules" && holdsHtml(join(dir, entry.name))
-      : entry.name.endsWith(".html"),
-  );
-}
 
 function parseCli(argv: string[]) {
   return parseArgs({
@@ -493,7 +485,9 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
 }
 
 async function pageOptions(rules: readonly HtmlRule[], cwd: string, cache: ScanCache): Promise<HtmlOptions> {
-  const siteMaterial = rules.includes("material-use") ? await siteMaterialOf(cwd) : undefined;
+  const siteMaterial = rules.some((rule) => rule === "material-use" || rule === "flat-mark")
+    ? await siteMaterialOf(cwd)
+    : undefined;
   return { rules, cwd, cache, finished: true, ...(siteMaterial === undefined ? {} : { siteMaterial }) };
 }
 

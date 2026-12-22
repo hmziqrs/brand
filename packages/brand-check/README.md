@@ -33,6 +33,7 @@ the first Node that strips types by default, which `brand.config.ts` and
 | `init`                     | Writes the config files and AGENTS.md rules for a repo  |
 | `doctor`                   | Checks packages, icons, sitemap, theme and tools        |
 | `review`                   | Screenshots the built site next to reference sites      |
+| `upgrade`                  | Moves the brand packages to the latest version          |
 
 `hmziq-brand <command> --help` lists a command's options. Exit 1 means a
 finding is an error; exit 2 is a usage or config error.
@@ -109,6 +110,28 @@ It prints the image paths grouped by what to look at, and exits 1 for one of
 those, for sideways scrolling or for a console error. It uses Playwright when the project
 can resolve it, then the `agent-browser` command. Images go to a temp folder, or
 to `--out`, which gets its own `.gitignore`.
+
+### upgrade
+
+```sh
+hmziq-brand upgrade --dry-run
+hmziq-brand upgrade
+```
+
+Moves every `@hmziqrs/brand-*` package in the repository to the latest version.
+Run it from the site's folder. It needs Bun and a clean git tree, and stops
+before changing anything if there are uncommitted changes or the packages'
+latest versions differ. It never commits or pushes.
+
+It records what `check` already reports, writes the version into every
+`package.json`, runs `bun install`, and deletes the Astro, Vite, SvelteKit and
+Paraglide caches that git does not track. It refreshes the brand skills that are
+already in `.agents/skills` and `.claude/skills`, then runs the type check and
+build scripts, `check` and `doctor`. The findings it lists are the ones the old
+version did not report. `--dry-run` prints the steps.
+
+A site older than this command can run it with
+`bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade`.
 
 ### lint
 
