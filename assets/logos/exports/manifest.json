@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "3120543a612964143e9a5cd7cc8a1322e45809f907b6d89edb2f61692862953b",
+  "digest": "23ca108281467287e29b0115b310699fe07bbb446e26f9438278813974f6c0b8",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -101,7 +101,7 @@
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "623aea635015fd0901f5230065a7a0c97d9ed982408657513bdf586b6f9f782a"
+      "sha256": "8dd2ce8d13718809fbb3321dfc7d96cda5d062043bd9a64295790b7ab1f12657"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -229,7 +229,7 @@
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "4041f09d3d503c1af48910f63ca18a48a4ca5efdfa72a3fa2e0565f9d2e79598"
+      "sha256": "08cf9a5cf5095361b9b9aecc9c31c10082f767bc5c592e4499a03111823c2de5"
     },
     {
       "path": "packages/brand-core/system.css",
@@ -267,8 +267,8 @@
   "files": [
     {
       "path": "hmziq/tile.svg",
-      "sha256": "9b45b84d02f736fec77249690f6ddbe1198dc8d937701d6779986489909efd11",
-      "bytes": 27086,
+      "sha256": "70f5591bb31d46eb09d42f38027513b92edbbc3dfc057b7b0b3ab1e13e29b554",
+      "bytes": 38710,
       "width": 512,
       "height": 512
     },
@@ -281,22 +281,22 @@
     },
     {
       "path": "hmziq/lockup.svg",
-      "sha256": "fc72f930787066864cb98a3c7e07b515997d63c8ed0e55099e2ae415cd61c662",
-      "bytes": 29487,
+      "sha256": "02f115d82c9bebb624046acd4ce2baf2658d9a2abff2118b2213842d4d734fc6",
+      "bytes": 41111,
       "width": 468,
       "height": 120
     },
     {
       "path": "hmziq/lockup-light.svg",
-      "sha256": "48b7a603ffe5305edeaf2e2d6530dc6c45e3379a43a32bf6b1823fbae2a1c330",
-      "bytes": 29487,
+      "sha256": "040a1cd15e9a34748c9ef021021277fe1f20e5a5c2b60b8d55284fa8df9217a8",
+      "bytes": 41111,
       "width": 468,
       "height": 120
     },
     {
       "path": "hmziq/mark-1024.png",
-      "sha256": "2fa276fc8e67e12026d41378947ab7e5db5cc6a67674cbc7db9bb54ddaf3cda0",
-      "bytes": 221112,
+      "sha256": "278806494d3ebc6073c21cc2bef219bb11968c312faaffe6194cb8a0a8fd11f1",
+      "bytes": 270618,
       "width": 1024,
       "height": 1024
     },
@@ -309,62 +309,62 @@
     },
     {
       "path": "hmziq/favicon.svg",
-      "sha256": "c4024218a505a7817d2100e5dad6f75b4f6e28f1a9ac9a234863b7d21b8c771e",
-      "bytes": 26894,
+      "sha256": "417f0110de3b78e70358b53d80e9c78124e05e17a93c5b8c4c0c63f64b0f769a",
+      "bytes": 38518,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/favicon-16.png",
-      "sha256": "266fab8ec910f87481df91f327f7c4bc94b344915dedff3e68eb6dc5711d7449",
-      "bytes": 378,
+      "sha256": "b23b91353816e4365d393424eb406ecb6d376edabcf5ebecf234d5264e1a4a0c",
+      "bytes": 371,
       "width": 16,
       "height": 16
     },
     {
       "path": "hmziq/favicon-32.png",
-      "sha256": "607b419c71d1d48900308c0849c34ae365d8eadf18c3a094b9217e3cf702ef81",
-      "bytes": 1232,
+      "sha256": "43599ef3f98210cd30d85e9db3dfe42cef9c4c9410a90e46ab6add279dff6bb1",
+      "bytes": 1076,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/favicon-48.png",
-      "sha256": "a532302fb302449d9a8b9828d6aee30f4382c50dbb909882cdafe83d15455719",
-      "bytes": 2150,
+      "sha256": "94d397b77339a21f1e91e900798d0ce5edf1a50ed91f1ecfaebb1f75551392d3",
+      "bytes": 1950,
       "width": 48,
       "height": 48
     },
     {
       "path": "hmziq/favicon.ico",
-      "sha256": "ff8dea6c3c87d97cf7080953a0428c3e083213e7e2546a57d14d114ad4d1d92f",
+      "sha256": "df2d8877e7de5c7dfce80c3b7c172fdd09d6a70f7f16bd4ec9ab400c3c858eeb",
       "bytes": 15086
     },
     {
       "path": "hmziq/apple-touch-icon.png",
-      "sha256": "d2f3c48020df8a68fd83965d932e0d3692d7aa16452641ad45b680bd5f22f951",
-      "bytes": 14979,
+      "sha256": "2a6237c7fb02479e25444da5ce839af2e70c40b91c0d3c4ba52b195b3ee15503",
+      "bytes": 17835,
       "width": 180,
       "height": 180
     },
     {
       "path": "hmziq/icon-192.png",
-      "sha256": "a4b489534dec9388c838e391b7832e6a8a367f4e18dfafc51ad37e5f8340cd5a",
-      "bytes": 19560,
+      "sha256": "fb8572b9421b195343b0953dd5f92133ba6c46c9a27df0a887a1e42f349000b3",
+      "bytes": 20975,
       "width": 192,
       "height": 192
     },
     {
       "path": "hmziq/icon-512.png",
-      "sha256": "334f8f45be401a323157a73519d43eb1bca765472e8dc4c996d3a75e39a7c418",
-      "bytes": 84296,
+      "sha256": "908881fac6b04f1ccd0aa22b453796eb7efd938e959b9bf9964fb1db38ec6f85",
+      "bytes": 100239,
       "width": 512,
       "height": 512
     },
     {
       "path": "hmziq/maskable-512.png",
-      "sha256": "d85227a67ad61919caad20043b2a240d43638981f0f74e746c251a082182ef0c",
-      "bytes": 73124,
+      "sha256": "ae97c3a4012565ea557413b0cc6fd711c4130da197c66ac2376ac33c008ea82a",
+      "bytes": 91658,
       "width": 512,
       "height": 512
     },

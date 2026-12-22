@@ -28,7 +28,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
   - Migrate: remove these props where you pass the same values. To keep the old layout, pass `contents="inline"` and `header={{ align: "rail", coverMode: "frame" }}`.
 - **Breaking:** `DocsSearch` requires `items`, and `DocsHeader` requires `searchItems`.
   - Migrate: pass `docsSearchItems(pages, locale, hrefFor)`.
-- Each initiative in the hmziq family has one material. The freeoxide sites use copper-sweep, and hmziq, Blog, Labs and claude-multi share liquid-chrome. The hmziq icons are redrawn, and `favicon-light.svg` is gone from that pack.
+- Each initiative in the hmziq family has one material. The freeoxide sites use copper-sweep, and hmziq, Blog, Labs and claude-multi share hammered-silver. The hmziq icons are redrawn, and `favicon-light.svg` is gone from that pack.
 - The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
 

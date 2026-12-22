@@ -167,6 +167,7 @@ const sec = (x: number) => `${f(x)}s`;
 
 const ingotScrimByMaterial: Record<string, number> = {
   "copper-sweep": 0.391,
+  "hammered-silver": 0.45,
   "brushed-alloy": 0.237,
   "oxide-bloom": 0.23,
   "carbon-twill": 0.195,
@@ -179,6 +180,7 @@ export function ingotScrim(material: string): { center: number; edge: number } {
 
 const ingotToneByMaterial: Record<string, string> = {
   "copper-sweep": "rgb(185 112 66)",
+  "hammered-silver": "rgb(116 116 116)",
   "brushed-alloy": "rgb(53 53 51)",
   "oxide-bloom": "rgb(132 80 48)",
   "carbon-twill": "rgb(23 23 23)",

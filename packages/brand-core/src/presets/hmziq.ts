@@ -2,7 +2,7 @@ import type { SitePreset } from "../site.ts";
 import type { FamilyEntry, Social } from "../vocabulary.ts";
 
 export const initiativeMaterials = {
-  hmziq: "liquid-chrome",
+  hmziq: "hammered-silver",
   freeoxide: "copper-sweep",
   supernsh: "brushed-alloy",
   rustslop: "oxide-bloom",
