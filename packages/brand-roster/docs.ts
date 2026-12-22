@@ -328,6 +328,7 @@ export const AGENT_COMMANDS: readonly string[] = [
   "bunx hmziq-brand families",
   "bunx hmziq-brand doctor",
   "bunx hmziq-brand check",
+  "bunx hmziq-brand review",
   "bunx hmziq-brand lint",
   "bunx hmziq-brand fmt --check",
   "bunx hmziq-brand contrast",
@@ -402,6 +403,11 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     where: "hmziq-brand check (default, source).",
   },
   {
+    name: "section-lede-prop",
+    stops: "lede on Section or SectionHead.",
+    where: "hmziq-brand check (default, source).",
+  },
+  {
     name: "above-h1",
     stops: "Visible content placed before the first h1 inside main (or body when no main exists).",
     where: "hmziq-brand check (default, HTML and source).",
@@ -417,6 +423,62 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     where: "hmziq-brand check (default, HTML).",
   },
   {
+    name: "site-chrome",
+    stops:
+      "A page whose header links, button, wordmark, maker, footer columns, variant or backdrop differ from the home page, or a page without the site header or footer. 404 and 500 pages count.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "sticky-nav",
+    stops: "A NavBar without sticky, so the header scrolls away.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "flat-mark",
+    stops: "A family mark in the footer without a material texture.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "section-lede",
+    stops: "A lede under a section heading. Page intros and articles keep theirs.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "gray-band",
+    stops: 'A section with band="gray".',
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "post-rows",
+    stops: "A PostList drawn as rows, list or archive. Use pictures or cards.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "unique-title",
+    stops: "Two indexable pages with the same title.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "shared-og",
+    stops: "An indexable page that uses the home page's social image.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "empty-link",
+    stops: "A link or button with no text, aria-label, title or image alt.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "missing-asset",
+    stops: "A same-site link, script, stylesheet or image path that is not in the build output or _redirects.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "empty-search",
+    stops: "A docs search with no items and no search index in the build.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
     name: "wrapper",
     stops:
       "A component whose only markup is one kit component with literal or forwarded props and no children of its own.",
@@ -425,7 +487,7 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
   {
     name: "grey-surface",
     stops:
-      "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N). Compose Card, Glass or OutlineCard.",
+      "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N). Use OutlineCard or Glass, which have no gray fill.",
     where: "hmziq-brand check (opt-in).",
   },
   {
@@ -538,7 +600,8 @@ export const SCOPE_FIELDS: readonly { field: string; type: string; description: 
   {
     field: "html",
     type: "string",
-    description: "Folder of built HTML pages checked by HTML rules (above-h1, labels, footer-form, duplicate-lede).",
+    description:
+      "Folder of built HTML pages checked by HTML rules (above-h1, labels, footer-form, duplicate-lede, site-chrome and the other HTML rules).",
   },
   {
     field: "stylesheet",

@@ -274,9 +274,21 @@ describe("scope resolution", () => {
       "suppressions",
       "kit-shadow",
       "sources",
+      "section-lede-prop",
       "above-h1",
       "footer-form",
       "duplicate-lede",
+      "site-chrome",
+      "sticky-nav",
+      "flat-mark",
+      "section-lede",
+      "gray-band",
+      "post-rows",
+      "unique-title",
+      "shared-og",
+      "empty-link",
+      "missing-asset",
+      "empty-search",
     ]);
     expect(scope?.sourceRules).toContain("classes");
     expect(scope?.sourceRules).not.toContain("comments");

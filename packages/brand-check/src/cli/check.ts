@@ -505,7 +505,7 @@ async function runDefault(plan: DefaultPlan, cache: ScanCache): Promise<Collecte
     );
   }
   if (plan.htmlDir !== undefined && plan.pageRules.length > 0) {
-    findings.push(...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, cwd: plan.dir, cache })));
+    findings.push(...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, cwd: plan.dir, cache, finished: true })));
   }
   return [{ label: "", findings, warn: plan.warn }];
 }
@@ -529,7 +529,9 @@ async function runScope(run: ScopeRun, cache: ScanCache): Promise<Finding[]> {
     );
   }
   if (run.htmlDir !== undefined && run.pageRules.length > 0) {
-    findings.push(...(await checkHtml(run.htmlDir, { rules: run.pageRules, exempt, cwd: run.scope.dir, cache })));
+    findings.push(
+      ...(await checkHtml(run.htmlDir, { rules: run.pageRules, exempt, cwd: run.scope.dir, cache, finished: true })),
+    );
   }
   return findings;
 }

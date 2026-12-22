@@ -22,6 +22,7 @@ export const sourceRules: readonly SourceRule[] = [
   "locale-links",
   "kit-shadow",
   "sources",
+  "section-lede-prop",
 ];
 export const optInRules: readonly SourceRule[] = [
   "comments",
@@ -33,7 +34,24 @@ export const optInRules: readonly SourceRule[] = [
   "wrapper",
   "grey-surface",
 ];
-export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels", "footer-form", "duplicate-lede"];
+export const htmlRules: readonly HtmlRule[] = [
+  "above-h1",
+  "labels",
+  "footer-form",
+  "duplicate-lede",
+  "site-chrome",
+  "sticky-nav",
+  "flat-mark",
+  "section-lede",
+  "gray-band",
+  "post-rows",
+  "unique-title",
+  "shared-og",
+  "empty-link",
+  "missing-asset",
+  "empty-search",
+];
+export const finishedBuildRules: readonly HtmlRule[] = ["missing-asset", "empty-search"];
 export const allRules = [
   "colors",
   "motion",
@@ -55,7 +73,19 @@ export const allRules = [
   "locale-links",
   "kit-shadow",
   "sources",
+  "section-lede-prop",
   "above-h1",
   "footer-form",
   "duplicate-lede",
+  "site-chrome",
+  "sticky-nav",
+  "flat-mark",
+  "section-lede",
+  "gray-band",
+  "post-rows",
+  "unique-title",
+  "shared-og",
+  "empty-link",
+  "missing-asset",
+  "empty-search",
 ] as const;

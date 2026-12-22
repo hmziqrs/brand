@@ -1,0 +1,188 @@
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  darkTokens,
+  faviconHash,
+  siteChecks,
+  templateFaviconHashes,
+  type CheckResult,
+} from "../src/cli/doctor-site.ts";
+import { checkLatest, isBehind } from "../src/cli/latest.ts";
+
+const repo = fileURLToPath(new URL("../../..", import.meta.url));
+let root = "";
+let counter = 0;
+
+beforeAll(() => {
+  root = mkdtempSync(join(tmpdir(), "brand-doctor-site-"));
+});
+afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+function project(files: Record<string, string>): string {
+  counter++;
+  const dir = join(root, `case-${counter}`);
+  mkdirSync(join(dir, "node_modules/@hmziqrs"), { recursive: true });
+  symlinkSync(join(repo, "packages/brand-core"), join(dir, "node_modules/@hmziqrs/brand-core"));
+  writeFileSync(join(dir, "package.json"), '{"type":"module"}');
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  }
+  return dir;
+}
+
+async function check(id: string, files: Record<string, string>): Promise<CheckResult | undefined> {
+  return (await siteChecks(project(files), null)).find((result) => result.id === id);
+}
+
+const site = (fields: object) => ({ "src/site.ts": `export default ${JSON.stringify(fields)};` });
+const family = { sites: [{ id: "oxlabs", material: "kitchen" }] };
+
+describe("site", () => {
+  test("fails a roster site without the preset", async () => {
+    const result = await check("site", site({ id: "gpui-starter", maker: "by freeoxide" }));
+    expect(result?.status).toBe("fail");
+    expect(result?.fix).toContain("presets/hmziq");
+  });
+
+  test.each([undefined, "by someone"])("fails a roster site whose maker is %p", async (maker) => {
+    const result = await check("site", site({ id: "gpui-starter", maker, family }));
+    expect(result?.status).toBe("fail");
+    expect(result?.detail).toContain("maker is");
+  });
+
+  test("passes the roster's own maker, and a site outside the roster", async () => {
+    const { hmziqSites } = await import("@hmziqrs/brand-core/presets/hmziq");
+    const entry = hmziqSites.find((candidate) => candidate.id === "gpui-starter");
+    expect(entry?.maker).toBeDefined();
+    expect((await check("site", site({ id: "gpui-starter", maker: entry?.maker, family })))?.status).toBe("ok");
+    expect((await check("site", site({ id: "elsewhere" })))?.status).toBe("ok");
+  });
+});
+
+describe("textures", () => {
+  test("fails when a family mark has a material and brand-textures is missing", async () => {
+    expect((await check("textures", site({ id: "x", family })))?.status).toBe("fail");
+  });
+
+  test("passes once installed, and says nothing without materials", async () => {
+    const installed = {
+      "node_modules/@hmziqrs/brand-textures/package.json": '{"name":"@hmziqrs/brand-textures","version":"1.0.0"}',
+    };
+    expect((await check("textures", { ...site({ id: "x", family }), ...installed }))?.status).toBe("ok");
+    expect(await check("textures", site({ id: "x" }))).toBeUndefined();
+  });
+});
+
+describe("favicon", () => {
+  const template = readFileSync(join(repo, "boilerplates/astro-app/icons/favicon.svg"), "utf8");
+
+  test("fails the starter's own icon", async () => {
+    expect(templateFaviconHashes).toContain(faviconHash(template));
+    expect((await check("favicon", { "public/favicon.svg": template }))?.detail).toContain("template");
+  });
+
+  test("fails a flat icon and passes a textured one", async () => {
+    const flat = '<svg><rect fill="#111"/></svg>';
+    expect((await check("favicon", { "public/favicon.svg": flat }))?.detail).toContain("flat");
+    const textured = '<svg><image href="data:image/webp;base64,AA"/></svg>';
+    expect((await check("favicon", { "public/favicon.svg": textured }))?.status).toBe("ok");
+  });
+});
+
+describe("manifest", () => {
+  const files = (name: string) => ({
+    ...site({ id: "x", name: "Site X" }),
+    "public/site.webmanifest": JSON.stringify({ name }),
+  });
+
+  test("fails another name and passes the site's name", async () => {
+    expect((await check("manifest", files("Template")))?.detail).toContain('"Template"; the site is "Site X"');
+    expect((await check("manifest", files("Site X")))?.status).toBe("ok");
+  });
+});
+
+describe("sitemap", () => {
+  const maps = { "dist/index.html": "", "dist/sitemap-index.xml": "", "dist/sitemap-0.xml": "" };
+
+  test("fails a missing file and a robots.txt that does not name the index", async () => {
+    const none = await check("sitemap", { "dist/index.html": "" });
+    expect(none?.detail).toBe(
+      "the build has no sitemap-index.xml or sitemap-0.xml; robots.txt does not name sitemap-index.xml",
+    );
+    const robots = await check("sitemap", { ...maps, "dist/robots.txt": "User-agent: *\n" });
+    expect(robots?.detail).toBe("robots.txt does not name sitemap-index.xml");
+  });
+
+  test("passes when robots.txt names the index", async () => {
+    const result = await check("sitemap", {
+      ...maps,
+      "dist/robots.txt": "Sitemap: https://a.test/sitemap-index.xml\n",
+    });
+    expect(result?.status).toBe("ok");
+  });
+});
+
+describe("dark-card", () => {
+  const css = (card: string) => ({
+    "dist/index.html": "",
+    "dist/app.css": `:root{--card:#fff;--background:#fff}.dark{--background:#0a0a0a;--card:${card}}`,
+  });
+
+  test("fails a gray card and passes a card on the background", async () => {
+    expect((await check("dark-card", css("#222")))?.status).toBe("fail");
+    expect((await check("dark-card", css("var(--background)")))?.status).toBe("ok");
+  });
+
+  test("a self-referencing token does not hang", () => {
+    expect(darkTokens(".dark{--a:var(--b);--b:var(--a)}").size).toBe(2);
+  });
+});
+
+test("the core profile skips the site checks", async () => {
+  const dir = project({ "dist/index.html": "" });
+  const config = { scopes: [{ paths: ["src"], profile: "core" as const }] };
+  expect(await siteChecks(dir, { path: join(dir, "brand.config.json"), dir, config })).toEqual([]);
+});
+
+describe("latest", () => {
+  const installed = new Map([["@hmziqrs/brand-core", "0.3.3"]]);
+
+  async function withRegistry(url: string, run: () => Promise<void>): Promise<void> {
+    const before = process.env.npm_config_registry;
+    process.env.npm_config_registry = url;
+    try {
+      await run();
+    } finally {
+      if (before === undefined) delete process.env.npm_config_registry;
+      else process.env.npm_config_registry = before;
+    }
+  }
+
+  test("warns when a package is behind and passes when it is current", async () => {
+    let version = "0.4.0";
+    const server = Bun.serve({ port: 0, fetch: () => Response.json({ version }) });
+    await withRegistry(server.url.href, async () => {
+      expect((await checkLatest(installed))?.detail).toBe("@hmziqrs/brand-core@0.3.3 behind 0.4.0");
+      version = "0.3.3";
+      expect((await checkLatest(installed))?.status).toBe("ok");
+    });
+    await server.stop(true);
+  });
+
+  test("only warns when the registry cannot be reached", async () => {
+    await withRegistry("http://127.0.0.1:1", async () => {
+      const result = await checkLatest(installed);
+      expect(result?.status).toBe("warn");
+      expect(result?.detail).toContain("could not ask npm");
+    });
+  });
+
+  test("compares versions by number", () => {
+    expect(isBehind("0.3.9", "0.3.10")).toBe(true);
+    expect(isBehind("0.4.0", "0.3.10")).toBe(false);
+  });
+});

@@ -19,8 +19,24 @@ export type SourceRule =
   | "messages"
   | "locale-links"
   | "kit-shadow"
-  | "sources";
-export type HtmlRule = "above-h1" | "labels" | "footer-form" | "duplicate-lede";
+  | "sources"
+  | "section-lede-prop";
+export type HtmlRule =
+  | "above-h1"
+  | "labels"
+  | "footer-form"
+  | "duplicate-lede"
+  | "site-chrome"
+  | "sticky-nav"
+  | "flat-mark"
+  | "section-lede"
+  | "gray-band"
+  | "post-rows"
+  | "unique-title"
+  | "shared-og"
+  | "empty-link"
+  | "missing-asset"
+  | "empty-search";
 export type Rule = SourceRule | HtmlRule;
 
 export type Exemption = readonly string[] | ((file: string, rule: Rule) => boolean);
@@ -69,6 +85,7 @@ export interface SourceOptions {
 
 export interface HtmlOptions {
   rules?: readonly Rule[];
+  finished?: boolean;
   exempt?: Exemption;
   cwd?: string;
   cache?: ScanCache;

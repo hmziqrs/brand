@@ -15,6 +15,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
 - The hmziq family lists gpui-form.
 - `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
+- `hmziq-brand review` screenshots the built site at 1440 and 390 wide, in dark and light, and puts its header and footer next to the reference sites. It fails on sideways scrolling and console errors.
+- `hmziq-brand check` has 12 new rules, on by default in the `hmziq` profile: `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `section-lede-prop`, `gray-band`, `post-rows`, `unique-title`, `shared-og`, `empty-link`, `missing-asset` and `empty-search`.
+  - The `brand()` Astro integration runs all of them except `missing-asset` and `empty-search`, so an Astro build can fail on them. To delay one, list it under `warn` or `exempt` in `brand.config`.
+- `hmziq-brand doctor` checks the hmziq preset and maker, `@hmziqrs/brand-textures`, the favicon, the web manifest's name, the sitemap and robots.txt, and the dark `--card` color. It warns when a brand package is behind the latest version on npm.
 
 ### Changed
 
@@ -31,6 +35,8 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - Each initiative in the hmziq family has one material. The freeoxide sites use copper-sweep, and hmziq, Blog, Labs and claude-multi share liquid-chrome. The hmziq icons are redrawn, and `favicon-light.svg` is gone from that pack.
 - The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
+- A finding that repeats on many pages is printed once, with the number of other pages.
+- The `grey-surface` message suggests `OutlineCard` or `Glass`. It no longer suggests a gray fill.
 
 ### Removed
 

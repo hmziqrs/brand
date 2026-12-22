@@ -31,6 +31,8 @@ the first Node that strips types by default, which `brand.config.ts` and
 | `show <Name> [...]`        | Prints compact docs, props, or full markdown            |
 | `families`                 | Lists the component families and their drivers          |
 | `init`                     | Writes the config files and AGENTS.md rules for a repo  |
+| `doctor`                   | Checks packages, icons, sitemap, theme and tools        |
+| `review`                   | Screenshots the built site next to reference sites      |
 
 `hmziq-brand <command> --help` lists a command's options. Exit 1 means a
 finding is an error; exit 2 is a usage or config error.
@@ -59,6 +61,51 @@ Run it after the site's build, so the HTML rules see fresh pages. When a
 scope sets `html` and that folder is missing or holds no `.html` files,
 `check` prints a warning naming the HTML rules that did not run, instead of
 passing quietly. `--no-html` skips the HTML rules and the warning.
+
+A finding that repeats on many pages is printed once, with the number of other
+pages. `missing-asset` and `empty-search` need the finished build, so they run
+only from `check`, not from the `brand()` Astro integration.
+
+### doctor
+
+Checks the config, framework, brand package versions, stylesheet, lint tools,
+registry and runtime. It asks npm for the latest version of the brand packages
+and only warns when it cannot reach npm. In the `hmziq` profile it also checks
+the site config and the built pages, when they exist:
+
+| Check       | Fails when                                                                            |
+| ----------- | ------------------------------------------------------------------------------------- |
+| `site`      | A site in the hmziq roster does not use the preset, or its maker differs or is off    |
+| `textures`  | A family mark needs a material and `@hmziqrs/brand-textures` is not installed         |
+| `favicon`   | `favicon.svg` has no texture, or is still the starter's icon                          |
+| `manifest`  | The name in `site.webmanifest` is not the site's name                                 |
+| `sitemap`   | The build lacks `sitemap-index.xml` or `sitemap-0.xml`, or robots.txt omits the index |
+| `dark-card` | The dark `--card` in the built CSS differs from `--background`                        |
+
+### review
+
+```sh
+hmziq-brand review
+hmziq-brand review --url http://localhost:4321 --path /pricing/
+hmziq-brand review --against https://example.com --out .review
+```
+
+Serves the built site and screenshots the home page, a docs page, the blog
+index, a blog post, the changelog and the 404, at 1440 and 390 wide, in dark and
+light. Each page is saved as viewport-sized tiles plus one of the footer. The
+second tile is taken after scrolling, so a header that is not sticky is missing
+from it. `--path` adds pages.
+
+It takes the same pages from the reference sites and puts header next to header
+and footer next to footer in one image. The `hmziq` profile compares with
+https://blog.hmziq.rs, https://gpui-starter.freeoxide.com and, for the landing
+page, https://brand.hmziq.rs. `--against` replaces them and `--no-against` turns
+them off. A default reference is skipped while its live pages do not use the kit.
+
+It prints the image paths grouped by what to look at, and exits 1 when a page
+scrolls sideways or logs a console error. It uses Playwright when the project
+can resolve it, then the `agent-browser` command. Images go to a temp folder, or
+to `--out`, which gets its own `.gitignore`.
 
 ### lint
 
@@ -169,31 +216,43 @@ bunx hmziq-brand families --compact              # each family, its primitive an
 
 ## Rules
 
-| Rule             | Runs on      | Reports                                                              |
-| ---------------- | ------------ | -------------------------------------------------------------------- |
-| `colors`         | source       | A color typed in by hand instead of a theme token                    |
-| `motion`         | source       | Movement on hover, press or focus; feedback is color only            |
-| `controls`       | source       | Pill radius on non-switch controls                                   |
-| `labels`         | source, HTML | Mono or spaced-out uppercase labels                                  |
-| `scale`          | source       | Spacing, type, weight, radius or shadow off the scale                |
-| `scale-names`    | source       | Stock radius or shadow names instead of the roles                    |
-| `radius-nesting` | source       | Nested radii that do not subtract their container's inset            |
-| `classes`        | source       | Classes Tailwind generates nothing for; needs the site's stylesheet  |
-| `primitive-copy` | source       | A copy of a kit family's primitive or banned vendored ui import      |
-| `wrapper`        | source       | A component wrapping one kit component only to preset props (opt-in) |
-| `grey-surface`   | source       | Hand-rolled padded rounded neutral box (opt-in)                      |
-| `kit-shadow`     | source       | Local file shadowing a kit path configured in `kit`                  |
-| `sources`        | source       | Missing or disallowed source entries configured in `ban`             |
-| `comments`       | source       | Code comments (opt-in)                                               |
-| `suppressions`   | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers      |
-| `literal-text`   | source       | Hard-coded user-facing text in templates (opt-in)                    |
-| `rtl`            | source       | Non-logical directional CSS utilities (opt-in)                       |
-| `intl`           | source       | `Intl` or `.toLocale*` calls without an explicit locale (opt-in)     |
-| `messages`       | source       | Paraglide barrel imports (`m`) instead of direct modules (opt-in)    |
-| `locale-links`   | source       | Internal links missing locale helpers (opt-in)                       |
-| `above-h1`       | source, HTML | Text above a page's h1, outside header, nav and aside                |
-| `footer-form`    | HTML         | A `<form>` inside `SiteFooter`                                       |
-| `duplicate-lede` | HTML         | Page repeating `<meta name="description">` in its lede               |
+| Rule                | Runs on      | Reports                                                                                                                                                     |
+| ------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `colors`            | source       | A color typed in by hand instead of a theme token                                                                                                           |
+| `motion`            | source       | Movement on hover, press or focus; feedback is color only                                                                                                   |
+| `controls`          | source       | Pill radius on non-switch controls                                                                                                                          |
+| `labels`            | source, HTML | Mono or spaced-out uppercase labels                                                                                                                         |
+| `scale`             | source       | Spacing, type, weight, radius or shadow off the scale                                                                                                       |
+| `scale-names`       | source       | Stock radius or shadow names instead of the roles                                                                                                           |
+| `radius-nesting`    | source       | Nested radii that do not subtract their container's inset                                                                                                   |
+| `classes`           | source       | Classes Tailwind generates nothing for; needs the site's stylesheet                                                                                         |
+| `primitive-copy`    | source       | A copy of a kit family's primitive or banned vendored ui import                                                                                             |
+| `wrapper`           | source       | A component wrapping one kit component only to preset props (opt-in)                                                                                        |
+| `grey-surface`      | source       | Hand-rolled padded rounded neutral box (opt-in)                                                                                                             |
+| `kit-shadow`        | source       | Local file shadowing a kit path configured in `kit`                                                                                                         |
+| `sources`           | source       | Missing or disallowed source entries configured in `ban`                                                                                                    |
+| `section-lede-prop` | source       | `lede` on `Section` or `SectionHead`                                                                                                                        |
+| `comments`          | source       | Code comments (opt-in)                                                                                                                                      |
+| `suppressions`      | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers                                                                                             |
+| `literal-text`      | source       | Hard-coded user-facing text in templates (opt-in)                                                                                                           |
+| `rtl`               | source       | Non-logical directional CSS utilities (opt-in)                                                                                                              |
+| `intl`              | source       | `Intl` or `.toLocale*` calls without an explicit locale (opt-in)                                                                                            |
+| `messages`          | source       | Paraglide barrel imports (`m`) instead of direct modules (opt-in)                                                                                           |
+| `locale-links`      | source       | Internal links missing locale helpers (opt-in)                                                                                                              |
+| `above-h1`          | source, HTML | Text above a page's h1, outside header, nav and aside                                                                                                       |
+| `footer-form`       | HTML         | A `<form>` inside `SiteFooter`                                                                                                                              |
+| `duplicate-lede`    | HTML         | Page repeating `<meta name="description">` in its lede                                                                                                      |
+| `site-chrome`       | HTML         | Header links, button, maker, footer columns, variant or backdrop that differ from the home page, or a page (404 included) without the site header or footer |
+| `sticky-nav`        | HTML         | A site header that scrolls away                                                                                                                             |
+| `flat-mark`         | HTML         | A family mark in the footer without a material                                                                                                              |
+| `section-lede`      | HTML         | A lede under a section heading; page intros and articles keep theirs                                                                                        |
+| `gray-band`         | HTML         | A section with `band="gray"`                                                                                                                                |
+| `post-rows`         | HTML         | A post list drawn as `rows`, `list` or `archive`                                                                                                            |
+| `unique-title`      | HTML         | Two indexable pages with the same `<title>`                                                                                                                 |
+| `shared-og`         | HTML         | A page that uses the home page's social image                                                                                                               |
+| `empty-link`        | HTML         | A link or button with no accessible name                                                                                                                    |
+| `missing-asset`     | HTML         | A same-site link, script or image that is not in the build or `_redirects`                                                                                  |
+| `empty-search`      | HTML         | A docs search with no items and no built index                                                                                                              |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,
@@ -255,8 +314,8 @@ A scope without `rules` gets its profile's rules.
 
 - `hmziq`, the default: every non-opt-in rule (`colors`, `motion`, `controls`,
   `labels`, `scale`, `scale-names`, `radius-nesting`, `classes`,
-  `primitive-copy`, `suppressions`, `kit-shadow`, `sources`, `above-h1`,
-  `footer-form`, `duplicate-lede`).
+  `primitive-copy`, `suppressions`, `kit-shadow`, `sources`,
+  `section-lede-prop`, `above-h1`, `footer-form`, `duplicate-lede`, `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `gray-band`, `post-rows`, `unique-title`, `shared-og`, `empty-link`, `missing-asset`, `empty-search`).
 - `core`: `colors`, `motion`, `above-h1`, `classes`, `primitive-copy` and
   `suppressions`. Sites with their own spacing and type scale, or their own UI
   primitives, use it.
