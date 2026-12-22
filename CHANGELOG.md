@@ -81,6 +81,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Fixed
 
+- A `ProductWindow` on a material stays dark in the light theme, like `TerminalWindow`. Orange code was hard to read on pale glass.
 - `NavBar` no longer overflows on phones and tablets. The language button shows only its icon below 1280px, and the GitHub and secondary links stay in the menu until there is room for them.
 - The Svelte `DocsSearch` lists every page before you type, like the Astro one. It opened empty.
 - The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
