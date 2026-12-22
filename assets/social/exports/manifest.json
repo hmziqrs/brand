@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "0337f2d2efba75dda88d6bcc1416f58d08972871778e56b8f4da1b036a63454f",
+  "digest": "c85c08364e10c012736fe94c4569a7e60ff4af69d05e860663b22e9476cb0cfe",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -204,10 +204,6 @@
       "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
     },
     {
-      "path": "packages/brand-core/src/motion/pixel-name.ts",
-      "sha256": "edf3eb03bea212adbc569b2a5b0fe2f6b2868a2adbe36db8c1c1e5d24c536464"
-    },
-    {
       "path": "packages/brand-core/src/motion/release-loop.ts",
       "sha256": "1ce23ae4a583bbb1ba885bf2b928feac04a74712403aadcb4adf2cc2b72572e2"
     },
@@ -274,10 +270,6 @@
     {
       "path": "packages/brand-core/src/motion/scenes/tiles.ts",
       "sha256": "7cc219d6825e2363d1ef2fc2b73339300f274a2f73154bcc86725d79a34ae58d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/voxel-field.ts",
-      "sha256": "a4ef89405016abfa90635e52ed3344abafc4ebcea08f5c20ff75d2096a39caa0"
     },
     {
       "path": "packages/brand-core/src/motion/wash-glow.ts",

@@ -6,7 +6,6 @@
 	import FitWordmarkDemo from "./fit-wordmark.svelte";
 	import IndexDemo from "./index.svelte";
 	import MarkDemo from "./mark.svelte";
-	import PixelNameDemo from "./pixel-name.svelte";
 	import PresetWallDemo from "./preset-wall.svelte";
 	import WordmarkDemo from "./wordmark.svelte";
 
@@ -16,7 +15,6 @@
 		"fit-wordmark": FitWordmarkDemo,
 		"index": IndexDemo,
 		"mark": MarkDemo,
-		"pixel-name": PixelNameDemo,
 		"preset-wall": PresetWallDemo,
 		"wordmark": WordmarkDemo,
 	};

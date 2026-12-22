@@ -9,7 +9,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Added
 
 - `defineSite` takes `footer.backdrop`, `footer.command` and `footer.status`. `SiteFooter` reads them when the props are not passed, so `<SiteFooter />` draws the full footer. Pass `command={false}` or `status={false}` to drop one on a page.
-- `defineSite` takes `material`, which defaults to the family entry's material. `ShaderMaterial`, `Banner`, `ProductWindow`, `WashGlow`, `AboutEssay` and the `SiteFooter` material backdrop use it when no `preset` is passed. A site with no material and no `preset` draws none.
+- `defineSite` takes `material`, which defaults to the family entry's material. `ShaderMaterial`, `Banner`, `ProductWindow`, `WashGlow` and `AboutEssay` use it when no `preset` is passed. A site with no material and no `preset` draws none.
 - `DocsLayout` takes `nav` and `footer` props, the same as `SiteLayout`.
 - `localizedChrome` and `sitemapIndex` in `@hmziqrs/brand-core/i18n/routing`. The first localizes the nav, call to action and footer links of a site config. The second writes a sitemap index.
 - `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
@@ -18,7 +18,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
 - `hmziq-brand review` screenshots the built site at 1440 and 390 wide, in dark and light, and puts its header and footer next to the reference sites. It fails on sideways scrolling, console errors, a heading with its text beside it, glass on the plain page and glass inside glass.
 - `hmziq-brand check` has 15 new rules, on by default in the `hmziq` profile: `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `section-lede-prop`, `split-heading`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset` and `empty-search`.
-  - The `brand()` Astro integration runs all of them except `missing-asset` and `empty-search`, so an Astro build can fail on them. To delay one, list it under `warn` or `exempt` in `brand.config`. `glass-ground` is always a warning.
+  - The `brand()` Astro integration runs the page rules at the end of the build, so an Astro build can fail on them. There `missing-asset` is a warning, because a later step can still add the file. To delay one, list it under `warn` or `exempt` in `brand.config`. `glass-ground` is always a warning.
 - `hmziq-brand find` prints one answer for posts, changelog, FAQ, cards, hero, section headings, materials and glass, marked `USE` and followed by its rule. `hmziq-brand show` says when a piece is not the one to use.
 - `hmziq-brand upgrade` moves every `@hmziqrs/brand-*` package to the latest version, clears the build caches, refreshes the copied skills, runs the type check, build, `check` and `doctor`, and lists what the new version rejects. It needs a clean git tree and never commits. `--dry-run` prints the steps.
 - `hmziq-brand doctor` checks the hmziq preset and maker, `@hmziqrs/brand-textures`, the favicon, the web manifest's name, the sitemap and robots.txt, and the dark `--card` color. It warns when a brand package is behind the latest version on npm.
@@ -36,7 +36,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - **Breaking:** `DocsSearch` requires `items`, and `DocsHeader` requires `searchItems`.
   - Migrate: pass `docsSearchItems(pages, locale, hrefFor)`.
 - Each initiative in the hmziq family has one material: the freeoxide sites use copper-sweep. hmziq, Blog, Labs and claude-multi are personal projects and have none.
-- **Breaking:** `ShaderMaterial`, `ProductWindow`, `WashGlow`, `Banner` and the `SiteFooter` material backdrop no longer fall back to a fixed material.
+- **Breaking:** `ShaderMaterial`, `ProductWindow`, `WashGlow` and `Banner` no longer fall back to a fixed material.
   - Migrate: pass `preset`, or set `material` in the site config.
 - **Breaking:** `Glass` has one look, frosted. It no longer accepts `variant`.
   - Migrate: remove `variant`, and change CSS that selects `[data-glass]` to `[data-slot="glass"]`.
@@ -55,6 +55,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Removed
 
+- **Breaking:** `SiteFooter` and `footer.backdrop` accept only `"heat"` and `"none"`. The `dot`, `glyph`, `hatch`, `material` and `voxel` backdrops are removed, with the props only they used: `hint`, `contact`, `cta` and `preset`, the `FooterCta` type, and the `top` slot of `FooterShell`.
+  - Migrate: use `"heat"` or `"none"`. Put a contact link in `columns`, and a closing call to action above the footer.
+- **Breaking:** `PixelName` and `VoxelField` are removed, with `mountPixelName` and `mountVoxelField`. So is `linkClass` on `FooterColumns`.
+  - Migrate: use `DotName` for a site name in dots, and `HeatField` or `DotField` behind content.
 - **Breaking:** `Section` no longer accepts `band="gray"`.
   - Migrate: remove the prop, or use `band="brand"` or `band="orange"`.
 - **Breaking:** `PostList` no longer accepts `variant="list"` or `variant="archive"`.
@@ -81,6 +85,11 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
 - The commitment cards in `AboutEssay` line up with the sections around them.
 - The search in `DocsReference` finds the reference's own pages.
+- In the starters, `/docs/`, tag pages and category pages have their own titles, and every page has its own social image. The social images of Svelte tag and category pages were missing.
+- The Chinese tag and category pages in the Astro starter have Chinese headings.
+- An Astro build knows the site's family, so `flat-mark` runs there.
+- The `tunnel-share` template is an outlined card. It was glass on the plain page.
+- `hmziq-brand find glass` no longer suggests the removed `variant="frost"`, and the find choices no longer name removed pieces.
 - The `#` link beside a heading in posts and docs shows on hover and keyboard focus. It had no styles, so it always showed.
 - An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. Both dev servers print a warning when a page asks for a missing texture. Before, the marks rendered flat with no message.
 

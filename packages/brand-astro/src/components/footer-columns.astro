@@ -10,7 +10,7 @@ export type { FooterColumn, FooterLink } from "@hmziqrs/brand-core/vocabulary";
 
 type Props = Omit<HTMLAttributes<"nav">, "children"> & FooterColumnsProps;
 
-const { columns, linkClass, labels, class: className, ...rest } = Astro.props;
+const { columns, labels, class: className, ...rest } = Astro.props;
 const columnsLabel = labels?.columns ?? brandkit_kit_footer_columns();
 ---
 
@@ -25,7 +25,7 @@ const columnsLabel = labels?.columns ?? brandkit_kit_footer_columns();
               <a
                 href={l.href}
                 rel={l.external ? "noopener" : undefined}
-                class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words", linkClass)}
+                class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words")}
               >
                 <span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
                 {l.tag && <Tag tone="brand">{l.tag}</Tag>}

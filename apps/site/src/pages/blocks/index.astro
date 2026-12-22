@@ -56,7 +56,7 @@ const rowClass = [
     {
       CATEGORIES.map((category) => (
         <div data-block-group={category.slug} class="scroll-mt-40">
-          <PageSection id={category.slug} title={category.title} lede={countText(category.entries.length)}>
+          <PageSection id={category.slug} title={category.title}>
             <div slot="aside" class="w-fit">
               <Button href={`/blocks/${category.slug}/`} variant="outline">View previews</Button>
             </div>

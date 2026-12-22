@@ -11,7 +11,7 @@
 			],
 		},
 		{ label: "Changelog", href: "/changelog/" },
-		{ label: "Tokens", href: "/tokens/" },
+		{ label: "Tokens", href: "/docs/foundations/color/" },
 	];
 </script>
 

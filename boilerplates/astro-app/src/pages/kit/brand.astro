@@ -35,7 +35,6 @@ import InlineCode from "#brand/components/inline-code.astro";
 import Mark from "#brand/components/mark.astro";
 import NavBar from "#brand/components/nav-bar.astro";
 import type { NavItem, Social } from "#brand/types.ts";
-import PixelName from "#brand/components/pixel-name.astro";
 import Marker from "#brand/components/marker.astro";
 import Notice from "#brand/components/notice.astro";
 import ProductWindow from "#brand/components/product-window.astro";
@@ -52,7 +51,6 @@ import Tag from "#brand/components/tag.astro";
 import TerminalBody from "#brand/components/terminal-body.astro";
 import TerminalLine from "#brand/components/terminal-line.astro";
 import TerminalWindow from "#brand/components/terminal-window.astro";
-import VoxelField from "#brand/components/voxel-field.astro";
 import WashGlow from "#brand/components/wash-glow.astro";
 import Wordmark from "#brand/components/wordmark.astro";
 import AppMock from "#brand/components/app-mock.astro";
@@ -670,13 +668,6 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <p class="text-sm text-muted-foreground">The footer frame: a brand block, columns and family links, then the bottom row with legal text and an end slot.</p>
     </section>
 
-    <section id="piece-pixel-name" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">PixelName</h2>
-      <div data-pointer-host class="py-16"><PixelName text="example" look="dots" pitch={9} min={5} cols={140} reach={130} class="aspect-[5.4/1]" /></div>
-      <div data-pointer-host class="py-16"><PixelName text="example" look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" /></div>
-      <p class="text-sm text-muted-foreground">dots and glyphs. Run the cursor through the name.</p>
-    </section>
-
     <section id="piece-heat-field" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">HeatField</h2>
       <div class="relative overflow-hidden rounded-card border pt-24">
@@ -697,15 +688,6 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <div class="py-16"><DitherName name="example" animate /></div>
       <div class="py-16"><DitherName name="example" /></div>
       <p class="text-sm text-muted-foreground">Drifting and still. The cursor rusts the blocks near it.</p>
-    </section>
-
-    <section id="piece-voxel-field" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">VoxelField</h2>
-      <div class="flex flex-col gap-6">
-        <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-card border"><VoxelField size={22} reach={150} lift={72} quiet class="-z-10" /></div>
-        <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-card border"><VoxelField class="-z-10" /></div>
-      </div>
-      <p class="text-sm text-muted-foreground">Quiet and edged. The columns rise into an oxide ridge under the cursor.</p>
     </section>
 
     <section id="piece-wash-glow" class="flex flex-col gap-4 border-t pt-8">

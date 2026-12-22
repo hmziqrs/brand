@@ -1907,13 +1907,6 @@
         "legal": "Made by a small team."
       }
     },
-    "PixelName": {
-      "props": {
-        "text": "Fieldnotes",
-        "label": "Fieldnotes",
-        "look": "dots"
-      }
-    },
     "DotField": {
       "props": {}
     },
@@ -1929,13 +1922,6 @@
     "DitherName": {
       "props": {
         "name": "brand"
-      }
-    },
-    "VoxelField": {
-      "props": {
-        "size": 22,
-        "reach": 115,
-        "lift": 58
       }
     },
     "WashGlow": {
@@ -2375,143 +2361,6 @@
         "accent": "calm"
       }
     },
-    "SiteFooter#material": {
-      "props": {
-        "backdrop": "material",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "cta": {
-          "title": "Start a project with us",
-          "primary": {
-            "label": "Contact us",
-            "href": "/contact"
-          },
-          "secondary": {
-            "label": "Read the docs",
-            "href": "/docs"
-          }
-        },
-        "status": "All systems normal",
-        "aside": "Built with care"
-      },
-      "expect": ["data-backdrop=\"material\""]
-    },
-    "SiteFooter#dot": {
-      "props": {
-        "backdrop": "dot",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "status": "All systems normal",
-        "socials": [
-          {
-            "platform": "github",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["data-backdrop=\"dot\""]
-    },
-    "SiteFooter#glyph": {
-      "props": {
-        "backdrop": "glyph",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "socials": [
-          {
-            "platform": "github",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["data-backdrop=\"glyph\""]
-    },
     "SiteFooter#heat": {
       "props": {
         "backdrop": "heat",
@@ -2560,102 +2409,6 @@
         "aside": "Made in one place"
       },
       "expect": ["data-backdrop=\"heat\""]
-    },
-    "SiteFooter#voxel": {
-      "props": {
-        "backdrop": "voxel",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "cta": {
-          "title": "Ready to build something?",
-          "primary": {
-            "label": "Contact us",
-            "href": "/contact"
-          },
-          "secondary": {
-            "label": "Read the docs",
-            "href": "/docs"
-          }
-        },
-        "command": "npm create acme"
-      },
-      "expect": ["data-backdrop=\"voxel\""]
-    },
-    "SiteFooter#hatch": {
-      "props": {
-        "backdrop": "hatch",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "contact": {
-          "label": "Get in touch",
-          "href": "/contact"
-        },
-        "socials": [
-          {
-            "platform": "github",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["data-backdrop=\"hatch\""]
     },
     "StepsSection": {
       "props": {

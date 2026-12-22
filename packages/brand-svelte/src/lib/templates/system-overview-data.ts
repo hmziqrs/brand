@@ -76,8 +76,8 @@ export const groups: Group[] = [
       },
       {
         name: "Footer fields",
-        use: "What a footer ends on: a name in dots or glyphs, a dithered name, a heat field, a voxel ridge, a faded wash",
-        id: "custom-pixel-name--dots",
+        use: "What a footer ends on: a name in dots, a dithered name, a heat field",
+        id: "custom-dot-name--default",
         fresh: true,
       },
       {
@@ -110,7 +110,7 @@ export const groups: Group[] = [
       },
       {
         name: "Footers",
-        use: "Footer with a backdrop: dot, glyph, hatch, heat, material or voxel",
+        use: "Footer with the site name standing in a heat field",
         id: "/blocks/footers/#site-footer",
         fresh: true,
       },

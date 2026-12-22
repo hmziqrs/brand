@@ -734,15 +734,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
   {
     title: "Brand",
     pages: [
-      ref("component", "logo", "Logo", [
-        "Wordmark",
-        "Mark",
-        "FitWordmark",
-        "DotName",
-        "PixelName",
-        "DitherName",
-        "PresetWall",
-      ]),
+      ref("component", "logo", "Logo", ["Wordmark", "Mark", "FitWordmark", "DotName", "DitherName", "PresetWall"]),
       ref("component", "icon", "Icon", ["BrandIcon", "IconTile"]),
       ref("component", "brand-art", "Brand art", ["Rings", "HorizonRings", "LineArt", "Marker", "RingPresets"]),
       ref("component", "backdrop", "Backdrop", [
@@ -751,7 +743,6 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "SceneStage",
         "DotField",
         "HeatField",
-        "VoxelField",
         "WashGlow",
       ]),
     ],

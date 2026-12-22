@@ -92,7 +92,6 @@
 <figure bind:this={box} data-slot="drag-window" class={cn("relative m-0", held && "z-30", className)} style:translate={x || y ? `${x}px ${y}px` : undefined} {...rest}>
 	{#if drag}<span id={`${uid}-help`} class="sr-only">{t.help}</span>{/if}
 	<Glass
-		variant="frost"
 		class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25"
 	>
 		<WindowChrome

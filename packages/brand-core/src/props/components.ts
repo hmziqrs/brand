@@ -120,7 +120,6 @@ export type FooterColumnsLabels = {
 
 export type FooterColumnsProps = {
   columns: readonly FooterColumn[];
-  linkClass?: string;
   labels?: Partial<FooterColumnsLabels>;
 };
 
@@ -168,16 +167,6 @@ export type MarkerProps = {
 export type NoticeProps = {
   tone?: "info" | "success" | "warning" | "destructive";
   title: string;
-};
-
-export type PixelNameProps = {
-  text: string;
-  label?: string;
-  look?: "dots" | "glyphs";
-  pitch?: number;
-  min?: number;
-  cols?: number;
-  reach?: number;
 };
 
 export type ProductWindowLabels = {
@@ -249,13 +238,6 @@ export type TagProps = {
 
 export type TerminalBodyProps = {
   style?: string | Record<string, string>;
-};
-
-export type VoxelFieldProps = {
-  size?: number;
-  reach?: number;
-  lift?: number;
-  quiet?: boolean;
 };
 
 export type WashGlowProps = {
@@ -455,16 +437,9 @@ export type FooterSocialsProps = {
 
 export type SiteFooterLabels = {
   followRss: string;
-  hint: string;
 };
 
 export type { FooterBackdrop };
-
-export type FooterCta = {
-  title: string;
-  primary: { label: string; href: string };
-  secondary?: { label: string; href: string };
-};
 
 export type SiteFooterProps = {
   labels?: Partial<SiteFooterLabels>;
@@ -484,13 +459,9 @@ export type SiteFooterProps = {
   socials?: readonly Social[];
   size?: "default" | "wide";
   backdrop?: FooterBackdrop;
-  hint?: string;
   status?: FooterStatus | false;
   command?: string | false;
-  contact?: { label: string; href: string };
-  cta?: FooterCta;
   aside?: string;
-  preset?: string;
 };
 
 export type NavBarProps = {

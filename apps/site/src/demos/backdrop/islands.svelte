@@ -7,7 +7,6 @@
 	import IndexDemo from "./index.svelte";
 	import RingFieldDemo from "./ring-field.svelte";
 	import SceneStageDemo from "./scene-stage.svelte";
-	import VoxelFieldDemo from "./voxel-field.svelte";
 	import WashGlowDemo from "./wash-glow.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
@@ -17,7 +16,6 @@
 		"index": IndexDemo,
 		"ring-field": RingFieldDemo,
 		"scene-stage": SceneStageDemo,
-		"voxel-field": VoxelFieldDemo,
 		"wash-glow": WashGlowDemo,
 	};
 

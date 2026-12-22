@@ -175,7 +175,6 @@
 @hmziqrs/brand-astro/components/person-card.astro
 @hmziqrs/brand-astro/components/picture-card.astro
 @hmziqrs/brand-astro/components/picture-grid.astro
-@hmziqrs/brand-astro/components/pixel-name.astro
 @hmziqrs/brand-astro/components/product-window.astro
 @hmziqrs/brand-astro/components/project-card.astro
 @hmziqrs/brand-astro/components/project-rows.astro
@@ -215,7 +214,6 @@
 @hmziqrs/brand-astro/components/turnstile.astro
 @hmziqrs/brand-astro/components/tweaks-init.astro
 @hmziqrs/brand-astro/components/tweaks-panel.astro
-@hmziqrs/brand-astro/components/voxel-field.astro
 @hmziqrs/brand-astro/components/wash-glow.astro
 @hmziqrs/brand-astro/components/window-chrome.astro
 @hmziqrs/brand-astro/components/wordmark.astro
@@ -498,7 +496,6 @@
 @hmziqrs/brand-core/motion/flow-wires
 @hmziqrs/brand-core/motion/heat-field
 @hmziqrs/brand-core/motion/line-art
-@hmziqrs/brand-core/motion/pixel-name
 @hmziqrs/brand-core/motion/release-loop
 @hmziqrs/brand-core/motion/resolve-title
 @hmziqrs/brand-core/motion/ring-field
@@ -516,7 +513,6 @@
 @hmziqrs/brand-core/motion/scenes/support
 @hmziqrs/brand-core/motion/scenes/thread
 @hmziqrs/brand-core/motion/scenes/tiles
-@hmziqrs/brand-core/motion/voxel-field
 @hmziqrs/brand-core/motion/wash-glow
 @hmziqrs/brand-core/not-found-page
 @hmziqrs/brand-core/og

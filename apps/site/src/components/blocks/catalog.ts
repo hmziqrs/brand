@@ -53,7 +53,7 @@ const pieceByName = new Map(pieceFile.pieces.map((piece) => [piece.name, piece] 
 const registryByName = new Map(registryFile.pieces.map((piece) => [piece.name, piece] as const));
 
 const VARIANT_PREVIEWS: Record<string, { caption: string; labels: readonly string[] }> = {
-  SiteFooter: { caption: "Backdrop", labels: ["material", "dot", "glyph", "heat", "voxel", "hatch"] },
+  SiteFooter: { caption: "Backdrop", labels: ["heat"] },
   PostArticle: { caption: "Contents side", labels: ["right"] },
 };
 
