@@ -2,7 +2,7 @@
 	import Section from "@hmziqrs/brand-svelte/blocks/site/section.svelte";
 </script>
 
-<Section band="gray" title="Getting started" lede="Install the kit and render the first page.">
+<Section title="Getting started" lede="Install the kit and render the first page.">
 	{#snippet aside()}
 		<div class="text-sm text-muted-foreground">
 			<p>Use the aside for a short note, such as a link to the source.</p>

@@ -2,6 +2,7 @@ import type { SitePreset } from "../site.ts";
 import type { FamilyEntry, Social } from "../vocabulary.ts";
 
 export const initiativeMaterials = {
+  hmziq: "liquid-chrome",
   freeoxide: "copper-sweep",
   supernsh: "brushed-alloy",
   rustslop: "oxide-bloom",
@@ -9,14 +10,21 @@ export const initiativeMaterials = {
 } as const;
 
 const roster = [
-  { id: "hmziq", name: "hmziq", symbol: "Hq", href: "https://hmziq.rs", note: "Personal site", material: null },
+  {
+    id: "hmziq",
+    name: "hmziq",
+    symbol: "Hq",
+    href: "https://hmziq.rs",
+    note: "Personal site",
+    material: initiativeMaterials.hmziq,
+  },
   {
     id: "blog",
     name: "Blog",
     symbol: "Bl",
     href: "https://blog.hmziq.rs",
     note: "Writing",
-    material: null,
+    material: initiativeMaterials.hmziq,
     maker: "by hmziq",
   },
   {
@@ -25,7 +33,7 @@ const roster = [
     symbol: "Lb",
     href: "https://hmziq.xyz",
     note: "Experiments",
-    material: null,
+    material: initiativeMaterials.hmziq,
     maker: "by hmziq",
   },
   {
@@ -56,12 +64,21 @@ const roster = [
     maker: "by freeoxide",
   },
   {
+    id: "gpui-form",
+    name: "gpui-form",
+    symbol: "Gf",
+    href: "https://gpui-form.freeoxide.com",
+    note: "Typed forms for GPUI",
+    material: initiativeMaterials.freeoxide,
+    maker: "by freeoxide",
+  },
+  {
     id: "claude-multi",
     name: "claude-multi",
     symbol: "Cm",
     href: "https://claude-multi.hmziq.xyz",
     note: "Claude Code, any provider",
-    material: null,
+    material: initiativeMaterials.hmziq,
     maker: "by hmziq",
   },
   {
@@ -97,6 +114,9 @@ export const hmziq: SitePreset = {
   author: { name: "hmziq", href: "https://hmziq.rs", symbol: "Hq", socials: hmziqSocials },
   socials: hmziqSocials,
   copyright: { holder: "hmziq" },
+  signature: false,
+  credit: false,
+  footer: { backdrop: "heat" },
   icons: true,
 };
 

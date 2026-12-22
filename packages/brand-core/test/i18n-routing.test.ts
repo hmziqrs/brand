@@ -2,12 +2,14 @@ import { describe, expect, it } from "bun:test";
 import {
   localeFromPath,
   localizedAlternates,
+  localizedChrome,
   localizedHrefFor,
   localizedPath,
   localizeMarkdownLinks,
   localizedSitemap,
   localizedUrl,
   robotsText,
+  sitemapIndex,
   stripLocale,
   suggestLocale,
 } from "../src/i18n/routing";
@@ -67,6 +69,26 @@ describe("localizedHrefFor", () => {
     expect(go("/docs?x=1")).toBe("/kit/ar/docs?x=1");
     expect(go("/contact/")).toBe("/kit/ar/contact/");
     expect(go("/")).toBe("/kit/ar");
+  });
+});
+
+describe("localizedChrome", () => {
+  it("sends nav, call to action and footer links through the localizer", () => {
+    const chrome = localizedChrome(
+      {
+        nav: [
+          { label: "Docs", href: "/docs" },
+          { label: "More", children: [{ label: "About", href: "/about" }] },
+        ],
+        cta: { label: "Start", href: "/start" },
+        footer: { columns: [{ title: "Site", links: [{ label: "Blog", href: "/blog" }] }] },
+      },
+      (href) => `/ar${href}`,
+    );
+    expect(chrome.nav.href).toBe("/ar/");
+    expect(chrome.nav.links.map((link) => link.href ?? link.children?.[0]?.href)).toEqual(["/ar/docs", "/ar/about"]);
+    expect(chrome.nav.cta?.href).toBe("/ar/start");
+    expect(chrome.footer.columns[0]?.links[0]?.href).toBe("/ar/blog");
   });
 });
 
@@ -173,6 +195,12 @@ describe("sitemap twins, priority, and robots", () => {
     expect(rich).toContain("<priority>0.8</priority>");
     expect(rich).toContain("<changefreq>weekly</changefreq>");
     expect(rich).not.toContain("<lastmod>");
+  });
+
+  it("points the sitemap index at the split sitemap", () => {
+    expect(sitemapIndex({ url: "https://brand.example/", basePath: "/kit" })).toContain(
+      "<sitemap><loc>https://brand.example/kit/sitemap-0.xml</loc></sitemap>",
+    );
   });
 
   it("limits sitemap urls to the declared locale subset", () => {

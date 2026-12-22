@@ -5,6 +5,7 @@ import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import type { ShaderMaterialProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import { brandkit_kit_shader_pause } from "$paraglide/messages/brandkit_kit_shader_pause.js";
 import { brandkit_kit_shader_static_preview } from "$paraglide/messages/brandkit_kit_shader_static_preview.js";
@@ -48,7 +49,7 @@ const {
   ...rest
 } = Astro.props;
 
-const activePreset = preset ?? (wash ? "copper-sweep" : "oxide-bloom");
+const activePreset = preset ?? site.material ?? (wash ? "copper-sweep" : "oxide-bloom");
 const activeRendering = rendering ?? (wash ? "image" : "live");
 const activeAnimated = animated ?? false;
 const activeControls = controls ?? !wash;

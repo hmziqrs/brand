@@ -76,6 +76,7 @@ const theme = readTheme(
   ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"),
 );
 const fontsDir = join(root, "assets/fonts");
+const texturesRoot = join(root, "packages/brand-textures/shader-textures");
 const logosFontFiles: string[] = logosSettings.fonts.map((name) => join(fontsDir, name));
 
 const packName = arg("name");
@@ -85,6 +86,7 @@ const packBg = arg("bg");
 const packFg = arg("fg");
 const packScale = arg("scale");
 const packOut = arg("out");
+const packMaterial = arg("material");
 if (packName !== undefined || packSymbol !== undefined || packIcon !== undefined || packOut !== undefined) {
   if (!packName || (!packSymbol && !packIcon) || !packOut) {
     console.error(
@@ -95,8 +97,12 @@ if (packName !== undefined || packSymbol !== undefined || packIcon !== undefined
   const inRoster = family.find(
     (f) => f.name.toLowerCase() === packName.toLowerCase() || f.id === packName.toLowerCase(),
   );
-  if (inRoster?.id === "hmziq") {
+  if (inRoster?.id === "hmziq" && !packMaterial) {
     console.error(`${packName} is already rendered at assets/logos/exports/hmziq/`);
+    process.exit(1);
+  }
+  if (packMaterial && !existsSync(join(texturesRoot, `${packMaterial}-480.webp`))) {
+    console.error(`render-assets: no material named ${packMaterial} in packages/brand-textures/shader-textures`);
     process.exit(1);
   }
   const scale = packScale === undefined ? undefined : Number(packScale);
@@ -118,7 +124,7 @@ if (packName !== undefined || packSymbol !== undefined || packIcon !== undefined
       pngToIco,
       fontFiles: logosFontFiles,
     },
-    { name: packName, symbol: packSymbol, material: inRoster?.material, icon },
+    { name: packName, symbol: packSymbol, material: packMaterial ?? inRoster?.material, icon },
   );
   mkdirSync(packOut, { recursive: true });
   for (const [name, content] of Object.entries(files)) {

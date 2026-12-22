@@ -716,6 +716,33 @@ export function docsForLocale(site: DocsSiteData, locale: string): DocsSiteData 
   return { ...site, locale, menu, pages };
 }
 
+export type DocsSearchItem = {
+  title: string;
+  href: string;
+  slug: string;
+  locale: string;
+  group: string | null;
+  lede?: string;
+  badge?: string;
+};
+
+export function docsSearchItems(
+  pages: readonly DocsPageData[],
+  locale: string,
+  hrefFor: (page: DocsPageData) => string,
+): DocsSearchItem[] {
+  return pages
+    .filter((page) => !page.draft)
+    .map((page) => ({
+      title: page.title,
+      href: hrefFor(page),
+      slug: page.slug,
+      locale,
+      group: page.group ?? (page.groupPath?.length ? page.groupPath.join(" / ") : null),
+      lede: page.lede,
+    }));
+}
+
 export function docsLinker(site: DocsSiteData, here: string, prefix: string) {
   const go = (key: string, anchor?: string) => `${here}#~${key}${anchor ? `~${prefix}-${anchor}` : ""}`;
   const resolve = (href: string): { href: string; external: boolean } => {
@@ -783,6 +810,16 @@ export function docsFollow(event: MouseEvent, here: string, open: (key: string, 
     event.preventDefault();
     docsJump(section);
   }
+}
+
+export function docsFollowHash(open: (key: string, anchor?: string) => void): () => void {
+  const follow = () => {
+    if (!location.hash.startsWith("#~")) return;
+    const [key = "", anchor] = decodeURIComponent(location.hash.slice(2)).split("~");
+    open(key, anchor);
+  };
+  window.addEventListener("hashchange", follow);
+  return () => window.removeEventListener("hashchange", follow);
 }
 
 const docTones: Record<string, DocsTone> = {

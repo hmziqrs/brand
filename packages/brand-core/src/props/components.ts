@@ -37,7 +37,9 @@ import type { TagVariant, Tone } from "../tones.ts";
 import type {
   ContactConfig,
   FamilyEntry,
+  FooterBackdrop,
   FooterColumn,
+  FooterStatus,
   HeadingLevel,
   Link,
   NavCta,
@@ -499,7 +501,7 @@ export type SiteFooterLabels = {
   hint: string;
 };
 
-export type FooterBackdrop = "none" | "dot" | "glyph" | "hatch" | "heat" | "material" | "voxel";
+export type { FooterBackdrop };
 
 export type FooterCta = {
   title: string;
@@ -526,8 +528,8 @@ export type SiteFooterProps = {
   size?: "default" | "wide";
   backdrop?: FooterBackdrop;
   hint?: string;
-  status?: string | { label: string; href?: string };
-  command?: string;
+  status?: FooterStatus | false;
+  command?: string | false;
   contact?: { label: string; href: string };
   cta?: FooterCta;
   aside?: string;

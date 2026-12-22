@@ -10,6 +10,7 @@
 	import { ALL_KINDS, dateTime, narrowReleases, type ChangeSpots } from "@hmziqrs/brand-core/changelog";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
+	import { brandSite } from "$brand/site.js";
 	import ProductHero from "$brand/blocks/sections/product-hero.svelte";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import DragWindow from "$brand/components/drag-window.svelte";
@@ -27,7 +28,7 @@
 		title,
 		accent,
 		lede,
-		preset = "copper-sweep",
+		preset = brandSite().material ?? "copper-sweep",
 		windowTitle,
 		window: win,
 		numbers,

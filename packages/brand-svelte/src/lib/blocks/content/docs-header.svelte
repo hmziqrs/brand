@@ -19,7 +19,7 @@
 		github?: string;
 		versions?: DocsVersion[];
 		locale?: string;
-		searchItems?: DocsSearchItem[];
+		searchItems: readonly DocsSearchItem[];
 		searchIndexUrl?: string;
 		labels?: {
 			version?: string;

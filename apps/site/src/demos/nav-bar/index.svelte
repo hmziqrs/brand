@@ -15,6 +15,7 @@
 </script>
 
 <NavBar
+	sticky={false}
 	wordmark="Field Notes"
 	{links}
 	currentPath="/docs/"

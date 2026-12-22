@@ -46,7 +46,7 @@
 
 	let {
 		variant: variantProp,
-		backdrop = "none",
+		backdrop = config.footer.backdrop,
 		wordmark: wordmarkProp,
 		lede: ledeProp,
 		columns: columnsProp,
@@ -67,12 +67,12 @@
 		end: endProp,
 		labels,
 		hint: hintProp,
-		status,
-		command,
+		status = config.footer.status,
+		command = config.footer.command,
 		contact,
 		cta,
 		aside,
-		preset = "folded-foil",
+		preset = config.material ?? "folded-foil",
 		class: className,
 		...rest
 	}: Props = $props();

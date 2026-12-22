@@ -14,7 +14,7 @@
 	import ReadingShell from "./reading-shell.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
-	import { docsFollow, docsForLocale, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+	import { docsFollow, docsFollowHash, docsForLocale, docsHeadings, docsJump, docsLinker, docsNeighbours, docsSearchItems } from "@hmziqrs/brand-core/docs-reference";
 	import type { DocsPageData } from "@hmziqrs/brand-core/docs-reference";
 	import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
@@ -48,7 +48,8 @@
 	let open = $state(false);
 	let root = $state<HTMLElement>();
 
-	const view = $derived(docsForLocale(site, site.locale || brandLocale()));
+	const searchLocale = $derived(site.locale || brandLocale());
+	const view = $derived(docsForLocale(site, searchLocale));
 	const pageId = (page: DocsPageData) => page.slug || page.key || page.translationKey;
 	const link = $derived(docsLinker(view, here, prefix));
 	const pages = $derived(
@@ -57,6 +58,7 @@
 			return page ? [page] : [];
 		}),
 	);
+	const searchItems = $derived(docsSearchItems(pages, searchLocale, (page) => link.go(pageId(page))));
 	const menu = $derived(view.menu.map((group) => ({ ...group, pages: group.pages.map((item) => ({ ...item, key: item.key ?? item.slug })) })));
 	const navLabel = $derived(labels?.nav?.label ?? brandkit_kit_docs_nav());
 	const navNoMatch = (value: string) => (labels?.nav?.noMatch ? labels.nav.noMatch(value) : brandkit_kit_docs_no_match({ query: value }));
@@ -77,6 +79,8 @@
 	const railed = $derived(pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2)));
 	const currentPage = $derived(railed.find((page) => pageId(page) === key));
 	const currentToc = $derived(currentPage ? docsHeadings(currentPage, prefix).filter((h) => h.level === 2) : []);
+
+	$effect(() => docsFollowHash((next, anchor) => void show(next, anchor)));
 
 	async function show(next: string, anchor?: string) {
 		if (!pages.some((page) => pageId(page) === next)) return;
@@ -106,7 +110,7 @@
 				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} mobileEnd={currentToc.length > 0 ? mobileToc : undefined} end={railed.length > 0 ? endRails : undefined}>
 			{#snippet start()}
 				<nav aria-label={pagesLabel} class="flex flex-col gap-6">
-					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
+					<DocsSearch items={searchItems} locale={searchLocale} bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
 					<Rail groups={navGroups} driver="route" filter={query} current={key} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
 				</nav>
 			{/snippet}

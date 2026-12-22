@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { defineSite, familyMaterial, isCurrent, mergeSite } from "../src/site";
 import { hmziq, hmziqMaterial, hmziqSites } from "../src/presets/hmziq";
+import { texturesFor } from "../src/vite";
 import { CREDIT_LABEL, KIT_URL } from "../src/credit";
 
 const blog = defineSite({ preset: hmziq, id: "blog", url: "https://blog.hmziq.rs/" });
@@ -19,7 +20,13 @@ describe("defineSite neutral defaults", () => {
     expect(acme.icons).toBe(false);
     expect(acme.signature).toBe(false);
     expect(acme.copyright.holder).toBe("acme");
-    expect(acme.footer).toEqual({ variant: "columns", columns: [] });
+    expect(acme.footer).toEqual({
+      variant: "columns",
+      columns: [],
+      backdrop: "none",
+      command: undefined,
+      status: undefined,
+    });
     expect(acme.theme).toEqual({ default: "dark", storageKey: "theme" });
     expect(acme.lang).toBe("en");
     expect(acme.locale).toBe("en_US");
@@ -121,7 +128,11 @@ describe("the hmziq preset", () => {
       "by hmziq",
       "by hmziq",
     ]);
-    expect(["gpui-starter", "gpui-query"].map(maker)).toEqual(["by freeoxide", "by freeoxide"]);
+    expect(["gpui-starter", "gpui-query", "gpui-form"].map(maker)).toEqual([
+      "by freeoxide",
+      "by freeoxide",
+      "by freeoxide",
+    ]);
     expect(maker("oxlabs")).toBe("studio");
     expect(maker("hmziq")).toBeUndefined();
   });
@@ -129,7 +140,46 @@ describe("the hmziq preset", () => {
   it("maps marks to their initiative's metal", () => {
     expect(hmziqMaterial("Fx")).toBe("copper-sweep");
     expect(hmziqMaterial("Sn")).toBe("brushed-alloy");
-    expect(hmziqMaterial("Bl")).toBeNull();
+    expect(hmziqMaterial("Gf")).toBe("copper-sweep");
+    expect(hmziqMaterial("Zz")).toBeNull();
+  });
+
+  it("gives every family site a material the textures package has", () => {
+    for (const entry of hmziqSites) expect(texturesFor([entry.material ?? ""]).files, entry.id).not.toEqual([]);
+  });
+
+  it("shares one material per initiative and exposes the site's own", () => {
+    const materials = (ids: string[]) =>
+      new Set(hmziqSites.filter((entry) => ids.includes(entry.id)).map((entry) => entry.material));
+    expect([...materials(["freeoxide", "gpui-starter", "gpui-query", "gpui-form"])]).toEqual(["copper-sweep"]);
+    expect(materials(["hmziq", "blog", "labs", "claude-multi"]).size).toBe(1);
+    expect(defineSite({ preset: hmziq, id: "gpui-form", url: "https://x.dev" }).material).toBe("copper-sweep");
+    expect(defineSite({ preset: hmziq, id: "gpui-form", url: "https://x.dev", material: "terrazzo" }).material).toBe(
+      "terrazzo",
+    );
+    expect(acme.material).toBeNull();
+  });
+
+  it("sets the family footer, and a site can override it", () => {
+    expect([blog.signature, blog.credit, blog.footer.backdrop]).toEqual([false, false, "heat"]);
+    const own = defineSite({
+      preset: hmziq,
+      id: "blog",
+      url: "https://x.dev",
+      signature: "Own words",
+      credit: true,
+      footer: { backdrop: "none", variant: "calm" },
+    });
+    expect([own.signature, own.footer.backdrop, own.footer.variant]).toEqual(["Own words", "none", "calm"]);
+    expect(own.credit).not.toBe(false);
+  });
+
+  it("links the footer status under the base path", () => {
+    const footer = (status: string | { label: string; href?: string }) =>
+      defineSite({ id: "a", url: "https://a.test", basePath: "/kit", footer: { status, command: "bun add a" } }).footer;
+    expect(footer({ label: "v1", href: "/changelog" }).status).toEqual({ label: "v1", href: "/kit/changelog" });
+    expect(footer("v1").status).toEqual({ label: "v1" });
+    expect(footer("v1").command).toBe("bun add a");
   });
 
   it("leaves itself out of others", () => {

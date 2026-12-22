@@ -16,6 +16,7 @@ import type {
   DocsBlock,
   DocsMenuGroup,
   DocsPageData,
+  DocsSearchItem,
   DocsSiteData,
   DocsTrailCrumb,
   DocsVersion,
@@ -30,7 +31,7 @@ import type { SocialPlatform } from "../social.ts";
 import type { Tone } from "../tones.ts";
 import type { SiteHeadProps } from "./site.ts";
 import type { Author, DateInput, HeadingLevel, Link, Picture, PostItem, TocItem, TopicShelf } from "../vocabulary.ts";
-import type { ProjectCardLabels, ProviderCardLabels } from "./components.ts";
+import type { NavBarProps, ProjectCardLabels, ProviderCardLabels, SiteFooterProps } from "./components.ts";
 import type { NewsletterBandProps } from "./sections.ts";
 
 export type BylineLabels = {
@@ -182,18 +183,10 @@ export type DocsNavLabels = {
   noMatch: (query: string) => string;
 };
 
-export type DocsSearchItem = {
-  title: string;
-  href: string;
-  slug: string;
-  locale: string;
-  group: string | null;
-  lede?: string;
-  badge?: string;
-};
+export type { DocsSearchItem };
 
 export type DocsSearchProps = {
-  items?: readonly DocsSearchItem[];
+  items: readonly DocsSearchItem[];
   label?: string;
   placeholder?: string;
   hotkey?: boolean;
@@ -416,7 +409,7 @@ export type PostListLabels = {
 
 export type PostListProps = {
   posts: readonly PostItem[];
-  variant?: "cards" | "list" | "archive" | "pictures";
+  variant?: "cards" | "pictures";
   empty?: string;
   lead?: boolean;
   leadAs?: HeadingLevel;
@@ -634,6 +627,8 @@ export type DocsLayoutProps = {
   chrome?: boolean;
   path?: string;
   meta?: Partial<SiteHeadProps>;
+  nav?: Partial<NavBarProps> | false;
+  footer?: Partial<SiteFooterProps> | false;
   labels?: Partial<DocsLayoutLabels>;
 };
 

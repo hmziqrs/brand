@@ -18,7 +18,7 @@ export interface Props extends Omit<HTMLAttributes<"header">, "class"> {
   github?: string;
   versions?: DocsVersion[];
   locale?: string;
-  searchItems?: DocsSearchItem[];
+  searchItems: readonly DocsSearchItem[];
   searchIndexUrl?: string;
   labels?: {
     version?: string;
@@ -45,8 +45,9 @@ const current = versions.find((version) => version.current) ?? (versions.length 
 const multiple = versions.length > 1;
 const versionLabel = labels?.version ?? brandkit_kit_docs_version();
 const githubLabel = labels?.github ? labels.github(product) : brandkit_kit_docs_github({ product });
-const hasProduct = Astro.slots.has("product");
-const hasSearch = Astro.slots.has("search");
+const slotHtml = async (name: string) => (Astro.slots.has(name) ? (await Astro.slots.render(name)).trim() : "");
+const productHtml = await slotHtml("product");
+const searchHtml = await slotHtml("search");
 ---
 
 <header {...rest} data-slot="docs-header" data-pagefind-ignore class={cn("sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm", className)}>
@@ -59,9 +60,9 @@ const hasSearch = Astro.slots.has("search");
       <Wordmark name={product} />
     </a>
     {
-      hasProduct && (
+      productHtml && (
         <span class="hidden min-w-0 truncate text-sm text-muted-foreground lg:inline">
-          <slot name="product" />
+          <Fragment set:html={productHtml} />
         </span>
       )
     }
@@ -104,8 +105,8 @@ const hasSearch = Astro.slots.has("search");
     }
     <div class="ms-auto w-9 min-w-0 shrink-0 sm:w-56 lg:w-72">
       {
-        hasSearch ? (
-          <slot name="search" />
+        searchHtml ? (
+          <Fragment set:html={searchHtml} />
         ) : (
           <DocsSearch items={searchItems} locale={locale} indexUrl={searchIndexUrl} labels={labels?.search} />
         )

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { Snippet } from "svelte";
+	import type { ComponentProps, Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { mount, unmount } from "svelte";
 	import Pencil from "@lucide/svelte/icons/pencil";
 	import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
-	import { docsForLocale, docsHref, docsNeighboursV2, docsTrail } from "@hmziqrs/brand-core/docs-reference";
-	import type { DocsLayoutProps, DocsSearchItem } from "@hmziqrs/brand-core/props";
+	import { docsForLocale, docsHref, docsNeighboursV2, docsSearchItems, docsTrail } from "@hmziqrs/brand-core/docs-reference";
+	import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
 	import type { TocItem } from "@hmziqrs/brand-core/vocabulary";
 	import { brandkit_kit_docs_copy_heading_link } from "$paraglide/messages/brandkit_kit_docs_copy_heading_link.js";
 	import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
@@ -16,8 +16,10 @@
 	import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 	import { brandLocale } from "$brand/i18n.js";
 	import { cn } from "$brand/brand-utils.js";
+	import { brandSite } from "$brand/site.js";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import LocalizedHead from "$brand/components/localized-head.svelte";
+	import NavBar from "$brand/components/nav-bar.svelte";
 	import SiteFooter from "$brand/components/site-footer.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -25,10 +27,13 @@
 	import ReadingShell from "./reading-shell.svelte";
 	import DocsHeader from "./docs-header.svelte";
 	import DocsPager from "./docs-pager.svelte";
+	import DocsSearch from "./docs-search.svelte";
 	import DocsSidebar from "./docs-sidebar.svelte";
 	import DocsTitle from "./docs-title.svelte";
 	import SiteLayout from "../site/site-layout.svelte";
 	import Prose from "../site/prose.svelte";
+
+	const config = brandSite();
 
 	let {
 		site,
@@ -44,11 +49,13 @@
 		chrome = true,
 		path,
 		meta,
+		nav = {},
 		labels,
 		header,
 		related,
 		afterBody,
-		footer,
+		footer = {},
+		legal,
 		after,
 		head,
 		search,
@@ -57,14 +64,16 @@
 		children,
 		class: className,
 		...rest
-	}: Omit<DocsLayoutProps, "trail" | "prev" | "next"> & {
+	}: Omit<DocsLayoutProps, "trail" | "prev" | "next" | "nav" | "footer"> & {
+		nav?: Partial<ComponentProps<typeof NavBar>> | false;
 		trail?: DocsLayoutProps["trail"];
 		prev?: DocsLayoutProps["prev"];
 		next?: DocsLayoutProps["next"];
 		header?: Snippet;
 		related?: Snippet;
 		afterBody?: Snippet;
-		footer?: Snippet;
+		footer?: Snippet | DocsLayoutProps["footer"];
+		legal?: Snippet;
 		after?: Snippet;
 		head?: Snippet;
 		search?: Snippet;
@@ -87,20 +96,9 @@
 	});
 	const tocResolved = $derived([...(toc ?? [])] as TocItem[]);
 	const groupText = $derived(page.group ?? (page.groupPath?.length ? page.groupPath.join(" / ") : ""));
-	const searchItems: DocsSearchItem[] = $derived(
-		localized.order
-			.map((slug) => localized.pages[slug])
-			.filter(Boolean)
-			.filter((entry) => !entry.draft)
-			.map((entry) => ({
-				title: entry.title,
-				href: hrefForSlug(entry.slug),
-				slug: entry.slug,
-				locale: resolvedLocale,
-				group: entry.group ?? (entry.groupPath?.length ? entry.groupPath.join(" / ") : null),
-				lede: entry.lede,
-			})),
-	);
+	const ordered = $derived(localized.order.map((slug) => localized.pages[slug]).filter(Boolean));
+	const searchItems = $derived(docsSearchItems(ordered, resolvedLocale, (entry) => hrefForSlug(entry.slug)));
+	const siteNav = $derived(nav !== false && (nav.links ?? config.nav).length > 0 ? nav : undefined);
 	const menuLabel = $derived(labels?.sidebar?.label ?? brandkit_kit_docs_menu());
 	const metaDescription = $derived(page.desc ?? page.lede);
 	const visibleLede = $derived(page.desc && page.lede && page.desc !== page.lede ? page.lede : undefined);
@@ -160,10 +158,21 @@
 	});
 </script>
 
+{#snippet navSearch()}
+	{#if search}
+		{@render search()}
+	{:else}
+		<DocsSearch items={searchItems} locale={resolvedLocale} indexUrl={searchIndexUrl} labels={labels?.search} />
+	{/if}
+	{@render navEnd?.()}
+{/snippet}
+
 {#snippet docsHeader()}
 	{#if header}
 		{@render header()}
-	{:else}
+	{:else if siteNav}
+		<NavBar currentPath={pathResolved} data-pagefind-ignore {...siteNav} start={product} end={navSearch} />
+	{:else if nav !== false}
 		<DocsHeader
 			product={site.product}
 			homeHref={home}
@@ -183,10 +192,10 @@
 {#snippet docsFooter()}
 	{#if chrome}
 		<div data-slot="docs-footer" data-pagefind-ignore>
-			{#if footer}
+			{#if typeof footer === "function"}
 				{@render footer()}
-			{:else}
-				<SiteFooter />
+			{:else if footer}
+				<SiteFooter {...footer} {...legal ? { legal } : {}} />
 			{/if}
 		</div>
 	{/if}
@@ -291,6 +300,7 @@
 
 <style>
 	@media print {
+		:global(body:has([data-slot="docs-layout"]) [data-slot="nav-bar"]),
 		:global([data-slot="docs-header"]),
 		:global([data-slot="docs-footer"]) {
 			display: none !important;

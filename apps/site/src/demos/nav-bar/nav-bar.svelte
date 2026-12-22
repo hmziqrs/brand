@@ -16,6 +16,7 @@
 </script>
 
 <NavBar
+	sticky={false}
 	wordmark="Field Notes"
 	{links}
 	variant="centered"

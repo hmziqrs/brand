@@ -10,7 +10,9 @@ import type {
   ContactConfig,
   DateInput,
   FamilyEntry,
+  FooterBackdrop,
   FooterColumn,
+  FooterStatus,
   HeadImage,
   NavCta,
   NavItem,
@@ -28,6 +30,22 @@ export type FamilyInput = readonly FamilyEntry[] | { title?: string; sites: read
 export type SitePreset = Partial<Omit<SiteInput, "id" | "url" | "preset">>;
 
 export type FooterVariant = "calm" | "columns" | "simple" | "minimal";
+
+export interface SiteFooterInput {
+  variant?: FooterVariant;
+  columns?: readonly FooterColumn[];
+  backdrop?: FooterBackdrop;
+  command?: string;
+  status?: FooterStatus;
+}
+
+export interface SiteFooterConfig {
+  variant: FooterVariant;
+  columns: readonly FooterColumn[];
+  backdrop: FooterBackdrop;
+  command?: string;
+  status?: Exclude<FooterStatus, string>;
+}
 
 export interface SiteSoftware {
   applicationCategory?: string;
@@ -54,7 +72,7 @@ export interface SiteInput {
   nav?: readonly NavItem[];
   cta?: NavCta;
   github?: string;
-  footer?: { variant?: FooterVariant; columns?: readonly FooterColumn[] };
+  footer?: SiteFooterInput;
   socials?: readonly Social[];
   newsletter?: Newsletter;
   author?: Author;
@@ -70,6 +88,7 @@ export interface SiteInput {
   tags?: { label?: (tag: string) => string; href?: (tag: string) => string };
   copyright?: { holder?: string; href?: string };
   signature?: string | false;
+  material?: string | null;
   dates?: { month?: MonthStyle };
   feeds?: { rss?: string; atom?: string; json?: string; title?: string };
   og?: { image?: HeadImage; xImage?: HeadImage };
@@ -106,11 +125,12 @@ export interface Site {
   nav: readonly NavItem[];
   cta?: NavCta;
   github?: string;
-  footer: { variant: FooterVariant; columns: readonly FooterColumn[] };
+  footer: SiteFooterConfig;
   socials: readonly Social[];
   newsletter?: Newsletter;
   author?: Author;
   signature: string | false;
+  material: string | null;
   feeds: NonNullable<SiteInput["feeds"]>;
   og: NonNullable<SiteInput["og"]>;
   icons: boolean | { dir: string };
@@ -227,6 +247,22 @@ function contactConfig(contact: ContactConfig | undefined, link: (path: string) 
   return { ...contact, action: link(contact.action) };
 }
 
+function footerStatus(status: FooterStatus | undefined, link: (path: string) => string): SiteFooterConfig["status"] {
+  if (!status) return undefined;
+  if (typeof status === "string") return { label: status };
+  return status.href ? { ...status, href: link(status.href) } : status;
+}
+
+function footerConfig(footer: SiteFooterInput | undefined, link: (path: string) => string): SiteFooterConfig {
+  return {
+    variant: pick(footer?.variant, "columns"),
+    columns: pick(footer?.columns, []),
+    backdrop: pick(footer?.backdrop, "none"),
+    command: footer?.command,
+    status: footerStatus(footer?.status, link),
+  };
+}
+
 function tweaksConfig(tweaks: TweaksConfig | undefined): TweaksConfig {
   return { ...pick(tweaks, { fields: [] }), fields: pick(tweaks?.fields, []) };
 }
@@ -304,11 +340,12 @@ export function defineSite(siteInput: SiteInput): Site {
     nav: pick(input.nav, []),
     cta: input.cta,
     github: input.github,
-    footer: { variant: pick(input.footer?.variant, "columns"), columns: pick(input.footer?.columns, []) },
+    footer: footerConfig(input.footer, link),
     socials,
     newsletter: input.newsletter,
     author: input.author,
     signature: pick(input.signature, false),
+    material: input.material === undefined ? (entry?.material ?? null) : input.material,
     feeds: pick(input.feeds, {}),
     og: pick(input.og, {}),
     icons: pick(input.icons, Boolean(entry)),

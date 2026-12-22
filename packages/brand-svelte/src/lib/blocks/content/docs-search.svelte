@@ -86,7 +86,7 @@
 	}
 
 	function fallbackResults(query: string): SearchResult[] {
-		return (items ?? [])
+		return items
 			.filter((item) => item.locale === resolvedLocale)
 			.filter((item) => matchesSearch(item.title + " " + (item.lede ?? ""), query, resolvedLocale))
 			.map((item: DocsSearchItem) => ({
@@ -109,7 +109,8 @@
 
 	async function runSearch(query: string) {
 		if (query.trim().length < 2) {
-			results = [];
+			results = fallbackResults("");
+			activeIndex = 0;
 			loading = false;
 			return;
 		}
@@ -157,6 +158,7 @@
 	});
 
 	function openSearch() {
+		if (value.trim().length < 2) results = fallbackResults("");
 		open = true;
 		dispatch(value, results.length);
 	}

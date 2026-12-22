@@ -6,6 +6,46 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `defineSite` takes `footer.backdrop`, `footer.command` and `footer.status`. `SiteFooter` reads them when the props are not passed, so `<SiteFooter />` draws the full footer. Pass `command={false}` or `status={false}` to drop one on a page.
+- `defineSite` takes `material`, which defaults to the family entry's material. `ShaderMaterial`, `Banner`, `ReleaseDesk` and the `SiteFooter` material backdrop use it when no `preset` is passed.
+- `DocsLayout` takes `nav` and `footer` props, the same as `SiteLayout`.
+- `localizedChrome` and `sitemapIndex` in `@hmziqrs/brand-core/i18n/routing`. The first localizes the nav, call to action and footer links of a site config. The second writes a sitemap index.
+- `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
+- The hmziq family lists gpui-form.
+- `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
+
+### Changed
+
+- **Breaking:** `NavBar` is sticky by default, and `data-sticky` is `"true"` or `"false"` instead of present or absent.
+  - Migrate: remove `sticky` where you pass it, pass `sticky={false}` to a bar that must scroll away, and change CSS that selects `[data-sticky]` to `[data-sticky="true"]`.
+- **Breaking:** The hmziq preset sets `signature: false`, `credit: false` and `footer.backdrop: "heat"`. A footer with a backdrop uses the columns layout and shows social links only when you pass `socials`.
+  - Migrate: remove these settings from your site config and `SiteFooter` props. To keep another footer, set `footer.backdrop: "none"`.
+- **Breaking:** On a site with nav links, `DocsLayout` shows `NavBar` with the docs search instead of `DocsHeader`.
+  - Migrate: remove a `header` slot that repeats the site's nav bar. To keep the old header, pass `DocsHeader` in the `header` slot.
+- **Breaking:** `PostHeader` defaults to `width="wide"`, `align="start"` and `coverMode="band"`, and `PostArticle` to `contents="float"`.
+  - Migrate: remove these props where you pass the same values. To keep the old layout, pass `contents="inline"` and `header={{ align: "rail", coverMode: "frame" }}`.
+- **Breaking:** `DocsSearch` requires `items`, and `DocsHeader` requires `searchItems`.
+  - Migrate: pass `docsSearchItems(pages, locale, hrefFor)`.
+- Each initiative in the hmziq family has one material. The freeoxide sites use copper-sweep, and hmziq, Blog, Labs and claude-multi share liquid-chrome. The hmziq icons are redrawn, and `favicon-light.svg` is gone from that pack.
+- The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
+- `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
+
+### Removed
+
+- **Breaking:** `Section` no longer accepts `band="gray"`.
+  - Migrate: remove the prop, or use `band="brand"` or `band="orange"`.
+- **Breaking:** `PostList` no longer accepts `variant="list"` or `variant="archive"`.
+  - Migrate: remove the prop for cards, or use `variant="pictures"`.
+
+### Fixed
+
+- The Svelte `DocsSearch` lists every page before you type, like the Astro one. It opened empty.
+- The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
+- The search in `DocsReference` finds the reference's own pages.
+- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. SvelteKit builds and both dev servers print a warning. Before, the marks rendered flat with no message.
+
 ## [0.3.6] - 2026-12-22
 
 _Folder trees fold, and docs pages set their own head tags._

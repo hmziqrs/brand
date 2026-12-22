@@ -12,7 +12,6 @@ const pages = [
 
 export default defineSite({
   preset: hmziq,
-  credit: false,
   id: "hmziq",
   url: "https://brand.hmziq.rs",
   name: "hmziq brand",

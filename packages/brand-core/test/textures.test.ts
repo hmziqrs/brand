@@ -1,7 +1,7 @@
 import { PassThrough } from "node:stream";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { describe, expect, it } from "bun:test";
-import { brandTextures, textureFiles, type BrandVitePlugin } from "../src/vite";
+import { brandTextures, missingTextures, textureFiles, type BrandVitePlugin } from "../src/vite";
 
 type Middleware = (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => void;
 
@@ -59,6 +59,12 @@ function emitted(plugin: BrandVitePlugin): string[] {
 describe("brandTextures", () => {
   it("has textures to serve", () => {
     expect(texture).toMatch(/\.webp$/);
+  });
+
+  it("names the textures a page uses that are not installed", () => {
+    const html = '<i style="background:url(/_brand/textures/copper-sweep-480.webp)"></i>';
+    expect(missingTextures(html)).toEqual([]);
+    expect(missingTextures(html, undefined, [])).toEqual(["copper-sweep-480.webp"]);
   });
 
   it("serves a texture under a custom path in dev", async () => {

@@ -18,6 +18,10 @@ export type FooterLink = Link & { tag?: string };
 
 export type FooterColumn = { title: string; links: readonly FooterLink[] };
 
+export type FooterBackdrop = "none" | "dot" | "glyph" | "hatch" | "heat" | "material" | "voxel";
+
+export type FooterStatus = string | { label: string; href?: string };
+
 export type NavChild = Link & { description?: string; icon?: unknown };
 
 export type NavItem = {

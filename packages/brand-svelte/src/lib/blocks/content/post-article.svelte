@@ -26,7 +26,7 @@
 		post,
 		url,
 		toc: items = [],
-		contents = "inline",
+		contents = "float",
 		contentsSide = "left",
 		author: authorProp,
 		tagHref,
@@ -92,9 +92,9 @@
 			</div>
 		{/snippet}
 		<PostHeader
-			width={header.width ?? "wide"}
-			align={header.align ?? "rail"}
-			coverMode={header.coverMode ?? "frame"}
+			width={header.width}
+			align={header.align}
+			coverMode={header.coverMode}
 			title={post.title}
 			lede={post.summary}
 			date={post.date}

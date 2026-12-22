@@ -27,9 +27,9 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		tags = [],
 		cover,
 		art,
-		width = "narrow",
-		align = "rail",
-		coverMode = "frame",
+		width = "wide",
+		align = "start",
+		coverMode = "band",
 		back,
 		class: className, ...rest
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PostHeaderProps & { class?: string } = $props();
@@ -190,13 +190,13 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		transition-delay: 120ms;
 	}
 
-	:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
+	:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"])) {
 		transition:
 			background-color 200ms ease-out,
 			backdrop-filter 200ms ease-out,
 			-webkit-backdrop-filter 200ms ease-out;
 	}
-	:global(html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
+	:global(html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"])) {
 		background-color: transparent;
 		-webkit-backdrop-filter: none;
 		backdrop-filter: none;
@@ -207,7 +207,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		[data-post-cover-media],
 		[data-post-cover-strip],
 		[data-post-cover-title],
-		:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]) {
+		:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]) {
 			transition: none;
 		}
 	}

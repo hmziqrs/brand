@@ -1,0 +1,62 @@
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
+import { startRenderer, type Renderer, type RenderOptions } from "./render.ts";
+
+let renderer: Renderer | null = null;
+
+beforeAll(async () => {
+  renderer = await startRenderer();
+});
+afterAll(async () => {
+  await renderer?.close();
+});
+
+function draw(path: string, options: RenderOptions): Promise<string> {
+  if (!renderer) throw new Error("the render server did not start");
+  return renderer.render(path, options);
+}
+
+const page = {
+  slug: "intro",
+  translationKey: "intro",
+  locale: "en",
+  title: "Intro page",
+  lede: "Start here.",
+  groupPath: [],
+};
+const docs = {
+  site: {
+    product: "acme",
+    base: "/",
+    github: "https://github.com/acme/acme",
+    locale: "en",
+    locales: ["en"],
+    start: "intro",
+    order: ["intro"],
+    menu: [{ group: null, pages: [{ slug: "intro", title: "Intro page" }] }],
+    pages: { intro: page },
+  },
+  page,
+};
+
+describe("site defaults", () => {
+  it("renders data-sticky in both states, sticky by default", async () => {
+    expect(await draw("components/nav-bar.astro", {})).toContain('data-sticky="true"');
+    expect(await draw("components/nav-bar.astro", { props: { sticky: false } })).toContain('data-sticky="false"');
+  }, 15_000);
+
+  it("gives docs the site's nav bar with a filled search when there are nav links", async () => {
+    const props = { ...docs, nav: { links: [{ label: "Blog", href: "/blog" }] } };
+    const html = await draw("blocks/content/docs-layout.astro", { props });
+    expect(html).toContain('data-slot="nav-bar"');
+    expect(html).not.toContain('data-slot="docs-header"');
+    expect(html).toMatch(/data-items="[^"]*Intro page/);
+    expect(html).toContain('data-slot="site-footer"');
+  });
+
+  it("keeps the docs header, also with a filled search, when the site has no nav", async () => {
+    const html = await draw("blocks/content/docs-layout.astro", { props: docs });
+    expect(html).toContain('data-slot="docs-header"');
+    expect(html).not.toContain('data-slot="nav-bar"');
+    expect(html).toMatch(/data-items="[^"]*Intro page/);
+  });
+});

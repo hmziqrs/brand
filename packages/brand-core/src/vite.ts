@@ -84,6 +84,22 @@ export function texturesFor(list: readonly string[]): { files: string[]; unknown
   return { files: [...files].toSorted(), unknown };
 }
 
+export const TEXTURES_MISSING =
+  "@hmziqrs/brand-textures is not installed, so every material renders as a flat tile. Run: bun add @hmziqrs/brand-textures";
+
+function textureNamesIn(text: string, folder: string): string[] {
+  const names = text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g"));
+  return [...names].flatMap((match) => match[1] ?? []);
+}
+
+export function missingTextures(
+  markup: string,
+  path: string = TEXTURES_PATH,
+  installed: readonly string[] = textureFiles(),
+): string[] {
+  return [...new Set(textureNamesIn(markup, texturesFolder(path)))].filter((name) => !installed.includes(name));
+}
+
 export function texturesInText(
   text: string,
   kind: "markup" | "script",
@@ -94,8 +110,7 @@ export function texturesInText(
   if (!text.includes(folder.slice(0, -1))) return found;
   const files = textureFiles();
   if (kind === "markup") {
-    for (const match of text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g")))
-      if (match[1] && files.includes(match[1])) found.add(match[1]);
+    for (const name of textureNamesIn(text, folder)) if (files.includes(name)) found.add(name);
     return found;
   }
   for (const name of files) if (text.includes(name)) found.add(name);
@@ -352,6 +367,12 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
   const emit = options.emit ?? "all";
   const texturesPath = texturesFolder(options.path);
   const lazy = slash(join(core, "shader-posters-lazy.js"));
+  let warned = false;
+  const warnMissing = (warn: (message: string) => void) => {
+    if (warned || texturesDir) return;
+    warned = true;
+    warn(`brandTextures: ${TEXTURES_MISSING}`);
+  };
   return {
     name: "hmziq:brand:textures",
     enforce: "pre",
@@ -384,6 +405,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
           name = "";
         }
         if (!isTextureFile(name)) {
+          warnMissing((message) => server.config.logger.warn(message));
           res.statusCode = 404;
           res.end("Not found");
           return;
@@ -406,6 +428,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
       if (emit === false) return;
       const env = this.environment;
       if (env && env.name !== "client" && env.config?.consumer !== "client") return;
+      warnMissing((message) => this.warn(message));
       let files = textureFiles();
       if (emit !== "all") {
         const picked = texturesFor(emit);

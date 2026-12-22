@@ -29,9 +29,9 @@ const {
   tags = [],
   cover,
   art,
-  width = "narrow",
-  align = "rail",
-  coverMode = "frame",
+  width = "wide",
+  align = "start",
+  coverMode = "band",
   back,
   class: className,
   ...rest
@@ -166,13 +166,13 @@ const band = coverMode === "band" && picture;
     transition-delay: 120ms;
   }
 
-  html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
+  html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"]) {
     transition:
       background-color 200ms ease-out,
       backdrop-filter 200ms ease-out,
       -webkit-backdrop-filter 200ms ease-out;
   }
-  html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
+  html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"]) {
     background-color: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -183,7 +183,7 @@ const band = coverMode === "band" && picture;
     [data-post-cover-media],
     [data-post-cover-strip],
     [data-post-cover-title],
-    html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky] {
+    html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"] {
       transition: none;
     }
   }

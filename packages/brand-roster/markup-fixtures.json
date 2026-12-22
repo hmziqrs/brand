@@ -3477,7 +3477,7 @@
     "Section": {
       "props": {
         "width": "wide",
-        "band": "gray",
+        "band": "brand",
         "title": "Plans for every team",
         "accent": "every team",
         "lede": "Pick the plan that fits how you work.",

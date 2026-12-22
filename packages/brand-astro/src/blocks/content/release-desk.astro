@@ -9,6 +9,7 @@ import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_c
 import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
 import { getLocale } from "$paraglide/runtime.js";
 import { cn } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import ProductHero from "#brand/blocks/sections/product-hero.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
@@ -22,7 +23,7 @@ import ReleaseFilters from "./release-filters.astro";
 
 type Props = Root<"div", ReleaseDeskProps>;
 
-const { releases, title, accent, lede, preset = "copper-sweep", windowTitle, numbers, filters = false, open = 4, spots, links, search, latest: latestLine = true, anchors = false, syncUrl = false, labels, class: className, ...rest } = Astro.props;
+const { releases, title, accent, lede, preset = site.material ?? "copper-sweep", windowTitle, numbers, filters = false, open = 4, spots, links, search, latest: latestLine = true, anchors = false, syncUrl = false, labels, class: className, ...rest } = Astro.props;
 
 const latest = releases[0];
 const folds = Math.max(0, releases.length - open);

@@ -34,7 +34,7 @@ const next = [
 ---
 
 <SiteLayout head={{ title, description, noindex, image: ogImage(path) }} path={path} rhythm="flush" mainClassName="pt-16">
-  <NavBar slot="header" rowClass="h-16" class="fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150">
+  <NavBar slot="header" sticky={false} rowClass="h-16" class="fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150">
     <Fragment slot="end">
       <LocaleSwitcher path={path} hrefFor={(code) => `?lang=${code}`} data-site-locale-switcher />
       {Astro.slots.has("nav-end") && <slot name="nav-end" />}

@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "3b11f52cf7d621cef54ad29c02eb54fa6197ef93e3eb59bdcb77ea0fbaced327",
+  "digest": "2c70f44a6d7958e2ba646c801251ed0a6656f4b942f30f56d2c55789f9853aa2",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -289,7 +289,7 @@
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "4b31cae3b1581fd458f2e22abd74802a7198e18762c7b19a6be789ff05b2c51f"
+      "sha256": "4041f09d3d503c1af48910f63ca18a48a4ca5efdfa72a3fa2e0565f9d2e79598"
     },
     {
       "path": "packages/brand-core/system.css",
@@ -317,11 +317,11 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "1028790c29729e09bd12d162384d970b3d2f1bfb9263814b69a25e9c7491baad"
+      "sha256": "e49aed90f150f3c2eb12a41f704b03f8e85a4ce9e475a3a7222b37ff9adcb87a"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "669ba0f3d4e4baca2f8593174dfa79a645ea72010a11a58759a6c82917a2ce18"
+      "sha256": "2f5f9e78d88613998fbe3e0175dc0175ab6a209bb2876fd7bc654266d573921f"
     }
   ],
   "files": [
@@ -406,6 +406,20 @@
       "path": "sites/gpui-query/x-1200x675.png",
       "sha256": "5819b691d1d57696543c90fd5728873b929e09c44a5c7748285e2ecc2562514d",
       "bytes": 43076,
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "path": "sites/gpui-form/og-1200x630.png",
+      "sha256": "229f6e0feb8e3f397612f338e4bdacceec2b57266a577d1e237798fb1871b0e9",
+      "bytes": 14129,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "sites/gpui-form/x-1200x675.png",
+      "sha256": "e8f96b55fe5d304fa2eb37face4b88f042009585fc1dfdbe0306801cdf62b219",
+      "bytes": 14461,
       "width": 1200,
       "height": 675
     },
@@ -522,6 +536,13 @@
       "height": 400
     },
     {
+      "path": "avatars/gpui-form-400x400.png",
+      "sha256": "9ba79d3821d4d8a11ae516d1e54a29dbc61ed2d5a5ee4fb671c5b6613181edd4",
+      "bytes": 4462,
+      "width": 400,
+      "height": 400
+    },
+    {
       "path": "avatars/claude-multi-400x400.png",
       "sha256": "29f8e16462a8922ae51cfdde3a1a25c472b3e5608e8bb6e542020d0db764f15a",
       "bytes": 4799,
@@ -551,8 +572,8 @@
     },
     {
       "path": "upload-list.md",
-      "sha256": "7cc4285b1cc8abbf891d6328930b1d9595be56ea1fc82ba4dda7561e783588e8",
-      "bytes": 2555
+      "sha256": "fcc5e37cc0aca76372be341b206b61f92e4b45b401698f47a6240ab008f5f659",
+      "bytes": 2640
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",

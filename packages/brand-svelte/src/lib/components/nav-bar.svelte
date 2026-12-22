@@ -53,7 +53,7 @@
 		announcement = null,
 		announcementKey = `${config.id}-announce-dismissed`,
 		variant = "bar",
-		sticky = false,
+		sticky = true,
 		start,
 		end,
 		menu,
@@ -215,7 +215,7 @@
 
 {#if variant === "floating"}
 	{@render banner()}
-	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
+	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
 		<Glass as="header" variant="clear" class="mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
 			{@render brand()}
 			{@render start?.()}
@@ -225,7 +225,7 @@
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
 		<Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="flex min-w-0 items-center gap-2">{@render start?.()}{@render nav(links.slice(0, half), "start")}</div>
 			{@render brand()}
@@ -237,7 +237,7 @@
 	</header>
 {:else}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
 		<Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			{@render start?.()}
@@ -248,10 +248,10 @@
 {/if}
 
 <style>
-	:global(:root:has([data-slot="nav-bar"][data-sticky])) {
+	:global(:root:has([data-slot="nav-bar"][data-sticky="true"])) {
 		--nav-h: 3.5rem;
 	}
-	:global(:root:has([data-slot="nav-bar"][data-sticky][data-variant="floating"])) {
+	:global(:root:has([data-slot="nav-bar"][data-sticky="true"][data-variant="floating"])) {
 		--nav-h: 4.5rem;
 	}
 	:global([data-slot="nav-bar"] [data-nav-aura]) {

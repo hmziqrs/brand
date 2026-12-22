@@ -16,6 +16,7 @@
 	import { brandkit_kit_shader_gpu_unavailable } from "$paraglide/messages/brandkit_kit_shader_gpu_unavailable.js";
 	import { brandkit_kit_shader_invalid_recipe } from "$paraglide/messages/brandkit_kit_shader_invalid_recipe.js";
 	import { cn } from "$brand/brand-utils.js";
+	import { brandSite } from "$brand/site.js";
 	import { shaderLooks, normalizeShaderRecipe } from "@hmziqrs/brand-core/shaders/catalog";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import { mountShaderMaterial } from "@hmziqrs/brand-core/shaders/mount";
@@ -34,7 +35,7 @@
 		exportPng?: (width: number) => Promise<Blob>;
 	} = $props();
 
-	const activePreset = $derived(preset ?? (wash ? "copper-sweep" : "oxide-bloom"));
+	const activePreset = $derived(preset ?? brandSite().material ?? (wash ? "copper-sweep" : "oxide-bloom"));
 	const activeRendering = $derived(rendering ?? (wash ? "image" : "live"));
 	const activeAnimated = $derived(animated ?? false);
 	const activeControls = $derived(controls ?? !wash);

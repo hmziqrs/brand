@@ -162,7 +162,7 @@ export type ProseProps = {
 
 export type SectionProps = {
   width?: Width;
-  band?: "brand" | "orange" | "gray";
+  band?: "brand" | "orange";
   title?: string;
   accent?: string;
   lede?: string;
