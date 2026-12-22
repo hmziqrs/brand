@@ -12,7 +12,7 @@ interface Props {
 const { parts } = Astro.props;
 ---
 
-<section id="parts" class="py-24 md:py-32" aria-labelledby="ha-parts-title">
+<section id="parts" class="py-16 md:py-24" aria-labelledby="ha-parts-title">
   <Container size="wide">
     <h2 id="ha-parts-title" class="text-section font-medium text-balance">
       {parts} components live, and still growing.
@@ -21,7 +21,7 @@ const { parts } = Astro.props;
       Browse the parts
       <ArrowRight data-icon="inline-end" />
     </Button>
-    <div class="mt-16">
+    <div class="mt-12">
       <PiecesWall />
     </div>
   </Container>

@@ -38,7 +38,7 @@ const walks: PricingTier = {
 };
 
 const terminal: TerminalLineData[] = [
-  ["cmd", "bun run new-project astro ../my-site --local"],
+  ["cmd", "bun run new-project astro ../site --local"],
   ["step", "Theme", "yours"],
   ["ok", "Ready. Now change everything."],
 ];
@@ -52,7 +52,7 @@ export default defineConfig({
 ---
 
 <div class="grid gap-4 lg:grid-cols-12">
-  <div class="min-w-0 lg:col-span-12"><ProductWindow panel preset="etched-silk" title="astro.config.ts" class="h-full"><CodeLines code={code} lang="typescript" /></ProductWindow></div>
+  <div class="min-w-0 lg:col-span-12"><ProductWindow panel preset="copper-sweep" title="astro.config.ts" class="h-full"><CodeLines code={code} lang="typescript" /></ProductWindow></div>
 
   <OutlineCard class="min-w-0 lg:col-span-12"><DitherName name="hmziq" hover class="mx-auto max-w-xl" /></OutlineCard>
 
@@ -70,9 +70,9 @@ export default defineConfig({
     </OutlineCard>
   </div>
   <div class="flex min-w-0 flex-col gap-4 lg:col-span-4">
-    <TerminalWindow title="my-site"><TerminalBody>{terminal.map((line) => <TerminalLine line={line} />)}</TerminalBody></TerminalWindow>
+    <TerminalWindow title="site" class="flex-1"><TerminalBody>{terminal.map((line) => <TerminalLine line={line} />)}</TerminalBody></TerminalWindow>
     <CopyRow value="bun run new-project" kind="command" size="card" copy="label" class="w-full" />
-    <StatTile value={String(pieceCount)} label="parts in the kit" accent class="flex-1" />
+    <StatTile value={String(pieceCount)} label="parts in the kit" accent class="sm:min-h-40" />
   </div>
 
   <SurfaceTile preset="copper-sweep" title="On a desktop" body="A real window with real numbers." tag="App" href="/docs/components/window/#app-mock" class="lg:col-span-6"><AppMock kind="desktop" title="Ledgerline" class="mx-auto max-w-[440px] rounded-card-inner bg-background" /></SurfaceTile>

@@ -15,7 +15,7 @@ const count = `${category.entries.length} ${category.entries.length === 1 ? "blo
 <div data-block-group={category.slug} class="scroll-mt-40">
   {
     heading ? (
-      <PageSection id={category.slug} title={category.title} lede={count} layout="stack">
+      <PageSection id={category.slug} title={category.title} lede={count}>
         <div class="flex flex-col gap-16">
           {category.entries.map((entry) => (
             <BlockCard entry={entry} />

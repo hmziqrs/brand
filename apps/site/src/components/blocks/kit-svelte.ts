@@ -19,7 +19,6 @@ import DetailSection from "@hmziqrs/brand-svelte/blocks/app/details/detail-secti
 import DocsLayout from "@hmziqrs/brand-svelte/blocks/content/docs-layout.svelte";
 import DocsReference from "@hmziqrs/brand-svelte/blocks/content/docs-reference.svelte";
 import DownloadPage from "@hmziqrs/brand-svelte/blocks/content/download-page.svelte";
-import FaqDocument from "@hmziqrs/brand-svelte/blocks/content/faq-document.svelte";
 import FaqPage from "@hmziqrs/brand-svelte/blocks/content/faq-page.svelte";
 import FaqSection from "@hmziqrs/brand-svelte/blocks/site/faq-section.svelte";
 import FlowSteps from "@hmziqrs/brand-svelte/components/flow-steps.svelte";
@@ -63,7 +62,6 @@ import ProjectRows from "@hmziqrs/brand-svelte/components/project-rows.svelte";
 import ProjectsSection from "@hmziqrs/brand-svelte/blocks/sections/projects-section.svelte";
 import ProviderButtons from "@hmziqrs/brand-svelte/blocks/app/auth/provider-buttons.svelte";
 import ProviderPage from "@hmziqrs/brand-svelte/blocks/content/provider-page.svelte";
-import ReleaseDesk from "@hmziqrs/brand-svelte/blocks/content/release-desk.svelte";
 import ReleaseFilters from "@hmziqrs/brand-svelte/blocks/content/release-filters.svelte";
 import ReleaseHead from "@hmziqrs/brand-svelte/blocks/content/release-head.svelte";
 import ReleaseLoop from "@hmziqrs/brand-svelte/components/release-loop.svelte";
@@ -111,7 +109,6 @@ export const svelteBlocks: Record<string, unknown> = {
   DocsLayout,
   DocsReference,
   DownloadPage,
-  FaqDocument,
   FaqPage,
   FaqSection,
   FlowSteps,
@@ -155,7 +152,6 @@ export const svelteBlocks: Record<string, unknown> = {
   ProjectsSection,
   ProviderButtons,
   ProviderPage,
-  ReleaseDesk,
   ReleaseFilters,
   ReleaseHead,
   ReleaseLoop,

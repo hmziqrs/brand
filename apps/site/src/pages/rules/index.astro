@@ -93,7 +93,7 @@ const sections = [
         <PageSection title={section.title}>
           <ul>
             {section.rows.map(([rule, why]) => (
-              <li class="grid gap-1 border-t border-foreground/10 py-6 lg:grid-cols-2 lg:items-baseline lg:gap-6">
+              <li class="flex max-w-[46rem] flex-col gap-1 border-t border-foreground/10 py-6">
                 <span class="text-lg font-medium text-balance">{rule}</span>
                 <span class="text-muted-foreground text-pretty">{why}</span>
               </li>

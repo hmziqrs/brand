@@ -14,7 +14,6 @@ import CvPage from "@hmziqrs/brand-astro/blocks/site/cv-page.astro";
 import DocsLayout from "@hmziqrs/brand-astro/blocks/content/docs-layout.astro";
 import DocsReference from "@hmziqrs/brand-astro/blocks/content/docs-reference.astro";
 import DownloadPage from "@hmziqrs/brand-astro/blocks/content/download-page.astro";
-import FaqDocument from "@hmziqrs/brand-astro/blocks/content/faq-document.astro";
 import FaqPage from "@hmziqrs/brand-astro/blocks/content/faq-page.astro";
 import FaqSection from "@hmziqrs/brand-astro/blocks/site/faq-section.astro";
 import FlowSteps from "@hmziqrs/brand-astro/components/flow-steps.astro";
@@ -55,7 +54,6 @@ import ProjectIndex from "@hmziqrs/brand-astro/blocks/content/project-index.astr
 import ProjectRows from "@hmziqrs/brand-astro/components/project-rows.astro";
 import ProjectsSection from "@hmziqrs/brand-astro/blocks/sections/projects-section.astro";
 import ProviderPage from "@hmziqrs/brand-astro/blocks/content/provider-page.astro";
-import ReleaseDesk from "@hmziqrs/brand-astro/blocks/content/release-desk.astro";
 import ReleaseFilters from "@hmziqrs/brand-astro/blocks/content/release-filters.astro";
 import ReleaseHead from "@hmziqrs/brand-astro/blocks/content/release-head.astro";
 import ReleaseLoop from "@hmziqrs/brand-astro/components/release-loop.astro";
@@ -88,7 +86,6 @@ export const astroBlocks: Record<string, unknown> = {
   DocsLayout,
   DocsReference,
   DownloadPage,
-  FaqDocument,
   FaqPage,
   FaqSection,
   FlowSteps,
@@ -129,7 +126,6 @@ export const astroBlocks: Record<string, unknown> = {
   ProjectRows,
   ProjectsSection,
   ProviderPage,
-  ReleaseDesk,
   ReleaseFilters,
   ReleaseHead,
   ReleaseLoop,

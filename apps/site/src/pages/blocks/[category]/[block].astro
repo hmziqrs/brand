@@ -30,7 +30,7 @@ const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u
     </div>
   </PageHero>
   <div class="flex flex-col gap-16 pb-24">
-    <PageSection title={blockCopy.preview} layout="stack">
+    <PageSection title={blockCopy.preview}>
       <div class="flex flex-col gap-6">
         <div data-block-width role="group" aria-label={blockCopy.previewWidth} class={chipGroup}>
           {
@@ -58,7 +58,7 @@ const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u
         </div>
       </div>
     </PageSection>
-    <PageSection title={blockCopy.use} layout="stack">
+    <PageSection title={blockCopy.use}>
       <div class="flex flex-col gap-6">
         {entry.installs.map((install) => (
           <CopyRow value={install.command} kind="command" size="card" width="fit" copy="label" />
@@ -69,7 +69,7 @@ const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u
     </PageSection>
     {
       entry.composes.length > 0 && (
-        <PageSection title={blockCopy.composes} layout="stack">
+        <PageSection title={blockCopy.composes}>
           <div class="flex flex-wrap gap-2">
             {entry.composes.map((name) => (
               <Tag>{name}</Tag>

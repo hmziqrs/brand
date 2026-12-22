@@ -60,11 +60,9 @@ const past = [
       <ul>
         {
           groups.map((group) => (
-            <li class="grid gap-4 border-t border-foreground/10 py-8 lg:grid-cols-12 lg:gap-6">
-              <div class="flex flex-col gap-2 lg:col-span-4">
-                <h2 class="text-lg font-medium">{group.name}</h2>
-              </div>
-              <ul class="flex flex-wrap content-start gap-2 lg:col-span-8">
+            <li class="flex flex-col gap-4 border-t border-foreground/10 py-8">
+              <h2 class="text-lg font-medium">{group.name}</h2>
+              <ul class="flex flex-wrap gap-2">
                 {group.tools.map((tool) => (
                   <li class="flex items-center gap-2 rounded-full px-4 py-2 text-sm ring-1 ring-foreground/10">
                     {tool.icon && <BrandIcon icon={tool.icon} class="size-4" />}
@@ -81,7 +79,7 @@ const past = [
       <ul>
         {
           past.map(([tool, why]) => (
-            <li class="grid gap-1 border-t border-foreground/10 py-6 lg:grid-cols-2 lg:items-baseline lg:gap-6">
+            <li class="flex flex-col gap-1 border-t border-foreground/10 py-6">
               <s class="text-lg font-medium text-balance decoration-2">{tool}</s>
               <span class="text-muted-foreground text-pretty">{why}</span>
             </li>
