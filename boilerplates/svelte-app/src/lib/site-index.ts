@@ -271,8 +271,37 @@ function localizedEntryPaths(entry: SiteEntry): string[] {
   );
 }
 
+function labelEntries(
+  entries: readonly BlogEntry[],
+  folder: string,
+  labelsOf: (entry: BlogEntry) => readonly string[],
+): SiteEntry[] {
+  const present = new Map<string, { locale: string }[]>();
+  for (const entry of entries) {
+    if (entry.metadata.draft) continue;
+    for (const label of labelsOf(entry)) present.set(label, [...(present.get(label) ?? []), { locale: entry.locale }]);
+  }
+  return [...present].map(([label, found]) => ({
+    slug: `${folder}/${label}`,
+    kind: "page",
+    title: label,
+    path: `/${folder}/${label}`,
+    locales: orderedLocales(found),
+    body: "",
+  }));
+}
+
+async function ogEntries(): Promise<SiteEntry[]> {
+  const blog = await allBlogEntries();
+  return [
+    ...(await siteEntries()),
+    ...labelEntries(blog, "tags", (entry) => entry.metadata.tags ?? []),
+    ...labelEntries(blog, "category", (entry) => (entry.metadata.category ? [entry.metadata.category] : [])),
+  ];
+}
+
 export async function ogPngForPath(pathname?: string | null): Promise<Buffer> {
-  const entries = await siteEntries();
+  const entries = await ogEntries();
   const clean = pathname ? `${pathname.replace(/\/+$/, "")}/` : null;
   const found = clean
     ? entries.find((entry) =>
@@ -306,7 +335,7 @@ export function ogSlugForPath(pathname: string): string | null {
 }
 
 export async function ogSlugs(): Promise<string[]> {
-  const entries = await siteEntries();
+  const entries = await ogEntries();
   const slugs = entries.flatMap((entry) =>
     localizedEntryPaths(entry).flatMap((path) => {
       const slug = ogSlugForPath(path);

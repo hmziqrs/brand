@@ -372,7 +372,7 @@ describe("pages message pack", () => {
       .filter((key) => key !== "$schema")
       .sort();
     expect(en.$schema).toBe(translated.$schema);
-    expect(enKeys).toHaveLength(120);
+    expect(enKeys).toHaveLength(122);
     expect(translatedKeys).toEqual(enKeys);
     for (const key of enKeys) {
       const enVariants = variantList(en[key]);

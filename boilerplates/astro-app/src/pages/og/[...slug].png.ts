@@ -1,15 +1,14 @@
 import type { APIRoute } from "astro";
 import { localizedEntryPath } from "@hmziqrs/brand-core/site-index";
 import { ogPng } from "../../lib/og";
-import { baseLocale, siteIndex } from "../../lib/site-index";
+import { baseLocale, ogEntries } from "../../lib/site-index";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const entries = await siteIndex();
+  const entries = await ogEntries();
   const paths: { params: { slug: string }; props: { path: string } }[] = [];
   for (const entry of entries) {
-    if (entry.path === "/") continue;
     for (const locale of entry.locales) {
       const path = localizedEntryPath(entry, locale, baseLocale);
       const slug = path.replace(/^\/+/, "").replace(/\/+$/, "");
@@ -22,7 +21,7 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async (context) => {
   const slug = context.props.path ?? "/" + (context.params.slug ?? "");
   const target = slug.endsWith("/") ? slug : slug + "/";
-  const entries = await siteIndex();
+  const entries = await ogEntries();
   const entry =
     entries.find((candidate) => candidate.path === target) ??
     entries.find((candidate) =>

@@ -8,6 +8,7 @@ import siteConfig from "../../site";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_tags } from "$paraglide/messages/brandkit_pages_nav_tags.js";
 
 type Props = Record<string, never>;
 
@@ -33,7 +34,7 @@ const presentLocales = locales.filter((candidate) =>
 if (!posts.length) return Astro.redirect(go("/404"));
 ---
 
-<Site locales={presentLocales} head={{ title: brandkit_pages_head_title({ page: label, siteName: siteConfig.name }), description: siteConfig.description }}>
+<Site locales={presentLocales} head={{ title: brandkit_pages_head_title({ page: `${label} · ${brandkit_pages_nav_tags()}`, siteName: siteConfig.name }), description: siteConfig.description }}>
   <section class="pt-16 pb-32 md:pt-24">
     <Container size="wide">
       <PageIntro title={label} />

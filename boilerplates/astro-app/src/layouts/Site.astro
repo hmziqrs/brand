@@ -5,6 +5,7 @@ import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import LocalizedHead from "#brand/components/localized-head.astro";
 import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
+import { OG_SIZE, ogPathFor } from "@hmziqrs/brand-core/og";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
@@ -27,11 +28,12 @@ const canonicalPathname = applyTrailingSlash(
   site.trailingSlash,
 );
 const canonical = new URL(canonicalPathname, site.url).href;
+const image = head.image ?? { src: ogPathFor(canonicalPathname), ...OG_SIZE, alt: head.title ?? site.name };
 const sitemapEnabled = site.sitemap !== false && head.sitemap !== false;
 ---
 
 <SiteLayout
-  head={{ ...head, canonical, sitemap: sitemapEnabled }}
+  head={{ ...head, image, canonical, sitemap: sitemapEnabled }}
   path={localizedPathname}
   rhythm="flush"
   nav={{ ...nav, announcement: { ...announcement, href: go(announcement.href) } }}

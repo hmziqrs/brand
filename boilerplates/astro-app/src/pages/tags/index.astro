@@ -7,6 +7,7 @@ import siteConfig from "../../site";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_tags } from "$paraglide/messages/brandkit_pages_nav_tags.js";
 
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
@@ -16,7 +17,7 @@ for (const post of posts) {
   for (const tag of post.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
 }
 const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], locale));
-const heading = locale === "ar" ? "الوسوم" : "Tags";
+const heading = brandkit_pages_nav_tags();
 ---
 
 <Site head={{ title: brandkit_pages_head_title({ page: heading, siteName: siteConfig.name }), description: siteConfig.description }}>
