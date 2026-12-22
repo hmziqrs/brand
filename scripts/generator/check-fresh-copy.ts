@@ -117,6 +117,7 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
     if (!existsSync(join(out, file)))
       throw new Error(`generated copy is missing ${join(copyKind === "astro" ? "dist" : "build", file)}`);
   checkIcons(out);
+  checkTrailingSlash(copy, copyKind);
   const pkg = JSON.parse(readFileSync(join(copy, "package.json"), "utf8")) as {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
@@ -134,6 +135,20 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
   console.log(
     "== Generated copy has Workers config, headers, redirects and infra endpoints, with no example.com canonicals",
   );
+}
+
+function checkTrailingSlash(copy: string, copyKind: string): void {
+  const [site, served] = (
+    copyKind === "astro" ? ["src/site.ts", "astro.config.ts"] : ["src/lib/site.ts", "src/routes/+layout.ts"]
+  ).map((file) => {
+    const value = /\btrailingSlash\s*[:=]\s*["']([^"']+)["']/.exec(readFileSync(join(copy, file), "utf8"))?.[1];
+    if (value === undefined) throw new Error(`${file} sets no trailingSlash`);
+    return { file, value };
+  });
+  if (site?.value !== served?.value)
+    throw new Error(
+      `trailingSlash is "${site?.value}" in ${site?.file} and "${served?.value}" in ${served?.file}; links would redirect`,
+    );
 }
 
 function checkIcons(out: string): void {

@@ -9,6 +9,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Fixed
 
 - A new Svelte project builds again. The generator replaced the root layout that lists the docs pages, so Arabic and Chinese pages linked to docs that are not translated.
+- A new Svelte project sets `trailingSlash: "always"` in `src/lib/site.ts`, the value its pages are served with, so header, footer and docs links no longer redirect.
 
 ## [0.4.1] - 2026-12-22
 

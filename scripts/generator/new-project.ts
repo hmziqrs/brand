@@ -29,6 +29,7 @@ import { hmziqSites } from "../../packages/brand-core/src/presets/hmziq.ts";
 import { ICON_FILES } from "../../packages/brand-astro/integration/icons.ts";
 import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
+const TRAILING_SLASH = "always";
 const TEMPLATE_MATERIAL = "white-sweep";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
@@ -427,8 +428,21 @@ function projectLocales(): { baseLocale: string; locales: string[] } {
   return { baseLocale, locales: settings.locales ?? [baseLocale] };
 }
 
+function writeTrailingSlash(): void {
+  const path = join(dest, kind === "astro" ? "src/site.ts" : "src/lib/site.ts");
+  const source = readFileSync(path, "utf8");
+  const setting = `trailingSlash: "${TRAILING_SLASH}"`;
+  writeFileSync(
+    path,
+    /\btrailingSlash:/.test(source)
+      ? source.replace(/\btrailingSlash:\s*["'][^"']*["']/, setting)
+      : source.replace(/^( *)url: .*\n/m, (line, indent: string) => `${line}${indent}${setting},\n`),
+  );
+}
+
 function ensureStatic(pkgPath: string): void {
   log("Making it static");
+  writeTrailingSlash();
   const pkg = readJson<PkgJson>(pkgPath);
   const remove = (...paths: string[]): void => {
     for (const path of paths) rmSync(join(dest, path), { recursive: true, force: true });
@@ -450,11 +464,11 @@ function ensureStatic(pkgPath: string): void {
       [/^import node from "@astrojs\/node";\n/m, ""],
       [
         /(?:^\s*\/\/.*\n)*^\s*adapter: node\(.*\),\n\s*output: "server",\n/m,
-        '  output: "static",\n  trailingSlash: "always",\n',
+        `  output: "static",\n  trailingSlash: "${TRAILING_SLASH}",\n`,
       ],
       [/^\s*adapter: node\(.*\),\n/m, ""],
       [/\boutput:\s*"server"/, 'output: "static"'],
-      [/\btrailingSlash:\s*["'][^"']*["']/, 'trailingSlash: "always"'],
+      [/\btrailingSlash:\s*["'][^"']*["']/, `trailingSlash: "${TRAILING_SLASH}"`],
       [/^(\s*)site:\s*["'][^"']*["'],/m, `$1site: ${JSON.stringify(siteUrl)},`],
     ]);
     const config = readFileSync(configPath, "utf8");
@@ -464,8 +478,8 @@ function ensureStatic(pkgPath: string): void {
     if (!/^\s*output:/m.test(config))
       insertions.push([/(export default defineConfig\(\{\n(?:\s*site:[^\n]*\n)?)/, '$1  output: "static",\n']);
     if (!/^\s*trailingSlash:/m.test(config))
-      insertions.push([/(^\s*output:\s*"static",\n)/m, '$1  trailingSlash: "always",\n']);
-    if (!/^\s*i18n:/m.test(config)) insertions.push([/(^\s*trailingSlash:\s*"always",\n)/m, `$1  i18n: ${i18n},\n`]);
+      insertions.push([/(^\s*output:\s*"static",\n)/m, `$1  trailingSlash: "${TRAILING_SLASH}",\n`]);
+    if (!/^\s*i18n:/m.test(config)) insertions.push([/(^\s*trailingSlash:\s*"[^"]*",\n)/m, `$1  i18n: ${i18n},\n`]);
     rewriteIf(configPath, insertions);
     remove("src/pages/app", "src/pages/kit", "src/actions", "src/components/app", "src/components/kit", "src/lib/app");
   } else {
@@ -508,7 +522,7 @@ function ensureStatic(pkgPath: string): void {
     const layoutPath = join(dest, "src/routes/+layout.ts");
     writeFileSync(
       layoutPath,
-      `${readFileSync(layoutPath, "utf8").trimEnd()}\n\nexport const prerender = true;\nexport const trailingSlash = "always";\n`,
+      `${readFileSync(layoutPath, "utf8").trimEnd()}\n\nexport const prerender = true;\nexport const trailingSlash = "${TRAILING_SLASH}";\n`,
     );
   }
   pkg.scripts ??= {};

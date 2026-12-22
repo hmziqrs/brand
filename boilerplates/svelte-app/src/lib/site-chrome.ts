@@ -8,7 +8,11 @@ import site from "./site.js";
 
 export function siteGo(docSlugs?: readonly string[]) {
   const docPages = docSlugs && Object.fromEntries(docSlugs.map((slug) => [slug, true]));
-  return localizedHrefFor(brandLocale(), { locales, baseLocale, basePath: site.basePath }, docPages);
+  return localizedHrefFor(
+    brandLocale(),
+    { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash },
+    docPages,
+  );
 }
 
 export function siteChrome(docSlugs?: readonly string[]) {
