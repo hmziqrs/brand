@@ -6,6 +6,19 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-22
+
+_Folder trees fold, and docs pages set their own head tags._
+
+### Added
+
+- Folders in a Markdown folder tree open and close. They start open, work from the keyboard and need no script.
+- `DocsLayout` takes a `meta` prop, merged over the head tags it builds. Use it to add the site name to a docs title, link the page's `.md` and `.txt` twins, or pass `structuredData`.
+
+### Changed
+
+- A folder tree with nested entries gives names and notes equal columns, so notes stay in place when a folder closes. A flat list still fits its names.
+
 ## [0.3.5] - 2026-12-21
 
 _Folder trees, flow diagrams and YAML in Markdown and code blocks._

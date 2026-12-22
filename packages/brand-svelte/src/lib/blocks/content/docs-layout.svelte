@@ -43,6 +43,7 @@
 		searchIndexUrl,
 		chrome = true,
 		path,
+		meta,
 		labels,
 		header,
 		related,
@@ -257,7 +258,7 @@
 
 <LocalizedHead path={pathResolved} locale={resolvedLocale} locales={alternateLocales} />
 <SiteLayout
-	head={{ title: page.title, description: metaDescription, canonical: false, pathname: pathResolved }}
+	head={{ title: page.title, description: metaDescription, canonical: false, pathname: pathResolved, ...meta }}
 	path={pathResolved}
 	rhythm="flush"
 	nav={false}

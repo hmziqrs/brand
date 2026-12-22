@@ -1,5 +1,5 @@
 import type { Plugin } from "unified";
-import type { Element, ElementContent, Root } from "hast";
+import type { Element, Root } from "hast";
 import { drawFences, parseOutline, splitNote, type OutlineNode } from "./fence.ts";
 import { el, lucide, text } from "./hast.ts";
 
@@ -10,9 +10,19 @@ export type FileTreeEntry = {
   children: FileTreeEntry[];
 };
 
-const listClass = "grid gap-x-8 px-4 py-3 font-mono text-code sm:grid-cols-[fit-content(60%)_minmax(0,1fr)]";
+const listClass = "grid gap-x-8 px-4 py-3 font-mono text-code";
+const flatColumns = "sm:grid-cols-[fit-content(60%)_minmax(0,1fr)]";
+const foldColumns = "sm:grid-cols-2";
 const nestedClass = "col-span-full ms-2 grid grid-cols-subgrid border-s ps-4";
 const itemClass = "col-span-full grid grid-cols-subgrid";
+const foldClass =
+  "col-span-full grid grid-cols-subgrid [&::details-content]:col-span-full [&::details-content]:grid [&::details-content]:grid-cols-subgrid";
+const foldRowClass =
+  "col-span-full grid cursor-pointer list-none grid-cols-subgrid rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden";
+const foldNameClass = "transition-colors [summary:hover>&]:text-brand-ink";
+const whenOpen = "[details:not([open])>summary_&]:hidden";
+const chevronClass = "mt-1 shrink-0 text-muted-foreground *:[svg]:size-4";
+const whenClosed = "[details[open]>summary_&]:hidden";
 const nameClass =
   "flex min-w-0 items-start gap-2 py-1 wrap-anywhere text-foreground *:[svg]:mt-1 *:[svg]:size-4 *:[svg]:shrink-0";
 const noteClass = "ps-6 pb-1 font-sans text-muted-foreground sm:py-1 sm:ps-0";
@@ -54,6 +64,15 @@ export function parseFileTree(source: string): FileTreeEntry[] | undefined {
 }
 
 const icons = {
+  open: () =>
+    lucide(
+      "folder-open",
+      el("path", {
+        d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
+      }),
+    ),
+  down: () => lucide("chevron-down", el("path", { d: "m6 9 6 6 6-6" })),
+  right: () => lucide("chevron-right", el("path", { d: "m9 18 6-6-6-6" })),
   folder: () =>
     lucide(
       "folder",
@@ -73,15 +92,41 @@ function listOf(entries: FileTreeEntry[], className: string): Element {
   return el("ul", { class: className }, ...entries.map(itemOf));
 }
 
-function itemOf(entry: FileTreeEntry): Element {
-  const kind = entry.folder ? "folder" : "file";
-  const tone = entry.folder ? "*:[svg]:text-primary" : "*:[svg]:text-muted-foreground";
-  const parts: ElementContent[] = [
-    el("span", { class: `${nameClass} ${tone}` }, icons[kind](), el("span", { class: "min-w-0" }, text(entry.name))),
+function only(state: string, icon: Element): Element {
+  return { ...icon, properties: { ...icon.properties, class: [icon.properties.class, state].join(" ") } };
+}
+
+function rowOf({ name, note, folder, children }: FileTreeEntry): Element[] {
+  const folds = children.length > 0;
+  const tone = folder ? "*:[svg]:text-primary" : "*:[svg]:text-muted-foreground";
+  const label = el("span", { class: "min-w-0" }, text(name));
+  const parts = folds
+    ? [
+        only(whenOpen, icons.open()),
+        only(whenClosed, icons.folder()),
+        label,
+        el("span", { class: chevronClass }, only(whenOpen, icons.down()), only(whenClosed, icons.right())),
+      ]
+    : [folder ? icons.folder() : icons.file(), label];
+  return [
+    el("span", { class: [nameClass, tone, ...(folds ? [foldNameClass] : [])].join(" ") }, ...parts),
+    ...(note ? [el("span", { class: noteClass }, text(note))] : []),
   ];
-  if (entry.note) parts.push(el("span", { class: noteClass }, text(entry.note)));
-  if (entry.children.length) parts.push(listOf(entry.children, nestedClass));
-  return el("li", { class: itemClass, dataKind: kind }, ...parts);
+}
+
+function itemOf(entry: FileTreeEntry): Element {
+  const row = rowOf(entry);
+  const parts = entry.children.length
+    ? [
+        el(
+          "details",
+          { open: true, class: foldClass },
+          el("summary", { class: foldRowClass }, ...row),
+          listOf(entry.children, nestedClass),
+        ),
+      ]
+    : row;
+  return el("li", { class: itemClass, dataKind: entry.folder ? "folder" : "file" }, ...parts);
 }
 
 function pathsOnly(entries: FileTreeEntry[]): boolean {
@@ -96,7 +141,8 @@ function entriesOf(source: string, lang: string): FileTreeEntry[] {
 
 function draw(source: string, lang: string): Element | undefined {
   const entries = entriesOf(source, lang);
-  return entries.length ? listOf(entries, listClass) : undefined;
+  const columns = entries.some((entry) => entry.children.length > 0) ? foldColumns : flatColumns;
+  return entries.length ? listOf(entries, `${listClass} ${columns}`) : undefined;
 }
 
 export const fileTree: Plugin<[], Root> = () => drawFences("file-tree", draw);
