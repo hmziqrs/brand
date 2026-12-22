@@ -23,10 +23,12 @@ const actionHtml = Astro.slots.has("default") ? await Astro.slots.render("defaul
   {tier.pick && <Rings placement="corner" seed={`pricing ${tier.name}`} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
   <div class="relative h-36 border-b border-border">
     <div class="absolute inset-x-8 inset-y-4"><LineArt kind={tier.art} /></div>
-    {tier.badge && <Tag marker class="absolute top-4 start-4 bg-(--on-brand) text-(--brand)">{tier.badge}</Tag>}
   </div>
   <div class="flex flex-1 flex-col p-6">
-    <h3 class="text-xl font-medium">{tier.name}</h3>
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <h3 class="text-xl font-medium">{tier.name}</h3>
+      {tier.badge && <Tag marker class="bg-(--on-brand) text-(--brand)">{tier.badge}</Tag>}
+    </div>
     <p class="mt-2 text-sm text-foreground/85 lg:min-h-[4.1em]">{tier.for}</p>
     <p class="mt-6 text-figure leading-none font-medium tabular-nums">{tier.amount.map((a, i) => <span data-at={String(i)} hidden={i !== mode}>{a}</span>)}</p>
     <p class="mt-3 text-sm lg:min-h-[2.7em]">

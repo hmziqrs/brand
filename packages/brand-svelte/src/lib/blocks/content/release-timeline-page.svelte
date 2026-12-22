@@ -96,9 +96,9 @@
 			{#if showLatest && latest}<p data-slot="release-latest" class={type.small}>{latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi></p>{/if}
 		</PageIntro>
 	{/if}
-	{#if numbers}<BigNumbers items={numbers} class={bare ? undefined : "mt-16 md:mt-24"} />{/if}
+	{#if numbers}<BigNumbers items={numbers} />{/if}
 	{#if filters}
-		<ReleaseFilters {releases} bind:kind bind:query {search} folds={folds.length} open={allOpen} onOpen={(v) => folds.forEach((r) => (opened[r.v] = v))} class={bare ? undefined : "mt-16"} />
+		<ReleaseFilters {releases} bind:kind bind:query {search} folds={folds.length} open={allOpen} onOpen={(v) => folds.forEach((r) => (opened[r.v] = v))} />
 	{/if}
 {/snippet}
 
@@ -138,7 +138,7 @@
 {:else}
 	<Section {...rest} data-slot="release-timeline-page" class={cn("pt-16 pb-24 md:pt-24 md:pb-32", className)}>
 		{@render top()}
-		<div class={filters ? "mt-12" : "mt-16 md:mt-24"}>
+		<div>
 			{@render timeline()}
 		</div>
 	</Section>
