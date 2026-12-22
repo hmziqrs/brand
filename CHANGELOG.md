@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Changed
+
+- The home pages of both starters open with `HeroShell` and a window that shows the first lines of the site's own `site.ts`. The window sits on the site's material, or on the plain page when the site has none.
+
 ## [0.4.1] - 2026-12-22
 
 _Docs links keep their trailing slash, and review finishes when a screenshot fails._
@@ -25,7 +29,6 @@ _Docs links keep their trailing slash, and review finishes when a screenshot fai
 - `empty-search` fails a docs search whose list is empty, also when the search index is built.
   - Migrate: pass `docsSearchItems(pages, locale, hrefFor)` to `DocsSearch`.
 - `hmziq-brand upgrade --dry-run` works on a git tree with changes.
-- The home pages of both starters open with `HeroShell` and a window that shows the first lines of the site's own `site.ts`. The window sits on the site's material, or on the plain page when the site has none.
 - The skills cover the footer's command and version, the hero and closing band, real app screenshots, testing an unpublished kit, social images per page, and Playwright for `review`.
 
 ### Fixed
