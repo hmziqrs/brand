@@ -47,6 +47,7 @@ const {
   searchIndexUrl,
   chrome = true,
   path,
+  meta,
   labels,
   class: className,
   ...rest
@@ -95,7 +96,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
 ---
 
 <SiteLayout
-  head={{ title: page.title, description: metaDescription, canonical: false, pathname: pathResolved }}
+  head={{ title: page.title, description: metaDescription, canonical: false, pathname: pathResolved, ...meta }}
   path={pathResolved}
   rhythm="flush"
   nav={false}

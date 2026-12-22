@@ -28,6 +28,7 @@ import type { NotFoundPageData } from "../not-found-page.ts";
 import type { RichBlock } from "../rich-blocks.ts";
 import type { SocialPlatform } from "../social.ts";
 import type { Tone } from "../tones.ts";
+import type { SiteHeadProps } from "./site.ts";
 import type { Author, DateInput, HeadingLevel, Link, Picture, PostItem, TocItem, TopicShelf } from "../vocabulary.ts";
 import type { ProjectCardLabels, ProviderCardLabels } from "./components.ts";
 import type { NewsletterBandProps } from "./sections.ts";
@@ -632,6 +633,7 @@ export type DocsLayoutProps = {
   searchIndexUrl?: string;
   chrome?: boolean;
   path?: string;
+  meta?: Partial<SiteHeadProps>;
   labels?: Partial<DocsLayoutLabels>;
 };
 

@@ -265,6 +265,18 @@ describe("fileTree", () => {
     expect(html.match(/data-kind="folder"/g)).toHaveLength(3);
   });
 
+  it("folds each folder that has entries, open to start with, and leaves files and empty folders plain", async () => {
+    const html = await render("```tree\nsrc/  # Code\n  main.rs\ndocs/\nLICENSE\n```");
+    expect(html.match(/<details open/g)).toHaveLength(1);
+    expect(html).toMatch(/<summary[^>]*>.*?>src\/<\/span>.*?>Code<\/span><\/summary><ul/s);
+    expect(html).not.toMatch(/<summary[^>]*>(?:(?!<\/summary>).)*docs\//s);
+  });
+
+  it("keeps the note column still when a folder closes, and fits a flat list to its names", async () => {
+    expect(await render("```tree\nsrc/\n  main.rs\n```")).toContain("sm:grid-cols-2");
+    expect(await render("```tree\nsrc/main.rs\nLICENSE\n```")).toContain("fit-content(60%)");
+  });
+
   it("puts a fence title above the tree", async () => {
     const html = await render(`\`\`\`tree title="Layout"\n${source}\n\`\`\``);
     expect(html).toContain(">Layout</span>");
