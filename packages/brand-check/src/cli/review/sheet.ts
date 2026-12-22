@@ -2,6 +2,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import type { Browser, View } from "./browser.ts";
 import type { Shots } from "./capture.ts";
+import { attempt, type Failure } from "./retry.ts";
 import { serveImages } from "./server.ts";
 
 export type SheetPart = "header" | "scrolled" | "footer";
@@ -82,15 +83,28 @@ async function writeGroup({ browser, out, origin }: Sheeter, { name, view, membe
   return sheets;
 }
 
-export async function writeSheets(browser: Browser, out: string, shots: readonly Shots[]): Promise<Sheet[]> {
+export async function writeSheets(
+  browser: Browser,
+  out: string,
+  shots: readonly Shots[],
+  delays?: readonly number[],
+): Promise<{ sheets: Sheet[]; failures: Failure[] }> {
   mkdirSync(join(out, "sheets"), { recursive: true });
   const server = await serveImages(out);
   const sheets: Sheet[] = [];
+  const failures: Failure[] = [];
   try {
-    for (const group of groupsOf(shots))
-      sheets.push(...(await writeGroup({ browser, out, origin: server.origin }, group)));
+    for (const group of groupsOf(shots)) {
+      const { done = [], failed } = await attempt(
+        `comparison image ${group.name}`,
+        () => writeGroup({ browser, out, origin: server.origin }, group),
+        delays,
+      );
+      sheets.push(...done);
+      if (failed !== undefined) failures.push(failed);
+    }
   } finally {
     server.close();
   }
-  return sheets;
+  return { sheets, failures };
 }

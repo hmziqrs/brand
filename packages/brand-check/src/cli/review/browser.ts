@@ -2,6 +2,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { RETRY_DELAYS, retried } from "./retry.ts";
 
 export type Theme = "dark" | "light";
 export type View = { width: number; height: number; theme: Theme };
@@ -151,8 +152,11 @@ const listOf = (value: unknown): Record<string, unknown>[] =>
 const textOf = (item: Record<string, unknown>): string =>
   [item.text, item.message].find((value): value is string => typeof value === "string") ?? JSON.stringify(item);
 
+export const isBusy = (error: unknown): boolean =>
+  error instanceof Error && /temporarily unavailable|EAGAIN/i.test(error.message);
+
 async function agentTab(session: string, view: View): Promise<Tab> {
-  const run = (...args: string[]) => runAgent(session, args);
+  const run = (...args: string[]) => retried(() => runAgent(session, args), RETRY_DELAYS, isBusy);
   await run("open", "about:blank");
   await run("set", "viewport", String(view.width), String(view.height));
   await run("set", "media", view.theme, "reduced-motion");
