@@ -6,6 +6,20 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `@hmziqrs/brand-core/dist/inlang-plugin.js`, an Inlang message plugin. A locale reads the messages of its language and writing system, then its own file, so `ar-SA` gets Arabic and `zh-CN` gets Chinese without listing `ar` or `zh`. A writing system with no file, such as `zh-TW`, stays in the base locale. Use it in `project.inlang/settings.json` in place of `@inlang/plugin-message-format`:
+  `"modules": ["./node_modules/@hmziqrs/brand-core/dist/inlang-plugin.js"]`
+
+### Changed
+
+- The starters serve added languages from one `[locale]` route tree. Adding a language takes its code in `locales` and its messages.
+- Letter spacing is reset by text direction alone. Set `dir` on any right-to-left text inside a left-to-right page.
+
+### Fixed
+
+- `hmziq-brand i18n` no longer crashes on Urdu, Japanese or Korean.
+
 ## [0.3.6] - 2026-12-22
 
 _Folder trees fold, and docs pages set their own head tags._
