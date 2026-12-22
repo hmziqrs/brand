@@ -3197,6 +3197,19 @@
         }
       }
     },
+    "ThemedImage#dark": {
+      "expect": ["class=\"rounded-card dark:hidden\"", "class=\"rounded-card hidden dark:block\""],
+      "props": {
+        "image": {
+          "src": "/covers/example.svg",
+          "alt": "A sketch of the product",
+          "width": 1200,
+          "height": 675
+        },
+        "dark": "/covers/example.svg?dark",
+        "class": "rounded-card"
+      }
+    },
     "NewsletterBand": {
       "props": {
         "lede": "One short letter a month, with what we shipped and what we learned.",
