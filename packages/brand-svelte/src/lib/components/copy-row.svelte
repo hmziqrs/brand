@@ -26,7 +26,7 @@
 
 <div data-slot={slot} class={cn(copyRow.base, copyRow.width[width], copyRow.frame[size], copy === "none" ? copyRow.edge[size].bare : copyRow.edge[size].button, className)} {...rest}>
 	{#if kind === "url"}
-		<code dir="ltr" class={copyRow.url}>{display}</code>
+		<code dir="ltr" class={copyRow.url[size]}>{display}</code>
 	{:else if kind === "text"}
 		<span class={copyRow.value[size]}>{display}</span>
 	{:else}

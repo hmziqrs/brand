@@ -414,3 +414,11 @@
     --scroll-fade-b: var(--_scroll-fade-size-b);
   }
 }
+
+main:has(> [data-under-nav]:first-child) {
+  padding-top: 0;
+}
+main > [data-under-nav]:first-child {
+  --hero-nav: var(--nav-h, 0px);
+  margin-top: calc(-1 * var(--nav-h, 0px));
+}

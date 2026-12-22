@@ -40,10 +40,10 @@
 	const asideClass = $derived(cn("relative min-w-0 empty:hidden", center ? "mx-auto mt-12 w-full max-w-[1120px] lg:mt-16" : asideSize === "wide" ? "max-lg:contents" : "max-md:contents"));
 </script>
 
-<section data-slot="hero-shell" data-align={align} data-pointer-host class={cn("relative isolate overflow-hidden", className)} {...rest}>
+<section data-slot="hero-shell" data-align={align} data-pointer-host data-under-nav={stage ? "" : undefined} class={cn("relative isolate overflow-hidden", className)} {...rest}>
 	<div class="absolute inset-0 -z-10">{#if stage}{@render stage()}{/if}</div>
 	{#if scrimClass}<div aria-hidden="true" data-slot="hero-shell-scrim" class={cn("pointer-events-none absolute inset-0 -z-[5]", scrimClass)}></div>{/if}
-	<Container size="wide" class={cn("relative grid grid-cols-1 items-center gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
+	<Container size="wide" class={cn("relative grid grid-cols-1 items-center pt-(--hero-nav,0px) gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
 		<div data-slot="hero-copy" class={copyClass}>
 			{#if heading}{@render heading()}{/if}
 			{#if lede}{@render lede()}{/if}

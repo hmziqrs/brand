@@ -76,19 +76,23 @@ export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: 
 export const copyRow = {
   base: "flex min-w-0 items-center text-sm",
   width: { fit: "w-fit max-w-full", wide: "max-w-[52rem]" },
-  frame: { card: "gap-4 rounded-card border ps-6", control: "gap-2 rounded-control border ps-4" },
+  frame: { card: "gap-4 rounded-card border", control: "gap-2 rounded-control border" },
   edge: {
     card: { button: "py-2 pe-2", bare: "py-3 pe-6" },
     control: { button: "py-1 pe-1", bare: "py-1 pe-4" },
   },
   button: { card: "rounded-card-inner", control: "rounded-control-inner" },
   value: {
-    card: "min-w-0 flex-1 break-words",
-    control: "min-w-0 flex-1 break-words py-1",
+    card: "min-w-0 flex-1 ps-6 break-words",
+    control: "min-w-0 flex-1 py-1 ps-4 break-words",
   },
   command: {
-    card: "min-w-0 flex-1 overflow-x-auto text-ellipsis whitespace-nowrap [scrollbar-width:none]",
-    control: "min-w-0 flex-1 overflow-x-auto text-ellipsis whitespace-nowrap py-1 [scrollbar-width:none]",
+    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none ps-6 whitespace-nowrap",
+    control: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 ps-4 whitespace-nowrap",
   },
-  url: "min-w-0 flex-1 truncate text-start font-mono text-sm",
+  url: {
+    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none ps-6 text-start font-mono text-sm whitespace-nowrap",
+    control:
+      "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 ps-4 text-start font-mono text-sm whitespace-nowrap",
+  },
 } as const;
