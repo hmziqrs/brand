@@ -64,8 +64,8 @@ scope sets `html` and that folder is missing or holds no `.html` files,
 passing quietly. `--no-html` skips the HTML rules and the warning.
 
 A finding that repeats on many pages is printed once, with the number of other
-pages. `missing-asset` and `empty-search` need the finished build, so they run
-only from `check`, not from the `brand()` Astro integration.
+pages. The `brand()` Astro integration runs the same rules at the end of the build.
+There `missing-asset` is a warning, because a later build step can add the file.
 
 ### doctor
 

@@ -305,8 +305,8 @@ describe("the owner's choices", () => {
     });
   }
 
-  test("names the frost variant for glass", () => {
-    expect(run(["find", "glass"]).stdout).toContain('1. Glass variant="frost"  USE for');
+  test("names Glass for glass", () => {
+    expect(run(["find", "glass"]).stdout).toContain("1. Glass  USE for");
   });
 
   test("a longer need that contains a known one gets the same answer", () => {
@@ -324,17 +324,15 @@ describe("the owner's choices", () => {
   });
 
   test("a piece the owner did not choose is never an alternative", () => {
-    for (const query of ["shader tile", "gallery of materials", "magazine", "release desk"]) {
+    for (const query of ["shader tile", "gallery of materials", "magazine", "release notes"]) {
       const { stdout } = run(["find", query, "--json"]);
-      expect(stdout).not.toMatch(/"name":"(?:MaterialCard|MaterialGrid|MaterialStage|MagazineIndex|ReleaseDesk)"/);
+      expect(stdout).not.toMatch(/"name":"(?:MagazineIndex|ReleaseNotes|CatalogCard)"/);
     }
   });
 
   test("show marks the chosen piece and points away from the others", () => {
     expect(run(["show", "PostList"]).stdout).toContain('**The one to use:** PostList variant="pictures"');
-    expect(run(["show", "MaterialCard"]).stdout).toContain(
-      "**Not the one to use.** Use SurfaceTile or ShaderMaterial instead.",
-    );
+    expect(run(["show", "ReleaseNotes"]).stdout).toContain("**Not the one to use.** Use ReleaseTimelinePage instead.");
     expect(run(["show", "Rail"]).stdout).not.toContain("the one to use");
   });
 });

@@ -223,7 +223,6 @@ async function runBuildDone(args: {
       `Copied ${copied.length} shader ${copied.length === 1 ? "texture" : "textures"}${reason ? ` (${reason})` : ""}.`,
     );
   reportMissingSources(sources, options.check, logger);
-  if (options.check) await checkBuiltHtml({ dir, root, level: options.check, logger });
   runPagefind({ options, dir, root, logger });
   await runExtensions("brand:build:done", {
     site,
@@ -233,6 +232,7 @@ async function runBuildDone(args: {
     pages,
     logger,
   });
+  if (options.check) await checkBuiltHtml({ dir, root, level: options.check, site, logger });
 }
 
 export default function brand(input: BrandOptions = {}): AstroIntegration {

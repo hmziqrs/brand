@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolveFrom } from "./paths.ts";
+import type { Site } from "@hmziqrs/brand-core/site";
 import type { AstroIntegrationLogger } from "astro";
 
 interface Finding {
@@ -31,6 +32,14 @@ interface CheckHtmlOptions {
   rules?: readonly string[];
   exempt?: Exemption;
   cwd?: string;
+  finished?: boolean;
+  siteMaterial?: string | null;
+  family?: readonly FamilyIcon[];
+}
+
+interface FamilyIcon {
+  symbol: string;
+  material?: string | null;
 }
 
 interface BrandCheck {
@@ -47,6 +56,15 @@ type ScopeRun = {
   warn: ReadonlySet<string>;
 };
 type Plan = { kind: "scopes"; runs: readonly ScopeRun[]; cwd: string } | { kind: "default"; cwd: string };
+
+type PageFacts = Pick<CheckHtmlOptions, "finished" | "siteMaterial" | "family">;
+
+const laterFileRules: ReadonlySet<string> = new Set(["missing-asset"]);
+
+const factsOf = (site: Site | null): PageFacts => ({
+  finished: true,
+  ...(site === null ? {} : { siteMaterial: site.material, family: site.family?.sites }),
+});
 
 type Levelled = Finding & { warning: boolean };
 
@@ -87,20 +105,21 @@ async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegra
   return { kind: "scopes", runs, cwd: loaded.dir };
 }
 
-async function collect(brandCheck: BrandCheck, plan: Plan, out: string): Promise<Levelled[]> {
+async function collect(brandCheck: BrandCheck, plan: Plan, out: string, facts: PageFacts): Promise<Levelled[]> {
   if (plan.kind === "default") {
-    const findings = await brandCheck.checkHtml(out, { cwd: plan.cwd });
-    return findings.map((finding) => ({ ...finding, warning: false }));
+    const findings = await brandCheck.checkHtml(out, { ...facts, cwd: plan.cwd });
+    return findings.map((finding) => ({ ...finding, warning: laterFileRules.has(finding.rule) }));
   }
   const seen = new Map<string, Levelled>();
   for (const run of plan.runs) {
     for (const finding of await brandCheck.checkHtml(run.dir, {
+      ...facts,
       rules: run.rules,
       exempt: run.exempt,
       cwd: plan.cwd,
     })) {
       const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}:${finding.slot ?? ""}`;
-      const warning = run.warn.has(finding.rule);
+      const warning = run.warn.has(finding.rule) || laterFileRules.has(finding.rule);
       const previous = seen.get(key);
       if (previous === undefined || (previous.warning && !warning)) seen.set(key, { ...finding, warning });
     }
@@ -120,11 +139,13 @@ export async function checkBuiltHtml({
   dir,
   root,
   level,
+  site,
   logger,
 }: {
   dir: URL;
   root: string;
   level: "warn" | "error";
+  site: Site | null;
   logger: AstroIntegrationLogger;
 }) {
   const entry = resolveFrom("@hmziqrs/brand-check", root);
@@ -144,7 +165,7 @@ export async function checkBuiltHtml({
     return;
   }
   if (plan === null) return;
-  const findings = await collect(brandCheck, plan, out);
+  const findings = await collect(brandCheck, plan, out, factsOf(site));
   if (findings.length === 0) {
     logger.info("Built pages follow the brand rules.");
     return;

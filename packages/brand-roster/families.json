@@ -448,8 +448,8 @@
           "compose": "SiteFooter variant=\"calm\", the calm look"
         },
         {
-          "need": "Footer with a dot, glyph, heat, hatch, material or voxel backdrop",
-          "compose": "SiteFooter backdrop=\"dot\" (or glyph, heat, hatch, material, voxel)"
+          "need": "Footer with a drifting heat field behind the site name",
+          "compose": "SiteFooter backdrop=\"heat\""
         }
       ],
       "replaces": ["CalmFooter"],
@@ -537,7 +537,7 @@
         }
       ],
       "rule": "The changelog is one timeline page, not cards or a table.",
-      "avoid": ["ReleaseNotes", "ReleaseDesk"]
+      "avoid": ["ReleaseNotes"]
     },
     {
       "job": "faq",
@@ -562,7 +562,7 @@
         }
       ],
       "rule": "A page gets FaqPage and a landing page gets FaqSection. Do not build a third layout.",
-      "avoid": ["FaqDocument"]
+      "avoid": []
     },
     {
       "job": "card",
@@ -600,7 +600,7 @@
         }
       ],
       "rule": "Cards are outlined on the page background, never filled gray. PersonCard is only for people and PostCard only for posts.",
-      "avoid": ["LiveBentoCard", "CatalogCard"]
+      "avoid": ["CatalogCard"]
     },
     {
       "job": "hero",
@@ -665,7 +665,7 @@
         }
       ],
       "rule": "A material goes behind a real object: the hero, or a window, phone or code window. Use the site's own material, at most two on a page, and keep text off it.",
-      "avoid": ["MaterialCard", "MaterialGrid", "MaterialStage", "MaterialText"]
+      "avoid": []
     },
     {
       "job": "glass",
@@ -688,7 +688,6 @@
       "use": [
         {
           "piece": "Glass",
-          "as": "Glass variant=\"frost\"",
           "for": "a panel or caption over a material, picture or video"
         }
       ],
