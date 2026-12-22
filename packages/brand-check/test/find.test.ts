@@ -277,6 +277,68 @@ describe("find", () => {
   });
 });
 
+describe("the owner's choices", () => {
+  const rows: readonly [query: string, pieces: readonly string[], rule: string][] = [
+    ["blog list", ["PostList", "PostList"], "Posts are pictures or cards, never vertical rows."],
+    ["changelog", ["ReleaseTimelinePage"], "one timeline page"],
+    ["faq", ["FaqPage", "FaqSection"], "landing page gets FaqSection"],
+    ["card", ["Card", "OutlineCard", "PersonCard", "PostCard"], "PersonCard is only for people"],
+    ["hero", ["HeroShell"], "product in a window"],
+    ["section heading", ["SectionHead", "SectionHead"], "above its content, never beside it"],
+    ["material", ["SurfaceTile", "ShaderMaterial"], "behind a real object"],
+    ["glass", ["Glass"], "never on the plain page"],
+    ["frosted", ["Glass"], "never on the plain page"],
+    ["panel over material", ["Glass"], "never on the plain page"],
+    ["caption over picture", ["Glass"], "never on the plain page"],
+  ];
+
+  for (const framework of ["astro", "svelte"]) {
+    test.each(rows)(`"%s" has one answer in ${framework}`, (query, pieces, rule) => {
+      const json = run(["find", query, "--json", "--framework", framework]);
+      expect(json.status).toBe(0);
+      const matches = JSON.parse(json.stdout) as { name: string; rule: string }[];
+      expect(matches.map((match) => match.name)).toEqual([...pieces]);
+      for (const match of matches) expect(match.rule).toContain(rule);
+      const text = run(["find", query, "--framework", framework]).stdout;
+      expect(text.split("\n")[0]).toContain("USE for ");
+      expect(text).toContain(`Rule: `);
+    });
+  }
+
+  test("names the frost variant for glass", () => {
+    expect(run(["find", "glass"]).stdout).toContain('1. Glass variant="frost"  USE for');
+  });
+
+  test("a longer need that contains a known one gets the same answer", () => {
+    expect(run(["find", "a blog list with pictures"]).stdout).toContain("Posts are pictures or cards");
+  });
+
+  test("a need that only shares one word with a choice is ranked as before", () => {
+    const result = run(["find", "table card"]);
+    expect(result.stdout).not.toContain("Rule: ");
+  });
+
+  test("--limit still limits the answer", () => {
+    const result = run(["find", "card", "--limit", "2", "--json"]);
+    expect((JSON.parse(result.stdout) as unknown[]).length).toBe(2);
+  });
+
+  test("a piece the owner did not choose is never an alternative", () => {
+    for (const query of ["shader tile", "gallery of materials", "magazine", "release desk"]) {
+      const { stdout } = run(["find", query, "--json"]);
+      expect(stdout).not.toMatch(/"name":"(?:MaterialCard|MaterialGrid|MaterialStage|MagazineIndex|ReleaseDesk)"/);
+    }
+  });
+
+  test("show marks the chosen piece and points away from the others", () => {
+    expect(run(["show", "PostList"]).stdout).toContain('**The one to use:** PostList variant="pictures"');
+    expect(run(["show", "MaterialCard"]).stdout).toContain(
+      "**Not the one to use.** Use SurfaceTile or ShaderMaterial instead.",
+    );
+    expect(run(["show", "Rail"]).stdout).not.toContain("the one to use");
+  });
+});
+
 describe("show", () => {
   test("prints the Rail docs page as markdown", () => {
     const result = run(["show", "Rail"]);
@@ -404,8 +466,9 @@ describe("show", () => {
 
     const limited = run(["find", "card", "--limit", "1", "--with-props", "--compact", "--framework", "svelte"]);
     expect(limited.status).toBe(0);
-    expect(limited.stdout.trim().split("\n")).toHaveLength(1);
+    expect(limited.stdout.trim().split("\n")).toHaveLength(2);
     expect(limited.stdout).toContain("props:");
+    expect(limited.stdout).toContain("\nRule: ");
 
     const miss = run(["find", "raillz"]);
     expect(miss.status).toBe(1);

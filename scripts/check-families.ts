@@ -18,6 +18,13 @@ export interface Piece {
   job?: string;
 }
 
+export interface Choice {
+  job: string;
+  needs: string[];
+  use: { piece: string }[];
+  avoid: string[];
+}
+
 export interface Roster {
   families: Family[];
   pieces: Piece[];
@@ -147,6 +154,11 @@ function loadRoster(): Roster {
   return { families, pieces, exported };
 }
 
+function loadChoices(): Choice[] {
+  const path = join(root, "packages/brand-roster/families.json");
+  return (JSON.parse(readFileSync(path, "utf8")) as { choices: Choice[] }).choices;
+}
+
 function keywordKeyProblem(
   key: string,
   byName: ReadonlyMap<string, Piece>,
@@ -198,9 +210,33 @@ export function keywordProblems(
   return problems;
 }
 
+export function choiceProblems(choices: readonly Choice[], pieces: readonly Piece[]): string[] {
+  const names = new Set(pieces.filter((piece) => piece.role !== "deprecated").map((piece) => piece.name));
+  const chosen = new Set(choices.flatMap((choice) => choice.use.map((use) => use.piece)));
+  const owners = new Map<string, string>();
+  return choices.flatMap((choice) => {
+    const listed = [...choice.use.map((use) => use.piece), ...choice.avoid];
+    const problems = listed
+      .filter((name) => !names.has(name))
+      .map((name) => `choices: ${choice.job} names unknown piece ${name}`);
+    for (const name of choice.avoid)
+      if (chosen.has(name)) problems.push(`choices: ${choice.job} avoids ${name}, which another choice uses`);
+    for (const need of choice.needs) {
+      const owner = owners.get(need);
+      if (owner !== undefined) problems.push(`choices: "${need}" belongs to both ${owner} and ${choice.job}`);
+      owners.set(need, choice.job);
+    }
+    return problems;
+  });
+}
+
 if (import.meta.main) {
   const roster = loadRoster();
-  const problems = [...familyProblems(roster), ...keywordProblems(KEYWORDS, roster)];
+  const problems = [
+    ...familyProblems(roster),
+    ...keywordProblems(KEYWORDS, roster),
+    ...choiceProblems(loadChoices(), roster.pieces),
+  ];
   if (problems.length > 0) {
     console.error("check:families: " + problems.length + " problem(s) in packages/brand-roster");
     for (const problem of problems) console.error("  " + problem);

@@ -35,7 +35,15 @@ export type CliPieceDetail = {
   example?: { svelte?: string; astro?: string };
 };
 export type Page = { slug: string; title: string; href: string; md: string };
+export type Choice = {
+  job: string;
+  needs: readonly string[];
+  use: readonly { piece: string; as?: string; for: string }[];
+  rule: string;
+  avoid: readonly string[];
+};
 export type RegistryIndex = {
+  choices: readonly Choice[];
   keywords: Readonly<Record<string, readonly string[]>>;
   pieces: Piece[];
   pageSlugs: string[];
@@ -62,6 +70,7 @@ type RawPiece = {
   composes?: string[];
 };
 type RawIndex = {
+  choices: readonly Choice[];
   keywords: Readonly<Record<string, readonly string[]>>;
   pieces: RawPiece[];
   pageSlugs: string[];
@@ -138,6 +147,7 @@ export function registryIndex(): RegistryIndex {
   if (cachedIndex !== undefined) return cachedIndex;
   const raw = readJson<RawIndex>("cli-registry-index.json");
   cachedIndex = {
+    choices: raw.choices,
     keywords: raw.keywords,
     pieces: raw.pieces.map((piece) => ({
       name: piece.name,
@@ -198,6 +208,16 @@ export function pieceNamed(name: string): Piece | undefined {
   const wanted = name.toLowerCase();
   return registryIndex().pieces.find((piece) => piece.name.toLowerCase() === wanted);
 }
+
+export function choiceUsing(name: string): Choice | undefined {
+  return registryIndex().choices.find((choice) => choice.use.some((use) => use.piece === name));
+}
+
+export function choiceAvoiding(name: string): Choice | undefined {
+  return registryIndex().choices.find((choice) => choice.avoid.includes(name));
+}
+
+export const usageOf = (use: Choice["use"][number]): string => use.as ?? use.piece;
 
 export function primitiveOf(family: Family): Piece | undefined {
   return pieceNamed(family.primitive);

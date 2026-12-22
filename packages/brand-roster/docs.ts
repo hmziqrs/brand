@@ -164,6 +164,7 @@ const FAMILY_DEFAULTS = {
   invariants: [],
   doNot: [],
 } satisfies Partial<Family>;
+export const CHOICES = families.choices;
 export const FAMILIES: readonly Family[] = (families.families as unknown as readonly Family[]).map((family) => ({
   ...FAMILY_DEFAULTS,
   ...family,
