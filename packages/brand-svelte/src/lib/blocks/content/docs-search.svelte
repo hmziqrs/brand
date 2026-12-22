@@ -228,7 +228,7 @@
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-background/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none" />
 		<Dialog.Content class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none">
 			<Dialog.Title class="sr-only">{searchLabel}</Dialog.Title>
-			<Glass variant="smoke" data-slot="docs-search-dialog" class="relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay">
+			<Glass data-slot="docs-search-dialog" class="relative flex flex-col overflow-hidden rounded-overlay shadow-overlay">
 				<div class="flex h-14 items-center gap-3 px-6">
 					<input
 						bind:this={input}

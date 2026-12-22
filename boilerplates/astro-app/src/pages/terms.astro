@@ -11,5 +11,5 @@ const termsDoc = docs[1];
 ---
 
 <Site head={{ title: brandkit_pages_head_title({ page: termsDoc?.tab ?? "Terms", siteName: siteConfig.name }), description: brandkit_pages_head_terms_description({ siteName: siteConfig.name }) }}>
-  <LegalPage docs={[...docs].reverse()} class="[--pages-top:4rem]" />
+  <LegalPage docs={[...docs].reverse()} />
 </Site>

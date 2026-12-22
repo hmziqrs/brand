@@ -9,7 +9,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Added
 
 - `defineSite` takes `footer.backdrop`, `footer.command` and `footer.status`. `SiteFooter` reads them when the props are not passed, so `<SiteFooter />` draws the full footer. Pass `command={false}` or `status={false}` to drop one on a page.
-- `defineSite` takes `material`, which defaults to the family entry's material. `ShaderMaterial`, `Banner`, `ReleaseDesk` and the `SiteFooter` material backdrop use it when no `preset` is passed.
+- `defineSite` takes `material`, which defaults to the family entry's material. `ShaderMaterial`, `Banner`, `ProductWindow`, `WashGlow`, `AboutEssay` and the `SiteFooter` material backdrop use it when no `preset` is passed. A site with no material and no `preset` draws none.
 - `DocsLayout` takes `nav` and `footer` props, the same as `SiteLayout`.
 - `localizedChrome` and `sitemapIndex` in `@hmziqrs/brand-core/i18n/routing`. The first localizes the nav, call to action and footer links of a site config. The second writes a sitemap index.
 - `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
@@ -28,7 +28,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
   - Migrate: remove these props where you pass the same values. To keep the old layout, pass `contents="inline"` and `header={{ align: "rail", coverMode: "frame" }}`.
 - **Breaking:** `DocsSearch` requires `items`, and `DocsHeader` requires `searchItems`.
   - Migrate: pass `docsSearchItems(pages, locale, hrefFor)`.
-- Each initiative in the hmziq family has one material. The freeoxide sites use copper-sweep, and hmziq, Blog, Labs and claude-multi share hammered-silver. The hmziq icons are redrawn, and `favicon-light.svg` is gone from that pack.
+- Each initiative in the hmziq family has one material: the freeoxide sites use copper-sweep. hmziq, Blog, Labs and claude-multi are personal projects and have none.
+- **Breaking:** `ShaderMaterial`, `ProductWindow`, `WashGlow`, `Banner` and the `SiteFooter` material backdrop no longer fall back to a fixed material.
+  - Migrate: pass `preset`, or set `material` in the site config.
+- **Breaking:** `Glass` has one look, frosted. It no longer accepts `variant`.
+  - Migrate: remove `variant`, and change CSS that selects `[data-glass]` to `[data-slot="glass"]`.
+- Menus, search dialogs, the sticky header, the `SurfaceTile` caption and picture tags use the same frosted surface. Its `frost` and `frost-ink` utilities are in `system.css`.
+- `BrandHero` with `panel`, and `AboutEssay` on a site with a material, put the title and the lede on one frosted panel.
+- `FaqSection`, `AboutPage`, `AboutEssay`, `ContactDirect`, `CvPage`, `SettingsSection`, `SkeletonSettings` and `ReleaseNotes` put the heading above its content at every width.
+- **Breaking:** `Timeline` uses the rail by default and `ReleaseTimeline` always does.
+  - Migrate: remove `rail` from `ReleaseTimeline`.
+- `TerminalLine` wraps long lines by default. Pass `wrap={false}` to keep a line whole.
+- `FaqPage` has the page padding built in. A `class` with your own padding still replaces it.
 - The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
 
@@ -38,13 +49,29 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
   - Migrate: remove the prop, or use `band="brand"` or `band="orange"`.
 - **Breaking:** `PostList` no longer accepts `variant="list"` or `variant="archive"`.
   - Migrate: remove the prop for cards, or use `variant="pictures"`.
+- **Breaking:** `FaqDocument` and `@hmziqrs/brand-core/faq-document`.
+  - Migrate: use `FaqPage` for a page and `FaqSection` for a section.
+- **Breaking:** `ReleaseDesk`.
+  - Migrate: use `ReleaseTimelinePage`.
+- **Breaking:** `ReleaseNotes` no longer accepts `variant="tagged"`, `"columns"` or `"tabs"`, or the `kinds` label. `Timeline` no longer accepts `variant="stack"`.
+  - Migrate: remove the prop.
+- **Breaking:** `MaterialCard`, `MaterialGrid`, `MaterialStage`, `MaterialText`, `MaterialTextTweaker`, `@hmziqrs/brand-core/material-text`, `material-text.css` and `motion/hover-grid`.
+  - Migrate: use `SurfaceTile` for a linked card, `ShaderMaterial` behind a hero, and `ProductWindow panel` around a product. Set text in a plain color.
+- **Breaking:** `LiveBentoCard`, the `live-carousel` modules and the `live` message pack.
+  - Migrate: use `Carousel` or `SurfaceTile`, and remove the `brand-core/messages/live/{locale}.json` line from `project.inlang/settings.json`.
+- **Breaking:** `SitePage` and `PictureCard` no longer accept `layout`. `PictureCard` no longer accepts `picture` or `size="row"`.
+  - Migrate: remove the props. An aside follows the body, and a picture sits above its text.
+- **Breaking:** The `Layout` type in `@hmziqrs/brand-core/vocabulary`.
+  - Migrate: write the union you need.
 
 ### Fixed
 
 - The Svelte `DocsSearch` lists every page before you type, like the Astro one. It opened empty.
 - The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
+- The commitment cards in `AboutEssay` line up with the sections around them.
 - The search in `DocsReference` finds the reference's own pages.
-- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. SvelteKit builds and both dev servers print a warning. Before, the marks rendered flat with no message.
+- The `#` link beside a heading in posts and docs shows on hover and keyboard focus. It had no styles, so it always showed.
+- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. Both dev servers print a warning when a page asks for a missing texture. Before, the marks rendered flat with no message.
 
 ## [0.3.6] - 2026-12-22
 

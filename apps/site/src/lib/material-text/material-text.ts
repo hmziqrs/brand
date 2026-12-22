@@ -1,6 +1,6 @@
-import { normalizeShaderRecipe, shaderLooks } from "./shaders/catalog.ts";
-import type { ShaderHandle, ShaderRenderOptions } from "./shaders/renderer.ts";
-import { logoColors, paint } from "./logo.ts";
+import { normalizeShaderRecipe, shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
+import type { ShaderHandle, ShaderRenderOptions } from "@hmziqrs/brand-core/shaders/renderer";
+import { logoColors, paint } from "@hmziqrs/brand-core/logo";
 
 export type MaterialTextLook = {
   text: string;
@@ -228,7 +228,7 @@ async function startMaterialShader(
 ): Promise<ShaderHandle | undefined> {
   reportStatus(root, "loading", "Starting the live material renderer.");
   try {
-    const { mountShader } = await import("./shaders/renderer.js");
+    const { mountShader } = await import("@hmziqrs/brand-core/shaders/renderer");
     if (signal.aborted) return undefined;
     const handle = await mountShader(
       canvas,

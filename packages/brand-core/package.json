@@ -39,11 +39,6 @@
     "shader-posters-lazy.js",
     "shader-posters-lazy.d.ts",
     "assets",
-    "live-media",
-    "live-carousel-scenes.js",
-    "live-carousel-scenes.d.ts",
-    "live-carousel.css",
-    "material-text.css",
     "prose.css",
     "site-env.d.ts",
     "CHANGELOG.md"
@@ -285,10 +280,6 @@
       "types": "./dist/about-page.d.ts",
       "default": "./dist/about-page.js"
     },
-    "./faq-document": {
-      "types": "./dist/faq-document.d.ts",
-      "default": "./dist/faq-document.js"
-    },
     "./cv-page": {
       "types": "./dist/cv-page.d.ts",
       "default": "./dist/cv-page.js"
@@ -405,10 +396,6 @@
     "./motion/dot-name": {
       "types": "./dist/motion/dot-name.d.ts",
       "default": "./dist/motion/dot-name.js"
-    },
-    "./motion/hover-grid": {
-      "types": "./dist/motion/hover-grid.d.ts",
-      "default": "./dist/motion/hover-grid.js"
     },
     "./motion/resolve-title": {
       "types": "./dist/motion/resolve-title.d.ts",
@@ -539,20 +526,6 @@
       "types": "./dist/shaders/source.d.ts",
       "default": "./dist/shaders/source.js"
     },
-    "./live-carousel": {
-      "types": "./dist/live-carousel.d.ts",
-      "default": "./dist/live-carousel.js"
-    },
-    "./live-carousel-scenes": {
-      "types": "./live-carousel-scenes.d.ts",
-      "default": "./live-carousel-scenes.js"
-    },
-    "./live-carousel.css": "./live-carousel.css",
-    "./material-text": {
-      "types": "./dist/material-text.d.ts",
-      "default": "./dist/material-text.js"
-    },
-    "./material-text.css": "./material-text.css",
     "./command-score": {
       "types": "./dist/command-score.d.ts",
       "default": "./dist/command-score.js"

@@ -2,13 +2,14 @@
 import type { WashGlowProps } from "@hmziqrs/brand-core/props";
 import { glowMask } from "@hmziqrs/brand-core/motion/wash-glow";
 import { cn } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
 import ShaderMaterial from "./shader-material.astro";
 
 interface Props extends WashGlowProps {
   class?: string;
 }
 
-const { preset = "chalk-dunes", base = 0.1, baseDark = 0.14, glow = 0.3, radius = 320, class: className, ...rest} = Astro.props;
+const { preset = site.material ?? undefined, base = 0.1, baseDark = 0.14, glow = 0.3, radius = 320, class: className, ...rest} = Astro.props;
 ---
 
 <div

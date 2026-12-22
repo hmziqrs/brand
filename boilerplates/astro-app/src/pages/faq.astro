@@ -16,5 +16,5 @@ const entries = localizeMarkdownLinks(faqEntries, go);
 ---
 
 <Site head={{ title: brandkit_pages_head_title({ page: `${intro.title[0]}${intro.title[1]}`.trim(), siteName: siteConfig.name }), description: brandkit_pages_head_faq_description({ siteName: siteConfig.name }) }}>
-  <FaqPage data={{ intro, entries }} class="[--pages-top:4rem]" />
+  <FaqPage data={{ intro, entries }} />
 </Site>

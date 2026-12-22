@@ -72,7 +72,7 @@
 		contact,
 		cta,
 		aside,
-		preset = config.material ?? "folded-foil",
+		preset = config.material ?? undefined,
 		class: className,
 		...rest
 	}: Props = $props();
@@ -124,7 +124,7 @@
 
 {#snippet stageContent()}
 	{#if stageProp}{@render stageProp()}
-	{:else if backdrop === "material"}
+	{:else if backdrop === "material" && preset}
 		<div class="absolute -inset-10 [filter:blur(10px)_brightness(0.7)_saturate(1.2)]">
 			<ShaderMaterial {preset} rendering="image" controls={false} sizes="100vw" opacity={0.85} class="absolute inset-0 h-full w-full" />
 		</div>
@@ -227,7 +227,7 @@
 	stage={stageProp || calm || backdrop === "material" ? stageContent : undefined}
 	top={backdropOn ? backdropTop : undefined}
 	children={footerChildren}
-	class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && "dark", className)}
+	class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && preset && "dark", className)}
 	{...rest}
 >
 	{#snippet brand()}

@@ -39,7 +39,7 @@ const siteDefines = [...astroDefines, "apps/site/src"];
 const svelteDefines = ["packages/brand-core", "packages/brand-svelte/src", "boilerplates/svelte-app/src"];
 
 const ditherName = "packages/brand-core/src/motion/dither-name.ts";
-const materialTextCss = "packages/brand-core/material-text.css";
+const materialTextCss = "apps/site/src/lib/material-text/material-text.css";
 const drawings = [
   "packages/brand-core/src/logo.ts",
   ditherName,

@@ -10,4 +10,4 @@
 	const data = { intro: faqIntro(), entries: localizeMarkdownLinks(faqEntries, (href) => localizeHref(href, locale)) };
 </script>
 
-<FaqPage {data} class="[--pages-top:4rem]" />
+<FaqPage {data} />

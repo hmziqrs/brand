@@ -16,8 +16,6 @@ import Command from "#brand/components/command.astro";
 import CommandPalette from "#brand/components/command-palette.astro";
 import CopyButton from "#brand/components/copy-button.astro";
 import CopyRow from "#brand/components/copy-row.astro";
-import LiveBentoCard from "#brand/components/live-bento-card.astro";
-import MaterialText from "#brand/components/material-text.astro";
 import DataTable from "#brand/components/data-table.astro";
 import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
 import DitherName from "#brand/components/dither-name.astro";
@@ -39,7 +37,6 @@ import NavBar from "#brand/components/nav-bar.astro";
 import type { NavItem, Social } from "#brand/types.ts";
 import PixelName from "#brand/components/pixel-name.astro";
 import Marker from "#brand/components/marker.astro";
-import MaterialGrid from "#brand/components/material-grid.astro";
 import Notice from "#brand/components/notice.astro";
 import ProductWindow from "#brand/components/product-window.astro";
 import Question from "#brand/components/question.astro";
@@ -68,8 +65,6 @@ import CommentComposer from "#brand/components/comment-composer.astro";
 import CryptoDonate from "#brand/components/crypto-donate.astro";
 import FileDrop from "#brand/components/file-drop.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
-import MaterialCard from "#brand/components/material-card.astro";
-import MaterialStage from "#brand/components/material-stage.astro";
 import NotificationList from "#brand/components/notification-list.astro";
 import PersonCard from "#brand/components/person-card.astro";
 import RollingNumber from "#brand/components/rolling-number.astro";
@@ -306,12 +301,12 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-glass" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Glass</h2>
-      <div class="relative isolate grid gap-4 overflow-hidden rounded-card p-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="relative isolate grid gap-4 overflow-hidden rounded-card p-6 sm:grid-cols-2">
         <ShaderMaterial rendering="image" preset="copper-sweep" controls={false} class="absolute inset-0 -z-10" />
         {
-          (["frost", "smoke", "tint", "clear"] as const).map((variant) => (
-            <Glass variant={variant} class="flex min-h-36 flex-col justify-end gap-1 p-6">
-              <span class="font-medium capitalize">{variant}</span>
+          [false, true].map((grain) => (
+            <Glass grain={grain} class="flex min-h-36 flex-col justify-end gap-1 p-6">
+              <span class="font-medium">{grain ? "With grain" : "Plain"}</span>
               <span class="text-sm text-muted-foreground">Glass over copper</span>
             </Glass>
           ))
@@ -579,55 +574,10 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <ProductWindow chrome={false} class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
         <div class="px-6 py-4">
-          <ProductWindow panel title="src/users.rs" class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
+          <ProductWindow panel preset="copper-sweep" title="src/users.rs" class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
       </div>
       <p class="text-sm text-muted-foreground">With its title bar and a Live mark over a stage, bare over a stage, and on its own still material panel.</p>
-    </section>
-
-    <section id="piece-material-grid" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">MaterialGrid</h2>
-      <div class="flex flex-col gap-6">
-        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-card border">
-          <MaterialGrid class="-z-10" />
-          <div class="pointer-events-none relative px-6 py-32"><p data-display class="max-w-[14ch] text-title font-semibold">Move the cursor over the <span class="text-brand-ink">grid.</span></p></div>
-        </div>
-        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-card border">
-          <MaterialGrid live={false} class="-z-10" />
-          <div class="pointer-events-none relative px-6 py-32"><p data-display class="max-w-[14ch] text-title font-semibold">A still material under the <span class="text-brand-ink">grid.</span></p></div>
-        </div>
-      </div>
-      <p class="text-sm text-muted-foreground">Live and still. Dark: oxide-bloom under a 0.8 veil with teal stains; light: copper-sweep under a 0.95 veil with oxide stains.</p>
-    </section>
-
-    <section id="piece-material-text" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">MaterialText</h2>
-      <MaterialText class="w-full max-w-2xl" />
-      <div class="grid min-h-80 w-full max-w-2xl items-center rounded-card bg-primary p-6 text-on-brand sm:min-h-[28rem] sm:p-12">
-        <MaterialText look={{ material: "carbon-twill", text: "Carbon\nfiber.", align: "center", size: 144, weight: 800, zoom: 0.5, tintAmount: 0 }} />
-      </div>
-    </section>
-
-    <section id="piece-live-bento-card" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">LiveBentoCard</h2>
-      <LiveBentoCard label="Product preview" class="max-w-2xl" />
-    </section>
-
-    <section id="piece-material-card" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">MaterialCard</h2>
-      <div class="max-w-md">
-        <MaterialCard title="Copper sweep finish" named>
-          <span slot="body">Warm metal with a slow sweep of light across the surface.</span>
-          <span slot="footer">Read the finish notes</span>
-        </MaterialCard>
-      </div>
-    </section>
-
-    <section id="piece-material-stage" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">MaterialStage</h2>
-      <MaterialStage preset="copper-sweep" title="Product screen" padding="md" named>
-        <div class="p-4"><p>Ship notes stay inside the frame.</p><ul><li>Lattice</li><li>Ring</li></ul></div>
-      </MaterialStage>
     </section>
 
     <section id="piece-diagonal-hatch" class="flex flex-col gap-4 border-t pt-8">
@@ -807,7 +757,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         }
       </div>
       <p class="text-sm text-muted-foreground">The post card: the post's PostMeta in the head slot over a heading title.</p>
-      <PictureCard title={blogPosts[7].title} summary={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" layout="split" more="Read the post">
+      <PictureCard title={blogPosts[7].title} summary={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" more="Read the post">
         <Fragment slot="head">
           <span class="text-sm font-medium text-brand-ink">Start here</span>
           <PostMeta post={blogPosts[7]} />

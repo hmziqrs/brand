@@ -2,19 +2,12 @@
 
 @layer components {
   [data-slot="glass"] {
-    --glass-blur: 22px;
-    --glass-fill: 64%;
-    --glass-wash: var(--background);
     --glass-edge: color-mix(in oklab, var(--foreground) 14%, transparent);
     --glass-shine: color-mix(in oklab, var(--foreground) 22%, transparent);
-    --muted-foreground: color-mix(in oklab, var(--foreground) 80%, var(--background));
     position: relative;
     isolation: isolate;
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-card);
-    background-color: color-mix(in oklab, var(--glass-wash) var(--glass-fill), transparent);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
     box-shadow: var(--shadow-overlay);
     color: var(--foreground);
   }
@@ -53,39 +46,5 @@
     opacity: 0.18;
     mix-blend-mode: overlay;
     pointer-events: none;
-  }
-
-  [data-slot="glass"][data-glass="smoke"] {
-    --glass-blur: 32px;
-    --glass-fill: 80%;
-  }
-
-  [data-slot="glass"][data-glass="tint"] {
-    --glass-fill: 66%;
-    --glass-wash: color-mix(in oklab, var(--primary) 16%, var(--background));
-    --glass-edge: color-mix(in oklab, var(--primary) 30%, transparent);
-    --glass-shine: color-mix(in oklab, var(--primary) 45%, transparent);
-  }
-
-  [data-slot="glass"][data-glass="clear"] {
-    --glass-blur: 12px;
-    --glass-fill: 34%;
-    --muted-foreground: var(--foreground);
-    --glass-shine: color-mix(in oklab, var(--foreground) 30%, transparent);
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    [data-slot="glass"] {
-      --glass-fill: 94%;
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-slot="glass"] {
-      --glass-fill: 100%;
-      --glass-wash: var(--card);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
   }
 }

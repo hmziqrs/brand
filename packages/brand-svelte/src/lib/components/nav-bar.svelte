@@ -25,7 +25,6 @@
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "./wordmark.svelte";
 	import BrandIcon from "./brand-icon.svelte";
-	import Glass from "./glass.svelte";
 	import ThemeToggle from "./theme-toggle.svelte";
 	import Banner from "./banner.svelte";
 	import type { Snippet } from "svelte";
@@ -131,7 +130,7 @@
 				<NavigationMenu.Item>
 					{#if items.length}
 						<NavigationMenu.Trigger data-nav-aura class={linkClass}>{link.label}</NavigationMenu.Trigger>
-						<NavigationMenu.Content class="left-1/2 mt-2 -translate-x-1/2 rounded-overlay border bg-popover p-2 shadow-overlay ring-0 group-data-[viewport=false]/navigation-menu:rounded-overlay group-data-[viewport=false]/navigation-menu:shadow-overlay group-data-[viewport=false]/navigation-menu:ring-0">
+						<NavigationMenu.Content class="left-1/2 mt-2 -translate-x-1/2 rounded-overlay border p-2 shadow-overlay ring-0 group-data-[viewport=false]/navigation-menu:rounded-overlay group-data-[viewport=false]/navigation-menu:shadow-overlay group-data-[viewport=false]/navigation-menu:ring-0">
 							<ul class={cn("grid gap-1", items.length > 3 ? "w-[440px] grid-cols-2" : "w-[300px]")}>
 								{#each items as item, i (i)}
 									<li>
@@ -216,16 +215,16 @@
 {#if variant === "floating"}
 	{@render banner()}
 	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
-		<Glass as="header" variant="clear" class="mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
+		<header class="relative isolate frost-ink before:absolute before:inset-0 before:-z-10 before:rounded-full before:ring-1 before:ring-foreground/15 before:shadow-overlay before:frost mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
 			{@render brand()}
 			{@render start?.()}
 			<div class={cn(align === "end" ? "ms-auto" : "me-auto")}>{@render nav(links, align)}</div>
 			{@render actions()}
-		</Glass>
+		</header>
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 frost-ink bg-transparent before:absolute before:inset-0 before:-z-10 before:frost", className)} {...rest}>
 		<Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="flex min-w-0 items-center gap-2">{@render start?.()}{@render nav(links.slice(0, half), "start")}</div>
 			{@render brand()}
@@ -237,7 +236,7 @@
 	</header>
 {:else}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 frost-ink bg-transparent before:absolute before:inset-0 before:-z-10 before:frost", className)} {...rest}>
 		<Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			{@render start?.()}

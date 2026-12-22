@@ -103,7 +103,7 @@
 {/snippet}
 
 {#snippet timeline()}
-	<ReleaseTimeline releases={list} rail latest={latest?.v}>
+	<ReleaseTimeline releases={list} latest={latest?.v}>
 		{#snippet item(r, i)}
 			{const folded = $derived(!searching && i >= open)}
 			{const pic = $derived(folded || !picture ? undefined : pictures[r.v])}

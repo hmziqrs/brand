@@ -36,7 +36,7 @@ const {
 const uid = pageId(Astro.locals, "banner");
 const effectiveVariant = announcement ? "bar" : variant;
 const effectivePersist = persist ?? (announcement?.id ? `${storageKey}:${announcement.id}` : undefined);
-const poster = announcement ? (shaderPosters[announcement.preset ?? config.material ?? "copper-sweep"] ?? shaderPosters["copper-sweep"]).src : undefined;
+const poster = announcement ? shaderPosters[announcement.preset ?? config.material ?? ""]?.src : undefined;
 const dismissLabel = labels?.dismiss ?? (announcement ? brandkit_kit_nav_close_announcement() : brandkit_common_close());
 const inlineStyle = poster ? (styleProp ? `background-image: url(${poster}); ${styleProp}` : `background-image: url(${poster})`) : styleProp;
 const card = effectiveVariant === "card";

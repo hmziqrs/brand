@@ -3,13 +3,11 @@
 	import type { Component } from "svelte";
 	import CarouselDemo from "./carousel.svelte";
 	import IndexDemo from "./index.svelte";
-	import LiveBentoCardDemo from "./live-bento-card.svelte";
 	import MarqueeDemo from "./marquee.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
 		"carousel": CarouselDemo,
 		"index": IndexDemo,
-		"live-bento-card": LiveBentoCardDemo,
 		"marquee": MarqueeDemo,
 	};
 

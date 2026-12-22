@@ -8,7 +8,6 @@ import { cn } from "#brand/brand-utils.ts";
 import { site as config } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Wordmark from "./wordmark.astro";
-import Glass from "./glass.astro";
 import NavBarMenu, { type MenuItem } from "./nav-bar-menu.astro";
 import NavBarActions from "./nav-bar-actions.astro";
 import Banner from "./banner.astro";
@@ -72,7 +71,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 {
   variant === "floating" ? (
     <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
-      <Glass as="header" variant="clear" class="mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
+      <header class="relative isolate frost-ink before:absolute before:inset-0 before:-z-10 before:rounded-full before:ring-1 before:ring-foreground/15 before:shadow-overlay before:frost mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
         <a href={href} class={brandClass} data-nav-aura="brand">
           <Wordmark name={wordmark} />
           {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
@@ -85,14 +84,14 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
           {hasEnd && <Fragment slot="end"><slot name="end" /></Fragment>}
           {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
         </NavBarActions>
-      </Glass>
+      </header>
     </div>
   ) : (
     <header
       data-slot="nav-bar"
       data-variant={variant}
       data-sticky={sticky ? "true" : "false"}
-      class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)}
+      class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 frost-ink bg-transparent before:absolute before:inset-0 before:-z-10 before:frost", className)}
       {...rest}
     >
       {variant === "centered" ? (

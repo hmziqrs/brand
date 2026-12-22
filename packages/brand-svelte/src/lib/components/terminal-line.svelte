@@ -3,7 +3,7 @@
 	import ShellParts from "./shell-parts.svelte";
 	import type { TerminalLineProps } from "@hmziqrs/brand-core/props";
 
-	let { line, wrap = false, ...rest}: TerminalLineProps = $props();
+	let { line, wrap = true, ...rest}: TerminalLineProps = $props();
 
 	const cls = $derived(wrap ? "whitespace-pre-wrap" : "whitespace-pre");
 	const [kind, a, b] = $derived(line);
@@ -29,7 +29,7 @@
 		<span class="text-brand-ink">▸</span> {a}
 		{#if b}
 			{"   "}
-			<span class="text-muted-foreground">›</span> <span class="text-(--code-token-string)">{b}</span>
+			<span class="text-muted-foreground">›</span> <span class="inline-block text-(--code-token-string)">{b}</span>
 		{/if}
 	</div>
 {/if}

@@ -1,45 +1,6 @@
 import { kindCount } from "@hmziqrs/brand-core/changelog";
 import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "#brand/blocks/content/types.ts";
 
-export const blogReleases: Release[] = [
-  {
-    v: "0.0.2",
-    date: "2026-06-11",
-    title: "Auto-generated API docs, theme fix, markdown endpoints",
-    groups: [
-      [
-        "Added",
-        [
-          "Auto-generated OpenAPI 3.1 spec via import.meta.glob and Zod v4 schemas",
-          "API documentation page at /api-docs powered by Scalar",
-          "Raw markdown endpoints at /readme.md and /posts/{slug}.md",
-          "JSON endpoint for README content at /api/readme.json",
-        ],
-      ],
-      ["Fixed", ["Light/dark theme toggle caused by DaisyUI theme name mismatch"]],
-    ],
-  },
-  {
-    v: "0.0.1",
-    date: "2026-05-07",
-    title: "Initial release",
-    groups: [
-      [
-        "Added",
-        [
-          "Astro 6 blog with Tailwind v4 + DaisyUI 5",
-          "Content collections for posts, categories, tags, RSS, and sitemap",
-          "Static pages for about, contact, privacy, terms, and changelog",
-          "Expo native app",
-          "Newsletter API (Hono Worker) with D1, Queues, KV rate limiting, and Turnstile",
-          "Media pipeline with R2 upload and URL rewriting",
-          "CI/CD with file-based deploy gates and staging/production environments",
-        ],
-      ],
-    ],
-  },
-];
-
 export const multiReleases: Release[] = [
   {
     v: "0.13.2",
@@ -967,15 +928,6 @@ export const multiReleases: Release[] = [
     ],
   },
 ];
-
-export const blogChangelog = {
-  title: "Changelog",
-  lede: "What changed on the blog itself, release by release.",
-  preset: "copper-sweep",
-  windowTitle: "blog.acme.test",
-  open: 2,
-  spots: { "0.0.2": { Added: ["docs", "docs", "md", "json"] } } satisfies ChangeSpots,
-};
 
 export const multiChangelog = {
   title: "relay changelog for Claude Code.",

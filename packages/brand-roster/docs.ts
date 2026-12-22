@@ -208,7 +208,6 @@ export const TOOLS: readonly string[] = [
   "RingTweaker",
   "ShaderStudio",
   "CarbonTweaker",
-  "MaterialTextTweaker",
   "TweaksPanel",
 ];
 
@@ -648,14 +647,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       ref("foundation", "color", "Color", ["Color"]),
       ref("foundation", "typography", "Typography", ["Typeset"]),
       ref("foundation", "spacing-radius-shadow", "Spacing, radius & shadow", ["Spacing", "Radius", "Shadow"]),
-      ref("foundation", "materials", "Materials", [
-        "Glass",
-        "MaterialCard",
-        "MaterialStage",
-        "MaterialText",
-        "ShaderMaterial",
-        "Scene",
-      ]),
+      ref("foundation", "materials", "Materials", ["Glass", "ShaderMaterial", "Scene"]),
     ],
   },
   {
@@ -673,7 +665,6 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       ref("component", "icon", "Icon", ["BrandIcon", "IconTile"]),
       ref("component", "brand-art", "Brand art", ["Rings", "HorizonRings", "LineArt", "Marker", "RingPresets"]),
       ref("component", "backdrop", "Backdrop", [
-        "MaterialGrid",
         "DiagonalHatch",
         "RingField",
         "SceneStage",
@@ -742,7 +733,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       ref("component", "dialog", "Dialog", ["Dialog", "AlertDialog", "Sheet", "Drawer", "RecordSheet"]),
       ref("component", "popover", "Popover", ["Popover", "HoverCard", "Tooltip"]),
       ref("component", "disclosure", "Disclosure", ["Question", "Questions", "Collapsible", "Accordion"]),
-      ref("component", "carousel", "Carousel", ["Carousel", "Marquee", "LiveBentoCard"]),
+      ref("component", "carousel", "Carousel", ["Carousel", "Marquee"]),
       ref("component", "list-row", "List row", ["ListRow", "Item"]),
       ref("component", "table", "Table", [
         "Table",
@@ -897,7 +888,6 @@ export const BLOCK_GROUPS: readonly BlockGroup[] = [
       "LegalSection",
       "LegalPage",
       "LegalDocument",
-      "FaqDocument",
       "FaqPage",
       "NotFoundPage",
       "CvPage",
@@ -913,7 +903,6 @@ export const BLOCK_GROUPS: readonly BlockGroup[] = [
       "BlogIndex",
       "PostCard",
       "PostArticle",
-      "ReleaseDesk",
       "ReleaseTimelinePage",
       "DocsReference",
       "DocsLayout",

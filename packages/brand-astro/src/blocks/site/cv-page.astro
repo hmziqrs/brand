@@ -43,7 +43,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
 ---
 
 <div {...rest} data-slot="cv-page" class={cn("cv pb-24 md:pb-32 print:pb-0", className)}>
-  <Container size="wide" class="grid grid-cols-1 items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
+  <Container size="wide" class="grid grid-cols-1 items-start gap-x-16 gap-y-12 pt-16 md:pt-24 print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
     <header class="min-w-0">
       <h1 class="text-title font-semibold text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
       <p class="mt-6 text-lg font-medium text-foreground print:mt-2 print:text-[9pt]">{cv.role}</p>
@@ -53,7 +53,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
       </div>
     </header>
 
-    <aside aria-label={contactLabel} class="flex min-w-0 flex-col gap-8 lg:pt-12 print:gap-3 print:pt-6">
+    <aside aria-label={contactLabel} class="flex min-w-0 flex-col gap-8 print:gap-3 print:pt-6">
       <ul class="flex flex-col">
         {
           cv.contact.map((c) => (
@@ -83,12 +83,12 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
   </Container>
 
   <Container size="wide" class="mt-32 md:mt-32 print:mt-8">
-    <section aria-labelledby="cv-experience" class="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
-      <div class="lg:sticky lg:top-[calc(var(--pages-top,0px)+2rem)] lg:self-start">
+    <section aria-labelledby="cv-experience" class="flex flex-col gap-12 print:block">
+      <div>
         <h2 id="cv-experience" class={head}>{experienceLabel}</h2>
         <p class={cn(type.small, "mt-4 print:mt-1 print:mb-4")}>{cv.span}</p>
       </div>
-      <ReleaseTimeline releases={rail} rail latest={latest} class="min-w-0">
+      <ReleaseTimeline releases={rail} latest={latest} class="min-w-0">
         {
           (_: Release, i: number) => {
             const x = cv.roles[i];
@@ -122,7 +122,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
   </Container>
 
   <Container size="wide" class="mt-32 md:mt-32 print:mt-8">
-    <section aria-labelledby="cv-skills" class="print:break-inside-avoid grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
+    <section aria-labelledby="cv-skills" class="print:break-inside-avoid flex flex-col gap-12 print:block">
       <h2 id="cv-skills" class={cn(head, "print:mb-3")}>{skillsLabel}</h2>
       <div class="grid grid-cols-1 gap-12 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
         {

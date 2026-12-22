@@ -40,7 +40,6 @@ import CodeLines from "#brand/components/code-lines.astro";
 import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
 import DotName from "#brand/components/dot-name.astro";
 import Glass from "#brand/components/glass.astro";
-import MaterialGrid from "#brand/components/material-grid.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 import ProductWindow from "#brand/components/product-window.astro";
 import ResolveTitle from "#brand/components/resolve-title.astro";
@@ -377,7 +376,7 @@ const personalSocials = [
     <SitePage title="An inner page." accent="inner" lede="The title section first, then the body; nothing above the h1." note="Updated November 3, 2026" back={{ label: "All of the kit", href: go("/kit") }}>
       <p class="max-w-[46rem] text-muted-foreground">The page's body, in the default slot. Example copy.</p>
     </SitePage>
-    <SitePage layout="split" size="headline" title="Get in touch." lede="Split: the words and body on the left, the aside on the right from lg up.">
+    <SitePage size="headline" title="Get in touch." lede="With an aside, which follows the body.">
       <p class="max-w-[46rem] text-muted-foreground">The body. Example copy.</p>
       <OutlineCard slot="aside"><p class="text-sm text-muted-foreground">The aside: channels, a form, a picture.</p></OutlineCard>
     </SitePage>
@@ -417,7 +416,7 @@ const personalSocials = [
         </Fragment>
         <div slot="note" class="flex flex-wrap items-center gap-3">
           <ul aria-label="Platforms" class="flex flex-wrap gap-3">
-            {platforms.map((p) => <Glass as="li" variant="clear" class="flex h-10 items-center gap-3 rounded-full px-4 text-sm font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>)}
+            {platforms.map((p) => <Glass as="li" class="flex h-10 items-center gap-3 rounded-full px-4 text-sm font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>)}
           </ul>
           <Button href="#" variant="link" size="sm" class="px-1">Build requirements<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
         </div>
@@ -475,14 +474,14 @@ const personalSocials = [
 
   <section id="piece-brand-hero" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">BrandHero</h2></Container>
-    <div data-hero="material-grid">
+    <div data-hero="material">
       <BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
-        <MaterialGrid slot="stage" />
+        <ShaderMaterial slot="stage" preset="copper-sweep" rendering="image" controls={false} loading="eager" class="absolute inset-0" />
         <Fragment slot="actions">
           <Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">What we do</Button>
         </Fragment>
-        <Glass slot="meta" variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-2 rounded-card px-4 py-3 text-sm text-foreground">
+        <Glass slot="meta" class="inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-2 rounded-card px-4 py-3 text-sm text-foreground">
           <span class="flex items-center gap-2"><span class="size-2 rounded-full bg-success"></span>Available for new projects</span>
           <span class="hidden h-4 w-px bg-border sm:block"></span>
           <span class="flex flex-wrap gap-x-3 gap-y-1 text-foreground/75">{stack.map((s) => <span>{s}</span>)}</span>
@@ -518,7 +517,7 @@ const personalSocials = [
         </Fragment>
       </BrandHero>
     </div>
-    <Container size="wide"><p class="text-sm text-muted-foreground">Left over the material grid with a smoke panel, left over a scene with a dot wordmark, left over the hatch, and centered over the rings with a resolving title.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Left over a material with the words on frosted glass, left over a scene with a dot wordmark, left over the hatch, and centered over the rings with a resolving title.</p></Container>
   </section>
 
   <section id="piece-personal-hero" class="flex flex-col gap-4 border-t pt-8">

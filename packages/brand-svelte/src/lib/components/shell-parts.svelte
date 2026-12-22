@@ -7,7 +7,7 @@
 	const toneClass: Record<string, string> = {
 		function: "text-(--code-token-function)",
 		string: "text-(--code-token-string)",
-		keyword: "text-(--code-token-keyword)",
+		keyword: "text-(--code-token-keyword) whitespace-nowrap",
 	};
 </script>
 

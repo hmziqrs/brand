@@ -73,8 +73,6 @@ export type ContactConfig = {
 
 export type Width = "narrow" | "wide";
 
-export type Layout = "stack" | "split" | "center";
-
 export type Side = "start" | "end";
 
 export type HeadingLevel = "h1" | "h2" | "h3" | "p";

@@ -10,6 +10,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
+	import Glass from "./glass.svelte";
 	import LineArt from "./line-art.svelte";
 	import Tag from "./tag.svelte";
 
@@ -24,8 +25,6 @@
 		href = "#",
 		as = "h3",
 		size = "md",
-		layout = "stack",
-		picture = "start",
 		more,
 		loading = "lazy",
 		fetchpriority,
@@ -37,22 +36,17 @@
 
 	const summary = $derived(summaryProp ?? dek);
 	const hasPicture = $derived(Boolean(image || art));
-	const row = $derived(size === "row");
-	const split = $derived(layout === "split" && !row);
-	const end = $derived(picture === "end");
 	const imageSrc = $derived(image ? (typeof image.src === "string" ? brandSite().link(image.src) : image.src.src) : undefined);
 	const imageWidth = $derived(image ? (image.width ?? (typeof image.src === "string" ? undefined : image.src.width)) : undefined);
 	const imageHeight = $derived(image ? (image.height ?? (typeof image.src === "string" ? undefined : image.src.height)) : undefined);
 
 	const titles = {
 		md: type.item,
-		row: type.item,
 		lg: "text-xl font-medium text-balance",
 		xl: type.section,
 	};
 	const summaries = {
 		md: "line-clamp-3 text-body text-muted-foreground",
-		row: "line-clamp-2 text-sm text-muted-foreground",
 		lg: "max-w-[52ch] text-lede text-muted-foreground",
 		xl: "max-w-[46ch] text-lede text-muted-foreground",
 	};
@@ -67,9 +61,6 @@
 	class={cn(
 		"group flex min-w-0 flex-col gap-4 outline-none",
 		!hasPicture && "rounded-card p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
-		split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-16" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-16"),
-		row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-6 sm:grid-cols-[9rem_minmax(0,1fr)]",
-		row && hasPicture && end && "grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[minmax(0,1fr)_9rem]",
 		className,
 	)}
 >
@@ -78,7 +69,7 @@
 			data-picture
 			class={cn(
 				"relative isolate block aspect-[16/10] overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
-				(split || row) && end && "order-last",
+				size === "xl" && "sm:aspect-[2/1] lg:aspect-[5/2]",
 				pictureClass,
 			)}
 		>
@@ -97,7 +88,7 @@
 			{:else if art}
 				<LineArt kind={art} />
 			{/if}
-			{#if tag}<Tag class="absolute bottom-3 start-3">{tag}</Tag>{/if}
+			{#if tag && image}<Glass as="span" class="absolute bottom-3 start-3 rounded-pill px-2 py-1 text-xs font-medium shadow-none">{tag}</Glass>{:else if tag}<Tag class="absolute bottom-3 start-3">{tag}</Tag>{/if}
 		</span>
 	{/if}
 	<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-6" : "gap-3")}>

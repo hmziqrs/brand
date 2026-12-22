@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { cn } from "$brand/brand-utils.js";
+	import { brandSite } from "$brand/site.js";
 	import { followGlow, glowMask } from "@hmziqrs/brand-core/motion/wash-glow";
 	import type { WashGlowProps } from "@hmziqrs/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 
 	let {
-		preset = "chalk-dunes",
+		preset = brandSite().material ?? undefined,
 		base = 0.1,
 		baseDark = 0.14,
 		glow = 0.3,

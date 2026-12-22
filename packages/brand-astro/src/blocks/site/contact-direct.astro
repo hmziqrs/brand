@@ -25,7 +25,7 @@ const cvLabel = labels?.cv ?? brandkit_kit_contact_cv();
 ---
 
 <div {...rest} data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
-  <Container size="wide" class="grid items-start gap-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+  <Container size="wide" class="flex flex-col gap-12 pt-16 md:pt-24">
     <div class="min-w-0">
       <h1 class="text-title font-semibold text-foreground">{data.title}</h1>
       {data.lede && <p class="mt-8 max-w-[34rem] text-lg text-pretty text-foreground">{data.lede}</p>}
@@ -41,7 +41,7 @@ const cvLabel = labels?.cv ?? brandkit_kit_contact_cv();
         </div>
       </OutlineCard>
     </div>
-    <div class="min-w-0 lg:pt-3">
+    <div class="min-w-0">
       {data.pick && <p class="mb-6 max-w-[34rem] text-lg text-foreground">{data.pick}</p>}
       <ContactChannels variant="cards" channels={data.channels} note={data.replies} />
     </div>
@@ -64,6 +64,6 @@ const cvLabel = labels?.cv ?? brandkit_kit_contact_cv();
   </Container>
 
   <Container size="wide" class="mt-24 md:mt-32">
-    <FaqSection faq={data.faq} class="[--pricing-top:var(--company-top,0px)]" />
+    <FaqSection faq={data.faq} />
   </Container>
 </div>

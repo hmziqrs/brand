@@ -35,7 +35,8 @@
 		exportPng?: (width: number) => Promise<Blob>;
 	} = $props();
 
-	const activePreset = $derived(preset ?? brandSite().material ?? (wash ? "copper-sweep" : "oxide-bloom"));
+	const activePreset = $derived(preset ?? brandSite().material ?? undefined);
+	const drawn = $derived(Boolean(recipe ?? activePreset));
 	const activeRendering = $derived(rendering ?? (wash ? "image" : "live"));
 	const activeAnimated = $derived(animated ?? false);
 	const activeControls = $derived(controls ?? !wash);
@@ -83,6 +84,7 @@
 	});
 </script>
 
+{#if drawn}
 <div bind:this={root} data-slot="shader-material" data-labels={needsMount ? JSON.stringify(text) : undefined} data-rendering={activeRendering} data-status={activeRendering === "image" ? "image" : "loading"} data-image-status={activeRendering === "image" ? "ready" : undefined} data-preset={activePreset} data-poster-preset={selected.id} data-recipe={recipe ? JSON.stringify(recipe) : undefined} data-time={time} data-animated={activeAnimated ? "true" : "false"} data-quality={quality} data-output={output} data-compare={compare} data-controls={activeControls ? "true" : "false"} data-loading={activeLoading} data-poster-custom={poster ? "true" : "false"} data-poster-state="source" data-poster-src={image.src} data-poster-srcset={image.srcset} data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined} class={cn(wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)} {...rest}>
 	<img data-shader-poster src={snapshot} {srcset} {sizes} loading={activeLoading} {fetchpriority} width={image.width} height={image.height} decoding="async" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" style:opacity={visualOpacity} style:mix-blend-mode={blend} />
 	{#if activeRendering === "live"}
@@ -94,3 +96,4 @@
 	{/if}
 	{#if wash}<div aria-hidden="true" class="absolute inset-0 bg-background/42 dark:bg-background/56"></div>{/if}
 </div>
+{/if}

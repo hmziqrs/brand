@@ -31,10 +31,10 @@
 <section
 	data-slot="settings-section"
 	aria-labelledby={titleId}
-	class={cn("flex flex-col gap-6 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-12", className)}
+	class={cn("flex flex-col gap-6", className)}
 	{...rest}
 >
-	<div data-slot="settings-section-header" class="flex flex-col gap-2 lg:pt-6">
+	<div data-slot="settings-section-header" class="flex flex-col gap-2">
 		<h2 id={titleId} class="text-base font-medium">
 			{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 		</h2>

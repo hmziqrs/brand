@@ -72,7 +72,7 @@ const Wrap = bare ? "div" : Section;
   {filters && <ReleaseFilters releases={releases} folds={folds} search={search} class={bare ? undefined : "mt-16"} />}
 
   <div class={bare ? undefined : filters ? "mt-12" : "mt-16 md:mt-24"}>
-    <ReleaseTimeline releases={releases} rail latest={latest?.v}>
+    <ReleaseTimeline releases={releases} latest={latest?.v}>
       {(r: Release, i: number) => {
         const folded = i >= open;
         const pic = art[r.v] !== undefined ? pictures[r.v] : undefined;

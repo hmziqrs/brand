@@ -63,14 +63,10 @@ The package root holds the stylesheets a kit or a site imports by file name.
 | `rings.css`         | Movement for `data-move` rings in an SVG; `data-paused` and reduced motion stop it                               | Both kits' `rings` component                                                                                                  |
 | `logo.css`          | Movement for a Wordmark or Mark with a look (`data-look`); the brand's own logo never moves                      | Both kits' `mark` and `wordmark` components                                                                                   |
 | `book.css`          | The closed 3D book (`data-slot="book"`), its faces and edges                                                     | Both kits' `book` components                                                                                                  |
-| `glass.css`         | The frosted surface (`data-slot="glass"`) and its frost, smoke, tint and clear looks                             | Both kits' `glass` components                                                                                                 |
+| `glass.css`         | The edge, shine and grain of a frosted panel (`data-slot="glass"`)                                               | Both kits' `glass` components                                                                                                 |
 | `materials.css`     | Metal drawn into shapes: a floor under the material keeps dark or light patches readable (`data-material-sheet`) | None in the kits; kept as a public export                                                                                     |
 | `resolve-title.css` | Letters of a resolve title (`data-slot="resolve-title"`) resolving in from a blur                                | Both kits' `resolve-title` components                                                                                         |
-| `live-carousel.css` | The live bento card (`data-slot="live-bento-card"`)                                                              | Both kits' `live-bento-card` components                                                                                       |
-| `material-text.css` | Text set in a material (`data-slot="material-text"`)                                                             | Both kits' `material-text` components                                                                                         |
 | `prose.css`         | Long-form text under `[data-slot="prose"]`, in the post, page and compact sizes                                  | Both kits' `prose` blocks                                                                                                     |
-
-`live-carousel-scenes.js` is a Vite-only module: it imports its pictures as `./live-media/*.png?url`, which only Vite resolves.
 
 ## Custom palette
 

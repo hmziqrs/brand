@@ -69,6 +69,38 @@
   }
 }
 
+@utility frost {
+  background-color: color-mix(in oklab, var(--background) 68%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: color-mix(in oklab, var(--background) 94%, transparent);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility frost-ink {
+  --muted-foreground: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  --code-token-function: color-mix(in oklab, var(--blue) 45%, var(--foreground));
+  --code-token-string: color-mix(in oklab, var(--green) 45%, var(--foreground));
+  --code-token-string-expression: var(--code-token-string);
+  --code-token-constant: color-mix(in oklab, var(--purple) 45%, var(--foreground));
+  --code-token-parameter: var(--foreground);
+  --code-token-comment: var(--muted-foreground);
+  --code-token-punctuation: var(--muted-foreground);
+  --code-token-link: var(--code-token-function);
+  --code-token-inserted: var(--code-token-string);
+  --code-token-deleted: color-mix(in oklab, var(--red) 40%, var(--foreground));
+  --code-token-changed: color-mix(in oklab, var(--yellow) 45%, var(--foreground));
+  color: var(--foreground);
+}
+
 @utility size-glyph {
   width: 0.875rem;
   height: 0.875rem;

@@ -17,7 +17,7 @@
 <TerminalWindow title="Terminal">
 	<TerminalBody>
 		{#each lines as line}
-			<TerminalLine {line} wrap />
+			<TerminalLine {line} />
 		{/each}
 	</TerminalBody>
 </TerminalWindow>

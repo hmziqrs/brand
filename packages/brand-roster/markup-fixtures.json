@@ -1367,7 +1367,6 @@
           }
         ],
         "skip": 0,
-        "rail": true,
         "latest": "1.2.0"
       }
     },
@@ -1469,34 +1468,6 @@
       },
       "slots": {
         "default": "<p>The build view, live.</p>"
-      }
-    },
-    "ReleaseDesk": {
-      "props": {
-        "releases": [
-          {
-            "v": "1.2.0",
-            "date": "2026-11-03",
-            "title": "Faster search",
-            "groups": [["Added", ["Search across every doc"]]]
-          },
-          {
-            "v": "1.1.0",
-            "date": "2026-09-14",
-            "title": "Dark mode",
-            "groups": [["Changed", ["Darker surfaces in dark mode"]]]
-          }
-        ],
-        "title": "Release notes",
-        "accent": "notes",
-        "lede": "Every change to the kit, newest first.",
-        "windowTitle": "Changelog",
-        "numbers": [["2", "Releases this quarter"]],
-        "open": 1
-      },
-      "slots": {
-        "default": "<p>v1.2.0 notes</p>",
-        "window": "<p>v1.2.0 notes</p>"
       }
     },
     "ReleaseTimelinePage": {
@@ -1703,7 +1674,6 @@
     },
     "Glass": {
       "props": {
-        "variant": "frost",
         "as": "div"
       },
       "slots": {
@@ -1721,28 +1691,6 @@
       "props": {
         "state": "on",
         "color": "var(--primary)"
-      }
-    },
-    "MaterialCard": {
-      "props": {
-        "title": "Copper sweep finish",
-        "href": "/materials/copper-sweep",
-        "named": true
-      },
-      "slots": {
-        "body": "<span>Warm metal with a slow sweep of light across the surface.</span>",
-        "footer": "<span>Read the finish notes</span>"
-      }
-    },
-    "MaterialStage": {
-      "props": {
-        "preset": "copper-sweep",
-        "title": "Product screen",
-        "padding": "md",
-        "named": true
-      },
-      "slots": {
-        "default": "<p>Ship notes stay inside the frame.</p><ul><li>Lattice</li><li>Ring</li></ul>"
       }
     },
     "CommandPalette": {
@@ -1837,9 +1785,6 @@
       "slots": {
         "default": "<p>Drag the window by its bar.</p>"
       }
-    },
-    "MaterialGrid": {
-      "props": {}
     },
     "DiagonalHatch": {
       "props": {}
@@ -2906,34 +2851,6 @@
         "picked": "mail"
       }
     },
-    "LiveBentoCard": {
-      "props": {
-        "items": [
-          {
-            "id": "one",
-            "type": "text",
-            "title": "Ship faster",
-            "body": "Plain words about the first scene."
-          },
-          {
-            "id": "two",
-            "type": "text",
-            "title": "Stay in sync",
-            "body": "Plain words about the second scene.",
-            "detail": "Two lines of detail"
-          }
-        ],
-        "label": "Highlights",
-        "autoplay": false
-      }
-    },
-    "MaterialText": {
-      "props": {
-        "look": {
-          "text": "Brand"
-        }
-      }
-    },
     "DocsReference": {
       "props": {
         "prefix": "docs",
@@ -3481,7 +3398,6 @@
         "title": "Plans for every team",
         "accent": "every team",
         "lede": "Pick the plan that fits how you work.",
-        "layout": "split",
         "more": {
           "label": "See all plans",
           "href": "/pricing"
@@ -3506,7 +3422,6 @@
         "accent": "every team",
         "lede": "Pick a plan, then talk to us if you need more.",
         "note": "Updated May 20, 2026",
-        "layout": "split",
         "back": {
           "label": "Back to home",
           "href": "/"
@@ -4118,27 +4033,6 @@
             "href": "/contact",
             "label": "Contact us"
           }
-        }
-      },
-      "slots": {}
-    },
-    "FaqDocument": {
-      "props": {
-        "data": {
-          "title": "Frequently asked questions",
-          "accent": "asked questions",
-          "entries": [
-            {
-              "id": "free",
-              "q": "Is it free to use?",
-              "a": "Yes. The kit is MIT licensed."
-            },
-            {
-              "id": "install",
-              "q": "How do I install it?",
-              "a": "Add the package and import the pieces you need."
-            }
-          ]
         }
       },
       "slots": {}

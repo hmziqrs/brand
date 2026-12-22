@@ -22,10 +22,8 @@ import type {
 } from "../data.ts";
 import type { DonateOption } from "../donate/chains.ts";
 import type { FirebaseAnalyticsConfig, FirebaseAnalyticsInput } from "../firebase-analytics.ts";
-import type { LiveBentoPreset, LiveBentoScene } from "../live-carousel.ts";
 import type { ShaderMountLabels } from "../shaders/mount.ts";
 import type { LogoLook } from "../logo.ts";
-import type { MaterialTextLook } from "../material-text.ts";
 import type { LineArtKind } from "../motion/line-art.ts";
 import type { RingMotion, RingPreset } from "../motion/rings.ts";
 import type { SceneKind } from "../motion/scenes/index.ts";
@@ -46,27 +44,9 @@ import type {
   NavItem,
   Newsletter,
   Picture,
-  Side,
   Social,
   TurnstileOptions,
 } from "../vocabulary.ts";
-
-export type MaterialGridProps = {
-  preset?: string;
-  presetLight?: string;
-  live?: boolean;
-  veil?: number;
-  veilLight?: number;
-  stain?: string;
-  stainLight?: string;
-  cell?: number;
-};
-
-export type MaterialTextProps = {
-  time?: number;
-  look?: Partial<MaterialTextLook>;
-  paused?: boolean;
-};
 
 export type AppMockProps = {
   kind?: "phone" | "desktop" | "web" | "terminal";
@@ -144,7 +124,6 @@ export type FooterColumnsProps = {
 };
 
 export type GlassProps = {
-  variant?: "frost" | "smoke" | "tint" | "clear";
   grain?: boolean;
   as?: "div" | "section" | "article" | "aside" | "nav" | "header" | "span" | "li";
 };
@@ -171,28 +150,6 @@ export type LineArtProps = {
   kind: LineArtKind;
   fit?: boolean;
   held?: boolean;
-};
-
-export type LiveBentoCardLabels = {
-  label: string;
-  roledescription: string;
-  slideRoledescription: string;
-  pause: string;
-  play: string;
-  slidePosition: (index: number, total: number) => string;
-  chooseScene: string;
-  showScene: (title: string) => string;
-};
-
-export type LiveBentoCardProps = {
-  preset?: LiveBentoPreset;
-  items?: readonly LiveBentoScene[];
-  label?: string;
-  autoplay?: boolean;
-  glass?: boolean;
-  interval?: number;
-  initial?: number;
-  labels?: Partial<LiveBentoCardLabels>;
 };
 
 export type MarkProps = {
@@ -431,9 +388,7 @@ export type PictureCardProps = {
   art?: LineArtKind;
   href?: string;
   as?: HeadingLevel;
-  size?: "md" | "lg" | "xl" | "row";
-  layout?: "stack" | "split";
-  picture?: Side;
+  size?: "md" | "lg" | "xl";
   more?: string;
   loading?: "lazy" | "eager";
   fetchpriority?: "high" | "low" | "auto";
@@ -910,27 +865,6 @@ export type CommandPaletteProps = {
   placeholder?: string;
   hotkey?: boolean;
   labels?: Partial<CommandPaletteLabels>;
-};
-
-export type MaterialCardProps = {
-  title: string;
-  preset?: string;
-  seed?: string;
-  href?: string;
-  named?: boolean;
-  animated?: boolean;
-  sizes?: string;
-};
-
-export type MaterialStageProps = {
-  preset?: string;
-  seed?: string;
-  window?: "solid" | "none";
-  title?: string;
-  padding?: "sm" | "md" | "lg";
-  named?: boolean;
-  animated?: boolean;
-  sizes?: string;
 };
 
 export type BentoProps = Record<never, never>;

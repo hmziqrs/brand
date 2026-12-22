@@ -21,7 +21,6 @@ import type {
   DocsTrailCrumb,
   DocsVersion,
 } from "../docs-reference.ts";
-import type { FaqDocumentData } from "../faq-document.ts";
 import type { FaqPageData } from "../faq-search.ts";
 import type { LegalDoc, LegalDocument } from "../legal-page.ts";
 import type { LineArtKind } from "../motion/line-art.ts";
@@ -271,7 +270,7 @@ export type PostMetaProps = {
 
 export type ReleaseNotesProps = {
   release: ChangeRelease;
-  variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
+  variant?: "grouped" | "summary";
   collapsible?: boolean;
   spots?: ChangeSpots;
   full?: ChangeRelease;
@@ -279,14 +278,13 @@ export type ReleaseNotesProps = {
 };
 
 export type ReleaseNotesLabels = {
-  kinds: string;
   hide: string;
   showAll: (count: number) => string;
 };
 
 export type TimelineProps<T = unknown> = {
   items: readonly T[];
-  variant?: "rail" | "stack" | "axis";
+  variant?: "rail" | "axis";
   current?: (item: T, index: number) => boolean;
   "data-slot"?: string;
 };
@@ -294,33 +292,7 @@ export type TimelineProps<T = unknown> = {
 export type ReleaseTimelineProps = {
   releases: ChangeRelease[];
   skip?: number;
-  rail?: boolean;
   latest?: string;
-};
-
-export type ReleaseDeskProps = {
-  releases: ChangeRelease[];
-  title: string;
-  accent?: string;
-  lede?: string;
-  preset?: string;
-  windowTitle: string;
-  numbers?: [string, string][];
-  filters?: boolean;
-  open?: number;
-  spots?: ChangeSpots;
-  links?: Link[];
-  search?: string;
-  latest?: boolean;
-  anchors?: boolean;
-  syncUrl?: boolean;
-  labels?: Partial<ReleaseDeskLabels>;
-};
-
-export type ReleaseDeskLabels = {
-  latest: string;
-  empty: string;
-  in: (kind: string) => string;
 };
 
 export type ReleaseFiltersProps = {
@@ -573,11 +545,6 @@ export type AboutPageProps = {
   note?: string;
   back?: { label: string; href: string };
   data: AboutPageData;
-};
-
-export type FaqDocumentProps = {
-  open?: boolean | readonly string[];
-  data: FaqDocumentData;
 };
 
 export type ChecksProps = {

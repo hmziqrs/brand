@@ -93,7 +93,7 @@
 
 	{#if start}
 		<Container size="wide" class="mt-16 md:mt-24">
-			<PictureCard title={start.title} dek={start.summary} art={start.art} href={start.href} as="h2" size="xl" layout="split" more={words.read} loading="eager">
+			<PictureCard title={start.title} dek={start.summary} art={start.art} href={start.href} as="h2" size="xl" more={words.read} loading="eager">
 				{#snippet head()}<PostMeta post={start} {tone} link={false} />{/snippet}
 			</PictureCard>
 		</Container>
@@ -130,9 +130,7 @@
 	</Container>
 
 	<Container size="wide" class="mt-24 md:mt-32">
-		<div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-			<h2 class={sectionTitle}>{words.shelf}</h2>
-		</div>
+		<h2 class={sectionTitle}>{words.shelf}</h2>
 		<TopicCards items={shelf} value={topic} onChange={pick} {tone} {all} class="mt-12" />
 	</Container>
 </div>

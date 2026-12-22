@@ -18,4 +18,4 @@
 	];
 </script>
 
-<ReleaseTimeline {releases} rail latest={releases[0].v} class="max-w-2xl" />
+<ReleaseTimeline {releases} latest={releases[0].v} class="max-w-2xl" />

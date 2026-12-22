@@ -5,7 +5,6 @@
 	import "@hmziqrs/brand-core/glass.css";
 
 	let {
-		variant = "frost",
 		grain = false,
 		as = "div",
 		class: className,
@@ -14,6 +13,6 @@
 	}: GlassProps & { class?: string; children?: Snippet } & Record<string, unknown> = $props();
 </script>
 
-<svelte:element this={as} data-slot="glass" data-glass={variant} data-grain={grain || undefined} class={cn(className)} {...rest}>
+<svelte:element this={as} data-slot="glass" data-grain={grain || undefined} class={cn("frost frost-ink", className)} {...rest}>
 	{@render children?.()}
 </svelte:element>

@@ -130,6 +130,7 @@ export type AboutEssayLabels = {
 export type AboutEssayProps = {
   data: AboutEssayData;
   href?: string;
+  preset?: string;
   workHref?: string;
   labels?: Partial<AboutEssayLabels>;
 };
@@ -225,7 +226,6 @@ export type SitePageProps = {
   lede?: string;
   note?: string;
   size?: "title" | "headline";
-  layout?: "stack" | "split";
   back?: Link;
 };
 

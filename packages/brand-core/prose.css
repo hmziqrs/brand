@@ -713,7 +713,25 @@
     color: var(--muted-foreground);
   }
 
+  [data-slot="prose"] .heading-anchor {
+    margin-inline-start: 0.5rem;
+    color: var(--muted-foreground);
+    font-weight: var(--font-weight-normal);
+    text-decoration-line: none;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+
+  [data-slot="prose"] :is(h2, h3, h4):hover > .heading-anchor,
+  [data-slot="prose"] .heading-anchor:focus-visible {
+    opacity: 1;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    [data-slot="prose"] .heading-anchor {
+      transition: none;
+    }
+
     [data-slot="prose"]
       a:where(
         :not(

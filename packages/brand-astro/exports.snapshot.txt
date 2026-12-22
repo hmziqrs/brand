@@ -16,7 +16,6 @@
 @hmziqrs/brand-astro/blocks/content/docs-sidebar.astro
 @hmziqrs/brand-astro/blocks/content/docs-title.astro
 @hmziqrs/brand-astro/blocks/content/download-page.astro
-@hmziqrs/brand-astro/blocks/content/faq-document.astro
 @hmziqrs/brand-astro/blocks/content/faq-page.astro
 @hmziqrs/brand-astro/blocks/content/install-block.astro
 @hmziqrs/brand-astro/blocks/content/install-page.astro
@@ -37,7 +36,6 @@
 @hmziqrs/brand-astro/blocks/content/provider-page.astro
 @hmziqrs/brand-astro/blocks/content/pull-quote.astro
 @hmziqrs/brand-astro/blocks/content/reading-shell.astro
-@hmziqrs/brand-astro/blocks/content/release-desk.astro
 @hmziqrs/brand-astro/blocks/content/release-filters.astro
 @hmziqrs/brand-astro/blocks/content/release-head.astro
 @hmziqrs/brand-astro/blocks/content/release-list.ts
@@ -158,7 +156,6 @@
 @hmziqrs/brand-astro/components/inline-code.astro
 @hmziqrs/brand-astro/components/line-art.astro
 @hmziqrs/brand-astro/components/list-row.astro
-@hmziqrs/brand-astro/components/live-bento-card.astro
 @hmziqrs/brand-astro/components/locale-switcher.astro
 @hmziqrs/brand-astro/components/localized-head.astro
 @hmziqrs/brand-astro/components/logo-letters.astro
@@ -167,10 +164,6 @@
 @hmziqrs/brand-astro/components/mark.astro
 @hmziqrs/brand-astro/components/marker.astro
 @hmziqrs/brand-astro/components/marquee.astro
-@hmziqrs/brand-astro/components/material-card.astro
-@hmziqrs/brand-astro/components/material-grid.astro
-@hmziqrs/brand-astro/components/material-stage.astro
-@hmziqrs/brand-astro/components/material-text.astro
 @hmziqrs/brand-astro/components/nav-bar-actions.astro
 @hmziqrs/brand-astro/components/nav-bar-menu.astro
 @hmziqrs/brand-astro/components/nav-bar.astro
@@ -463,7 +456,6 @@
 @hmziqrs/brand-core/download
 @hmziqrs/brand-core/email
 @hmziqrs/brand-core/events
-@hmziqrs/brand-core/faq-document
 @hmziqrs/brand-core/faq-search
 @hmziqrs/brand-core/feed
 @hmziqrs/brand-core/firebase-analytics
@@ -478,9 +470,6 @@
 @hmziqrs/brand-core/icon-pack
 @hmziqrs/brand-core/interactive
 @hmziqrs/brand-core/legal-page
-@hmziqrs/brand-core/live-carousel
-@hmziqrs/brand-core/live-carousel-scenes
-@hmziqrs/brand-core/live-carousel.css
 @hmziqrs/brand-core/llms
 @hmziqrs/brand-core/logo
 @hmziqrs/brand-core/logo-style
@@ -497,8 +486,6 @@
 @hmziqrs/brand-core/markdown/meta
 @hmziqrs/brand-core/markdown/processor
 @hmziqrs/brand-core/markdown/table
-@hmziqrs/brand-core/material-text
-@hmziqrs/brand-core/material-text.css
 @hmziqrs/brand-core/materials.css
 @hmziqrs/brand-core/messages/*
 @hmziqrs/brand-core/motion/book
@@ -509,7 +496,6 @@
 @hmziqrs/brand-core/motion/dot-name
 @hmziqrs/brand-core/motion/flow-wires
 @hmziqrs/brand-core/motion/heat-field
-@hmziqrs/brand-core/motion/hover-grid
 @hmziqrs/brand-core/motion/line-art
 @hmziqrs/brand-core/motion/pixel-name
 @hmziqrs/brand-core/motion/release-loop

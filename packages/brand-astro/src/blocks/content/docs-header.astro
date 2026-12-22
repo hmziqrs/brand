@@ -50,7 +50,7 @@ const productHtml = await slotHtml("product");
 const searchHtml = await slotHtml("search");
 ---
 
-<header {...rest} data-slot="docs-header" data-pagefind-ignore class={cn("sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm", className)}>
+<header {...rest} data-slot="docs-header" data-pagefind-ignore class={cn("sticky top-0 z-40 border-b frost-ink before:absolute before:inset-0 before:-z-10 before:frost", className)}>
   <div class="flex h-14 items-center gap-3 px-4 md:px-6">
     <a
       href={homeHref}
@@ -77,7 +77,7 @@ const searchHtml = await slotHtml("search");
           </summary>
           <ul
             aria-label={versionLabel}
-            class="absolute end-0 z-50 mt-1 flex min-w-36 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10"
+            class="absolute end-0 z-50 mt-1 flex min-w-36 flex-col gap-1 rounded-overlay frost frost-ink p-1 shadow-overlay ring-1 ring-foreground/10"
           >
             {versions.map((version) => (
               <li>

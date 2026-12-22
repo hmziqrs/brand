@@ -31,7 +31,7 @@
 		{sideOffset}
 		dir={direction.current}
 		class={cn(
-			"bg-popover text-popover-foreground data-open:animate-in data-open:fade-in-0 ring-foreground/10 min-w-36 rounded-overlay p-1 shadow-overlay ring-1 duration-100 z-50 origin-(--bits-menubar-content-transform-origin) overflow-hidden outline-none",
+			"frost frost-ink data-open:animate-in data-open:fade-in-0 ring-foreground/10 min-w-36 rounded-overlay p-1 shadow-overlay ring-1 duration-100 z-50 origin-(--bits-menubar-content-transform-origin) overflow-hidden outline-none",
 			className
 		)}
 		{...restProps}

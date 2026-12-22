@@ -53,7 +53,7 @@
 	const githubLabel = $derived(labels?.github ? labels.github(product) : brandkit_kit_docs_github({ product }));
 </script>
 
-<header {...rest} data-slot="docs-header" data-pagefind-ignore class={cn("sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm", className)}>
+<header {...rest} data-slot="docs-header" data-pagefind-ignore class={cn("sticky top-0 z-40 border-b frost-ink before:absolute before:inset-0 before:-z-10 before:frost", className)}>
 	<div class="flex h-14 items-center gap-3 px-4 md:px-6">
 		<a
 			href={homeHref}
@@ -75,7 +75,7 @@
 				</summary>
 				<ul
 					aria-label={versionLabel}
-					class="absolute end-0 z-50 mt-1 flex min-w-36 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10"
+					class="absolute end-0 z-50 mt-1 flex min-w-36 flex-col gap-1 rounded-overlay frost frost-ink p-1 shadow-overlay ring-1 ring-foreground/10"
 				>
 					{#each versions as version (version.href)}
 						<li>

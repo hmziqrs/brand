@@ -22,7 +22,7 @@ const Heading = `h${headingLevel}` as "h2";
   </div>
   <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),transparent_22%,transparent_78%,color-mix(in_oklab,var(--background)_70%,transparent))]"></div>
   <Container size="wide" class={cn("flex py-24", align === "right" ? "justify-end" : "justify-start")}>
-    <Glass variant="frost" grain class={cn("w-full rounded-card p-8 sm:p-12", width)}>
+    <Glass grain class={cn("w-full rounded-card p-8 sm:p-12", width)}>
       {title && <Heading class="text-headline font-medium text-balance">{title}</Heading>}
       {lede && <p class="mt-6 text-xl text-foreground">{lede}</p>}
       {

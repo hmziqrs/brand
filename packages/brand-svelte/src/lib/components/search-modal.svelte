@@ -125,7 +125,7 @@
 			class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
 		>
 			<Dialog.Title class="sr-only">{t.resultsLabel}</Dialog.Title>
-			<Glass data-slot="search-modal" variant="smoke" class={cn("relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay", className)} {...rest}>
+			<Glass data-slot="search-modal" class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)} {...rest}>
 				<div role="presentation" data-search-root onkeydown={onSearchKey}>
 					<label for={`${uid}-input`} class="sr-only">{t.resultsLabel}</label>
 					<div class="flex h-14 items-center gap-3 px-6">

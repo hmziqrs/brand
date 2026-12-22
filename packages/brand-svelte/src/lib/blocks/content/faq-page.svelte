@@ -54,7 +54,7 @@
 	const shownOf = (value: string) => (labels?.shownOf ? labels.shownOf(value) : brandkit_kit_faq_shown_of({ shown: value, total: entries.length }));
 </script>
 
-<div {...rest} data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-24', className)} {@attach delegateClicks((e) => inPage(e, top))}>
+<div {...rest} data-slot="faq-page" class={cn('flex flex-col gap-16 pt-16 pb-24 md:gap-24 md:pt-24 md:pb-32', className)} {@attach delegateClicks((e) => inPage(e, top))}>
 	<Section>
 		<div class="flex flex-col gap-6">
 			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-brand-display">{intro.title[1]}</span></h1>

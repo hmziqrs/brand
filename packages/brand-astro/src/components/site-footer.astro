@@ -55,7 +55,7 @@ const {
   contact,
   cta,
   aside,
-  preset = config.material ?? "folded-foil",
+  preset = config.material ?? undefined,
   "data-slot": dataSlot = "site-footer",
   labels,
   class: className,
@@ -107,7 +107,7 @@ const resolvedLegalAfter = `${legalAfterHtml}${legalAfterDashedHtml}`;
 const legalPresent = Boolean(legalHtml || legal?.trim());
 const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-control", focusRing);
 const signed = full && Boolean(signature) && !backdropOn;
-const materialStage = backdrop === "material" && !stageHtml;
+const materialStage = backdrop === "material" && Boolean(preset) && !stageHtml;
 ---
 
 <FooterShell
@@ -119,7 +119,7 @@ const materialStage = backdrop === "material" && !stageHtml;
   family={resolvedFamily}
   size={size}
   credit={creditProp}
-  class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && "dark", className ?? undefined)}
+  class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && preset && "dark", className ?? undefined)}
 >
   <Fragment slot="stage">
     {stageHtml ? <Fragment set:html={stageHtml} /> : materialStage ? (

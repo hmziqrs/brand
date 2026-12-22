@@ -5,7 +5,7 @@
 	const items: MarqueeItem[] = [
 		{ label: "Carousel", letter: "C", href: "#carousel" },
 		{ label: "Marquee", letter: "M", href: "#marquee" },
-		{ label: "LiveBentoCard", letter: "L", href: "#live-bento-card" },
+		{ label: "Pagination", letter: "P", href: "#pagination" },
 	];
 </script>
 

@@ -121,7 +121,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 				{/if}
 			</div>
 		</div>
-		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-sm backdrop-saturate-150">
+		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end frost">
 			<div class="h-(--cover-keep) w-full">
 				<div class={cn("mx-auto flex h-full w-full items-center px-6", container.wide)}>
 					<p data-post-cover-title class="truncate text-sm font-medium text-foreground">{title}</p>
@@ -190,13 +190,13 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		transition-delay: 120ms;
 	}
 
-	:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"])) {
+	:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"])::before) {
 		transition:
 			background-color 200ms ease-out,
 			backdrop-filter 200ms ease-out,
 			-webkit-backdrop-filter 200ms ease-out;
 	}
-	:global(html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"])) {
+	:global(html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky="true"]:not([data-variant="floating"])::before) {
 		background-color: transparent;
 		-webkit-backdrop-filter: none;
 		backdrop-filter: none;
@@ -207,7 +207,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		[data-post-cover-media],
 		[data-post-cover-strip],
 		[data-post-cover-title],
-		:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]) {
+		:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky="true"]::before) {
 			transition: none;
 		}
 	}
