@@ -64,7 +64,7 @@ export const tabStrip = {
 
 export const tabStripItem = {
   segmented:
-    "inline-flex h-full shrink-0 items-center justify-center whitespace-nowrap rounded-control-inner px-3 [&>svg]:me-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-foreground aria-selected:bg-primary/10 aria-selected:text-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground dark:aria-pressed:bg-primary/20 dark:aria-pressed:text-brand-ink dark:aria-selected:bg-primary/20 dark:aria-selected:text-brand-ink dark:aria-[current=page]:bg-primary/20 dark:aria-[current=page]:text-brand-ink",
+    "inline-flex h-full shrink-0 items-center justify-center whitespace-nowrap rounded-control-inner px-3 [&>svg]:me-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink aria-selected:bg-primary/10 aria-selected:text-brand-ink aria-[current=page]:bg-primary/10 aria-[current=page]:text-brand-ink dark:aria-pressed:bg-primary/20 dark:aria-selected:bg-primary/20 dark:aria-[current=page]:bg-primary/20",
   line: "-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground aria-selected:border-primary aria-selected:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground",
 } as const;
 
