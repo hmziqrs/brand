@@ -41,6 +41,12 @@ describe("sticky-nav", () => {
     );
   });
 
+  test("reads data-sticky written as true or false", async () => {
+    const header = (sticky: string) => `<header data-slot="nav-bar" data-sticky="${sticky}"></header>`;
+    expect(await run("sticky-nav", header("true"))).toEqual([]);
+    expect(await run("sticky-nav", header("false"))).toHaveLength(1);
+  });
+
   test("ignores a demo header inside main", async () => {
     expect(await run("sticky-nav", '<main><header data-slot="nav-bar"></header></main>')).toEqual([]);
   });

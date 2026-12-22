@@ -25,4 +25,5 @@ export const ruleFixes: Partial<Record<Rule, string>> = {
   "footer-form": "remove or move the newsletter/contact form out of the footer",
   "duplicate-lede": "remove the repeated lede/intro copy below the heading",
   "section-lede-prop": "delete lede from Section and SectionHead; page intros keep theirs",
+  "split-heading": "remove the two-column grid and put the heading above its content",
 };

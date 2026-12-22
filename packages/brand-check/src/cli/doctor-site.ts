@@ -14,6 +14,7 @@ type SiteConfig = {
   id: string;
   name?: string;
   maker?: string;
+  material?: string | null;
   sitemap?: string | false;
   family?: { sites?: readonly FamilySite[] };
   icons?: boolean | { dir: string };
@@ -244,4 +245,13 @@ export async function siteChecks(cwd: string, config: LoadedConfig | null): Prom
     checkDarkCard(context),
   ];
   return checks.filter((check) => check !== undefined);
+}
+
+export async function siteMaterialOf(cwd: string): Promise<string | undefined> {
+  const loaded = await loadSite(cwd);
+  if (loaded === undefined || !("site" in loaded)) return undefined;
+  const { id, family, material } = loaded.site;
+  if (typeof material === "string") return material;
+  const own = [...(family?.sites ?? []), ...(await loadRoster(cwd))].filter((site) => site.id === id);
+  return own.map((site) => site.material).find((name) => typeof name === "string");
 }

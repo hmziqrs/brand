@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Browser, PageError, View } from "../src/cli/review/browser.ts";
 import { capture, realErrors, tileOffsets } from "../src/cli/review/capture.ts";
+import { measureLayout, type Layout } from "../src/cli/review/layout.ts";
 import { findPages } from "../src/cli/review/pages.ts";
 import { serveBuild } from "../src/cli/review/server.ts";
 import { sheetHtml, writeSheets } from "../src/cli/review/sheet.ts";
@@ -112,7 +113,13 @@ describe("console errors", () => {
   });
 });
 
-function fakeBrowser(answer: { height: number; overflow: number; culprit: string }, errors: PageError[] = []) {
+const calm: Layout = { split: [], plainGlass: [], nestedGlass: [] };
+
+function fakeBrowser(
+  answer: { height: number; overflow: number; culprit: string },
+  errors: PageError[] = [],
+  layout: Layout = calm,
+) {
   const shots: string[] = [];
   const browser: Browser = {
     name: "playwright",
@@ -120,7 +127,10 @@ function fakeBrowser(answer: { height: number; overflow: number; culprit: string
     tab: () =>
       Promise.resolve({
         open: () => Promise.resolve(),
-        evaluate: (script) => Promise.resolve(script.includes("scrollHeight") ? JSON.stringify(answer) : true),
+        evaluate: (script) => {
+          if (script === measureLayout) return Promise.resolve(JSON.stringify(layout));
+          return Promise.resolve(script.includes("scrollHeight") ? JSON.stringify(answer) : true);
+        },
         screenshot: (path) => {
           shots.push(path);
           return Promise.resolve();
@@ -137,6 +147,18 @@ const view: View = { width: 1440, height: 900, theme: "dark" };
 
 describe("capture", () => {
   const job = { site: "site", target, view, dir: "/out", maxTiles: 2 };
+
+  test("reports split headings and misplaced glass once, at desktop width in dark", async () => {
+    const layout: Layout = { split: ["Why"], plainGlass: ["Panel"], nestedGlass: ["Inner"] };
+    const { browser } = fakeBrowser({ height: 900, overflow: 0, culprit: "" }, [], layout);
+    expect((await capture(browser, job)).problems).toEqual([
+      '/ at 1440 dark: heading "Why" has its text beside it; put the heading above its content',
+      '/ at 1440 dark: glass "Panel" sits on the plain page; put it over a material, picture or video',
+      '/ at 1440 dark: glass "Inner" sits inside glass; drop the inner one',
+    ]);
+    expect((await capture(browser, { ...job, view: { ...view, width: 390 } })).problems).toEqual([]);
+    expect((await capture(browser, { ...job, view: { ...view, theme: "light" } })).problems).toEqual([]);
+  });
 
   test("names the wide element and the console error, and counts tiles left out", async () => {
     const { browser, shots } = fakeBrowser({ height: 4000, overflow: 12, culprit: "<pre>" }, [{ text: "boom" }]);

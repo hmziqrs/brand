@@ -20,7 +20,8 @@ export type SourceRule =
   | "locale-links"
   | "kit-shadow"
   | "sources"
-  | "section-lede-prop";
+  | "section-lede-prop"
+  | "split-heading";
 export type HtmlRule =
   | "above-h1"
   | "labels"
@@ -32,6 +33,8 @@ export type HtmlRule =
   | "section-lede"
   | "gray-band"
   | "post-rows"
+  | "material-use"
+  | "glass-ground"
   | "unique-title"
   | "shared-og"
   | "empty-link"
@@ -86,6 +89,7 @@ export interface SourceOptions {
 export interface HtmlOptions {
   rules?: readonly Rule[];
   finished?: boolean;
+  siteMaterial?: string;
   exempt?: Exemption;
   cwd?: string;
   cache?: ScanCache;

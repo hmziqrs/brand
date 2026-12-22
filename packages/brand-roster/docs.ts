@@ -409,6 +409,11 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     where: "hmziq-brand check (default, source).",
   },
   {
+    name: "split-heading",
+    stops: "A heading on the left with its text on the right. Put the heading above its content.",
+    where: "hmziq-brand check (default, source) and review.",
+  },
+  {
     name: "above-h1",
     stops: "Visible content placed before the first h1 inside main (or body when no main exists).",
     where: "hmziq-brand check (default, HTML and source).",
@@ -453,6 +458,17 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     name: "post-rows",
     stops: "A PostList drawn as rows, list or archive. Use pictures or cards.",
     where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "material-use",
+    stops:
+      "Text on a material, more than three material surfaces besides the hero, or more than two materials on a page.",
+    where: "hmziq-brand check (default, HTML).",
+  },
+  {
+    name: "glass-ground",
+    stops: "Glass on the plain page or inside other glass.",
+    where: "hmziq-brand check (default, HTML, warning) and review.",
   },
   {
     name: "unique-title",

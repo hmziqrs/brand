@@ -1,5 +1,6 @@
 import type { Finding, HtmlRule } from "../types.ts";
 import { attr, classesOf, closest, find, findAll, hasSlot, insideSlot, squash, textOf, type Node } from "./dom.ts";
+import { glassGround } from "./material.ts";
 import { reportOn, siteFooter, siteHeader, type Page } from "./page.ts";
 
 const stickyClasses = new Set(["sticky", "fixed"]);
@@ -17,9 +18,11 @@ export const grayBandMessage =
 export const postRowsMessage = 'post list drawn as text rows; use variant="pictures" or variant="cards" on PostList';
 export const emptyLinkMessage = "no accessible name; add text, an aria-label, or alt text on the image inside it";
 
+const isSticky = (header: Node): boolean => (attr(header, "data-sticky") ?? "false") !== "false";
+
 function stickyNav(page: Page): Finding[] {
   const header = siteHeader(page);
-  if (header === undefined || attr(header, "data-sticky") !== undefined) return [];
+  if (header === undefined || isSticky(header)) return [];
   if (closest(header, (n) => classesOf(n).some((name) => stickyClasses.has(name))) !== undefined) return [];
   return [
     reportOn(page, "sticky-nav", {
@@ -133,11 +136,13 @@ export const lookRules: Partial<Record<HtmlRule, (page: Page) => Finding[]>> = {
   "gray-band": grayBand,
   "post-rows": postRows,
   "empty-link": emptyLink,
+  "glass-ground": glassGround,
 };
 
 export const repeatingRules: ReadonlySet<HtmlRule> = new Set<HtmlRule>([
   "sticky-nav",
   "flat-mark",
+  "glass-ground",
   "empty-link",
   "site-chrome",
   "unique-title",

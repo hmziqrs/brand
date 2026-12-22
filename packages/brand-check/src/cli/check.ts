@@ -13,9 +13,10 @@ import {
 import type { LoadedConfig, ResolvedScope } from "../config.ts";
 import { checkHtml, checkSource } from "../engine.ts";
 import { createScanCache, MissingRootError } from "../files.ts";
-import { allRules, htmlRules, optInRules, sourceRules } from "../rules.ts";
-import type { Finding, HtmlRule, Rule, ScanCache, SourceRule } from "../types.ts";
+import { allRules, htmlRules, optInRules, sourceRules, warningRules } from "../rules.ts";
+import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
+import { siteMaterialOf } from "./doctor-site.ts";
 import { ruleFixes } from "./fix.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
@@ -321,7 +322,7 @@ function defaultPlan(
     stylesheet,
     srcRules: rules.srcRules,
     pageRules: rules.pageRules,
-    warn: new Set(input.cliWarn.filter(isRule)),
+    warn: new Set([...warningRules, ...input.cliWarn.filter(isRule)]),
     format: input.format,
     since: input.values.since ?? loaded?.config.since,
   };
@@ -491,6 +492,11 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   }
 }
 
+async function pageOptions(rules: readonly HtmlRule[], cwd: string, cache: ScanCache): Promise<HtmlOptions> {
+  const siteMaterial = rules.includes("material-use") ? await siteMaterialOf(cwd) : undefined;
+  return { rules, cwd, cache, finished: true, ...(siteMaterial === undefined ? {} : { siteMaterial }) };
+}
+
 async function runDefault(plan: DefaultPlan, cache: ScanCache): Promise<Collected[]> {
   const findings: Finding[] = [];
   if (plan.paths.length > 0 && plan.srcRules.length > 0) {
@@ -505,7 +511,7 @@ async function runDefault(plan: DefaultPlan, cache: ScanCache): Promise<Collecte
     );
   }
   if (plan.htmlDir !== undefined && plan.pageRules.length > 0) {
-    findings.push(...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, cwd: plan.dir, cache, finished: true })));
+    findings.push(...(await checkHtml(plan.htmlDir, await pageOptions(plan.pageRules, plan.dir, cache))));
   }
   return [{ label: "", findings, warn: plan.warn }];
 }
@@ -530,7 +536,7 @@ async function runScope(run: ScopeRun, cache: ScanCache): Promise<Finding[]> {
   }
   if (run.htmlDir !== undefined && run.pageRules.length > 0) {
     findings.push(
-      ...(await checkHtml(run.htmlDir, { rules: run.pageRules, exempt, cwd: run.scope.dir, cache, finished: true })),
+      ...(await checkHtml(run.htmlDir, { ...(await pageOptions(run.pageRules, run.scope.dir, cache)), exempt })),
     );
   }
   return findings;

@@ -26,7 +26,8 @@ import { primitiveCopy } from "./rules/primitive-copy.ts";
 import { radiusNesting } from "./rules/radius.ts";
 import { scanScale } from "./rules/scale.ts";
 import { sectionLedeProp } from "./rules/section-lede-prop.ts";
-import { finishedBuildRules, htmlRules, optInRules, sourceRules } from "./rules.ts";
+import { splitHeading } from "./rules/split-heading.ts";
+import { finishedBuildRules, htmlRules, optInRules, sourceRules, warningRules } from "./rules.ts";
 import { pageOf } from "./rules/page.ts";
 import { suppressions } from "./rules/suppressions.ts";
 import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceOptions } from "./types.ts";
@@ -47,6 +48,7 @@ const scanners = {
   wrapper,
   "grey-surface": greySurface,
   "section-lede-prop": sectionLedeProp,
+  "split-heading": splitHeading,
 };
 const gates = { comments, suppressions };
 
@@ -245,7 +247,7 @@ async function checkBrand(ctx: RunCtx, requested: readonly Rule[]): Promise<Find
 export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise<Finding[]> {
   const cwd = options.cwd ?? process.cwd();
   const cache = options.cache ?? createScanCache();
-  const requested = (options.rules ?? htmlRules).filter(isHtmlRule);
+  const requested = (options.rules ?? htmlRules.filter((rule) => !warningRules.includes(rule))).filter(isHtmlRule);
   const rules = requested.filter((rule) => options.finished === true || !finishedBuildRules.includes(rule));
   const exempt = exemption(options.exempt, cwd);
   const files = await collectWithCache([dir], (file) => file.endsWith(".html"), { cwd, cache });
@@ -254,7 +256,7 @@ export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise
   const root = target.endsWith(".html") ? dirname(target) : target;
   const pages = files.map((file) => pageOf(root, file, contents.get(file) ?? ""));
   const found = pages.flatMap((page) => checkPage(page, new Set(rules.filter((rule) => !exempt(page.file, rule)))));
-  return [...found, ...checkSite(root, pages, { rules, exempt })];
+  return [...found, ...checkSite(root, pages, { rules, exempt, siteMaterial: options.siteMaterial })];
 }
 
 export { isLabel } from "./rules/labels.ts";

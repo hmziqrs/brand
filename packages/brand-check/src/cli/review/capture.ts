@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { analyticsHosts, type Browser, type PageError, type Tab, type Theme, type View } from "./browser.ts";
+import { checksLayout, layoutProblems, measureLayout, type Layout } from "./layout.ts";
 import type { Target } from "./pages.ts";
 
 export type Shots = { site: string; target: Target; view: View; tiles: string[]; scrolled?: string; footer?: string };
@@ -72,6 +73,9 @@ async function shoot(tab: Tab, job: CaptureJob, stem: string): Promise<Capture> 
   await tab.evaluate(setTheme(view.theme));
   await tab.evaluate(settle);
   const measured = JSON.parse(String(await tab.evaluate(measure))) as Measured;
+  const layout = checksLayout(view)
+    ? layoutProblems(JSON.parse(String(await tab.evaluate(measureLayout))) as Layout)
+    : [];
   const offsets = tileOffsets(measured.height, view.height);
   const footerAt = offsets.at(-1) ?? 0;
   const taken = offsets.slice(0, job.maxTiles);
@@ -90,6 +94,7 @@ async function shoot(tab: Tab, job: CaptureJob, stem: string): Promise<Capture> 
     ...(measured.overflow > 0
       ? [`${where}: page scrolls sideways by ${measured.overflow}px; first wide element ${measured.culprit}`]
       : []),
+    ...layout.map((problem) => `${where}: ${problem}`),
     ...realErrors(await tab.errors(), target).map((error) => `${where}: console error: ${error}`),
   ];
   const scrolled = tiles[1];

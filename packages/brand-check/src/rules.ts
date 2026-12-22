@@ -23,6 +23,7 @@ export const sourceRules: readonly SourceRule[] = [
   "kit-shadow",
   "sources",
   "section-lede-prop",
+  "split-heading",
 ];
 export const optInRules: readonly SourceRule[] = [
   "comments",
@@ -45,6 +46,8 @@ export const htmlRules: readonly HtmlRule[] = [
   "section-lede",
   "gray-band",
   "post-rows",
+  "material-use",
+  "glass-ground",
   "unique-title",
   "shared-og",
   "empty-link",
@@ -74,6 +77,7 @@ export const allRules = [
   "kit-shadow",
   "sources",
   "section-lede-prop",
+  "split-heading",
   "above-h1",
   "footer-form",
   "duplicate-lede",
@@ -83,9 +87,12 @@ export const allRules = [
   "section-lede",
   "gray-band",
   "post-rows",
+  "material-use",
+  "glass-ground",
   "unique-title",
   "shared-og",
   "empty-link",
   "missing-asset",
   "empty-search",
 ] as const;
+export const warningRules: readonly HtmlRule[] = ["glass-ground"];

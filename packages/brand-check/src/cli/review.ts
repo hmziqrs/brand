@@ -45,7 +45,9 @@ Options:
   --browser <name>   playwright or agent-browser; default the first one installed
   -h, --help         show this
 
-Exit 1 when a page of the site scrolls sideways or logs a console error, 2 for usage errors or no browser.`;
+At 1440 it also measures headings and glass in the page.
+Exit 1 when a page of the site scrolls sideways, logs a console error, has a heading with its text beside it,
+or has glass on the plain page or inside glass. Exit 2 for usage errors or no browser.`;
 
 type Options = {
   url?: string;
@@ -228,7 +230,7 @@ function printPages(captures: readonly Capture[]): void {
 
 function printProblems(problems: readonly string[]): void {
   if (problems.length === 0) {
-    console.log("\nNo sideways scrolling and no console errors.");
+    console.log("\nNo sideways scrolling, console errors, split headings or glass on the plain page.");
     return;
   }
   console.log(`\nProblems (${problems.length})`);

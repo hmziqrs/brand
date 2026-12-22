@@ -1,12 +1,17 @@
 import { readBuild } from "../build-files.ts";
 import type { Finding, HtmlRule, Rule } from "../types.ts";
 import { lookRules, repeatingRules } from "./look.ts";
+import { materialUse } from "./material.ts";
 import { mergeRepeats, pathOf, type Page } from "./page.ts";
 import { emptySearch, missingAsset, siteOf } from "./site-assets.ts";
 import { siteChrome } from "./site-chrome.ts";
 import { sharedOg, uniqueTitle } from "./site-meta.ts";
 
-type SiteRun = { rules: readonly HtmlRule[]; exempt: (file: string, rule: Rule) => boolean };
+type SiteRun = {
+  rules: readonly HtmlRule[];
+  exempt: (file: string, rule: Rule) => boolean;
+  siteMaterial?: string | undefined;
+};
 
 const depth = (page: Page): number => page.path.split("/").filter((segment) => segment !== "").length;
 
@@ -15,6 +20,7 @@ export function checkSite(dir: string, pages: readonly Page[], run: SiteRun): Fi
   const site = siteOf(sorted, readBuild(dir));
   const siteRules: Partial<Record<HtmlRule, () => Finding[]>> = {
     "site-chrome": () => siteChrome(sorted),
+    "material-use": () => sorted.flatMap((page) => materialUse(page, run.siteMaterial)),
     "unique-title": () => uniqueTitle(sorted, site.basePath),
     "shared-og": () => sharedOg(sorted, site.basePath),
     "missing-asset": () => missingAsset(sorted, site),
