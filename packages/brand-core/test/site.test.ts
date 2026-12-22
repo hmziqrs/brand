@@ -141,18 +141,21 @@ describe("the hmziq preset", () => {
     expect(hmziqMaterial("Fx")).toBe("copper-sweep");
     expect(hmziqMaterial("Sn")).toBe("brushed-alloy");
     expect(hmziqMaterial("Gf")).toBe("copper-sweep");
+    expect(hmziqMaterial("Bl")).toBeNull();
     expect(hmziqMaterial("Zz")).toBeNull();
   });
 
-  it("gives every family site a material the textures package has", () => {
-    for (const entry of hmziqSites) expect(texturesFor([entry.material ?? ""]).files, entry.id).not.toEqual([]);
+  it("gives every initiative site a material the textures package has", () => {
+    for (const entry of hmziqSites.filter((site) => site.material !== null))
+      expect(texturesFor([entry.material ?? ""]).files, entry.id).not.toEqual([]);
   });
 
-  it("shares one material per initiative and exposes the site's own", () => {
+  it("gives personal projects no material, initiatives one, and exposes the site's own", () => {
     const materials = (ids: string[]) =>
       new Set(hmziqSites.filter((entry) => ids.includes(entry.id)).map((entry) => entry.material));
     expect([...materials(["freeoxide", "gpui-starter", "gpui-query", "gpui-form"])]).toEqual(["copper-sweep"]);
-    expect(materials(["hmziq", "blog", "labs", "claude-multi"]).size).toBe(1);
+    expect([...materials(["hmziq", "blog", "labs", "claude-multi"])]).toEqual([null]);
+    expect(blog.material).toBeNull();
     expect(defineSite({ preset: hmziq, id: "gpui-form", url: "https://x.dev" }).material).toBe("copper-sweep");
     expect(defineSite({ preset: hmziq, id: "gpui-form", url: "https://x.dev", material: "terrazzo" }).material).toBe(
       "terrazzo",

@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "7175873bfc116a10104f3d1810c022823a75fed81fd22328a834661a2c7e3a98",
+  "digest": "0337f2d2efba75dda88d6bcc1416f58d08972871778e56b8f4da1b036a63454f",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -161,7 +161,7 @@
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "8dd2ce8d13718809fbb3321dfc7d96cda5d062043bd9a64295790b7ab1f12657"
+      "sha256": "623aea635015fd0901f5230065a7a0c97d9ed982408657513bdf586b6f9f782a"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -194,10 +194,6 @@
     {
       "path": "packages/brand-core/src/motion/heat-field.ts",
       "sha256": "5e504d1ee14bbaad07756668355d03e5171b183c4fe5aafcb45e089570be2c76"
-    },
-    {
-      "path": "packages/brand-core/src/motion/hover-grid.ts",
-      "sha256": "764419ba410f446c093eb5a5a69207295ff825e53774616bc8ce18729f7c738c"
     },
     {
       "path": "packages/brand-core/src/motion/line-art-kinds.ts",
@@ -289,11 +285,11 @@
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "08cf9a5cf5095361b9b9aecc9c31c10082f767bc5c592e4499a03111823c2de5"
+      "sha256": "88a17ab53e521ddb0541e01565f4692c6cd0e1ead08e727cd4cf8886493afe36"
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "f3ba0b23bc824a05b8250c27012e18e5ac9995abd8146f2377a2098474eb5558"
+      "sha256": "129c1f895a86a0ae763610efc113f824c331fc0045cdd54ace435643f59c9d7a"
     },
     {
       "path": "packages/brand-core/theme.css",
@@ -321,7 +317,7 @@
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "2f5f9e78d88613998fbe3e0175dc0175ab6a209bb2876fd7bc654266d573921f"
+      "sha256": "904678e156044dcff03d1f5895ba0f36dbcd1512a1b4d0e137f9bf7e85da468c"
     }
   ],
   "files": [

@@ -428,7 +428,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
       if (emit === false) return;
       const env = this.environment;
       if (env && env.name !== "client" && env.config?.consumer !== "client") return;
-      warnMissing((message) => this.warn(message));
+      if (options.emit) warnMissing((message) => this.warn(message));
       let files = textureFiles();
       if (emit !== "all") {
         const picked = texturesFor(emit);

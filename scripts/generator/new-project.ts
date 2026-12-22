@@ -100,8 +100,8 @@ const slug = name
 if (!slug) fail(`Can't make a package name from "${name}". Pass --name.`);
 const siteUrl = flags.url ? normalizeSiteUrl(flags.url) : "https://example.com";
 const known = hmziqSites.find((site) => site.id === slug && (!flags.url || site.href === siteUrl));
-const material = flags.material ?? known?.material ?? TEMPLATE_MATERIAL;
-if (!existsSync(join(root, "packages/brand-textures/shader-textures", `${material}-480.webp`)))
+const material = flags.material ?? (known ? known.material : TEMPLATE_MATERIAL);
+if (material && !existsSync(join(root, "packages/brand-textures/shader-textures", `${material}-480.webp`)))
   fail(`--material names no texture in packages/brand-textures/shader-textures: ${material}`);
 const letters = name.replace(/[^\p{L}\p{N}]/gu, "");
 const symbol = flags.symbol ?? known?.symbol ?? `${letters.charAt(0).toUpperCase()}${letters.charAt(1).toLowerCase()}`;
@@ -307,8 +307,7 @@ function renderIcons(): void {
         symbol,
         "--out",
         rendered,
-        "--material",
-        material,
+        ...(material ? ["--material", material] : []),
       ],
       { cwd: root, stdio: "pipe" },
     );
@@ -323,7 +322,7 @@ function renderIcons(): void {
   }
   const manifest = readJson<{ name?: string }>(join(assetsFolder, "site.webmanifest"));
   if (manifest.name !== name) throw new Error(`${assetsFolder} has the icons of "${manifest.name}", not "${name}".`);
-  console.log(`   icons: ${name} (${symbol}, ${material}) in ${relative(dest, assetsFolder)}/`);
+  console.log(`   icons: ${name} (${symbol}, ${material ?? "no material"}) in ${relative(dest, assetsFolder)}/`);
   if (!flags.material && !known) console.log("   Pass --material <name> to give the site its own material.");
 }
 
@@ -377,7 +376,7 @@ function presetRewrites(): [RegExp, string][] {
       'import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";\nimport { defineSite } from "@hmziqrs/brand-core/site";\n',
     ],
     [/^export default defineSite\(\{\n/m, "export default defineSite({\n  preset: hmziq,\n"],
-    ...(material === known.material ? ([[/^ {2}material: "[^"]*",\n/m, ""]] as [RegExp, string][]) : []),
+    ...(material === known.material ? ([[/^ {2}material: [^\n]*,\n/m, ""]] as [RegExp, string][]) : []),
     [/^ {2}maker: "[^"]*",\n/m, "maker" in known ? `  maker: ${JSON.stringify(known.maker)},\n` : ""],
     [/^ {2}socials: \[\n[\s\S]*?^ {2}\],\n/m, ""],
     [/^ {2}author: \{\n[\s\S]*?^ {2}\},\n/m, ""],

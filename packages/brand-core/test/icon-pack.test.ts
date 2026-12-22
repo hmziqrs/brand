@@ -44,15 +44,16 @@ describe("icon pack", () => {
   });
 
   it("ships hmziq's served files in logo exports", () => {
-    for (const file of iconPackFiles.filter((name) => name !== "favicon-light.svg")) {
+    for (const file of iconPackFiles) {
       expect(existsSync(iconsDir("hmziq") + file), `hmziq/${file}`).toBe(true);
     }
     const manifest = JSON.parse(readFileSync(`${iconsDir("hmziq")}site.webmanifest`, "utf8"));
     for (const icon of manifest.icons) expect(icon.src.startsWith("/")).toBe(false);
   });
 
-  it("gives hmziq one textured favicon for both page themes", () => {
-    expect(existsSync(`${iconsDir("hmziq")}favicon-light.svg`)).toBe(false);
-    expect(readFileSync(`${iconsDir("hmziq")}favicon.svg`, "utf8")).toContain("data:image/jpeg");
+  it("gives hmziq a dark light-page favicon", () => {
+    const svg = readFileSync(`${iconsDir("hmziq")}favicon-light.svg`, "utf8");
+    expect(svg).toMatch(/<rect [^>]*rx="[\d.]+" fill="#0A0A0A"\/>/);
+    expect(svg).toMatch(/<path [^>]*fill="#FAFAFA"\/>/);
   });
 });

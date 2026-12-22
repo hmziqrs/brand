@@ -62,7 +62,7 @@ function pickTextures(
   logger: AstroIntegrationLogger,
 ): { files: Set<string>; reason: string } {
   const all = () => new Set(textureFiles());
-  if (onDemand && !texturesDir) logger.warn(TEXTURES_MISSING);
+  if (onDemand && mode !== "auto" && !texturesDir) logger.warn(TEXTURES_MISSING);
   const scan = onDemand ? undefined : scanOutput(out, folder);
   if (scan) reportMissing(scan.missing, logger);
   if (mode === "all") return { files: all(), reason: 'textures: "all"' };

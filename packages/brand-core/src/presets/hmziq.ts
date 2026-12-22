@@ -2,7 +2,6 @@ import type { SitePreset } from "../site.ts";
 import type { FamilyEntry, Social } from "../vocabulary.ts";
 
 export const initiativeMaterials = {
-  hmziq: "hammered-silver",
   freeoxide: "copper-sweep",
   supernsh: "brushed-alloy",
   rustslop: "oxide-bloom",
@@ -16,7 +15,7 @@ const roster = [
     symbol: "Hq",
     href: "https://hmziq.rs",
     note: "Personal site",
-    material: initiativeMaterials.hmziq,
+    material: null,
   },
   {
     id: "blog",
@@ -24,7 +23,7 @@ const roster = [
     symbol: "Bl",
     href: "https://blog.hmziq.rs",
     note: "Writing",
-    material: initiativeMaterials.hmziq,
+    material: null,
     maker: "by hmziq",
   },
   {
@@ -33,7 +32,7 @@ const roster = [
     symbol: "Lb",
     href: "https://hmziq.xyz",
     note: "Experiments",
-    material: initiativeMaterials.hmziq,
+    material: null,
     maker: "by hmziq",
   },
   {
@@ -78,7 +77,7 @@ const roster = [
     symbol: "Cm",
     href: "https://claude-multi.hmziq.xyz",
     note: "Claude Code, any provider",
-    material: initiativeMaterials.hmziq,
+    material: null,
     maker: "by hmziq",
   },
   {

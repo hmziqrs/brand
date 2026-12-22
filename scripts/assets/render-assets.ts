@@ -97,10 +97,6 @@ if (packName !== undefined || packSymbol !== undefined || packIcon !== undefined
   const inRoster = family.find(
     (f) => f.name.toLowerCase() === packName.toLowerCase() || f.id === packName.toLowerCase(),
   );
-  if (inRoster?.id === "hmziq" && !packMaterial) {
-    console.error(`${packName} is already rendered at assets/logos/exports/hmziq/`);
-    process.exit(1);
-  }
   if (packMaterial && !existsSync(join(texturesRoot, `${packMaterial}-480.webp`))) {
     console.error(`render-assets: no material named ${packMaterial} in packages/brand-textures/shader-textures`);
     process.exit(1);
