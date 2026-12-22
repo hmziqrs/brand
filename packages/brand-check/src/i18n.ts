@@ -406,11 +406,29 @@ function checkOutput(ctx: Ctx, base: string): void {
   }
 }
 
-function scriptOf(locale: string): string | undefined {
+// why: Intl.Locale.maximize() returns ISO 15924 codes such as Aran and Jpan that the RegExp \p{sc=} property rejects.
+const UNICODE_SCRIPTS: Readonly<Record<string, readonly string[]>> = {
+  Aran: ["Arab"],
+  Hans: ["Hani"],
+  Hant: ["Hani"],
+  Hanb: ["Hani", "Bopo"],
+  Jpan: ["Hani", "Hira", "Kana"],
+  Kore: ["Hang", "Hani"],
+  Syre: ["Syrc"],
+  Syrj: ["Syrc"],
+  Syrn: ["Syrc"],
+  Latf: ["Latn"],
+  Latg: ["Latn"],
+  Cyrs: ["Cyrl"],
+  Geok: ["Geor"],
+};
+
+export function scriptPattern(locale: string): RegExp | undefined {
   try {
-    const script = new Intl.Locale(locale).maximize().script;
-    if (script === "Hans" || script === "Hant") return "Hani";
-    return script;
+    const code = new Intl.Locale(locale).maximize().script;
+    const scripts = code ? (UNICODE_SCRIPTS[code] ?? [code]) : [];
+    if (!scripts.length || scripts.includes("Latn")) return undefined;
+    return new RegExp(`[${scripts.map((script) => `\\p{sc=${script}}`).join("")}]`, "u");
   } catch {
     return undefined;
   }
@@ -437,8 +455,7 @@ function checkTranslated(ctx: Ctx): void {
   const base = merged(ctx.sources, ctx.base);
   for (const source of ctx.sources) {
     if (source.locale === ctx.base) continue;
-    const code = scriptOf(source.locale);
-    const script = code && code !== "Latn" ? new RegExp(`\\p{sc=${code}}`, "u") : undefined;
+    const script = scriptPattern(source.locale);
     for (const [key, value] of Object.entries(source.data)) {
       const english = base[key] ?? ctx.english[key];
       if (english === undefined) continue;

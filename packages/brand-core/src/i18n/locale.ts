@@ -1,4 +1,20 @@
-const RTL_SCRIPTS = new Set(["Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm", "Rohg", "Mand", "Samr", "Mend", "Yezi"]);
+const RTL_SCRIPTS = new Set([
+  "Arab",
+  "Aran",
+  "Hebr",
+  "Syre",
+  "Syrj",
+  "Syrn",
+  "Thaa",
+  "Syrc",
+  "Nkoo",
+  "Adlm",
+  "Rohg",
+  "Mand",
+  "Samr",
+  "Mend",
+  "Yezi",
+]);
 
 export type TextDirection = "ltr" | "rtl";
 

@@ -2,7 +2,15 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { checkI18n, i18nFailed, inputFiles, inputsHash, placeholdersIn, STAMP_FILE } from "../src/i18n.ts";
+import {
+  checkI18n,
+  i18nFailed,
+  inputFiles,
+  inputsHash,
+  placeholdersIn,
+  scriptPattern,
+  STAMP_FILE,
+} from "../src/i18n.ts";
 
 let dir = "";
 const schema = "https://inlang.com/schema/inlang-message-format";
@@ -224,5 +232,45 @@ describe("glossary", () => {
 describe("placeholdersIn", () => {
   test("lists the names in braces", () => {
     expect(placeholdersIn("Hi {name}, you have { count } new")).toEqual(["name", "count"]);
+  });
+});
+
+describe("locales brand ships no pack for", () => {
+  const audit = async (name: string, locale: string, translated: Record<string, string>) => {
+    put(`${name}/node_modules/@hmziqrs/brand-core/messages/kit/en.json`, {
+      $schema: schema,
+      brandkit_kit_save: "Save",
+      brandkit_kit_close: "Close",
+    });
+    put(`${name}/messages/brand/${locale}.json`, { $schema: schema, ...translated });
+    const findings = await checkI18n({
+      cwd: project(name, [brand, "./messages/brand/{locale}.json"], ["en", locale]),
+    });
+    return findings.filter((finding) => finding.code === "untranslated").map((finding) => finding.key);
+  };
+
+  test("checks Urdu, whose Nastaliq script code has no Unicode property", async () => {
+    expect(await audit("urdu", "ur", { brandkit_kit_save: "محفوظ کریں", brandkit_kit_close: "Shut" })).toEqual([
+      "brandkit_kit_close",
+    ]);
+  });
+
+  test("checks Japanese across kana and kanji", async () => {
+    expect(await audit("japanese", "ja", { brandkit_kit_save: "保存", brandkit_kit_close: "とじる" })).toEqual([]);
+    expect(await audit("japanese-latin", "ja", { brandkit_kit_save: "Hozon", brandkit_kit_close: "閉じる" })).toEqual([
+      "brandkit_kit_save",
+    ]);
+  });
+
+  test("skips the script test for a script Unicode does not encode", async () => {
+    expect(scriptPattern("tlh-Piqd")).toBeUndefined();
+    expect(await audit("klingon", "tlh-Piqd", { brandkit_kit_save: "pol", brandkit_kit_close: "SoQmoH" })).toEqual([]);
+  });
+
+  test("maps every variant code to a working pattern", () => {
+    expect(scriptPattern("ur")?.test("اردو")).toBe(true);
+    expect(scriptPattern("ko")?.test("닫기")).toBe(true);
+    expect(scriptPattern("zh-Hant")?.test("關閉")).toBe(true);
+    expect(scriptPattern("de")).toBeUndefined();
   });
 });
