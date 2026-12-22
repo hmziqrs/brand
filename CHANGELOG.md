@@ -6,6 +6,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Fixed
+
+- `brandTextures()` prints a warning in a SvelteKit build that uses a material without `@hmziqrs/brand-textures` installed. Before, the marks rendered flat with no message.
+- The badge on `PricingCard` sits beside the plan name. On a phone it covered the art.
+- Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
+- The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.
+- In the Svelte starter, error pages link to English docs when a page is not translated, and use the site's social image. Both led to pages that do not exist.
+
+## [0.4.0] - 2026-12-22
+
+_One look for each job, with the family header and footer built in._
+
 ### Added
 
 - `defineSite` takes `footer.backdrop`, `footer.command` and `footer.status`. `SiteFooter` reads them when the props are not passed, so `<SiteFooter />` draws the full footer. Pass `command={false}` or `status={false}` to drop one on a page.
@@ -93,11 +105,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - The `tunnel-share` template is an outlined card. It was glass on the plain page.
 - `hmziq-brand find glass` no longer suggests the removed `variant="frost"`, and the find choices no longer name removed pieces.
 - The `#` link beside a heading in posts and docs shows on hover and keyboard focus. It had no styles, so it always showed.
-- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. `brandTextures()` prints a warning in a SvelteKit build, and both dev servers print one when a page asks for a missing texture. Before, the marks rendered flat with no message.
-- The badge on `PricingCard` sits beside the plan name. On a phone it covered the art.
-- Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
-- The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.
-- In the Svelte starter, error pages link to English docs when a page is not translated, and use the site's social image. Both led to pages that do not exist.
+- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. Both dev servers print a warning when a page asks for a missing texture. Before, the marks rendered flat with no message.
 
 ## [0.3.6] - 2026-12-22
 
