@@ -83,6 +83,9 @@ the site config and the built pages, when they exist:
 | `sitemap`   | The build lacks `sitemap-index.xml` or `sitemap-0.xml`, or robots.txt omits the index                                            |
 | `dark-card` | The dark `--card` in the built CSS differs from `--background`                                                                   |
 
+When one of these fails on a build that is older than the site's sources or the
+installed kit, `doctor` says to rebuild first.
+
 ### review
 
 ```sh
@@ -99,15 +102,18 @@ from it. `--path` adds pages.
 
 It takes the same pages from the reference sites and puts header next to header
 and footer next to footer in one image. The `hmziq` profile compares with
-https://blog.hmziq.rs, https://gpui-starter.freeoxide.com and, for the landing
-page, https://brand.hmziq.rs. `--against` replaces them and `--no-against` turns
+https://blog.hmziq.rs and, for the landing page, https://brand.hmziq.rs, which it
+captures from top to bottom. `--against` replaces them and `--no-against` turns
 them off. A default reference is skipped while its live pages do not use the kit.
 
 At 1440 it measures the page too. It reports a heading with its text beside it,
 glass on the plain page and glass inside glass.
 
+A capture that fails is tried three times, and the other pages go on. The output
+ends with the captures still missing.
+
 It prints the image paths grouped by what to look at, and exits 1 for one of
-those, for sideways scrolling or for a console error. It uses Playwright when the project
+those, for sideways scrolling, for a console error or for a missing capture. It uses Playwright when the project
 can resolve it, then the `agent-browser` command. Images go to a temp folder, or
 to `--out`, which gets its own `.gitignore`.
 
@@ -121,7 +127,8 @@ hmziq-brand upgrade
 Moves every `@hmziqrs/brand-*` package in the repository to the latest version.
 Run it from the site's folder. It needs Bun and a clean git tree, and stops
 before changing anything if there are uncommitted changes or the packages'
-latest versions differ. It never commits or pushes.
+latest versions differ. `--dry-run` also works on a tree with changes. It never
+commits or pushes.
 
 It records what `check` already reports, writes the version into every
 `package.json`, runs `bun install`, and deletes the Astro, Vite, SvelteKit and
@@ -283,7 +290,7 @@ For anything else `find` prints the top three matches (`--limit <n>`, `--with-pr
 | `shared-og`         | HTML         | A page that uses the home page's social image                                                                                                                    |
 | `empty-link`        | HTML         | A link or button with no accessible name                                                                                                                         |
 | `missing-asset`     | HTML         | A same-site link, script or image that is not in the build or `_redirects`                                                                                       |
-| `empty-search`      | HTML         | A docs search with no items and no built index                                                                                                                   |
+| `empty-search`      | HTML         | A docs search with an empty list, or with no built index                                                                                                         |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,

@@ -28,6 +28,8 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 
 - **Page opening (`above-h1`):** Nothing above `<h1>` inside `<main>` (no eyebrows, kickers, or badges).
 - **One choice per job (hard rule):** Use the piece `find` marks as the one to use. A variant existing in the kit is not a reason to use it.
+- **Hero and closing band:** `HeroShell` opens a landing page and `<Section band="orange">` closes it. `find` and `show` warn about the pieces not to use.
+- **Screenshots of an app:** real captures in dark and light, shown with `<ThemedImage image={{ src: light, alt }} dark={dark} />`. Never simulate output in JavaScript or HTML.
 - **Reading order (hard rule):** People read top to bottom. Never put a heading on the left and its text on the right, in kit or hand-written markup (`split-heading`).
 - **Section headings (hard rule):** Never use horizontal/split section heading layouts (`layout="split"` is removed from `Section` and `SectionHead`; default is `"stack"`, only `"stack" | "center"` allowed). Omit section `lede` descriptions after headings — let the heading and content speak directly.
 - **Blog lists (hard rule):** Never list posts as plain vertical rows, on any page. Use `variant="pictures"` or `variant="cards"`, also for tags, categories and archives (`post-rows`).
@@ -42,5 +44,5 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 
 ## 4. Verify
 
-- Run `bunx hmziq-brand review` after any visual change and open the images. Rendering without errors is not the same as looking right.
+- Run `bunx hmziq-brand review` after any visual change and open the images. It works best with Playwright (`bun add -D playwright`). Rendering without errors is not the same as looking right.
 - Run `bunx hmziq-brand doctor`, `bunx hmziq-brand lint`, and `bunx hmziq-brand check --compact` (with built HTML so the page rules run). Use `--errors-only` or `--max <n>` to trim output.

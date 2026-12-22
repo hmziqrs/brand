@@ -6,6 +6,30 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `ThemedImage` takes `dark`, a second source shown in dark mode. `image` is then the light one.
+- `hmziq-brand find` has one answer for a closing call to action: `<Section band="orange">`.
+
+### Changed
+
+- `hmziq-brand review` captures the landing page of brand.hmziq.rs from top to bottom. It no longer compares with gpui-starter, whose live site does not use the kit yet.
+- `hmziq-brand find` leads more hero searches to `HeroShell`, and `Hero` is now a piece not to use. A search that names such a piece prints the warning from `show` and the piece to use instead.
+- `empty-search` fails a docs search whose list is empty, also when the search index is built.
+  - Migrate: pass `docsSearchItems(pages, locale, hrefFor)` to `DocsSearch`.
+- `hmziq-brand upgrade --dry-run` works on a git tree with changes.
+- The skills cover the footer's command and version, the hero and closing band, real app screenshots, testing an unpublished kit, social images per page, and Playwright for `review`.
+
+### Fixed
+
+- `hmziq-brand review` tries a failed capture three times and goes on with the other pages. It lists the captures still missing at the end and exits 1. Before, the first failure stopped the whole run.
+- `hmziq-brand doctor` says to rebuild first when a check fails on a build older than the sources or the installed kit. Before, it reported a gray dark card that the new kit had already fixed.
+- `brandTextures()` prints a warning in a SvelteKit build when a page uses a material without its textures.
+- The badge on `PricingCard` sits beside the plan name. On a phone it covered the art.
+- Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
+- The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.
+- In the Svelte starter, error pages link to English docs when a page is not translated, and use the site's social image. Both led to pages that do not exist.
+
 ## [0.4.0] - 2026-12-22
 
 _One look for each job, with the family header and footer built in._
@@ -97,11 +121,7 @@ _One look for each job, with the family header and footer built in._
 - The `tunnel-share` template is an outlined card. It was glass on the plain page.
 - `hmziq-brand find glass` no longer suggests the removed `variant="frost"`, and the find choices no longer name removed pieces.
 - The `#` link beside a heading in posts and docs shows on hover and keyboard focus. It had no styles, so it always showed.
-- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. `brandTextures()` prints a warning in a SvelteKit build, and both dev servers print one when a page asks for a missing texture. Before, the marks rendered flat with no message.
-- The badge on `PricingCard` sits beside the plan name. On a phone it covered the art.
-- Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
-- The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.
-- In the Svelte starter, error pages link to English docs when a page is not translated, and use the site's social image. Both led to pages that do not exist.
+- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. Both dev servers print a warning when a page asks for a missing texture. Before, the marks rendered flat with no message.
 
 ## [0.3.6] - 2026-12-22
 
