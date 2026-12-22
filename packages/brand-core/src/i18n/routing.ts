@@ -1,3 +1,4 @@
+import { applyTrailingSlash, type TrailingSlash } from "../paths.ts";
 import { matchLocale } from "./locale.ts";
 import type { FooterColumn, NavCta, NavItem } from "../vocabulary.ts";
 import { BRAND_BASE_LOCALE } from "./packs.ts";
@@ -6,6 +7,7 @@ export type LocaleRouting = {
   locales: readonly string[];
   baseLocale?: string;
   basePath?: string;
+  trailingSlash?: TrailingSlash;
 };
 
 export type LocaleSite = {
@@ -133,7 +135,7 @@ export function localizedPath(path: string, locale: string, routing: LocaleRouti
   const [route, suffix] = splitSuffix(`${stripLocale(withoutBase, routing.locales, baseLocale)}${rawSuffix}`);
   const prefix = locale === baseLocale ? "" : `/${locale}`;
   const tail = route === "/" ? prefix || "/" : `${prefix}${route}`;
-  return `${prefixBase}${tail}${suffix}`;
+  return applyTrailingSlash(`${prefixBase}${tail}${suffix}`, routing.trailingSlash);
 }
 
 export function localizedUrl(path: string, locale: string, url: string, routing: LocaleRouting): string {

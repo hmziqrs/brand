@@ -39,7 +39,8 @@ export type HtmlRule =
   | "shared-og"
   | "empty-link"
   | "missing-asset"
-  | "empty-search";
+  | "empty-search"
+  | "link-slash";
 export type Rule = SourceRule | HtmlRule;
 
 export type Exemption = readonly string[] | ((file: string, rule: Rule) => boolean);

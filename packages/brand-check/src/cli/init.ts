@@ -131,6 +131,7 @@ function uiScope(stylesheet: string | null): string {
     "empty-link",
     "missing-asset",
     "empty-search",
+    "link-slash",
   ];
   return `    {
       name: "ui",

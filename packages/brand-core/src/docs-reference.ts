@@ -1,4 +1,5 @@
 import { localizedPath } from "./i18n/routing.ts";
+import { applyTrailingSlash, type TrailingSlash } from "./paths.ts";
 import { slug } from "./scroll-spy.ts";
 import type { TocItem } from "./vocabulary.ts";
 
@@ -81,6 +82,7 @@ export type DocsSiteData = {
   menus?: Record<string, DocsMenuGroup[]>;
   pages: Record<string, DocsPageData>;
   order: string[];
+  trailingSlash?: TrailingSlash;
 };
 
 export type DocsLocaleSiteData = DocsSiteData;
@@ -118,6 +120,7 @@ export type DocsSiteConfig = {
   locales: string[];
   groupLabels?: Record<string, string>;
   versions?: DocsVersion[];
+  trailingSlash?: TrailingSlash;
 };
 
 export type DocsHeading = { id: string; label: string; level: 2 | 3 };
@@ -208,17 +211,17 @@ function resolveOrderPage(site: DocsSiteData, entry: string, locale: string): Do
   return findPageByTranslationKey(site, locale, entry) ?? findDocsPage(site, locale, entry);
 }
 
-export function docsHref(
-  site: Pick<DocsSiteData, "docsRoot" | "locale" | "locales">,
-  locale: string,
-  slugValue: string,
-): string {
+type DocsHrefSite = Pick<DocsSiteData, "docsRoot" | "locale" | "locales" | "trailingSlash">;
+
+export function docsHref(site: DocsHrefSite, locale: string, slugValue: string): string {
   const locales = siteLocales(site);
   const baseLocale = locales[0] ?? site.locale ?? "en";
   const root = normalizeDocsRoot(site.docsRoot);
   const clean = stripDocsIndex(slugValue);
   const path = root === "/" ? (clean ? `/${clean}` : "/") : clean ? `${root}/${clean}` : root;
-  return localizedPath(path, locale, { locales, baseLocale });
+  const href = localizedPath(path, locale, { locales, baseLocale });
+  if (site.trailingSlash === "always") return href.endsWith("/") ? href : `${href}/`;
+  return applyTrailingSlash(href, site.trailingSlash);
 }
 
 export function docsTrail(site: DocsSiteData, page: DocsPageData): DocsTrailCrumb[] {
@@ -355,7 +358,7 @@ type DocsBuilderContext = {
   locales: string[];
   allLocales: string[];
   baseLocale: string;
-  hrefSite: Pick<DocsSiteData, "docsRoot" | "locale" | "locales">;
+  hrefSite: DocsHrefSite;
 };
 
 function docsRecordKey(page: DocsPageData): string {
@@ -385,7 +388,12 @@ function docsBuilderContext(entries: DocsEntryInput[], config: DocsSiteConfig): 
     locales,
     allLocales,
     baseLocale,
-    hrefSite: { docsRoot, locale: baseLocale, locales: allLocales },
+    hrefSite: {
+      docsRoot,
+      locale: baseLocale,
+      locales: allLocales,
+      ...(config.trailingSlash ? { trailingSlash: config.trailingSlash } : {}),
+    },
   };
 }
 
@@ -533,7 +541,7 @@ function livePagesByTranslation(pages: Record<string, DocsPageData>): Map<string
 function applyDocsAlternates(
   pages: Record<string, DocsPageData>,
   allLocales: readonly string[],
-  hrefSite: Pick<DocsSiteData, "docsRoot" | "locale" | "locales">,
+  hrefSite: DocsHrefSite,
 ): Map<string, DocsPageData> {
   const live = livePagesByTranslation(pages);
   for (const page of Object.values(pages)) {
@@ -616,7 +624,7 @@ function applyDocsPageGroups(
 function docsMenuLink(
   page: DocsPageData,
   locale: string,
-  hrefSite: Pick<DocsSiteData, "docsRoot" | "locale" | "locales">,
+  hrefSite: DocsHrefSite,
   children: readonly DocsPageData[] = [],
 ): DocsMenuLink {
   return {
@@ -633,7 +641,7 @@ function docsMenuForLocale(
   localePages: readonly DocsPageData[],
   metaByKey: ReadonlyMap<string, DocsEntryMeta>,
   labels: ReadonlyMap<string, string | null>,
-  hrefSite: Pick<DocsSiteData, "docsRoot" | "locale" | "locales">,
+  hrefSite: DocsHrefSite,
 ): DocsMenuGroup[] {
   const slugs = new Set(localePages.map((page) => page.slug));
   const pageBySlug = new Map(localePages.map((page) => [page.slug, page] as const));
@@ -704,6 +712,7 @@ export function docsSiteFromEntries(entries: DocsEntryInput[], config: DocsSiteC
     menus,
     pages,
     order,
+    ...(config.trailingSlash ? { trailingSlash: config.trailingSlash } : {}),
   };
 }
 export function docsForLocale(site: DocsSiteData, locale: string): DocsSiteData {

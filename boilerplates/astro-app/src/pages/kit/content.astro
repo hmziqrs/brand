@@ -53,7 +53,7 @@ import { contactData } from "../../components/kit/company-data";
 import { multiReleases } from "../../components/kit/changelog-data";
 import { blogAuthor, blogPosts, blogTopics } from "../../components/kit/blog-data";
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const routing = { locales, baseLocale, basePath: siteConfig.basePath };
+const routing = { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash };
 const go = localizedHrefFor(locale, routing, docsForLocale(await docsSite(), locale).pages);
 const twins = new Set((await blogGroups()).filter((group) => group.byLocale[locale]).map((group) => group.slug));
 const postHref = (slug: string) => (twins.has(slug) ? go(`/blog/${slug}`) : localizedPath(`/blog/${slug}`, baseLocale, routing));

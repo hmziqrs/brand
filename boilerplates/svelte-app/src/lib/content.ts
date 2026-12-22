@@ -248,6 +248,7 @@ function docsBuilt(entries: DocsEntry[]): DocsSiteData {
     contentDir: "src/content/docs",
     docsRoot: "/docs",
     locales: [...LOCALES],
+    trailingSlash: siteConfig.trailingSlash,
   });
 }
 

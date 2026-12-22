@@ -496,6 +496,11 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     where: "hmziq-brand check (default, HTML).",
   },
   {
+    name: "link-slash",
+    stops: "A same-site link whose trailing slash differs from the linked page's canonical path.",
+    where: "hmziq-brand check (default, HTML, a warning).",
+  },
+  {
     name: "wrapper",
     stops:
       "A component whose only markup is one kit component with literal or forwarded props and no children of its own.",

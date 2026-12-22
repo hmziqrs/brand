@@ -131,7 +131,14 @@ describe("empty-link", () => {
     expect(await snippets("empty-link", body)).toEqual(['<a href="/x">', '<button type="button">']);
   });
 
+  test("reports a heading anchor whose only name is its # sign", async () => {
+    const body = '<h2 id="a">A<a href="#a"><span class="sr-only"></span>#</a></h2>';
+    expect(await snippets("empty-link", body)).toEqual(['<a href="#a">']);
+  });
+
   test.each([
+    '<h2 id="a">A<a href="#a" aria-label="A">#</a></h2>',
+    '<a href="/languages/c-sharp">C#</a>',
     '<a href="/x">Docs</a>',
     '<a href="/x" aria-label="GitHub"><svg></svg></a>',
     '<a href="/x"><img src="a.png" alt="Home"></a>',

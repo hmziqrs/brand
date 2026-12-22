@@ -181,6 +181,60 @@ describe("missing-asset", () => {
   });
 });
 
+describe("link-slash", () => {
+  const page = (path: string, body = "") =>
+    `<html><head><link rel="canonical" href="https://a.test${path}"></head><body>${body}</body></html>`;
+
+  test("reports a link that drops the slash of the page's canonical path", async () => {
+    const found = await check("link-slash", {
+      "index.html": page("/", '<a href="/docs/submit">Go</a><a href="/docs/submit?x=1#y">Go</a>'),
+      "docs/submit/index.html": page("/docs/submit/"),
+    });
+    expect(found.map((finding) => finding.text.split(" | ")[1])).toEqual([
+      "/docs/submit (canonical /docs/submit/)",
+      "/docs/submit?x=1#y (canonical /docs/submit/)",
+    ]);
+  });
+
+  test("reads the address of the site from any page when the home page is not built", async () => {
+    const link = '<a href="/base/docs/submit">Go</a><a href="https://a.test/base/docs/submit">Go</a>';
+    const found = await check("link-slash", {
+      "docs/index.html": page("/base/docs/", link),
+      "docs/submit/index.html": page("/base/docs/submit/"),
+    });
+    expect(found).toHaveLength(2);
+  });
+
+  test("reports a slash on a site whose pages have none", async () => {
+    const found = await check("link-slash", {
+      "index.html": page("/", '<a href="/faq/">FAQ</a>'),
+      "faq/index.html": page("/faq"),
+    });
+    expect(found).toHaveLength(1);
+  });
+
+  test("leaves matching links, files, other sites, redirects and pages with no canonical alone", async () => {
+    const links = [
+      "/",
+      "/docs/submit/",
+      "/docs/submit/#a",
+      "/feed.xml",
+      "https://b.test/docs/submit",
+      "/old",
+      "/bare",
+      "#a",
+    ];
+    const files = {
+      "index.html": page("/", links.map((href) => `<a href="${href}">Go</a>`).join("")),
+      "docs/submit/index.html": page("/docs/submit/"),
+      "feed.xml": "<rss/>",
+      "old/index.html": '<html><head><meta http-equiv="refresh" content="0;url=/"></head></html>',
+      "bare/index.html": "<html><body></body></html>",
+    };
+    expect(await check("link-slash", files)).toEqual([]);
+  });
+});
+
 describe("empty-search", () => {
   const panel = (attributes: string) => `<html><body><div data-docs-search-panel ${attributes}></div></body></html>`;
 

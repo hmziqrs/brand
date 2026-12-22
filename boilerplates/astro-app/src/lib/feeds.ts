@@ -7,19 +7,32 @@ import { baseLocale, locales, siteIndex } from "./site-index";
 function localizedEntries(entries: readonly SiteEntry[], locale: string): SiteEntry[] {
   return entries.map((entry) => ({
     ...entry,
-    path: localizedPath(entry.path, locale, { locales: entry.locales, baseLocale, basePath: site.basePath }),
+    path: localizedPath(entry.path, locale, {
+      locales: entry.locales,
+      baseLocale,
+      basePath: site.basePath,
+      trailingSlash: site.trailingSlash,
+    }),
   }));
 }
 
 function channelFor(locale: string, href: string): FeedChannel {
-  const home = new URL(localizedPath("/", locale, { locales, baseLocale, basePath: site.basePath }), site.url).href;
+  const home = new URL(
+    localizedPath("/", locale, { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash }),
+    site.url,
+  ).href;
   return {
     title: site.name,
     link: home,
     description: site.description,
     language: locale,
     locale,
-    selfUrl: localizedPath(href, locale, { locales, baseLocale, basePath: site.basePath }),
+    selfUrl: localizedPath(href, locale, {
+      locales,
+      baseLocale,
+      basePath: site.basePath,
+      trailingSlash: site.trailingSlash,
+    }),
     author: site.author?.name,
   };
 }

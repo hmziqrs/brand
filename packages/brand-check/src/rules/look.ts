@@ -125,10 +125,17 @@ function openingTag(node: Node): string {
   return `<${[node.name ?? "", ...parts].join(" ")}>`;
 }
 
+const anchorSign = /^[#¶§]+$/u;
+
+function unnamed(node: Node): boolean {
+  const name = squash(contentName(node));
+  return name === "" || ((attr(node, "href") ?? "").startsWith("#") && anchorSign.test(name));
+}
+
 function emptyLink(page: Page): Finding[] {
   return findAll(page.root, interactive)
     .filter((node) => closest(node, hidden) === undefined)
-    .filter((node) => squash(contentName(node)) === "" && !attr(node, "title")?.trim() && !labelled(node, page.root))
+    .filter((node) => unnamed(node) && !attr(node, "title")?.trim() && !labelled(node, page.root))
     .map((node) => reportOn(page, "empty-link", { node, message: emptyLinkMessage, snippet: openingTag(node) }));
 }
 
@@ -151,4 +158,5 @@ export const repeatingRules: ReadonlySet<HtmlRule> = new Set<HtmlRule>([
   "shared-og",
   "missing-asset",
   "empty-search",
+  "link-slash",
 ]);

@@ -284,6 +284,7 @@ For anything else `find` prints the top three matches (`--limit <n>`, `--with-pr
 | `empty-link`        | HTML         | A link or button with no accessible name                                                                                                                         |
 | `missing-asset`     | HTML         | A same-site link, script or image that is not in the build or `_redirects`                                                                                       |
 | `empty-search`      | HTML         | A docs search with no items and no built index                                                                                                                   |
+| `link-slash`        | HTML         | A same-site link whose trailing slash differs from the linked page's canonical path (a warning)                                                                  |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,
@@ -346,7 +347,7 @@ A scope without `rules` gets its profile's rules.
 - `hmziq`, the default: every non-opt-in rule (`colors`, `motion`, `controls`,
   `labels`, `scale`, `scale-names`, `radius-nesting`, `classes`,
   `primitive-copy`, `suppressions`, `kit-shadow`, `sources`,
-  `section-lede-prop`, `split-heading`, `above-h1`, `footer-form`, `duplicate-lede`, `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset`, `empty-search`).
+  `section-lede-prop`, `split-heading`, `above-h1`, `footer-form`, `duplicate-lede`, `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset`, `empty-search`, `link-slash`).
 - `core`: `colors`, `motion`, `above-h1`, `classes`, `primitive-copy` and
   `suppressions`. Sites with their own spacing and type scale, or their own UI
   primitives, use it.

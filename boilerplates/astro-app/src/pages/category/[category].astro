@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 }
 
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash });
 const label = decodeURIComponent(Astro.params.category ?? "");
 const posts = (await blogItems(locale, (slug) => go("/blog/" + slug + "/"))).filter((post) => post.topic === label);
 const groups = await blogGroups();

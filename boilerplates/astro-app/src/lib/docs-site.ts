@@ -66,5 +66,6 @@ async function buildDocsSite(): Promise<DocsSiteData> {
     github: site.github ?? "https://github.com/example",
     contentDir: "src/content/docs",
     locales: [...locales],
+    trailingSlash: site.trailingSlash,
   });
 }
