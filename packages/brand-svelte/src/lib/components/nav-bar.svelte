@@ -161,10 +161,10 @@
 	<div class="ms-auto flex items-center gap-2 @5xl:ms-0">
 		{@render end?.()}
 		{#if github}
-			<Button href={github} variant="outline" size="sm" class={cn("hidden @min-[40rem]:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</Button>
+			<Button href={github} variant="outline" size="sm" class={cn("hidden @min-[72rem]:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</Button>
 		{/if}
-		{#if secondary}<Button href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden @min-[40rem]:inline-flex">{secondary.label}</Button>{/if}
-		{#if barCta}<Button href={barCta.href} size="sm" class={cn("hidden @min-[40rem]:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</Button>{/if}
+		{#if secondary}<Button href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden @min-[72rem]:inline-flex">{secondary.label}</Button>{/if}
+		{#if barCta}<Button href={barCta.href} size="sm" class={cn("hidden @min-[48rem]:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</Button>{/if}
 		{#if toggle}<ThemeToggle data-nav-aura />{/if}
 		<details bind:this={phone} bind:open data-nav-bar-phone class="group @5xl:hidden">
 			<summary aria-label={menuLabel} data-nav-aura class={cn(buttonVariants({ variant: "ghost", size: "icon" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
