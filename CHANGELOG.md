@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-22
+
+_Every kit link follows the site's trailing slash setting._
+
 ### Added
 
 - `trailingSlash` in the input of `standardNotFoundPage`, `standardFaqIntro`, `llmsText` and `absoluteEntryUrl`, and in the site passed to `localizedAlternates` and `localizedSitemap`.
@@ -17,6 +21,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - The docs index in `DocsSidebar` and `DocsReference` opens in the same tab. It was marked as an external link.
 - `astro build` after a kit update renders Markdown again. It reused headings from the old version, which failed `empty-link`.
 - All links in a new project match the trailing slash of its pages.
+- Definitions in `RichBlocks` keep their text next to the term when a neighbor is taller.
 
 ## [0.4.2] - 2026-12-22
 
