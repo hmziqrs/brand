@@ -406,29 +406,12 @@ function checkOutput(ctx: Ctx, base: string): void {
   }
 }
 
-// why: Intl.Locale.maximize() returns ISO 15924 codes such as Aran and Jpan that the RegExp \p{sc=} property rejects.
-const UNICODE_SCRIPTS: Readonly<Record<string, readonly string[]>> = {
-  Aran: ["Arab"],
-  Hans: ["Hani"],
-  Hant: ["Hani"],
-  Hanb: ["Hani", "Bopo"],
-  Jpan: ["Hani", "Hira", "Kana"],
-  Kore: ["Hang", "Hani"],
-  Syre: ["Syrc"],
-  Syrj: ["Syrc"],
-  Syrn: ["Syrc"],
-  Latf: ["Latn"],
-  Latg: ["Latn"],
-  Cyrs: ["Cyrl"],
-  Geok: ["Geor"],
-};
+const NON_LATIN_LETTER = /(?!\p{sc=Latin})\p{L}/u;
 
 export function scriptPattern(locale: string): RegExp | undefined {
   try {
-    const code = new Intl.Locale(locale).maximize().script;
-    const scripts = code ? (UNICODE_SCRIPTS[code] ?? [code]) : [];
-    if (!scripts.length || scripts.includes("Latn")) return undefined;
-    return new RegExp(`[${scripts.map((script) => `\\p{sc=${script}}`).join("")}]`, "u");
+    const script = new Intl.Locale(locale).maximize().script;
+    return script && !script.startsWith("Lat") ? NON_LATIN_LETTER : undefined;
   } catch {
     return undefined;
   }
@@ -447,7 +430,7 @@ function untranslated(
   if (!letters.test(clean) || allow.has(clean) || /^(?:https?:|mailto:|[\w.+-]+@[\w.-]+$)/.test(clean))
     return undefined;
   if (clean === strip(english) && letters.test(strip(english))) return "is the same as English";
-  if (script && !script.test(clean)) return "has no letter of the locale's script";
+  if (script && !script.test(clean)) return "is written only in Latin letters";
   return undefined;
 }
 

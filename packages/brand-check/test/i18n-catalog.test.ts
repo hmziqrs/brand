@@ -262,15 +262,17 @@ describe("locales brand ships no pack for", () => {
     ]);
   });
 
-  test("skips the script test for a script Unicode does not encode", async () => {
-    expect(scriptPattern("tlh-Piqd")).toBeUndefined();
-    expect(await audit("klingon", "tlh-Piqd", { brandkit_kit_save: "pol", brandkit_kit_close: "SoQmoH" })).toEqual([]);
-  });
-
-  test("maps every variant code to a working pattern", () => {
-    expect(scriptPattern("ur")?.test("اردو")).toBe(true);
-    expect(scriptPattern("ko")?.test("닫기")).toBe(true);
-    expect(scriptPattern("zh-Hant")?.test("關閉")).toBe(true);
-    expect(scriptPattern("de")).toBeUndefined();
+  test("asks every language not written in Latin for a letter outside Latin", () => {
+    const alphabet = [..."abcdefghijklmnopqrstuvwxyz"];
+    const names = new Intl.DisplayNames(["en"], { type: "language", fallback: "none" });
+    const languages = alphabet
+      .flatMap((first) => alphabet.map((second) => first + second))
+      .filter((tag) => names.of(tag));
+    for (const tag of [...languages, "ckb", "yue", "pa-Arab", "zh-Hant", "tlh-Piqd"]) {
+      const latin = new Intl.Locale(tag).maximize().script?.startsWith("Lat") ?? true;
+      const pattern = scriptPattern(tag);
+      expect([tag, pattern === undefined]).toEqual([tag, latin]);
+      expect([tag, pattern?.test("Close")]).toEqual([tag, latin ? undefined : false]);
+    }
   });
 });

@@ -45,7 +45,7 @@
 		class={cn(buttonVariants({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
 	>
 		<Languages class="lucide" aria-hidden="true" />
-		<span lang={locale}>{endonym(locale)}</span>
+		<span lang={locale} dir="auto">{endonym(locale)}</span>
 		<span class="sr-only">{label}</span>
 	</summary>
 	<ul
@@ -63,7 +63,7 @@
 					aria-current={option.code === locale ? "true" : undefined}
 					class="flex items-center justify-between gap-3 rounded-overlay-inner px-2 py-2 text-sm hover:bg-muted"
 				>
-					<span>{endonym(option.code)}</span>
+					<span dir="auto">{endonym(option.code)}</span>
 					{#if option.code === locale}
 						<Check class="lucide" aria-hidden="true" />
 					{/if}

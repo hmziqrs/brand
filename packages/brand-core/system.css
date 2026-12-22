@@ -226,8 +226,7 @@
   .lucide {
     stroke-width: var(--icon-stroke);
   }
-  :where(:lang(ar, fa, ur, ps, sd, ug, ckb), :dir(rtl)),
-  :where(:lang(ar, fa, ur, ps, sd, ug, ckb)) * {
+  :where(:dir(rtl)) {
     letter-spacing: normal !important;
   }
   :where(:dir(rtl)):is(
