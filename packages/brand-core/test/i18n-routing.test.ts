@@ -56,6 +56,17 @@ describe("localizedPath", () => {
   });
 });
 
+describe("localizedPath and the trailing slash of the site", () => {
+  it("follows the setting and leaves files alone", () => {
+    const always = { locales, trailingSlash: "always" } as const;
+    expect(localizedPath("/docs/submit?x=1#y", "en", always)).toBe("/docs/submit/?x=1#y");
+    expect(localizedPath("/", "ar", always)).toBe("/ar/");
+    expect(localizedPath("/rss.xml", "ar", always)).toBe("/ar/rss.xml");
+    expect(localizedPath("/docs/", "en", { locales, trailingSlash: "never" })).toBe("/docs");
+    expect(localizedPath("/docs", "en", { locales })).toBe("/docs");
+  });
+});
+
 describe("localizedHrefFor", () => {
   const docPages = { intro: {}, install: {} };
   it("localizes every link to the locale and falls back to the base locale for a docs page the locale lacks", () => {

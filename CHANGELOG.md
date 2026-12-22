@@ -6,8 +6,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-22
+
+_Docs links keep their trailing slash, and review finishes when a screenshot fails._
+
 ### Added
 
+- `link-slash` warns about same-site links whose trailing slash differs from the linked page's canonical path.
+- `trailingSlash` in the docs site config and in the locale routing options.
+- `empty` in the `DocsSearch` labels.
 - `ThemedImage` takes `dark`, a second source shown in dark mode. `image` is then the light one.
 - `hmziq-brand find` has one answer for a closing call to action: `<Section band="orange">`.
 
@@ -30,6 +37,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
 - The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.
 - In the Svelte starter, error pages link to English docs when a page is not translated, and use the site's social image. Both led to pages that do not exist.
+- Docs sidebar, pager and search links follow the site's `trailingSlash`.
+- Heading anchors no longer add a "#" to table of contents labels, and they have an accessible name by default.
+- `empty-link` reports heading anchors whose only name is "#". After updating without `hmziq-brand upgrade`, delete `.astro` and `node_modules/.astro`, because Astro caches the old anchors.
+- `CopyRow` keeps a command on one line and scrolls inside the row.
+- A closing `Section` with a `band` touches the footer.
+- `DocsSearch` shows a message when it has no pages.
+- Inline code that wraps no longer leaves an empty chip.
+- Code in a `ProductWindow` panel has enough contrast on every texture.
+- `hmziq-brand i18n` compares message content instead of file times, and names the folder to delete when it has only file times.
 
 ## [0.4.0] - 2026-12-22
 

@@ -24,7 +24,7 @@ const pagePath = locals.originalPath ?? `${locals.originalPathname ?? Astro.url.
 const { go, nav, footer } = await siteChrome(locals);
 const localizedPathname = locals.originalPathname ?? Astro.url.pathname;
 const canonicalPathname = applyTrailingSlash(
-  localizedPath(localizedPathname, pageLocale, { locales, baseLocale, basePath: site.basePath }),
+  localizedPath(localizedPathname, pageLocale, { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash }),
   site.trailingSlash,
 );
 const canonical = new URL(canonicalPathname, site.url).href;

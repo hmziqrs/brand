@@ -8,6 +8,8 @@ export const missingAssetMessage =
 export const emptySearchMessage =
   "docs search has nothing to search; pass items to DocsSearch, or build the index with brand({ search: true }) and pagefind installed";
 
+export const linkSlashMessage =
+  "link and page disagree on the trailing slash, so the visitor is redirected or gets a 404; use the page's canonical path";
 export const emptySearchListMessage =
   "docs search opens with an empty list; pass items={docsSearchItems(pages, locale, hrefFor)} to DocsSearch";
 
@@ -83,6 +85,50 @@ export function missingAsset(pages: readonly Page[], site: Site): Finding[] {
             }),
           ),
       ),
+    );
+}
+
+const slashless = (path: string): string => path.replace(/\/+$/, "");
+
+function withOrigin(pages: readonly Page[], site: Site): Site {
+  if (site.origin !== undefined) return site;
+  for (const page of pages) {
+    const canonical = page.redirect ? undefined : canonicalOf(page);
+    const own = slashless(encodeURI(page.path));
+    if (canonical === undefined || own === "" || !slashless(canonical.pathname).endsWith(own)) continue;
+    return { ...site, origin: canonical.origin, basePath: slashless(canonical.pathname).slice(0, -own.length) };
+  }
+  return site;
+}
+
+function canonicalPaths(pages: readonly Page[], site: Site): Map<string, string> {
+  const paths = new Map<string, string>();
+  for (const page of pages) {
+    const canonical = canonicalOf(page);
+    if (page.redirect || canonical === undefined) continue;
+    const path = sitePath(canonical.href, page, site);
+    if (path !== undefined && slashless(path) !== "" && slashless(path) === slashless(encodeURI(page.path)))
+      paths.set(slashless(path), path);
+  }
+  return paths;
+}
+
+export function linkSlash(pages: readonly Page[], found: Site): Finding[] {
+  const site = withOrigin(pages, found);
+  const canonical = canonicalPaths(pages, site);
+  return pages
+    .filter((page) => page.document && !page.redirect)
+    .flatMap((page) =>
+      findAll(page.root, (node) => node.name === "a").flatMap((node) => {
+        const href = attr(node, "href")?.trim() ?? "";
+        if (href === "" || href.startsWith("#") || href.startsWith("?")) return [];
+        const path = sitePath(href, page, site);
+        const wanted = path === undefined ? undefined : canonical.get(slashless(path));
+        if (wanted === undefined || wanted === path) return [];
+        return [
+          reportOn(page, "link-slash", { node, message: linkSlashMessage, snippet: `${href} (canonical ${wanted})` }),
+        ];
+      }),
     );
 }
 

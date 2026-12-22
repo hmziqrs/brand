@@ -16,8 +16,9 @@ import { fileTree, parseFileTree } from "../src/markdown/file-tree";
 import { flow } from "../src/markdown/flow";
 import { createMarkdownProcessor } from "../src/markdown/processor";
 import { parseMarkdown, headingsFromHast } from "../src/markdown/extract";
+import { tocFrom } from "../src/scroll-spy";
 import { canonicalLang, brandLangs } from "../src/markdown/langs";
-import { el, text } from "../src/markdown/hast";
+import { el, text, textOf } from "../src/markdown/hast";
 import type { Root } from "hast";
 
 let sample = "";
@@ -45,16 +46,16 @@ beforeAll(async () => {
 describe("headingAnchor", () => {
   it("anchors h2 and h3 with the slug of their text and a permalink", () => {
     expect(sample).toContain(
-      '<h2 id="framework">Framework<a class="heading-anchor" href="#framework"><span class="sr-only"></span>#</a></h2>',
+      '<h2 id="framework">Framework<a class="heading-anchor" href="#framework" aria-label="Framework"></a></h2>',
     );
     expect(sample).toContain(
-      '<h3 id="why-not-the-others">Why not the others<a class="heading-anchor" href="#why-not-the-others"><span class="sr-only"></span>#</a></h3>',
+      '<h3 id="why-not-the-others">Why not the others<a class="heading-anchor" href="#why-not-the-others" aria-label="Why not the others"></a></h3>',
     );
   });
 
   it("slugs the whole heading, inline code included", () => {
     expect(sample).toContain(
-      '<h3 id="what-a-text-fence-is-for">What a <code>text</code> fence is for<a class="heading-anchor" href="#what-a-text-fence-is-for"><span class="sr-only"></span>#</a></h3>',
+      '<h3 id="what-a-text-fence-is-for">What a <code>text</code> fence is for<a class="heading-anchor" href="#what-a-text-fence-is-for" aria-label="What a text fence is for"></a></h3>',
     );
   });
 
@@ -65,10 +66,24 @@ describe("headingAnchor", () => {
 
   it("numbers repeated texts the github-slugger way, so no two anchors share an id", async () => {
     const html = await render("## Setup\nfirst\n\n## Setup\nsecond\n\n### Setup\nthird\n\n#### Setup\nfourth\n");
-    expect(html).toContain('<h2 id="setup">Setup<a class="heading-anchor" href="#setup">');
-    expect(html).toContain('<h2 id="setup-1">Setup<a class="heading-anchor" href="#setup-1">');
-    expect(html).toContain('<h3 id="setup-2">Setup<a class="heading-anchor" href="#setup-2">');
-    expect(html).toContain('<h4 id="setup-3">Setup<a class="heading-anchor" href="#setup-3">');
+    expect(html).toContain('<h2 id="setup">Setup<a class="heading-anchor" href="#setup" aria-label="Setup">');
+    expect(html).toContain('<h2 id="setup-1">Setup<a class="heading-anchor" href="#setup-1" aria-label="Setup">');
+    expect(html).toContain('<h3 id="setup-2">Setup<a class="heading-anchor" href="#setup-2" aria-label="Setup">');
+    expect(html).toContain('<h4 id="setup-3">Setup<a class="heading-anchor" href="#setup-3" aria-label="Setup">');
+  });
+});
+
+describe("heading text next to its anchor", () => {
+  it("keeps the anchor out of the text a table of contents reads, and keeps a # of the heading", async () => {
+    const tree = unified().use(remarkParse).use(remarkRehype);
+    const root = await tree.use(headingAnchor).run(tree.parse("## Start from a struct\n\n## C#\n"));
+    const texts: string[] = [];
+    visit(root, "element", (node) => {
+      if (node.tagName === "h2") texts.push(textOf(node));
+    });
+    expect(texts).toEqual(["Start from a struct", "C#"]);
+    const toc = tocFrom(texts.map((value, index) => ({ depth: 2, slug: `h-${index}`, text: value })));
+    expect(toc.map((item) => item.label)).toEqual(["Start from a struct", "C#"]);
   });
 });
 
@@ -551,7 +566,7 @@ describe("createMarkdownProcessor", () => {
       headingLabel: "Section link",
     });
     expect(html).toContain('aria-label="Copy snippet"');
-    expect(html).toContain('<span class="sr-only">Section link</span>#</a>');
+    expect(html).toContain('href="#part" aria-label="Section link"></a>');
   });
 });
 

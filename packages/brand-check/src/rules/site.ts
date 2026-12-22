@@ -3,7 +3,7 @@ import type { FamilyIcon, Finding, HtmlRule, Rule } from "../types.ts";
 import { flatMark, lookRules, repeatingRules } from "./look.ts";
 import { materialUse } from "./material.ts";
 import { mergeRepeats, pathOf, type Page } from "./page.ts";
-import { emptySearch, missingAsset, siteOf } from "./site-assets.ts";
+import { emptySearch, linkSlash, missingAsset, siteOf } from "./site-assets.ts";
 import { siteChrome } from "./site-chrome.ts";
 import { sharedOg, uniqueTitle } from "./site-meta.ts";
 
@@ -27,6 +27,7 @@ export function checkSite(dir: string, pages: readonly Page[], run: SiteRun): Fi
     "shared-og": () => sharedOg(sorted, site.basePath),
     "missing-asset": () => missingAsset(sorted, site),
     "empty-search": () => emptySearch(sorted, site),
+    "link-slash": () => linkSlash(sorted, site),
   };
   return run.rules.flatMap((rule) => {
     const look = lookRules[rule];

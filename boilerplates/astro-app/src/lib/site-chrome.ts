@@ -11,7 +11,11 @@ type LocaleLocals = { locale?: string };
 export async function siteGo(locals: LocaleLocals) {
   const locale = locals.locale ?? getLocale();
   const docs = docsForLocale(await docsSite(), locale);
-  return localizedHrefFor(locale, { locales, baseLocale, basePath: site.basePath }, docs.pages);
+  return localizedHrefFor(
+    locale,
+    { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash },
+    docs.pages,
+  );
 }
 
 export async function siteChrome(locals: LocaleLocals) {

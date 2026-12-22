@@ -292,6 +292,7 @@ describe("scope resolution", () => {
       "empty-link",
       "missing-asset",
       "empty-search",
+      "link-slash",
     ]);
     expect(scope?.sourceRules).toContain("classes");
     expect(scope?.sourceRules).not.toContain("comments");

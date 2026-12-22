@@ -76,6 +76,7 @@ const builtPageRules = [
   "empty-link",
   "missing-asset",
   "empty-search",
+  "link-slash",
 ] as const;
 
 const blockFrames = "apps/site/dist/blocks/*/*/frame/**";

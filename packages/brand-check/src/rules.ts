@@ -53,6 +53,7 @@ export const htmlRules: readonly HtmlRule[] = [
   "empty-link",
   "missing-asset",
   "empty-search",
+  "link-slash",
 ];
 export const finishedBuildRules: readonly HtmlRule[] = ["missing-asset", "empty-search"];
 export const allRules = [
@@ -94,5 +95,6 @@ export const allRules = [
   "empty-link",
   "missing-asset",
   "empty-search",
+  "link-slash",
 ] as const;
-export const warningRules: readonly HtmlRule[] = ["glass-ground"];
+export const warningRules: readonly HtmlRule[] = ["glass-ground", "link-slash"];

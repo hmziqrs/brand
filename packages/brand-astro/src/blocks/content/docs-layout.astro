@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { Pencil } from "@lucide/astro";
 import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
+import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
 import { docsForLocale, docsHref, docsNeighboursV2, docsSearchItems, docsTrail } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
@@ -59,12 +60,13 @@ const {
 } = Astro.props as Props;
 
 const resolvedLocale = locale ?? page.locale ?? getLocale();
-const localized = docsForLocale(site, resolvedLocale);
+const localized = docsForLocale({ ...site, trailingSlash: site.trailingSlash ?? config.trailingSlash }, resolvedLocale);
+const slashed = <T extends { href?: string }>(link: T): T => (link.href ? { ...link, href: applyTrailingSlash(link.href, localized.trailingSlash) } : link);
 const hrefForSlug = (slug: string) => docsHref(localized, resolvedLocale, slug);
 const home = homeHref ?? site.homeHref ?? hrefForSlug("");
 const versionsResolved = versions ?? site.versions;
-const trailResolved = trail ?? docsTrail(localized, page);
-const neighbours = prev || next ? { prev, next } : docsNeighboursV2(localized, page);
+const trailResolved = (trail ?? docsTrail(localized, page)).map(slashed);
+const neighbours = prev || next ? { prev: prev && slashed(prev), next: next && slashed(next) } : docsNeighboursV2(localized, page);
 const tocResolved = [...(toc ?? [])];
 const groupText = page.group ?? (page.groupPath?.length ? page.groupPath.join(" / ") : "");
 const ordered = localized.order.map((slug) => localized.pages[slug]).filter(Boolean);

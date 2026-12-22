@@ -61,7 +61,7 @@
 	{:else if navProps}
 		<NavBar currentPath={path} {...navProps} toggle={navProps.toggle ?? true} end={navEnd} />
 	{/if}
-	<main id="main" tabindex="-1" class={cn("flex-1 outline-none", rhythms[rhythm], mainClassName)}>
+	<main id="main" tabindex="-1" class={cn("flex-1 outline-none has-[>[data-band]:nth-last-child(1_of_:not(script,style,template))]:pb-0", rhythms[rhythm], mainClassName)}>
 		{@render children?.()}
 	</main>
 	{#if footerContent}

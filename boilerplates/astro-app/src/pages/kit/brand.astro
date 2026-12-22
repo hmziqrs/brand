@@ -94,7 +94,7 @@ import { flow, playbooks, projects, providers, steps, work } from "../../compone
 import { blogPosts, productPosts } from "../../components/kit/blog-data";
 import "../../styles/app.css";
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = localizedHrefFor(locale, { locales, baseLocale, basePath: siteConfig.basePath }, docsForLocale(await docsSite(), locale).pages);
+const go = localizedHrefFor(locale, { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash }, docsForLocale(await docsSite(), locale).pages);
 
 const footerColumns = [
   { title: "Docs", links: [{ label: "Quickstart", href: "#" }, { label: "Guides", href: "#" }, { label: "Reference", href: "#", tag: "New" }, { label: "Examples", href: "#" }] },

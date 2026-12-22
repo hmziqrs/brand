@@ -30,7 +30,7 @@
 	{:else if kind === "text"}
 		<span class={copyRow.value[size]}>{display}</span>
 	{:else}
-		<div dir="ltr" class={copyRow.value[size]}>
+		<div dir="ltr" class={copyRow.command[size]}>
 			<Command command={value} />
 		</div>
 	{/if}

@@ -4,6 +4,7 @@
 	import { mount, unmount } from "svelte";
 	import Pencil from "@lucide/svelte/icons/pencil";
 	import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
+	import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
 	import { docsForLocale, docsHref, docsNeighboursV2, docsSearchItems, docsTrail } from "@hmziqrs/brand-core/docs-reference";
 	import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
 	import type { TocItem } from "@hmziqrs/brand-core/vocabulary";
@@ -84,13 +85,14 @@
 	} & Omit<HTMLAttributes<HTMLElement>, "class"> = $props();
 
 	const resolvedLocale = $derived(locale ?? page.locale ?? brandLocale());
-	const localized = $derived(docsForLocale(site, resolvedLocale));
+	const localized = $derived(docsForLocale({ ...site, trailingSlash: site.trailingSlash ?? config.trailingSlash }, resolvedLocale));
+	const slashed = <T extends { href?: string }>(link: T): T => (link.href ? { ...link, href: applyTrailingSlash(link.href, localized.trailingSlash) } : link);
 	const hrefForSlug = (slug: string) => docsHref(localized, resolvedLocale, slug);
 	const home = $derived(homeHref ?? site.homeHref ?? hrefForSlug(""));
 	const versionsResolved = $derived(versions ?? site.versions);
-	const trailResolved = $derived(trail ?? docsTrail(localized, page));
+	const trailResolved = $derived((trail ?? docsTrail(localized, page)).map(slashed));
 	const neighbours = $derived.by(() => {
-		if (prev || next) return { prev, next };
+		if (prev || next) return { prev: prev && slashed(prev), next: next && slashed(next) };
 		const found = docsNeighboursV2(localized, page);
 		return { prev: found.prev, next: found.next };
 	});
