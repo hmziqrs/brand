@@ -492,7 +492,7 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
   },
   {
     name: "empty-search",
-    stops: "A docs search with no items and no search index in the build.",
+    stops: "A docs search that opens with an empty list, or has no items and no search index in the build.",
     where: "hmziq-brand check (default, HTML).",
   },
   {

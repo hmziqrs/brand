@@ -8,6 +8,9 @@ export const missingAssetMessage =
 export const emptySearchMessage =
   "docs search has nothing to search; pass items to DocsSearch, or build the index with brand({ search: true }) and pagefind installed";
 
+export const emptySearchListMessage =
+  "docs search opens with an empty list; pass items={docsSearchItems(pages, locale, hrefFor)} to DocsSearch";
+
 export type Site = { build: BuildFiles; origin: string | undefined; basePath: string };
 
 const PLACEHOLDER_ORIGIN = "http://site.invalid";
@@ -83,13 +86,22 @@ export function missingAsset(pages: readonly Page[], site: Site): Finding[] {
     );
 }
 
-function hasItems(panel: Node): boolean {
+type SearchList = "filled" | "empty" | "absent";
+
+function searchList(panel: Node): SearchList {
+  const list = attr(panel, "data-items");
+  if (list === undefined) return "absent";
   try {
-    const items: unknown = JSON.parse(attr(panel, "data-items") ?? "[]");
-    return Array.isArray(items) && items.length > 0;
+    const items: unknown = JSON.parse(list);
+    return Array.isArray(items) && items.length === 0 ? "empty" : "filled";
   } catch {
-    return true;
+    return "filled";
   }
+}
+
+function searchSnippet(index: string, indexed: boolean): string {
+  if (indexed) return 'data-items="[]"';
+  return index === "" ? "no items, no index" : `no items, and ${index} is not in the build`;
 }
 
 export function emptySearch(pages: readonly Page[], site: Site): Finding[] {
@@ -97,15 +109,17 @@ export function emptySearch(pages: readonly Page[], site: Site): Finding[] {
     .filter((page) => !page.redirect)
     .flatMap((page) => {
       const panel = find(page.root, (n) => attr(n, "data-docs-search-panel") !== undefined);
-      if (panel === undefined || hasItems(panel)) return [];
+      const list = panel === undefined ? "filled" : searchList(panel);
+      if (panel === undefined || list === "filled") return [];
       const index = attr(panel, "data-index-url") ?? "";
       const path = index === "" ? undefined : sitePath(index, page, site);
-      if (index !== "" && (path === undefined || exists(path, site))) return [];
+      const indexed = index !== "" && (path === undefined || exists(path, site));
+      if (indexed && list === "absent") return [];
       return [
         reportOn(page, "empty-search", {
           node: panel,
-          message: emptySearchMessage,
-          snippet: index === "" ? "no items, no index" : `no items, and ${index} is not in the build`,
+          message: indexed ? emptySearchListMessage : emptySearchMessage,
+          snippet: searchSnippet(index, indexed),
           slot: "docs-search",
         }),
       ];
