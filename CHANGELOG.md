@@ -6,6 +6,19 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-22
+
+_Heroes run behind the header, and long commands scroll to their end._
+
+### Changed
+
+- A `HeroShell` with a `stage` that comes first in `<main>` starts at the top of the page and runs behind the sticky header. The content keeps its distance from the header, and `<main>` loses its top padding on that page.
+- The `brand-migrate` and `brand-ui` skills say to draw app screens from the repository's own data when it has any, and not to frame an opaque window in glass.
+
+### Fixed
+
+- A long command or link in `CopyRow` scrolls to its end. It was cut off with "…" while also scrolling. A fade now marks the side that has more, and the text scrolls up to the row's edge.
+
 ## [0.4.3] - 2026-12-22
 
 _Every kit link follows the site's trailing slash setting._
