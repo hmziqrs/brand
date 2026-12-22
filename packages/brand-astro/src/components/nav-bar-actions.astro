@@ -38,14 +38,14 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
   <slot name="end" />
   {
     github && (
-      <Button href={github} variant="outline" size="sm" class={cn("hidden @min-[40rem]:inline-flex", pill && "rounded-full")}>
+      <Button href={github} variant="outline" size="sm" class={cn("hidden @min-[72rem]:inline-flex", pill && "rounded-full")}>
         <BrandIcon icon={siGithub} class="size-4" />
         {githubLabel}
       </Button>
     )
   }
-  {secondary && <Button href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden @min-[40rem]:inline-flex">{secondary.label}</Button>}
-  {ctaDesktop && <Button href={ctaDesktop.href} size="sm" class={cn("hidden @min-[40rem]:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</Button>}
+  {secondary && <Button href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden @min-[72rem]:inline-flex">{secondary.label}</Button>}
+  {ctaDesktop && <Button href={ctaDesktop.href} size="sm" class={cn("hidden @min-[48rem]:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</Button>}
   {toggle && <ThemeToggle data-nav-aura />}
   <details data-nav-bar-phone class="group @5xl:hidden">
     <summary aria-label={menuLabel} data-nav-aura class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
