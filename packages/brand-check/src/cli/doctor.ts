@@ -17,8 +17,8 @@ Checks config, framework, installed brand packages, stylesheet, lint/fmt tools, 
 Asks npm for the latest brand version; without a network that check only warns.
 In the hmziq profile it also checks, when the site config or built pages exist:
   site       roster sites use the hmziq preset and the roster's maker
-  textures   @hmziqrs/brand-textures is installed when a family mark has a material
-  favicon    favicon.svg has a material and is not the starter's icon
+  textures   @hmziqrs/brand-textures is installed when the build uses a material
+  favicon    favicon.svg is not the starter's icon, and has a material only when the site's roster entry does
   manifest   the web manifest's name is the site's name
   sitemap    the build has sitemap-index.xml and sitemap-0.xml, and robots.txt names the index
   dark-card  dark --card equals --background in the built CSS

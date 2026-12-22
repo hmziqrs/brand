@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { checkHtml, type HtmlRule } from "../index.ts";
+import { flatMarkMessage, texturedMarkMessage } from "../src/rules/look.ts";
 
 let root = "";
 let counter = 0;
@@ -53,33 +54,34 @@ describe("sticky-nav", () => {
 });
 
 describe("flat-mark", () => {
-  const footer = (mark: string) =>
-    `<footer data-slot="site-footer"><div data-slot="footer-family"><a href="https://a.test">${mark}</a></div></footer>`;
+  const family = [
+    { symbol: "Gs", material: "copper-sweep" },
+    { symbol: "Hq", material: null },
+  ];
+  const marks = async (html: string) => {
+    const dir = build({
+      "index.html": `<html><body><footer data-slot="site-footer"><a href="https://a.test">${html}</a></footer></body></html>`,
+    });
+    const found = await checkHtml(dir, { rules: ["flat-mark"], family });
+    return found.map(({ message, snippet }) => [message, snippet]);
+  };
+  const flat = (symbol: string) => `<span data-slot="mark">${symbol}<span>.</span></span>`;
+  const textured = (symbol: string) => `<span data-slot="mark" data-material="copper-sweep">${symbol}</span>`;
 
-  test("reports a family mark without a material", async () => {
-    expect(await snippets("flat-mark", footer('<span data-slot="mark">Hq</span>'))).toEqual(["Hq https://a.test"]);
+  test("reports a flat mark whose family entry has a material", async () => {
+    expect(await marks(flat("Gs"))).toEqual([[flatMarkMessage, "Gs https://a.test"]]);
   });
 
-  test("accepts a mark with a material and a flat mark outside the family row", async () => {
-    expect(await run("flat-mark", footer('<span data-slot="mark" data-material="kitchen">Hq</span>'))).toEqual([]);
-    expect(await run("flat-mark", '<header><span data-slot="mark">Hq</span></header>')).toEqual([]);
-  });
-});
-
-describe("flat-mark on the site's own mark", () => {
-  const ownMark = (mark: string) =>
-    build({ "index.html": `<html><body><header data-slot="nav-bar">${mark}</header></body></html>` });
-
-  test("reports it once the site has a material", async () => {
-    const dir = ownMark('<span data-slot="mark">Gs</span>');
-    const found = await checkHtml(dir, { rules: ["flat-mark"], siteMaterial: "copper-sweep" });
-    expect(found.map((finding) => finding.snippet)).toEqual(["Gs"]);
-    expect(await checkHtml(dir, { rules: ["flat-mark"] })).toEqual([]);
+  test("reports a textured mark whose family entry has none", async () => {
+    expect(await marks(textured("Hq"))).toEqual([[texturedMarkMessage, "Hq https://a.test"]]);
   });
 
-  test("accepts a textured one", async () => {
-    const dir = ownMark('<span data-slot="mark" data-material="copper-sweep">Gs</span>');
-    expect(await checkHtml(dir, { rules: ["flat-mark"], siteMaterial: "copper-sweep" })).toEqual([]);
+  test("accepts marks that match their entry, and marks outside the family", async () => {
+    expect(await marks(textured("Gs") + flat("Hq") + flat("Zz") + textured("Zz"))).toEqual([]);
+  });
+
+  test("says nothing when the family is unknown", async () => {
+    expect(await run("flat-mark", `<header data-slot="nav-bar">${flat("Gs")}</header>`)).toEqual([]);
   });
 });
 

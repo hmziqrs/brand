@@ -4,12 +4,16 @@ import { createRequire } from "node:module";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { resolveScopes, type LoadedConfig } from "../config.ts";
+import type { HtmlOptions } from "../types.ts";
+import { find, findAll, hasSlot } from "../rules/dom.ts";
+import { symbolOf } from "../rules/look.ts";
+import { pageOf } from "../rules/page.ts";
 import { hasPackage, holdsHtml } from "./tools.ts";
 
 export type Status = "ok" | "warn" | "fail";
 export type CheckResult = { id: string; status: Status; detail: string; fix?: string };
 
-type FamilySite = { id: string; material?: string | null; maker?: string };
+type FamilySite = { id: string; symbol?: string; material?: string | null; maker?: string };
 type SiteConfig = {
   id: string;
   name?: string;
@@ -20,7 +24,8 @@ type SiteConfig = {
   icons?: boolean | { dir: string };
 };
 type LoadedSite = { file: string; text: string; site: SiteConfig };
-type SiteContext = { cwd: string; dist: string | undefined; loaded: LoadedSite | undefined };
+type SiteIcons = Pick<HtmlOptions, "siteMaterial" | "family">;
+type SiteContext = { cwd: string; dist: string | undefined; loaded: LoadedSite | undefined; icons: SiteIcons };
 
 const siteFiles = ["src/site.ts", "src/lib/site.ts", "site.ts", "src/site.js", "src/lib/site.js"];
 const buildDirs = ["dist", "dist/client", "build"];
@@ -104,15 +109,27 @@ function checkPreset({ loaded }: SiteContext, roster: readonly FamilySite[]): Ch
   };
 }
 
-function checkTextures({ cwd, loaded }: SiteContext): CheckResult | undefined {
-  const materials = (loaded?.site.family?.sites ?? []).filter((entry) => Boolean(entry.material));
-  if (materials.length === 0) return undefined;
+function materialsInBuild(dist: string, { family = [] }: SiteIcons): string[] {
+  const textured = new Set(family.filter(({ material }) => Boolean(material)).map(({ symbol }) => symbol));
+  const used = readdirSync(dist, { recursive: true, encoding: "utf8" })
+    .filter((name) => name.endsWith(".html"))
+    .flatMap((name) => {
+      const { root } = pageOf(dist, name, readFileSync(join(dist, name), "utf8"));
+      const marks = findAll(root, (n) => hasSlot(n, "mark") && textured.has(symbolOf(n))).map(symbolOf);
+      return find(root, (n) => hasSlot(n, "shader-material")) === undefined ? marks : [...marks, "shader material"];
+    });
+  return [...new Set(used)];
+}
+
+function checkTextures({ cwd, dist, icons }: SiteContext): CheckResult | undefined {
+  const used = dist === undefined ? [] : materialsInBuild(dist, icons);
+  if (used.length === 0) return undefined;
   if (hasPackage("@hmziqrs/brand-textures", cwd))
     return { id: "textures", status: "ok", detail: "@hmziqrs/brand-textures installed" };
   return {
     id: "textures",
     status: "fail",
-    detail: `@hmziqrs/brand-textures is missing, so ${materials.map(({ id }) => id).join(", ")} marks have no texture`,
+    detail: `@hmziqrs/brand-textures is missing, and the build uses materials: ${used.join(", ")}`,
     fix: "bun add @hmziqrs/brand-textures at the version of the other brand packages",
   };
 }
@@ -137,8 +154,16 @@ function checkFavicon(context: SiteContext): CheckResult | undefined {
   const fix = "render the site's own icon pack with its symbol and material, then point icons.dir at it";
   if (templateFaviconHashes.includes(faviconHash(svg)))
     return { id: "favicon", status: "fail", detail: `${shown} is still the starter template's icon`, fix };
-  if (!/<(?:image|pattern|linearGradient|radialGradient)\b/.test(svg))
-    return { id: "favicon", status: "fail", detail: `${shown} is flat: it has no material texture`, fix };
+  const textured = /<(?:image|pattern)\b/.test(svg);
+  if (typeof context.icons.siteMaterial === "string" && !textured)
+    return {
+      id: "favicon",
+      status: "fail",
+      detail: `${shown} is flat; its material is ${context.icons.siteMaterial}`,
+      fix,
+    };
+  if (context.icons.siteMaterial === null && textured)
+    return { id: "favicon", status: "fail", detail: `${shown} has a material; this project keeps a plain icon`, fix };
   return { id: "favicon", status: "ok", detail: shown };
 }
 
@@ -187,7 +212,9 @@ function builtCss(dist: string): string {
   const files = readdirSync(dist, { recursive: true, encoding: "utf8" })
     .filter((name) => name.endsWith(".css") && !name.startsWith("pagefind"))
     .sort();
-  const inline = [...readFileSync(join(dist, "index.html"), "utf8").matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)];
+  const home = join(dist, "index.html");
+  const html = existsSync(home) ? readFileSync(home, "utf8") : "";
+  const inline = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)];
   return [
     ...files.map((name) => readFileSync(join(dist, name), "utf8")),
     ...inline.map((match) => match[1] ?? ""),
@@ -235,8 +262,9 @@ export async function siteChecks(cwd: string, config: LoadedConfig | null): Prom
   const loaded = await loadSite(cwd);
   const failure = loaded !== undefined && "status" in loaded ? loaded : undefined;
   const site = loaded !== undefined && "site" in loaded ? loaded : undefined;
-  const context: SiteContext = { cwd, dist: buildDirOf(cwd, config), loaded: site };
   const roster = await loadRoster(cwd);
+  const icons = iconsOf(site?.site, roster);
+  const context: SiteContext = { cwd, dist: buildDirOf(cwd, config), loaded: site, icons };
   const checks = [
     failure ?? checkPreset(context, roster),
     checkTextures(context),
@@ -248,11 +276,17 @@ export async function siteChecks(cwd: string, config: LoadedConfig | null): Prom
   return checks.filter((check) => check !== undefined);
 }
 
-export async function siteMaterialOf(cwd: string): Promise<string | undefined> {
+function iconsOf(site: SiteConfig | undefined, roster: readonly FamilySite[]): SiteIcons {
+  if (site === undefined) return {};
+  const entries = [...(site.family?.sites ?? []), ...roster];
+  const entry = roster.find(({ id }) => id === site.id) ?? entries.find(({ id }) => id === site.id);
+  const material = typeof site.material === "string" ? site.material : entry && (entry.material ?? null);
+  const bySymbol = new Map(entries.map((listed) => [listed.symbol, listed.material ?? null]));
+  const family = [...bySymbol].flatMap(([symbol, own]) => (symbol === undefined ? [] : [{ symbol, material: own }]));
+  return { ...(material === undefined ? {} : { siteMaterial: material }), family };
+}
+
+export async function siteIconsOf(cwd: string): Promise<SiteIcons> {
   const loaded = await loadSite(cwd);
-  if (loaded === undefined || !("site" in loaded)) return undefined;
-  const { id, family, material } = loaded.site;
-  if (typeof material === "string") return material;
-  const own = [...(family?.sites ?? []), ...(await loadRoster(cwd))].filter((site) => site.id === id);
-  return own.map((site) => site.material).find((name) => typeof name === "string");
+  return iconsOf(loaded !== undefined && "site" in loaded ? loaded.site : undefined, await loadRoster(cwd));
 }

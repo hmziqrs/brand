@@ -1,5 +1,5 @@
 import { readBuild } from "../build-files.ts";
-import type { Finding, HtmlRule, Rule } from "../types.ts";
+import type { FamilyIcon, Finding, HtmlRule, Rule } from "../types.ts";
 import { flatMark, lookRules, repeatingRules } from "./look.ts";
 import { materialUse } from "./material.ts";
 import { mergeRepeats, pathOf, type Page } from "./page.ts";
@@ -10,7 +10,8 @@ import { sharedOg, uniqueTitle } from "./site-meta.ts";
 type SiteRun = {
   rules: readonly HtmlRule[];
   exempt: (file: string, rule: Rule) => boolean;
-  siteMaterial?: string | undefined;
+  siteMaterial?: string | null | undefined;
+  family?: readonly FamilyIcon[] | undefined;
 };
 
 const depth = (page: Page): number => page.path.split("/").filter((segment) => segment !== "").length;
@@ -20,7 +21,7 @@ export function checkSite(dir: string, pages: readonly Page[], run: SiteRun): Fi
   const site = siteOf(sorted, readBuild(dir));
   const siteRules: Partial<Record<HtmlRule, () => Finding[]>> = {
     "site-chrome": () => siteChrome(sorted),
-    "flat-mark": () => sorted.flatMap((page) => flatMark(page, run.siteMaterial)),
+    "flat-mark": () => sorted.flatMap((page) => flatMark(page, run.family)),
     "material-use": () => sorted.flatMap((page) => materialUse(page, run.siteMaterial)),
     "unique-title": () => uniqueTitle(sorted, site.basePath),
     "shared-og": () => sharedOg(sorted, site.basePath),

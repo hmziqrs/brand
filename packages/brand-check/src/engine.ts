@@ -256,7 +256,10 @@ export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise
   const root = target.endsWith(".html") ? dirname(target) : target;
   const pages = files.map((file) => pageOf(root, file, contents.get(file) ?? ""));
   const found = pages.flatMap((page) => checkPage(page, new Set(rules.filter((rule) => !exempt(page.file, rule)))));
-  return [...found, ...checkSite(root, pages, { rules, exempt, siteMaterial: options.siteMaterial })];
+  return [
+    ...found,
+    ...checkSite(root, pages, { rules, exempt, siteMaterial: options.siteMaterial, family: options.family }),
+  ];
 }
 
 export { isLabel } from "./rules/labels.ts";

@@ -64,32 +64,58 @@ describe("site", () => {
 });
 
 describe("textures", () => {
-  test("fails when a family mark has a material and brand-textures is missing", async () => {
-    expect((await check("textures", site({ id: "x", family })))?.status).toBe("fail");
+  const icons = { sites: [{ id: "a", symbol: "Aa", material: "kitchen" }] };
+  const page = (body: string) => ({ "dist/index.html": `<html><body>${body}</body></html>` });
+  const mark = '<span data-slot="mark">Aa</span>';
+
+  test("fails when the build uses a material and brand-textures is missing", async () => {
+    const result = await check("textures", { ...site({ id: "x", family: icons }), ...page(mark) });
+    expect(result?.status).toBe("fail");
+    expect(result?.detail).toContain("Aa");
+    expect((await check("textures", page('<div data-slot="shader-material"></div>')))?.status).toBe("fail");
   });
 
-  test("passes once installed, and says nothing without materials", async () => {
+  test("passes once installed", async () => {
     const installed = {
       "node_modules/@hmziqrs/brand-textures/package.json": '{"name":"@hmziqrs/brand-textures","version":"1.0.0"}',
     };
-    expect((await check("textures", { ...site({ id: "x", family }), ...installed }))?.status).toBe("ok");
-    expect(await check("textures", site({ id: "x" }))).toBeUndefined();
+    const files = { ...site({ id: "x", family: icons }), ...page(mark), ...installed };
+    expect((await check("textures", files))?.status).toBe("ok");
+  });
+
+  test("is not needed when no rendered mark has a material", async () => {
+    const plain = '<span data-slot="mark">Zz</span>';
+    expect(await check("textures", { ...site({ id: "x", family: icons }), ...page(plain) })).toBeUndefined();
   });
 });
 
 describe("favicon", () => {
   const template = readFileSync(join(repo, "boilerplates/astro-app/icons/favicon.svg"), "utf8");
+  const flat = { "public/favicon.svg": '<svg><rect fill="#111"/></svg>' };
+  const textured = { "public/favicon.svg": '<svg><image href="data:image/webp;base64,AA"/></svg>' };
+  const entry = (material: string | null) =>
+    site({ id: "a", family: { sites: [{ id: "a", symbol: "Aa", material }] } });
 
   test("fails the starter's own icon", async () => {
     expect(templateFaviconHashes).toContain(faviconHash(template));
     expect((await check("favicon", { "public/favicon.svg": template }))?.detail).toContain("template");
   });
 
-  test("fails a flat icon and passes a textured one", async () => {
-    const flat = '<svg><rect fill="#111"/></svg>';
-    expect((await check("favicon", { "public/favicon.svg": flat }))?.detail).toContain("flat");
-    const textured = '<svg><image href="data:image/webp;base64,AA"/></svg>';
-    expect((await check("favicon", { "public/favicon.svg": textured }))?.status).toBe("ok");
+  test("wants a texture when the site has a material", async () => {
+    expect((await check("favicon", { ...entry("kitchen"), ...flat }))?.detail).toContain(
+      "flat; its material is kitchen",
+    );
+    expect((await check("favicon", { ...entry("kitchen"), ...textured }))?.status).toBe("ok");
+  });
+
+  test("wants a plain icon when the site's entry has no material", async () => {
+    expect((await check("favicon", { ...entry(null), ...textured }))?.detail).toContain("keeps a plain icon");
+    expect((await check("favicon", { ...entry(null), ...flat }))?.status).toBe("ok");
+  });
+
+  test("accepts either when the site is unknown", async () => {
+    expect((await check("favicon", flat))?.status).toBe("ok");
+    expect((await check("favicon", textured))?.status).toBe("ok");
   });
 });
 
@@ -124,6 +150,11 @@ describe("sitemap", () => {
     });
     expect(result?.status).toBe("ok");
   });
+});
+
+test("a server build without a home page does not crash", async () => {
+  const result = await check("sitemap", { "dist/client/docs/index.html": "<html><body></body></html>" });
+  expect(result?.status).toBe("fail");
 });
 
 describe("dark-card", () => {

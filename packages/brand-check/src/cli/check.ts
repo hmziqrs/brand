@@ -16,7 +16,7 @@ import { createScanCache, MissingRootError } from "../files.ts";
 import { allRules, htmlRules, optInRules, sourceRules, warningRules } from "../rules.ts";
 import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
-import { siteMaterialOf } from "./doctor-site.ts";
+import { siteIconsOf } from "./doctor-site.ts";
 import { ruleFixes } from "./fix.ts";
 import { holdsHtml } from "./tools.ts";
 
@@ -485,10 +485,8 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
 }
 
 async function pageOptions(rules: readonly HtmlRule[], cwd: string, cache: ScanCache): Promise<HtmlOptions> {
-  const siteMaterial = rules.some((rule) => rule === "material-use" || rule === "flat-mark")
-    ? await siteMaterialOf(cwd)
-    : undefined;
-  return { rules, cwd, cache, finished: true, ...(siteMaterial === undefined ? {} : { siteMaterial }) };
+  const usesIcons = rules.some((rule) => rule === "material-use" || rule === "flat-mark");
+  return { rules, cwd, cache, finished: true, ...(usesIcons ? await siteIconsOf(cwd) : {}) };
 }
 
 async function runDefault(plan: DefaultPlan, cache: ScanCache): Promise<Collected[]> {

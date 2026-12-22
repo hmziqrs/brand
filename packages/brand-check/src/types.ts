@@ -86,10 +86,16 @@ export interface SourceOptions {
   cache?: ScanCache;
 }
 
+export interface FamilyIcon {
+  symbol: string;
+  material?: string | null;
+}
+
 export interface HtmlOptions {
   rules?: readonly Rule[];
   finished?: boolean;
-  siteMaterial?: string;
+  siteMaterial?: string | null;
+  family?: readonly FamilyIcon[];
   exempt?: Exemption;
   cwd?: string;
   cache?: ScanCache;

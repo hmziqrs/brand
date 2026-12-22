@@ -1,9 +1,8 @@
-import type { Finding, HtmlRule } from "../types.ts";
+import type { FamilyIcon, Finding, HtmlRule } from "../types.ts";
 import { attr, classesOf, closest, find, findAll, hasSlot, insideSlot, squash, textOf, type Node } from "./dom.ts";
 import { glassGround } from "./material.ts";
 import { reportOn, siteFooter, siteHeader, type Page } from "./page.ts";
 
-const familySlots = new Set(["footer-family"]);
 const stickyClasses = new Set(["sticky", "fixed"]);
 const rowVariants = new Set(["rows", "list", "archive"]);
 const articleSlots = new Set(["post-article", "post-header", "legal-document", "prose", "page-intro"]);
@@ -11,8 +10,9 @@ const articleSlots = new Set(["post-article", "post-header", "legal-document", "
 export const stickyMessage =
   "the site header scrolls away; set sticky on NavBar (or nav={{ sticky: true }} on SiteLayout)";
 export const flatMarkMessage =
-  "family mark drawn flat; give its entry a material (family.sites in site.ts, or a newer hmziq preset) and install @hmziqrs/brand-textures";
-export const flatOwnMarkMessage = "the site's own mark is drawn flat; pass it the material set in the site config";
+  "mark drawn flat, but its family entry has a material; install @hmziqrs/brand-textures and drop any material override";
+export const texturedMarkMessage =
+  "mark drawn with a material, but its family entry has none; personal projects keep a plain icon, so remove the material";
 export const sectionLedeMessage =
   "lede under a section heading; delete it, or move a fact readers need into the section body";
 export const grayBandMessage =
@@ -35,20 +35,21 @@ function stickyNav(page: Page): Finding[] {
   ];
 }
 
-const isFlat = (mark: Node): boolean => !attr(mark, "data-material") && !/url\(/.test(attr(mark, "style") ?? "");
+const isTextured = (mark: Node): boolean =>
+  Boolean(attr(mark, "data-material")) || /url\(/.test(attr(mark, "style") ?? "");
+export const symbolOf = (mark: Node): string => squash(textOf(mark)).replace(/\.$/, "");
 
-export function flatMark(page: Page, siteMaterial?: string): Finding[] {
-  const chrome = [siteHeader(page), siteFooter(page)].filter((node) => node !== undefined);
-  return chrome
-    .flatMap((node) => findAll(node, (n) => hasSlot(n, "mark")))
-    .filter(isFlat)
+export function flatMark(page: Page, family: readonly FamilyIcon[] = []): Finding[] {
+  const materials = new Map(family.map(({ symbol, material }) => [symbol, material ?? null]));
+  return [siteHeader(page), siteFooter(page)]
+    .flatMap((chrome) => (chrome === undefined ? [] : findAll(chrome, (n) => hasSlot(n, "mark"))))
     .flatMap((mark) => {
-      const inFamily = insideSlot(mark, familySlots);
-      if (!inFamily && siteMaterial === undefined) return [];
+      const material = materials.get(symbolOf(mark));
+      if (material === undefined || (material !== null) === isTextured(mark)) return [];
       const link = closest(mark, (n) => n.name === "a");
       const name = link === undefined ? "" : ` ${attr(link, "href") ?? ""}`;
-      const message = inFamily ? flatMarkMessage : flatOwnMarkMessage;
-      return [reportOn(page, "flat-mark", { node: mark, message, snippet: `${squash(textOf(mark))}${name}` })];
+      const message = material === null ? texturedMarkMessage : flatMarkMessage;
+      return [reportOn(page, "flat-mark", { node: mark, message, snippet: `${symbolOf(mark)}${name}` })];
     });
 }
 

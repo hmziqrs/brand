@@ -442,7 +442,7 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
   },
   {
     name: "flat-mark",
-    stops: "A family mark in the footer without a material texture.",
+    stops: "A mark drawn flat when its family entry has a material, or with a material when the entry has none.",
     where: "hmziq-brand check (default, HTML).",
   },
   {

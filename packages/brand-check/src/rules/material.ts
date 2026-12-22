@@ -97,7 +97,7 @@ function tileProblem(tile: Node): { message: string; snippet: string } | undefin
   return { message: textOnlyMessage, snippet: titleOf(tile) };
 }
 
-export function materialUse(page: Page, siteMaterial?: string): Finding[] {
+export function materialUse(page: Page, siteMaterial?: string | null): Finding[] {
   const main = mainOf(page);
   if (main === undefined) return [];
   const all = findAll(main, isMaterial).filter((node) => closest(node.parent, isMaterial) === undefined);
@@ -115,7 +115,7 @@ export function materialUse(page: Page, siteMaterial?: string): Finding[] {
   const third = all.find((node) => presetsOf(node).some((preset) => used.indexOf(preset) >= maxMaterials));
   if (third !== undefined) found.push(report(third, materialCountMessage, used.join(", ")));
   const [first] = all;
-  if (first !== undefined && siteMaterial !== undefined && !used.includes(siteMaterial))
+  if (first !== undefined && typeof siteMaterial === "string" && !used.includes(siteMaterial))
     found.push(report(first, `${ownMaterialMessage} (${siteMaterial})`, used.join(", ")));
   return found;
 }

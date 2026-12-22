@@ -74,14 +74,14 @@ registry and runtime. It asks npm for the latest version of the brand packages
 and only warns when it cannot reach npm. In the `hmziq` profile it also checks
 the site config and the built pages, when they exist:
 
-| Check       | Fails when                                                                            |
-| ----------- | ------------------------------------------------------------------------------------- |
-| `site`      | A site in the hmziq roster does not use the preset, or its maker differs or is off    |
-| `textures`  | A family mark needs a material and `@hmziqrs/brand-textures` is not installed         |
-| `favicon`   | `favicon.svg` has no texture, or is still the starter's icon                          |
-| `manifest`  | The name in `site.webmanifest` is not the site's name                                 |
-| `sitemap`   | The build lacks `sitemap-index.xml` or `sitemap-0.xml`, or robots.txt omits the index |
-| `dark-card` | The dark `--card` in the built CSS differs from `--background`                        |
+| Check       | Fails when                                                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `site`      | A site in the hmziq roster does not use the preset, or its maker differs or is off                                               |
+| `textures`  | The build uses a material and `@hmziqrs/brand-textures` is not installed                                                         |
+| `favicon`   | `favicon.svg` is still the starter's icon, is flat when the site has a material, or has a texture when its family entry has none |
+| `manifest`  | The name in `site.webmanifest` is not the site's name                                                                            |
+| `sitemap`   | The build lacks `sitemap-index.xml` or `sitemap-0.xml`, or robots.txt omits the index                                            |
+| `dark-card` | The dark `--card` in the built CSS differs from `--background`                                                                   |
 
 ### review
 
@@ -273,7 +273,7 @@ For anything else `find` prints the top three matches (`--limit <n>`, `--with-pr
 | `duplicate-lede`    | HTML         | Page repeating `<meta name="description">` in its lede                                                                                                           |
 | `site-chrome`       | HTML         | Header links, button, maker, footer columns, variant or backdrop that differ from the home page, or a page (404 included) without the site header or footer      |
 | `sticky-nav`        | HTML         | A site header that scrolls away                                                                                                                                  |
-| `flat-mark`         | HTML         | A family mark in the footer without a material                                                                                                                   |
+| `flat-mark`         | HTML         | A header or footer mark drawn flat when its family entry has a material, or with a material when the entry has none                                              |
 | `section-lede`      | HTML         | A lede under a section heading; page intros and articles keep theirs                                                                                             |
 | `gray-band`         | HTML         | A section with `band="gray"`                                                                                                                                     |
 | `post-rows`         | HTML         | A post list drawn as `rows`, `list` or `archive`                                                                                                                 |
