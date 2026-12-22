@@ -46,7 +46,8 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - **Breaking:** `Timeline` uses the rail by default and `ReleaseTimeline` always does.
   - Migrate: remove `rail` from `ReleaseTimeline`.
 - `TerminalLine` wraps long lines by default. Pass `wrap={false}` to keep a line whole.
-- `FaqPage` has the page padding built in. A `class` with your own padding still replaces it.
+- `FaqPage` and `ContactPage` have the page padding built in. A `class` with your own padding still replaces it.
+- The questions in `PricingPage` and `ContactDirect` line up with the rest of the page.
 - The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
 - A finding that repeats on many pages is printed once, with the number of other pages.

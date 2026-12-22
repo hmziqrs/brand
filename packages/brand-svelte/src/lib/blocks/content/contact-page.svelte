@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { contactPageClasses } from "@hmziqrs/brand-core/contact-page";
 	import type { ContactPageProps } from "@hmziqrs/brand-core/props";
@@ -31,7 +32,7 @@
 		platform ?? platformOf(name) ?? "link";
 </script>
 
-<SitePage title={data.title} accent={data.accent} class={className} {after} {...rest}>
+<SitePage title={data.title} accent={data.accent} class={cn("pt-16 pb-24 md:pt-24 md:pb-32", className)} {after} {...rest}>
 	<div data-slot="contact-page" class={c.body}>
 		{#if data.paragraphs.length > 0}
 			<Prose size="page">

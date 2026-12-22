@@ -62,7 +62,5 @@
 		</section>
 	</Container>
 
-	<Container size="wide" class="mt-24 md:mt-32">
-		<FaqSection faq={data.faq} />
-	</Container>
+	<FaqSection faq={data.faq} class="mt-24 md:mt-32" />
 </div>
