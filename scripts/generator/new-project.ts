@@ -505,9 +505,10 @@ function ensureStatic(pkgPath: string): void {
       "src/lib/settings-schemas.ts",
       "src/lib/settings-tabs.ts",
     );
+    const layoutPath = join(dest, "src/routes/+layout.ts");
     writeFileSync(
-      join(dest, "src/routes/+layout.ts"),
-      'export const prerender = true;\nexport const trailingSlash = "always";\n',
+      layoutPath,
+      `${readFileSync(layoutPath, "utf8").trimEnd()}\n\nexport const prerender = true;\nexport const trailingSlash = "always";\n`,
     );
   }
   pkg.scripts ??= {};

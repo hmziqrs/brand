@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Fixed
+
+- A new Svelte project builds again. The generator replaced the root layout that lists the docs pages, so Arabic and Chinese pages linked to docs that are not translated.
+
 ## [0.4.1] - 2026-12-22
 
 _Docs links keep their trailing slash, and review finishes when a screenshot fails._
