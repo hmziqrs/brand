@@ -21,7 +21,7 @@ import { stripLocale } from "@hmziqrs/brand-core/i18n/routing";
 import type { SiteHeadProps } from "@hmziqrs/brand-core/props";
 import { OG_SIZE, ogPathFor } from "@hmziqrs/brand-core/og";
 import { twinPath } from "@hmziqrs/brand-core/site-index";
-import { blogEntries, docsSite, groupTranslations, post } from "#lib/content.js";
+import { blogEntries, groupTranslations, post } from "#lib/content.js";
 import site from "#lib/site.js";
 import type { LayoutLoad } from "./$types";
 
@@ -117,6 +117,5 @@ export const load: LayoutLoad = async ({ url, params }) => {
     image: { src: ogPathFor(url.pathname), ...OG_SIZE, alt: title },
     twins: hasTwin ? { md: twinPath(url.pathname, ".md"), txt: twinPath(url.pathname, ".txt") } : undefined,
   };
-  const view = await docsSite();
-  return { head, locales: presentLocales, docSlugs: Object.keys(view.pages) };
+  return { head, locales: presentLocales };
 };

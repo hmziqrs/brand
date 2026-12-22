@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { brandkit_pages_head_not_found_description } from '$paraglide/messages/brandkit_pages_head_not_found_description.js';
+	import { OG_SIZE } from '@hmziqrs/brand-core/og';
 	import type { SiteHeadProps } from '@hmziqrs/brand-core/props';
 	import NotFoundPage from '$brand/blocks/content/not-found-page.svelte';
 	import SiteFrame from '#lib/site-frame.svelte';
@@ -17,7 +18,6 @@
 					title: 'Something went wrong'
 				}
 	);
-	const ogClean = $derived(page.url.pathname.replace(/\/+$/, ''));
 	const head: SiteHeadProps = $derived({
 		title: missing ? `Page not found · ${site.name}` : `Something went wrong · ${site.name}`,
 		description: missing
@@ -27,12 +27,11 @@
 		canonical: false,
 		theme: false,
 		image: {
-			src: ogClean ? `/og${ogClean}.png` : '/og.png',
-			width: 1200,
-			height: 630,
+			src: '/og.png',
+			...OG_SIZE,
 			alt: missing ? 'Page not found' : 'Something went wrong'
 		}
 	});
 </script>
 
-<SiteFrame {head}><NotFoundPage {data} /></SiteFrame>
+<SiteFrame {head} docSlugs={page.data.docSlugs}><NotFoundPage {data} /></SiteFrame>
