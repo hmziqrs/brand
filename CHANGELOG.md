@@ -6,6 +6,14 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-22
+
+_Selected segmented tabs use the brand orange in light mode._
+
+### Changed
+
+- The selected item of a segmented `TabStrip` shows its label in `text-brand-ink` in light mode too, as it already did in dark mode. This reverses the earlier move to `text-foreground`. In light mode the label has a contrast of about 2.4:1 on its `bg-primary/10` fill, below the 4.5:1 that WCAG AA asks for. In dark mode it is 5.7:1. The contrast check already waives this color pair in light mode. Fills and line tab strips are unchanged.
+
 ## [0.4.4] - 2026-12-22
 
 _Heroes run behind the header, and long commands scroll to their end._
