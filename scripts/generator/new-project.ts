@@ -438,6 +438,8 @@ function writeTrailingSlash(): void {
       ? source.replace(/\btrailingSlash:\s*["'][^"']*["']/, setting)
       : source.replace(/^( *)url: .*\n/m, (line, indent: string) => `${line}${indent}${setting},\n`),
   );
+  const content = join(dest, "src/content");
+  if (existsSync(content)) rewriteAll(content, [[/(\]\(\/[^)\s#?.]*[^)\s#?./])(?=[)#?])/g, "$1/"]]);
 }
 
 function ensureStatic(pkgPath: string): void {

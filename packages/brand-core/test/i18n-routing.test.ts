@@ -67,6 +67,19 @@ describe("localizedPath and the trailing slash of the site", () => {
   });
 });
 
+describe("alternates and sitemap with a trailing slash setting", () => {
+  it("follows the setting, and changes nothing without one", () => {
+    const slashed = localizedAlternates("/docs", locales, { ...site, trailingSlash: "always" });
+    expect(slashed.canonical).toBe("https://brand.example/docs/");
+    expect(slashed.alternates.map((entry) => entry.href)).toContain("https://brand.example/ar/docs/");
+    expect(localizedAlternates("/docs", locales, site).canonical).toBe("https://brand.example/docs");
+    const xml = localizedSitemap([{ path: "/docs", mdTwin: true }], locales, { ...site, trailingSlash: "always" });
+    expect(xml).toContain("<loc>https://brand.example/ar/docs/</loc>");
+    expect(xml).toContain("https://brand.example/docs.md");
+    expect(localizedSitemap([{ path: "/docs" }], locales, site)).toContain("<loc>https://brand.example/docs</loc>");
+  });
+});
+
 describe("localizedHrefFor", () => {
   const docPages = { intro: {}, install: {} };
   it("localizes every link to the locale and falls back to the base locale for a docs page the locale lacks", () => {

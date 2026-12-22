@@ -123,7 +123,7 @@
 	);
 	const contentsLabel = $derived(labels?.contents ?? brandkit_kit_post_contents());
 	const copyHeadingLabel = $derived(labels?.copyHeadingLink ?? brandkit_kit_docs_copy_heading_link());
-	const pathResolved = $derived(path ?? hrefForSlug(page.slug));
+	const pathResolved = $derived(applyTrailingSlash(path ?? hrefForSlug(page.slug), config.trailingSlash));
 	const alternateLocales = $derived(page.alternates?.map((alternate) => alternate.locale));
 
 	let layoutRoot = $state<HTMLElement>();

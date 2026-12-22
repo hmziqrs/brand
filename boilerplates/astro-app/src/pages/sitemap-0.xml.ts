@@ -23,7 +23,7 @@ export const GET: APIRoute = async () => {
       mdTwin: entry.path === "/" || isPostKind(entry.kind) || isDocsKind(entry.kind),
     })),
     locales,
-    { url: site.url, baseLocale, basePath: site.basePath },
+    { url: site.url, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash },
   );
   return new Response(xml, {
     headers: {

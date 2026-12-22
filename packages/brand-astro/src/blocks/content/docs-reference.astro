@@ -63,10 +63,10 @@ const navGroups = view.menu.map((group) => ({
   items: group.pages.map((p) => ({
     id: p.key ?? p.href ?? "",
     label: p.title,
-    href: p.key ? link.go(p.key) : p.href,
-    external: !p.key,
+    href: p.key === undefined ? p.href : link.go(p.key),
+    external: p.key === undefined,
     itemAttrs: { "data-docs-page": "" },
-    linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+    linkAttrs: p.key === undefined ? undefined : { "data-docs-key": p.key },
   })),
 }));
 ---

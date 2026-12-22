@@ -6,6 +6,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `trailingSlash` in the input of `standardNotFoundPage`, `standardFaqIntro`, `llmsText` and `absoluteEntryUrl`, and in the site passed to `localizedAlternates` and `localizedSitemap`.
+  - Pass `trailingSlash: site.trailingSlash` where your site calls them. The kit's own components read it from the site config.
+
+### Fixed
+
+- Every link and canonical URL the kit writes follows the site's `trailingSlash`: `localizeHref`, `LocaleSwitcher`, `LocalizedHead`, `Byline`, `NotFoundPage`, `DocsLayout`, and post links in feeds and Markdown twins. Feed item ids stay the same. A site that does not set it gets the same links as before.
+- The docs index in `DocsSidebar` and `DocsReference` opens in the same tab. It was marked as an external link.
+- `astro build` after a kit update renders Markdown again. It reused headings from the old version, which failed `empty-link`.
+- All links in a new project match the trailing slash of its pages.
+
 ## [0.4.2] - 2026-12-22
 
 _New Svelte projects build again._

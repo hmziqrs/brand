@@ -1,3 +1,4 @@
+import type { TrailingSlash } from "./paths.ts";
 import { escapeXml, localizedPath } from "./i18n/routing.ts";
 import {
   absoluteEntryUrl,
@@ -63,7 +64,7 @@ export interface FeedItemsOptions {
   origin?: string;
   url?: string;
   siteUrl?: string;
-  site?: string | { url: string; basePath?: string };
+  site?: string | { url: string; basePath?: string; trailingSlash?: TrailingSlash };
 }
 
 export interface LocalizedFeedPathsOptions {
@@ -349,6 +350,10 @@ export function feedItems(entries: readonly SiteEntry[], options: FeedItemsOptio
     if (!siteRef) return entry.path;
     return absoluteEntryUrl(siteRef, entry.path);
   };
+  const guidFor = (entry: SiteEntry): string =>
+    typeof siteRef === "object"
+      ? absoluteEntryUrl({ url: siteRef.url, basePath: siteRef.basePath }, entry.path)
+      : linkFor(entry);
   const sorted = entries
     .filter((entry) => isPostKind(entry.kind))
     .filter((entry) => !locale || entry.locales.includes(locale))
@@ -364,7 +369,7 @@ export function feedItems(entries: readonly SiteEntry[], options: FeedItemsOptio
     return {
       title: entry.title,
       link,
-      guid: link,
+      guid: guidFor(entry),
       description: entry.description,
       content: resolvedContentValue,
       categories: dedup([...(entry.tags ?? []), entry.topic]),

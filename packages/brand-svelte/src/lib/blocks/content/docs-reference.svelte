@@ -50,7 +50,7 @@
 
 	const searchLocale = $derived(site.locale || brandLocale());
 	const view = $derived(docsForLocale(site, searchLocale));
-	const pageId = (page: DocsPageData) => page.slug || page.key || page.translationKey;
+	const pageId = (page: DocsPageData) => page.slug ?? page.key ?? page.translationKey;
 	const link = $derived(docsLinker(view, here, prefix));
 	const pages = $derived(
 		view.order.flatMap((entry) => {
@@ -68,10 +68,10 @@
 			items: group.pages.map((p) => ({
 				id: p.key ?? p.href ?? "",
 				label: p.title,
-				href: p.key ? link.go(p.key) : p.href,
-				external: !p.key,
+				href: p.key === undefined ? p.href : link.go(p.key),
+				external: p.key === undefined,
 				itemAttrs: { "data-docs-page": "" },
-				linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+				linkAttrs: p.key === undefined ? undefined : { "data-docs-key": p.key },
 			})),
 		})),
 	);

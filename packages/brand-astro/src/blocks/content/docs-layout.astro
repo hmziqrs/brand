@@ -90,7 +90,7 @@ const editText = page.edit
   : (labels?.github?.(site.product) ?? brandkit_kit_docs_github({ product: site.product }));
 const contentsLabel = labels?.contents ?? brandkit_kit_post_contents();
 const copyHeadingLabel = labels?.copyHeadingLink ?? brandkit_kit_docs_copy_heading_link();
-const pathResolved = path ?? Astro.url.pathname;
+const pathResolved = applyTrailingSlash(path ?? Astro.url.pathname, config.trailingSlash);
 const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
 ---
 

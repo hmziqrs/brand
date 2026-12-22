@@ -38,6 +38,33 @@ const docs = {
   page,
 };
 
+describe("docs sidebar", () => {
+  it("opens the docs index in the same tab, and only a link without a slug in a new one", async () => {
+    const html = await draw("blocks/content/docs-sidebar.astro", {
+      props: {
+        menu: [
+          {
+            group: null,
+            pages: [
+              { title: "Overview", slug: "", href: "/docs/" },
+              { title: "Source", href: "https://github.com/acme/acme" },
+            ],
+          },
+        ],
+        currentSlug: "",
+        homeHref: "/docs/",
+        hrefForSlug: (slug: string) => (slug ? `/docs/${slug}/` : "/docs/"),
+      },
+    });
+    const links = html.match(/<a\b[^>]*>/g) ?? [];
+    expect(links).toHaveLength(2);
+    expect(links[0]).toContain('href="/docs/"');
+    expect(links[0]).toContain('aria-current="page"');
+    expect(links[0]).not.toContain("target=");
+    expect(links[1]).toContain('target="_blank"');
+  }, 15_000);
+});
+
 describe("site defaults", () => {
   it("renders data-sticky in both states, sticky by default", async () => {
     expect(await draw("components/nav-bar.astro", {})).toContain('data-sticky="true"');

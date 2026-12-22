@@ -12,7 +12,16 @@ export const GET: APIRoute = async () => {
   const twinsAt = sections.findIndex((section) => section.title === "Markdown twins");
   if (twinsAt === -1) sections.push(installSection);
   else sections.splice(twinsAt, 0, installSection);
-  return new Response(llmsText({ name: site.name, description: site.description, url: site.url, sections }), {
-    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" },
-  });
+  return new Response(
+    llmsText({
+      name: site.name,
+      description: site.description,
+      url: site.url,
+      trailingSlash: site.trailingSlash,
+      sections,
+    }),
+    {
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" },
+    },
+  );
 };

@@ -1,5 +1,5 @@
 import { localizedPath } from "./i18n/routing.ts";
-import { absoluteUrl, joinBase } from "./paths.ts";
+import { absoluteUrl, applyTrailingSlash, joinBase, type TrailingSlash } from "./paths.ts";
 
 export { escapeXml } from "./i18n/routing.ts";
 
@@ -208,10 +208,16 @@ function joinedEntryPath(site: string | { url: string; basePath?: string }, path
   return alreadyBased ? rootedPath : joinBase(trimmedBase || "/", rootedPath);
 }
 
-export function absoluteEntryUrl(site: string | { url: string; basePath?: string }, path: string): string {
+export function absoluteEntryUrl(
+  site: string | { url: string; basePath?: string; trailingSlash?: TrailingSlash },
+  path: string,
+): string {
   if (SCHEME.test(path) || path.startsWith("//")) return path;
   const url = typeof site === "string" ? site : site.url;
-  const joined = joinedEntryPath(site, path);
+  const joined = applyTrailingSlash(
+    joinedEntryPath(site, path),
+    typeof site === "string" ? undefined : site.trailingSlash,
+  );
   try {
     return absoluteUrl(new URL(url).origin, joined);
   } catch {

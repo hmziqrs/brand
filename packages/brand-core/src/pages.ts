@@ -2,6 +2,7 @@ import type { ContactMethod, ContactPageData } from "./contact-page.ts";
 import type { FaqPageIntro } from "./faq-search.ts";
 import type { LegalDoc } from "./legal-page.ts";
 import type { NotFoundPageData } from "./not-found-page.ts";
+import { applyTrailingSlash, type TrailingSlash } from "./paths.ts";
 
 export type PagesMessages = {
   privacyTab: () => string;
@@ -118,6 +119,7 @@ export type StandardPagesInput = {
   siteName: string;
   siteUrl: string;
   updated: string;
+  trailingSlash?: TrailingSlash;
   contactEmail?: string;
   githubUrl?: string;
   newsletter?: boolean;
@@ -417,7 +419,7 @@ export function standardNotFoundPage(
     title: m.notFoundTitle(),
     lede: m.notFoundLede(),
     home: { label: m.notFoundHomeLabel(), href: "/" },
-    docs: { label: m.notFoundDocsLabel(), href: "/docs" },
+    docs: { label: m.notFoundDocsLabel(), href: applyTrailingSlash("/docs", input.trailingSlash) },
     hint: m.notFoundHint(),
     ...(next ? { next } : {}),
   };
@@ -432,7 +434,10 @@ export function standardFaqIntro(input: StandardPagesInput, m: PagesMessages, re
     close: {
       title: m.faqCloseTitle(),
       ...(issuesUrl ? { primary: { label: m.faqClosePrimary(), href: issuesUrl } } : {}),
-      secondary: { label: m.faqCloseSecondary(), href: `${siteUrl}/docs` },
+      secondary: {
+        label: m.faqCloseSecondary(),
+        href: `${siteUrl}${applyTrailingSlash("/docs", input.trailingSlash)}`,
+      },
     },
   };
 }

@@ -1,4 +1,5 @@
 import { localizedPath } from "./i18n/routing.ts";
+import type { TrailingSlash } from "./paths.ts";
 import {
   absoluteEntryUrl,
   bodyFor,
@@ -14,6 +15,7 @@ export interface TwinSiteLike {
   url?: string;
   origin?: string;
   basePath?: string;
+  trailingSlash?: TrailingSlash;
   description?: string;
   tagline?: string;
 }
@@ -52,7 +54,9 @@ function siteUrlOf(site: TwinSiteLike): string | undefined {
 
 function canonicalFor(site: TwinSiteLike, entry: SiteEntry): string {
   const url = siteUrlOf(site);
-  return url ? absoluteEntryUrl({ url, basePath: site.basePath }, entry.path) : entry.path;
+  return url
+    ? absoluteEntryUrl({ url, basePath: site.basePath, trailingSlash: site.trailingSlash }, entry.path)
+    : entry.path;
 }
 
 function moreLinks(input: PageMarkdownInput): { title: string; href: string }[] {
@@ -66,7 +70,10 @@ function moreLinks(input: PageMarkdownInput): { title: string; href: string }[] 
     const href =
       /^[a-z][a-z\d+.-]*:/i.test(raw) || raw.startsWith("//") || !siteUrl
         ? raw
-        : absoluteEntryUrl({ url: siteUrl, basePath: input.site.basePath }, raw.startsWith("/") ? raw : `/${raw}`);
+        : absoluteEntryUrl(
+            { url: siteUrl, basePath: input.site.basePath, trailingSlash: input.site.trailingSlash },
+            raw.startsWith("/") ? raw : `/${raw}`,
+          );
     out.push({ title: item.title, href });
   }
   return out;

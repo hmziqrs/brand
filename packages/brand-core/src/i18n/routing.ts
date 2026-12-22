@@ -15,6 +15,7 @@ export type LocaleSite = {
   locale?: string;
   baseLocale?: string;
   basePath?: string;
+  trailingSlash?: TrailingSlash;
 };
 
 export type LocaleAlternate = {
@@ -206,7 +207,7 @@ export function localizeMarkdownLinks<T>(value: T, localize: (href: string) => s
 
 export function localizedAlternates(path: string, locales: readonly string[], site: LocaleSite): LocalizedAlternates {
   const baseLocale = site.baseLocale ?? BRAND_BASE_LOCALE;
-  const routing = { locales, baseLocale, basePath: site.basePath };
+  const routing = { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash };
   const href = (locale: string) => localizedUrl(path, locale, site.url, routing);
   const fallback = locales.includes(baseLocale) ? baseLocale : (locales[0] ?? baseLocale);
   return {
@@ -253,7 +254,12 @@ export function localizedSitemap(
   const urls = entries.flatMap((entry) => {
     const set = entry.locales ?? locales;
     const group = localizedAlternates(entry.path, set, site);
-    const routing = { locales, baseLocale: site.baseLocale ?? BRAND_BASE_LOCALE, basePath: site.basePath };
+    const routing = {
+      locales,
+      baseLocale: site.baseLocale ?? BRAND_BASE_LOCALE,
+      basePath: site.basePath,
+      trailingSlash: site.trailingSlash,
+    };
     return set.map((locale) => {
       const lines = [
         "  <url>",

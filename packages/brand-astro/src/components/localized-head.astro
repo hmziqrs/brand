@@ -14,7 +14,7 @@ const {
   canonical = true,
 } = Astro.props as LocalizedHeadProps;
 
-const alternates = localizedAlternates(path, locales, { url, locale, baseLocale, basePath });
+const alternates = localizedAlternates(path, locales, { url, locale, baseLocale, basePath, trailingSlash: site.trailingSlash });
 ---
 
 {canonical && <link rel="canonical" href={alternates.canonical} />}

@@ -18,6 +18,7 @@ export const pagesInput: StandardPagesInput = {
   siteName: site.name,
   siteUrl: site.url,
   updated: LEGAL_UPDATED,
+  trailingSlash: site.trailingSlash,
   contactEmail: site.contactEmail,
   githubUrl: site.github,
   newsletter: Boolean(site.newsletter),

@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { packCheck, packCore, packTextures, serveRegistries, type PackedCore } from "./local-kit.ts";
+import { checkHtml } from "../../packages/brand-check/src/engine.ts";
 import { REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -80,6 +81,7 @@ try {
   }
   checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
   checkGeneratedCopy(dest, kind);
+  await checkLinkSlashes(join(dest, kind === "astro" ? "dist" : "build"));
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
   console.log(
     `(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`,
@@ -149,6 +151,18 @@ function checkTrailingSlash(copy: string, copyKind: string): void {
     throw new Error(
       `trailingSlash is "${site?.value}" in ${site?.file} and "${served?.value}" in ${served?.file}; links would redirect`,
     );
+}
+
+async function checkLinkSlashes(out: string): Promise<void> {
+  const findings = await checkHtml(out, { rules: ["link-slash"], cwd: out });
+  if (findings.length > 0)
+    throw new Error(
+      [
+        `${findings.length} links do not match the trailing slash of the page they open:`,
+        ...findings.slice(0, 20).map((finding) => `  ${finding.file}:${finding.line} ${finding.snippet}`),
+      ].join("\n"),
+    );
+  console.log("== Every link matches the trailing slash of the page it opens");
 }
 
 function checkIcons(out: string): void {

@@ -27,7 +27,7 @@ const {
 } = Astro.props as Props;
 
 const label = labels?.label ?? brandkit_common_language();
-const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : localizedPath(path, code, { locales, baseLocale, basePath }) }));
+const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : localizedPath(path, code, { locales, baseLocale, basePath, trailingSlash: site.trailingSlash }) }));
 ---
 
 <details data-slot={slot} data-locale={locale} class={cn("group relative inline-block", className)} {...rest}>

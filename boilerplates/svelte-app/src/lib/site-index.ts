@@ -171,7 +171,7 @@ export async function sitemapXml(): Promise<string> {
       mdTwin: true,
     })),
     SITE_LOCALES,
-    { url: site.url, baseLocale: BASE_LOCALE, basePath: site.basePath },
+    { url: site.url, baseLocale: BASE_LOCALE, basePath: site.basePath, trailingSlash: site.trailingSlash },
   );
 }
 
@@ -183,14 +183,11 @@ async function feedFor(locale: string, atom: boolean): Promise<string> {
   const entries = await siteEntries();
   const localizedRoot = localizedPath("/", locale, { locales: SITE_LOCALES, baseLocale: BASE_LOCALE });
   const prefix = localizedRoot === "/" ? "" : localizedRoot;
-  const localizedEntries =
-    locale === BASE_LOCALE
-      ? entries
-      : entries.map((entry) => ({
-          ...entry,
-          path: localizedPath(entry.path, locale, { locales: entry.locales, baseLocale: BASE_LOCALE }),
-        }));
-  const items = feedItems(localizedEntries, { locale, site: site.url });
+  const localizedEntries = entries.map((entry) => ({
+    ...entry,
+    path: localizedPath(entry.path, locale, { locales: entry.locales, baseLocale: BASE_LOCALE }),
+  }));
+  const items = feedItems(localizedEntries, { locale, site });
   const selfUrl = `${site.url.replace(/\/+$/, "")}${prefix}/${atom ? "feed.atom" : "feed.xml"}`;
   const channel = {
     title: site.name,
@@ -218,6 +215,7 @@ export async function llmsTxt(): Promise<string> {
     name: site.name,
     description: site.description,
     url: site.url,
+    trailingSlash: site.trailingSlash,
     sections: llmsSectionsFromIndex(index, { locale: BASE_LOCALE }),
   });
 }
