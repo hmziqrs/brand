@@ -1,3 +1,5 @@
+import { ogPathFor } from "@hmziqrs/brand-core/og";
+
 export type OgPage = { path: string; file: string; title: string; lede?: string };
 
 export const ogPages: readonly OgPage[] = [
@@ -16,4 +18,4 @@ export const ogPages: readonly OgPage[] = [
   },
 ];
 
-export const ogImage = (path: string) => `/${ogPages.find((p) => p.path === path)?.file ?? "og.png"}`;
+export const ogImage = (path: string) => ogPathFor(/^\/404\/?$/.test(path) ? "/" : path);

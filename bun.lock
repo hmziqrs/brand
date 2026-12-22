@@ -37,6 +37,7 @@
         "@inlang/plugin-message-format": "4.6.4",
         "@lucide/astro": "^1.48.0",
         "@lucide/svelte": "^1.52.0",
+        "@resvg/resvg-js": "2.6.2",
         "@tailwindcss/vite": "^4.3.0",
         "astro": "^7.5.2",
         "bits-ui": "^2.18.0",
@@ -127,7 +128,7 @@
     },
     "packages/brand-astro": {
       "name": "@hmziqrs/brand-astro",
-      "version": "0.3.1",
+      "version": "0.3.6",
       "dependencies": {
         "@astrojs/markdown-remark": "7.3.1",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
@@ -167,7 +168,7 @@
     },
     "packages/brand-check": {
       "name": "@hmziqrs/brand-check",
-      "version": "0.3.1",
+      "version": "0.3.6",
       "bin": {
         "hmziq-brand": "./dist/bin/hmziq-brand.js",
       },
@@ -195,7 +196,7 @@
     },
     "packages/brand-core": {
       "name": "@hmziqrs/brand-core",
-      "version": "0.3.1",
+      "version": "0.3.6",
       "dependencies": {
         "rehype-sanitize": "^6.0.0",
         "remark-directive": "^4.0.0",
@@ -244,7 +245,7 @@
     },
     "packages/brand-svelte": {
       "name": "@hmziqrs/brand-svelte",
-      "version": "0.3.1",
+      "version": "0.3.6",
       "dependencies": {
         "@fontsource/doto": "^5.3.0",
         "@hmziqrs/brand-core": "workspace:^",
@@ -309,7 +310,7 @@
     },
     "packages/brand-textures": {
       "name": "@hmziqrs/brand-textures",
-      "version": "0.3.1",
+      "version": "0.3.6",
     },
   },
   "trustedDependencies": [

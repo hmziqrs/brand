@@ -259,7 +259,7 @@ export default defineConfig({
       name: "html-site",
       paths: [],
       html: "apps/site/dist",
-      rules: builtPageRules.filter((rule) => rule !== "shared-og"),
+      rules: builtPageRules,
       exempt: {
         "site-chrome": ["apps/site/dist/media/raw/**", blockFrames],
         "section-lede": [blockFrames],

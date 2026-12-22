@@ -1,0 +1,61 @@
+import { existsSync, readFileSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { BrandExtension } from "@hmziqrs/brand-astro/integration";
+import { color, readTheme, svgPaint } from "@hmziqrs/brand-core/color";
+import { ogCardFor, ogPathFor, renderOgPng, type OgCtx } from "@hmziqrs/brand-core/og";
+import { Resvg } from "@resvg/resvg-js";
+
+const require = createRequire(import.meta.url);
+const coreFile = (name: string) => require.resolve(`@hmziqrs/brand-core/${name}`);
+
+const entities: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#34;": '"',
+  "&#39;": "'",
+};
+const plain = (text: string | undefined) =>
+  text?.replace(/&(?:amp|lt|gt|quot|#34|#39);/g, (found) => entities[found] ?? found);
+
+export function pageImages(): BrandExtension {
+  return {
+    name: "page-images",
+    hooks: {
+      "brand:build:done": async ({ site, dir, pages, logger }) => {
+        if (!site) return;
+        const ctx: OgCtx = {
+          Resvg,
+          fontFiles: [400, 500, 600].map((weight) => coreFile(`assets/fonts/onest-latin-${weight}-normal.ttf`)),
+          color,
+          svgPaint,
+        };
+        const theme = readTheme(
+          ["palette.css", "system.css"].map((name) => readFileSync(coreFile(name), "utf8")).join("\n"),
+        ).dark;
+        const out = fileURLToPath(dir);
+        const started = performance.now();
+        let drawn = 0;
+        for (const { pathname } of pages) {
+          const path = `/${pathname}`;
+          const image = ogPathFor(path);
+          const file = join(out, image);
+          const page = join(out, pathname, "index.html");
+          if (existsSync(file) || !existsSync(page)) continue;
+          const html = await readFile(page, "utf8");
+          if (!html.includes(`${site.url}${image}"`)) continue;
+          const title = plain(/<title>([^<]*)<\/title>/.exec(html)?.[1]);
+          const description = plain(/<meta name="description" content="([^"]*)"/.exec(html)?.[1]);
+          await mkdir(dirname(file), { recursive: true });
+          await writeFile(file, renderOgPng(ctx, theme, site, ogCardFor({ title, description, path }, site)));
+          drawn += 1;
+        }
+        logger.info(`Drew ${drawn} social images in ${Math.round(performance.now() - started)} ms.`);
+      },
+    },
+  };
+}

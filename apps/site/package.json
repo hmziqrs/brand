@@ -24,6 +24,7 @@
     "@inlang/plugin-message-format": "4.6.4",
     "@lucide/astro": "^1.48.0",
     "@lucide/svelte": "^1.52.0",
+    "@resvg/resvg-js": "2.6.2",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.5.2",
     "bits-ui": "^2.18.0",
