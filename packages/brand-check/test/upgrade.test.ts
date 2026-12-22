@@ -119,6 +119,16 @@ describe("upgrade", () => {
     expect(git(dir, "status", "--porcelain").stdout.toString()).toBe("");
   });
 
+  test("--dry-run works on a dirty tree and leaves it as it is", async () => {
+    const dir = site();
+    writeFileSync(join(dir, "note.txt"), "x");
+    const { tools, ran } = fakeTools([]);
+    expect(await runUpgrade(["--dry-run"], dir, tools)).toBe(0);
+    expect(printed[0]).toContain("set @hmziqrs/brand-* to 0.4.0 in package.json");
+    expect(ran).toEqual([]);
+    expect(git(dir, "status", "--porcelain").stdout.toString()).toBe("?? note.txt\n");
+  });
+
   test("keeps ranges and workspace links, clears caches and refreshes only the skills that are there", async () => {
     const dir = site();
     const { tools, ran } = fakeTools([[], []]);

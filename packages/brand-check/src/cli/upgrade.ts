@@ -9,7 +9,7 @@ import { hasPackage, resolvePackageBin } from "./tools.ts";
 export const upgradeUsage = `Usage: hmziq-brand upgrade [options]
 
 Moves every @hmziqrs/brand-* package in the repository to the latest version, all to the same one.
-Run it from the site's folder, on a clean git tree. It uses Bun. In order, it:
+Run it from the site's folder, on a clean git tree (--dry-run accepts any tree). It uses Bun. In order, it:
   1. runs check, to know what the site already fails
   2. writes the new version into package.json and runs bun install
   3. deletes the Astro, Vite, SvelteKit and Paraglide caches
@@ -58,10 +58,12 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 function repoRoot(cwd: string, { run }: UpgradeTools): string {
   const top = run(["git", "rev-parse", "--show-toplevel"], cwd, "capture");
   if (top.code !== 0) throw new Error("upgrade needs a git repository, so its changes can be reviewed and undone.");
-  const root = top.stdout.trim();
+  return top.stdout.trim();
+}
+
+function requireClean(root: string, { run }: UpgradeTools): void {
   const dirty = run(["git", "status", "--porcelain"], root, "capture").stdout.trimEnd();
   if (dirty !== "") throw new Error(`The git tree has changes. Commit or stash them first:\n${dirty}`);
-  return root;
 }
 
 function manifestsIn(root: string, { run }: UpgradeTools): Manifest[] {
@@ -102,8 +104,7 @@ function scriptsOf(cwd: string): Script[] {
   ];
 }
 
-async function planFor(cwd: string, tools: UpgradeTools): Promise<Plan> {
-  const root = repoRoot(cwd, tools);
+async function planFor(root: string, cwd: string, tools: UpgradeTools): Promise<Plan> {
   const scripts = scriptsOf(cwd);
   const manifests = manifestsIn(root, tools);
   const version = await sharedVersion([...new Set(manifests.flatMap(({ names }) => names))], tools);
@@ -246,7 +247,9 @@ export async function runUpgrade(argv: string[], cwd: string, tools: UpgradeTool
   }
   try {
     const site = realpathSync(cwd);
-    const plan = await planFor(site, tools);
+    const root = repoRoot(site, tools);
+    if (!dryRun) requireClean(root, tools);
+    const plan = await planFor(root, site, tools);
     if (plan.changed.length === 0 && hasPackage("@hmziqrs/brand-check", site)) {
       console.log(`Every @hmziqrs/brand-* package is already on ${plan.version}.`);
       return 0;
