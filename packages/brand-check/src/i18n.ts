@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 
 export type I18nLevel = "error" | "warning";
 
@@ -515,59 +515,69 @@ function checkPunctuation(ctx: Ctx): void {
   }
 }
 
-export const STAMP_FILE = ".inputs-hash";
+type MessageSettings = { locales?: string[]; "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] } };
 
-type SettingsLike = {
-  locales?: readonly string[];
-  "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] };
-};
+export type MessageState = { inputs: string; output: string };
 
-export function inputFiles(projectDir: string, settings: SettingsLike): string[] {
-  const base = dirname(projectDir);
-  const found = [join(projectDir, "settings.json")];
-  for (const pattern of patternsOf(settings as Settings))
-    for (const locale of settings.locales ?? []) {
-      const path = resolve(base, pattern.replace("{locale}", locale));
-      if (existsSync(path)) found.push(path);
-    }
-  return found;
-}
+export const stampFile = (projectDir: string): string => join(projectDir, "cache", "brand-messages.json");
 
-export function inputsHash(files: readonly string[]): string {
+function hashFiles(base: string, files: readonly string[]): string {
   const hash = createHash("sha256");
-  for (const file of files) hash.update(file).update("\0").update(readFileSync(file)).update("\0");
+  for (const file of files) hash.update(relative(base, file)).update("\0").update(readFileSync(file)).update("\0");
   return hash.digest("hex");
 }
 
-function checkStale(ctx: Ctx, base: string, outdir: string | undefined, projectDir: string, settings: Settings): void {
+export function messageState(projectDir: string, outdir: string): MessageState {
+  const base = dirname(projectDir);
+  const settingsFile = join(projectDir, "settings.json");
+  const settings = JSON.parse(readFileSync(settingsFile, "utf8")) as MessageSettings;
+  const raw = settings["plugin.inlang.messageFormat"]?.pathPattern ?? [];
+  const messages = (typeof raw === "string" ? [raw] : raw)
+    .flatMap((pattern) => (settings.locales ?? []).map((locale) => resolve(base, pattern.replace("{locale}", locale))))
+    .filter((file) => existsSync(file));
+  const compiled = join(outdir, "messages");
+  const names = existsSync(compiled)
+    ? readdirSync(compiled)
+        .filter((name) => name.endsWith(".js"))
+        .toSorted()
+    : [];
+  return {
+    inputs: hashFiles(base, [settingsFile, ...messages]),
+    output: hashFiles(
+      outdir,
+      names.map((name) => join(compiled, name)),
+    ),
+  };
+}
+
+function newestOutput(outdir: string): number {
+  const compiled = join(outdir, "messages");
+  const files = existsSync(compiled) ? readdirSync(compiled).map((name) => join(compiled, name)) : [];
+  return Math.max(...[join(outdir, "runtime.js"), ...files].map((file) => statSync(file).mtimeMs));
+}
+
+function checkStale(ctx: Ctx, base: string, outdir: string | undefined, projectDir: string): void {
   const candidates = outdir ? [outdir] : ["src/lib/paraglide", "src/paraglide"];
   const dir = candidates
     .map((candidate) => resolve(base, candidate))
     .find((candidate) => existsSync(join(candidate, "runtime.js")));
   if (!dir) return;
-  const stamp = join(dir, STAMP_FILE);
-  if (existsSync(stamp)) {
-    if (readFileSync(stamp, "utf8").trim() !== inputsHash(inputFiles(projectDir, settings)))
-      ctx.push({
-        level: "error",
-        code: "stale",
-        file: dir,
-        message:
-          "compiled messages do not match the message files (content hash differs); run the build (the check never rewrites them)",
-      });
-    return;
+  const stale = (message: string) => ctx.push({ level: "error", code: "stale", file: dir, message });
+  const stamp = readJson<Record<string, MessageState>>(stampFile(projectDir))?.[relative(base, dir)];
+  if (stamp) {
+    const now = messageState(projectDir, dir);
+    if (stamp.output === now.output) {
+      if (stamp.inputs !== now.inputs)
+        stale("message files changed after the last build; run the build (the check never rewrites them)");
+      return;
+    }
   }
-  const built = statSync(join(dir, "runtime.js")).mtimeMs;
-  const newer = ctx.sources
-    .filter((source) => statSync(source.file).mtimeMs > built + 1000)
-    .map((source) => source.file);
+  const built = newestOutput(dir);
+  const newer = ctx.sources.filter((source) => statSync(source.file).mtimeMs > built + 1000);
   if (newer.length)
-    ctx.push({
-      level: "error",
-      code: "stale",
-      file: dir,
-      message: `compiled messages are older than ${newer.length} message file(s); run the build (the check never rewrites them)`,
-    });
+    stale(
+      `compiled messages are older than ${newer.length} message file(s); run the build (the check never rewrites them). If this stays, delete ${relative(process.cwd(), dir) || dir} and build`,
+    );
 }
 
 export async function checkI18n(options: I18nOptions = {}): Promise<I18nFinding[]> {
@@ -602,7 +612,7 @@ export async function checkI18n(options: I18nOptions = {}): Promise<I18nFinding[
   checkTranslated(ctx);
   checkGlossary(ctx);
   checkPunctuation(ctx);
-  checkStale(ctx, base, options.outdir, projectDir, settings);
+  checkStale(ctx, base, options.outdir, projectDir);
   await Promise.resolve();
   return findings;
 }

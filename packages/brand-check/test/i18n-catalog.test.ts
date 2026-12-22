@@ -1,8 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { checkI18n, i18nFailed, inputFiles, inputsHash, placeholdersIn, STAMP_FILE } from "../src/i18n.ts";
+import { stampMessages } from "../../brand-core/src/i18n/stamp.ts";
+import { checkI18n, i18nFailed, placeholdersIn } from "../src/i18n.ts";
 
 let dir = "";
 const schema = "https://inlang.com/schema/inlang-message-format";
@@ -131,36 +132,47 @@ describe("checkI18n", () => {
 });
 
 describe("compiled output stamp", () => {
-  const cwd = () => project("good", [brand, "./messages/brand/{locale}.json", "./messages/{locale}.json"]);
-  const stampOf = (base: string) => {
-    const projectDir = join(base, "project.inlang");
-    const settings = JSON.parse(readFileSync(join(projectDir, "settings.json"), "utf8")) as Parameters<
-      typeof inputFiles
-    >[1];
-    return inputsHash(inputFiles(projectDir, settings));
+  const messages = "stamp/messages/en.json";
+  const compiled = "stamp/src/paraglide/messages/title.js";
+  const isStale = async (cwd: string) =>
+    (await checkI18n({ cwd })).filter((finding) => finding.code === "stale").map((finding) => finding.message);
+  const built = () => {
+    const cwd = project("stamp", ["./messages/{locale}.json"], ["en"]);
+    put(messages, { title: "One" });
+    put("stamp/src/paraglide/runtime.js", "export {};\n");
+    put(compiled, 'export const title = () => "One";\n');
+    stampMessages(join(cwd, "project.inlang"), join(cwd, "src/paraglide"));
+    return cwd;
   };
-  const stampPath = (base: string) => join(base, "src/paraglide", STAMP_FILE);
+  const touch = (path: string, at: number) => utimesSync(join(dir, path), new Date(at), new Date(at));
 
-  test("trusts a matching content stamp over older mtimes", async () => {
-    const base = cwd();
-    put("good/src/paraglide/runtime.js", "export {};\n");
-    const past = new Date(Date.now() - 60_000);
-    utimesSync(join(base, "src/paraglide/runtime.js"), past, past);
-    put(`good/src/paraglide/${STAMP_FILE}`, `${stampOf(base)}\n`);
-    const findings = await checkI18n({ cwd: base });
-    rmSync(stampPath(base), { force: true });
-    expect(findings.some((finding) => finding.code === "stale")).toBe(false);
+  test("trusts matching content when an upgrade only changed the file times", async () => {
+    const cwd = built();
+    touch(messages, Date.now() + 3_600_000);
+    expect(await isStale(cwd)).toEqual([]);
   });
 
-  test("flags a stamp that differs from the messages even when the build is newer", async () => {
-    const base = cwd();
-    put("good/src/paraglide/runtime.js", "export {};\n");
-    const future = new Date(Date.now() + 3_600_000);
-    utimesSync(join(base, "src/paraglide/runtime.js"), future, future);
-    put(`good/src/paraglide/${STAMP_FILE}`, "0000\n");
-    const findings = await checkI18n({ cwd: base });
-    rmSync(stampPath(base), { force: true });
-    expect(findings.some((finding) => finding.code === "stale")).toBe(true);
+  test("reports a message that changed and was not compiled, whatever its file time", async () => {
+    const cwd = built();
+    put(messages, { title: "Two" });
+    touch(messages, Date.now() - 3_600_000);
+    const [message] = await isStale(cwd);
+    expect(message).toContain("message files changed after the last build");
+  });
+
+  test("accepts output that a dev server compiled after the last build", async () => {
+    const cwd = built();
+    put(messages, { title: "Two" });
+    put(compiled, 'export const title = () => "Two";\n');
+    expect(await isStale(cwd)).toEqual([]);
+  });
+
+  test("names the folder to delete when only file times are known", async () => {
+    const cwd = built();
+    rmSync(join(cwd, "project.inlang/cache"), { recursive: true });
+    touch(messages, Date.now() + 3_600_000);
+    const [message] = await isStale(cwd);
+    expect(message).toMatch(/delete .*src\/paraglide and build/);
   });
 });
 

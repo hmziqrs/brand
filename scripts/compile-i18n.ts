@@ -1,8 +1,8 @@
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compile } from "@inlang/paraglide-js";
-import { inputFiles, inputsHash, STAMP_FILE } from "../packages/brand-check/src/i18n.ts";
+import { messagesAreFresh, stampMessages } from "../packages/brand-core/src/i18n/stamp.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -23,8 +23,6 @@ export const I18N_PROJECTS: readonly I18nProject[] = [
   { name: "site", project: "apps/site/project.inlang", outdir: "apps/site/src/paraglide" },
 ];
 
-type Settings = { locales?: string[]; "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] } };
-
 export async function compileI18n(options: { force?: boolean; only?: string[] } = {}): Promise<string[]> {
   const compiled: string[] = [];
   for (const entry of I18N_PROJECTS) {
@@ -32,14 +30,7 @@ export async function compileI18n(options: { force?: boolean; only?: string[] } 
     const projectDir = join(root, entry.project);
     if (!existsSync(join(projectDir, "settings.json"))) continue;
     const outdir = join(root, entry.outdir);
-    const settings = JSON.parse(readFileSync(join(projectDir, "settings.json"), "utf8")) as Settings;
-    const want = inputsHash(inputFiles(projectDir, settings));
-    const stampFile = join(outdir, STAMP_FILE);
-    const fresh =
-      existsSync(stampFile) &&
-      readFileSync(stampFile, "utf8").trim() === want &&
-      existsSync(join(outdir, "runtime.js"));
-    if (fresh && !options.force) continue;
+    if (!options.force && messagesAreFresh(projectDir, outdir)) continue;
     await compile({
       project: projectDir,
       outdir,
@@ -47,7 +38,7 @@ export async function compileI18n(options: { force?: boolean; only?: string[] } 
       outputStructure: "message-modules",
       emitTsDeclarations: true,
     });
-    writeFileSync(stampFile, `${want}\n`);
+    stampMessages(projectDir, outdir);
     compiled.push(relative(root, outdir));
   }
   return compiled;

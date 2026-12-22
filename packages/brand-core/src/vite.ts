@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REQUIRED_PACKS } from "./i18n/packs.ts";
+import { stampMessages } from "./i18n/stamp.ts";
 import { familyMaterialIn } from "./presets/family.ts";
 import { shaderLooks } from "./shaders/catalog.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
@@ -359,6 +360,9 @@ export async function brandI18n(options: BrandI18nOptions = {}): Promise<BrandVi
     },
     configResolved(config) {
       for (const issue of issues) config.logger.warn(`brandI18n: ${issue}`);
+    },
+    generateBundle() {
+      if (existsSync(join(projectDir, "settings.json"))) stampMessages(projectDir, resolve(root, outdir));
     },
   };
   const sources = options.sources === false ? [] : [brandSources({ root, ...options.sources })];
