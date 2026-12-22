@@ -22,8 +22,6 @@ import type {
   PricingTier,
 } from "$brand/blocks/site/pricing-types.js";
 
-export const install = "bun add -g example-tool";
-
 export const landing = {
   head: {
     title: "svelte-app · an example site",

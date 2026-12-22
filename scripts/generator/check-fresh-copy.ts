@@ -86,8 +86,8 @@ try {
   );
   if (keep) console.log(`Kept ${dest} (--keep).`);
   else rmSync(workDir, { recursive: true, force: true });
-} catch {
-  console.error(`\ncheck:fresh-copy ${kind}: FAIL`);
+} catch (error) {
+  console.error(`\ncheck:fresh-copy ${kind}: FAIL: ${error instanceof Error ? error.message : String(error)}`);
   console.error(`The copy is kept at ${dest} for inspection.`);
   process.exitCode = 1;
 } finally {
@@ -105,7 +105,8 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
     "_redirects",
     "404.html",
     join("about", "index.html"),
-    "sitemap.xml",
+    "sitemap-index.xml",
+    "sitemap-0.xml",
     "feed.xml",
     "llms.txt",
     "index.md",
@@ -115,6 +116,7 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
   for (const file of requiredOut)
     if (!existsSync(join(out, file)))
       throw new Error(`generated copy is missing ${join(copyKind === "astro" ? "dist" : "build", file)}`);
+  checkIcons(out);
   const pkg = JSON.parse(readFileSync(join(copy, "package.json"), "utf8")) as {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
@@ -132,6 +134,11 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
   console.log(
     "== Generated copy has Workers config, headers, redirects and infra endpoints, with no example.com canonicals",
   );
+}
+
+function checkIcons(out: string): void {
+  const manifest = readFileSync(join(out, "site.webmanifest"), "utf8");
+  if (/paperplane/i.test(manifest)) throw new Error("generated copy still ships the Paperplane icons");
 }
 
 function collectHtml(dir: string): string[] {

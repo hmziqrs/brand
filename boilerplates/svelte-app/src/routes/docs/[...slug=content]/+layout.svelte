@@ -1,33 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { brandkit_kit_changelog_latest_release } from '$paraglide/messages/brandkit_kit_changelog_latest_release.js';
 	import { logAnalyticsEvent } from '@hmziqrs/brand-core/firebase-analytics';
 	import DocsLayout from '$brand/blocks/content/docs-layout.svelte';
-	import SiteFooter from '$brand/components/site-footer.svelte';
 	import LocaleSwitcher from '$brand/components/locale-switcher.svelte';
-	import { localizeHref } from '$brand/i18n/href.js';
-	import { baseLocale } from '$paraglide/runtime.js';
-	import { install } from '#lib/example.js';
-	import { latest } from '#lib/release.js';
-	import site from '#lib/site.js';
+	import { siteChrome } from '#lib/site-chrome.js';
 
 	let { data, children } = $props();
 
-	const docAware = (href: string): string => {
-		if (href === '/docs' || href.startsWith('/docs/')) {
-			const slug = href.slice('/docs'.length).replace(/^\/|\/$/g, '');
-			if (slug && !data.site.pages[slug]) return localizeHref(href, baseLocale);
-		}
-		return localizeHref(href);
-	};
-	const columns = $derived(
-		site.footer.columns.map((col) => ({
-			...col,
-			links: col.links.map((item) => ({ ...item, href: docAware(item.href) }))
-		}))
-	);
-	const status = $derived(latest ? { label: `${brandkit_kit_changelog_latest_release()} ${latest.v}`, href: localizeHref('/changelog') } : undefined);
+	const chrome = $derived(siteChrome(Object.keys(data.site.pages)));
 
 	onMount(() => {
 		const handler = (event: Event) => {
@@ -49,21 +30,6 @@
 	<LocaleSwitcher path={page.url.pathname} locales={data.page.alternates?.map((alternate) => alternate.locale)} />
 {/snippet}
 
-{#snippet docsFooter()}
-	<SiteFooter
-		backdrop="heat"
-		wordmark={site.wordmark}
-		maker={site.maker}
-		href={localizeHref('/')}
-		lede={site.tagline}
-		{columns}
-		command={install}
-		{status}
-		socials={site.socials}
-		legal={site.legal}
-	/>
-{/snippet}
-
 <DocsLayout
 	site={data.site}
 	page={data.page}
@@ -74,7 +40,8 @@
 	next={data.next}
 	path={data.path}
 	nav-end={navEnd}
-	footer={docsFooter}
+	nav={chrome.nav}
+	footer={chrome.footer}
 >
 	{@render children()}
 </DocsLayout>

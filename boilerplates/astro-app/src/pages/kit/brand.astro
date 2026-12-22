@@ -555,13 +555,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">NavBar</h2>
       <div class="flex flex-col gap-6">
         <div class="overflow-hidden rounded-card border">
-          <NavBar href={go("/")} wordmark="acme" maker="by Acme" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/acme" />
+          <NavBar sticky={false} href={go("/")} wordmark="acme" maker="by Acme" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/acme" />
         </div>
         <div class="min-h-80 overflow-hidden rounded-card border">
-          <NavBar href={go("/")} wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" />
+          <NavBar sticky={false} href={go("/")} wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" />
         </div>
         <div class="min-h-80 overflow-hidden rounded-card border">
-          <NavBar href={go("/")} wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
+          <NavBar sticky={false} href={go("/")} wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
         </div>
       </div>
       <p class="text-sm text-muted-foreground">Plain, with hover menus, and with a closable announcement. Below md the links fold into a menu panel under the header.</p>

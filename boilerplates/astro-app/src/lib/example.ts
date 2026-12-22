@@ -17,14 +17,11 @@ import type {
   PricingTier,
 } from "#brand/blocks/site/pricing-types.ts";
 
-export const install = "bun add -g example-tool";
-
 export const announcement = {
   text: latest
     ? `Example announcement: v${latest.v} is out, read what changed`
     : "Example announcement: read what changed",
   href: "/changelog",
-  preset: "copper-sweep",
 };
 
 export const landing = {

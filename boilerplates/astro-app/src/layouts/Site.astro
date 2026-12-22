@@ -3,17 +3,13 @@ import "../styles/app.css";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import LocalizedHead from "#brand/components/localized-head.astro";
-import SiteFooter from "#brand/components/site-footer.astro";
 import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { announcement, install } from "../lib/example";
-import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
-import { docsSite } from "../lib/docs-site";
-import { latest } from "../lib/release";
-import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
+import { announcement } from "../lib/example";
+import { siteChrome } from "../lib/site-chrome";
 
 interface Props {
   head: SiteHeadProps;
@@ -24,21 +20,7 @@ const { head, locales: pageLocales } = Astro.props;
 const locals = Astro.locals as { locale?: string; originalPathname?: string; originalPath?: string };
 const pageLocale = locals.locale ?? getLocale();
 const pagePath = locals.originalPath ?? `${locals.originalPathname ?? Astro.url.pathname}${Astro.url.search}`;
-const docsView = docsForLocale(await docsSite(), pageLocale);
-const go = (href: string) => {
-  if (!href.startsWith("/")) return href;
-  if (href === "/docs" || href.startsWith("/docs/")) {
-    const slug = href.slice("/docs".length).replace(/^\/|\/$/g, "");
-    if (slug && !docsView.pages[slug]) return localizedPath(href, baseLocale, { locales, baseLocale, basePath: site.basePath });
-  }
-  return localizedPath(href, pageLocale, { locales, baseLocale, basePath: site.basePath });
-};
-const navLinks = site.nav.map((item) => ("href" in item && item.href ? { ...item, href: go(item.href) } : item));
-const footerColumns = site.footer.columns.map((col) => ({
-  ...col,
-  links: col.links.map((item) => ({ ...item, href: go(item.href) })),
-}));
-const localizedAnnouncement = { ...announcement, href: go(announcement.href) };
+const { go, nav, footer } = await siteChrome(locals);
 const localizedPathname = locals.originalPathname ?? Astro.url.pathname;
 const canonicalPathname = applyTrailingSlash(
   localizedPath(localizedPathname, pageLocale, { locales, baseLocale, basePath: site.basePath }),
@@ -48,21 +30,14 @@ const canonical = new URL(canonicalPathname, site.url).href;
 const sitemapEnabled = site.sitemap !== false && head.sitemap !== false;
 ---
 
-<SiteLayout head={{ ...head, canonical, sitemap: sitemapEnabled }} path={localizedPathname} rhythm="flush" nav={{ href: go("/"), links: navLinks, cta: site.cta ? { ...site.cta, href: go(site.cta.href) } : undefined, announcement: localizedAnnouncement, sticky: true }}>
+<SiteLayout
+  head={{ ...head, canonical, sitemap: sitemapEnabled }}
+  path={localizedPathname}
+  rhythm="flush"
+  nav={{ ...nav, announcement: { ...announcement, href: go(announcement.href) } }}
+  footer={footer}
+>
   <LocalizedHead slot="head" path={localizedPathname} canonical={false} locales={pageLocales} />
   <LocaleSwitcher slot="nav-end" path={pagePath} locales={pageLocales} />
   <slot />
-  <SiteFooter
-    slot="footer"
-    backdrop="heat"
-    wordmark={site.wordmark}
-    maker={site.maker}
-    href={go("/")}
-    lede={site.tagline}
-    columns={footerColumns}
-    command={install}
-    status={latest ? { label: `${brandkit_kit_changelog_latest_release()} ${latest.v}`, href: go("/changelog") } : undefined}
-    socials={site.socials}
-    legal={site.legal}
-  />
 </SiteLayout>

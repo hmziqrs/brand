@@ -1,4 +1,16 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
@@ -13,11 +25,14 @@ import {
   type PackedCore,
   type RegistryServer,
 } from "./local-kit.ts";
+import { hmziqSites } from "../../packages/brand-core/src/presets/hmziq.ts";
+import { ICON_FILES } from "../../packages/brand-astro/integration/icons.ts";
 import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
+const TEMPLATE_MATERIAL = "white-sweep";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
-  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--check <version-or-tarball>] [--no-install] [--keep-failed]';
+  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--material copper-sweep] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--check <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
   name: string;
@@ -43,6 +58,7 @@ const { values: flags, positionals } = (() => {
       options: {
         name: { type: "string" },
         symbol: { type: "string" },
+        material: { type: "string" },
         url: { type: "string" },
         domain: { type: "string" },
         worker: { type: "string" },
@@ -82,11 +98,15 @@ const slug = name
   .replace(/[^a-z0-9]+/g, "-")
   .replace(/^-+|-+$/g, "");
 if (!slug) fail(`Can't make a package name from "${name}". Pass --name.`);
+const siteUrl = flags.url ? normalizeSiteUrl(flags.url) : "https://example.com";
+const known = hmziqSites.find((site) => site.id === slug && (!flags.url || site.href === siteUrl));
+const material = flags.material ?? known?.material ?? TEMPLATE_MATERIAL;
+if (!existsSync(join(root, "packages/brand-textures/shader-textures", `${material}-480.webp`)))
+  fail(`--material names no texture in packages/brand-textures/shader-textures: ${material}`);
 const letters = name.replace(/[^\p{L}\p{N}]/gu, "");
-const symbol = flags.symbol ?? `${letters.charAt(0).toUpperCase()}${letters.charAt(1).toLowerCase()}`;
+const symbol = flags.symbol ?? known?.symbol ?? `${letters.charAt(0).toUpperCase()}${letters.charAt(1).toLowerCase()}`;
 if ([...symbol].length !== 2) fail(`--symbol takes two letters; "${name}" gives "${symbol}".`);
 
-const siteUrl = flags.url ? normalizeSiteUrl(flags.url) : "https://example.com";
 let domain: string | undefined;
 if (flags.domain) {
   domain = bareHostname(flags.domain);
@@ -274,13 +294,37 @@ function vendorCore(spec: string): string {
 }
 
 function renderIcons(): void {
-  const result = spawnSync(
-    "bun",
-    [join(root, "scripts/assets/render-assets.ts"), "--name", name, "--symbol", symbol, "--out", assetsFolder],
-    { cwd: root, stdio: "pipe" },
-  );
-  if (result.status === 0) console.log(`   icons: ${name} (${symbol})`);
-  else console.warn(`   ! icons stay on the placeholder: ${result.stderr.toString().trim()}`);
+  rmSync(join(dest, "icons"), { recursive: true, force: true });
+  const rendered = mkdtempSync(join(tmpdir(), "brand-icons-"));
+  try {
+    const result = spawnSync(
+      "bun",
+      [
+        join(root, "scripts/assets/render-assets.ts"),
+        "--name",
+        name,
+        "--symbol",
+        symbol,
+        "--out",
+        rendered,
+        "--material",
+        material,
+      ],
+      { cwd: root, stdio: "pipe" },
+    );
+    if (result.status !== 0) throw new Error(`the icons did not render: ${result.stderr.toString().trim()}`);
+    mkdirSync(assetsFolder, { recursive: true });
+    for (const file of ICON_FILES) {
+      rmSync(join(assetsFolder, file), { force: true });
+      if (existsSync(join(rendered, file))) copyFileSync(join(rendered, file), join(assetsFolder, file));
+    }
+  } finally {
+    rmSync(rendered, { recursive: true, force: true });
+  }
+  const manifest = readJson<{ name?: string }>(join(assetsFolder, "site.webmanifest"));
+  if (manifest.name !== name) throw new Error(`${assetsFolder} has the icons of "${manifest.name}", not "${name}".`);
+  console.log(`   icons: ${name} (${symbol}, ${material}) in ${relative(dest, assetsFolder)}/`);
+  if (!flags.material && !known) console.log("   Pass --material <name> to give the site its own material.");
 }
 
 function wireKit(): void {
@@ -306,6 +350,8 @@ function wireKit(): void {
       [/^(\s*)wordmark: "[^"]*",/m, "$1wordmark: " + JSON.stringify(name) + ","],
       [/^(\s*)url: "[^"]*",/m, "$1url: " + JSON.stringify(siteUrl) + ","],
       [/\bid:\s*(["'])[^"']*\1/, `id: ${JSON.stringify(slug)}`],
+      [/^(\s*)material: "[^"]*",/m, "$1material: " + JSON.stringify(material) + ","],
+      ...presetRewrites(),
     ]);
     return;
   }
@@ -323,6 +369,21 @@ function wireKit(): void {
   writeSiteModule();
 }
 
+function presetRewrites(): [RegExp, string][] {
+  if (!known) return [];
+  return [
+    [
+      /^import \{ defineSite \} from "@hmziqrs\/brand-core\/site";\n/m,
+      'import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";\nimport { defineSite } from "@hmziqrs/brand-core/site";\n',
+    ],
+    [/^export default defineSite\(\{\n/m, "export default defineSite({\n  preset: hmziq,\n"],
+    ...(material === known.material ? ([[/^ {2}material: "[^"]*",\n/m, ""]] as [RegExp, string][]) : []),
+    [/^ {2}maker: "[^"]*",\n/m, "maker" in known ? `  maker: ${JSON.stringify(known.maker)},\n` : ""],
+    [/^ {2}socials: \[\n[\s\S]*?^ {2}\],\n/m, ""],
+    [/^ {2}author: \{\n[\s\S]*?^ {2}\},\n/m, ""],
+  ];
+}
+
 function writeSiteModule(): void {
   const file = join(dest, "src/site.ts");
   if (existsSync(file)) {
@@ -331,7 +392,9 @@ function writeSiteModule(): void {
       [/^(\s*)wordmark: "[^"]*",/m, "$1wordmark: " + JSON.stringify(name) + ","],
       [/^(\s*)url: "[^"]*",/m, "$1url: " + JSON.stringify(siteUrl) + ","],
       [/\bid:\s*(["'])[^"']*\1/, `id: ${JSON.stringify(slug)}`],
+      [/^(\s*)material: "[^"]*",/m, "$1material: " + JSON.stringify(material) + ","],
       [/\bicons:\s*\{\s*dir:\s*(["'])[^"']*\1\s*\}/, 'icons: { dir: "./public" }'],
+      ...presetRewrites(),
     ]);
     return;
   }
@@ -344,6 +407,7 @@ function writeSiteModule(): void {
       `  id: ${JSON.stringify(slug)},`,
       `  name: ${JSON.stringify(name)},`,
       `  url: ${JSON.stringify(siteUrl)},`,
+      `  material: ${JSON.stringify(material)},`,
       '  icons: { dir: "./public" },',
       "  nav: [],",
       "});",
@@ -618,7 +682,8 @@ function headersText(headerKind: string): string {
   for (const route of [
     "/site.webmanifest",
     "/robots.txt",
-    "/sitemap.xml",
+    "/sitemap-index.xml",
+    "/sitemap-0.xml",
     "/feed.xml",
     "/feed.atom",
     "/ar/feed.xml",
@@ -638,15 +703,12 @@ function writeHeaders(target: string, headerKind: string): void {
 }
 
 function writeRedirects(target: string, sourceFile?: string): void {
-  const fallback = ["# Redirects", "/sitemap-index.xml /sitemap.xml 301", "/sitemap-0.xml /sitemap.xml 301", ""].join(
-    "\n",
-  );
-  const content = sourceFile ? readFileSync(sourceFile, "utf8") : fallback;
-  if (sourceFile) validateRedirectRules(content, sourceFile);
-  writeFileSync(
-    join(target, kind === "astro" ? "public" : "static", "_redirects"),
-    content.endsWith("\n") ? content : `${content}\n`,
-  );
+  const sitemapRule = "/sitemap.xml /sitemap-index.xml 301";
+  const given = sourceFile ? readFileSync(sourceFile, "utf8") : "# Redirects\n";
+  const ended = given.endsWith("\n") ? given : `${given}\n`;
+  const content = /^\s*\/sitemap\.xml\s/m.test(given) ? ended : `${ended}${sitemapRule}\n`;
+  validateRedirectRules(content, sourceFile ?? "_redirects");
+  writeFileSync(join(target, kind === "astro" ? "public" : "static", "_redirects"), content);
 }
 
 function writeEnvExample(target: string): void {
@@ -725,11 +787,11 @@ function writeReadme(): void {
       "",
       "## Published endpoints",
       "",
-      "The boilerplate ships `/sitemap.xml` (with `/sitemap-index.xml` and `/sitemap-0.xml` redirecting to it), `/robots.txt`, `/feed.xml`, `/llms.txt`, a markdown twin for each page (such as `/index.md` and `/about.md`), and a 404 page. Response headers live in `_headers` and redirects in `_redirects`.",
+      "The boilerplate ships `/sitemap-index.xml`, which points to `/sitemap-0.xml` (`/sitemap.xml` redirects to the index), `/robots.txt`, `/feed.xml`, `/llms.txt`, a markdown twin for each page (such as `/index.md` and `/about.md`), and a 404 page. Response headers live in `_headers` and redirects in `_redirects`.",
       "",
       "## Before launch",
       "",
-      "Replace the placeholders: the example words in `src/lib/example.ts`, the social card `og.png` and the icons in the assets folder, and the Firebase config in the site config or `.env`. Pricing is opt-out: remove the pricing page and its nav and footer links if the site has nothing to price.",
+      "Replace the placeholders: the example words in `src/lib/example.ts`, the social card `og.png`, and the Firebase config in the site config or `.env`. Pricing is opt-out: remove the pricing page and its nav and footer links if the site has nothing to price.",
       "",
       `Migrating an existing site? See the [brand-migrate skill](${repoUrl}/blob/master/skills/brand-migrate/SKILL.md).`,
       "",

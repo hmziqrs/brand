@@ -14,31 +14,20 @@ import TerminalWindow from "#brand/components/terminal-window.astro";
 import TerminalBody from "#brand/components/terminal-body.astro";
 import TerminalLine from "#brand/components/terminal-line.astro";
 import StepDemo from "../components/step-demo.astro";
-import { install, landing } from "../lib/example";
+import { landing } from "../lib/example";
 import siteConfig from "../site";
-import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
-import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
-import { docsSite } from "../lib/docs-site";
-import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { siteGo } from "../lib/site-chrome";
 
-const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const docsView = docsForLocale(await docsSite(), locale);
-const go = (href: string) => {
-  if (href === "/docs" || href.startsWith("/docs/")) {
-    const slug = href.slice("/docs".length).replace(/^\/|\/$/g, "");
-    if (slug && !docsView.pages[slug]) return localizedPath(href, baseLocale, { locales, baseLocale, basePath: siteConfig.basePath });
-  }
-  return localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
-};
+const go = await siteGo(Astro.locals as { locale?: string });
 ---
 
 <Site head={{ title: landing.head.title, description: landing.head.description }}>
-  <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} install={install}>
+  <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} install={siteConfig.footer.command}>
     <Fragment slot="actions">
       <Button href={go("/docs/installation")} size="lg">{landing.hero.primary}<ArrowRight data-icon="inline-end" /></Button>
       <Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</Button>
     </Fragment>
-    <ShaderMaterial wash slot="stage" preset="white-sweep" />
+    <ShaderMaterial wash slot="stage" />
     <TerminalWindow slot="visual" title={landing.terminalTitle}>
       <TerminalBody>
         {landing.terminal.map((line) => <TerminalLine line={line} />)}

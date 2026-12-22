@@ -1,6 +1,6 @@
 ---
 import { localizedHrefFor, localizedPath } from "@hmziqrs/brand-core/i18n/routing";
-import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
+import { docsForLocale, docsSearchItems } from "@hmziqrs/brand-core/docs-reference";
 import { docsSite } from "../../lib/docs-site";
 import { blogGroups } from "../../lib/site-index";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
@@ -67,6 +67,8 @@ const posts = [
   { title: "The second example post, shorter", summary: "A post without a cover, so its title takes the larger size.", date: "September 2, 2026", readingTime: "2 min read", topic: "Notes", href: postHref("example-second-post") },
   { title: "A design note, for the third topic", summary: "Example copy in a third topic.", date: "August 21, 2026", readingTime: "4 min read", updated: "August 25, 2026", topic: "Design", href: postHref("example-third-post") },
 ];
+
+const docsItems = docsSearchItems(Object.values(docsForLocale(await docsSite(), locale).pages), locale, (page) => go(`/docs/${page.slug}`));
 
 const toc = [
   { id: "piece-post-header", label: "PostHeader" },
@@ -333,14 +335,6 @@ const galleryChannels: ReleaseChannel[] = [
         <PostList posts={posts} />
       </div>
       <div class="flex flex-col gap-3">
-        <p class={type.small}>List</p>
-        <PostList posts={posts} variant="list" />
-      </div>
-      <div class="flex flex-col gap-3">
-        <p class={type.small}>Archive</p>
-        <PostList posts={posts} variant="archive" />
-      </div>
-      <div class="flex flex-col gap-3">
         <p class={type.small}>Pictures</p>
         <PostList posts={posts} variant="pictures" />
       </div>
@@ -379,7 +373,7 @@ const galleryChannels: ReleaseChannel[] = [
     <section id="piece-docs-search" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DocsSearch</h2>
       <div class="flex items-center gap-4">
-        <DocsSearch />
+        <DocsSearch items={docsItems} />
         <span class="text-sm text-muted-foreground">Filters the docs menu's pages as you type; ⌘K focuses it.</span>
       </div>
     </section>

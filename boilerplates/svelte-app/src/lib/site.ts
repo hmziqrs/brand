@@ -6,7 +6,7 @@ export default defineSite({
   trailingSlash: "never",
   contactEmail: "hello@example.com",
   feeds: { rss: "/feed.xml", atom: "/feed.atom" },
-  sitemap: "/sitemap.xml",
+  sitemap: "/sitemap-index.xml",
   firebase: {
     apiKey: "YOUR_FIREBASE_API_KEY",
     authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
@@ -19,6 +19,7 @@ export default defineSite({
   name: "example",
   wordmark: "example",
   maker: "by Example author",
+  material: "white-sweep",
   description: "The SvelteKit starter: the theme, the brand kit, a product landing page and the content pages.",
   nav: [
     { label: "Docs", href: "/docs" },
@@ -30,7 +31,8 @@ export default defineSite({
   cta: { label: "Get started", href: "/docs/installation" },
   github: "https://github.com",
   footer: {
-    variant: "columns",
+    backdrop: "heat",
+    command: "bun add -g example-tool",
     columns: [
       {
         title: "Docs",

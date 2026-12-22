@@ -1,10 +1,10 @@
 ---
-import { kitGo } from "../../lib/kit-go";
+import { siteGo } from "../../lib/site-chrome";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SiteLayout from "../../layouts/KitSite.astro";
 import "../../styles/app.css";
-const go = await kitGo(Astro.locals as { locale?: string });
+const go = await siteGo(Astro.locals as { locale?: string });
 
 const groups = [
   { href: go("/kit/brand"), title: "Brand pieces", body: "The wordmark, the mark and marker, the rings, the code and terminal pieces, the questions and the tags." },

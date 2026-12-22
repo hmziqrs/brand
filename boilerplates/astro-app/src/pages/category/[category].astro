@@ -40,7 +40,7 @@ if (!posts.length) return Astro.redirect(go("/404"));
       <PageIntro title={label} />
     </Container>
     <Container size="wide" class="mt-12">
-      <PostList posts={posts} variant="list" />
+      <PostList posts={posts} />
     </Container>
   </section>
 </Site>

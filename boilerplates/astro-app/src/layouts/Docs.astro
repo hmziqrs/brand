@@ -1,49 +1,20 @@
 ---
 import "../styles/app.css";
 import DocsLayout from "#brand/blocks/content/docs-layout.astro";
-import SiteFooter from "#brand/components/site-footer.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
-import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
-import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { site } from "#brand/site.ts";
-import { install } from "../lib/example";
+import { siteChrome } from "../lib/site-chrome";
 
 type Props = DocsLayoutProps;
 
-const { site: docsSiteData, page, ...rest } = Astro.props;
+const { page } = Astro.props;
 const locals = Astro.locals as { locale?: string; originalPathname?: string; originalPath?: string };
-const pageLocale = locals.locale ?? rest.locale ?? page.locale ?? getLocale();
-const pagePath = locals.originalPath ?? `${locals.originalPathname ?? Astro.url.pathname}${Astro.url.search}`;
-const localizedPathname = locals.originalPathname ?? Astro.url.pathname;
-const go = (href: string) => {
-  if (!href.startsWith("/")) return href;
-  if (href === "/docs" || href.startsWith("/docs/")) {
-    const slug = href.slice("/docs".length).replace(/^\/|\/$/g, "");
-    if (slug && !docsSiteData.pages[slug]) return localizedPath(href, baseLocale, { locales, baseLocale, basePath: site.basePath });
-  }
-  return localizedPath(href, pageLocale, { locales, baseLocale, basePath: site.basePath });
-};
-const footerColumns = site.footer.columns.map((col) => ({
-  ...col,
-  links: col.links.map((item) => ({ ...item, href: go(item.href) })),
-}));
+const path = locals.originalPathname ?? Astro.url.pathname;
+const { nav, footer } = await siteChrome({ locale: locals.locale ?? page.locale });
 ---
 
-<DocsLayout site={docsSiteData} page={page} {...rest} path={localizedPathname}>
-  <LocaleSwitcher slot="nav-end" path={pagePath} locales={page.alternates?.map((alternate) => alternate.locale)} />
-  <SiteFooter
-    slot="footer"
-    backdrop="heat"
-    wordmark={site.wordmark}
-    maker={site.maker}
-    href={go("/")}
-    lede={site.tagline}
-    columns={footerColumns}
-    command={install}
-    socials={site.socials}
-    legal={site.legal}
-  />
+<DocsLayout {...Astro.props} path={path} nav={nav} footer={footer}>
+  <LocaleSwitcher slot="nav-end" path={locals.originalPath ?? `${path}${Astro.url.search}`} locales={page.alternates?.map((alternate) => alternate.locale)} />
   <slot />
 </DocsLayout>
 
