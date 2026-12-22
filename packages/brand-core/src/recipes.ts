@@ -69,7 +69,7 @@ export const tabStripItem = {
 } as const;
 
 export const signatureSize = (name: string): string =>
-  `${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw`;
+  `min(${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw, 88px)`;
 
 export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: "size-5" } as const;
 

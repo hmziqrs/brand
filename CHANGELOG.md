@@ -13,6 +13,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `DocsLayout` takes `nav` and `footer` props, the same as `SiteLayout`.
 - `localizedChrome` and `sitemapIndex` in `@hmziqrs/brand-core/i18n/routing`. The first localizes the nav, call to action and footer links of a site config. The second writes a sitemap index.
 - `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
+- Hovering or focusing the site name in the header or footer fills it with the site's material and shows small twinkling stars. A site without a material uses the brand orange. With reduced motion there are no stars. `Wordmark` and `FitWordmark` take `glint` for this.
 - The hmziq family lists gpui-form.
 - `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
 
@@ -31,6 +32,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - Each initiative in the hmziq family has one material. The freeoxide sites use copper-sweep, and hmziq, Blog, Labs and claude-multi share liquid-chrome. The hmziq icons are redrawn, and `favicon-light.svg` is gone from that pack.
 - The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
+- The large site name at the bottom of `SiteFooter`, and a footer `signature`, are at most 88px tall instead of filling the page width.
 
 ### Removed
 
@@ -41,6 +43,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Fixed
 
+- `LocaleSwitcher` in the header shows only its icon on phones. With a long site name it pushed the menu button off the screen.
 - The Svelte `DocsSearch` lists every page before you type, like the Astro one. It opened empty.
 - The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
 - The search in `DocsReference` finds the reference's own pages.

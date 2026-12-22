@@ -12,6 +12,6 @@ const { site, maker, href = config.link("/"), class: className, ...rest } = Astr
 ---
 
 <a {...rest} href={href} data-slot="footer-brand" class={cn("inline-flex items-baseline gap-2 self-start rounded-control text-xl", focusRing, className)}>
-  <Wordmark name={site} />
+  <Wordmark name={site} glint={config.material ?? true} />
   {maker && <span class="text-base text-foreground/80">{maker}</span>}
 </a>

@@ -16,6 +16,6 @@
 </script>
 
 <a {...rest} {href} data-slot="footer-brand" class={cn("inline-flex items-baseline gap-2 self-start rounded-control text-xl", focusRing, className)}>
-	<Wordmark name={site} />
+	<Wordmark name={site} glint={brandSite().material ?? true} />
 	{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 </a>

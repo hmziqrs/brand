@@ -131,6 +131,7 @@ export type DragWindowProps = {
 export type FitWordmarkProps = {
   name: string;
   max?: number;
+  glint?: string | boolean;
 };
 
 export type FooterColumnsLabels = {
@@ -312,6 +313,7 @@ export type WordmarkProps = {
   name: string;
   look?: Partial<LogoLook>;
   paused?: boolean;
+  glint?: string | boolean;
 };
 
 export type CodeBlockFile = {

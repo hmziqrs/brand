@@ -123,3 +123,69 @@
     animation: none;
   }
 }
+
+[data-slot="wordmark"][data-glint] {
+  --glint-tone: var(--primary);
+  --glint-image: none;
+  --glint-veil: transparent;
+  position: relative;
+  margin-block: -0.24em;
+  padding-block: 0.24em;
+}
+
+[data-slot="wordmark"][data-glint="material"] {
+  --glint-veil: color-mix(in oklab, var(--foreground) 17%, transparent);
+}
+
+[data-slot="wordmark"] > [data-part="sparks"] {
+  position: absolute;
+  inset: 0.24em 0;
+  pointer-events: none;
+}
+
+[data-slot="wordmark"] > [data-part="sparks"] > b {
+  position: absolute;
+  width: clamp(7px, var(--spark-size), 26px);
+  aspect-ratio: 1;
+  background-color: color-mix(in oklab, var(--glint-tone) 55%, var(--foreground));
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+  opacity: 0;
+}
+
+:is(a:focus-visible, a:hover) [data-slot="wordmark"][data-glint],
+[data-slot="wordmark"][data-glint]:hover {
+  color: transparent;
+  background-color: var(--glint-tone);
+  background-image: linear-gradient(var(--glint-veil), var(--glint-veil)), var(--glint-image);
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: color 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a:focus-visible, a:hover) [data-slot="wordmark"][data-glint] > [data-part="sparks"] > b,
+  [data-slot="wordmark"][data-glint]:hover > [data-part="sparks"] > b {
+    animation: glint-spark 1.6s ease-in-out var(--spark-wait) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a:focus-visible, a:hover) [data-slot="wordmark"][data-glint],
+  [data-slot="wordmark"][data-glint]:hover {
+    transition: none;
+  }
+}
+
+@keyframes glint-spark {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
