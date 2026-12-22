@@ -2,6 +2,8 @@ import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { parseFramework, type Framework } from "./framework.ts";
 import {
+  avoidNote,
+  choiceAvoiding,
   closestNames,
   docsUrl,
   pieceNamed,
@@ -22,7 +24,8 @@ Finds the primitive and driver for a UI need in the bundled registry. Matches
 curated keywords, component and family names, replaced names, recipes, drivers,
 visuals and jobs. Prints the top 3 matches, each with its recipe, imports and docs URL.
 When the brand has one answer for the need (posts, changelog, FAQ, cards, hero, section
-headings, materials, glass), prints only that answer, marked USE, with its rule.
+headings, materials, glass, closing call to action), prints only that answer, marked USE, with its rule.
+A need that names a piece not to use gets a warning and the piece to use instead.
 
 Options:
   --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
@@ -91,6 +94,7 @@ type Match = {
   score: number;
   use?: string;
   rule?: string;
+  warning?: string;
 };
 
 function stem(word: string): string {
@@ -212,6 +216,15 @@ function choiceFor(need: string): Choice | undefined {
     bestFit = fit;
   }
   return best;
+}
+
+const joinedWords = (text: string): string => rawWords(text).join("");
+
+function avoidedPiece(need: string): string | undefined {
+  const { choices } = registryIndex();
+  if (choices.some((choice) => choice.needs.includes(need.trim()))) return undefined;
+  const wanted = joinedWords(need);
+  return choices.flatMap((choice) => choice.avoid).find((name) => joinedWords(name) === wanted);
 }
 
 function choiceMatches(choice: Choice, framework: Framework, withProps: boolean): Match[] {
@@ -372,9 +385,14 @@ export function findMatches(
   framework: Framework = "all",
   withProps = false,
 ): Match[] {
-  const choice = choiceFor(need);
+  const avoided = avoidedPiece(need);
+  const warning = avoided === undefined ? null : avoidNote(avoided);
+  const choice = avoided === undefined ? choiceFor(need) : choiceAvoiding(avoided);
   const chosen = choice === undefined ? [] : choiceMatches(choice, framework, withProps);
-  if (chosen.length > 0) return chosen.slice(0, limit);
+  if (chosen.length > 0)
+    return chosen
+      .slice(0, limit)
+      .map((match) => (warning === null ? match : { ...match, warning: `${avoided}: ${warning}` }));
   const query = queryWords(need);
   if (query.length === 0) return [];
   const ranked = [
@@ -432,7 +450,8 @@ function groupSiblingDrivers(matches: readonly Match[]): GroupedMatch[] {
 const useNote = (match: Match): string => (match.use === undefined ? "" : `  USE for ${match.use}`);
 
 function withRule(matches: readonly Match[], text: string): string {
-  const rule = matches[0]?.rule;
+  const { rule, warning } = matches[0] ?? {};
+  if (warning !== undefined) return `${warning}\n${text}`;
   return rule === undefined ? text : `${text}\nRule: ${rule}`;
 }
 

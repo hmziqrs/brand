@@ -2,7 +2,7 @@ import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { parseFramework, type Framework } from "./framework.ts";
 import {
-  choiceAvoiding,
+  avoidNote,
   choiceUsing,
   closestNames,
   docsUrl,
@@ -458,10 +458,7 @@ function choiceNote(name: string): string | null {
     const uses = using.use.filter((use) => use.piece === name).map((use) => `${usageOf(use)} for ${use.for}`);
     return `**The one to use:** ${uses.join("; ")}. ${using.rule}`;
   }
-  const avoiding = choiceAvoiding(name);
-  if (avoiding === undefined) return null;
-  const instead = [...new Set(avoiding.use.map(usageOf))].join(" or ");
-  return `**Not the one to use.** Use ${instead} instead. ${avoiding.rule}`;
+  return avoidNote(name);
 }
 
 function withChoice(markdown: string, name: string): string {
