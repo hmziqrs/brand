@@ -4,36 +4,38 @@ import { siGithub } from "simple-icons";
 import Site from "../layouts/Site.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import Section from "#brand/blocks/site/section.astro";
-import ProductHero from "#brand/blocks/sections/product-hero.astro";
+import HeroShell from "#brand/blocks/site/hero-shell.astro";
+import AccentTitle from "#brand/blocks/sections/accent-title.astro";
 import CatalogSection from "#brand/blocks/sections/catalog-section.astro";
 import StepsSection from "#brand/blocks/sections/steps-section.astro";
-import ShaderMaterial from "#brand/components/shader-material.astro";
+import CodeLines from "#brand/components/code-lines.astro";
+import CopyRow from "#brand/components/copy-row.astro";
+import ProductWindow from "#brand/components/product-window.astro";
 import StatTile from "#brand/components/stat-tile.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import TerminalWindow from "#brand/components/terminal-window.astro";
-import TerminalBody from "#brand/components/terminal-body.astro";
-import TerminalLine from "#brand/components/terminal-line.astro";
 import StepDemo from "../components/step-demo.astro";
 import { landing } from "../lib/example";
 import siteConfig from "../site";
+import siteSource from "../site.ts?raw";
 import { siteGo } from "../lib/site-chrome";
 
 const go = await siteGo(Astro.locals as { locale?: string });
+const onMaterial = Boolean(siteConfig.material);
+const siteCode = siteSource.split("\n").slice(0, 10).join("\n");
 ---
 
 <Site head={{ title: landing.head.title, description: landing.head.description }}>
-  <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} install={siteConfig.footer.command}>
-    <Fragment slot="actions">
+  <HeroShell align="center" class="py-16 lg:pt-24">
+    <AccentTitle slot="heading" title={landing.hero.title} accent={landing.hero.accent} class="max-w-[18ch] text-display font-semibold" />
+    <div slot="actions" class="flex flex-wrap justify-center gap-3">
       <Button href={go("/docs/installation")} size="lg">{landing.hero.primary}<ArrowRight data-icon="inline-end" /></Button>
       <Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</Button>
-    </Fragment>
-    <ShaderMaterial wash slot="stage" />
-    <TerminalWindow slot="visual" title={landing.terminalTitle}>
-      <TerminalBody>
-        {landing.terminal.map((line) => <TerminalLine line={line} />)}
-      </TerminalBody>
-    </TerminalWindow>
-  </ProductHero>
+    </div>
+    {siteConfig.footer.command && <CopyRow slot="note" value={siteConfig.footer.command} kind="command" size="control" width="wide" copy="icon" class="max-w-[30rem] text-start" />}
+    <ProductWindow slot="aside" panel={onMaterial} title="src/site.ts" class={onMaterial ? "p-4 sm:p-12" : undefined}>
+      <CodeLines code={siteCode} lang="typescript" />
+    </ProductWindow>
+  </HeroShell>
 
   <CatalogSection title={landing.catalog.title} accent={landing.catalog.accent} tags={landing.catalog.tags} items={landing.catalog.items} picked={landing.catalog.picked}>
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-3">

@@ -6,6 +6,14 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-22
+
+_New Svelte projects build again._
+
+### Changed
+
+- The home pages of both starters open with `HeroShell` and a window that shows the first lines of the site's own `site.ts`. The window sits on the site's material, or on the plain page when the site has none.
+
 ### Fixed
 
 - A new Svelte project builds again. The generator replaced the root layout that lists the docs pages, so Arabic and Chinese pages linked to docs that are not translated.
