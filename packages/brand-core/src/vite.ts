@@ -5,6 +5,8 @@ import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REQUIRED_PACKS } from "./i18n/packs.ts";
+import { familyMaterialIn } from "./presets/family.ts";
+import { shaderLooks } from "./shaders/catalog.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
 import { brandSources, type BrandSourcesOptions } from "./vite-sources.ts";
 export { brandSources, type BrandSourcesOptions };
@@ -86,6 +88,13 @@ export function texturesFor(list: readonly string[]): { files: string[]; unknown
 
 export const TEXTURES_MISSING =
   "@hmziqrs/brand-textures is not installed, so every material renders as a flat tile. Run: bun add @hmziqrs/brand-textures";
+
+const PRESET_MATERIAL = /\b(?:material|preset)\s*[:=]\s*\{?\s*["'`]([a-z0-9-]+)["'`]/g;
+
+export function materialInSource(code: string): string | undefined {
+  for (const [, name] of code.matchAll(PRESET_MATERIAL)) if (shaderLooks.some((look) => look.id === name)) return name;
+  return familyMaterialIn(code);
+}
 
 function textureNamesIn(text: string, folder: string): string[] {
   const names = text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g"));
@@ -368,6 +377,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
   const texturesPath = texturesFolder(options.path);
   const lazy = slash(join(core, "shader-posters-lazy.js"));
   let warned = false;
+  let projectRoot = "";
   const warnMissing = (warn: (message: string) => void) => {
     if (warned || texturesDir) return;
     warned = true;
@@ -381,6 +391,9 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
         define: { __BRAND_TEXTURES_PATH__: JSON.stringify(texturesPath) },
         resolve: { alias: [{ find: /^@hmziqrs\/brand-core\/shaders\/posters$/, replacement: lazy }] },
       };
+    },
+    configResolved(config) {
+      projectRoot = `${slash(config.root).replace(/\/$/, "")}/`;
     },
     resolveId(id) {
       return id === POSTERS ? lazy : null;
@@ -423,6 +436,13 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
         });
         stream.pipe(res);
       });
+    },
+    transform(code, id) {
+      if (emit === false || texturesDir || warned) return null;
+      const path = slash(id);
+      if (!path.startsWith(projectRoot) || path.includes("/node_modules/")) return null;
+      if (materialInSource(code)) warnMissing((message) => this.warn(message));
+      return null;
     },
     generateBundle() {
       if (emit === false) return;

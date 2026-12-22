@@ -1,7 +1,7 @@
 import { PassThrough } from "node:stream";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { describe, expect, it } from "bun:test";
-import { brandTextures, missingTextures, textureFiles, type BrandVitePlugin } from "../src/vite";
+import { brandTextures, materialInSource, missingTextures, textureFiles, type BrandVitePlugin } from "../src/vite";
 
 type Middleware = (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => void;
 
@@ -65,6 +65,18 @@ describe("brandTextures", () => {
     const html = '<i style="background:url(/_brand/textures/copper-sweep-480.webp)"></i>';
     expect(missingTextures(html)).toEqual([]);
     expect(missingTextures(html, undefined, [])).toEqual(["copper-sweep-480.webp"]);
+  });
+
+  it("finds the material a site or component uses", () => {
+    const family = (id: string, rest = "") =>
+      `import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";\ndefineSite({ preset: hmziq, id: "${id}"${rest} });`;
+    expect(materialInSource('defineSite({ id: "example", material: "white-sweep" })')).toBe("white-sweep");
+    expect(materialInSource('<ShaderMaterial wash preset="copper-sweep" />')).toBe("copper-sweep");
+    expect(materialInSource(family("freeoxide"))).toBe("copper-sweep");
+    expect(materialInSource(family("freeoxide", ", material: null"))).toBeUndefined();
+    expect(materialInSource(family("hmziq"))).toBeUndefined();
+    expect(materialInSource('defineSite({ id: "example", name: "copper-sweep" })')).toBeUndefined();
+    expect(materialInSource('<Tabs preset="compact" />')).toBeUndefined();
   });
 
   it("serves a texture under a custom path in dev", async () => {
