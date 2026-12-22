@@ -8,7 +8,7 @@ import site from "../site";
 
 export const locales: readonly string[] = (settings as { locales?: readonly string[] }).locales?.length
   ? (settings as { locales: readonly string[] }).locales
-  : ["en", "ar"];
+  : ["en"];
 export const baseLocale: string = locales[0] ?? "en";
 
 export const staticPagePaths = [

@@ -281,10 +281,12 @@ function orderIssues(patterns: readonly string[], project: string): string[] {
 export function inlangSettingsIssues(settings: InlangSettings | undefined, project = "project.inlang"): string[] {
   if (!settings) return [`${project}/settings.json is missing.`];
   const issues: string[] = [];
-  const plugin = (settings.modules ?? []).find((entry) => /plugin-message-format/.test(entry));
+  const plugin = (settings.modules ?? []).find((entry) =>
+    /plugin-message-format|brand-core\/dist\/inlang-plugin/.test(entry),
+  );
   const versionMatch = plugin?.match(/@(\d+)\./);
   if (!plugin || (versionMatch && Number(versionMatch[1]) < 4))
-    issues.push(`${project}: add @inlang/plugin-message-format (v4 or later) to "modules".`);
+    issues.push(`${project}: add @hmziqrs/brand-core/dist/inlang-plugin.js to "modules".`);
   const patterns = messagePatterns(settings);
   if (!patterns.some((pattern) => BRAND_PATTERN.test(pattern))) {
     issues.push(

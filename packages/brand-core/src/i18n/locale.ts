@@ -41,6 +41,18 @@ export function textDirection(locale: string): TextDirection {
   }
 }
 
+export function messageLocales(locale: string): string[] {
+  try {
+    const { language, script } = new Intl.Locale(locale).maximize();
+    const shared = [language, `${language}-${script}`].filter(
+      (tag) => new Intl.Locale(tag).maximize().script === script,
+    );
+    return [...new Set([...shared, locale])];
+  } catch {
+    return [locale];
+  }
+}
+
 export function languageName(locale: string, displayLocale: string = locale): string {
   try {
     const names = new Intl.DisplayNames([displayLocale], { type: "language", fallback: "code" });

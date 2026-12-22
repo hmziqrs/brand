@@ -9,12 +9,12 @@ const entry: Record<string, string> = Object.fromEntries(
     .flatMap((target) => (typeof target === "string" ? [target] : Object.values(target)))
     .filter((target) => target.startsWith("./dist/") && target.endsWith(".js"))
     .map((target) => target.replace(/^\.\/dist\//, "").replace(/\.js$/, ""))
-    .filter((name) => !name.includes("*"))
+    .filter((name) => !name.includes("*") && name !== "inlang-plugin")
     .map((name) => [name, `src/${name}.ts`]),
 );
 for (const name of social) entry[`social/${name}`] = `./.social/${name}.ts`;
 
-export default defineConfig({
+const shared = defineConfig({
   entry,
   format: "esm",
   platform: "node",
@@ -36,3 +36,16 @@ export default defineConfig({
   },
   outDir: "dist",
 });
+
+export default [
+  shared,
+  // why: inlang imports a module from a blob URL, so the plugin must be one file with no imports.
+  {
+    ...shared,
+    entry: { "inlang-plugin": "src/inlang-plugin.ts" },
+    platform: "neutral",
+    clean: false,
+    dts: false,
+    deps: { alwaysBundle: [/./], onlyBundle: false },
+  },
+];

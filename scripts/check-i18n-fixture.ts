@@ -70,7 +70,7 @@ write(
       $schema: "https://inlang.com/schema/project-settings",
       baseLocale: "en",
       locales: ["en", "ar"],
-      modules: ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
+      modules: ["./node_modules/@hmziqrs/brand-core/dist/inlang-plugin.js"],
       "plugin.inlang.messageFormat": {
         pathPattern: [
           ...BRAND_PACKS.map((pack) => `./node_modules/@hmziqrs/brand-core/messages/${pack}/{locale}.json`),

@@ -1,3 +1,5 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format"
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_tags_title": "الوسوم",
+  "app_categories_title": "التصنيفات"
 }

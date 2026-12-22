@@ -1,12 +1,13 @@
 ---
 import RootPage from "../../blog/[id].astro";
 import { blogGroups } from "../../../lib/site-index";
+import { localePaths } from "../../../lib/locale-paths";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
   const groups = await blogGroups();
-  return groups.filter((group) => group.byLocale["zh"]).map((group) => ({ params: { id: group.slug } }));
+  return localePaths((locale) => groups.filter((group) => group.byLocale[locale]).map((group) => ({ id: group.slug })));
 }
 ---
 

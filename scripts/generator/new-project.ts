@@ -621,10 +621,8 @@ function headersText(headerKind: string): string {
     "/sitemap.xml",
     "/feed.xml",
     "/feed.atom",
-    "/ar/feed.xml",
-    "/ar/feed.atom",
-    "/zh/feed.xml",
-    "/zh/feed.atom",
+    "/:locale/feed.xml",
+    "/:locale/feed.atom",
     "/llms.txt",
     "/llms-full.txt",
   ])

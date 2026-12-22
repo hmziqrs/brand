@@ -27,6 +27,11 @@ type Value = string | Variant[];
 type Catalog = Record<string, Value>;
 type Kind = "brand" | "override" | "project";
 type Source = { kind: Kind; pattern: string; file: string; locale: string; data: Catalog };
+type SettingsLike = {
+  locales?: readonly string[];
+  modules?: readonly string[];
+  "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] };
+};
 type Settings = {
   baseLocale?: string;
   locales?: string[];
@@ -48,6 +53,7 @@ const BRAND_PREFIX = "brandkit_";
 const BRAND_BASE = "en";
 const BRAND_PATTERN = /(^|\/)brand-core\/messages\/([a-z]+)\/\{locale\}\.json$/;
 const OVERRIDE_PATTERN = /(^|\/)messages\/brand\/\{locale\}\.json$/;
+const BRAND_PLUGIN = /(^|\/)brand-core\/dist\/inlang-plugin\.js$/;
 const NUMERIC_INPUT =
   /^(?:count|n|num|minutes|hours|days|weeks|months|years|seconds|items|pages|posts|results|digits)$/i;
 const DEFAULT_ALLOW = [
@@ -105,19 +111,46 @@ function catalog(file: string): Catalog {
   return out;
 }
 
-function patternsOf(settings: Settings): string[] {
+function patternsOf(settings: SettingsLike): string[] {
   const raw = settings["plugin.inlang.messageFormat"]?.pathPattern ?? [];
   return (typeof raw === "string" ? [raw] : raw).map((pattern) => pattern.replace(/\\/g, "/"));
 }
 
-function loadSources(base: string, patterns: readonly string[], locales: readonly string[]): Source[] {
-  const sources: Source[] = [];
-  for (const pattern of patterns)
-    for (const locale of locales) {
-      const file = resolve(base, pattern.replace("{locale}", locale));
-      if (existsSync(file)) sources.push({ kind: kindOf(pattern), pattern, file, locale, data: catalog(file) });
-    }
-  return sources;
+const usesBrandPlugin = (settings: SettingsLike): boolean =>
+  (settings.modules ?? []).some((entry) => BRAND_PLUGIN.test(entry));
+
+export function messageLocales(locale: string): string[] {
+  try {
+    const { language, script } = new Intl.Locale(locale).maximize();
+    const shared = [language, `${language}-${script}`].filter(
+      (tag) => new Intl.Locale(tag).maximize().script === script,
+    );
+    return [...new Set([...shared, locale])];
+  } catch {
+    return [locale];
+  }
+}
+
+type MessageFile = { pattern: string; file: string; locale: string };
+
+function messageFiles(base: string, settings: SettingsLike): MessageFile[] {
+  const sourcesOf = usesBrandPlugin(settings) ? messageLocales : (locale: string) => [locale];
+  return (settings.locales ?? []).flatMap((locale) =>
+    sourcesOf(locale).flatMap((source) =>
+      patternsOf(settings).flatMap((pattern) => {
+        const file = resolve(base, pattern.replace("{locale}", source));
+        return existsSync(file) ? [{ pattern, file, locale }] : [];
+      }),
+    ),
+  );
+}
+
+function loadSources(base: string, settings: SettingsLike): Source[] {
+  return messageFiles(base, settings).map((found) => ({
+    ...found,
+    kind: kindOf(found.pattern),
+    data: catalog(found.file),
+  }));
 }
 
 function brandEnglish(base: string, patterns: readonly string[]): Catalog {
@@ -316,6 +349,7 @@ function checkRegions(ctx: Ctx, base: string, patterns: readonly string[]): void
   const brandPatterns = patterns.filter((pattern) => BRAND_PATTERN.test(pattern));
   for (const locale of ctx.locales) {
     if (!locale.includes("-") || !brandPatterns.length) continue;
+    if (!messageLocales(locale).some((source) => source !== locale)) continue;
     const exact = brandPatterns.some((pattern) => existsSync(resolve(base, pattern.replace("{locale}", locale))));
     const language = locale.split("-")[0] ?? locale;
     const loose = brandPatterns.some((pattern) => existsSync(resolve(base, pattern.replace("{locale}", language))));
@@ -324,7 +358,7 @@ function checkRegions(ctx: Ctx, base: string, patterns: readonly string[]): void
         level: "warning",
         code: "region",
         locale,
-        message: `brand ships "${language}" but not "${locale}", so ${locale} falls back to the base locale. Add "${language}" to locales, or copy brand's ${language} messages into messages/brand/${locale}.json.`,
+        message: `brand ships "${language}" but not "${locale}", so ${locale} falls back to the base locale. Use @hmziqrs/brand-core/dist/inlang-plugin.js in "modules", which gives a locale its language's messages.`,
       });
   }
 }
@@ -352,6 +386,8 @@ const CONFIGS = [
 ];
 
 function checkPlugin(ctx: Ctx, settings: Settings, base: string): void {
+  const own = (settings.modules ?? []).find((entry) => BRAND_PLUGIN.test(entry));
+  if (own && existsSync(resolve(base, own))) return;
   const plugin = (settings.modules ?? []).find((entry) => /plugin-message-format/.test(entry));
   const version = plugin ? moduleVersion(base, plugin) : undefined;
   if (!plugin || version === undefined || !(version >= 4))
@@ -497,9 +533,17 @@ function checkGlossary(ctx: Ctx): void {
   }
 }
 
+function writesArabicScript(locale: string): boolean {
+  try {
+    return /^Ara[bn]$/.test(new Intl.Locale(locale).maximize().script ?? "");
+  } catch {
+    return false;
+  }
+}
+
 function checkPunctuation(ctx: Ctx): void {
   for (const source of ctx.sources) {
-    if (!/^(?:ar|fa|ur|ps|sd|ug|ku|ckb)(?:-|$)/.test(source.locale)) continue;
+    if (!writesArabicScript(source.locale)) continue;
     for (const [key, value] of Object.entries(source.data)) {
       const bad = texts(value).find((text) => /[\p{sc=Arab}][^{}]*[?,;]|[?,;][^{}]*[\p{sc=Arab}]/u.test(strip(text)));
       if (bad)
@@ -517,20 +561,9 @@ function checkPunctuation(ctx: Ctx): void {
 
 export const STAMP_FILE = ".inputs-hash";
 
-type SettingsLike = {
-  locales?: readonly string[];
-  "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] };
-};
-
 export function inputFiles(projectDir: string, settings: SettingsLike): string[] {
   const base = dirname(projectDir);
-  const found = [join(projectDir, "settings.json")];
-  for (const pattern of patternsOf(settings as Settings))
-    for (const locale of settings.locales ?? []) {
-      const path = resolve(base, pattern.replace("{locale}", locale));
-      if (existsSync(path)) found.push(path);
-    }
-  return found;
+  return [...new Set([join(projectDir, "settings.json"), ...messageFiles(base, settings).map((found) => found.file)])];
 }
 
 export function inputsHash(files: readonly string[]): string {
@@ -583,7 +616,7 @@ export async function checkI18n(options: I18nOptions = {}): Promise<I18nFinding[
   const ctx: Ctx = {
     base: settings.baseLocale ?? locales[0] ?? BRAND_BASE,
     locales,
-    sources: loadSources(base, patterns, locales),
+    sources: loadSources(base, settings),
     english,
     brandKeys: new Set(Object.keys(english)),
     allow: new Set([...DEFAULT_ALLOW, ...endonyms(locales), ...(options.allow ?? [])]),
@@ -598,7 +631,7 @@ export async function checkI18n(options: I18nOptions = {}): Promise<I18nFinding[
   checkPlurals(ctx);
   checkNumeric(ctx);
   checkPlacement(ctx);
-  checkRegions(ctx, base, patterns);
+  if (!usesBrandPlugin(settings)) checkRegions(ctx, base, patterns);
   checkTranslated(ctx);
   checkGlossary(ctx);
   checkPunctuation(ctx);

@@ -1,0 +1,17 @@
+---
+import RootPage from "../../docs/[...slug].astro";
+import { docsSite } from "../../../lib/docs-site";
+import { localePaths } from "../../../lib/locale-paths";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const data = await docsSite();
+  return localePaths((locale) => {
+    const pages = Object.values(data.pages).filter((entry) => entry.locale === locale && !entry.draft);
+    return pages.length ? [{ slug: undefined }, ...pages.map((entry) => ({ slug: entry.slug }))] : [];
+  });
+}
+---
+
+<RootPage />

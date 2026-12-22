@@ -19,7 +19,7 @@ const settingsRecord = settings as { locales?: unknown; baseLocale?: unknown };
 export const SITE_LOCALES: readonly string[] =
   Array.isArray(settingsRecord.locales) && settingsRecord.locales.length > 0
     ? (settingsRecord.locales as string[])
-    : ["en", "ar"];
+    : ["en"];
 export const BASE_LOCALE: string = typeof settingsRecord.baseLocale === "string" ? settingsRecord.baseLocale : "en";
 
 const STANDARD_PAGES: Array<{ slug: string; path: string; title: string }> = [
