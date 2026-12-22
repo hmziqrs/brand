@@ -44,6 +44,14 @@ describe("site defaults", () => {
     expect(await draw("components/nav-bar.astro", { props: { sticky: false } })).toContain('data-sticky="false"');
   }, 15_000);
 
+  it("lets the header and footer names glint, and other wordmarks stay still", async () => {
+    expect(await draw("components/nav-bar.astro", {})).toContain("data-glint=");
+    expect(await draw("components/footer-brand.astro", { props: { site: "acme" } })).toContain("data-glint=");
+    expect(await draw("components/wordmark.astro", { props: { name: "acme" } })).not.toContain("data-glint");
+    const copper = await draw("components/wordmark.astro", { props: { name: "acme", glint: "copper-sweep" } });
+    expect(copper).toContain('data-glint="material"');
+  }, 15_000);
+
   it("gives docs the site's nav bar with a filled search when there are nav links", async () => {
     const props = { ...docs, nav: { links: [{ label: "Blog", href: "/blog" }] } };
     const html = await draw("blocks/content/docs-layout.astro", { props });

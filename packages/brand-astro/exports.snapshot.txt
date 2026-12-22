@@ -461,6 +461,7 @@
 @hmziqrs/brand-core/firebase-analytics
 @hmziqrs/brand-core/format
 @hmziqrs/brand-core/glass.css
+@hmziqrs/brand-core/glint
 @hmziqrs/brand-core/head
 @hmziqrs/brand-core/i18n/format
 @hmziqrs/brand-core/i18n/locale

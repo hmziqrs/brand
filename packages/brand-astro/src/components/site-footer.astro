@@ -247,11 +247,11 @@ const materialStage = backdrop === "material" && Boolean(preset) && !stageHtml;
   )}
   {backdrop === "heat" && (
     <div class="relative mt-6">
-      <div class="relative h-[clamp(150px,21vw,300px)]">
+      <div class="relative h-[clamp(120px,13vw,190px)]">
         <HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" />
       </div>
-      <Container size={size} class="relative -mt-[clamp(52px,9.6vw,136px)]">
-        <FitWordmark name={wordmark} max={250} />
+      <Container size={size} class="relative -mt-[clamp(28px,4.6vw,60px)]">
+        <FitWordmark name={wordmark} max={88} glint={config.material ?? true} />
       </Container>
     </div>
   )}

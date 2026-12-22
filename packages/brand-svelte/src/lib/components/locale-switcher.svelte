@@ -45,7 +45,7 @@
 		class={cn(buttonVariants({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
 	>
 		<Languages class="lucide" aria-hidden="true" />
-		<span lang={locale}>{endonym(locale)}</span>
+		<span lang={locale} class="in-data-[slot=nav-bar]:max-sm:sr-only">{endonym(locale)}</span>
 		<span class="sr-only">{label}</span>
 	</summary>
 	<ul

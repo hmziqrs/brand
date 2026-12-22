@@ -13,6 +13,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `DocsLayout` takes `nav` and `footer` props, the same as `SiteLayout`.
 - `localizedChrome` and `sitemapIndex` in `@hmziqrs/brand-core/i18n/routing`. The first localizes the nav, call to action and footer links of a site config. The second writes a sitemap index.
 - `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
+- Hovering or focusing the site name in the header or footer fills it with the site's material and shows small twinkling stars. A site without a material uses the brand orange. With reduced motion there are no stars. `Wordmark` and `FitWordmark` take `glint` for this.
 - The hmziq family lists gpui-form.
 - `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
 - `hmziq-brand review` screenshots the built site at 1440 and 390 wide, in dark and light, and puts its header and footer next to the reference sites. It fails on sideways scrolling, console errors, a heading with its text beside it, glass on the plain page and glass inside glass.
@@ -50,6 +51,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
 - A finding that repeats on many pages is printed once, with the number of other pages.
 - The `grey-surface` message suggests `OutlineCard` or `Glass`. It no longer suggests a gray fill.
+- The large site name at the bottom of `SiteFooter`, and a footer `signature`, are at most 88px tall instead of filling the page width.
 
 ### Removed
 
@@ -74,6 +76,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Fixed
 
+- `LocaleSwitcher` in the header shows only its icon on phones. With a long site name it pushed the menu button off the screen.
 - The Svelte `DocsSearch` lists every page before you type, like the Astro one. It opened empty.
 - The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
 - The commitment cards in `AboutEssay` line up with the sections around them.

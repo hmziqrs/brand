@@ -240,6 +240,10 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./glint": {
+      "types": "./dist/glint.d.ts",
+      "default": "./dist/glint.js"
+    },
     "./logo": {
       "types": "./dist/logo.d.ts",
       "default": "./dist/logo.js"

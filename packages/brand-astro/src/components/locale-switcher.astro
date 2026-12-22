@@ -37,7 +37,7 @@ const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : l
     class={cn(ButtonVariants.button({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
   >
     <Languages class="lucide" aria-hidden="true" />
-    <span lang={locale}>{endonym(locale)}</span>
+    <span lang={locale} class="in-data-[slot=nav-bar]:max-sm:sr-only">{endonym(locale)}</span>
     <span class="sr-only">{label}</span>
   </summary>
   <ul

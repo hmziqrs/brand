@@ -8,6 +8,7 @@
 	let {
 		name,
 		max = 360,
+		glint = false,
 		class: className,
 		...rest
 	}: FitWordmarkProps & { class?: string } = $props();
@@ -40,5 +41,5 @@
 	<span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
 		<span bind:this={probe} class={FIT_PROBE_CLASS}><Wordmark {name} class={FIT_TRACKING_CLASS} /></span>
 	</span>
-	<Wordmark {name} class={FIT_NAME_CLASS} style={{ fontSize: size ? `${size}px` : "12vw" }} />
+	<Wordmark {name} {glint} class={cn(FIT_NAME_CLASS, "w-fit")} style={{ fontSize: size ? `${size}px` : "12vw" }} />
 </div>
