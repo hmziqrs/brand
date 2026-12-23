@@ -202,7 +202,7 @@ export const sidebarMenuSkeleton = tv({
 
 export const sidebarMenuSub = tv({
   base: [
-    "border-sidebar-border mx-4 flex min-w-0 translate-x-px flex-col gap-1 border-s px-3 py-1",
+    "border-sidebar-border mx-4 flex min-w-0 ltr:translate-x-px rtl:-translate-x-px flex-col gap-1 border-s px-3 py-1",
     "group-data-[collapsible=icon]:hidden",
   ],
 });
@@ -210,7 +210,7 @@ export const sidebarMenuSub = tv({
 export const sidebarMenuSubButton = tv({
   base: [
     "text-sidebar-foreground ring-sidebar-outline",
-    "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2",
+    "flex h-7 min-w-0 ltr:-translate-x-px rtl:translate-x-px items-center gap-2 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2",
     "outline-hidden",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
@@ -245,13 +245,13 @@ export const sidebarProvider = tv({
 
 export const sidebarRail = tv({
   base: [
-    "absolute inset-y-0 z-20 hidden w-4 ltr:-translate-x-1/2 rtl:-translate-x-1/2 transition-all ease-linear sm:flex",
+    "absolute inset-y-0 z-20 hidden w-4 ltr:-translate-x-1/2 rtl:translate-x-1/2 transition-all ease-linear sm:flex",
     "group-data-[side=left]:-end-4 group-data-[side=right]:start-0",
     "after:absolute after:inset-y-0 after:start-1/2 after:w-[2px]",
     "hover:after:bg-sidebar-border",
-    "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
-    "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize",
-    "[[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
+    "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize rtl:in-data-[side=left]:cursor-e-resize rtl:in-data-[side=right]:cursor-w-resize",
+    "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize rtl:[[data-side=left][data-state=collapsed]_&]:cursor-w-resize",
+    "[[data-side=right][data-state=collapsed]_&]:cursor-w-resize rtl:[[data-side=right][data-state=collapsed]_&]:cursor-e-resize",
     "hover:group-data-[collapsible=offcanvas]:bg-sidebar",
     "group-data-[collapsible=offcanvas]:translate-x-0",
     "group-data-[collapsible=offcanvas]:after:start-full",

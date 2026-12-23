@@ -113,7 +113,7 @@ const ring = 2 * Math.PI * 20;
   mountEach<HTMLElement>("[data-slot='post-contents']", (root) => {
     const current = root.querySelector<HTMLElement>("[data-float-current]");
     const show = (label: string) => {
-      if (current) current.textContent = label;
+      if (current && current.textContent !== label) current.textContent = label;
     };
     const onChange = (event: Event) => show((event as CustomEvent<{ label: string }>).detail.label);
     const sync = () => {

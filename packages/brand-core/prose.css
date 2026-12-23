@@ -468,6 +468,8 @@
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: 0.9em;
     color: var(--foreground);
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 
   :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"])
@@ -689,7 +691,8 @@
         [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
       )
     ) {
-    padding: 0.5rem 1rem 0.5rem 0;
+    padding-block: 0.5rem;
+    padding-inline: 0 1rem;
     font-weight: var(--font-weight-medium);
     color: var(--foreground);
   }
@@ -710,7 +713,8 @@
         [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
       )
     ) {
-    padding: 0.75rem 1rem 0.75rem 0;
+    padding-block: 0.75rem;
+    padding-inline: 0 1rem;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
     color: var(--muted-foreground);

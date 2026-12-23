@@ -22,7 +22,7 @@ const cols = columns[items.length] ?? "grid-cols-2 md:grid-cols-4";
   {
     items.map(([value, label]) => (
       <li class="flex flex-col gap-2 border-t border-foreground pt-4">
-        <span class="text-figure font-medium">{value}</span>
+        <span class="text-figure font-medium"><bdi dir="ltr">{value}</bdi></span>
         <span class="text-sm text-muted-foreground">{label}</span>
       </li>
     ))

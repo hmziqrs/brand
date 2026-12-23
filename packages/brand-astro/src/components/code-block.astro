@@ -27,7 +27,7 @@ const current = panels[0];
       <TabStrip variant="segmented" driver="panel" label={versionsLabel} items={tabs} value="0" class="gap-0 p-2">
         {panels.map((f, i) => (
           <Fragment slot={`panel-${i}`}>
-            <div class="flex items-start" dir="ltr">
+            <div class="flex items-start">
               <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
               <div class="flex shrink-0 items-center gap-2 p-2">
                 {langChip && f.lang && <span class={chip}>{f.lang}</span>}
@@ -40,7 +40,7 @@ const current = panels[0];
     ) : (
       <>
         {bar && (
-          <div class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
+          <div data-code-bar class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
             <div class="flex min-w-0 items-center gap-3">
               {label && <span class="truncate text-xs text-muted-foreground">{label}</span>}
               {langChip && current.lang && <span class={chip}>{current.lang}</span>}
@@ -48,7 +48,7 @@ const current = panels[0];
             {copy && <CopyButton text={current.code} class="rounded-overlay-inner" />}
           </div>
         )}
-        <div dir="ltr" class={copy && !bar ? "flex items-start" : undefined}>
+        <div class={copy && !bar ? "flex items-start" : undefined}>
           <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{current.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < current.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
           {copy && !bar && (
             <div class="shrink-0 p-2">

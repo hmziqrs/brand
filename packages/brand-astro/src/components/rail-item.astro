@@ -67,7 +67,7 @@ const expandedChevron = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotat
           {numbered && <span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{formatNumber(index + 1, locale, { minimumIntegerDigits: 2 })}</span>}
           {body !== undefined ? <Fragment set:html={body} /> : hasRowSlot ? <slot name="item" /> : <span data-rail-label class={driver === "route" ? "truncate" : undefined}>{item.label}</span>}
           {item.badge && <Tag>{item.badge}</Tag>}
-          {external && <ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />}
+          {external && <ArrowUpRight class="lucide size-4 shrink-0 opacity-70 rtl:-scale-x-100" aria-hidden="true" />}
           {external && <span class="sr-only">{externalText}</span>}
         </a>
         <button
@@ -95,7 +95,7 @@ const expandedChevron = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotat
         {numbered && <span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{formatNumber(index + 1, locale, { minimumIntegerDigits: 2 })}</span>}
         {body !== undefined ? <Fragment set:html={body} /> : hasRowSlot ? <slot name="item" /> : <span data-rail-label class={driver === "route" ? "truncate" : undefined}>{item.label}</span>}
         {item.badge && <Tag>{item.badge}</Tag>}
-        {external && <ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />}
+        {external && <ArrowUpRight class="lucide size-4 shrink-0 opacity-70 rtl:-scale-x-100" aria-hidden="true" />}
         {external && <span class="sr-only">{externalText}</span>}
       </a>
     ) : hasList ? (

@@ -91,7 +91,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 						{#if author}<Byline {author} socials={false} />{/if}
 						{#if tags.length > 0}
 							<p class="flex flex-wrap gap-2">
-								{#each tags as t, i (i)}<Tag href={t.href}>#{t.label}</Tag>{/each}
+								{#each tags as t, i (i)}<Tag href={t.href}><span dir="ltr">#{t.label}</span></Tag>{/each}
 							</p>
 						{/if}
 					</div>

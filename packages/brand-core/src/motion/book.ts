@@ -10,8 +10,10 @@ export const bookPose = (
   live: { rx: number; ry: number } | null,
   turned: boolean,
   rest: readonly [number, number] = bookRest,
+  rtl = false,
 ) => {
-  const tilt = live ? live.ry : rest[1];
+  const dir = rtl ? -1 : 1;
+  const tilt = live ? live.ry : rest[1] * dir;
   return {
     x: live ? live.rx : rest[0],
     y: tilt + (turned ? 180 : 0),
@@ -33,7 +35,8 @@ export function mountBooks(root: ParentNode = document) {
         : [bookRest[0], bookRest[1]];
     let live: { rx: number; ry: number } | null = null;
     const apply = () => {
-      const pose = bookPose(live, host.getAttribute("aria-pressed") === "true", resting);
+      const rtl = getComputedStyle(host).direction === "rtl";
+      const pose = bookPose(live, host.getAttribute("aria-pressed") === "true", resting, rtl);
       cube.style.transform = `rotateX(${pose.x}deg) rotateY(${pose.y}deg)`;
       if (shadow) shadow.style.transform = `translateX(${pose.shadowX}%) scaleX(${pose.shadowScale})`;
     };
@@ -56,9 +59,18 @@ export function mountBooks(root: ParentNode = document) {
     host.addEventListener("click", flip);
     const observer = new MutationObserver(apply);
     observer.observe(host, { attributes: true, attributeFilter: ["aria-pressed"] });
+    const dirTargets: Element[] = [];
+    for (let el: Element | null = host; el; el = el.parentElement) {
+      if (el.hasAttribute("dir") || el === document.documentElement) dirTargets.push(el);
+    }
+    const dirObserver = new MutationObserver(apply);
+    for (const target of dirTargets) {
+      dirObserver.observe(target, { attributes: true, attributeFilter: ["dir"] });
+    }
     apply();
     stops.push(() => {
       observer.disconnect();
+      dirObserver.disconnect();
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
       host.removeEventListener("click", flip);

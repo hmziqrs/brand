@@ -11,7 +11,7 @@
 	const chars = $derived([...text].reverse().map((c, i) => ({ c, key: i })).reverse());
 </script>
 
-<span data-slot="rolling-number" class={cn("inline-flex tabular-nums", className)} {...rest}>
+<span data-slot="rolling-number" dir="ltr" class={cn("inline-flex tabular-nums", className)} {...rest}>
 	<span class="sr-only">{text}</span>
 	{#each chars as { c, key } (key)}
 		{#if c >= "0" && c <= "9"}

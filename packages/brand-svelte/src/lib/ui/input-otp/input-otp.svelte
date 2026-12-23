@@ -20,6 +20,7 @@
 	bind:value
 	data-slot="input-otp"
 	data-size={size}
+	dir="ltr"
 	spellcheck={false}
 	class={cn(
 		"cn-input-otp group/input-otp flex items-center has-disabled:opacity-50",

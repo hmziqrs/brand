@@ -58,7 +58,7 @@
 <span data-slot="metric-trend" class={cn("inline-flex flex-wrap items-center gap-x-2 gap-y-1", className)} {...rest}>
 	<span class={cn("inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap", tone)} aria-hidden="true">
 		<Icon class="lucide size-4 shrink-0" />
-		{text}
+		<bdi dir="ltr">{text}</bdi>
 	</span>
 	{#if comparison}
 		<span class="text-xs whitespace-nowrap text-muted-foreground" aria-hidden="true">{comparison}</span>

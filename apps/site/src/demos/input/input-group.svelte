@@ -6,7 +6,7 @@
 <div class="flex w-full max-w-sm min-w-0 flex-col gap-6">
 	<div class="flex flex-col gap-2">
 		<Label for="website-svelte">Website</Label>
-		<InputGroup>
+		<InputGroup dir="ltr">
 			<InputGroupAddon>
 				<InputGroupText>https://</InputGroupText>
 			</InputGroupAddon>

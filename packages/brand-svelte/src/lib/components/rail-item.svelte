@@ -80,7 +80,7 @@
 		{#if !nested && row}{@render row(entry, index, isCurrentOf(entry))}{:else}<span data-rail-label class={driver === "route" ? "truncate" : undefined}>{entry.label}</span>{/if}
 		{#if entry.badge}<Tag>{entry.badge}</Tag>{/if}
 		{#if entry.external === true}
-			<ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />
+			<ArrowUpRight class="lucide size-4 shrink-0 opacity-70 rtl:-scale-x-100" aria-hidden="true" />
 			<span class="sr-only">{externalText}</span>
 		{/if}
 	</a>

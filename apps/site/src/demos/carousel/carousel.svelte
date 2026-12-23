@@ -13,7 +13,7 @@
 		{#each slides as slide, index (slide.title)}
 			<CarouselItem>
 				<div class="flex aspect-square flex-col justify-center gap-2 rounded-card border bg-card p-6">
-					<span dir="ltr" class="text-xs text-muted-foreground">{index + 1} of {slides.length}</span>
+					<span class="text-xs text-muted-foreground"><bdi dir="ltr">{index + 1} of {slides.length}</bdi></span>
 					<h3 class="font-semibold">{slide.title}</h3>
 					<p class="text-sm text-muted-foreground">{slide.body}</p>
 				</div>

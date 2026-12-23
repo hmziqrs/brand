@@ -48,6 +48,39 @@
   background-image: linear-gradient(115deg, color-mix(in oklab, white 16%, transparent), transparent 38%);
 }
 
+[data-slot="book"] [data-part="pages"] {
+  transform: rotateY(90deg) translateZ(-0.6cqw);
+}
+
+[data-slot="book"] [data-part="spine-face"] {
+  transform: rotateY(-90deg);
+}
+
+:where(:dir(rtl)) [data-slot="book"] [data-part="pages"],
+[dir="rtl"] [data-slot="book"] [data-part="pages"] {
+  transform: rotateY(-90deg) translateZ(-0.6cqw);
+}
+
+:where(:dir(rtl)) [data-slot="book"] [data-part="spine-face"],
+[dir="rtl"] [data-slot="book"] [data-part="spine-face"] {
+  transform: rotateY(90deg);
+}
+
+:where(:dir(rtl)) [data-slot="book"] [data-part="back-edge"],
+[dir="rtl"] [data-slot="book"] [data-part="back-edge"] {
+  background-image: linear-gradient(90deg, color-mix(in oklab, black 22%, transparent), transparent);
+}
+
+:where(:dir(rtl)) [data-slot="book"] [data-part="hinge"],
+[dir="rtl"] [data-slot="book"] [data-part="hinge"] {
+  background-image: linear-gradient(270deg, color-mix(in oklab, black 22%, transparent), transparent);
+}
+
+:where(:dir(rtl)) [data-slot="book"] [data-part="gloss"],
+[dir="rtl"] [data-slot="book"] [data-part="gloss"] {
+  background-image: linear-gradient(245deg, color-mix(in oklab, white 16%, transparent), transparent 38%);
+}
+
 [data-slot="book"] [data-part="spine"] {
   background-image: linear-gradient(
     90deg,

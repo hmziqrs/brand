@@ -48,7 +48,7 @@ const unread = items.filter((i) => i.unread);
                     {n.icon && <n.icon class="lucide" />}
                   </span>
                   <span slot="title" class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}><bdi>{n.title}</bdi></span>
-                  <Fragment slot="meta">{n.body && <span class="block truncate text-sm text-muted-foreground">{n.body}</span>}</Fragment>
+                  <Fragment slot="meta">{n.body && <span class="block truncate text-sm text-muted-foreground"><bdi>{n.body}</bdi></span>}</Fragment>
                   <span slot="actions" class="flex flex-col items-end gap-2 text-xs text-muted-foreground">
                     {n.at}
                     {n.unread && (

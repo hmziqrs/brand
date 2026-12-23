@@ -33,7 +33,24 @@
 
 	let host: HTMLButtonElement | undefined = $state();
 	let live = $state<{ rx: number; ry: number } | null>(null);
-	const pose = $derived(bookPose(live, turned, rest));
+	let rtl = $state(false);
+	const pose = $derived(bookPose(live, turned, rest, rtl));
+
+	$effect(() => {
+		const el = host;
+		if (!el) return;
+		const sync = () => {
+			rtl = getComputedStyle(el).direction === "rtl";
+		};
+		sync();
+		const observer = new MutationObserver(sync);
+		for (let node: Element | null = el; node; node = node.parentElement) {
+			if (node.hasAttribute("dir") || node === document.documentElement) {
+				observer.observe(node, { attributes: true, attributeFilter: ["dir"] });
+			}
+		}
+		return () => observer.disconnect();
+	});
 
 	const move = (e: PointerEvent) => {
 		if (e.pointerType !== "mouse" || !host || reducedMotion()) return;
@@ -59,10 +76,10 @@
 			<span data-part="back-edge" class="absolute inset-y-0 end-0 block w-[4%]"></span>
 			<span class="relative flex h-full flex-col">{@render back?.()}</span>
 		</span>
-		<span aria-hidden="true" data-part="pages" class="absolute top-[1.2%] end-[calc(var(--d)/-2)] bottom-[1.2%] block w-[var(--d)]" style:transform="rotateY(90deg) translateZ(-0.6cqw)"></span>
+		<span aria-hidden="true" data-part="pages" class="absolute top-[1.2%] end-[calc(var(--d)/-2)] bottom-[1.2%] block w-[var(--d)]"></span>
 		<span aria-hidden="true" data-part="pages-h" class="absolute top-[calc(var(--d)/-2)] end-[1.2%] start-[1%] block h-[var(--d)]" style:transform="rotateX(90deg) translateZ(-0.4cqw)"></span>
 		<span aria-hidden="true" data-part="pages-h" class="absolute end-[1.2%] bottom-[calc(var(--d)/-2)] start-[1%] block h-[var(--d)]" style:transform="rotateX(-90deg) translateZ(-0.4cqw)"></span>
-		<span aria-hidden="true" data-face={faceData} class={cn("absolute top-0 bottom-0 start-[calc(var(--d)/-2)] block w-[var(--d)] rounded-control", face)} style:transform="rotateY(-90deg)">
+		<span aria-hidden="true" data-part="spine-face" data-face={faceData} class={cn("absolute top-0 bottom-0 start-[calc(var(--d)/-2)] block w-[var(--d)] rounded-control", face)}>
 			<span data-part="spine" class="absolute inset-0 block"></span>
 		</span>
 		<span data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-s-control rounded-e-control p-[9%] text-start [backface-visibility:hidden]", face)} style:transform="translateZ(calc(var(--d) / 2))">

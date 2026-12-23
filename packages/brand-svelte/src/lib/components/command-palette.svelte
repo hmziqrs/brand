@@ -134,16 +134,16 @@
 				loop
 				class="flex flex-col"
 			>
-				<div class="flex h-14 items-center gap-3 px-6">
-					<Command.Input bind:ref={input} bind:value={search} placeholder={t.placeholder} class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+				<div class="flex h-12 items-center gap-3 px-6">
+					<Command.Input bind:ref={input} bind:value={search} placeholder={t.placeholder} class="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base ring-0 outline-none placeholder:text-muted-foreground focus:border-transparent focus:ring-0 focus:outline-none" />
 					{@render keys(["esc"])}
 				</div>
-				<Command.List tabindex={0} aria-label={t.suggestions} class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
+				<Command.List tabindex={0} aria-label={t.suggestions} class="max-h-96 overflow-y-auto border-t p-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
 					<Command.Viewport>
-						<Command.Empty class="px-3 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(search)}</Command.Empty>
+						<Command.Empty class="px-4 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(search)}</Command.Empty>
 						{#each groups as group, i (i)}
-							<Command.Group>
-								<Command.GroupHeading class="px-3 pt-2 pb-2 text-xs font-medium text-muted-foreground">{group.heading}</Command.GroupHeading>
+							<Command.Group class="group/section">
+								<Command.GroupHeading class="px-4 pt-3 pb-2 text-xs font-medium text-muted-foreground group-first/section:pt-1">{group.heading}</Command.GroupHeading>
 								<Command.GroupItems>
 									{#each group.items as item (item.id)}
 										<Command.Item
@@ -152,7 +152,7 @@
 											onSelect={() => choose(item)}
 										>
 											{#snippet child({ props })}
-												<ListRow {...props} href={item.href} class="group/item min-h-11 cursor-default rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8">
+												<ListRow {...props} href={item.href} class="group/item min-h-11 cursor-default rounded-card-inner px-4 py-2 text-sm outline-none data-selected:bg-foreground/8">
 													{#snippet leading()}
 														{#if item.icon}
 															<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
@@ -179,35 +179,37 @@
 				</Command.List>
 			</Command.Root>
 
-			<div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
+			<div class="flex h-12 items-center gap-3 border-t px-6 text-xs">
 				<span class="min-w-0 flex-1 truncate text-muted-foreground">{@render context?.()}</span>
+				<div class="ms-auto -me-2 flex shrink-0 items-center gap-2">
 				{#if current}
-					<button type="button" onclick={() => choose(current)} class="ms-auto flex shrink-0 items-center gap-2 rounded-control px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">
+					<button type="button" onclick={() => choose(current)} class="flex h-8 shrink-0 items-center gap-2 rounded-control px-2 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">
 						{current.primary ?? t.open}<Kbd class="bg-foreground/8"><CornerDownLeft class="lucide" /></Kbd>
 					</button>
 				{/if}
 				{#if actions.length}
 					<span aria-hidden="true" class="h-4 w-px shrink-0 bg-border"></span>
-					<button type="button" aria-expanded={actionsOpen} onclick={toggleActions} class="flex shrink-0 items-center gap-2 rounded-control px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground">
+					<button type="button" aria-expanded={actionsOpen} onclick={toggleActions} class="flex h-8 shrink-0 items-center gap-2 rounded-control px-2 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground">
 						{t.actions}{@render keys(["⌘", "K"])}
 					</button>
 				{/if}
+				</div>
 			</div>
 
 			{#if actionsOpen && current}
 				<Glass class="absolute end-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
 					<Command.Root label={t.actionsFor(current.title)} loop filter={(value, query) => searchScore([value], query, locale)}>
 						<Command.List class="p-2">
-							<p class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground">{current.title}</p>
+							<p class="px-4 pt-2 pb-1 text-xs font-medium text-muted-foreground">{current.title}</p>
 							{#each actions as action, i (i)}
-								<Command.Item value={action.label} onSelect={() => choose(current, action)} class="flex h-9 cursor-default items-center gap-3 rounded-card-inner px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground">
+								<Command.Item value={action.label} onSelect={() => choose(current, action)} class="flex h-9 cursor-default items-center gap-3 rounded-card-inner px-4 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground">
 									{#if action.icon}<action.icon class="lucide" />{/if}
 									<span class="truncate">{action.label}</span>
 									{#if action.shortcut}<span class="ms-auto">{@render keys(action.shortcut)}</span>{/if}
 								</Command.Item>
 							{/each}
 						</Command.List>
-						<Command.Input bind:ref={actionsInput} placeholder={t.searchActions} class="h-10 w-full border-t bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground" />
+						<Command.Input bind:ref={actionsInput} placeholder={t.searchActions} class="h-10 w-full border-0 border-t bg-transparent px-6 py-0 text-sm ring-0 outline-none placeholder:text-muted-foreground focus:border-border focus:ring-0 focus:outline-none" />
 					</Command.Root>
 				</Glass>
 			{/if}
@@ -223,7 +225,7 @@
 				onEscapeKeydown={(e) => {
 					if (actionsOpen) e.preventDefault();
 				}}
-				class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
+				class="fixed inset-x-0 top-[14vh] z-50 mx-auto w-[calc(100%-2rem)] max-w-2xl outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
 			>
 				<Dialog.Title class="sr-only">{t.title}</Dialog.Title>
 				{@render palette()}

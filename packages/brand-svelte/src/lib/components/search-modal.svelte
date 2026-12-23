@@ -122,13 +122,13 @@
 	<Dialog.Portal>
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-background/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none" />
 		<Dialog.Content
-			class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
+			class="fixed inset-x-0 top-[14vh] z-50 mx-auto w-[calc(100%-2rem)] max-w-2xl outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
 		>
 			<Dialog.Title class="sr-only">{t.resultsLabel}</Dialog.Title>
 			<Glass data-slot="search-modal" class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)} {...rest}>
 				<div role="presentation" data-search-root onkeydown={onSearchKey}>
 					<label for={`${uid}-input`} class="sr-only">{t.resultsLabel}</label>
-					<div class="flex h-14 items-center gap-3 px-6">
+					<div class="flex h-12 items-center gap-3 px-6">
 						<input
 							id={`${uid}-input`}
 							bind:value={search}
@@ -144,7 +144,7 @@
 							autocorrect="off"
 							spellcheck="false"
 							oninput={onInput}
-							class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+							class="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base ring-0 outline-none placeholder:text-muted-foreground focus:border-transparent focus:ring-0 focus:outline-none"
 						/>
 						<span class="flex gap-1"><Kbd class="bg-foreground/8">esc</Kbd></span>
 					</div>
@@ -155,12 +155,12 @@
 						aria-label={t.resultsLabel}
 						aria-busy={loading}
 						data-search-list
-						class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+						class="max-h-96 overflow-y-auto border-t p-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
 					>
 						{#if loading}
-							<div role="status" data-search-loading class="px-3 py-12 text-center text-sm text-muted-foreground">{t.loading}</div>
+							<div role="status" data-search-loading class="px-4 py-12 text-center text-sm text-muted-foreground">{t.loading}</div>
 						{:else if results.length === 0}
-							<div data-search-empty class="px-3 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(search)}</div>
+							<div data-search-empty class="px-4 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(search)}</div>
 						{:else}
 							{#each results as item, i (item.id)}
 								<div
@@ -175,7 +175,7 @@
 									onclick={() => choose(item)}
 									onpointermove={() => (highlighted = i)}
 																onkeydown={(event) => { if (event.key === "Enter" || event.key === " ") choose(item); }}
-									class="flex min-h-11 cursor-default items-center gap-3 rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
+									class="flex min-h-11 cursor-default items-center gap-3 rounded-card-inner px-4 py-2 text-sm outline-none data-selected:bg-foreground/8"
 								>
 									<span class="flex min-w-0 flex-1 flex-col gap-1">
 										<span class="truncate">{item.title}</span>
@@ -190,7 +190,7 @@
 							{/each}
 						{/if}
 					</div>
-					<div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
+					<div class="flex h-12 items-center gap-3 border-t px-6 text-xs">
 						<span class="min-w-0 flex-1 truncate text-muted-foreground">{t.hint}</span>
 					</div>
 				</div>

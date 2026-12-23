@@ -68,7 +68,7 @@
 			{#snippet panel(item)}
 				{#each files as file, i (i)}
 					{#if String(i) === item.value}
-						<div class="flex items-start" dir="ltr">
+						<div class="flex items-start">
 							{@render codeLines(fileLines(file))}
 							<div class="flex shrink-0 items-center gap-2 p-2">
 								{#if langChip && file.lang}<span class={chip}>{file.lang}</span>{/if}
@@ -81,7 +81,7 @@
 		</TabStrip>
 	{:else}
 		{#if bar}
-			<div class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
+			<div data-code-bar class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
 				<div class="flex min-w-0 items-center gap-3">
 					{#if label}
 						<span class="truncate text-xs text-muted-foreground">{label}</span>
@@ -93,7 +93,7 @@
 				{#if copy}<CopyButton text={current.code} class="rounded-overlay-inner" />{/if}
 			</div>
 		{/if}
-		<div dir="ltr" class={copy && !bar ? "flex items-start" : undefined}>
+		<div class={copy && !bar ? "flex items-start" : undefined}>
 			{@render codeLines(lines)}
 			{#if copy && !bar}
 				<div class="shrink-0 p-2">

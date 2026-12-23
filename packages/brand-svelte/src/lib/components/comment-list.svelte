@@ -50,8 +50,8 @@
 					<Avatar.Fallback class="bg-transparent text-xs font-medium ring-1 ring-foreground/15">{initials(c.name)}</Avatar.Fallback>
 				</Avatar.Root>
 				<div class="flex min-w-0 flex-1 flex-col gap-2">
-					<p class="flex flex-wrap items-center gap-2 text-sm"><span class="font-medium"><bdi>{c.name}</bdi></span>{#if c.author}<Tag>{t.author}</Tag>{/if}<span class="text-muted-foreground">{c.at}</span></p>
-					<p class="text-sm [overflow-wrap:anywhere]">{c.body}</p>
+					<p class="flex flex-wrap items-center gap-2 text-sm"><span class="font-medium"><bdi>{c.name}</bdi></span>{#if c.author}<Tag>{t.author}</Tag>{/if}<span class="text-muted-foreground"><bdi>{c.at}</bdi></span></p>
+					<p class="text-sm [overflow-wrap:anywhere]"><bdi>{c.body}</bdi></p>
 					<div><button type="button" onclick={() => onreply?.(c)} class="rounded-control text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{t.reply}</button></div>
 					{@render nested(c)}
 				</div>

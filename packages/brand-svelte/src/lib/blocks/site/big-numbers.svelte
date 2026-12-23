@@ -23,7 +23,7 @@
 <ul data-slot="big-numbers" class={cn("grid gap-8", cols, className)} {...rest}>
 	{#each items as [value, label], bi (bi)}
 		<li class="flex flex-col gap-2 border-t border-foreground pt-4">
-			<span class="text-figure font-medium">{value}</span>
+			<span class="text-figure font-medium"><bdi dir="ltr">{value}</bdi></span>
 			<span class="text-sm text-muted-foreground">{label}</span>
 		</li>
 	{/each}

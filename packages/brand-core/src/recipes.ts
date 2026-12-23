@@ -78,21 +78,21 @@ export const copyRow = {
   width: { fit: "w-fit max-w-full", wide: "max-w-[52rem]" },
   frame: { card: "gap-4 rounded-card border", control: "gap-2 rounded-control border" },
   edge: {
-    card: { button: "py-2 pe-2", bare: "py-3 pe-6" },
-    control: { button: "py-1 pe-1", bare: "py-1 pe-4" },
+    card: { button: "py-2 ps-6 pe-2", bare: "py-3 px-6" },
+    control: { button: "py-1 ps-4 pe-1", bare: "py-1 px-4" },
   },
   button: { card: "rounded-card-inner", control: "rounded-control-inner" },
   value: {
-    card: "min-w-0 flex-1 ps-6 break-words",
-    control: "min-w-0 flex-1 py-1 ps-4 break-words",
+    card: "min-w-0 flex-1 break-words",
+    control: "min-w-0 flex-1 py-1 break-words",
   },
   command: {
-    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none ps-6 whitespace-nowrap",
-    control: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 ps-4 whitespace-nowrap",
+    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none whitespace-nowrap",
+    control: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 whitespace-nowrap",
   },
   url: {
-    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none ps-6 text-start font-mono text-sm whitespace-nowrap",
+    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none text-start font-mono text-sm whitespace-nowrap",
     control:
-      "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 ps-4 text-start font-mono text-sm whitespace-nowrap",
+      "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 text-start font-mono text-sm whitespace-nowrap",
   },
 } as const;

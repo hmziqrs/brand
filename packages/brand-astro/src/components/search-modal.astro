@@ -46,7 +46,7 @@ const locale = getLocale();
   >
     <div data-search-root tabindex="-1" class="flex flex-col">
       <label for={`${uid}-input`} class="sr-only">{t.resultsLabel}</label>
-      <div class="flex h-14 items-center gap-3 px-6">
+      <div class="flex h-12 items-center gap-3 px-6">
         <input
           id={`${uid}-input`}
           type="text"
@@ -60,7 +60,7 @@ const locale = getLocale();
           autocorrect="off"
           spellcheck="false"
           value={query}
-          class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+          class="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base ring-0 outline-none placeholder:text-muted-foreground focus:border-transparent focus:ring-0 focus:outline-none"
         />
         <span class="flex gap-1"><Kbd class="bg-foreground/8">esc</Kbd></span>
       </div>
@@ -71,12 +71,12 @@ const locale = getLocale();
         aria-label={t.resultsLabel}
         aria-busy={loading}
         data-search-list
-        class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+        class="max-h-96 overflow-y-auto border-t p-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       >
         <div data-search-results>
           {
             loading ? (
-              <div role="status" data-search-loading class="px-3 py-12 text-center text-sm text-muted-foreground">{t.loading}</div>
+              <div role="status" data-search-loading class="px-4 py-12 text-center text-sm text-muted-foreground">{t.loading}</div>
             ) : (
               <>
                 {results.map((item: CommandPaletteItem, i: number) => (
@@ -89,7 +89,7 @@ const locale = getLocale();
                     data-value={item.id}
                     data-href={item.href}
                     data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.excerpt ?? "", item.meta ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
-                    class="flex min-h-11 cursor-default items-center gap-3 rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
+                    class="flex min-h-11 cursor-default items-center gap-3 rounded-card-inner px-4 py-2 text-sm outline-none data-selected:bg-foreground/8"
                   >
                     <span class="flex min-w-0 flex-1 flex-col gap-1">
                       <span class="truncate">{item.title}</span>
@@ -102,13 +102,13 @@ const locale = getLocale();
                     </span>
                   </div>
                 ))}
-                <div data-search-empty hidden={results.length > 0 ? "" : undefined} class="px-3 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(query)}</div>
+                <div data-search-empty hidden={results.length > 0 ? "" : undefined} class="px-4 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(query)}</div>
               </>
             )
           }
         </div>
       </div>
-      <div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
+      <div class="flex h-12 items-center gap-3 border-t px-6 text-xs">
         <span class="min-w-0 flex-1 truncate text-muted-foreground">{t.hint}</span>
       </div>
     </div>

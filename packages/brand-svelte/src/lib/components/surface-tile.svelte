@@ -40,7 +40,7 @@
 		</span>
 		<span class="flex shrink-0 items-center gap-2">
 			{#if tag}<Tag class="hidden sm:inline-flex">{tag}</Tag>{/if}
-			<span class="grid size-8 place-items-center rounded-full text-foreground ring-1 ring-foreground/15 transition-[background-color,color] duration-500 group-hover/surface:bg-primary group-hover/surface:text-primary-foreground motion-reduce:transition-none"><ArrowUpRight class="lucide size-4" /></span>
+			<span class="grid size-8 place-items-center rounded-full text-foreground ring-1 ring-foreground/15 transition-[background-color,color] duration-500 group-hover/surface:bg-primary group-hover/surface:text-primary-foreground motion-reduce:transition-none"><ArrowUpRight class="lucide size-4 cn-rtl-flip" /></span>
 		</span>
 	</Glass>
 </a>

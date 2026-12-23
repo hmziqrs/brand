@@ -71,7 +71,7 @@ const totals = [["Paid", "412"], ["Open", "38"], ["Late", "3"]];
         </div>
         <div class="min-w-0 space-y-2 p-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="min-w-0 truncate text-sm font-medium text-foreground">Q3 close</p>
+            <p dir="ltr" class="min-w-0 truncate text-sm font-medium text-foreground">Q3 close</p>
             <span class="inline-flex shrink-0 items-center gap-1 rounded-control bg-primary px-2 py-1 text-xs font-medium text-primary-foreground"><Plus class="lucide size-3" />New</span>
           </div>
           <div class="flex h-24 items-end gap-1 rounded-control px-2 pt-3 pb-2 ring-1 ring-foreground/10">
@@ -107,7 +107,7 @@ const totals = [["Paid", "412"], ["Open", "38"], ["Late", "3"]];
       <div class="flex h-8 items-center gap-2 border-b border-border px-3 text-xs text-foreground">
         <SquareTerminal class="lucide size-4" />{title ?? brandkit_kit_app_mock_terminal_title()}
       </div>
-      <div class="space-y-1 p-3 font-mono text-xs">
+      <div dir="ltr" class="space-y-1 p-3 font-mono text-xs">
         <p><span class="text-brand-ink">$</span> cargo install tunnel</p>
         <p class="text-foreground/80">Installed tunnel</p>
         <p><span class="text-brand-ink">$</span> tunnel ./dist</p>

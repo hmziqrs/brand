@@ -28,7 +28,7 @@
 			{#each family.sizes as size (size)}
 				<div class="flex min-w-0 items-baseline gap-4 border-b py-3 last:border-b-0">
 					<span class="w-20 shrink-0 font-mono text-xs text-muted-foreground">{size}</span>
-					<p class="min-w-0 break-words {family.className} {size}">{family.sample}</p>
+					<p dir={family.name === "Mono" ? "ltr" : undefined} class="min-w-0 break-words {family.className} {size}">{family.sample}</p>
 				</div>
 			{/each}
 		</div>

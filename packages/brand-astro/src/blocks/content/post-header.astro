@@ -60,7 +60,7 @@ const band = coverMode === "band" && picture;
               {tags.length > 0 && (
                 <p class="flex flex-wrap gap-2">
                   {tags.map((t) => (
-                    <Tag href={t.href}>#{t.label}</Tag>
+                    <Tag href={t.href}><span dir="ltr">#{t.label}</span></Tag>
                   ))}
                 </p>
               )}

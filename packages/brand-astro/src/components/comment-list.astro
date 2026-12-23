@@ -47,9 +47,9 @@ const rendered = item ? await Promise.all(comments.map((comment) => item(comment
               <p class="flex flex-wrap items-center gap-2 text-sm">
                 <span class="font-medium"><bdi>{comment.name}</bdi></span>
                 {comment.author && <Tag>{t.author}</Tag>}
-                <span class="text-muted-foreground">{comment.at}</span>
+                <span class="text-muted-foreground"><bdi>{comment.at}</bdi></span>
               </p>
-              <p class="text-sm [overflow-wrap:anywhere]">{comment.body}</p>
+              <p class="text-sm [overflow-wrap:anywhere]"><bdi>{comment.body}</bdi></p>
               <div>
                 <button
                   type="button"

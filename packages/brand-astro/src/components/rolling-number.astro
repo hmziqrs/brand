@@ -15,7 +15,7 @@ const chars = [...text].map((c, j, all) => ({ c, pos: all.length - 1 - j }));
 const digits = [..."0123456789"];
 ---
 
-<span data-slot="rolling-number" data-value={value} data-locale={locale} data-format={JSON.stringify(format)} class={cn("inline-flex tabular-nums", className)} {...rest}>
+<span data-slot="rolling-number" dir="ltr" data-value={value} data-locale={locale} data-format={JSON.stringify(format)} class={cn("inline-flex tabular-nums", className)} {...rest}>
   <span class="sr-only">{text}</span>
   {
     chars.map(({ c, pos }) =>

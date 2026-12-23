@@ -26,7 +26,7 @@
 		value = $bindable(),
 		placeholder = $bindable(),
 		class: className,
-		weekdayFormat = "short",
+		weekdayFormat: weekdayFormatProp,
 		buttonVariant = "ghost",
 		labels,
 		captionLayout = "label",
@@ -49,6 +49,9 @@
 		day?: Snippet<[{ day: DateValue; outsideMonth: boolean }]>;
 	} = $props();
 
+	const weekdayFormat = $derived(weekdayFormatProp ?? (locale.startsWith("ar") ? "narrow" : "short"));
+	const weekdayLabel = (day: string) =>
+		weekdayFormat === "short" && /^[A-Za-z]+$/.test(day) ? day.slice(0, 2) : day;
 	const monthFormat = $derived.by(() => {
 		if (monthFormatProp) return monthFormatProp;
 		if (captionLayout.startsWith("dropdown")) return "short";
@@ -98,7 +101,7 @@
 							<GridRow class="select-none">
 								{#each weekdays as weekday, i (i)}
 									<HeadCell>
-										{weekday.slice(0, 2)}
+										{weekdayLabel(weekday)}
 									</HeadCell>
 								{/each}
 							</GridRow>
