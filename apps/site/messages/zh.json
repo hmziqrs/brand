@@ -1,18 +1,3 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format",
-  "site_nav_recipe": "配方",
-  "site_nav_rules": "规则",
-  "site_nav_stack": "技术栈",
-  "site_nav_media": "媒体",
-  "site_nav_promos": "宣传",
-  "site_cta_build": "构建你的站点",
-  "site_footer_col_site": "本站",
-  "site_footer_col_kit": "套件",
-  "site_footer_col_legal": "法律条款",
-  "site_footer_link_components": "组件",
-  "site_footer_link_rules_file": "规则文件",
-  "site_footer_link_source": "源码",
-  "site_closing_title": "现在，打造你的。",
-  "site_closing_recipe": "阅读配方",
-  "site_closing_rules": "阅读规则"
+  "$schema": "https://inlang.com/schema/inlang-message-format"
 }

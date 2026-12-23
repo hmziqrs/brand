@@ -6,7 +6,6 @@ import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brand
 import "#src/styles/app.css";
 import Rings from "#brand/components/rings.astro";
 import NavBar from "#brand/components/nav-bar.astro";
-import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -35,10 +34,7 @@ const next = [
 
 <SiteLayout head={{ title, description, noindex, image: ogImage(path) }} path={path} rhythm="flush" mainClassName="pt-16">
   <NavBar slot="header" sticky={false} rowClass="h-16" class="fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150">
-    <Fragment slot="end">
-      <LocaleSwitcher path={path} hrefFor={() => path} data-site-locale-switcher />
-      {Astro.slots.has("nav-end") && <slot name="nav-end" />}
-    </Fragment>
+    {Astro.slots.has("nav-end") && <slot slot="end" name="nav-end" />}
   </NavBar>
 
   <slot />
@@ -66,9 +62,3 @@ const next = [
     --nav-h: 4rem;
   }
 </style>
-
-<script>
-  import { installSiteLocaleSwitcher } from "#src/lib/site-locale.ts";
-
-  installSiteLocaleSwitcher();
-</script>
