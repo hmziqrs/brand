@@ -128,7 +128,7 @@ export function freshInlangSettings(packs: readonly string[] = FRESH_PACKS): str
       $schema: "https://inlang.com/schema/project-settings",
       baseLocale: "en",
       locales: ["en"],
-      modules: ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
+      modules: ["./node_modules/@hmziqrs/brand-core/dist/inlang-plugin.js"],
       "plugin.inlang.messageFormat": {
         pathPattern: [
           ...packs.map((pack) => `./node_modules/@hmziqrs/brand-core/messages/${pack}/{locale}.json`),

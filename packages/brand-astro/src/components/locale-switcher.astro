@@ -37,7 +37,7 @@ const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : l
     class={cn(ButtonVariants.button({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
   >
     <Languages class="lucide" aria-hidden="true" />
-    <span lang={locale} class="in-data-[slot=nav-bar]:max-xl:sr-only">{endonym(locale)}</span>
+    <span lang={locale} dir="auto" class="in-data-[slot=nav-bar]:max-xl:sr-only">{endonym(locale)}</span>
     <span class="sr-only">{label}</span>
   </summary>
   <ul
@@ -57,7 +57,7 @@ const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : l
             aria-current={option.code === locale ? "true" : undefined}
             class="flex items-center justify-between gap-3 rounded-overlay-inner px-2 py-2 text-sm hover:bg-muted"
           >
-            <span>{endonym(option.code)}</span>
+            <span dir="auto">{endonym(option.code)}</span>
             {option.code === locale && <Check class="lucide" aria-hidden="true" />}
           </a>
         </li>

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { stampMessages } from "../../brand-core/src/i18n/stamp.ts";
-import { checkI18n, i18nFailed, placeholdersIn } from "../src/i18n.ts";
+import { checkI18n, i18nFailed, placeholdersIn, scriptPattern } from "../src/i18n.ts";
 
 let dir = "";
 const schema = "https://inlang.com/schema/inlang-message-format";
@@ -236,5 +236,47 @@ describe("glossary", () => {
 describe("placeholdersIn", () => {
   test("lists the names in braces", () => {
     expect(placeholdersIn("Hi {name}, you have { count } new")).toEqual(["name", "count"]);
+  });
+});
+
+describe("locales brand ships no pack for", () => {
+  const audit = async (name: string, locale: string, translated: Record<string, string>) => {
+    put(`${name}/node_modules/@hmziqrs/brand-core/messages/kit/en.json`, {
+      $schema: schema,
+      brandkit_kit_save: "Save",
+      brandkit_kit_close: "Close",
+    });
+    put(`${name}/messages/brand/${locale}.json`, { $schema: schema, ...translated });
+    const findings = await checkI18n({
+      cwd: project(name, [brand, "./messages/brand/{locale}.json"], ["en", locale]),
+    });
+    return findings.filter((finding) => finding.code === "untranslated").map((finding) => finding.key);
+  };
+
+  test("checks Urdu, whose Nastaliq script code has no Unicode property", async () => {
+    expect(await audit("urdu", "ur", { brandkit_kit_save: "محفوظ کریں", brandkit_kit_close: "Shut" })).toEqual([
+      "brandkit_kit_close",
+    ]);
+  });
+
+  test("checks Japanese across kana and kanji", async () => {
+    expect(await audit("japanese", "ja", { brandkit_kit_save: "保存", brandkit_kit_close: "とじる" })).toEqual([]);
+    expect(await audit("japanese-latin", "ja", { brandkit_kit_save: "Hozon", brandkit_kit_close: "閉じる" })).toEqual([
+      "brandkit_kit_save",
+    ]);
+  });
+
+  test("asks every language not written in Latin for a letter outside Latin", () => {
+    const alphabet = [..."abcdefghijklmnopqrstuvwxyz"];
+    const names = new Intl.DisplayNames(["en"], { type: "language", fallback: "none" });
+    const languages = alphabet
+      .flatMap((first) => alphabet.map((second) => first + second))
+      .filter((tag) => names.of(tag));
+    for (const tag of [...languages, "ckb", "yue", "pa-Arab", "zh-Hant", "tlh-Piqd"]) {
+      const latin = new Intl.Locale(tag).maximize().script?.startsWith("Lat") ?? true;
+      const pattern = scriptPattern(tag);
+      expect([tag, pattern === undefined]).toEqual([tag, latin]);
+      expect([tag, pattern?.test("Close")]).toEqual([tag, latin ? undefined : false]);
+    }
   });
 });

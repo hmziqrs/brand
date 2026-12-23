@@ -467,6 +467,7 @@
 @hmziqrs/brand-core/i18n/plural
 @hmziqrs/brand-core/i18n/routing
 @hmziqrs/brand-core/icon-pack
+@hmziqrs/brand-core/inlang-plugin
 @hmziqrs/brand-core/interactive
 @hmziqrs/brand-core/legal-page
 @hmziqrs/brand-core/llms

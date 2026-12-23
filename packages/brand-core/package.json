@@ -542,6 +542,7 @@
       "types": "./dist/download.d.ts",
       "default": "./dist/download.js"
     },
+    "./inlang-plugin": "./dist/inlang-plugin.js",
     "./i18n/packs": {
       "types": "./dist/i18n/packs.d.ts",
       "default": "./dist/i18n/packs.js"

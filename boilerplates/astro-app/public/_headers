@@ -52,11 +52,11 @@
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
-/ar/feed.xml
+/:locale/feed.xml
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
-/ar/feed.atom
+/:locale/feed.atom
   ! Cache-Control
   Cache-Control: public, max-age=3600
 

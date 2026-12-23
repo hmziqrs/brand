@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { packCheck, packCore, packTextures, serveRegistries, type PackedCore } from "./local-kit.ts";
 import { checkHtml } from "../../packages/brand-check/src/engine.ts";
 import { REGISTRY_BASE } from "../registry-lib.ts";
+import { textDirection } from "../../packages/brand-core/src/i18n/locale.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -182,7 +183,6 @@ function checkLocales(out: string): void {
     baseLocale: string;
     locales: string[];
   };
-  const rtl = new Set(["ar", "fa", "he", "ur"]);
   const pages = settings.locales.map((locale) => {
     const page =
       locale === settings.baseLocale
@@ -191,7 +191,7 @@ function checkLocales(out: string): void {
     if (page === undefined || !existsSync(join(out, page)))
       throw new Error(`the static build wrote no ${locale} home page`);
     const html = readFileSync(join(out, page), "utf8").match(/<html[^>]*>/)?.[0] ?? "";
-    const dir = rtl.has(locale.split("-")[0] ?? locale) ? "rtl" : "ltr";
+    const dir = textDirection(locale);
     if (!html.includes(`lang="${locale}"`) || !html.includes(`dir="${dir}"`))
       throw new Error(`${page} opens with ${html || "no <html>"}, not lang="${locale}" dir="${dir}"`);
     if (locale !== settings.baseLocale) {
