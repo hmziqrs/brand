@@ -38,10 +38,10 @@ const { businesses } = Astro.props;
       <ul class="grid gap-6 md:grid-cols-2">
         {businesses.map(([business, skin]) => (
           <li data-rust class="ha-cell grid">
-            <div class="ha-before">
+            <div class="ha-before" lang="en" dir="ltr">
               <SlopPage business={business} skin={skin} />
             </div>
-            <div class="ha-after">
+            <div class="ha-after" lang="en" dir="ltr">
               <AfterPage business={business} />
             </div>
           </li>

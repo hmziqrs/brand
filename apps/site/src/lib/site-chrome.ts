@@ -96,13 +96,12 @@ export function siteChrome(locals: LocaleLocals, pathname: string) {
   };
   const switcherHref = (code: string) => {
     const target = hasLocalizedSitePath(basePath) ? basePath : "/";
-    const href = localizedHrefFor(code, {
+    return localizedHrefFor(code, {
       locales,
       baseLocale,
       basePath: site.basePath,
       trailingSlash: site.trailingSlash,
     })(target);
-    return href.endsWith("/") ? href : `${href}/`;
   };
   return {
     locale,

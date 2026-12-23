@@ -36,6 +36,7 @@
 {#if !l}
 	<span
 		data-slot="mark"
+		dir="ltr"
 		data-material={ingot ? resolvedMaterial : undefined}
 		aria-hidden="true"
 		style={styleText({ fontSize: `${size}px`, ...ingot, ...style })}
@@ -51,6 +52,7 @@
 {:else}
 	<span
 		data-slot="mark"
+		dir="ltr"
 		data-look=""
 		data-paused={paused || undefined}
 		data-surface-move={l.surfaceMove === "breathe" || l.surfaceMove === "drift" ? l.surfaceMove : undefined}

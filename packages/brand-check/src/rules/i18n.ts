@@ -316,6 +316,28 @@ function rtlToken(token: string, list: readonly string[]): string | undefined {
   return hit ? `use ${hit[1]}` : undefined;
 }
 
+const brandSlotTag =
+  /<[a-zA-Z][\w:-]*(?:[^>"']|"[^"]*"|'[^']*')*\bdata-slot=["'](?:logo|wordmark|mark|footer-brand)["'](?:[^>"']|"[^"]*"|'[^']*')*>/g;
+const ltrDirAttr = /\bdir=["']ltr["']/;
+
+function brandDirFindings(file: string, clean: string): Finding[] {
+  const { markup } = regions(file, clean);
+  if (!markup) return [];
+  const found: Finding[] = [];
+  for (const match of markup.matchAll(brandSlotTag)) {
+    const tag = match[0];
+    if (ltrDirAttr.test(tag)) continue;
+    found.push({
+      rule: "rtl",
+      file,
+      line: lineAt(clean, match.index ?? 0),
+      message: 'brand mark or wordmark must set dir="ltr" so it does not flip in RTL layouts',
+      snippet: tag.slice(0, 120),
+    });
+  }
+  return found;
+}
+
 export function rtl(file: string, source: string): Finding[] {
   if (file.endsWith(".ts")) return [];
   const found: Finding[] = [];
@@ -334,6 +356,7 @@ export function rtl(file: string, source: string): Finding[] {
         });
     }
   }
+  found.push(...brandDirFindings(file, clean));
   return found;
 }
 

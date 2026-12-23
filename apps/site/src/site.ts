@@ -50,6 +50,7 @@ export default defineSite({
   contactEmail: "hmziqrs@gmail.com",
   icons: { dir: "./icons" },
   sitemap: "/sitemap-index.xml",
+  trailingSlash: "always",
   firebase: {
     apiKey: "AIzaSyByZub3oOlSm5Xt-i7RHvzHtcxFA-WDBeI",
     authDomain: "hmziq-brand.firebaseapp.com",

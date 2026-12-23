@@ -89,11 +89,11 @@ const popupItem = slides[0];
         style={varsFor(popupItem)}
         class:list={[
           "pv-popup pv-slide-vars isolate z-30 overflow-hidden rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/12 hover:ring-primary/50",
-          contained ? "absolute inset-x-3 bottom-3 @md:inset-x-auto @md:right-4 @md:bottom-4 @md:w-80" : "fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-80",
+          contained ? "absolute inset-x-3 bottom-3 @md:inset-x-auto @md:end-4 @md:bottom-4 @md:w-80" : "fixed inset-x-3 bottom-3 sm:inset-x-auto sm:end-4 sm:bottom-4 sm:w-80",
           className,
         ]}
       >
-        <div class="relative z-10 flex items-center justify-between gap-2 pt-2 pr-2 pl-4">
+        <div class="relative z-10 flex items-center justify-between gap-2 pt-2 pe-2 ps-4">
           <span class={recipes.type.label}>Also by hmziq</span>
           <button
             type="button"
@@ -109,9 +109,9 @@ const popupItem = slides[0];
             src={popupItem.brand.logo}
             alt=""
             aria-hidden="true"
-            class="pointer-events-none absolute -right-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] select-none"
+            class="pointer-events-none absolute -end-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] select-none"
           />
-          <span class="inline-flex items-center gap-2">
+          <span dir="ltr" class="inline-flex items-center gap-2">
             <img src={popupItem.brand.logo} alt="" width="18" height="18" class="size-5 shrink-0 object-contain" />
             <PromoWordmark brand={popupItem.brand} class="text-sm" />
           </span>
@@ -239,7 +239,7 @@ const popupItem = slides[0];
 
               {layout === "banner" && design === "watermark" && (
                 <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "block overflow-hidden p-6 sm:p-8"]}>
-                  <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -right-5 -bottom-7 -z-10 size-44 object-contain opacity-[0.09] select-none" />
+                  <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -end-5 -bottom-7 -z-10 size-44 object-contain opacity-[0.09] select-none" />
                   <div class="flex items-center justify-between gap-4">
                     {brandRow}
                     <span class="font-mono text-xs text-muted-foreground">{host}</span>
@@ -259,7 +259,7 @@ const popupItem = slides[0];
 
               {layout === "sidebar" && design === "watermark" && (
                 <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col overflow-hidden p-4"]}>
-                  <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] select-none" />
+                  <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -end-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] select-none" />
                   <div class="flex items-center justify-between gap-2">
                     <img src={item.brand.logo} alt="" width="20" height="20" class="size-5 shrink-0 object-contain" />
                     <span class="font-mono text-xs text-muted-foreground">{host}</span>

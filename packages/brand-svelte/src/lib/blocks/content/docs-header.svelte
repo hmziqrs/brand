@@ -58,6 +58,7 @@
 		<a
 			href={homeHref}
 			aria-label={product}
+			dir="ltr"
 			class="flex shrink-0 items-baseline gap-2 rounded-control text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<Wordmark name={product} />

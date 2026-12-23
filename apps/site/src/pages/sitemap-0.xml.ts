@@ -21,12 +21,12 @@ export const GET: APIRoute = () => {
   const localizedXml = localizedSitemap(
     LOCALIZED_SITE_PATHS.map((path) => ({ path })),
     locales,
-    { url: site.url, baseLocale: "en", basePath: site.basePath },
+    { url: site.url, baseLocale: "en", basePath: site.basePath, trailingSlash: site.trailingSlash },
   );
   const englishXml = localizedSitemap(
     englishOnlyPaths.map((path) => ({ path })),
     ["en"],
-    { url: site.url, baseLocale: "en", basePath: site.basePath },
+    { url: site.url, baseLocale: "en", basePath: site.basePath, trailingSlash: site.trailingSlash },
   );
   const merged = localizedXml.replace("</urlset>", englishXml.replace(/^[\s\S]*?<url>/, "<url>"));
   return new Response(merged, { headers: { "Content-Type": "application/xml; charset=utf-8" } });

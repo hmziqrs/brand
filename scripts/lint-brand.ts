@@ -105,6 +105,13 @@ const conventions = [
     applies: (file: string) => file !== "packages/brand-core/src/theme.ts",
     fix: "use ThemeInit / ThemeToggle, or getTheme / setTheme from @hmziqrs/brand-core/theme",
   },
+  {
+    name: "locale runtime",
+    pattern:
+      /localStorage\.(?:get|set|remove)Item\(\s*["'`](?:locale|lang|language|PARAGLIDE_LOCALE)["'`]|document\.cookie\s*=[^;\n]*\b(?:locale|lang|PARAGLIDE_LOCALE)\s*=|searchParams\.(?:get|set)\(\s*["'`](?:lang|locale)["'`]|\?(?:lang|locale)=/,
+    applies: (file: string) => /^(?:apps|boilerplates)\/[^/]+\/src\//.test(file) && !file.includes("/paraglide/"),
+    fix: "use real locale URL prefixes (/ar/..., /zh/..., base locale at /) with createI18nMiddleware and [locale] routes",
+  },
 ];
 const source = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte|astro|html)$/;
 const namingSource = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte|astro|html|json|css)$/;
