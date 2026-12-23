@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
+_Support any locale without per-language code._
+
 ### Added
 
 - `@hmziqrs/brand-core/dist/inlang-plugin.js`, an Inlang message plugin. A locale reads the messages of its language and writing system, then its own file, so `ar-SA` gets Arabic and `zh-CN` gets Chinese without listing `ar` or `zh`. A writing system with no file, such as `zh-TW`, stays in the base locale. Use it in `project.inlang/settings.json` in place of `@inlang/plugin-message-format`:
@@ -13,12 +17,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Changed
 
-- The starters serve added languages from one `[locale]` route tree. Adding a language takes its code in `locales` and its messages.
+- The starters serve added languages from one `[locale]` route tree using subpath imports (`#src/*`, `#lib/*`, `#root/*`). Adding a language takes its code in `locales` and its messages.
 - Letter spacing is reset by text direction alone. Set `dir` on any right-to-left text inside a left-to-right page.
 
 ### Fixed
 
-- `hmziq-brand i18n` no longer crashes on Urdu, Japanese or Korean.
+- `hmziq-brand i18n` no longer crashes on scripts Unicode does not encode in `\p{sc=}` (such as `Aran` and `Jpan`).
+- `textDirection` checks known right-to-left ISO 15924 scripts before falling back to `Intl.Locale.getTextInfo()`, fixing RTL languages where runtimes default to `"ltr"` (`ku-Arab`, `az-Arab`, `kmr-Arab`, `ky-Arab`, `tk-Arab`, `sam`, and `und-<RTL_SCRIPT>`).
+- `matchLocale` matches both language and maximized script so cross-script tags (`zh-TW` vs `zh-CN`, `sr-Latn` vs `sr-Cyrl`, `pa-Arab` vs `pa-Guru`) do not match each other.
+- Locale helpers normalize underscore separators (`_`) to `-` before passing tags to `Intl.Locale`.
 
 ## [0.4.7] - 2026-12-23
 
