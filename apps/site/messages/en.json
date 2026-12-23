@@ -1,3 +1,18 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format"
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "site_nav_recipe": "Recipe",
+  "site_nav_rules": "Rules",
+  "site_nav_stack": "Stack",
+  "site_nav_media": "Media",
+  "site_nav_promos": "Promos",
+  "site_cta_build": "Build your own",
+  "site_footer_col_site": "This site",
+  "site_footer_col_kit": "The kit",
+  "site_footer_col_legal": "Small print",
+  "site_footer_link_components": "Components",
+  "site_footer_link_rules_file": "Rules file",
+  "site_footer_link_source": "Source",
+  "site_closing_title": "Now make yours.",
+  "site_closing_recipe": "Read the recipe",
+  "site_closing_rules": "Read my rules"
 }

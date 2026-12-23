@@ -1,3 +1,18 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format"
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "site_nav_recipe": "الوصفة",
+  "site_nav_rules": "القواعد",
+  "site_nav_stack": "التقنيات",
+  "site_nav_media": "الوسائط",
+  "site_nav_promos": "العروض",
+  "site_cta_build": "ابنِ موقعك",
+  "site_footer_col_site": "هذا الموقع",
+  "site_footer_col_kit": "الحزمة",
+  "site_footer_col_legal": "الشروط والخصوصية",
+  "site_footer_link_components": "المكونات",
+  "site_footer_link_rules_file": "ملف القواعد",
+  "site_footer_link_source": "المصدر",
+  "site_closing_title": "الآن اصنع موقعك.",
+  "site_closing_recipe": "اقرأ الوصفة",
+  "site_closing_rules": "اقرأ القواعد"
 }

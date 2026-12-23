@@ -69,7 +69,7 @@ describe("the hmziq preset", () => {
     expect(blog.entry?.id).toBe("blog");
     expect(blog.url).toBe("https://blog.hmziq.rs");
     expect(blog.signature).toBe(false);
-    expect(blog.family.title).toBe("More from hmziq");
+    expect(blog.family.title).toBe("More sites");
     expect(blog.icons).toBe(true);
     expect(blog.author?.symbol).toBe("Hq");
     expect(blog.handle("x")).toBe("hmziqrs");
@@ -109,7 +109,7 @@ describe("the hmziq preset", () => {
     });
     expect(merged.author).toEqual({ ...hmziq.author, name: "Someone" });
     expect(merged.family).toEqual([]);
-    expect(defineSite({ ...hmziq, id: "blog", url: "https://x.dev" }).family.title).toBe("More from hmziq");
+    expect(defineSite({ ...hmziq, id: "blog", url: "https://x.dev" }).family.title).toBe("More sites");
   });
 
   it("works for an id off the roster", () => {
