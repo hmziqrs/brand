@@ -24,7 +24,8 @@ const columnsLabel = labels?.columns ?? brandkit_kit_footer_columns();
             <li>
               <a
                 href={l.href}
-                rel={l.external ? "noopener" : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words")}
               >
                 <span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>

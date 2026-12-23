@@ -6,6 +6,19 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-23
+
+_Website icon generator, supernsh in the family footer, and new-tab footer links._
+
+### Added
+
+- Added `/icons/` (localized in `en`, `ar`, and `zh`) to `brand.hmziq.rs`: generate circular social avatars, 22% rounded brand tiles, and full-bleed squares from family presets, custom monograms, or uploaded SVGs, and export standalone SVG, PNG, or a complete web + social `.zip` pack.
+- Added `supernsh` (`Sn`, `https://supernsh.dev`) to `hmziqSites` in `@hmziqrs/brand-core/presets/hmziq`, bringing it into the family footer and generated social assets.
+
+### Changed
+
+- All links in `SiteFooter`, `FooterFamily`, `FooterColumns`, `FooterSocials`, `FooterBrand`, and `FooterBottom` (both Astro and Svelte) now open in a new tab (`target="_blank" rel="noopener noreferrer"`), keeping `mailto:` untouched.
+
 ## [0.5.2] - 2026-12-23
 
 _Browser accessibility fixes and starter route cleanup._

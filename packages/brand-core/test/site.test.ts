@@ -122,7 +122,8 @@ describe("the hmziq preset", () => {
 
   it("gives the roster makers", () => {
     const maker = (id: string) => hmziqSites.find((e) => e.id === id)?.maker;
-    expect(["blog", "labs", "freeoxide", "claude-multi"].map(maker)).toEqual([
+    expect(["blog", "labs", "freeoxide", "claude-multi", "supernsh"].map(maker)).toEqual([
+      "by hmziq",
       "by hmziq",
       "by hmziq",
       "by hmziq",

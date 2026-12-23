@@ -119,14 +119,14 @@ const signed = full && Boolean(signature) && !backdropOn;
         {rss && (
           <Fragment>
             {note ? " " : ""}
-            {followSegments.map((part) => <Fragment>{part.link && <a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{part.text}</a>}{!part.link && part.text}</Fragment>)}
+            {followSegments.map((part) => <Fragment>{part.link && <a href={rss} target="_blank" rel="noopener noreferrer" class={cn(footerLink, "decoration-foreground/40")}>{part.text}</a>}{!part.link && part.text}</Fragment>)}
           </Fragment>
         )}
       </p>
     )}
     {full && Astro.slots.has("intro") && <slot name="intro" />}
     {backdrop === "heat" && command && <CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />}
-    {statusTag && <Tag tone="green" marker href={statusTag.href} class="self-start">{statusTag.label}</Tag>}
+    {statusTag && <Tag tone="green" marker href={statusTag.href} target={statusTag.href ? "_blank" : undefined} rel={statusTag.href ? "noopener noreferrer" : undefined} class="self-start">{statusTag.label}</Tag>}
   </Fragment>
   <Fragment slot="columns">
     {variant === "simple" && columns.length > 0 && (
@@ -136,7 +136,7 @@ const signed = full && Boolean(signature) && !backdropOn;
           .slice(0, 6)
           .map((l) => (
             <li>
-              <a href={l.href} class={quiet}>{l.label}</a>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" class={quiet}>{l.label}</a>
             </li>
           ))}
       </ul>
@@ -159,7 +159,7 @@ const signed = full && Boolean(signature) && !backdropOn;
   )}
   <Fragment slot="end">
     <FooterSocials socials={socials} />
-    {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
+    {edit && <a href={edit.href} target="_blank" rel="noopener noreferrer" class={footerLink}>{edit.label}</a>}
     <slot name="end" />
   </Fragment>
   {backdrop === "heat" && (

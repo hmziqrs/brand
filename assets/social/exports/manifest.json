@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "b7ff4bbb6c9c6c65d5016c810689eb09c54b0f7fe05a94e7633edeb02d9b767e",
+  "digest": "7ae63d9e3e24e6c82bd394061e1b9c496148ab10c35a7a08d6ef2152ce89f9b9",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -277,7 +277,7 @@
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "234d7203a2d76016b20687bf7208a7592314a61f64ebb9043ddcabc6cb4ce7d1"
+      "sha256": "ab85de205c768e554cdc1b4fb8c6f42273edb4cc7e092146ad11c9e67c72c89a"
     },
     {
       "path": "packages/brand-core/system.css",
@@ -426,6 +426,20 @@
       "height": 675
     },
     {
+      "path": "sites/supernsh/og-1200x630.png",
+      "sha256": "473d2334d36b763e86ca47fe43b07ff11bb701b8695d5e76eaffadb04ba722a5",
+      "bytes": 12322,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "sites/supernsh/x-1200x675.png",
+      "sha256": "7513d86dff3b5e204cb2266df14a83ba8421b49b7fbd6fa3bad52bce8b22146d",
+      "bytes": 12648,
+      "width": 1200,
+      "height": 675
+    },
+    {
       "path": "sites/oxlabs/og-1200x630.png",
       "sha256": "244becad4eec7f6274d4ee172fcbe22d7c1dd7acb7179f6bf597bee2eb3638ed",
       "bytes": 43337,
@@ -538,6 +552,13 @@
       "height": 400
     },
     {
+      "path": "avatars/supernsh-400x400.png",
+      "sha256": "ac4b9a05a6f7ab6b9407cdf368797721bd1e2748109d497819ce21de6e1c7947",
+      "bytes": 4745,
+      "width": 400,
+      "height": 400
+    },
+    {
       "path": "avatars/oxlabs-400x400.png",
       "sha256": "254929ec082d236be60e5d892d59f29c9b5e78fc1742015fb9e52b09f7d78a5d",
       "bytes": 5067,
@@ -560,8 +581,8 @@
     },
     {
       "path": "upload-list.md",
-      "sha256": "fcc5e37cc0aca76372be341b206b61f92e4b45b401698f47a6240ab008f5f659",
-      "bytes": 2640
+      "sha256": "73d862e89fceff2381797f34858ad30ec97d8f4495bebd7f2abbaec6f33e814c",
+      "bytes": 2722
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",

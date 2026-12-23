@@ -15,7 +15,7 @@
 	}: FooterBrandProps & Omit<HTMLAnchorAttributes, keyof FooterBrandProps | "class"> & { class?: string } = $props();
 </script>
 
-<a {...rest} {href} dir="ltr" data-slot="footer-brand" class={cn("inline-flex items-baseline gap-2 self-start rounded-control text-xl", focusRing, className)}>
+<a target="_blank" rel="noopener noreferrer" {...rest} {href} dir="ltr" data-slot="footer-brand" class={cn("inline-flex items-baseline gap-2 self-start rounded-control text-xl", focusRing, className)}>
 	<Wordmark name={site} glint={brandSite().material ?? true} />
 	{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 </a>

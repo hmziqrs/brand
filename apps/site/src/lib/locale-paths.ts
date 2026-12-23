@@ -7,6 +7,7 @@ export const LOCALIZED_SITE_PATHS = [
   "/recipe/",
   "/rules/",
   "/stack/",
+  "/icons/",
   "/media/",
   "/promos/",
   "/privacy/",

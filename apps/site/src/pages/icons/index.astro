@@ -1,0 +1,102 @@
+---
+import Container from "#brand/blocks/site/container.astro";
+import IconGenerator from "#src/components/icons/icon-generator.svelte";
+import PageHero from "#src/components/page/page-hero.astro";
+import Site from "#src/layouts/Site.astro";
+import type { IconGeneratorLabels } from "#src/lib/icon-generator/labels.ts";
+import { site_icons_copied_svg } from "$paraglide/messages/site_icons_copied_svg.js";
+import { site_icons_copy_svg } from "$paraglide/messages/site_icons_copy_svg.js";
+import { site_icons_description } from "$paraglide/messages/site_icons_description.js";
+import { site_icons_download_pack } from "$paraglide/messages/site_icons_download_pack.js";
+import { site_icons_download_png } from "$paraglide/messages/site_icons_download_png.js";
+import { site_icons_download_svg } from "$paraglide/messages/site_icons_download_svg.js";
+import { site_icons_export_title } from "$paraglide/messages/site_icons_export_title.js";
+import { site_icons_ground_dark } from "$paraglide/messages/site_icons_ground_dark.js";
+import { site_icons_ground_grid } from "$paraglide/messages/site_icons_ground_grid.js";
+import { site_icons_ground_label } from "$paraglide/messages/site_icons_ground_label.js";
+import { site_icons_ground_light } from "$paraglide/messages/site_icons_ground_light.js";
+import { site_icons_hero_title } from "$paraglide/messages/site_icons_hero_title.js";
+import { site_icons_pack_building } from "$paraglide/messages/site_icons_pack_building.js";
+import { site_icons_pack_contents } from "$paraglide/messages/site_icons_pack_contents.js";
+import { site_icons_png_size_label } from "$paraglide/messages/site_icons_png_size_label.js";
+import { site_icons_presets_label } from "$paraglide/messages/site_icons_presets_label.js";
+import { site_icons_project_label } from "$paraglide/messages/site_icons_project_label.js";
+import { site_icons_reset_label } from "$paraglide/messages/site_icons_reset_label.js";
+import { site_icons_shape_circle } from "$paraglide/messages/site_icons_shape_circle.js";
+import { site_icons_shape_label } from "$paraglide/messages/site_icons_shape_label.js";
+import { site_icons_shape_rounded } from "$paraglide/messages/site_icons_shape_rounded.js";
+import { site_icons_shape_square } from "$paraglide/messages/site_icons_shape_square.js";
+import { site_icons_shapes_compare_title } from "$paraglide/messages/site_icons_shapes_compare_title.js";
+import { site_icons_sizes_label } from "$paraglide/messages/site_icons_sizes_label.js";
+import { site_icons_social_preview_title } from "$paraglide/messages/site_icons_social_preview_title.js";
+import { site_icons_source_label } from "$paraglide/messages/site_icons_source_label.js";
+import { site_icons_source_monogram } from "$paraglide/messages/site_icons_source_monogram.js";
+import { site_icons_source_svg } from "$paraglide/messages/site_icons_source_svg.js";
+import { site_icons_surface_alloy } from "$paraglide/messages/site_icons_surface_alloy.js";
+import { site_icons_surface_brand } from "$paraglide/messages/site_icons_surface_brand.js";
+import { site_icons_surface_carbon } from "$paraglide/messages/site_icons_surface_carbon.js";
+import { site_icons_surface_copper } from "$paraglide/messages/site_icons_surface_copper.js";
+import { site_icons_surface_dark } from "$paraglide/messages/site_icons_surface_dark.js";
+import { site_icons_surface_label } from "$paraglide/messages/site_icons_surface_label.js";
+import { site_icons_surface_light } from "$paraglide/messages/site_icons_surface_light.js";
+import { site_icons_surface_oxide } from "$paraglide/messages/site_icons_surface_oxide.js";
+import { site_icons_svg_clear_label } from "$paraglide/messages/site_icons_svg_clear_label.js";
+import { site_icons_svg_invalid_error } from "$paraglide/messages/site_icons_svg_invalid_error.js";
+import { site_icons_svg_paste_placeholder } from "$paraglide/messages/site_icons_svg_paste_placeholder.js";
+import { site_icons_svg_scale_label } from "$paraglide/messages/site_icons_svg_scale_label.js";
+import { site_icons_svg_upload_label } from "$paraglide/messages/site_icons_svg_upload_label.js";
+import { site_icons_symbol_label } from "$paraglide/messages/site_icons_symbol_label.js";
+import { site_icons_title } from "$paraglide/messages/site_icons_title.js";
+
+const labels: IconGeneratorLabels = {
+  presetsLabel: site_icons_presets_label(),
+  sourceLabel: site_icons_source_label(),
+  sourceMonogram: site_icons_source_monogram(),
+  sourceSvg: site_icons_source_svg(),
+  symbolLabel: site_icons_symbol_label(),
+  projectLabel: site_icons_project_label(),
+  svgUploadLabel: site_icons_svg_upload_label(),
+  svgClearLabel: site_icons_svg_clear_label(),
+  svgPastePlaceholder: site_icons_svg_paste_placeholder(),
+  svgInvalidError: site_icons_svg_invalid_error(),
+  svgScaleLabel: site_icons_svg_scale_label(),
+  shapeLabel: site_icons_shape_label(),
+  shapeCircle: site_icons_shape_circle(),
+  shapeRounded: site_icons_shape_rounded(),
+  shapeSquare: site_icons_shape_square(),
+  surfaceLabel: site_icons_surface_label(),
+  surfaceLight: site_icons_surface_light(),
+  surfaceDark: site_icons_surface_dark(),
+  surfaceBrand: site_icons_surface_brand(),
+  surfaceCopper: site_icons_surface_copper(),
+  surfaceAlloy: site_icons_surface_alloy(),
+  surfaceOxide: site_icons_surface_oxide(),
+  surfaceCarbon: site_icons_surface_carbon(),
+  groundLabel: site_icons_ground_label(),
+  groundDark: site_icons_ground_dark(),
+  groundLight: site_icons_ground_light(),
+  groundGrid: site_icons_ground_grid(),
+  sizesLabel: site_icons_sizes_label(),
+  socialPreviewTitle: site_icons_social_preview_title(),
+  shapesCompareTitle: site_icons_shapes_compare_title(),
+  exportTitle: site_icons_export_title(),
+  pngSizeLabel: site_icons_png_size_label(),
+  downloadPng: site_icons_download_png(),
+  downloadSvg: site_icons_download_svg(),
+  copySvg: site_icons_copy_svg(),
+  copiedSvg: site_icons_copied_svg(),
+  downloadPack: site_icons_download_pack(),
+  packBuilding: site_icons_pack_building(),
+  packContents: site_icons_pack_contents(),
+  resetLabel: site_icons_reset_label(),
+};
+---
+
+<Site title={site_icons_title()} description={site_icons_description()}>
+  <PageHero title={site_icons_hero_title()} />
+  <section class="pb-16 md:pb-24">
+    <Container size="wide">
+      <IconGenerator client:load {labels} />
+    </Container>
+  </section>
+</Site>

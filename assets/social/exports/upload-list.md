@@ -37,6 +37,7 @@ Each site's cards go live when that site serves its own head; until then they st
 | gpui-query | `sites/gpui-query/og-1200x630.png` | `sites/gpui-query/x-1200x675.png` |
 | gpui-form | `sites/gpui-form/og-1200x630.png` | `sites/gpui-form/x-1200x675.png` |
 | claude-multi | `sites/claude-multi/og-1200x630.png` | `sites/claude-multi/x-1200x675.png` |
+| supernsh | `sites/supernsh/og-1200x630.png` | `sites/supernsh/x-1200x675.png` |
 | oxlabs | `sites/oxlabs/og-1200x630.png` | `sites/oxlabs/x-1200x675.png` |
 
 ## Blog covers

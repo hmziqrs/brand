@@ -163,18 +163,18 @@
 		{#if full && (note || rss)}
 			<p class="text-sm text-muted-foreground">
 				{note}
-				{#if rss}{note ? " " : ""}{#each followSegments as s, i (i)}{#if s.link}<a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{s.text}</a>{:else}{s.text}{/if}{/each}{/if}
+				{#if rss}{note ? " " : ""}{#each followSegments as s, i (i)}{#if s.link}<a href={rss} target="_blank" rel="noopener noreferrer" class={cn(footerLink, "decoration-foreground/40")}>{s.text}</a>{:else}{s.text}{/if}{/each}{/if}
 			</p>
 		{/if}
 		{#if full}{@render introProp?.()}{/if}
 		{#if backdrop === "heat" && command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />{/if}
-		{#if statusTag}<Tag tone="green" marker href={statusTag.href} class="self-start">{statusTag.label}</Tag>{/if}
+		{#if statusTag}<Tag tone="green" marker href={statusTag.href} target={statusTag.href ? "_blank" : undefined} rel={statusTag.href ? "noopener noreferrer" : undefined} class="self-start">{statusTag.label}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}
 		{#if variant === "simple" && columnList.length > 0}
 			<ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
 				{#each columnList.flatMap((c) => c.links).slice(0, 6) as l, i (i)}
-					<li><a href={l.href} class={quiet}>{l.label}</a></li>
+					<li><a href={l.href} target="_blank" rel="noopener noreferrer" class={quiet}>{l.label}</a></li>
 				{/each}
 			</ul>
 		{:else if full && columnList.length > 0}
@@ -183,7 +183,7 @@
 	{/snippet}
 	{#snippet end()}
 		<FooterSocials {socials} />
-		{#if edit}<a href={edit.href} class={footerLink}>{edit.label}</a>{/if}
+		{#if edit}<a href={edit.href} target="_blank" rel="noopener noreferrer" class={footerLink}>{edit.label}</a>{/if}
 		{@render endProp?.()}
 	{/snippet}
 </FooterShell>

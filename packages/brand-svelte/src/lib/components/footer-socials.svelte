@@ -31,9 +31,10 @@
 			<li>
 				<a
 					href={s.href}
+					target={s.platform === "mail" ? undefined : "_blank"}
 					aria-label={named ? undefined : label}
 					title={label}
-					rel={s.platform === "mail" || s.platform === "rss" ? undefined : "me noopener"}
+					rel={s.platform === "mail" ? undefined : s.platform === "rss" ? "noopener noreferrer" : "me noopener noreferrer"}
 					class={cn(
 						"inline-flex h-9 min-w-9 items-center justify-center rounded-button text-foreground transition-colors hover:bg-foreground/6 hover:text-brand-ink motion-reduce:transition-none",
 						named && "px-2",

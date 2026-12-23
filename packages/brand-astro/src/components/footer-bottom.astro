@@ -15,6 +15,6 @@ const hasLegal = Boolean(legalHtml || legalAfterHtml);
 ---
 
 <div data-slot="footer-bottom" class={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm", className)} {...rest}>
-  <span dir="ltr" class="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">{hasLegal && <Fragment><Fragment set:html={legalHtml} /><Fragment set:html={legalAfterHtml} />{kitCredit && " · "}</Fragment>}{kitCredit && <a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>}</span>
+  <span dir="ltr" class="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">{hasLegal && <Fragment><Fragment set:html={legalHtml} /><Fragment set:html={legalAfterHtml} />{kitCredit && " · "}</Fragment>}{kitCredit && <a data-slot="site-credit" href={kitCredit.href} target="_blank" rel="noopener noreferrer" class={footerCredit}>{kitCredit.label}</a>}</span>
   <div class="flex flex-wrap items-center gap-x-6 gap-y-2"><slot name="end" /></div>
 </div>

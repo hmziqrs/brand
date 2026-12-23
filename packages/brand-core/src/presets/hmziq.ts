@@ -81,6 +81,15 @@ const roster = [
     maker: "by hmziq",
   },
   {
+    id: "supernsh",
+    name: "supernsh",
+    symbol: "Sn",
+    href: "https://supernsh.dev",
+    note: "Libraries for Native Shell apps",
+    material: initiativeMaterials.supernsh,
+    maker: "by hmziq",
+  },
+  {
     id: "oxlabs",
     name: "oxlabs",
     symbol: "Ox",
@@ -98,7 +107,6 @@ export type HmziqSiteName = (typeof roster)[number]["name"];
 export const hmziqSites: readonly (FamilyEntry & { readonly id: HmziqSiteId; readonly name: HmziqSiteName })[] = roster;
 
 export const hmziqSymbolMaterials: Readonly<Record<string, string>> = {
-  Sn: initiativeMaterials.supernsh,
   Rs: initiativeMaterials.rustslop,
 };
 

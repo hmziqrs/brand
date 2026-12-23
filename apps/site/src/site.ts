@@ -4,6 +4,7 @@ import { links } from "./lib/links";
 
 const navPages = [
   { label: "Docs", href: "/docs/" },
+  { label: "Icons", href: "/icons/" },
   { label: "Recipe", href: "/recipe/" },
   { label: "Rules", href: "/rules/" },
   { label: "Stack", href: "/stack/" },
@@ -11,6 +12,7 @@ const navPages = [
 
 const pages = [
   { label: "Docs", href: "/docs/" },
+  { label: "Icons", href: "/icons/" },
   { label: "Recipe", href: "/recipe/" },
   { label: "Rules", href: "/rules/" },
   { label: "Stack", href: "/stack/" },

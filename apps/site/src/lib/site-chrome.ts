@@ -17,6 +17,7 @@ import { site_footer_col_site } from "$paraglide/messages/site_footer_col_site.j
 import { site_footer_link_components } from "$paraglide/messages/site_footer_link_components.js";
 import { site_footer_link_rules_file } from "$paraglide/messages/site_footer_link_rules_file.js";
 import { site_footer_link_source } from "$paraglide/messages/site_footer_link_source.js";
+import { site_nav_icons } from "$paraglide/messages/site_nav_icons.js";
 import { site_nav_media } from "$paraglide/messages/site_nav_media.js";
 import { site_nav_promos } from "$paraglide/messages/site_nav_promos.js";
 import { site_nav_recipe } from "$paraglide/messages/site_nav_recipe.js";
@@ -36,6 +37,7 @@ const LABELS: Record<string, LabelFn> = {
   Recipe: site_nav_recipe,
   Rules: site_nav_rules,
   Stack: site_nav_stack,
+  Icons: site_nav_icons,
   Media: site_nav_media,
   Promos: site_nav_promos,
   "Build your own": site_cta_build,
