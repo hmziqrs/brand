@@ -1,0 +1,324 @@
+{
+  "color": {
+    "title": "颜色",
+    "visual": "功能色与组件色，逐一标注名称和对比度。",
+    "sections": {
+      "color": {
+        "title": "颜色",
+        "text": "功能色与组件色的色板，逐一标注名称和对比度。"
+      }
+    }
+  },
+  "typography": {
+    "title": "排版",
+    "visual": "品牌套件使用的字阶与字体族，每一级均附示例文本。",
+    "sections": {
+      "typeset": {
+        "title": "Typeset",
+        "text": "文档风格的正文排版，包含标题、段落、无序列表和代码块，上下间距均匀"
+      }
+    }
+  },
+  "spacing-radius-shadow": {
+    "title": "间距、圆角与阴影",
+    "visual": "间距、圆角和阴影令牌，逐一标注名称和数值。",
+    "sections": {
+      "spacing": {
+        "title": "间距",
+        "text": "按各级间距步长绘制的色条，标注其相对于基础间距单位的倍数"
+      },
+      "radius": {
+        "title": "圆角",
+        "text": "应用各级圆角令牌的方框，标注其令牌名称和数值"
+      },
+      "shadow": {
+        "title": "阴影",
+        "text": "应用各级阴影令牌的卡片，标注其令牌名称"
+      }
+    }
+  },
+  "materials": {
+    "title": "材质",
+    "visual": "磨砂半透明面板，可选颗粒质感",
+    "sections": {
+      "glass": {
+        "title": "Glass",
+        "text": "磨砂半透明面板，可选颗粒质感"
+      },
+      "shader-material": {
+        "title": "ShaderMaterial",
+        "text": "着色器材质平面，支持 WebGL 实时绘制、带播放按钮的海报图，或叠加遮罩的晕染背景"
+      },
+      "scene": {
+        "title": "Scene",
+        "text": "用于 3D 晶格场景的画布容器，提供回退插槽及角落的暂停/播放幽灵按钮"
+      }
+    }
+  },
+  "logo": {
+    "title": "标志",
+    "visual": "展示字体排版的站点名称，后接小号强调色方块，可选纹理或动效",
+    "sections": {
+      "wordmark": {
+        "title": "Wordmark",
+        "text": "以无衬线字标呈现的站点名称，字号随周围文本自适应"
+      },
+      "mark": {
+        "title": "Mark",
+        "text": "方形字母徽标块，带有微型强调色方块和可选的材质填充"
+      },
+      "fit-wordmark": {
+        "title": "FitWordmark",
+        "text": "按容器宽度等比缩放填满的字标"
+      },
+      "dot-name": {
+        "title": "DotName",
+        "text": "在画布上以点阵网格绘制的名称"
+      },
+      "dither-name": {
+        "title": "DitherName",
+        "text": "在画布上以漂移抖动圆点绘制的名称"
+      },
+      "preset-wall": {
+        "title": "PresetWall",
+        "text": "并排展示所有标志外观预设，每项均包含字标、徽标及预设名称"
+      }
+    },
+    "recipes": [
+      {
+        "need": "页眉或页脚中的站点名称",
+        "compose": "Wordmark"
+      },
+      {
+        "need": "用于应用图标或 favicon 的方形字母徽标",
+        "compose": "Mark"
+      },
+      {
+        "need": "拉伸至固定宽度的站点名称",
+        "compose": "FitWordmark"
+      }
+    ],
+    "invariants": ["每个标志变体都只是本页的一个小节，绝不单独拆分为文档页"],
+    "doNot": [
+      "把站点名称作为带样式的文本放进 div 中",
+      "在正文中使用 Mark 表示名称",
+      "用等宽字体排版字标或徽标：标志始终使用无衬线字体"
+    ]
+  },
+  "icon": {
+    "title": "图标",
+    "visual": "24px 的 currentColor SVG，用于第三方品牌路径、社交平台标志或线性图标；可作为带标签的图像或对辅助技术隐藏",
+    "sections": {
+      "platform": {
+        "title": "平台",
+        "text": "按平台 ID 选择的社交平台标志或线性图标：platform=\"github\"、platform=\"rss\""
+      },
+      "tile": {
+        "title": "图标块",
+        "text": "置于 IconTile 中的图标，可按 tone 添加边框或着色"
+      }
+    },
+    "recipes": [
+      {
+        "need": "社交平台的标志或线性图标",
+        "compose": "BrandIcon platform=\"github\"（或 rss、mail、link）"
+      },
+      {
+        "need": "带边框容器的图标",
+        "compose": "用 IconTile 包裹任意图标，通过 tone 控制配色"
+      }
+    ],
+    "invariants": ["未设置标签的平台图标对辅助技术隐藏；设置标签后赋予 role=img"],
+    "doNot": ["为单个字形创建独立组件或文档页", "直接内联平台标志的 SVG 路径"]
+  },
+  "brand-art": {
+    "title": "品牌图形",
+    "visual": "以主色绘制的同心圆环或圆弧，支持 hero、角落或条带布局，按站点种子生成，可选动效",
+    "sections": {
+      "rings": {
+        "title": "Rings",
+        "text": "以主色绘制的同心圆环或圆弧，支持 hero、角落或条带布局，按站点种子生成，可选动效"
+      },
+      "horizon-rings": {
+        "title": "HorizonRings",
+        "text": "宽幅 SVG，表现从地平线升起的圆环，搭配径向辉光与涟漪"
+      },
+      "line-art": {
+        "title": "LineArt",
+        "text": "以 currentColor 描边的选定样式线稿，填满所在容器"
+      },
+      "marker": {
+        "title": "Marker",
+        "text": "小号空心或实心圆环，用作列表项符号或状态指示器"
+      },
+      "ring-presets": {
+        "title": "RingPresets",
+        "text": "基于同一种子并排展示各圆环动效预设，每项附带一句说明运动方式"
+      }
+    }
+  },
+  "backdrop": {
+    "title": "背景层",
+    "visual": "经线性或框形遮罩渐隐的对角斜线纹理",
+    "sections": {
+      "diagonal-hatch": {
+        "title": "DiagonalHatch",
+        "text": "经线性或框形遮罩渐隐的对角斜线纹理"
+      },
+      "ring-field": {
+        "title": "RingField",
+        "text": "会随指针响应的漂移小圆环场"
+      },
+      "scene-stage": {
+        "title": "SceneStage",
+        "text": "从末端侧渐入的 3D 晶格场景"
+      },
+      "dot-field": {
+        "title": "DotField",
+        "text": "在指针周围隆起变形的画布点阵"
+      },
+      "heat-field": {
+        "title": "HeatField",
+        "text": "以品牌色跟随指针移动的画布热力辉光"
+      },
+      "wash-glow": {
+        "title": "WashGlow",
+        "text": "缓慢漂移的模糊着色器晕染辉光"
+      }
+    }
+  },
+  "button": {
+    "title": "按钮",
+    "visual": "提供 default、outline、ghost、secondary、destructive 和 link 样式及多种尺寸的按钮",
+    "sections": {
+      "button": {
+        "title": "Button",
+        "text": "提供 default、outline、ghost、secondary、destructive 和 link 样式及多种尺寸的按钮"
+      },
+      "icon-button": {
+        "title": "IconButton",
+        "text": "仅容纳一个图标的方形按钮，必须提供可访问标签"
+      },
+      "button-group": {
+        "title": "ButtonGroup",
+        "text": "并排拼接成一行的按钮组，共享边框与圆角"
+      }
+    }
+  },
+  "input": {
+    "title": "输入框",
+    "visual": "带边框的单行文本输入框",
+    "sections": {
+      "input": {
+        "title": "Input",
+        "text": "带边框的单行文本输入框"
+      },
+      "textarea": {
+        "title": "Textarea",
+        "text": "随内容自动增高的多行文本框"
+      },
+      "input-group": {
+        "title": "InputGroup",
+        "text": "边框内部可嵌入图标、文本或按钮的文本输入框"
+      },
+      "password-input": {
+        "title": "PasswordInput",
+        "text": "末端带幽灵样式眼睛按钮的密码输入框，用于显示或隐藏文本"
+      },
+      "input-otp": {
+        "title": "InputOtp",
+        "text": "用于输入验证码的一行单字符方框"
+      }
+    }
+  },
+  "field": {
+    "title": "表单字段",
+    "visual": "标准字段部件，纵向堆叠图例、标签、控件、说明文字和错误提示",
+    "sections": {
+      "field": {
+        "title": "Field",
+        "text": "标准字段部件，纵向堆叠图例、标签、控件、说明文字和错误提示"
+      },
+      "label": {
+        "title": "Label",
+        "text": "绑定到控件的文本标签"
+      },
+      "field-row": {
+        "title": "FieldRow",
+        "text": "包含标签、可选侧边内容、说明文字、控件和错误提示的字段行，通过 id 关联"
+      },
+      "setting-row": {
+        "title": "SettingRow",
+        "text": "左侧为标签与说明、右侧为控件的设置行，带逐行保存状态"
+      },
+      "form": {
+        "title": "Form",
+        "text": "展示带标签的用户名字段、提交失败后显示的错误消息以及保存按钮。"
+      }
+    }
+  },
+  "choice": {
+    "title": "选择控件",
+    "visual": "带勾选标记的方形复选框",
+    "sections": {
+      "checkbox": {
+        "title": "Checkbox",
+        "text": "带勾选标记的方形复选框"
+      },
+      "switch": {
+        "title": "Switch",
+        "text": "滑动式开关"
+      },
+      "toggle": {
+        "title": "Toggle",
+        "text": "保持按下或弹起状态的切换按钮，开启时带着色背景"
+      },
+      "radio-group": {
+        "title": "RadioGroup",
+        "text": "全部可见的圆形单选按钮组"
+      },
+      "toggle-group": {
+        "title": "ToggleGroup",
+        "text": "拼接成一行的切换按钮组，支持单选或多选"
+      }
+    }
+  },
+  "select": {
+    "title": "下拉选择",
+    "visual": "点击后打开选项列表以选取单个值的按钮",
+    "sections": {
+      "select": {
+        "title": "Select",
+        "text": "点击后打开选项列表以选取单个值的按钮"
+      },
+      "combobox": {
+        "title": "Combobox",
+        "text": "可过滤下拉列表并选取单个值的文本输入框"
+      }
+    }
+  },
+  "date-picker": {
+    "title": "日期选择",
+    "visual": "带翻页箭头的月历网格，用于选择日期",
+    "sections": {
+      "calendar": {
+        "title": "Calendar",
+        "text": "带翻页箭头的月历网格，用于选择日期"
+      },
+      "date-picker": {
+        "title": "DatePicker",
+        "text": "显示日期标签的按钮，点击后打开日历弹出层"
+      }
+    }
+  },
+  "slider": {
+    "title": "滑块",
+    "visual": "带可拖动滑块的轨道，用于选取数值或范围",
+    "sections": {
+      "slider": {
+        "title": "Slider",
+        "text": "带可拖动滑块的轨道，用于选取数值或范围"
+      }
+    }
+  }
+}

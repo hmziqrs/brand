@@ -18,7 +18,7 @@ const localizedPathSet: ReadonlySet<string> = new Set(LOCALIZED_SITE_PATHS);
 
 export function hasLocalizedSitePath(path: string): boolean {
   const normalized = path.endsWith("/") ? path : `${path}/`;
-  return localizedPathSet.has(normalized);
+  return localizedPathSet.has(normalized) || normalized === "/docs/" || normalized.startsWith("/docs/");
 }
 
 export function localeStaticPaths(): { params: { locale: string } }[] {

@@ -3,70 +3,91 @@ import Bullets from "#brand/blocks/site/bullets.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CopyRow from "#brand/components/copy-row.astro";
-import DocsLayout from "#src/components/docs/docs-layout.astro";
 import { docsPage } from "@hmziqrs/brand-roster/docs";
+import { getLocale } from "$paraglide/runtime.js";
+import DocsLayout from "#src/components/docs/docs-layout.astro";
+import { docsGuidePack } from "#src/lib/docs-i18n.ts";
 
 const page = docsPage("upgrade");
 if (!page) throw new Error("The upgrade guide is missing from DOCS_GROUPS.");
 
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const pack = docsGuidePack(locale)?.upgrade;
+
 const sections = [
-  { id: "moving-to-a-new-version", label: "Moving to a new version" },
-  { id: "adopting-in-an-existing-app", label: "Adopting in an existing app" },
-  { id: "shader-textures", label: "Shader textures" },
-  { id: "direct-imports", label: "Direct imports" },
+  { id: "moving-to-a-new-version", label: pack?.sections["moving-to-a-new-version"] ?? "Moving to a new version" },
+  { id: "adopting-in-an-existing-app", label: pack?.sections["adopting-in-an-existing-app"] ?? "Adopting in an existing app" },
+  { id: "shader-textures", label: pack?.sections["shader-textures"] ?? "Shader textures" },
+  { id: "direct-imports", label: pack?.sections["direct-imports"] ?? "Direct imports" },
+];
+const movingBullets = pack?.movingBullets ?? [
+  "Run it from the site's folder on a clean git tree. It uses Bun, and never commits or pushes.",
+  "It moves every @hmziqrs/brand-* package to the latest version, clears the build caches and refreshes the copied brand skills.",
+  "It runs the type check, build, check and doctor, then lists what the new version rejects and the old one did not.",
+  "Add --dry-run to print the steps and change nothing. It also works on a tree with changes.",
+];
+const adoptingBullets = pack?.adoptingBullets ?? [
+  "Install the kit package for your framework alongside @hmziqrs/brand-core and @hmziqrs/brand-check.",
+  "Run bunx hmziq-brand init to scaffold brand.config.ts, oxlint.config.ts, .oxfmtrc.json and AGENTS.md rules without overwriting an existing tsconfig.json.",
+  "Add since in brand.config.ts or pass --since HEAD to hmziq-brand check so comments and suppressions report only new lines while existing files migrate incrementally.",
+  "Run bunx hmziq-brand doctor to verify config, package versions, stylesheet, icons, sitemap, dark card color, tools and runtime.",
 ];
 ---
 
 <DocsLayout page={page} sections={sections}>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="moving-to-a-new-version" title="Moving to a new version" size="md" />
+    <SectionHead as="h2" id="moving-to-a-new-version" title={sections[0].label} size="md" />
     <CopyRow value="bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade" kind="command" size="card" copy="label" class="w-full" />
-    <Bullets
-      items={[
-        "Run it from the site's folder on a clean git tree. It uses Bun, and never commits or pushes.",
-        "It moves every @hmziqrs/brand-* package to the latest version, clears the build caches and refreshes the copied brand skills.",
-        "It runs the type check, build, check and doctor, then lists what the new version rejects and the old one did not.",
-        "Add --dry-run to print the steps and change nothing. It also works on a tree with changes.",
-      ]}
-    />
+    <Bullets items={movingBullets} />
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="adopting-in-an-existing-app" title="Adopting in an existing app" size="md" />
-    <Bullets
-      items={[
-        "Install the kit package for your framework alongside @hmziqrs/brand-core and @hmziqrs/brand-check.",
-        "Run bunx hmziq-brand init to scaffold brand.config.ts, oxlint.config.ts, .oxfmtrc.json and AGENTS.md rules without overwriting an existing tsconfig.json.",
-        "Add since in brand.config.ts or pass --since HEAD to hmziq-brand check so comments and suppressions report only new lines while existing files migrate incrementally.",
-        "Run bunx hmziq-brand doctor to verify config, package versions, stylesheet, icons, sitemap, dark card color, tools and runtime.",
-      ]}
-    />
+    <SectionHead as="h2" id="adopting-in-an-existing-app" title={sections[1].label} size="md" />
+    <Bullets items={adoptingBullets} />
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="shader-textures" title="Shader textures" size="md" />
+    <SectionHead as="h2" id="shader-textures" title={sections[2].label} size="md" />
     <Prose>
-      <p>
-        Pre-rendered WebP shader poster textures live in the optional <code>@hmziqrs/brand-textures</code> package
-        instead of inside <code>@hmziqrs/brand-core</code>. Install it when serving static shader posters or using{" "}
-        <code>brandTextures()</code> from <code>@hmziqrs/brand-core/vite</code>.
-      </p>
+      {
+        pack ? (
+          <p>{pack.shaderIntro}</p>
+        ) : (
+          <p>
+            Pre-rendered WebP shader poster textures live in the optional <code>@hmziqrs/brand-textures</code> package
+            instead of inside <code>@hmziqrs/brand-core</code>. Install it when serving static shader posters or using{" "}
+            <code>brandTextures()</code> from <code>@hmziqrs/brand-core/vite</code>.
+          </p>
+        )
+      }
     </Prose>
     <CopyRow value="bun add @hmziqrs/brand-textures" kind="command" size="card" copy="label" class="w-full" />
     <Prose>
-      <p>
-        The <code>brandTextures()</code> Vite plugin serves <code>_brand/textures/</code> during dev, aliases{" "}
-        <code>@hmziqrs/brand-core/shaders/posters</code> to the lazy URL map, and emits the selected textures into the
-        client bundle.
-      </p>
+      {
+        pack ? (
+          <p>{pack.shaderPlugin}</p>
+        ) : (
+          <p>
+            The <code>brandTextures()</code> Vite plugin serves <code>_brand/textures/</code> during dev, aliases{" "}
+            <code>@hmziqrs/brand-core/shaders/posters</code> to the lazy URL map, and emits the selected textures into the
+            client bundle.
+          </p>
+        )
+      }
     </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="direct-imports" title="Direct imports" size="md" />
+    <SectionHead as="h2" id="direct-imports" title={sections[3].label} size="md" />
     <Prose>
-      <p>
-        Import <code>@hmziqrs/brand-textures/posters</code> for Vite <code>?url</code> imports or{" "}
-        <code>@hmziqrs/brand-textures/manifest</code> for preset IDs and SHA-256 hashes. Keep all{" "}
-        <code>@hmziqrs/brand-*</code> packages on the same version.
-      </p>
+      {
+        pack ? (
+          <p>{pack.directImports}</p>
+        ) : (
+          <p>
+            Import <code>@hmziqrs/brand-textures/posters</code> for Vite <code>?url</code> imports or{" "}
+            <code>@hmziqrs/brand-textures/manifest</code> for preset IDs and SHA-256 hashes. Keep all{" "}
+            <code>@hmziqrs/brand-*</code> packages on the same version.
+          </p>
+        )
+      }
     </Prose>
   </section>
 </DocsLayout>

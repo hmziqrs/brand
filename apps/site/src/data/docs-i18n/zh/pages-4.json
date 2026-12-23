@@ -1,0 +1,349 @@
+{
+  "progress": {
+    "title": "进度",
+    "visual": "按单一百分比填充的细圆角轨道",
+    "sections": {
+      "progress": {
+        "title": "Progress",
+        "text": "按单一百分比填充的细圆角轨道"
+      },
+      "ring-gauge": {
+        "title": "RingGauge",
+        "text": "圆形仪表盘，用圆弧表示占比，或用虚线分段表示计数"
+      },
+      "segmented-meter": {
+        "title": "SegmentedMeter",
+        "text": "带标签和数值文本的横向进度条，分为多个彩色分段"
+      },
+      "status-ring": {
+        "title": "StatusRing",
+        "text": "小型状态环：开启时为带圆点的旋转圆弧，关闭时为浅色纯环，过期时为柔和的虚线环。"
+      },
+      "spinner": {
+        "title": "Spinner",
+        "text": "旋转加载图标，也可在按钮内显示"
+      }
+    }
+  },
+  "skeleton": {
+    "title": "骨架屏",
+    "visual": "带脉冲动画的灰色圆角块，或预设 shape：text、table、stats、details 或 table-rows",
+    "sections": {
+      "skeleton-settings": {
+        "title": "SkeletonSettings",
+        "text": "双栏设置布局，一侧为标题占位条，另一侧为行占位条卡片"
+      }
+    },
+    "recipes": [
+      {
+        "need": "加载中的文本行",
+        "compose": "Skeleton shape=text"
+      },
+      {
+        "need": "带外框的加载中表格",
+        "compose": "Skeleton shape=table"
+      },
+      {
+        "need": "真实表格内的加载中行",
+        "compose": "Skeleton shape=table-rows"
+      },
+      {
+        "need": "加载中的统计卡片",
+        "compose": "Skeleton shape=stats"
+      },
+      {
+        "need": "加载中的详情面板",
+        "compose": "Skeleton shape=details"
+      },
+      {
+        "need": "加载中的设置表单",
+        "compose": "SkeletonSettings"
+      }
+    ],
+    "invariants": ["所有 shape 都基于 Skeleton 构建，因此脉冲动画保持一致"],
+    "doNot": ["手动绘制带脉冲动画的灰色块", "新增仅改变 Skeleton 尺寸的 shape"]
+  },
+  "empty-state": {
+    "title": "空状态",
+    "visual": "带图标块或圆环图案、标题、描述与操作的空状态块；size 为 inline 时呈单行提示",
+    "sections": {
+      "no-results": {
+        "title": "NoResults",
+        "text": "带搜索图标、无结果文案和清除筛选按钮的 EmptyState"
+      },
+      "empty": {
+        "title": "Empty",
+        "text": "居中排布的基础空状态布局，提供媒体、标题、描述和内容插槽"
+      },
+      "error-state": {
+        "title": "ErrorState",
+        "text": "带标题、描述和重试按钮的错误块，网络恢复时也会自动重试"
+      },
+      "data-state": {
+        "title": "DataState",
+        "text": "在加载、错误、空和已加载内容之间切换，并为骨架屏添加延迟显示"
+      },
+      "status-panel": {
+        "title": "StatusPanel",
+        "text": "居中排布的图标块、主标题、正文与操作，用于退订等已完成流程"
+      }
+    },
+    "recipes": [
+      {
+        "need": "首次使用且带操作的空列表",
+        "compose": "EmptyState（图标块或圆环图案、标题、描述、操作）"
+      },
+      {
+        "need": "无匹配项的搜索或筛选",
+        "compose": "NoResults（带提示文案的 EmptyState）"
+      },
+      {
+        "need": "空列表处的单行提示",
+        "compose": "EmptyState size=inline"
+      }
+    ],
+    "invariants": ["size=inline 为单行；size=block 包含标题、描述和操作"],
+    "doNot": ["用灰色块和段落拼凑空状态面板", "封装 EmptyState 仅用于预设其图案"]
+  },
+  "confirm": {
+    "title": "确认",
+    "visual": "原地切换为确认和取消按钮的按钮，按 Escape 可取消",
+    "sections": {
+      "inline-confirm": {
+        "title": "InlineConfirm",
+        "text": "原地切换为确认和取消按钮的按钮，按 Escape 可取消"
+      },
+      "confirm-action": {
+        "title": "ConfirmAction",
+        "text": "带标题、描述和危险操作确认按钮的模态警示对话框，支持 pending 状态"
+      }
+    }
+  },
+  "stat": {
+    "title": "统计",
+    "visual": "带大号数字、标签和圆点装饰的磁贴，提供 oxide 或 outline 样式",
+    "sections": {
+      "stat-tile": {
+        "title": "StatTile",
+        "text": "带大号数字、标签和圆点装饰的磁贴，提供 oxide 或 outline 样式"
+      },
+      "stat-card": {
+        "title": "StatCard",
+        "text": "带边框的卡片，展示标签、大号数值和趋势，pending 期间显示骨架屏"
+      },
+      "big-numbers": {
+        "title": "BigNumbers",
+        "text": "带说明文字的大号数字网格，每项上方有一条前景色顶线"
+      },
+      "metric-trend": {
+        "title": "MetricTrend",
+        "text": "带涨跌文本和柔和对比标签的彩色上下箭头"
+      },
+      "rolling-number": {
+        "title": "RollingNumber",
+        "text": "数字如里程表般滚动至新值的数值显示组件"
+      }
+    }
+  },
+  "heading": {
+    "title": "标题",
+    "visual": "带强调词、导语和侧边内容的章节标题，支持堆叠或居中布局",
+    "sections": {
+      "section-head": {
+        "title": "SectionHead",
+        "text": "带强调词、导语和侧边内容的章节标题，支持堆叠或居中布局"
+      },
+      "page-intro": {
+        "title": "PageIntro",
+        "text": "46rem 栏宽内的页面 h1，包含强调词、导语、简短备注和操作按钮"
+      },
+      "app-page-header": {
+        "title": "AppPageHeader",
+        "text": "应用界面页头，包含返回链接、面包屑、标题、描述和操作"
+      },
+      "post-header": {
+        "title": "PostHeader",
+        "text": "文章页头，包含返回链接、标题、导语、日期和元信息，可选带边框或全宽封面图"
+      },
+      "docs-title": {
+        "title": "DocsTitle",
+        "text": "文档页标题，带导语，顶部末尾配有随机种子的圆环装饰"
+      },
+      "accent-title": {
+        "title": "AccentTitle",
+        "text": "任意级别的标题，可将其中一个强调词着为品牌色"
+      },
+      "resolve-title": {
+        "title": "ResolveTitle",
+        "text": "进入视口时字母从噪点逐渐归位成型的标题"
+      },
+      "numbered-heading": {
+        "title": "NumberedHeading",
+        "text": "置于标题前的两位等宽数字标签（01、02）"
+      }
+    }
+  },
+  "prose": {
+    "title": "正文",
+    "visual": "使用组件库正文字阶为原始文章 HTML 设置样式的包装器，可选为代码块添加复制按钮",
+    "sections": {
+      "prose": {
+        "title": "Prose",
+        "text": "使用组件库正文字阶为原始文章 HTML 设置样式的包装器，可选为代码块添加复制按钮"
+      },
+      "rich-blocks": {
+        "title": "RichBlocks",
+        "text": "由简单元组块渲染的标题、段落和项目符号列表"
+      },
+      "docs-blocks": {
+        "title": "DocsBlocks",
+        "text": "根据块数据渲染的文档正文，支持标题、列表、代码、提示框、表格和步骤"
+      },
+      "pull-quote": {
+        "title": "PullQuote",
+        "text": "置于页边或行内的引文，前置圆环标记"
+      },
+      "bullets": {
+        "title": "Bullets",
+        "text": "每项前带品牌色圆环或实心标记的垂直列表"
+      },
+      "checks": {
+        "title": "Checks",
+        "text": "可换行的简短条目行，每项带一个实心成功标记"
+      }
+    }
+  },
+  "timeline": {
+    "title": "时间轴",
+    "visual": "沿带线条和圆点的轨道排列的有序列表，圆点标记当前项，也可使用水平坐标轴",
+    "sections": {
+      "axis": {
+        "title": "Axis",
+        "text": "每项带一个刻度的水平轴线，适用于带日期的条目"
+      },
+      "release-timeline": {
+        "title": "ReleaseTimeline",
+        "text": "版本发布时间轴，标记最新版本，每项为一个发布条目"
+      }
+    },
+    "recipes": [
+      {
+        "need": "带日期的职业或经历时间轨道",
+        "compose": "Timeline variant=\"axis\""
+      },
+      {
+        "need": "版本发布历史",
+        "compose": "ReleaseTimeline"
+      }
+    ],
+    "doNot": ["在 Timeline 之外手动实现带线条和圆点的日期轨道"]
+  },
+  "post-meta": {
+    "title": "文章元信息",
+    "visual": "展示主题标签、日期、阅读时间和更新日期的小号信息行",
+    "sections": {
+      "post-meta": {
+        "title": "PostMeta",
+        "text": "展示主题标签、日期、阅读时间和更新日期的小号信息行"
+      },
+      "byline": {
+        "title": "Byline",
+        "text": "包含作者头像、姓名、署名标签和社交链接的作者信息"
+      },
+      "share-bar": {
+        "title": "ShareBar",
+        "text": "带顶线的分享块，包含可复制链接栏和分享按钮，也可呈紧凑单行"
+      }
+    }
+  },
+  "comments": {
+    "title": "评论",
+    "visual": "嵌套评论列表，包含头像、姓名、时间、正文和回复",
+    "sections": {
+      "comment-list": {
+        "title": "CommentList",
+        "text": "嵌套评论列表，包含头像、姓名、时间、正文和回复"
+      },
+      "comment-composer": {
+        "title": "CommentComposer",
+        "text": "带边框的表单，包含标签、文本域、发布按钮和回复对象提示"
+      },
+      "comment-thread": {
+        "title": "CommentThread",
+        "text": "包含标题、计数、评论列表和输入表单的评论区"
+      }
+    }
+  },
+  "notification-list": {
+    "title": "通知列表",
+    "visual": "带边框的卡片，包含标题、全部已读按钮和通知行",
+    "sections": {
+      "notification-list": {
+        "title": "NotificationList",
+        "text": "带边框的卡片，包含标题、全部已读按钮和通知行"
+      }
+    }
+  },
+  "chat": {
+    "title": "聊天",
+    "visual": "主色或柔和色填充的气泡，随所属消息行对齐",
+    "sections": {
+      "bubble": {
+        "title": "Bubble",
+        "text": "主色或柔和色填充的气泡，随所属消息行对齐"
+      },
+      "message": {
+        "title": "Message",
+        "text": "起始或末尾对齐的聊天行，包含头像和堆叠气泡"
+      },
+      "attachment": {
+        "title": "Attachment",
+        "text": "带类型图标、文件名和大小的文件标签"
+      },
+      "ui-marker": {
+        "title": "UiMarker",
+        "text": "小号柔和聊天提示行，支持纯文本、下划线或分割线样式，可选图标"
+      },
+      "message-scroller": {
+        "title": "MessageScroller",
+        "text": "聊天消息滚动区域，自动保持停靠在最新消息"
+      },
+      "questionnaire": {
+        "title": "Questionnaire",
+        "text": "逐题引导填写的表单，带返回和下一步按钮"
+      }
+    }
+  },
+  "book": {
+    "title": "书籍",
+    "visual": "点击时可翻开的 3D 书封",
+    "sections": {
+      "book": {
+        "title": "Book",
+        "text": "点击时可翻开的 3D 书封"
+      }
+    }
+  },
+  "forms": {
+    "title": "表单",
+    "visual": "带输入和留言字段、Turnstile 验证、提交按钮及状态提示的联系表单",
+    "sections": {
+      "contact-form": {
+        "title": "ContactForm",
+        "text": "带输入和留言字段、Turnstile 验证、提交按钮及状态提示的联系表单"
+      },
+      "newsletter-form": {
+        "title": "NewsletterForm",
+        "text": "带订阅按钮的邮箱输入框，支持行内或堆叠布局及状态提示"
+      },
+      "turnstile": {
+        "title": "Turnstile",
+        "text": "Cloudflare Turnstile 人机验证组件框"
+      },
+      "feedback-widget": {
+        "title": "FeedbackWidget",
+        "text": "带一行回答按钮（radio group）的问题块，投票后显示致谢文案"
+      }
+    }
+  }
+}

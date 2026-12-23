@@ -1,0 +1,420 @@
+{
+  "card": {
+    "title": "卡片",
+    "visual": "带边框的卡片，包含 header、title、description、content 和 footer 插槽",
+    "sections": {
+      "outline-card": {
+        "title": "OutlineCard",
+        "text": "圆角描边容器，可作为链接或 div，悬停时边框环浮起"
+      },
+      "surface-tile": {
+        "title": "SurfaceTile",
+        "text": "带材质背景、插图、标题、正文和标签的链接磁贴"
+      },
+      "project-card": {
+        "title": "ProjectCard",
+        "text": "在描边环框内展示项目标识、名称、标签和链接的卡片"
+      },
+      "provider-card": {
+        "title": "ProviderCard",
+        "text": "包含服务商图标、名称、详情和链接的卡片"
+      },
+      "person-card": {
+        "title": "PersonCard",
+        "text": "包含头像、姓名和角色的卡片，提供紧凑和大号两种尺寸"
+      },
+      "catalog-card": {
+        "title": "CatalogCard",
+        "text": "可选中的卡片，包含图标、标签和描述，选中时显示强调色边框环"
+      },
+      "picture-card": {
+        "title": "PictureCard",
+        "text": "包含图片或线条插图、元信息、标题和导语的链接卡片"
+      },
+      "channel-card": {
+        "title": "ChannelCard",
+        "text": "包含图标、标签、账号名、摘要和可选复制功能的联系卡片或列表行"
+      }
+    },
+    "recipes": [
+      {
+        "need": "带 header、content 和 footer 的边框面板",
+        "compose": "Card（使用其 header、content 和 footer 插槽）"
+      },
+      {
+        "need": "整张卡片作为一个链接",
+        "compose": "OutlineCard"
+      },
+      {
+        "need": "项目、服务商或人员条目",
+        "compose": "ProjectCard、ProviderCard 或 PersonCard"
+      },
+      {
+        "need": "图片或渠道磁贴",
+        "compose": "PictureCard 或 ChannelCard"
+      },
+      {
+        "need": "可选中的目录项",
+        "compose": "CatalogCard（选中状态）"
+      }
+    ],
+    "invariants": ["OutlineCard 是纯链接容器；Card 才提供 header、content 和 footer 插槽"],
+    "doNot": ["用带边框的圆角 div 自己画卡片", "为了预设插槽而再包裹一层 Card"]
+  },
+  "window": {
+    "title": "窗口",
+    "visual": "44px 标题栏，包含红/黄/绿圆点、可选图标、标题文本以及末尾的 actions 插槽",
+    "sections": {
+      "window-chrome": {
+        "title": "WindowChrome",
+        "text": "44px 标题栏，包含红/黄/绿圆点、可选图标、标题文本以及末尾的 actions 插槽"
+      },
+      "product-window": {
+        "title": "ProductWindow",
+        "text": "带窗口控制圆点、标题、实时脉冲标签和产品内容面板的窗口"
+      },
+      "drag-window": {
+        "title": "DragWindow",
+        "text": "带窗口栏且附带移动提示，可在背景区域内拖动的窗口"
+      },
+      "app-mock": {
+        "title": "AppMock",
+        "text": "带有占位界面线条的手机、桌面或网页窗口轮廓"
+      }
+    }
+  },
+  "tag": {
+    "title": "标签",
+    "visual": "带色调的圆角胶囊，可选环形标记点，传入 href 时渲染为链接",
+    "sections": {
+      "soft": {
+        "title": "柔和",
+        "text": "浅色底胶囊，为默认样式（使用 softTone；无色调时使用 secondary）"
+      },
+      "solid": {
+        "title": "实心",
+        "text": "按色调填充的胶囊，无色调时使用 primary；这是原版 Badge 的默认样式"
+      },
+      "outline": {
+        "title": "描边",
+        "text": "使用色调文字颜色描边的胶囊；无色调时使用 border 和 foreground"
+      },
+      "badge": {
+        "title": "Badge",
+        "text": "小型圆角徽标，支持 default、secondary、outline 和 destructive 配色"
+      }
+    },
+    "recipes": [
+      {
+        "need": "更新日志类型",
+        "compose": "Tag tone=KIND_TONE[kind] data-kind=kind"
+      },
+      {
+        "need": "状态",
+        "compose": "Tag tone=statusTone(status)"
+      }
+    ],
+    "invariants": ["色调映射统一放在 brand-core 中：KIND_TONE、statusTone"],
+    "doNot": ["手写新的胶囊 span", "在 ui/ 之外直接使用 Badge", "为了预设色调而再包裹一层 Tag"]
+  },
+  "avatar": {
+    "title": "头像",
+    "visual": "圆形图片，无图时回退为首字母",
+    "sections": {
+      "avatar": {
+        "title": "Avatar",
+        "text": "圆形图片，无图时回退为首字母"
+      }
+    }
+  },
+  "separator": {
+    "title": "分隔线",
+    "visual": "细线，支持水平或垂直方向",
+    "sections": {
+      "separator": {
+        "title": "Separator",
+        "text": "细线，支持水平或垂直方向"
+      },
+      "auth-divider": {
+        "title": "AuthDivider",
+        "text": "中间带简短居中标签（例如 \"or\"）的水平分隔线。"
+      }
+    }
+  },
+  "dialog": {
+    "title": "对话框",
+    "visual": "在暗化页面上居中显示的对话框，带标题和关闭按钮",
+    "sections": {
+      "dialog": {
+        "title": "Dialog",
+        "text": "在暗化页面上居中显示的对话框，带标题和关闭按钮"
+      },
+      "alert-dialog": {
+        "title": "AlertDialog",
+        "text": "带标题、描述、取消和操作按钮的模态警告框"
+      },
+      "sheet": {
+        "title": "Sheet",
+        "text": "从侧边滑入的面板，带头部和关闭按钮"
+      },
+      "drawer": {
+        "title": "Drawer",
+        "text": "从底部滑出的面板，带拖拽手柄"
+      },
+      "record-sheet": {
+        "title": "RecordSheet",
+        "text": "从侧边或底部滑出的记录面板，包含标题、正文和底部操作按钮"
+      }
+    }
+  },
+  "popover": {
+    "title": "弹出层",
+    "visual": "点击触发元素后在其旁打开的面板",
+    "sections": {
+      "popover": {
+        "title": "Popover",
+        "text": "点击触发元素后在其旁打开的面板"
+      },
+      "hover-card": {
+        "title": "HoverCard",
+        "text": "悬停在链接上并延迟后打开的卡片"
+      },
+      "tooltip": {
+        "title": "Tooltip",
+        "text": "悬停或聚焦时显示的小号深色文字提示"
+      }
+    }
+  },
+  "disclosure": {
+    "title": "折叠展开",
+    "visual": "可展开的问答项，包含标记或编号、可选主题标签、箭头图标以及下方展开的答案",
+    "sections": {
+      "question": {
+        "title": "Question",
+        "text": "可展开的问答项，包含标记或编号、可选主题标签、箭头图标以及下方展开的答案"
+      },
+      "questions": {
+        "title": "Questions",
+        "text": "顶部带边框、最大宽度 52rem 的列，用于堆叠 Question 行"
+      },
+      "collapsible": {
+        "title": "Collapsible",
+        "text": "带动画切换单个内容区域显示或隐藏的触发器"
+      },
+      "accordion": {
+        "title": "Accordion",
+        "text": "堆叠的带边框行，每行带箭头图标并可展开各自面板"
+      }
+    }
+  },
+  "carousel": {
+    "title": "轮播",
+    "visual": "带上一项和下一项箭头按钮的幻灯片行",
+    "sections": {
+      "carousel": {
+        "title": "Carousel",
+        "text": "带上一项和下一项箭头按钮的幻灯片行"
+      },
+      "marquee": {
+        "title": "Marquee",
+        "text": "带品牌图标或字母的胶囊标签无限滚动行"
+      }
+    }
+  },
+  "list-row": {
+    "title": "列表行",
+    "visual": "包含前导插槽、标题、元信息和尾部插槽的行，可选作为链接",
+    "sections": {
+      "list-row": {
+        "title": "ListRow",
+        "text": "包含前导插槽、标题、元信息和尾部插槽的行，可选作为链接"
+      },
+      "item": {
+        "title": "Item",
+        "text": "包含媒体、标题、描述和操作项的行，支持描边或弱化样式"
+      }
+    }
+  },
+  "table": {
+    "title": "表格",
+    "visual": "包含表头、表体、表尾和标题部分的表格",
+    "sections": {
+      "table": {
+        "title": "Table",
+        "text": "包含表头、表体、表尾和标题部分的表格"
+      },
+      "data-table": {
+        "title": "DataTable",
+        "text": "表头下方为文本单元格的表格，可选边框和浅底色高亮列"
+      },
+      "app-table-frame": {
+        "title": "AppTableFrame",
+        "text": "包裹表格的圆角边框容器，可选固定首列和横向滚动"
+      },
+      "table-recipe": {
+        "title": "TableRecipe",
+        "text": "完整的应用表格，包含工具栏、行选择、排序、分页以及空、错误和加载状态"
+      },
+      "sortable-head": {
+        "title": "SortableHead",
+        "text": "带排序按钮和方向图标的表头单元格，自动设置 aria-sort"
+      },
+      "row-checkbox": {
+        "title": "RowCheckbox",
+        "text": "表格行内的复选框，带有无障碍行标签"
+      },
+      "select-all-checkbox": {
+        "title": "SelectAllCheckbox",
+        "text": "用于全选的表头复选框，支持半选（indeterminate）状态"
+      },
+      "table-state-row": {
+        "title": "TableStateRow",
+        "text": "横跨所有列、用于展示空状态、错误或加载提示的表格行"
+      },
+      "bulk-action-bar": {
+        "title": "BulkActionBar",
+        "text": "弱化背景的工具栏，显示已选数量、批量操作按钮和清除按钮"
+      }
+    }
+  },
+  "chart": {
+    "title": "图表",
+    "visual": "展示月度桌面端与移动端访客数的堆叠面积图、柱状图和折线图，带悬停提示框",
+    "sections": {
+      "chart": {
+        "title": "Chart",
+        "text": "展示月度桌面端与移动端访客数的堆叠面积图、柱状图和折线图，带悬停提示框"
+      },
+      "product-visuals": {
+        "title": "ProductVisuals",
+        "text": "趋势折线图：实线表示本期，虚线表示上期，并带有悬停提示框"
+      }
+    }
+  },
+  "layout": {
+    "title": "布局",
+    "visual": "三栏阅读布局：可选路由侧栏、文章主体和页内目录侧栏，附带移动端菜单按钮",
+    "sections": {
+      "start": {
+        "title": "起始栏",
+        "text": "添加起始栏：带移动端菜单按钮的路由侧栏"
+      },
+      "end": {
+        "title": "末尾栏",
+        "text": "添加末尾栏：从 lg 断点开始显示的目录侧栏"
+      },
+      "container": {
+        "title": "Container",
+        "text": "居中全宽块级容器，带水平内边距并按尺寸预设限制最大宽度"
+      },
+      "app-page": {
+        "title": "AppPage",
+        "text": "带内边距的应用内容区域，内部主体居中并按宽度预设约束"
+      },
+      "section": {
+        "title": "Section",
+        "text": "包裹容器的普通、品牌色或橙色区块，提供内边距预设、可选标题或自定义头部插槽以及侧边内容"
+      },
+      "bento": {
+        "title": "Bento",
+        "text": "紧凑的六列磁贴网格，支持跨行和跨列"
+      },
+      "stat-grid": {
+        "title": "StatGrid",
+        "text": "两到四列网格，用于放置 StatCard"
+      },
+      "scroll-area": {
+        "title": "ScrollArea",
+        "text": "内容溢出时显示细悬浮滚动条的容器"
+      },
+      "resizable-panel-group": {
+        "title": "ResizablePanelGroup",
+        "text": "由可拖动分隔手柄隔开并可调整大小的面板组"
+      },
+      "aspect-ratio": {
+        "title": "AspectRatio",
+        "text": "将子元素固定在指定宽高比的容器"
+      },
+      "themed-image": {
+        "title": "ThemedImage",
+        "text": "带 alt 文本和固定尺寸的图片，可为深色模式提供第二张图源，或在浅色模式下反转线条插图"
+      }
+    },
+    "recipes": [
+      {
+        "need": "带路由侧栏和页内目录侧栏的文档页",
+        "compose": "DocsLayout (start DocsSidebar, end PostContents variant=rail)"
+      },
+      {
+        "need": "带可筛选路由侧栏的文档参考页",
+        "compose": "DocsReference (start Rail driver=route, end Rail driver=scrollspy)"
+      },
+      {
+        "need": "任一侧可放置目录的博客文章",
+        "compose": "PostArticle (start PostContents left or none, end PostContents right)"
+      },
+      {
+        "need": "带目录侧栏的法务文档",
+        "compose": "LegalDocument (start PostContents)"
+      },
+      {
+        "need": "带主题侧栏的 FAQ 页面",
+        "compose": "FaqPage (start Rail driver=scrollspy data-slot=faq-topics)"
+      }
+    ],
+    "invariants": ["在侧栏上添加 data-pagefind-ignore", "打印样式表隐藏侧栏"],
+    "doNot": ["用 lg:grid-cols 手写文档网格布局"]
+  },
+  "notice": {
+    "title": "提示",
+    "visual": "透明背景的提示块，包含色调图标、标题字体标题、可选正文和操作行",
+    "sections": {
+      "alert": {
+        "title": "Alert",
+        "text": "原版带边框提示框，包含图标、标题和描述"
+      },
+      "banner": {
+        "title": "Banner",
+        "text": "横条、卡片或海报背景风格的公告条，可选关闭按钮和持久化键"
+      },
+      "consent-banner": {
+        "title": "ConsentBanner",
+        "text": "隐私同意卡片，包含说明文本、接受和拒绝按钮以及分类开关选项面板"
+      }
+    },
+    "recipes": [
+      {
+        "need": "表单或面板中的行内消息或摘要提示",
+        "compose": "Notice tone=info、success、warning 或 destructive"
+      },
+      {
+        "need": "持久化且可关闭的横条或卡片",
+        "compose": "Banner"
+      },
+      {
+        "need": "可关闭的顶部海报背景公告条",
+        "compose": "Banner announcement={{ text, href, preset, id }}"
+      },
+      {
+        "need": "不带品牌色调的原版提示框",
+        "compose": "Alert"
+      }
+    ],
+    "invariants": ["Notice 基于 Alert 构建；样式调整应改 Notice，不要改 Alert"],
+    "doNot": ["用带边框的 div 加图标自己搭提示块", "为了预设色调而再包裹一层 Notice"]
+  },
+  "toast": {
+    "title": "轻提示",
+    "visual": "Sonner 轻提示容器，为通知区域和关闭按钮提供本地化标签",
+    "sections": {
+      "toaster": {
+        "title": "Toaster",
+        "text": "Sonner 轻提示容器，为通知区域和关闭按钮提供本地化标签"
+      },
+      "sonner": {
+        "title": "Sonner",
+        "text": "堆叠在屏幕角落的轻提示消息"
+      }
+    }
+  }
+}

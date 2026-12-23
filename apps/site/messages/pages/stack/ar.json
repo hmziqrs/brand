@@ -1,19 +1,13 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "site_stack_title": "تقنياتي",
-  "site_stack_description": "اللغات والأُطر وأدوات الذكاء الاصطناعي والفحوصات التي أستخدمها الآن، وتلك التي توقفت عنها.",
+  "site_stack_description": "اللغات والأُطر وأدوات الذكاء الاصطناعي التي أستخدمها الآن.",
   "site_stack_hero_title": "ما أستخدمه الآن.",
   "site_stack_group_websites": "المواقع",
   "site_stack_group_apps": "التطبيقات",
   "site_stack_group_ai": "الذكاء الاصطناعي",
-  "site_stack_group_running_agents": "تشغيل الوكلاء",
   "site_stack_group_editors": "المحررات",
   "site_stack_group_tooling": "الأدوات",
-  "site_stack_group_checks": "الفحوصات",
   "site_stack_group_look": "المظهر",
-  "site_stack_group_shipping": "النشر",
-  "site_stack_past_title": "ما كنت أستخدمه.",
-  "site_stack_past_flutter": "لم أعد أستخدمه.",
-  "site_stack_past_react": "بدأ مختبر التصميم به. حلّ محله SvelteKit وAstro.",
-  "site_stack_past_pnpm": "بدأ هذا المستودع به. حلّ محله Bun."
+  "site_stack_group_shipping": "النشر"
 }

@@ -4,23 +4,31 @@ import CopyRow from "#brand/components/copy-row.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
+import { CHECK_COMMAND, docsPage, KIT_INSTALL } from "@hmziqrs/brand-roster/docs";
+import { getLocale } from "$paraglide/runtime.js";
 import DocsLayout from "#src/components/docs/docs-layout.astro";
 import { guideCopy } from "#src/components/docs/catalog.ts";
-import { CHECK_COMMAND, docsPage, KIT_INSTALL } from "@hmziqrs/brand-roster/docs";
+import { docsGuidePack } from "#src/lib/docs-i18n.ts";
 
 const page = docsPage("install");
 if (!page) throw new Error("The install guide is missing from DOCS_GROUPS.");
 
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const pack = docsGuidePack(locale)?.install;
+const afterTemplate = pack?.afterBuild ?? "After the first build, run {cmd} to run the brand rules on the source and on the built pages.";
+const [beforeCmd, afterCmd = ""] = afterTemplate.split("{cmd}");
+
 const astro = KIT_INSTALL.astro;
 const svelte = KIT_INSTALL.svelte;
 const sections = [...astro.files, ...svelte.files].map((file) => ({ id: file.path, label: file.path }));
+const copy = guideCopy();
 ---
 
 <DocsLayout page={page} sections={sections}>
   <TabStrip
     variant="line"
     driver="panel"
-    label={guideCopy.framework}
+    label={copy.framework}
     items={[
       { value: "astro", label: astro.label },
       { value: "svelte", label: svelte.label },
@@ -55,6 +63,6 @@ const sections = [...astro.files, ...svelte.files].map((file) => ({ id: file.pat
     </div>
   </TabStrip>
   <Prose>
-    <p>After the first build, run <code>{CHECK_COMMAND}</code> to run the brand rules on the source and on the built pages.</p>
+    <p>{beforeCmd}<code>{CHECK_COMMAND}</code>{afterCmd}</p>
   </Prose>
 </DocsLayout>

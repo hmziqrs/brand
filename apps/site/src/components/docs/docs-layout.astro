@@ -7,31 +7,42 @@ import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
 import DocsTitle from "#brand/blocks/content/docs-title.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
 import ReadingShell from "#brand/blocks/content/reading-shell.astro";
+import { getLocale } from "$paraglide/runtime.js";
 import Site from "#src/layouts/Site.astro";
+import { localizeDocsPage } from "#src/lib/docs-i18n.ts";
 import { docsNeighbors, docsSearchItems, hrefForSlug, shellCopy, sidebarMenu } from "./catalog.ts";
 
 interface Props {
   page: DocsPage;
   sections?: { id: string; label: string }[];
+  englishBody?: boolean;
 }
 
-const { page, sections } = Astro.props;
+const { page: rawPage, sections, englishBody = false } = Astro.props;
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const page = localizeDocsPage(rawPage, locale);
 const items = sections ?? page.sections.map((section) => ({ id: section.id, label: section.title }));
-const searchItems = docsSearchItems();
-const neighbors = docsNeighbors(page.slug);
+const searchItems = docsSearchItems(locale);
+const neighbors = docsNeighbors(page.slug, locale);
+const copy = shellCopy();
+const localizedHref = (slug: string) => hrefForSlug(slug, locale);
 ---
 
 <Site title={page.title} description={page.visual} closing={false}>
   <DocsSearch slot="nav-end" items={searchItems} slash={false} />
   <Container size="wide">
-    <ReadingShell labels={{ menu: shellCopy.menu, contents: shellCopy.contents }}>
+    <ReadingShell labels={{ menu: copy.menu, contents: copy.contents }}>
       <Fragment slot="start">
-        <DocsSidebar menu={sidebarMenu()} currentSlug={page.slug} hrefForSlug={hrefForSlug} />
+        <DocsSidebar menu={sidebarMenu(locale)} currentSlug={page.slug} hrefForSlug={localizedHref} />
       </Fragment>
       <Fragment slot="leading">
         <DocsTitle title={page.title} />
       </Fragment>
-      <div class="mt-8 flex min-w-0 flex-col gap-16">
+      <div
+        lang={englishBody ? "en" : undefined}
+        dir={englishBody ? "ltr" : undefined}
+        class="mt-8 flex min-w-0 flex-col gap-16"
+      >
         <slot />
       </div>
       <DocsPager prev={neighbors.prev} next={neighbors.next} class="mt-16" />

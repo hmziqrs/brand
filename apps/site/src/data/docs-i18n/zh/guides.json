@@ -1,0 +1,381 @@
+{
+  "groups": {
+    "Getting started": "快速开始",
+    "Foundations": "基础规范",
+    "Brand": "品牌",
+    "Actions & inputs": "操作与输入",
+    "Navigation": "导航",
+    "Code": "代码",
+    "Surfaces": "界面容器",
+    "Feedback": "反馈",
+    "Content": "内容"
+  },
+  "meta": {
+    "index": {
+      "title": "简介",
+      "visual": "品牌套件概览、品牌指南以及各页面的组织方式。"
+    },
+    "install": {
+      "title": "安装",
+      "visual": "套件包的安装命令与品牌检查 CLI 的配置。"
+    },
+    "setup": {
+      "title": "配置站点",
+      "visual": "包含 head 标签、跳转链接、导航栏、主体内容与页脚的站点布局。"
+    },
+    "config": {
+      "title": "配置文件",
+      "visual": "brand.config.ts 中作用域、规则、预设和豁免项的参考说明。"
+    },
+    "packages": {
+      "title": "包一览",
+      "visual": "五个已发布品牌包及其子路径导出的概览。"
+    },
+    "upgrade": {
+      "title": "升级",
+      "visual": "在现有应用中引入品牌套件，以及迁移独立着色器纹理。"
+    },
+    "agents": {
+      "title": "面向代理",
+      "visual": "编码代理如何查找、组合并检查品牌组件。"
+    }
+  },
+  "index": {
+    "sections": {
+      "primitive-driver-recipe-block": "基础组件、驱动、配方与区块",
+      "brand-guide": "品牌指南",
+      "install": "安装",
+      "for-agents": "面向代理"
+    },
+    "intro": "hmziq 品牌套件是一套面向 Svelte 和 Astro 的组件库。每个组件都有 Svelte 与 Astro 两个版本，渲染出相同的 HTML。",
+    "bullets": [
+      "基础组件是职责单一的组件。Rail 用于绘制垂直链接列表。",
+      "驱动决定当前高亮哪一项。Rail 提供用于页面树结构的 route 驱动、用于页内章节滚动的 scrollspy 驱动，以及由父级指定当前项的 static 驱动。",
+      "配方是基础组件的命名组合。文档侧边栏就是一个带分组并使用 route 驱动的 Rail。",
+      "区块是由基础组件搭建的较大区域或页面，例如页脚或文档布局。"
+    ],
+    "brandGuideTopics": [
+      {
+        "title": "图标",
+        "text": "图标集展示套件中的全部图标及其名称，方便查找并复制名称。",
+        "linkText": "打开图标集"
+      },
+      {
+        "title": "邮件签名",
+        "text": "签名示例展示了用于邮件落款的文字标与项目标志，可直接复制使用。",
+        "linkText": "查看标志与图标"
+      },
+      {
+        "title": "自定义组件",
+        "text": "自定义组件指不属于基础组件族的套件部件，每一项在各自页面都有实时示例。",
+        "linkText": null
+      }
+    ],
+    "agentBullets": [
+      "编写界面前，运行 bunx hmziq-brand find 加上需求词（如 bunx hmziq-brand find sidebar），即可获取对应的基础组件与驱动。",
+      "/llms.txt 列出每个组件族并链接到对应页面。/llms-full.txt 将所有文档页面合并为单个文件，完整代码片段链接到各自的 .md 页面。",
+      "/registry.json 包含组件族、部件、用途、反模式以及精简的页面元数据，不嵌入页面 Markdown。每个组件页面都可在其路径后加上 .md 以 Markdown 格式访问，例如 /docs/components/rail.md。"
+    ]
+  },
+  "install": {
+    "afterBuild": "首次构建完成后，运行 {cmd}，在源码与构建产物页面上执行品牌规则检查。"
+  },
+  "setup": {
+    "steps": {
+      "SiteLayout": {
+        "text": "页面外壳：包含页眉、主体和页脚。它会渲染 SiteHead、ThemeInit、FirebaseAnalytics，并在开发环境下渲染 BrandDevCheck。",
+        "where": "在站点的布局文件中，用它包裹每个页面。"
+      },
+      "SiteHead": {
+        "text": "页面的文档头部：标题、描述、规范链接和社交分享图。",
+        "where": "由 SiteLayout 渲染。仅在未使用 SiteLayout 的页面上单独引入。"
+      },
+      "LocalizedHead": {
+        "text": "为当前路径添加语言标识与备用语言链接。",
+        "where": "放在 head 内、SiteHead 旁边，传入该页面支持的语言列表。"
+      },
+      "ThemeInit": {
+        "text": "在首次绘制前应用已保存的浅色或深色主题，避免页面闪烁。除非将 head.theme 设为 false，否则 SiteLayout 会自动渲染它。",
+        "where": "放在 SvelteKit 应用的根布局中；Astro 页面由 SiteLayout 自动引入。"
+      },
+      "TweaksInit": {
+        "text": "恢复已保存的调试控件取值，并以 site.ts 中的 tweaks 字段作为默认值。",
+        "where": "放在包含调试控件的页面的 body 中。"
+      },
+      "FirebaseAnalytics": {
+        "text": "使用 site.ts 中的 firebase 字段启动 Firebase 分析并记录页面浏览。除非将 PUBLIC_ANALYTICS 设为 true 或 false，否则它在生产构建中默认开启。",
+        "where": "由 SiteLayout 渲染。使用 SiteLayout 的页面无需额外添加。"
+      },
+      "BrandDevCheck": {
+        "text": "在开发环境下向浏览器控制台输出品牌规则警告，例如出现第二个 h1 或页面标题上方有文本。生产环境中不渲染任何内容。",
+        "where": "由 SiteLayout 在开发环境下渲染，无需额外添加。"
+      }
+    }
+  },
+  "config": {
+    "sections": {
+      "config-files": "配置文件",
+      "top-level-fields": "顶层字段",
+      "scope-fields": "作用域字段",
+      "example": "示例"
+    },
+    "intro": "hmziq-brand 会从当前目录向上查找（遇到 .git 停止），寻找 brand.config.ts、brand.config.js、brand.config.mjs、brand.config.json，或 package.json 中的 brand 字段。TypeScript 配置文件需要 Bun 或 Node >= 22.18。",
+    "columns": {
+      "field": "字段",
+      "type": "类型",
+      "description": "说明"
+    },
+    "topLevelFields": {
+      "since": "默认传给 --since 的 Git 修订版本。comments 和 suppressions 仅报告新增行；其他源码规则扫描改动过的文件。",
+      "theme": "由 hmziq-brand contrast 测量的调色板 CSS 文件，并自动从 colors 规则中豁免。",
+      "scopes": "规则作用域列表。每个作用域对应一组源码路径和/或构建后的 HTML 目录。"
+    },
+    "scopeFields": {
+      "name": "检查输出中显示的标签，默认为 scope-1、scope-2 等。",
+      "paths": "必填。源码规则扫描的目录或文件。",
+      "html": "构建后的 HTML 页面目录，供 HTML 规则检查（above-h1、labels、footer-form、duplicate-lede、site-chrome 及其他 HTML 规则）。",
+      "stylesheet": "供 classes 规则使用的 Tailwind CSS 入口文件。",
+      "defines": "供 classes 规则扫描类名定义的额外目录。",
+      "ban": "为该作用域额外配置的禁用模式。",
+      "kit": "供 kit-shadow 检查的套件目录或清单 JSON 文件。",
+      "profile": "省略 rules 时的默认规则预设。\"core\" 启用 colors、motion、above-h1、classes、primitive-copy 和 suppressions。\"hmziq\"（默认）启用所有非可选规则。",
+      "enable": "要额外开启的可选规则：comments、literal-text、rtl、intl、messages、locale-links、wrapper、grey-surface。",
+      "rules": "显式规则列表，会覆盖 profile 的默认值。",
+      "exempt": "按规则名配置的 glob 豁免列表，或用 \"*\" 覆盖该作用域内的所有规则。",
+      "warn": "仅报告为警告而非错误的规则。",
+      "since": "为当前作用域覆盖顶层的 since 设置。"
+    }
+  },
+  "packages": {
+    "sections": {
+      "packages": "包一览",
+      "install-by-framework": "按框架安装"
+    },
+    "intro": "所有包均在 @hmziqrs/* 命名空间下发布，并保持版本号一致。",
+    "columns": {
+      "pkg": "包名",
+      "role": "职责",
+      "exports": "导出"
+    },
+    "roles": {
+      "@hmziqrs/brand-core": "与框架无关的设计令牌、样式表（theme.css、system.css、palette.css、prose.css、glass.css、materials.css）、色彩与对比度计算、标志与圆环图形、41 个内置品牌图标、按需加载的浏览器端 Shiki 分词器、Markdown 插件、i18n 辅助函数和 Vite 插件。",
+      "@hmziqrs/brand-astro": "Astro 组件、区块、经品牌定制的 Starwind UI 基础组件、字体样式表以及 brand() Astro 集成。",
+      "@hmziqrs/brand-svelte": "SvelteKit 组件、区块以及基于 bits-ui 的 shadcn-svelte UI 基础组件。应用需直接安装可变字体包；仅内置 @fontsource/doto。",
+      "@hmziqrs/brand-textures": "可选包，为 @hmziqrs/brand-core 提供预渲染的 480px 和 960px WebP 着色器海报纹理及清单文件。",
+      "@hmziqrs/brand-check": "CLI（hmziq-brand）、品牌规则引擎、内置组件注册表、共享 oxlint/oxfmt 预设以及严格的 tsconfig。"
+    },
+    "installBullets": [
+      "Astro：bun add @hmziqrs/brand-core @hmziqrs/brand-astro 以及 bun add -D @hmziqrs/brand-check",
+      "SvelteKit：bun add @hmziqrs/brand-core @hmziqrs/brand-svelte 以及 bun add -D @hmziqrs/brand-check",
+      "静态着色器海报（可选）：bun add @hmziqrs/brand-textures"
+    ]
+  },
+  "upgrade": {
+    "sections": {
+      "moving-to-a-new-version": "升级到新版本",
+      "adopting-in-an-existing-app": "在现有应用中引入",
+      "shader-textures": "着色器纹理",
+      "direct-imports": "直接导入"
+    },
+    "movingBullets": [
+      "在干净的 git 工作区下，从站点目录运行该命令。它使用 Bun，且不会提交或推送代码。",
+      "它会将所有 @hmziqrs/brand-* 包更新至最新版本，清理构建缓存，并刷新已复制的品牌技能文件。",
+      "它会依次运行类型检查、构建、check 和 doctor，然后列出新版本拒绝而旧版本允许的问题。",
+      "加上 --dry-run 可仅打印步骤而不做任何修改，也支持在有未提交改动的工作区运行。"
+    ],
+    "adoptingBullets": [
+      "与 @hmziqrs/brand-core 和 @hmziqrs/brand-check 一起，安装对应框架的套件包。",
+      "运行 bunx hmziq-brand init 生成 brand.config.ts、oxlint.config.ts、.oxfmtrc.json 和 AGENTS.md 规则，不会覆盖已有的 tsconfig.json。",
+      "在 brand.config.ts 中添加 since 或为 hmziq-brand check 传入 --since HEAD，使 comments 和 suppressions 仅报告新增行，方便旧文件逐步迁移。",
+      "运行 bunx hmziq-brand doctor 校验配置、包版本、样式表、图标、站点地图、深色卡片配色、工具和运行环境。"
+    ],
+    "shaderIntro": "预渲染的 WebP 着色器海报纹理位于可选包 @hmziqrs/brand-textures 中，不再内置于 @hmziqrs/brand-core。当需要静态着色器海报或使用 @hmziqrs/brand-core/vite 中的 brandTextures() 时，请安装它。",
+    "shaderPlugin": "brandTextures() Vite 插件在开发期间提供 _brand/textures/，将 @hmziqrs/brand-core/shaders/posters 别名为按需加载的 URL 映射表，并将选中的纹理输出到客户端产物中。",
+    "directImports": "从 @hmziqrs/brand-textures/posters 导入 Vite ?url 资源，或从 @hmziqrs/brand-textures/manifest 导入预设 ID 与 SHA-256 哈希。请保持所有 @hmziqrs/brand-* 包版本一致。"
+  },
+  "agents": {
+    "sections": {
+      "llms-txt": "llms.txt",
+      "llms-full-txt": "llms-full.txt",
+      "registry-json": "registry.json",
+      "command-line": "命令行",
+      "guardrails": "护栏检查"
+    },
+    "llmsTxt": "/llms.txt 先列出安装步骤，再列出每个组件族和文档页面及其 Markdown 版本的链接。每个文档页面也可在其路径后加上 .md 访问，例如 /docs/components/rail.md。",
+    "llmsFullTxt": "/llms-full.txt 将所有文档页面的 Markdown 合并为单个文件（最多 480,000 个字符），并将原样 ## Snippets 代码块替换为指向各页面 .md 文件的链接。",
+    "registryJson": "/registry.json 保存组件族、部件、用途、反模式以及精简的页面元数据（slug、title、href、importLine），不嵌入页面 Markdown。",
+    "commandLine": "find、show 和 families 离线读取 @hmziqrs/brand-check 内置的注册表。doctor、check、review、lint、fmt、contrast、i18n、hook、upgrade 和 init 则作用于你的项目。查询与检查命令均支持 --json。",
+    "columns": {
+      "check": "检查项",
+      "stops": "拦截内容",
+      "where": "运行位置"
+    },
+    "checks": {
+      "colors": {
+        "stops": "主题文件之外的原始 hex、rgb、oklch、命名 CSS 颜色、黑/白工具类以及带编号的 Tailwind 调色板。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "motion": {
+        "stops": "hover、focus、active 或状态切换时的位移、缩放、旋转、边框、内边距或字重变化，以及 zoom-* 和非抽屉类的 slide-*。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "controls": {
+        "stops": "除 role=\"switch\" 之外的控件使用了 rounded-pill。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "labels": {
+        "stops": "大写文本搭配 font-mono 或正向字间距 tracking-*。",
+        "where": "hmziq-brand check（默认，源码与 HTML）。"
+      },
+      "scale": {
+        "stops": "超出比例规范的间距阶梯、任意 px/rem 间距，或非标准字重与字体族。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "scale-names": {
+        "stops": "非语义角色的圆角或阴影令牌，例如 rounded-sm..4xl 或 shadow-sm..2xl。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "radius-nesting": {
+        "stops": "内层圆角与外层圆角减去均匀内边距的结果不匹配。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "classes": {
+        "stops": "源码中使用了未在已配置样式表中定义的 Tailwind 类名。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "primitive-copy": {
+        "stops": "在组件族自身文件之外复制了该族的特征类名列表。提示信息会指明应组合使用的基础组件。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "suppressions": {
+        "stops": "行内忽略/禁用注释（如 @ts-ignore、eslint-disable、svelte-ignore、brand-check-ignore）以及 data-brand-allow 属性。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "kit-shadow": {
+        "stops": "本地文件路径遮蔽了已配置套件所导出的同名组件。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "sources": {
+        "stops": "缺少或损坏了 Tailwind 扫描已安装套件包所需的 @source 指令。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "section-lede-prop": {
+        "stops": "在 Section 或 SectionHead 上传入 lede 属性。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
+      "split-heading": {
+        "stops": "标题在左、正文在右的分栏布局。请将标题放在内容上方。",
+        "where": "hmziq-brand check（默认，源码）与 review。"
+      },
+      "above-h1": {
+        "stops": "main 内（若无 main 则为 body 内）首个 h1 之前出现了可见内容。",
+        "where": "hmziq-brand check（默认，HTML 与源码）。"
+      },
+      "footer-form": {
+        "stops": "站点页脚内渲染了表单元素。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "duplicate-lede": {
+        "stops": "page-intro-lede 或 docs-title-lede 与页面的 meta description 重复。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "site-chrome": {
+        "stops": "页面页眉链接、按钮、文字标、作者标识、页脚分栏、变体或背景与首页不一致，或缺少站点页眉/页脚。404 和 500 页面同样计入。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "sticky-nav": {
+        "stops": "NavBar 未启用 sticky，导致页眉随页面滚走。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "flat-mark": {
+        "stops": "当组件族条目指定了材质时图标却按平面绘制，或未指定材质时却使用了材质。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "section-lede": {
+        "stops": "章节标题下方出现了导语。页面导言和文章可保留导语。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "gray-band": {
+        "stops": "设置了 band=\"gray\" 的区块。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "post-rows": {
+        "stops": "将 PostList 渲染为行列表、纯列表或归档样式。请使用图片或卡片布局。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "material-use": {
+        "stops": "在材质表面上直接放置文本、主视觉之外超过三个材质表面，或单页使用超过两种材质。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "glass-ground": {
+        "stops": "将玻璃效果直接放在纯色页面上或嵌套在其他玻璃层内。",
+        "where": "hmziq-brand check（默认，HTML，警告）与 review。"
+      },
+      "unique-title": {
+        "stops": "两个可索引页面使用了相同的标题。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "shared-og": {
+        "stops": "可索引页面复用了首页的社交分享图。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "empty-link": {
+        "stops": "缺少文本、aria-label、title 或图片 alt 的链接或按钮。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "missing-asset": {
+        "stops": "指向本站的链接、脚本、样式表或图片路径不存在于构建产物或 _redirects 中。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "empty-search": {
+        "stops": "文档搜索打开时列表为空，或构建产物中既无条目也无搜索索引。",
+        "where": "hmziq-brand check（默认，HTML）。"
+      },
+      "link-slash": {
+        "stops": "同站链接的末尾斜杠与目标页面的规范路径不一致。",
+        "where": "hmziq-brand check（默认，HTML，警告）。"
+      },
+      "wrapper": {
+        "stops": "组件仅包含单个套件组件，只传递字面量或透传属性，且没有自有子内容。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "grey-surface": {
+        "stops": "带圆角和内边距的容器使用了无前缀的中性填充色（bg-muted、bg-secondary 或 bg-foreground/N）。请改用无灰底的 OutlineCard 或 Glass。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "comments": {
+        "stops": "代码注释（仅放行单行 why: 说明、导出项上的 @deprecated、JS @type、三斜线引用和脚本 shebang）。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "literal-text": {
+        "stops": "未通过消息目录路由的硬编码界面文案。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "rtl": {
+        "stops": "使用物理方向工具类（ml-、pl-、left-、text-left）而非逻辑 CSS（ms-、ps-、start-、text-start）。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "intl": {
+        "stops": "未显式指定区域的 Intl 或 .toLocale* 调用。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "messages": {
+        "stops": "导入 Paraglide 汇总入口或 m 对象，而非单独的消息模块。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "locale-links": {
+        "stops": "绕过语言链接辅助函数的站内链接。",
+        "where": "hmziq-brand check（可选）。"
+      },
+      "check:families": {
+        "stops": "组件族缺少基础组件、已替换名称仍在导出但未标为 deprecated、部件既无 family 也无 job、同一族有两个基础组件，或配方引用了未知的部件或驱动。",
+        "where": "套件仓库：bun run check:families。"
+      },
+      "check:docs": {
+        "stops": "生成的文档数据与源文件不一致：props、registry.json 或 llms.txt。组件族变体缺少演示时也会失败。",
+        "where": "套件仓库：bun run check:docs。运行 bun run docs:generate 刷新。"
+      }
+    },
+    "toolsLine": "套件调试器的开发辅助工具列于"
+  }
+}

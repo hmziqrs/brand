@@ -1,0 +1,381 @@
+{
+  "groups": {
+    "Getting started": "البداية",
+    "Foundations": "الأسس",
+    "Brand": "الهوية",
+    "Actions & inputs": "الإجراءات والمدخلات",
+    "Navigation": "التنقل",
+    "Code": "الشيفرة",
+    "Surfaces": "الأسطح",
+    "Feedback": "التنبيهات والحالات",
+    "Content": "المحتوى"
+  },
+  "meta": {
+    "index": {
+      "title": "مقدمة",
+      "visual": "نظرة عامة على حزمة الهوية، ودليلها، وطريقة تنظيم صفحاتها."
+    },
+    "install": {
+      "title": "التثبيت",
+      "visual": "أوامر تثبيت الحزم وإعداد أداة التحقق من الهوية عبر سطر الأوامر."
+    },
+    "setup": {
+      "title": "الإعداد",
+      "visual": "تخطيط الموقع مع وسوم head، ورابط التخطي، وشريط التنقل، والمحتوى الرئيسي، والتذييل."
+    },
+    "config": {
+      "title": "الإعدادات",
+      "visual": "مرجع لنطاقات brand.config.ts وقواعده وإعداداته المسبقة واستثناءاته."
+    },
+    "packages": {
+      "title": "الحزم",
+      "visual": "نظرة عامة على الحزم الخمس المنشورة وتصديرات مساراتها الفرعية."
+    },
+    "upgrade": {
+      "title": "الترقية",
+      "visual": "اعتماد حزمة الهوية في تطبيق قائم وترحيل خامات المظلّلات المنفصلة."
+    },
+    "agents": {
+      "title": "للوكلاء",
+      "visual": "كيف يعثر وكلاء البرمجة على مكونات الهوية ويركّبونها ويتحققون منها."
+    }
+  },
+  "index": {
+    "sections": {
+      "primitive-driver-recipe-block": "عنصر أساسي، موجِّه، وصفة، كتلة",
+      "brand-guide": "دليل الهوية",
+      "install": "التثبيت",
+      "for-agents": "للوكلاء"
+    },
+    "intro": "حزمة هوية hmziq هي مجموعة مكونات لإطاري Svelte وAstro. لكل مكون نسخة Svelte ونسخة Astro تُنتجان الـ HTML نفسه.",
+    "bullets": [
+      "العنصر الأساسي مكون واحد بمهمة واحدة. يرسم Rail قائمة عمودية من الروابط.",
+      "الموجِّه يحدّد العنصر النشط. يوفّر Rail موجِّه مسارات لأشجار الصفحات، وموجِّه تمرير لأقسام الصفحة، وموجِّهًا ثابتًا يحدّد فيه الأب العنصر النشط.",
+      "الوصفة تركيب مُسمّى من العناصر الأساسية. الشريط الجانبي للتوثيق هو Rail بمجموعات وموجِّه مسارات.",
+      "الكتلة قسم أكبر أو صفحة مبنية من عناصر أساسية، مثل التذييل أو تخطيط التوثيق."
+    ],
+    "brandGuideTopics": [
+      {
+        "title": "الأيقونات",
+        "text": "تعرض مجموعة الأيقونات كل أيقونة في الحزمة مع اسمها، لتعثر عليها وتنسخ اسمها مباشرة.",
+        "linkText": "افتح مجموعة الأيقونات"
+      },
+      {
+        "title": "توقيع البريد الإلكتروني",
+        "text": "تعرض نماذج التوقيع الشعار النصي وعلامات المشاريع لاختتام رسائل البريد. انسخ النموذج كما هو.",
+        "linkText": "استعرض الشعار والعلامات"
+      },
+      {
+        "title": "المكونات المخصّصة",
+        "text": "هي قطع من الحزمة لا تندرج ضمن عائلة عناصر أساسية. ولكل منها مثال حيّ في صفحتها الخاصة.",
+        "linkText": null
+      }
+    ],
+    "agentBullets": [
+      "شغّل bunx hmziq-brand find متبوعًا بالحاجة، مثل bunx hmziq-brand find sidebar، للحصول على العنصر الأساسي والموجِّه المناسبين قبل كتابة الواجهة.",
+      "يسرد /llms.txt كل عائلة مكونات ويربط بصفحتها. ويجمع /llms-full.txt صفحات التوثيق كلها في ملف واحد، مع روابط لكل صفحة .md للاطلاع على المقاطع الكاملة.",
+      "يحتوي /registry.json على العائلات والقطع والمهام والأنماط غير المرغوبة وبيانات وصفية مختصرة للصفحات دون تضمين نصوص Markdown. وتُقدَّم كل صفحة مكون بصيغة Markdown عند مسارها مضافًا إليه .md، مثل /docs/components/rail.md."
+    ]
+  },
+  "install": {
+    "afterBuild": "بعد أول بناء، شغّل {cmd} لتطبيق قواعد الهوية على المصدر وعلى الصفحات المبنية."
+  },
+  "setup": {
+    "steps": {
+      "SiteLayout": {
+        "text": "غلاف الصفحة: الترويسة والمحتوى الرئيسي والتذييل. يُظهر SiteHead وThemeInit وFirebaseAnalytics، إضافة إلى BrandDevCheck أثناء التطوير.",
+        "where": "أحِط به كل صفحة داخل ملف تخطيط الموقع."
+      },
+      "SiteHead": {
+        "text": "ترويسة المستند للصفحة: العنوان والوصف والرابط الأساسي وصورة المشاركة الاجتماعية.",
+        "where": "يُظهره SiteLayout تلقائيًا. استخدمه وحده فقط في صفحة لا تستخدم SiteLayout."
+      },
+      "LocalizedHead": {
+        "text": "يضيف اللغة الحالية وروابط اللغات البديلة للمسار الحالي.",
+        "where": "داخل head بجانب SiteHead. مرّر له اللغات المتاحة لهذه الصفحة."
+      },
+      "ThemeInit": {
+        "text": "يطبّق السمة الفاتحة أو الداكنة المحفوظة قبل أول رسم، حتى لا تومض الصفحة. يُظهره SiteLayout ما لم تكن head.theme مضبوطة على false.",
+        "where": "في التخطيط الجذري لتطبيق SvelteKit. أما صفحات Astro فتحصل عليه من SiteLayout."
+      },
+      "TweaksInit": {
+        "text": "يستعيد القيم المحفوظة لأدوات التخصيص، باستخدام حقل tweaks في site.ts كقيم افتراضية.",
+        "where": "في جسم الصفحة، في الصفحات التي تعرض أدوات التخصيص."
+      },
+      "FirebaseAnalytics": {
+        "text": "يشغّل تحليلات Firebase ويسجّل زيارات الصفحات، باستخدام حقل firebase في site.ts. يعمل في نسخ الإنتاج ما لم يُضبط PUBLIC_ANALYTICS على true أو false.",
+        "where": "يُظهره SiteLayout تلقائيًا. لا حاجة لإضافة شيء في صفحة تستخدم SiteLayout."
+      },
+      "BrandDevCheck": {
+        "text": "يطبع تحذيرات قواعد الهوية في وحدة تحكم المتصفح أثناء التطوير، مثل وجود h1 ثانٍ أو نص قبل عنوان الصفحة. لا يُظهر شيئًا في الإنتاج.",
+        "where": "يُظهره SiteLayout أثناء التطوير. لا حاجة لإضافة شيء."
+      }
+    }
+  },
+  "config": {
+    "sections": {
+      "config-files": "ملفات الإعدادات",
+      "top-level-fields": "الحقول العليا",
+      "scope-fields": "حقول النطاق",
+      "example": "مثال"
+    },
+    "intro": "يبحث hmziq-brand صعودًا من المجلد الحالي (متوقفًا عند .git) عن brand.config.ts أو brand.config.js أو brand.config.mjs أو brand.config.json أو مفتاح brand في package.json. تتطلّب إعدادات TypeScript تشغيل Bun أو Node >= 22.18.",
+    "columns": {
+      "field": "الحقل",
+      "type": "النوع",
+      "description": "الوصف"
+    },
+    "topLevelFields": {
+      "since": "مراجعة Git التي تُمرَّر افتراضيًا إلى --since. تبلّغ قاعدتا comments وsuppressions عن الأسطر الجديدة فقط؛ بينما تفحص قواعد المصدر الأخرى الملفات المعدّلة.",
+      "theme": "ملفات CSS للألوان التي يقيسها hmziq-brand contrast، وتُستثنى تلقائيًا من قاعدة colors.",
+      "scopes": "قائمة نطاقات القواعد. يستهدف كل نطاق مسارات مصدر و/أو مجلد HTML مبني."
+    },
+    "scopeFields": {
+      "name": "تسمية تظهر في مخرجات الفحص. القيمة الافتراضية هي scope-1 وscope-2 وهكذا.",
+      "paths": "مطلوب. المجلدات أو الملفات التي تفحصها قواعد المصدر.",
+      "html": "مجلد صفحات HTML المبنية الذي تفحصه قواعد HTML (مثل above-h1 وlabels وfooter-form وduplicate-lede وsite-chrome وبقية قواعد HTML).",
+      "stylesheet": "ملفات إدخال Tailwind CSS التي تستخدمها قاعدة classes.",
+      "defines": "مجلدات إضافية تفحصها قاعدة classes بحثًا عن تعريفات الأصناف.",
+      "ban": "أنماط محظورة إضافية مهيّأة لهذا النطاق.",
+      "kit": "مجلدات الحزمة أو ملفات JSON للسجل التي تفحصها قاعدة kit-shadow.",
+      "profile": "مجموعة القواعد الافتراضية عند حذف rules. يفعّل \"core\" قواعد colors وmotion وabove-h1 وclasses وprimitive-copy وsuppressions. ويفعّل \"hmziq\" (الافتراضي) جميع القواعد غير الاختيارية.",
+      "enable": "قواعد اختيارية يمكن إضافتها: comments وliteral-text وrtl وintl وmessages وlocale-links وwrapper وgrey-surface.",
+      "rules": "قائمة قواعد صريحة تحل محل افتراضي الـ profile.",
+      "exempt": "قوائم glob لكل اسم قاعدة، أو \"*\" لاستثناء جميع القواعد في النطاق.",
+      "warn": "قواعد تُعرَض كتحذيرات بدل أخطاء.",
+      "since": "يتجاوز قيمة since العليا لهذا النطاق."
+    }
+  },
+  "packages": {
+    "sections": {
+      "packages": "الحزم",
+      "install-by-framework": "التثبيت حسب الإطار"
+    },
+    "intro": "تُنشر جميع الحزم تحت @hmziqrs/* بإصدارات متطابقة.",
+    "columns": {
+      "pkg": "الحزمة",
+      "role": "الدور",
+      "exports": "التصديرات"
+    },
+    "roles": {
+      "@hmziqrs/brand-core": "متغيّرات تصميمية مستقلة عن الأطر، وملفات أنماط (theme.css وsystem.css وpalette.css وprose.css وglass.css وmaterials.css)، وحسابات الألوان والتباين، ورسوم الشعار والحلقات، و41 رمز هوية مدمجًا، ومحلّل Shiki للمتصفح بتحميل كسول، وإضافات Markdown، ومساعدات التدويل، وإضافات Vite.",
+      "@hmziqrs/brand-astro": "مكونات وكتل Astro، وعناصر Starwind UI بتعديلات الهوية، وملفات أنماط الخطوط، وتكامل brand() لـ Astro.",
+      "@hmziqrs/brand-svelte": "مكونات وكتل SvelteKit، وعناصر shadcn-svelte المبنية على bits-ui. تثبّت التطبيقات حزم الخطوط المتغيّرة مباشرة؛ وتُضمَّن فقط @fontsource/doto.",
+      "@hmziqrs/brand-textures": "خامات مظلّلات ثابتة اختيارية مسبقة التصيير بصيغة WebP بعرض 480px و960px مع بيانها لحزمة @hmziqrs/brand-core.",
+      "@hmziqrs/brand-check": "أداة سطر الأوامر (hmziq-brand)، ومحرّك قواعد الهوية، وسجل المكونات المدمج، وإعدادات oxlint/oxfmt المشتركة، وtsconfig صارم."
+    },
+    "installBullets": [
+      "Astro: bun add @hmziqrs/brand-core @hmziqrs/brand-astro ثم bun add -D @hmziqrs/brand-check",
+      "SvelteKit: bun add @hmziqrs/brand-core @hmziqrs/brand-svelte ثم bun add -D @hmziqrs/brand-check",
+      "خامات المظلّلات الثابتة (اختيارية): bun add @hmziqrs/brand-textures"
+    ]
+  },
+  "upgrade": {
+    "sections": {
+      "moving-to-a-new-version": "الانتقال إلى إصدار جديد",
+      "adopting-in-an-existing-app": "الاعتماد في تطبيق قائم",
+      "shader-textures": "خامات المظلّلات",
+      "direct-imports": "الاستيراد المباشر"
+    },
+    "movingBullets": [
+      "شغّل الأمر من مجلد الموقع على شجرة git نظيفة. يستخدم Bun، ولا ينفّذ commit أو push أبدًا.",
+      "ينقل جميع حزم @hmziqrs/brand-* إلى أحدث إصدار، ويمسح ذاكرة التخزين المؤقت للبناء، ويحدّث مهارات الهوية المنسوخة.",
+      "يشغّل فحص الأنواع والبناء وcheck وdoctor، ثم يسرد ما يرفضه الإصدار الجديد وكان الإصدار القديم يقبله.",
+      "أضف --dry-run لطباعة الخطوات دون تغيير أي شيء. يعمل أيضًا على شجرة بها تغييرات غير محفوظة."
+    ],
+    "adoptingBullets": [
+      "ثبّت حزمة الإطار الخاص بك إلى جانب @hmziqrs/brand-core و@hmziqrs/brand-check.",
+      "شغّل bunx hmziq-brand init لإنشاء brand.config.ts وoxlint.config.ts و.oxfmtrc.json وقواعد AGENTS.md دون استبدال ملف tsconfig.json القائم.",
+      "أضف since في brand.config.ts أو مرّر --since HEAD إلى hmziq-brand check حتى تبلّغ comments وsuppressions عن الأسطر الجديدة فقط بينما ترحّل الملفات القائمة تدريجيًا.",
+      "شغّل bunx hmziq-brand doctor للتحقق من الإعدادات وإصدارات الحزم وملف الأنماط والأيقونات وخريطة الموقع ولون البطاقة الداكنة والأدوات وبيئة التشغيل."
+    ],
+    "shaderIntro": "توجد خامات المظلّلات الثابتة مسبقة التصيير بصيغة WebP في الحزمة الاختيارية @hmziqrs/brand-textures بدلًا من @hmziqrs/brand-core. ثبّتها عند تقديم ملصقات مظلّلات ثابتة أو عند استخدام brandTextures() من @hmziqrs/brand-core/vite.",
+    "shaderPlugin": "تقدّم إضافة brandTextures() لـ Vite مسار _brand/textures/ أثناء التطوير، وتربط @hmziqrs/brand-core/shaders/posters بخريطة الروابط ذات التحميل الكسول، وتُخرج الخامات المختارة ضمن حزمة العميل.",
+    "directImports": "استورد @hmziqrs/brand-textures/posters لاستيرادات ?url في Vite، أو @hmziqrs/brand-textures/manifest لمعرّفات الإعدادات المسبقة وبصمات SHA-256. أبقِ جميع حزم @hmziqrs/brand-* على الإصدار نفسه."
+  },
+  "agents": {
+    "sections": {
+      "llms-txt": "llms.txt",
+      "llms-full-txt": "llms-full.txt",
+      "registry-json": "registry.json",
+      "command-line": "سطر الأوامر",
+      "guardrails": "الضوابط"
+    },
+    "llmsTxt": "يسرد /llms.txt خطوات التثبيت، ثم كل عائلة وصفحة توثيق مع رابط إلى نسختها بصيغة Markdown. وتُقدَّم كل صفحة توثيق أيضًا عند مسارها مضافًا إليه .md، مثل /docs/components/rail.md.",
+    "llmsFullTxt": "يجمع /llms-full.txt نصوص Markdown لجميع صفحات التوثيق في ملف واحد (حتى 480,000 حرف)، ويستبدل أقسام ## Snippets الحرفية بروابط إلى ملف .md الخاص بكل صفحة.",
+    "registryJson": "يحتوي /registry.json على العائلات والقطع والمهام والأنماط غير المرغوبة وبيانات وصفية مختصرة للصفحات (slug وtitle وhref وimportLine) دون تضمين نصوص Markdown.",
+    "commandLine": "تقرأ أوامر find وshow وfamilies السجل المدمج في @hmziqrs/brand-check دون اتصال بالإنترنت. أما doctor وcheck وreview وlint وfmt وcontrast وi18n وhook وupgrade وinit فتعمل على مشروعك. تقبل أوامر الاستعلام والفحص الخيار --json.",
+    "columns": {
+      "check": "الفحص",
+      "stops": "ما يمنعه",
+      "where": "أين يعمل"
+    },
+    "checks": {
+      "colors": {
+        "stops": "قيم hex وrgb وoklch الخام، وألوان CSS المسمّاة، وأدوات الأبيض والأسود، ولوحات Tailwind المرقّمة خارج ملفات السمات.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "motion": {
+        "stops": "تغييرات الإزاحة أو التكبير أو التدوير أو الإطار أو الحشو أو وزن الخط عند التمرير أو التركيز أو النقر أو تغيّر الحالة، إضافة إلى zoom-* وslide-* خارج الألواح المنزلقة.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "controls": {
+        "stops": "rounded-pill على عناصر تحكم غير role=\"switch\".",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "labels": {
+        "stops": "الأحرف الكبيرة المقترنة بـ font-mono أو بقيمة موجبة لـ tracking-*.",
+        "where": "hmziq-brand check (افتراضي، المصدر وHTML)."
+      },
+      "scale": {
+        "stops": "مسافات خارج المقياس، أو قيم px/rem عشوائية، أو أوزان وعائلات خطوط غير قياسية.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "scale-names": {
+        "stops": "رموز استدارة أو ظلال غير دلالية مثل rounded-sm..4xl أو shadow-sm..2xl.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "radius-nesting": {
+        "stops": "انحناءات داخلية لا تطابق الانحناء الخارجي مطروحًا منه الحشو الموحّد.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "classes": {
+        "stops": "أصناف Tailwind مستخدمة في المصدر وغير معرّفة في ملف الأنماط المحدّد.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "primitive-copy": {
+        "stops": "قائمة أصناف تنسخ بصمة عائلة من الحزمة خارج ملف تلك العائلة. تذكر الرسالة العنصر الأساسي الواجب تركيبه.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "suppressions": {
+        "stops": "تعليقات التجاهل أو التعطيل المضمّنة (مثل @ts-ignore وeslint-disable وsvelte-ignore وbrand-check-ignore) وسمات data-brand-allow.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "kit-shadow": {
+        "stops": "ملفات محلية يحجب مسارها مكونًا مُصدَّرًا من حزمة مهيّأة.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "sources": {
+        "stops": "توجيهات @source المفقودة أو المعطّلة اللازمة كي يفحص Tailwind حزم الهوية المثبّتة.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "section-lede-prop": {
+        "stops": "تمرير خاصية lede إلى Section أو SectionHead.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
+      "split-heading": {
+        "stops": "عنوان على جانب ونصّه على الجانب المقابل. ضع العنوان فوق محتواه.",
+        "where": "hmziq-brand check (افتراضي، المصدر) وreview."
+      },
+      "above-h1": {
+        "stops": "محتوى مرئي يسبق أول h1 داخل main (أو body عند غياب main).",
+        "where": "hmziq-brand check (افتراضي، HTML والمصدر)."
+      },
+      "footer-form": {
+        "stops": "عنصر نموذج يُعرض داخل تذييل الموقع.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "duplicate-lede": {
+        "stops": "عنصر page-intro-lede أو docs-title-lede يكرّر وصف meta للصفحة.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "site-chrome": {
+        "stops": "صفحة تختلف روابط ترويستها أو زرها أو شعارها النصي أو صانعها أو أعمدة تذييلها أو نمطها أو خلفيتها عن الصفحة الرئيسية، أو صفحة بلا ترويسة أو تذييل. ويشمل ذلك صفحتي 404 و500.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "sticky-nav": {
+        "stops": "مكون NavBar بلا خاصية sticky، ما يجعل الترويسة تختفي مع التمرير.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "flat-mark": {
+        "stops": "علامة مرسومة مسطّحة بينما لها خامة في سجل عائلتها، أو بخامة بينما لا تملك واحدة.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "section-lede": {
+        "stops": "فقرة تمهيدية تحت عنوان قسم. تحتفظ مقدمات الصفحات والمقالات بتمهيدها.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "gray-band": {
+        "stops": "قسم بالخاصية band=\"gray\".",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "post-rows": {
+        "stops": "مكون PostList مرسوم كصفوف أو قائمة أو أرشيف. استخدم الصور أو البطاقات.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "material-use": {
+        "stops": "نص فوق خامة، أو أكثر من ثلاثة أسطح ذات خامة بخلاف الواجهة الرئيسية، أو أكثر من خامتين في الصفحة الواحدة.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "glass-ground": {
+        "stops": "عنصر زجاجي على صفحة عادية أو داخل عنصر زجاجي آخر.",
+        "where": "hmziq-brand check (افتراضي، HTML، تحذير) وreview."
+      },
+      "unique-title": {
+        "stops": "صفحتان قابلتان للفهرسة تحملان العنوان نفسه.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "shared-og": {
+        "stops": "صفحة قابلة للفهرسة تستخدم صورة المشاركة الاجتماعية نفسها للصفحة الرئيسية.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "empty-link": {
+        "stops": "رابط أو زر بلا نص ولا aria-label ولا title ولا وصف بديل alt للصورة.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "missing-asset": {
+        "stops": "مسار رابط أو نص برمجي أو ملف أنماط أو صورة على الموقع نفسه غير موجود في مخرجات البناء أو _redirects.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "empty-search": {
+        "stops": "بحث في التوثيق يفتح بقائمة فارغة، أو بلا عناصر وبلا فهرس بحث في البناء.",
+        "where": "hmziq-brand check (افتراضي، HTML)."
+      },
+      "link-slash": {
+        "stops": "رابط داخلي تختلف شرطته المائلة الختامية عن المسار الأساسي للصفحة المقصودة.",
+        "where": "hmziq-brand check (افتراضي، HTML، تحذير)."
+      },
+      "wrapper": {
+        "stops": "مكون يقتصر محتواه على مكون واحد من الحزمة بخصائص حرفية أو ممرّرة دون أبناء خاصة به.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "grey-surface": {
+        "stops": "حاوية مستديرة ومبطّنة بخلفية محايدة بلا بادئة (bg-muted أو bg-secondary أو bg-foreground/N). استخدم OutlineCard أو Glass لأنهما بلا تعبئة رمادية.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "comments": {
+        "stops": "تعليقات الشيفرة باستثناء أسطر why: ذات السطر الواحد، و@deprecated على التصديرات، و@type في JS، والمراجع ذات الشرطات الثلاث، وأسطر shebang.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "literal-text": {
+        "stops": "نصوص واجهة مكتوبة مباشرة وغير ممرّرة عبر كتالوج الرسائل.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "rtl": {
+        "stops": "أدوات اتجاه فيزيائية (ml- وpl- وleft- وtext-left) بدل CSS المنطقي (ms- وps- وstart- وtext-start).",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "intl": {
+        "stops": "استدعاءات Intl أو .toLocale* دون لغة صريحة.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "messages": {
+        "stops": "استيراد مجمّع من Paraglide أو عبر m بدل وحدات الرسائل الفردية.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "locale-links": {
+        "stops": "روابط داخلية تتجاوز مساعد الروابط المترجمة.",
+        "where": "hmziq-brand check (اختياري)."
+      },
+      "check:families": {
+        "stops": "عائلة بلا عنصر أساسي، أو اسم مستبدَل لا يزال مُصدَّرًا دون دور deprecated، أو قطعة بلا عائلة ولا مهمة، أو عنصران أساسيان في عائلة واحدة، أو وصفة تذكر قطعة أو موجِّهًا غير معروف.",
+        "where": "مستودع الحزمة: bun run check:families."
+      },
+      "check:docs": {
+        "stops": "بيانات توثيق مولَّدة لم تعد تطابق مصادرها: props أو registry.json أو llms.txt. يفشل عند وجود نمط عائلة بلا مثال عرض.",
+        "where": "مستودع الحزمة: bun run check:docs. حدّثها عبر bun run docs:generate."
+      }
+    },
+    "toolsLine": "تُسرد أدوات التطوير المساعدة لأدوات التخصيص في الحزمة عند"
+  }
+}

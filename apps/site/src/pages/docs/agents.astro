@@ -3,74 +3,105 @@ import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import DataTable from "#brand/components/data-table.astro";
-import DocsLayout from "#src/components/docs/docs-layout.astro";
 import { AGENT_CHECKS, AGENT_COMMANDS, docsPage } from "@hmziqrs/brand-roster/docs";
-import { toolsCopy } from "#src/lib/tools.ts";
+import { docs_tools_link } from "$paraglide/messages/docs_tools_link.js";
+import { getLocale } from "$paraglide/runtime.js";
+import DocsLayout from "#src/components/docs/docs-layout.astro";
+import { docsGuidePack } from "#src/lib/docs-i18n.ts";
 
 const page = docsPage("agents");
 if (!page) throw new Error("The agents guide is missing from DOCS_GROUPS.");
 
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const pack = docsGuidePack(locale)?.agents;
+
 const sections = [
-  { id: "llms-txt", label: "llms.txt" },
-  { id: "llms-full-txt", label: "llms-full.txt" },
-  { id: "registry-json", label: "registry.json" },
-  { id: "command-line", label: "Command line" },
-  { id: "guardrails", label: "Guardrails" },
+  { id: "llms-txt", label: pack?.sections["llms-txt"] ?? "llms.txt" },
+  { id: "llms-full-txt", label: pack?.sections["llms-full-txt"] ?? "llms-full.txt" },
+  { id: "registry-json", label: pack?.sections["registry-json"] ?? "registry.json" },
+  { id: "command-line", label: pack?.sections["command-line"] ?? "Command line" },
+  { id: "guardrails", label: pack?.sections.guardrails ?? "Guardrails" },
+];
+const columns = [
+  pack?.columns.check ?? "Check",
+  pack?.columns.stops ?? "What it stops",
+  pack?.columns.where ?? "Where",
 ];
 ---
 
 <DocsLayout page={page} sections={sections}>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="llms-txt" title="llms.txt" size="md" />
+    <SectionHead as="h2" id="llms-txt" title={sections[0].label} size="md" />
     <Prose>
       <p>
-        /llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs
-        page is also served at its path with .md added, such as /docs/components/rail.md.
+        {pack?.llmsTxt ?? "/llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs page is also served at its path with .md added, such as /docs/components/rail.md."}
       </p>
     </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="llms-full-txt" title="llms-full.txt" size="md" />
+    <SectionHead as="h2" id="llms-full-txt" title={sections[1].label} size="md" />
     <Prose>
-      <p>
-        /llms-full.txt joins the Markdown of every docs page in one file (up to 480,000 characters), replacing verbatim
-        <code>## Snippets</code> blocks with links to each page's <code>.md</code> file.
-      </p>
+      {
+        pack ? (
+          <p>{pack.llmsFullTxt}</p>
+        ) : (
+          <p>
+            /llms-full.txt joins the Markdown of every docs page in one file (up to 480,000 characters), replacing verbatim
+            <code>## Snippets</code> blocks with links to each page's <code>.md</code> file.
+          </p>
+        )
+      }
     </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="registry-json" title="registry.json" size="md" />
+    <SectionHead as="h2" id="registry-json" title={sections[2].label} size="md" />
     <Prose>
-      <p>
-        /registry.json holds the families, pieces, jobs, anti-patterns, and compact page metadata (
-        <code>slug</code>, <code>title</code>, <code>href</code>, <code>importLine</code>) without embedded page
-        Markdown.
-      </p>
+      {
+        pack ? (
+          <p>{pack.registryJson}</p>
+        ) : (
+          <p>
+            /registry.json holds the families, pieces, jobs, anti-patterns, and compact page metadata (
+            <code>slug</code>, <code>title</code>, <code>href</code>, <code>importLine</code>) without embedded page
+            Markdown.
+          </p>
+        )
+      }
     </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="command-line" title="Command line" size="md" />
+    <SectionHead as="h2" id="command-line" title={sections[3].label} size="md" />
     <Prose>
-      <p>
-        <code>find</code>, <code>show</code>, and <code>families</code> read the registry bundled with
-        <code>@hmziqrs/brand-check</code> offline. <code>doctor</code>, <code>check</code>, <code>review</code>, <code>lint</code>,
-        <code>fmt</code>, <code>contrast</code>, <code>i18n</code>, <code>hook</code>, <code>upgrade</code>, and <code>init</code> run
-        against your project. Query and check commands accept <code>--json</code>.
-      </p>
+      {
+        pack ? (
+          <p>{pack.commandLine}</p>
+        ) : (
+          <p>
+            <code>find</code>, <code>show</code>, and <code>families</code> read the registry bundled with
+            <code>@hmziqrs/brand-check</code> offline. <code>doctor</code>, <code>check</code>, <code>review</code>, <code>lint</code>,
+            <code>fmt</code>, <code>contrast</code>, <code>i18n</code>, <code>hook</code>, <code>upgrade</code>, and <code>init</code> run
+            against your project. Query and check commands accept <code>--json</code>.
+          </p>
+        )
+      }
     </Prose>
     <CodeBlock lang="bash" code={AGENT_COMMANDS.join("\n")} />
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="guardrails" title="Guardrails" size="md" />
+    <SectionHead as="h2" id="guardrails" title={sections[4].label} size="md" />
     <DataTable
-      class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all"
-      columns={["Check", "What it stops", "Where"]}
-      rows={AGENT_CHECKS.map((check) => [check.name, check.stops, check.where])}
+      class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all [&_td:first-child]:text-start [&_td:first-child]:[direction:ltr] [&_th:first-child]:text-start [&_th:first-child]:[direction:ltr]"
+      columns={columns}
+      rows={AGENT_CHECKS.map((check) => [
+        check.name,
+        pack?.checks[check.name]?.stops ?? check.stops,
+        pack?.checks[check.name]?.where ?? check.where,
+      ])}
     />
   </section>
   <section class="flex min-w-0 flex-col gap-6">
     <Prose>
-      <p>Dev aids for the kit's tweakers are listed at <a href="/tools/">{toolsCopy.linkLabel}</a>.</p>
+      <p>{pack?.toolsLine ?? "Dev aids for the kit's tweakers are listed at"} <a href="/tools/">{docs_tools_link()}</a>.</p>
     </Prose>
   </section>
 </DocsLayout>

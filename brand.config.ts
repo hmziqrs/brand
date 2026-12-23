@@ -272,7 +272,7 @@ export default defineConfig({
       paths: [],
       html: "apps/site/dist",
       rules: ["material-use"],
-      exempt: { "material-use": ["apps/site/dist/docs/**", "apps/site/dist/blocks/**"] },
+      exempt: { "material-use": ["apps/site/dist/docs/**", "apps/site/dist/*/docs/**", "apps/site/dist/blocks/**"] },
     },
     {
       name: "html-astro-app",

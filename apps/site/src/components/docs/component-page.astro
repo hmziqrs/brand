@@ -5,17 +5,23 @@ import CodeBlock from "#brand/components/code-block.astro";
 import DataTable from "#brand/components/data-table.astro";
 import Tag from "#brand/components/tag.astro";
 import type { DocsPage } from "@hmziqrs/brand-roster/docs";
+import { getLocale } from "$paraglide/runtime.js";
+import { localizeDocsPage } from "#src/lib/docs-i18n.ts";
 import Preview from "./preview.astro";
-import { componentCopy, componentSlots, demoExists, importFiles, propTables } from "./catalog.ts";
+import { componentCopy, componentSlots, demoExists, importFiles, localizedDocsHref, propTables } from "./catalog.ts";
 
 interface Props {
   page: DocsPage;
 }
 
-const { page } = Astro.props;
+const { page: rawPage } = Astro.props;
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const page = localizeDocsPage(rawPage, locale);
+const copy = componentCopy();
 const tables = propTables(page).filter(({ rows }) => rows.length > 0);
 const slots = componentSlots(page);
 const imports = importFiles(page);
+const recipesHref = localizedDocsHref("/recipe/", locale);
 ---
 
 {
@@ -25,7 +31,7 @@ const imports = importFiles(page);
 }
 {
   imports.length > 1 && (
-    <CodeBlock files={imports} labels={{ versions: componentCopy.importLabel }} />
+    <CodeBlock files={imports} labels={{ versions: copy.importLabel }} />
   )
 }
 
@@ -39,12 +45,12 @@ const imports = importFiles(page);
         <button
           type="button"
           data-copy-anchor={section.id}
-          data-copy-label={componentCopy.copyLink}
-          data-copied-label={componentCopy.copiedLink}
-          aria-label={`${componentCopy.copyLink}: ${section.title}`}
+          data-copy-label={copy.copyLink}
+          data-copied-label={copy.copiedLink}
+          aria-label={`${copy.copyLink}: ${section.title}`}
           class="shrink-0 rounded-control px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          {componentCopy.copyLink}
+          {copy.copyLink}
         </button>
       </div>
       {demoExists(page.slug, section.id) && <Preview slug={page.slug} name={section.id} />}
@@ -53,20 +59,20 @@ const imports = importFiles(page);
 }
 
 <section class="flex min-w-0 flex-col gap-6">
-  <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" layout="stack" />
+  <SectionHead as="h2" id="recipes" title={copy.recipes} size="md" layout="stack" />
   {
     page.recipes.length > 0 ? (
       <DataTable
-        columns={[componentCopy.need, componentCopy.compose]}
+        columns={[copy.need, copy.compose]}
         rows={page.recipes.map((recipe) => [recipe.need, recipe.compose])}
       />
     ) : (
-      <Bullets items={[componentCopy.noRecipes]} />
+      <Bullets items={[copy.noRecipes]} />
     )
   }
   <p class="text-sm text-muted-foreground">
-    <a href="/recipe/" class="underline underline-offset-4 hover:text-foreground">
-      {componentCopy.allRecipes}
+    <a href={recipesHref} class="underline underline-offset-4 hover:text-foreground">
+      {copy.allRecipes}
     </a>
   </p>
 </section>
@@ -74,7 +80,7 @@ const imports = importFiles(page);
 {
   page.replaces.length > 0 && (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="replaces" title={componentCopy.replaces} size="md" layout="stack" />
+      <SectionHead as="h2" id="replaces" title={copy.replaces} size="md" layout="stack" />
       <div class="flex flex-wrap gap-2">
         {page.replaces.map((name) => (
           <Tag>{name}</Tag>
@@ -87,14 +93,14 @@ const imports = importFiles(page);
 {
   tables.length > 0 ? (
     <section class="flex min-w-0 flex-col gap-8">
-      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" layout="stack" />
+      <SectionHead as="h2" id="props" title={copy.props} size="md" layout="stack" />
       {tables.map(({ type, rows }) => {
         const hasDefaults = rows.some((row) => row.default !== undefined && row.default !== "");
         const columns = hasDefaults
-          ? [componentCopy.prop, componentCopy.type, componentCopy.defaultValue, componentCopy.requirement]
-          : [componentCopy.prop, componentCopy.type, componentCopy.requirement];
+          ? [copy.prop, copy.type, copy.defaultValue, copy.requirement]
+          : [copy.prop, copy.type, copy.requirement];
         const tableRows = rows.map((row) => {
-          const requirement = row.optional ? componentCopy.optional : componentCopy.required;
+          const requirement = row.optional ? copy.optional : copy.required;
           return hasDefaults
             ? [row.name, row.type, row.default ?? "—", requirement]
             : [row.name, row.type, requirement];
@@ -103,7 +109,11 @@ const imports = importFiles(page);
         <div class="flex min-w-0 flex-col gap-4">
           <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" layout="stack" />
           <DataTable
-            class="hidden sm:block [&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
+            class={
+              hasDefaults
+                ? "hidden sm:block [&_td:nth-child(-n+3)]:text-start [&_td:nth-child(-n+3)]:[direction:ltr] [&_th:nth-child(-n+3)]:text-start [&_th:nth-child(-n+3)]:[direction:ltr]"
+                : "hidden sm:block [&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
+            }
             accent={0}
             columns={columns}
             rows={tableRows}
@@ -112,28 +122,28 @@ const imports = importFiles(page);
             {rows.map((row) => (
               <dl class="flex min-w-0 flex-col gap-3 border-b px-4 py-3 text-sm last:border-b-0">
                 <div>
-                  <dt class="sr-only">{componentCopy.prop}</dt>
+                  <dt class="sr-only">{copy.prop}</dt>
                   <dd class="font-medium text-foreground">
                     <code dir="ltr" class="[overflow-wrap:normal]">{row.name}</code>
                   </dd>
                 </div>
                 <div>
-                  <dt class="text-xs text-muted-foreground">{componentCopy.type}</dt>
+                  <dt class="text-xs text-muted-foreground">{copy.type}</dt>
                   <dd class="text-muted-foreground">
                     <code dir="ltr" class="[overflow-wrap:anywhere]">{row.type}</code>
                   </dd>
                 </div>
                 {row.default !== undefined && row.default !== "" && (
                   <div>
-                    <dt class="text-xs text-muted-foreground">{componentCopy.defaultValue}</dt>
+                    <dt class="text-xs text-muted-foreground">{copy.defaultValue}</dt>
                     <dd class="text-foreground">
                       <code dir="ltr" class="[overflow-wrap:anywhere]">{row.default}</code>
                     </dd>
                   </div>
                 )}
                 <div>
-                  <dt class="text-xs text-muted-foreground">{componentCopy.requirement}</dt>
-                  <dd class="text-foreground">{row.optional ? componentCopy.optional : componentCopy.required}</dd>
+                  <dt class="text-xs text-muted-foreground">{copy.requirement}</dt>
+                  <dd class="text-foreground">{row.optional ? copy.optional : copy.required}</dd>
                 </div>
               </dl>
             ))}
@@ -144,8 +154,8 @@ const imports = importFiles(page);
     </section>
   ) : (
     <section class="flex min-w-0 flex-col gap-8">
-      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" layout="stack" />
-      <Bullets items={[componentCopy.noProps]} />
+      <SectionHead as="h2" id="props" title={copy.props} size="md" layout="stack" />
+      <Bullets items={[copy.noProps]} />
     </section>
   )
 }
@@ -153,11 +163,11 @@ const imports = importFiles(page);
 {
   slots.length > 0 && (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="slots" title={componentCopy.slots} size="md" layout="stack" />
+      <SectionHead as="h2" id="slots" title={copy.slots} size="md" layout="stack" />
       <DataTable
         class="[&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
         accent={0}
-        columns={[componentCopy.slot, componentCopy.piece, componentCopy.framework]}
+        columns={[copy.slot, copy.piece, copy.framework]}
         rows={slots.map((slot) => [slot.name, slot.piece, slot.frameworks])}
       />
     </section>
@@ -165,14 +175,14 @@ const imports = importFiles(page);
 }
 
 <section class="flex min-w-0 flex-col gap-6">
-  <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" layout="stack" />
-  <Bullets items={page.invariants.length > 0 ? [...page.invariants] : [componentCopy.noInvariants]} />
+  <SectionHead as="h2" id="invariants" title={copy.invariants} size="md" layout="stack" />
+  <Bullets items={page.invariants.length > 0 ? [...page.invariants] : [copy.noInvariants]} />
 </section>
 
 {
   page.doNot.length > 0 && (
     <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="do-not" title={componentCopy.doNot} size="md" layout="stack" />
+      <SectionHead as="h2" id="do-not" title={copy.doNot} size="md" layout="stack" />
       <Bullets items={[...page.doNot]} />
     </section>
   )

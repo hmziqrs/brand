@@ -1,0 +1,397 @@
+{
+  "chip": {
+    "title": "الشارة",
+    "visual": "زر أو رابط على شكل كبسولة مضغوطة، مع نقطة لونية اختيارية وعدّاد",
+    "sections": {
+      "pressed": {
+        "title": "مضغوط",
+        "text": "حالة الضغط: aria-pressed، مع border-foreground و text-foreground عند التفعيل"
+      },
+      "link": {
+        "title": "رابط",
+        "text": "يعرض عنصر رابط بدلًا من زر عند تمرير href"
+      },
+      "tone": {
+        "title": "النبرة اللونية",
+        "text": "نقطة تمييز بلون النبرة قبل النص"
+      },
+      "count": {
+        "title": "العدّاد",
+        "text": "عدّاد يُعرض كعنصر Tag بعد النص"
+      },
+      "topic-chips": {
+        "title": "TopicChips",
+        "text": "صف ملتف من أزرار الكبسولات، واحد مضغوط في كل مرة، مع نقاط لونية اختيارية"
+      },
+      "filter-chip": {
+        "title": "FilterChip",
+        "text": "كبسولة بعدّاد للتحديد تفتح قائمة من مربعات الاختيار"
+      }
+    },
+    "recipes": [
+      {
+        "need": "صف موضوعات أو تصفية باختيار واحد",
+        "compose": "Chip مع pressed داخل صف flex-wrap (هذا ما تطبّقه TopicChips)"
+      },
+      {
+        "need": "تصفية متعددة الاختيارات بنافذة منبثقة",
+        "compose": "FilterChip (قائمة مربعات اختيار داخل نافذة منبثقة، والملخص على زر الفتح)"
+      },
+      {
+        "need": "صف تصفية لسجل التغييرات مع زر لإظهار الأقدم",
+        "compose": "ReleaseFilters (TopicChips للأنواع، وChip مع pressed لإظهار الإصدارات الأقدم)"
+      }
+    ],
+    "invariants": ["data-slot=chip على كل شارة", "يُرسل TopicChips الحدث topic-change عند النقر في حزمة Astro"],
+    "doNot": ["نسخ أصناف الكبسولة المضغوطة", "استخدام TabStrip لكبسولات ملتفة"]
+  },
+  "search": {
+    "title": "البحث",
+    "visual": "حقل بحث مع أيقونة عدسة مكبّرة في البداية، بحد أقصى 26rem",
+    "sections": {
+      "search-box": {
+        "title": "SearchBox",
+        "text": "حقل بحث مع أيقونة عدسة مكبّرة في البداية، بحد أقصى 26rem"
+      },
+      "docs-search": {
+        "title": "DocsSearch",
+        "text": "زر فتح البحث مع تلميح اختصار لوحة المفاتيح يفتح حوارًا زجاجيًا لنتائج التوثيق"
+      },
+      "ui-command": {
+        "title": "UiCommand",
+        "text": "قائمة أوامر قابلة للتصفية تضم مجموعات وعناصر وتلميحات اختصارات"
+      },
+      "command-palette": {
+        "title": "CommandPalette",
+        "text": "لوحة أوامر زجاجية مع حقل بحث ونتائج مجمّعة وتلميحات مفاتيح، مدمجة في الصفحة أو كحوار"
+      },
+      "search-modal": {
+        "title": "SearchModal",
+        "text": "حوار زجاجي مع حقل بحث وقائمة نتائج وتلميحات مفاتيح فوق صفحة معتمة"
+      }
+    }
+  },
+  "file-drop": {
+    "title": "إفلات الملفات",
+    "visual": "منطقة إفلات بإطار متقطع وتسمية مع زر تصفّح وقائمة بالملفات المختارة",
+    "sections": {
+      "file-drop": {
+        "title": "FileDrop",
+        "text": "منطقة إفلات بإطار متقطع وتسمية مع زر تصفّح وقائمة بالملفات المختارة"
+      }
+    }
+  },
+  "preferences": {
+    "title": "التفضيلات",
+    "visual": "زر أيقونة مربع للتبديل بين الوضع الفاتح والداكن",
+    "sections": {
+      "theme-toggle": {
+        "title": "ThemeToggle",
+        "text": "زر أيقونة مربع للتبديل بين الوضع الفاتح والداكن"
+      },
+      "locale-switcher": {
+        "title": "LocaleSwitcher",
+        "text": "زر شفاف بأيقونة اللغة يفتح قائمة باللغات"
+      },
+      "locale-suggest": {
+        "title": "LocaleSuggest",
+        "text": "شريط عائم يقترح لغة المتصفح مع زرّي التبديل والإغلاق"
+      }
+    }
+  },
+  "rail": {
+    "title": "المسار الجانبي",
+    "visual": "مسار روابط عمودي بمؤشر نشط منزلق؛ يدعم أوضاع route و scroll-spy و static",
+    "sections": {
+      "route": {
+        "title": "مشغّل المسار (route)",
+        "text": "شجرة صفحات الموقع أو التوثيق؛ القيمة current = slug مع aria-current=page"
+      },
+      "scrollspy": {
+        "title": "مشغّل تتبّع التمرير (scrollspy)",
+        "text": "أقسام الصفحة الحالية (aria-current=location و data-slot=\"toc\")"
+      },
+      "static": {
+        "title": "المشغّل الثابت (static)",
+        "text": "العنصر الأب يملك قيمة current مع aria-current=location"
+      },
+      "numbered": {
+        "title": "مرقّم",
+        "text": "رقم من خانتين قبل كل تسمية"
+      },
+      "marker": {
+        "title": "المؤشر",
+        "text": "خط نشط منزلق"
+      },
+      "collapsible": {
+        "title": "قابل للطي",
+        "text": "مجموعات معنونة تُطوى خلف عنوان قابل للفتح والإغلاق"
+      },
+      "parts": {
+        "title": "الأجزاء",
+        "text": "يؤلّفها المكوّن الأساسي: RailGroup و RailItem."
+      },
+      "post-contents": {
+        "title": "PostContents",
+        "text": "محتويات المقال كقائمة مضمّنة أو مسار جانبي أو زر عائم مع مؤشر تقدّم القراءة"
+      },
+      "docs-sidebar": {
+        "title": "DocsSidebar",
+        "text": "شريط جانبي قابل للطي لمجموعات التوثيق مع شارات وأسهم للروابط الخارجية"
+      }
+    },
+    "recipes": [
+      {
+        "need": "الشريط الجانبي الأيسر للتوثيق",
+        "compose": "DocsSidebar (Rail مع groups و collapsible و marker و driver=route)"
+      },
+      {
+        "need": "قسم «في هذه الصفحة» الأيمن",
+        "compose": "PostContents مع variant=rail (Rail مع driver=scrollspy و data-slot=toc)"
+      },
+      {
+        "need": "جدول محتويات المدونة",
+        "compose": "PostContents مع variant=inline|float|left|right"
+      },
+      {
+        "need": "تنقّل موضوعات الأسئلة الشائعة",
+        "compose": "Rail مع driver=scrollspy و data-slot=faq-topics"
+      }
+    ],
+    "invariants": [
+      "تقرأ أداة brand-core/firebase-analytics السمة [data-slot=toc] لتسجيل toc_click",
+      "في RTL: يوضع المؤشر انطلاقًا من البداية السطرية (inline-start)"
+    ],
+    "doNot": [
+      "كتابة قائمة روابط عمودية جديدة باستخدام border-s",
+      "تغليف Rail فقط لتحديد قيمة افتراضية لخاصية واحدة",
+      "نسخ سلسلة أصناف railItem"
+    ]
+  },
+  "tab-strip": {
+    "title": "شريط التبويبات",
+    "visual": "شريط تبويبات بمظهر مقسّم أو بخط سفلي يبدّل اللوحات أو يربط بين الصفحات أو يحفظ خيارات مضغوطة",
+    "sections": {
+      "panel": {
+        "title": "مشغّل اللوحات (panel)",
+        "text": "تبديل اللوحات في مكانها (role=tablist و aria-selected)"
+      },
+      "route": {
+        "title": "مشغّل المسار (route)",
+        "text": "روابط بين الصفحات (aria-current=page)"
+      },
+      "pressed": {
+        "title": "مشغّل الضغط (pressed)",
+        "text": "عوامل تصفية وإعدادات أحادية الاختيار من N بدون لوحات (aria-pressed)"
+      },
+      "segmented": {
+        "title": "مقسّم",
+        "text": "مجموعة صغيرة ذات إطار مع تلوين العنصر المحدد"
+      },
+      "line": {
+        "title": "خط سفلي",
+        "text": "خط أسفل العنصر المحدد، لتبويبات الصفحات أو الأقسام"
+      },
+      "icons": {
+        "title": "الأيقونات",
+        "text": "أيقونة قبل التسمية في أي نمط أو مشغّل. وهي زخرفية، لذا تبقى التسمية هي الاسم الميسّر"
+      },
+      "tabs": {
+        "title": "Tabs",
+        "text": "تبويبات بشكل كبسولات مع رفع التبويب النشط فوق لوحته"
+      }
+    },
+    "recipes": [
+      {
+        "need": "مبدّل مدير الحزم في InstallBlock",
+        "compose": "TabStrip مع variant=segmented و driver=pressed"
+      },
+      {
+        "need": "إصدارات كتلة الشيفرة",
+        "compose": "TabStrip مع variant=segmented و driver=panel"
+      },
+      {
+        "need": "أنواع ملاحظات الإصدار",
+        "compose": "TabStrip مع variant=segmented و driver=panel"
+      }
+    ],
+    "invariants": [
+      "يُعرض العدّاد دائمًا باستخدام Tag",
+      "في panel و route: مفاتيح الأسهم تنقل التحديد، و Home/End تقفز للبداية والنهاية، و RTL تعكس اتجاه الأسهم"
+    ],
+    "doNot": [
+      "بناء أزرار role=tab يدويًا",
+      "صنع عدّاد بشكل كبسولة يدويًا",
+      "تغليف TabStrip فقط لتحديد قيمة افتراضية لـ variant"
+    ]
+  },
+  "menu": {
+    "title": "القائمة",
+    "visual": "قائمة عناصر ومربعات اختيار وقوائم فرعية تفتح أسفل زر",
+    "sections": {
+      "dropdown-menu": {
+        "title": "DropdownMenu",
+        "text": "قائمة عناصر ومربعات اختيار وقوائم فرعية تفتح أسفل زر"
+      },
+      "context-menu": {
+        "title": "ContextMenu",
+        "text": "قائمة إجراءات تفتح بالنقر بزر الفأرة الأيمن على مساحة محددة"
+      },
+      "row-actions": {
+        "title": "RowActions",
+        "text": "زر نقاط حذف شفاف في نهاية الصف يفتح قائمة منسدلة لإجراءات الصف"
+      },
+      "menubar": {
+        "title": "Menubar",
+        "text": "شريط أفقي لقوائم التطبيق مثل File و Edit مع قوائم فرعية"
+      },
+      "navigation-menu": {
+        "title": "NavigationMenu",
+        "text": "قائمة أفقية تفتح عناصرها لوحات منبثقة من الروابط"
+      }
+    }
+  },
+  "nav-bar": {
+    "title": "شريط التنقّل",
+    "visual": "شريط علوي مثبت يضم العلامة والروابط وقوائم details المنسدلة ومنطقة النهاية وقائمة للهاتف",
+    "sections": {
+      "nav-bar": {
+        "title": "NavBar",
+        "text": "شريط علوي مثبت يضم العلامة والروابط وقوائم details المنسدلة ومنطقة النهاية وقائمة للهاتف"
+      }
+    }
+  },
+  "breadcrumb": {
+    "title": "مسار التنقّل",
+    "visual": "صف من الروابط تفصل بينها أسهم صغيرة وينتهي بالصفحة الحالية",
+    "sections": {
+      "breadcrumb": {
+        "title": "Breadcrumb",
+        "text": "صف من الروابط تفصل بينها أسهم صغيرة وينتهي بالصفحة الحالية"
+      }
+    }
+  },
+  "pagination": {
+    "title": "ترقيم الصفحات",
+    "visual": "صف من روابط الصفحات المرقّمة مع نقاط اختصار وزرّي السابق والتالي",
+    "sections": {
+      "pagination": {
+        "title": "Pagination",
+        "text": "صف من روابط الصفحات المرقّمة مع نقاط اختصار وزرّي السابق والتالي"
+      },
+      "table-pagination": {
+        "title": "TablePagination",
+        "text": "شريط يعرض نطاق الصفوف ومحدد عدد الصفوف لكل صفحة وزرّي الصفحة السابقة والتالية"
+      }
+    }
+  },
+  "pager": {
+    "title": "المتنقّل بين الصفحات",
+    "visual": "رابط بسهم خافت مع تسمية، يظهر السهم قبل النص أو بعده حسب النوع",
+    "sections": {
+      "pager-link": {
+        "title": "PagerLink",
+        "text": "رابط بسهم خافت مع تسمية، يظهر السهم قبل النص أو بعده حسب النوع"
+      },
+      "docs-pager": {
+        "title": "DocsPager",
+        "text": "بطاقتان لصفحتَي التوثيق السابقة والتالية مع التسميات والعناوين"
+      }
+    }
+  },
+  "sidebar": {
+    "title": "الشريط الجانبي",
+    "visual": "لوحة جانبية قابلة للطي لمجموعات روابط التنقّل مع وضع الأيقونات",
+    "sections": {
+      "sidebar": {
+        "title": "Sidebar",
+        "text": "لوحة جانبية قابلة للطي لمجموعات روابط التنقّل مع وضع الأيقونات"
+      }
+    }
+  },
+  "copy-row": {
+    "title": "صف النسخ",
+    "visual": "صف ذو إطار يضم أمرًا أو رابطًا أو نصًا، وزر نسخ بتسمية أو بأيقونة فقط؛ بحجمَي البطاقة وأداة التحكم",
+    "sections": {
+      "card": {
+        "title": "البطاقة",
+        "text": "صف بطاقة بزوايا مستديرة وزر نسخ بتسمية"
+      },
+      "control": {
+        "title": "أداة التحكم",
+        "text": "صف مدمج لأداة تحكم وزر نسخ بأيقونة"
+      },
+      "fit": {
+        "title": "ملاءمة المحتوى",
+        "text": "يتقلص ليناسب محتواه"
+      },
+      "wide": {
+        "title": "واسع",
+        "text": "يحدّ العرض الأقصى عند 52rem"
+      },
+      "parts": {
+        "title": "الأجزاء",
+        "text": "يؤلّفها المكوّن الأساسي: CopyButton و Command."
+      }
+    },
+    "recipes": [
+      {
+        "need": "أمر التثبيت",
+        "compose": "CopyRow مع kind=command و size=card و copy=label"
+      },
+      {
+        "need": "مربع أمر مضمّن",
+        "compose": "CopyRow مع kind=command و size=control و width=wide و copy=icon"
+      },
+      {
+        "need": "رابط المشاركة",
+        "compose": "CopyRow مع kind=url و size=card و copy=label"
+      }
+    ],
+    "invariants": [
+      "يُرسل CopyButton الحدث brand:copied وتقرأه أداة التحليلات",
+      "لا يملك CopyRow دالة ردّ نداء في Astro: استمع للحدث brand:copied على الصف لأن CopyButton يمرّره للأعلى"
+    ],
+    "doNot": ["بناء صف نسخ يدويًا من div و CopyButton", "تغليف CopyRow لتحديد قيمة افتراضية لـ kind أو size"]
+  },
+  "code-block": {
+    "title": "كتلة الشيفرة",
+    "visual": "لوحة شيفرة بإطار مع تبويبات ملفات أو شريط عنوان وشريحة لغة وزر نسخ وأسطر شيفرة ملوّنة",
+    "sections": {
+      "code-block": {
+        "title": "CodeBlock",
+        "text": "لوحة شيفرة بإطار مع تبويبات ملفات أو شريط عنوان وشريحة لغة وزر نسخ وأسطر شيفرة ملوّنة"
+      },
+      "code-lines": {
+        "title": "CodeLines",
+        "text": "شبكة من أرقام الأسطر وأسطر أحادية العرض ملوّنة نحويًا مع تظليل خفيف لكل صف عند التحويم"
+      },
+      "inline-code": {
+        "title": "InlineCode",
+        "text": "نص أحادي العرض داخل شريحة خافتة مستديرة الزوايا بحجم 0.9em ضمن النص المتدفق"
+      },
+      "kbd": {
+        "title": "Kbd",
+        "text": "رموز مفاتيح صغيرة ذات إطار، منفردة أو مجمّعة، لعرض اختصارات لوحة المفاتيح"
+      }
+    }
+  },
+  "terminal": {
+    "title": "الطرفية",
+    "visual": "بطاقة داكنة مستديرة الزوايا مع شريط عنوان WindowChrome وأيقونة طرفية تحيط بمحتوى الطرفية",
+    "sections": {
+      "terminal-window": {
+        "title": "TerminalWindow",
+        "text": "بطاقة داكنة مستديرة الزوايا مع شريط عنوان WindowChrome وأيقونة طرفية تحيط بمحتوى الطرفية"
+      },
+      "terminal-body": {
+        "title": "TerminalBody",
+        "text": "منطقة تمرير مبطّنة بخط أحادي العرض، بحد أدنى للارتفاع 200px، تحتوي أسطر الطرفية"
+      },
+      "terminal-line": {
+        "title": "TerminalLine",
+        "text": "صف واحد في الطرفية يعرض أمرًا أو ملاحظة أو نتيجة أو مفتاحًا وقيمة أو سهم إخراج"
+      }
+    }
+  }
+}

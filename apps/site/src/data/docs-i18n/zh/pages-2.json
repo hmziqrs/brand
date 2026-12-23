@@ -1,0 +1,386 @@
+{
+  "chip": {
+    "title": "药丸标签",
+    "visual": "支持按下状态的药丸按钮或链接，可选色调圆点和计数",
+    "sections": {
+      "pressed": {
+        "title": "按下状态",
+        "text": "按下状态：开启时设置 aria-pressed，应用 border-foreground 和 text-foreground"
+      },
+      "link": {
+        "title": "链接",
+        "text": "传入 href 时渲染为链接而非按钮"
+      },
+      "tone": {
+        "title": "色调",
+        "text": "标签文字前显示对应色调的圆点标记"
+      },
+      "count": {
+        "title": "计数",
+        "text": "在标签文字后以 Tag 形式显示计数"
+      },
+      "topic-chips": {
+        "title": "TopicChips",
+        "text": "可换行的药丸按钮行，同时仅选中一项，可选色调圆点"
+      },
+      "filter-chip": {
+        "title": "FilterChip",
+        "text": "带已选计数的药丸按钮，点击打开复选框列表"
+      }
+    },
+    "recipes": [
+      {
+        "need": "单选主题或筛选行",
+        "compose": "在 flex-wrap 行中放置带 pressed 的 Chip（TopicChips 即此组合）"
+      },
+      {
+        "need": "带弹出层的多选筛选",
+        "compose": "FilterChip（弹出层中为复选框列表，触发器上显示摘要）"
+      },
+      {
+        "need": "带展开较早版本开关的更新日志筛选行",
+        "compose": "ReleaseFilters（TopicChips 用于分类，带 pressed 的 Chip 用于展开较早版本）"
+      }
+    ],
+    "invariants": ["每个 chip 都带有 data-slot=chip", "在 Astro 套件中，TopicChips 点击时会派发 topic-change 事件"],
+    "doNot": ["复制按下状态的药丸样式类", "用 TabStrip 实现可换行的药丸按钮"]
+  },
+  "search": {
+    "title": "搜索",
+    "visual": "左侧带放大镜图标的搜索输入框，最大宽度 26rem",
+    "sections": {
+      "search-box": {
+        "title": "SearchBox",
+        "text": "左侧带放大镜图标的搜索输入框，最大宽度 26rem"
+      },
+      "docs-search": {
+        "title": "DocsSearch",
+        "text": "带快捷键提示的搜索触发按钮，点击打开毛玻璃文档搜索对话框"
+      },
+      "ui-command": {
+        "title": "UiCommand",
+        "text": "可筛选的命令列表，包含分组、命令项和快捷键提示"
+      },
+      "command-palette": {
+        "title": "CommandPalette",
+        "text": "带搜索栏、分组结果和按键提示的毛玻璃命令面板，支持内联或对话框模式"
+      },
+      "search-modal": {
+        "title": "SearchModal",
+        "text": "在变暗页面上方弹出的毛玻璃对话框，包含搜索栏、结果列表和按键提示"
+      }
+    }
+  },
+  "file-drop": {
+    "title": "文件拖放",
+    "visual": "虚线拖放区域标签，带浏览按钮和已选文件列表",
+    "sections": {
+      "file-drop": {
+        "title": "FileDrop",
+        "text": "虚线拖放区域标签，带浏览按钮和已选文件列表"
+      }
+    }
+  },
+  "preferences": {
+    "title": "偏好设置",
+    "visual": "用于切换浅色和深色主题的方形图标按钮",
+    "sections": {
+      "theme-toggle": {
+        "title": "ThemeToggle",
+        "text": "用于切换浅色和深色主题的方形图标按钮"
+      },
+      "locale-switcher": {
+        "title": "LocaleSwitcher",
+        "text": "带语言图标的幽灵按钮，点击打开语言列表"
+      },
+      "locale-suggest": {
+        "title": "LocaleSuggest",
+        "text": "建议切换为浏览器语言的浮动横幅，带切换和关闭按钮"
+      }
+    }
+  },
+  "rail": {
+    "title": "导轨导航",
+    "visual": "带滑动激活指示线的纵向链接导轨，支持 route、scroll-spy 和 static 驱动模式",
+    "sections": {
+      "route": {
+        "title": "Route 驱动",
+        "text": "站点或文档页面树；current = slug（aria-current=page）"
+      },
+      "scrollspy": {
+        "title": "Scrollspy 驱动",
+        "text": "当前页面的各章节（aria-current=location，data-slot=\"toc\"）"
+      },
+      "static": {
+        "title": "Static 驱动",
+        "text": "由父组件维护 current（aria-current=location）"
+      },
+      "numbered": {
+        "title": "编号",
+        "text": "每项标签前显示两位数字序号"
+      },
+      "marker": {
+        "title": "指示线",
+        "text": "滑动的激活状态指示线"
+      },
+      "collapsible": {
+        "title": "可折叠",
+        "text": "带标题的分组可收起至展开标题下"
+      },
+      "parts": {
+        "title": "组成部件",
+        "text": "由基础组件组合而成：RailGroup、RailItem。"
+      },
+      "post-contents": {
+        "title": "PostContents",
+        "text": "文章目录，支持内联列表、侧边导轨或带阅读进度的浮动按钮"
+      },
+      "docs-sidebar": {
+        "title": "DocsSidebar",
+        "text": "可折叠的文档分组侧边栏，带徽章和外部链接箭头"
+      }
+    },
+    "recipes": [
+      {
+        "need": "左侧文档侧边栏",
+        "compose": "DocsSidebar（Rail groups collapsible marker driver=route）"
+      },
+      {
+        "need": "右侧“本页内容”",
+        "compose": "PostContents variant=rail（Rail driver=scrollspy，data-slot=toc）"
+      },
+      {
+        "need": "博客目录",
+        "compose": "PostContents variant=inline|float|left|right"
+      },
+      {
+        "need": "FAQ 主题导航",
+        "compose": "Rail driver=scrollspy data-slot=faq-topics"
+      }
+    ],
+    "invariants": [
+      "brand-core/firebase-analytics 的 toc_click 会读取 [data-slot=toc]",
+      "RTL：指示线从 inline-start 一侧定位"
+    ],
+    "doNot": ["用 border-s 手写新的纵向链接列表", "为了预设单个 prop 而封装 Rail", "复制 railItem 的类名字符串"]
+  },
+  "tab-strip": {
+    "title": "标签页条",
+    "visual": "分段或下划线外观的标签页条，用于切换面板、跳转页面或保持按下切换状态",
+    "sections": {
+      "panel": {
+        "title": "Panel 驱动",
+        "text": "就地切换面板（role=tablist，aria-selected）"
+      },
+      "route": {
+        "title": "Route 驱动",
+        "text": "在页面间跳转链接（aria-current=page）"
+      },
+      "pressed": {
+        "title": "Pressed 驱动",
+        "text": "不带面板的筛选器和多选一设置（aria-pressed）"
+      },
+      "segmented": {
+        "title": "分段式",
+        "text": "带边框的小型分组，选中项带浅色填充"
+      },
+      "line": {
+        "title": "下划线式",
+        "text": "选中项带下划线，适合页面或章节标签页"
+      },
+      "icons": {
+        "title": "图标",
+        "text": "任意变体或驱动模式下都可在标签文字前放置图标。图标仅作装饰，无障碍名称仍为标签文字"
+      },
+      "tabs": {
+        "title": "Tabs",
+        "text": "药丸形标签页，激活项抬升于面板上方"
+      }
+    },
+    "recipes": [
+      {
+        "need": "InstallBlock 中的包管理器切换",
+        "compose": "TabStrip variant=segmented driver=pressed"
+      },
+      {
+        "need": "代码块多版本切换",
+        "compose": "TabStrip variant=segmented driver=panel"
+      },
+      {
+        "need": "发布说明分类",
+        "compose": "TabStrip variant=segmented driver=panel"
+      }
+    ],
+    "invariants": ["计数始终使用 Tag", "panel 和 route 模式：方向键移动，Home/End 跳转首尾，RTL 下方向键反向"],
+    "doNot": ["手写 role=tab 按钮", "自行制作药丸形计数", "为了预设 variant 而封装 TabStrip"]
+  },
+  "menu": {
+    "title": "菜单",
+    "visual": "按钮下的菜单，包含菜单项、复选框和子菜单",
+    "sections": {
+      "dropdown-menu": {
+        "title": "DropdownMenu",
+        "text": "按钮下的菜单，包含菜单项、复选框和子菜单"
+      },
+      "context-menu": {
+        "title": "ContextMenu",
+        "text": "在区域上右键打开的操作菜单"
+      },
+      "row-actions": {
+        "title": "RowActions",
+        "text": "位于行尾的幽灵省略号按钮，点击打开该行的操作下拉菜单"
+      },
+      "menubar": {
+        "title": "Menubar",
+        "text": "如“文件”和“编辑”这样的横向应用菜单栏，支持子菜单"
+      },
+      "navigation-menu": {
+        "title": "NavigationMenu",
+        "text": "悬停或点击菜单项可展开链接浮层的横向菜单"
+      }
+    }
+  },
+  "nav-bar": {
+    "title": "导航栏",
+    "visual": "吸顶顶部栏，包含品牌标识、链接、details 下拉菜单、尾部插槽和移动端菜单",
+    "sections": {
+      "nav-bar": {
+        "title": "NavBar",
+        "text": "吸顶顶部栏，包含品牌标识、链接、details 下拉菜单、尾部插槽和移动端菜单"
+      }
+    }
+  },
+  "breadcrumb": {
+    "title": "面包屑",
+    "visual": "以尖括号分隔、末尾为当前页面的链接行",
+    "sections": {
+      "breadcrumb": {
+        "title": "Breadcrumb",
+        "text": "以尖括号分隔、末尾为当前页面的链接行"
+      }
+    }
+  },
+  "pagination": {
+    "title": "分页",
+    "visual": "带省略号、上一页和下一页的页码链接行",
+    "sections": {
+      "pagination": {
+        "title": "Pagination",
+        "text": "带省略号、上一页和下一页的页码链接行"
+      },
+      "table-pagination": {
+        "title": "TablePagination",
+        "text": "包含行范围文本、每页行数选择器以及上一页/下一页按钮的操作栏"
+      }
+    }
+  },
+  "pager": {
+    "title": "翻页链接",
+    "visual": "柔和色调的带标签箭头链接，箭头位置依类型置于文字前或后",
+    "sections": {
+      "pager-link": {
+        "title": "PagerLink",
+        "text": "柔和色调的带标签箭头链接，箭头位置依类型置于文字前或后"
+      },
+      "docs-pager": {
+        "title": "DocsPager",
+        "text": "分别指向文档上一页和下一页的两张卡片，带标签和标题"
+      }
+    }
+  },
+  "sidebar": {
+    "title": "侧边栏",
+    "visual": "分组导航链接的可折叠侧边面板，支持图标模式",
+    "sections": {
+      "sidebar": {
+        "title": "Sidebar",
+        "text": "分组导航链接的可折叠侧边面板，支持图标模式"
+      }
+    }
+  },
+  "copy-row": {
+    "title": "复制行",
+    "visual": "带边框的行，包含命令、URL 或文本以及带文字或仅图标的复制按钮；提供 card 和 control 两种尺寸",
+    "sections": {
+      "card": {
+        "title": "卡片",
+        "text": "圆角卡片行，带文字的复制按钮"
+      },
+      "control": {
+        "title": "控件",
+        "text": "紧凑控件行，仅图标的复制按钮"
+      },
+      "fit": {
+        "title": "自适应",
+        "text": "收缩至内容宽度"
+      },
+      "wide": {
+        "title": "宽版",
+        "text": "最大宽度限制为 52rem"
+      },
+      "parts": {
+        "title": "组成部件",
+        "text": "由基础组件组合而成：CopyButton、Command。"
+      }
+    },
+    "recipes": [
+      {
+        "need": "安装命令",
+        "compose": "CopyRow kind=command size=card copy=label"
+      },
+      {
+        "need": "内联命令框",
+        "compose": "CopyRow kind=command size=control width=wide copy=icon"
+      },
+      {
+        "need": "分享链接",
+        "compose": "CopyRow kind=url size=card copy=label"
+      }
+    ],
+    "invariants": [
+      "CopyButton 会派发 brand:copied 事件，供分析统计读取",
+      "CopyRow 没有 Astro 回调：请在行元素上监听 CopyButton 冒泡上来的 brand:copied 事件"
+    ],
+    "doNot": ["用 div 和 CopyButton 自行拼装复制行", "为了预设 kind 或 size 而封装 CopyRow"]
+  },
+  "code-block": {
+    "title": "代码块",
+    "visual": "带边框的代码面板，包含文件标签页或标题栏、语言标签、复制按钮和高亮代码行",
+    "sections": {
+      "code-block": {
+        "title": "CodeBlock",
+        "text": "带边框的代码面板，包含文件标签页或标题栏、语言标签、复制按钮和高亮代码行"
+      },
+      "code-lines": {
+        "title": "CodeLines",
+        "text": "由行号和语法高亮等宽代码行组成的网格，每行悬停时显示底色"
+      },
+      "inline-code": {
+        "title": "InlineCode",
+        "text": "柔和圆角底色中的等宽文本，在正文中字号为 0.9em"
+      },
+      "kbd": {
+        "title": "Kbd",
+        "text": "带边框的小型按键帽，可单独或成组使用，用于表示键盘快捷键"
+      }
+    }
+  },
+  "terminal": {
+    "title": "终端",
+    "visual": "深色圆角卡片，带 WindowChrome 标题栏和终端图标，用于包裹终端主体内容",
+    "sections": {
+      "terminal-window": {
+        "title": "TerminalWindow",
+        "text": "深色圆角卡片，带 WindowChrome 标题栏和终端图标，用于包裹终端主体内容"
+      },
+      "terminal-body": {
+        "title": "TerminalBody",
+        "text": "带内边距的等宽滚动区域，最小高度 200px，用于容纳终端行"
+      },
+      "terminal-line": {
+        "title": "TerminalLine",
+        "text": "单行终端内容，可显示命令、说明、结果、键值对或输出箭头"
+      }
+    }
+  }
+}

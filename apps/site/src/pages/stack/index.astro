@@ -1,107 +1,172 @@
 ---
+import { AppWindow, Code, Sparkles, Terminal, Type } from "@lucide/astro";
 import { site_stack_description } from "$paraglide/messages/site_stack_description.js";
 import { site_stack_group_ai } from "$paraglide/messages/site_stack_group_ai.js";
 import { site_stack_group_apps } from "$paraglide/messages/site_stack_group_apps.js";
-import { site_stack_group_checks } from "$paraglide/messages/site_stack_group_checks.js";
 import { site_stack_group_editors } from "$paraglide/messages/site_stack_group_editors.js";
 import { site_stack_group_look } from "$paraglide/messages/site_stack_group_look.js";
-import { site_stack_group_running_agents } from "$paraglide/messages/site_stack_group_running_agents.js";
 import { site_stack_group_shipping } from "$paraglide/messages/site_stack_group_shipping.js";
 import { site_stack_group_tooling } from "$paraglide/messages/site_stack_group_tooling.js";
 import { site_stack_group_websites } from "$paraglide/messages/site_stack_group_websites.js";
 import { site_stack_hero_title } from "$paraglide/messages/site_stack_hero_title.js";
-import { site_stack_past_flutter } from "$paraglide/messages/site_stack_past_flutter.js";
-import { site_stack_past_pnpm } from "$paraglide/messages/site_stack_past_pnpm.js";
-import { site_stack_past_react } from "$paraglide/messages/site_stack_past_react.js";
-import { site_stack_past_title } from "$paraglide/messages/site_stack_past_title.js";
 import { site_stack_title } from "$paraglide/messages/site_stack_title.js";
 import Container from "#brand/blocks/site/container.astro";
-import { siAstro, siBun, siClaude, siCloudflare, siGhostty, siGithub, siGooglegemini, siHelix, siLucide, siOpencode, siOxc, siRust, siStorybook, siSvelte, siTailwindcss, siTauri, siThreedotjs, siTypescript, siXcode, siZedindustries } from "simple-icons";
 import BrandIcon from "#brand/components/brand-icon.astro";
+import Rings from "#brand/components/rings.astro";
+import {
+  siAstro,
+  siBun,
+  siClaude,
+  siCloudflare,
+  siDeepseek,
+  siGithub,
+  siJetbrains,
+  siLucide,
+  siOpencode,
+  siRust,
+  siShadcnui,
+  siSimpleicons,
+  siSvelte,
+  siTailwindcss,
+  siTauri,
+  siThreedotjs,
+  siTypescript,
+  siXcode,
+  siZedindustries,
+} from "simple-icons";
 import PageHero from "#src/components/page/page-hero.astro";
-import PageSection from "#src/components/page/page-section.astro";
 import Site from "#src/layouts/Site.astro";
 
-type Tool = { name: string; icon?: { path: string; title?: string } };
+type LineName = "app" | "code" | "sparkles" | "terminal" | "type";
 
-const groups: { name: string; tools: Tool[] }[] = [
-  {
-    name: site_stack_group_websites(),
-    tools: [{ name: "Astro", icon: siAstro }, { name: "Starwind UI" }, { name: "SvelteKit", icon: siSvelte }, { name: "shadcn-svelte" }, { name: "Tailwind 4", icon: siTailwindcss }, { name: "three.js", icon: siThreedotjs }],
-  },
-  {
-    name: site_stack_group_apps(),
-    tools: [{ name: "Rust", icon: siRust }, { name: "GPUI" }, { name: "Dioxus" }, { name: "Tauri", icon: siTauri }],
-  },
-  {
-    name: site_stack_group_ai(),
-    tools: [{ name: "Claude Code", icon: siClaude }, { name: "Codex" }, { name: "Gemini CLI", icon: siGooglegemini }, { name: "OpenCode", icon: siOpencode }, { name: "DeepSeek" }, { name: "ZCode" }],
-  },
-  {
-    name: site_stack_group_running_agents(),
-    tools: [{ name: "herdr-core" }, { name: "agent-browser" }],
-  },
-  {
-    name: site_stack_group_editors(),
-    tools: [{ name: "Zed", icon: siZedindustries }, { name: "VS Code" }, { name: "Xcode", icon: siXcode }, { name: "Helix", icon: siHelix }, { name: "Ghostty", icon: siGhostty }, { name: "Zellij" }],
-  },
-  {
-    name: site_stack_group_tooling(),
-    tools: [{ name: "Bun", icon: siBun }, { name: "TypeScript", icon: siTypescript }, { name: "Storybook", icon: siStorybook }],
-  },
-  {
-    name: site_stack_group_checks(),
-    tools: [{ name: "oxlint", icon: siOxc }, { name: "brand-check" }, { name: "svelte-check", icon: siSvelte }, { name: "astro check", icon: siAstro }, { name: "Playwright" }],
-  },
-  {
-    name: site_stack_group_look(),
-    tools: [{ name: "Onest" }, { name: "JetBrains Mono" }, { name: "Lucide", icon: siLucide }, { name: "Simple Icons" }],
-  },
-  {
-    name: site_stack_group_shipping(),
-    tools: [{ name: "Cloudflare Workers", icon: siCloudflare }, { name: "GitHub", icon: siGithub }],
-  },
-];
-const past = [
-  ["Flutter", site_stack_past_flutter()],
-  ["React", site_stack_past_react()],
-  ["pnpm", site_stack_past_pnpm()],
+type Tool = {
+  name: string;
+  icon?: { path: string; title?: string };
+  line?: LineName;
+};
+
+type Group = {
+  title: string;
+  items: Tool[];
+};
+
+const lineIcons = {
+  app: AppWindow,
+  code: Code,
+  sparkles: Sparkles,
+  terminal: Terminal,
+  type: Type,
+} as const;
+
+const columns: Group[][] = [
+  [
+    {
+      title: site_stack_group_websites(),
+      items: [
+        { name: "Astro", icon: siAstro },
+        { name: "SvelteKit", icon: siSvelte },
+        { name: "shadcn", icon: siShadcnui },
+        { name: "Tailwind 4", icon: siTailwindcss },
+        { name: "three.js", icon: siThreedotjs },
+      ],
+    },
+    {
+      title: site_stack_group_apps(),
+      items: [
+        { name: "Rust", icon: siRust },
+        { name: "NativeShell", line: "app" },
+        { name: "Tauri", icon: siTauri },
+      ],
+    },
+  ],
+  [
+    {
+      title: site_stack_group_ai(),
+      items: [
+        { name: "Claude Code", icon: siClaude },
+        { name: "Codex", line: "sparkles" },
+        { name: "Antigravity CLI", line: "terminal" },
+        { name: "OpenCode", icon: siOpencode },
+        { name: "DeepSeek", icon: siDeepseek },
+      ],
+    },
+    {
+      title: site_stack_group_editors(),
+      items: [
+        { name: "Zed", icon: siZedindustries },
+        { name: "VS Code", line: "code" },
+        { name: "Xcode", icon: siXcode },
+      ],
+    },
+  ],
+  [
+    {
+      title: site_stack_group_tooling(),
+      items: [
+        { name: "Bun", icon: siBun },
+        { name: "TypeScript", icon: siTypescript },
+      ],
+    },
+    {
+      title: site_stack_group_look(),
+      items: [
+        { name: "Onest", line: "type" },
+        { name: "JetBrains Mono", icon: siJetbrains },
+        { name: "Lucide", icon: siLucide },
+        { name: "Simple Icons", icon: siSimpleicons },
+      ],
+    },
+    {
+      title: site_stack_group_shipping(),
+      items: [
+        { name: "Cloudflare Workers", icon: siCloudflare },
+        { name: "GitHub", icon: siGithub },
+      ],
+    },
+  ],
 ];
 ---
 
 <Site title={site_stack_title()} description={site_stack_description()}>
-  <PageHero title={site_stack_hero_title()} />
-  <div class="pb-16 md:pb-24">
-    <Container size="wide" class="py-12 md:py-16">
-      <ul>
+  <PageHero title={site_stack_hero_title()}>
+    <Fragment slot="visual">
+      <div class="flex h-full items-center justify-end">
+        <Rings seed="stack" class="w-full max-w-sm" />
+      </div>
+    </Fragment>
+  </PageHero>
+  <section class="pb-16 md:pb-24">
+    <Container size="wide">
+      <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
         {
-          groups.map((group) => (
-            <li class="flex flex-col gap-4 border-t border-foreground/10 py-8">
-              <h2 class="text-lg font-medium">{group.name}</h2>
-              <ul class="flex flex-wrap gap-2">
-                {group.tools.map((tool) => (
-                  <li class="flex items-center gap-2 rounded-full px-4 py-2 text-sm ring-1 ring-foreground/10">
-                    {tool.icon && <BrandIcon icon={tool.icon} class="size-4" />}
-                    {tool.name}
-                  </li>
-                ))}
-              </ul>
-            </li>
+          columns.map((column) => (
+            <div class="flex min-w-0 flex-col gap-12">
+              {column.map((group) => (
+                <section class="flex min-w-0 flex-col">
+                  <h2 class="border-t border-foreground/10 pt-6 pb-4 text-sm font-medium text-muted-foreground">
+                    {group.title}
+                  </h2>
+                  <ul class="flex flex-col">
+                    {group.items.map((tool) => {
+                      const Line = tool.line ? lineIcons[tool.line] : undefined;
+                      return (
+                        <li class="flex min-w-0 items-center gap-3 py-3 text-foreground">
+                          {tool.icon ? (
+                            <BrandIcon icon={tool.icon} class="text-muted-foreground" />
+                          ) : (
+                            Line && <Line class="lucide size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                          )}
+                          <span class="text-lg font-medium" dir="ltr">{tool.name}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
           ))
         }
-      </ul>
+      </div>
     </Container>
-    <PageSection title={site_stack_past_title()}>
-      <ul>
-        {
-          past.map(([tool, why]) => (
-            <li class="flex flex-col gap-1 border-t border-foreground/10 py-6">
-              <s class="text-lg font-medium text-balance decoration-2">{tool}</s>
-              <span class="text-muted-foreground text-pretty">{why}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </PageSection>
-  </div>
+  </section>
 </Site>

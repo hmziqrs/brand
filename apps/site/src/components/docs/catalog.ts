@@ -2,8 +2,49 @@ import { DOCS_GROUPS, docsPages, type DocsPage, type PropsTable } from "@hmziqrs
 import registry from "@hmziqrs/brand-roster/registry.json";
 import type { CodeFile } from "@hmziqrs/brand-core/code-tokenize";
 import type { DocsMenuGroup } from "@hmziqrs/brand-core/docs-reference";
+import { localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
 import type { DocsSearchItem } from "@hmziqrs/brand-core/props";
+import { baseLocale, locales } from "$paraglide/runtime.js";
+import { docs_component_all_recipes } from "$paraglide/messages/docs_component_all_recipes.js";
+import { docs_component_compose } from "$paraglide/messages/docs_component_compose.js";
+import { docs_component_copied } from "$paraglide/messages/docs_component_copied.js";
+import { docs_component_copy_link } from "$paraglide/messages/docs_component_copy_link.js";
+import { docs_component_default } from "$paraglide/messages/docs_component_default.js";
+import { docs_component_do_not } from "$paraglide/messages/docs_component_do_not.js";
+import { docs_component_framework } from "$paraglide/messages/docs_component_framework.js";
+import { docs_component_import } from "$paraglide/messages/docs_component_import.js";
+import { docs_component_invariants } from "$paraglide/messages/docs_component_invariants.js";
+import { docs_component_need } from "$paraglide/messages/docs_component_need.js";
+import { docs_component_no_invariants } from "$paraglide/messages/docs_component_no_invariants.js";
+import { docs_component_no_props } from "$paraglide/messages/docs_component_no_props.js";
+import { docs_component_no_recipes } from "$paraglide/messages/docs_component_no_recipes.js";
+import { docs_component_optional } from "$paraglide/messages/docs_component_optional.js";
+import { docs_component_piece } from "$paraglide/messages/docs_component_piece.js";
+import { docs_component_prop } from "$paraglide/messages/docs_component_prop.js";
+import { docs_component_props } from "$paraglide/messages/docs_component_props.js";
+import { docs_component_recipes } from "$paraglide/messages/docs_component_recipes.js";
+import { docs_component_replaces } from "$paraglide/messages/docs_component_replaces.js";
+import { docs_component_required } from "$paraglide/messages/docs_component_required.js";
+import { docs_component_requirement } from "$paraglide/messages/docs_component_requirement.js";
+import { docs_component_slot } from "$paraglide/messages/docs_component_slot.js";
+import { docs_component_slots } from "$paraglide/messages/docs_component_slots.js";
+import { docs_component_type } from "$paraglide/messages/docs_component_type.js";
+import { docs_preview_dark } from "$paraglide/messages/docs_preview_dark.js";
+import { docs_preview_direction } from "$paraglide/messages/docs_preview_direction.js";
+import { docs_preview_full } from "$paraglide/messages/docs_preview_full.js";
+import { docs_preview_kit } from "$paraglide/messages/docs_preview_kit.js";
+import { docs_preview_light } from "$paraglide/messages/docs_preview_light.js";
+import { docs_preview_narrow } from "$paraglide/messages/docs_preview_narrow.js";
+import { docs_preview_preview } from "$paraglide/messages/docs_preview_preview.js";
+import { docs_preview_svelte_only } from "$paraglide/messages/docs_preview_svelte_only.js";
+import { docs_preview_tabs } from "$paraglide/messages/docs_preview_tabs.js";
+import { docs_preview_theme } from "$paraglide/messages/docs_preview_theme.js";
+import { docs_preview_width } from "$paraglide/messages/docs_preview_width.js";
+import { docs_shell_contents } from "$paraglide/messages/docs_shell_contents.js";
+import { docs_shell_menu } from "$paraglide/messages/docs_shell_menu.js";
 import propsJson from "#src/data/props.json";
+import { docsGroupTitle, docsPageTitle, localizeDocsPage } from "#src/lib/docs-i18n.ts";
+import site from "#src/site.ts";
 import cliPiecesJson from "../../../../../packages/brand-roster/cli-registry-pieces.json";
 
 type CliSlots = string[] | { svelte?: string[]; astro?: string[] };
@@ -32,60 +73,77 @@ const guideKeys = new Set(Object.keys(import.meta.glob("../../pages/docs/*.astro
 
 const props: PropsTable = propsJson;
 
-export const previewCopy = {
-  tabs: "Example views",
-  preview: "Preview",
-  svelte: "Svelte",
-  astro: "Astro",
-  svelteOnly: "Svelte only",
-  kit: "Kit",
-  direction: "Direction",
-  theme: "Theme",
-  ltr: "LTR",
-  rtl: "RTL",
-  light: "Light",
-  dark: "Dark",
-  width: "Width",
-  full: "Full",
-  narrow: "Narrow",
-} as const;
+export function localizedDocsHref(path: string, locale: string): string {
+  return localizedHrefFor(locale, {
+    locales,
+    baseLocale,
+    basePath: site.basePath,
+    trailingSlash: site.trailingSlash,
+  })(path);
+}
 
-export const componentCopy = {
-  recipes: "Recipes",
-  need: "Need",
-  compose: "Compose",
-  replaces: "Replaces",
-  props: "Props",
-  prop: "Prop",
-  type: "Type",
-  defaultValue: "Default",
-  optional: "Optional",
-  required: "Required",
-  requirement: "Requirement",
-  copyLink: "Copy link",
-  copiedLink: "Copied",
-  importLabel: "Import",
-  slots: "Slots",
-  slot: "Slot",
-  piece: "Component",
-  framework: "Framework",
-  both: "Svelte, Astro",
-  allRecipes: "Browse recipes",
-  invariants: "Invariants",
-  noRecipes: "No composition recipe is recorded for this piece.",
-  noProps: "No props type is recorded for this piece.",
-  noInvariants: "No data-slot or event contract is recorded for this piece.",
-  doNot: "Do not",
-} as const;
+export function previewCopy() {
+  return {
+    tabs: docs_preview_tabs(),
+    preview: docs_preview_preview(),
+    svelte: "Svelte",
+    astro: "Astro",
+    svelteOnly: docs_preview_svelte_only(),
+    kit: docs_preview_kit(),
+    direction: docs_preview_direction(),
+    theme: docs_preview_theme(),
+    ltr: "LTR",
+    rtl: "RTL",
+    light: docs_preview_light(),
+    dark: docs_preview_dark(),
+    width: docs_preview_width(),
+    full: docs_preview_full(),
+    narrow: docs_preview_narrow(),
+  };
+}
 
-export const guideCopy = {
-  framework: "Framework",
-} as const;
+export function componentCopy() {
+  return {
+    recipes: docs_component_recipes(),
+    need: docs_component_need(),
+    compose: docs_component_compose(),
+    replaces: docs_component_replaces(),
+    props: docs_component_props(),
+    prop: docs_component_prop(),
+    type: docs_component_type(),
+    defaultValue: docs_component_default(),
+    optional: docs_component_optional(),
+    required: docs_component_required(),
+    requirement: docs_component_requirement(),
+    copyLink: docs_component_copy_link(),
+    copiedLink: docs_component_copied(),
+    importLabel: docs_component_import(),
+    slots: docs_component_slots(),
+    slot: docs_component_slot(),
+    piece: docs_component_piece(),
+    framework: docs_component_framework(),
+    both: "Svelte, Astro",
+    allRecipes: docs_component_all_recipes(),
+    invariants: docs_component_invariants(),
+    noRecipes: docs_component_no_recipes(),
+    noProps: docs_component_no_props(),
+    noInvariants: docs_component_no_invariants(),
+    doNot: docs_component_do_not(),
+  };
+}
 
-export const shellCopy = {
-  menu: "Browse docs",
-  contents: "On this page",
-} as const;
+export function guideCopy() {
+  return {
+    framework: docs_component_framework(),
+  };
+}
+
+export function shellCopy() {
+  return {
+    menu: docs_shell_menu(),
+    contents: docs_shell_contents(),
+  };
+}
 
 export function demoExists(slug: string, name: string): boolean {
   return demoKeys.has(`../../demos/${slug}/${name}.astro`) || demoKeys.has(`../../demos/${slug}/${name}.svelte`);
@@ -113,12 +171,12 @@ export function foundationPages(): DocsPage[] {
   return docsPages().filter((page) => page.kind === "foundation" && pageExists(page.kind, page.slug));
 }
 
-export function sidebarMenu(): DocsMenuGroup[] {
+export function sidebarMenu(locale: string = baseLocale): DocsMenuGroup[] {
   return DOCS_GROUPS.flatMap((group) => {
     const pages = group.pages
       .filter((page) => pageExists(page.kind, page.slug))
-      .map((page) => ({ title: page.title, slug: page.slug }));
-    return pages.length > 0 ? [{ group: group.title, pages }] : [];
+      .map((page) => ({ title: docsPageTitle(page.slug, page.title, locale), slug: page.slug }));
+    return pages.length > 0 ? [{ group: docsGroupTitle(group.title, locale), pages }] : [];
   });
 }
 
@@ -137,19 +195,22 @@ function docsSearchLede(full: DocsPage | undefined): string | undefined {
   return sectionTitles !== "" ? sectionTitles : undefined;
 }
 
-export function docsSearchItems(): DocsSearchItem[] {
-  const bySlug = new Map(docsPages().map((page) => [page.slug, page]));
+export function docsSearchItems(locale: string = baseLocale): DocsSearchItem[] {
+  const bySlug = new Map(docsPages().map((page) => [page.slug, localizeDocsPage(page, locale)]));
   return orderedDocsPages().map(({ group, page }) => ({
-    title: page.title,
-    href: page.href,
+    title: docsPageTitle(page.slug, page.title, locale),
+    href: localizedDocsHref(page.href, locale),
     slug: page.slug,
-    locale: "en",
-    group,
+    locale,
+    group: docsGroupTitle(group, locale),
     lede: docsSearchLede(bySlug.get(page.slug)),
   }));
 }
 
-export function docsNeighbors(slug: string): {
+export function docsNeighbors(
+  slug: string,
+  locale: string = baseLocale,
+): {
   prev?: { title: string; href: string };
   next?: { title: string; href: string };
 } {
@@ -159,13 +220,18 @@ export function docsNeighbors(slug: string): {
   const before = ordered[index - 1]?.page;
   const after = ordered[index + 1]?.page;
   return {
-    prev: before ? { title: before.title, href: before.href } : undefined,
-    next: after ? { title: after.title, href: after.href } : undefined,
+    prev: before
+      ? { title: docsPageTitle(before.slug, before.title, locale), href: localizedDocsHref(before.href, locale) }
+      : undefined,
+    next: after
+      ? { title: docsPageTitle(after.slug, after.title, locale), href: localizedDocsHref(after.href, locale) }
+      : undefined,
   };
 }
 
-export function hrefForSlug(slug: string): string {
-  return docsPages().find((page) => page.slug === slug)?.href ?? "/docs/";
+export function hrefForSlug(slug: string, locale: string = baseLocale): string {
+  const href = docsPages().find((page) => page.slug === slug)?.href ?? "/docs/";
+  return localizedDocsHref(href, locale);
 }
 
 const IMPORT_ENTRY_PATTERN = /^(svelte|astro)\s+`([^`]+)`$/i;
@@ -181,7 +247,7 @@ export function importFiles(page: DocsPage): CodeFile[] {
       if (!match) return [];
       const [, framework, code] = match;
       if (!framework || !code) return [];
-      const label = framework.toLowerCase() === "svelte" ? previewCopy.svelte : previewCopy.astro;
+      const label = framework.toLowerCase() === "svelte" ? "Svelte" : "Astro";
       return [{ label, code, lang: "typescript" as const }];
     });
 }
@@ -260,11 +326,11 @@ function entrySlots(entry: CliPieceEntry): { name: string; frameworks: string }[
   const { slots } = entry;
   if (!slots) return [];
   if (Array.isArray(slots)) {
-    return slots.map((name) => ({ name, frameworks: componentCopy.both }));
+    return slots.map((name) => ({ name, frameworks: "Svelte, Astro" }));
   }
   const byName = new Map<string, Set<string>>();
-  addFrameworkSlots(byName, slots.svelte, previewCopy.svelte);
-  addFrameworkSlots(byName, slots.astro, previewCopy.astro);
+  addFrameworkSlots(byName, slots.svelte, "Svelte");
+  addFrameworkSlots(byName, slots.astro, "Astro");
   return [...byName.entries()].map(([name, frameworks]) => ({
     name,
     frameworks: [...frameworks].join(", "),

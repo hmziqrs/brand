@@ -15,11 +15,12 @@ const blockPaths = CATEGORIES.flatMap((category) => [
   `/blocks/${category.slug}/`,
   ...category.entries.flatMap((entry) => (entry.href ? [entry.href] : [])),
 ]);
-const englishOnlyPaths = [...new Set([...staticPaths, ...docsPaths, ...blockPaths])];
+const englishOnlyPaths = [...new Set([...staticPaths, ...blockPaths])];
+const localizedPaths = [...new Set([...LOCALIZED_SITE_PATHS, ...docsPaths])];
 
 export const GET: APIRoute = () => {
   const localizedXml = localizedSitemap(
-    LOCALIZED_SITE_PATHS.map((path) => ({ path })),
+    localizedPaths.map((path) => ({ path })),
     locales,
     { url: site.url, baseLocale: "en", basePath: site.basePath, trailingSlash: site.trailingSlash },
   );

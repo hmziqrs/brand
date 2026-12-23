@@ -31,46 +31,47 @@ const astroSource = sources[`${base}.astro`];
 const svelteSource = sources[`${base}.svelte`];
 const AstroDemo = astroDemos[`${base}.astro`]?.default;
 const Islands = islands[`../../demos/${slug}/islands.astro`]?.default;
+const copy = previewCopy();
 const tabs = [
-  { value: "preview", label: previewCopy.preview },
-  ...(svelteSource === undefined ? [] : [{ value: "svelte", label: previewCopy.svelte }]),
-  ...(astroSource === undefined ? [] : [{ value: "astro", label: previewCopy.astro }]),
+  { value: "preview", label: copy.preview },
+  ...(svelteSource === undefined ? [] : [{ value: "svelte", label: copy.svelte }]),
+  ...(astroSource === undefined ? [] : [{ value: "astro", label: copy.astro }]),
 ];
 const both = AstroDemo !== undefined && Islands !== undefined && svelteSource !== undefined;
 const kitOptions = [
-  { value: "astro", label: previewCopy.astro },
-  { value: "svelte", label: previewCopy.svelte },
+  { value: "astro", label: copy.astro },
+  { value: "svelte", label: copy.svelte },
 ];
 const direction = [
-  { value: "ltr", label: previewCopy.ltr },
-  { value: "rtl", label: previewCopy.rtl },
+  { value: "ltr", label: copy.ltr },
+  { value: "rtl", label: copy.rtl },
 ];
 const theme = [
-  { value: "light", label: previewCopy.light },
-  { value: "dark", label: previewCopy.dark },
+  { value: "light", label: copy.light },
+  { value: "dark", label: copy.dark },
 ];
 const width = [
-  { value: "full", label: previewCopy.full },
-  { value: "narrow", label: previewCopy.narrow },
+  { value: "full", label: copy.full },
+  { value: "narrow", label: copy.narrow },
 ];
 ---
 
 <div data-slot="docs-preview" class="flex min-w-0 flex-col gap-4">
-  <TabStrip variant="line" driver="panel" label={previewCopy.tabs} items={tabs} value="preview">
+  <TabStrip variant="line" driver="panel" label={copy.tabs} items={tabs} value="preview">
     <div slot="panel-preview" class="flex min-w-0 flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3 px-3">
         {
           both && (
             <>
-              <span class={type.label}>{previewCopy.kit}</span>
-              <TabStrip variant="segmented" driver="pressed" label={previewCopy.kit} items={kitOptions} value="astro" data-role="kit" />
+              <span class={type.label}>{copy.kit}</span>
+              <TabStrip variant="segmented" driver="pressed" label={copy.kit} items={kitOptions} value="astro" data-role="kit" />
             </>
           )
         }
-        {!AstroDemo && <Tag>{previewCopy.svelteOnly}</Tag>}
-        <TabStrip variant="segmented" driver="pressed" label={previewCopy.direction} items={direction} value="ltr" data-role="direction" />
-        <TabStrip variant="segmented" driver="pressed" label={previewCopy.theme} items={theme} value="light" data-role="theme" />
-        <TabStrip variant="segmented" driver="pressed" label={previewCopy.width} items={width} value="full" data-role="width" />
+        {!AstroDemo && <Tag>{copy.svelteOnly}</Tag>}
+        <TabStrip variant="segmented" driver="pressed" label={copy.direction} items={direction} value="ltr" data-role="direction" />
+        <TabStrip variant="segmented" driver="pressed" label={copy.theme} items={theme} value="light" data-role="theme" />
+        <TabStrip variant="segmented" driver="pressed" label={copy.width} items={width} value="full" data-role="width" />
       </div>
       <div data-docs-frame data-pagefind-ignore="all" data-floating-root dir="ltr" class="light flex min-h-32 min-w-0 flex-col gap-6 rounded-card border bg-background p-6 text-foreground">
         {AstroDemo && (

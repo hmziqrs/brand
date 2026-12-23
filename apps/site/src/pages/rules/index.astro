@@ -1,11 +1,9 @@
 ---
 import { Button } from "#brand/starwind/button/index.ts";
+import Container from "#brand/blocks/site/container.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
+import RingGauge from "#brand/components/ring-gauge.astro";
 import { siGithub } from "@hmziqrs/brand-core/brand-icons";
-import { site_rules_checking_1_rule } from "$paraglide/messages/site_rules_checking_1_rule.js";
-import { site_rules_checking_1_why } from "$paraglide/messages/site_rules_checking_1_why.js";
-import { site_rules_checking_2_rule } from "$paraglide/messages/site_rules_checking_2_rule.js";
-import { site_rules_checking_2_why } from "$paraglide/messages/site_rules_checking_2_why.js";
 import { site_rules_checks_1_rule } from "$paraglide/messages/site_rules_checks_1_rule.js";
 import { site_rules_checks_1_why } from "$paraglide/messages/site_rules_checks_1_why.js";
 import { site_rules_checks_2_rule } from "$paraglide/messages/site_rules_checks_2_rule.js";
@@ -24,15 +22,9 @@ import { site_rules_checks_8_rule } from "$paraglide/messages/site_rules_checks_
 import { site_rules_checks_8_why } from "$paraglide/messages/site_rules_checks_8_why.js";
 import { site_rules_checks_9_rule } from "$paraglide/messages/site_rules_checks_9_rule.js";
 import { site_rules_checks_9_why } from "$paraglide/messages/site_rules_checks_9_why.js";
+import { site_rules_checks_10_rule } from "$paraglide/messages/site_rules_checks_10_rule.js";
+import { site_rules_checks_10_why } from "$paraglide/messages/site_rules_checks_10_why.js";
 import { site_rules_description } from "$paraglide/messages/site_rules_description.js";
-import { site_rules_design_1_rule } from "$paraglide/messages/site_rules_design_1_rule.js";
-import { site_rules_design_1_why } from "$paraglide/messages/site_rules_design_1_why.js";
-import { site_rules_design_2_rule } from "$paraglide/messages/site_rules_design_2_rule.js";
-import { site_rules_design_2_why } from "$paraglide/messages/site_rules_design_2_why.js";
-import { site_rules_feedback_1_rule } from "$paraglide/messages/site_rules_feedback_1_rule.js";
-import { site_rules_feedback_1_why } from "$paraglide/messages/site_rules_feedback_1_why.js";
-import { site_rules_feedback_2_rule } from "$paraglide/messages/site_rules_feedback_2_rule.js";
-import { site_rules_feedback_2_why } from "$paraglide/messages/site_rules_feedback_2_why.js";
 import { site_rules_file_1_rule } from "$paraglide/messages/site_rules_file_1_rule.js";
 import { site_rules_file_1_why } from "$paraglide/messages/site_rules_file_1_why.js";
 import { site_rules_file_2_rule } from "$paraglide/messages/site_rules_file_2_rule.js";
@@ -41,12 +33,10 @@ import { site_rules_file_3_rule } from "$paraglide/messages/site_rules_file_3_ru
 import { site_rules_file_3_why } from "$paraglide/messages/site_rules_file_3_why.js";
 import { site_rules_file_4_rule } from "$paraglide/messages/site_rules_file_4_rule.js";
 import { site_rules_file_4_why } from "$paraglide/messages/site_rules_file_4_why.js";
-import { site_rules_git_1_rule } from "$paraglide/messages/site_rules_git_1_rule.js";
-import { site_rules_git_1_why } from "$paraglide/messages/site_rules_git_1_why.js";
-import { site_rules_git_2_rule } from "$paraglide/messages/site_rules_git_2_rule.js";
-import { site_rules_git_2_why } from "$paraglide/messages/site_rules_git_2_why.js";
-import { site_rules_git_3_rule } from "$paraglide/messages/site_rules_git_3_rule.js";
-import { site_rules_git_3_why } from "$paraglide/messages/site_rules_git_3_why.js";
+import { site_rules_file_5_rule } from "$paraglide/messages/site_rules_file_5_rule.js";
+import { site_rules_file_5_why } from "$paraglide/messages/site_rules_file_5_why.js";
+import { site_rules_file_6_rule } from "$paraglide/messages/site_rules_file_6_rule.js";
+import { site_rules_file_6_why } from "$paraglide/messages/site_rules_file_6_why.js";
 import { site_rules_hero_cta } from "$paraglide/messages/site_rules_hero_cta.js";
 import { site_rules_hero_title } from "$paraglide/messages/site_rules_hero_title.js";
 import { site_rules_measured_1_rule } from "$paraglide/messages/site_rules_measured_1_rule.js";
@@ -61,21 +51,14 @@ import { site_rules_measured_5_rule } from "$paraglide/messages/site_rules_measu
 import { site_rules_measured_5_why } from "$paraglide/messages/site_rules_measured_5_why.js";
 import { site_rules_measured_6_rule } from "$paraglide/messages/site_rules_measured_6_rule.js";
 import { site_rules_measured_6_why } from "$paraglide/messages/site_rules_measured_6_why.js";
-import { site_rules_measured_7_rule } from "$paraglide/messages/site_rules_measured_7_rule.js";
-import { site_rules_measured_7_why } from "$paraglide/messages/site_rules_measured_7_why.js";
-import { site_rules_section_checking_title } from "$paraglide/messages/site_rules_section_checking_title.js";
 import { site_rules_section_checks_title } from "$paraglide/messages/site_rules_section_checks_title.js";
-import { site_rules_section_design_title } from "$paraglide/messages/site_rules_section_design_title.js";
-import { site_rules_section_feedback_title } from "$paraglide/messages/site_rules_section_feedback_title.js";
 import { site_rules_section_file_title } from "$paraglide/messages/site_rules_section_file_title.js";
-import { site_rules_section_git_title } from "$paraglide/messages/site_rules_section_git_title.js";
 import { site_rules_section_measured_title } from "$paraglide/messages/site_rules_section_measured_title.js";
-import { site_rules_section_words_title } from "$paraglide/messages/site_rules_section_words_title.js";
+import { site_rules_stat_gates } from "$paraglide/messages/site_rules_stat_gates.js";
+import { site_rules_stat_glyphs } from "$paraglide/messages/site_rules_stat_glyphs.js";
+import { site_rules_stat_highlight } from "$paraglide/messages/site_rules_stat_highlight.js";
+import { site_rules_stat_offscale } from "$paraglide/messages/site_rules_stat_offscale.js";
 import { site_rules_title } from "$paraglide/messages/site_rules_title.js";
-import { site_rules_words_1_rule } from "$paraglide/messages/site_rules_words_1_rule.js";
-import { site_rules_words_1_why } from "$paraglide/messages/site_rules_words_1_why.js";
-import { site_rules_words_2_rule } from "$paraglide/messages/site_rules_words_2_rule.js";
-import { site_rules_words_2_why } from "$paraglide/messages/site_rules_words_2_why.js";
 import PageHero from "#src/components/page/page-hero.astro";
 import PageSection from "#src/components/page/page-section.astro";
 import Site from "#src/layouts/Site.astro";
@@ -86,6 +69,8 @@ const file = [
   [site_rules_file_2_rule(), site_rules_file_2_why()],
   [site_rules_file_3_rule(), site_rules_file_3_why()],
   [site_rules_file_4_rule(), site_rules_file_4_why()],
+  [site_rules_file_5_rule(), site_rules_file_5_why()],
+  [site_rules_file_6_rule(), site_rules_file_6_why()],
 ];
 
 const checks = [
@@ -98,6 +83,7 @@ const checks = [
   [site_rules_checks_7_rule(), site_rules_checks_7_why()],
   [site_rules_checks_8_rule(), site_rules_checks_8_why()],
   [site_rules_checks_9_rule(), site_rules_checks_9_why()],
+  [site_rules_checks_10_rule(), site_rules_checks_10_why()],
 ];
 
 const measured = [
@@ -107,53 +93,19 @@ const measured = [
   [site_rules_measured_4_rule(), site_rules_measured_4_why()],
   [site_rules_measured_5_rule(), site_rules_measured_5_why()],
   [site_rules_measured_6_rule(), site_rules_measured_6_why()],
-  [site_rules_measured_7_rule(), site_rules_measured_7_why()],
 ];
 
-const groups = [
-  {
-    name: site_rules_section_feedback_title(),
-    rules: [
-      [site_rules_feedback_1_rule(), site_rules_feedback_1_why()],
-      [site_rules_feedback_2_rule(), site_rules_feedback_2_why()],
-    ],
-  },
-  {
-    name: site_rules_section_words_title(),
-    rules: [
-      [site_rules_words_1_rule(), site_rules_words_1_why()],
-      [site_rules_words_2_rule(), site_rules_words_2_why()],
-    ],
-  },
-  {
-    name: site_rules_section_design_title(),
-    rules: [
-      [site_rules_design_1_rule(), site_rules_design_1_why()],
-      [site_rules_design_2_rule(), site_rules_design_2_why()],
-    ],
-  },
-  {
-    name: site_rules_section_git_title(),
-    rules: [
-      [site_rules_git_1_rule(), site_rules_git_1_why()],
-      [site_rules_git_2_rule(), site_rules_git_2_why()],
-      [site_rules_git_3_rule(), site_rules_git_3_why()],
-    ],
-  },
-  {
-    name: site_rules_section_checking_title(),
-    rules: [
-      [site_rules_checking_1_rule(), site_rules_checking_1_why()],
-      [site_rules_checking_2_rule(), site_rules_checking_2_why()],
-    ],
-  },
-];
+const stats = [
+  { value: "28", label: site_rules_stat_gates(), ring: 1 },
+  { value: "0", label: site_rules_stat_offscale(), ring: 0 },
+  { value: "2.1 KB", label: site_rules_stat_highlight(), ring: 0.02 },
+  { value: "41", label: site_rules_stat_glyphs(), ring: 8 },
+] as const;
 
 const sections = [
-  { title: site_rules_section_file_title(), rows: file },
-  { title: site_rules_section_checks_title(), rows: checks },
-  { title: site_rules_section_measured_title(), rows: measured },
-  ...groups.map((group) => ({ title: group.name, rows: group.rules })),
+  { title: site_rules_section_file_title(), rows: file, cols: "md:grid-cols-2 lg:grid-cols-3" },
+  { title: site_rules_section_checks_title(), rows: checks, cols: "md:grid-cols-2" },
+  { title: site_rules_section_measured_title(), rows: measured, cols: "md:grid-cols-2 lg:grid-cols-3" },
 ];
 ---
 
@@ -161,15 +113,34 @@ const sections = [
   <PageHero title={site_rules_hero_title()}>
     <div><Button href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{site_rules_hero_cta()}</Button></div>
   </PageHero>
+  <section class="pb-12">
+    <Container size="wide">
+      <ul class="grid grid-cols-1 gap-8 border-t border-foreground/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          stats.map((stat) => (
+            <li class="flex min-w-0 items-center gap-4">
+              <RingGauge value={stat.ring} class="shrink-0" />
+              <div class="flex min-w-0 flex-col gap-1">
+                <span class="text-title font-medium tabular-nums text-foreground">
+                  <bdi dir="ltr">{stat.value}</bdi>
+                </span>
+                <span class="text-sm text-muted-foreground">{stat.label}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </section>
   <div class="pb-16 md:pb-24">
     {
       sections.map((section) => (
         <PageSection title={section.title}>
-          <ul>
+          <ul class={`grid grid-cols-1 gap-x-12 gap-y-12 ${section.cols}`}>
             {section.rows.map(([rule, why]) => (
-              <li class="flex max-w-[46rem] flex-col gap-1 border-t border-foreground/10 py-6">
-                <span class="text-lg font-medium text-balance">{rule}</span>
-                <span class="text-muted-foreground text-pretty">{why}</span>
+              <li class="flex min-w-0 flex-col gap-2 border-t border-foreground/10 pt-6">
+                <h3 class="text-lg font-medium text-foreground text-balance">{rule}</h3>
+                <p class="text-sm text-muted-foreground text-pretty">{why}</p>
               </li>
             ))}
           </ul>

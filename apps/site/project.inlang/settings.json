@@ -23,6 +23,7 @@
       "./messages/pages/stack/{locale}.json",
       "./messages/pages/media/{locale}.json",
       "./messages/pages/promos/{locale}.json",
+      "./messages/pages/docs/{locale}.json",
       "./messages/{locale}.json"
     ]
   }

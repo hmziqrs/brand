@@ -1,0 +1,18 @@
+---
+import ComponentPage from "#src/components/docs/component-page.astro";
+import DocsLayout from "#src/components/docs/docs-layout.astro";
+import { componentPages } from "#src/components/docs/catalog.ts";
+import { localizedLocales } from "#src/lib/locale-paths.ts";
+
+export function getStaticPaths() {
+  return localizedLocales.flatMap((locale) =>
+    componentPages().map((page) => ({ params: { locale, slug: page.slug }, props: { page } })),
+  );
+}
+
+const { page } = Astro.props;
+---
+
+<DocsLayout page={page}>
+  <ComponentPage page={page} />
+</DocsLayout>
