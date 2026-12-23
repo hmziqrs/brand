@@ -1,0 +1,19 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "site_stack_title": "我的技术栈",
+  "site_stack_description": "我现在使用的语言、框架、AI 工具和检查工具，以及我已经停用的。",
+  "site_stack_hero_title": "我现在用的。",
+  "site_stack_group_websites": "网站",
+  "site_stack_group_apps": "应用",
+  "site_stack_group_ai": "AI",
+  "site_stack_group_running_agents": "运行智能体",
+  "site_stack_group_editors": "编辑器",
+  "site_stack_group_tooling": "工具",
+  "site_stack_group_checks": "检查",
+  "site_stack_group_look": "视觉",
+  "site_stack_group_shipping": "发布",
+  "site_stack_past_title": "我以前用的。",
+  "site_stack_past_flutter": "不再使用了。",
+  "site_stack_past_react": "设计实验室最初用它搭建，后来被 SvelteKit 和 Astro 取代。",
+  "site_stack_past_pnpm": "这个仓库最初用它管理，后来被 Bun 取代。"
+}

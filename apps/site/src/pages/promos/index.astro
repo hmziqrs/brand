@@ -1,6 +1,34 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
+import { site_promos_accent_host } from "$paraglide/messages/site_promos_accent_host.js";
+import { site_promos_accent_mode_label } from "$paraglide/messages/site_promos_accent_mode_label.js";
+import { site_promos_accent_product } from "$paraglide/messages/site_promos_accent_product.js";
+import { site_promos_code_embed_label } from "$paraglide/messages/site_promos_code_embed_label.js";
+import { site_promos_code_feed_label } from "$paraglide/messages/site_promos_code_feed_label.js";
+import { site_promos_code_override_label } from "$paraglide/messages/site_promos_code_override_label.js";
+import { site_promos_data_intro } from "$paraglide/messages/site_promos_data_intro.js";
+import { site_promos_description } from "$paraglide/messages/site_promos_description.js";
+import { site_promos_hero_title } from "$paraglide/messages/site_promos_hero_title.js";
+import { site_promos_popup_replay_desktop } from "$paraglide/messages/site_promos_popup_replay_desktop.js";
+import { site_promos_popup_replay_mobile } from "$paraglide/messages/site_promos_popup_replay_mobile.js";
+import { site_promos_privacy_fallback } from "$paraglide/messages/site_promos_privacy_fallback.js";
+import { site_promos_section_banner } from "$paraglide/messages/site_promos_section_banner.js";
+import { site_promos_section_data_themes } from "$paraglide/messages/site_promos_section_data_themes.js";
+import { site_promos_section_popup } from "$paraglide/messages/site_promos_section_popup.js";
+import { site_promos_section_sidebar } from "$paraglide/messages/site_promos_section_sidebar.js";
+import { site_promos_section_slider } from "$paraglide/messages/site_promos_section_slider.js";
+import { site_promos_section_strip } from "$paraglide/messages/site_promos_section_strip.js";
+import { site_promos_title } from "$paraglide/messages/site_promos_title.js";
+import { site_promos_tools_meta } from "$paraglide/messages/site_promos_tools_meta.js";
+import { site_promos_variant_banner_watermark } from "$paraglide/messages/site_promos_variant_banner_watermark.js";
+import { site_promos_variant_mobile_375 } from "$paraglide/messages/site_promos_variant_mobile_375.js";
+import { site_promos_variant_popup_desktop } from "$paraglide/messages/site_promos_variant_popup_desktop.js";
+import { site_promos_variant_sidebar_slider } from "$paraglide/messages/site_promos_variant_sidebar_slider.js";
+import { site_promos_variant_sidebar_watermark } from "$paraglide/messages/site_promos_variant_sidebar_watermark.js";
+import { site_promos_variant_slider_watermark } from "$paraglide/messages/site_promos_variant_slider_watermark.js";
+import { site_promos_variant_strip_desktop } from "$paraglide/messages/site_promos_variant_strip_desktop.js";
+import { site_promos_variant_strip_rotating } from "$paraglide/messages/site_promos_variant_strip_rotating.js";
 import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "#brand/components/code-block.astro";
@@ -18,7 +46,19 @@ const nutter = items.find((i) => i.id === "nutter-tools") ?? items[0];
 const quickLinks = (nutter.custom?.quickLinks ?? []) as Array<{ label: string; href: string }>;
 const rawToolCount = nutter.custom?.toolCount;
 const toolCount = typeof rawToolCount === "number" ? new Intl.NumberFormat("en-US").format(rawToolCount) : String(rawToolCount ?? "1,000+");
-const privacyNote = String(nutter.custom?.privacy ?? "Local in-browser processing");
+const privacyNote = String(nutter.custom?.privacy ?? site_promos_privacy_fallback());
+
+const introCode: Record<string, string> = {
+  __brand__: "brand",
+  __custom__: "custom",
+  __feed__: "feed.json",
+};
+
+const introParts = site_promos_data_intro({
+  brand: "\0__brand__\0",
+  custom: "\0__custom__\0",
+  feed: "\0__feed__\0",
+}).split("\0");
 
 const embedSnippet = `<script type="module" src="https://hmziq.rs/promo/v1/embed.js"></script>
 
@@ -63,66 +103,66 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
 ---
 
 <Site
-  title="House ads for my products"
-  description="One JSON feed on hmziq.rs drives the ads for my products: banners, sliders, sidebars, a strip and a pop-up, each in dark and light."
+  title={site_promos_title()}
+  description={site_promos_description()}
 >
-  <PageHero title="Ads for my own products.">
+  <PageHero title={site_promos_hero_title()}>
     <TabStrip
       variant="segmented"
       driver="pressed"
       class="self-start"
-      label="Accent mode"
+      label={site_promos_accent_mode_label()}
       value="product"
       items={[
-        { value: "product", label: "Product accent" },
-        { value: "host", label: "Host accent" },
+        { value: "product", label: site_promos_accent_product() },
+        { value: "host", label: site_promos_accent_host() },
       ]}
       data-promo-mode
     />
   </PageHero>
 
   <div class="pb-16 md:pb-24">
-    <PageSection title="Banner">
+    <PageSection title={site_promos_section_banner()}>
       <div>
-        <p class={variantLabel}>1B · Cropped Watermark</p>
+        <p class={variantLabel}>{site_promos_variant_banner_watermark()}</p>
         <PromoVariants items={[nutter]} design="watermark" layout="banner" />
       </div>
     </PageSection>
 
-    <PageSection title="Slider">
+    <PageSection title={site_promos_section_slider()}>
       <div>
-        <p class={variantLabel}>Cropped Watermark Slider</p>
+        <p class={variantLabel}>{site_promos_variant_slider_watermark()}</p>
         <PromoVariants items={items} design="watermark" layout="banner" slider interval={7000} />
       </div>
     </PageSection>
 
-    <PageSection title="Sidebar, at 260px">
+    <PageSection title={site_promos_section_sidebar()}>
       <div class="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div class="w-full max-w-[16.25rem]">
-          <p class={variantLabel}>B · Cropped Watermark</p>
+          <p class={variantLabel}>{site_promos_variant_sidebar_watermark()}</p>
           <PromoVariants items={[nutter]} design="watermark" layout="sidebar" />
         </div>
         <div class="w-full max-w-[16.25rem]">
-          <p class={variantLabel}>Watermark Sidebar Slider</p>
+          <p class={variantLabel}>{site_promos_variant_sidebar_slider()}</p>
           <PromoVariants items={items} design="watermark" layout="sidebar" slider interval={5500} />
         </div>
       </div>
     </PageSection>
 
-    <PageSection title="One-line strip">
+    <PageSection title={site_promos_section_strip()}>
       <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_23.4375rem]">
         <div class="flex min-w-0 flex-col gap-8">
           <div>
-            <p class={variantLabel}>Strip · desktop width</p>
+            <p class={variantLabel}>{site_promos_variant_strip_desktop()}</p>
             <PromoVariants items={[nutter]} layout="strip" />
           </div>
           <div>
-            <p class={variantLabel}>Rotating strip · desktop width</p>
+            <p class={variantLabel}>{site_promos_variant_strip_rotating()}</p>
             <PromoVariants items={items} layout="strip" slider interval={4500} />
           </div>
         </div>
         <div>
-          <p class={variantLabel}>Mobile · 375px</p>
+          <p class={variantLabel}>{site_promos_variant_mobile_375()}</p>
           <div class="flex w-[23.4375rem] max-w-full flex-col gap-3 rounded-card p-2 ring-1 ring-foreground/10">
             <PromoVariants items={[nutter]} layout="strip" radius="card-inner" />
             <PromoVariants items={items} layout="strip" slider interval={4500} radius="card-inner" />
@@ -136,16 +176,16 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
       </div>
     </PageSection>
 
-    <PageSection title="Pop-up">
+    <PageSection title={site_promos_section_popup()}>
       <Fragment slot="aside">
         <div class="flex gap-2">
-          <Button type="button" variant="outline" size="sm" data-popup-replay="popup-desktop">Replay desktop</Button>
-          <Button type="button" variant="outline" size="sm" data-popup-replay="popup-mobile">Replay mobile</Button>
+          <Button type="button" variant="outline" size="sm" data-popup-replay="popup-desktop">{site_promos_popup_replay_desktop()}</Button>
+          <Button type="button" variant="outline" size="sm" data-popup-replay="popup-mobile">{site_promos_popup_replay_mobile()}</Button>
         </div>
       </Fragment>
       <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_23.4375rem]">
         <div>
-          <p class={variantLabel}>Desktop · bottom-right</p>
+          <p class={variantLabel}>{site_promos_variant_popup_desktop()}</p>
           <div class="@container relative isolate h-[28rem] overflow-hidden rounded-card ring-1 ring-foreground/10">
             <div class="flex flex-col gap-3 p-8" aria-hidden="true">
               <span class="h-4 w-1/3 rounded-full bg-foreground/10"></span>
@@ -158,7 +198,7 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
           </div>
         </div>
         <div>
-          <p class={variantLabel}>Mobile · 375px</p>
+          <p class={variantLabel}>{site_promos_variant_mobile_375()}</p>
           <div class="@container relative isolate h-[28rem] w-[23.4375rem] max-w-full overflow-hidden rounded-card ring-1 ring-foreground/10">
             <div class="flex flex-col gap-3 p-6" aria-hidden="true">
               <span class="h-4 w-1/2 rounded-full bg-foreground/10"></span>
@@ -172,11 +212,11 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
       </div>
     </PageSection>
 
-    <PageSection title="Your own ad data and themes">
+    <PageSection title={site_promos_section_data_themes()}>
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div class="flex min-w-0 flex-col gap-6">
           <p class="max-w-[46rem] text-sm text-muted-foreground">
-            Any site can read the <InlineCode>brand</InlineCode> and <InlineCode>custom</InlineCode> fields straight from <InlineCode>feed.json</InlineCode>.
+            {introParts.map((part) => (Object.hasOwn(introCode, part) ? <InlineCode>{introCode[part]}</InlineCode> : part))}
           </p>
           <div class="rounded-card bg-card p-6 ring-1 ring-foreground/10">
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -184,7 +224,7 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
                 <img src={nutter.brand.logo} alt="" width="20" height="20" class="size-5 object-contain" />
                 <span class="text-lg font-medium text-foreground">{nutter.brand.name}</span>
               </span>
-              <span class="font-mono text-sm text-muted-foreground">{toolCount} tools · {privacyNote}</span>
+              <span class="font-mono text-sm text-muted-foreground">{site_promos_tools_meta({ count: toolCount, privacy: privacyNote })}</span>
             </div>
 
             <div class="mt-4 grid gap-2 sm:grid-cols-3">
@@ -208,12 +248,12 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
             </div>
           </div>
 
-          <CodeBlock code={embedSnippet} lang="html" label="Drop-in anywhere (HTML)" />
-          <CodeBlock code={customThemeSnippet} lang="css" label="Override for custom themes (CSS)" />
+          <CodeBlock code={embedSnippet} lang="html" label={site_promos_code_embed_label()} />
+          <CodeBlock code={customThemeSnippet} lang="css" label={site_promos_code_override_label()} />
         </div>
 
         <div class="min-w-0">
-          <CodeBlock code={nutterJsonPreview} lang="json" label="feed.json, the Nutter Tools entry" />
+          <CodeBlock code={nutterJsonPreview} lang="json" label={site_promos_code_feed_label()} />
         </div>
       </div>
     </PageSection>

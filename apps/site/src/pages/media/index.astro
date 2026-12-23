@@ -1,5 +1,29 @@
 ---
 import { RotateCcw } from "@lucide/astro";
+import { site_media_action_hide_safe_areas } from "$paraglide/messages/site_media_action_hide_safe_areas.js";
+import { site_media_action_open_raw } from "$paraglide/messages/site_media_action_open_raw.js";
+import { site_media_action_play_again } from "$paraglide/messages/site_media_action_play_again.js";
+import { site_media_action_show_safe_areas } from "$paraglide/messages/site_media_action_show_safe_areas.js";
+import { site_media_description } from "$paraglide/messages/site_media_description.js";
+import { site_media_hero_title } from "$paraglide/messages/site_media_hero_title.js";
+import { site_media_link_image_aria } from "$paraglide/messages/site_media_link_image_aria.js";
+import { site_media_mark_lockup_svg } from "$paraglide/messages/site_media_mark_lockup_svg.js";
+import { site_media_mark_tile_png } from "$paraglide/messages/site_media_mark_tile_png.js";
+import { site_media_mark_tile_svg } from "$paraglide/messages/site_media_mark_tile_svg.js";
+import { site_media_mark_wordmark_png } from "$paraglide/messages/site_media_mark_wordmark_png.js";
+import { site_media_mark_wordmark_svg } from "$paraglide/messages/site_media_mark_wordmark_svg.js";
+import { site_media_project_rings_caption } from "$paraglide/messages/site_media_project_rings_caption.js";
+import { site_media_project_rings_title } from "$paraglide/messages/site_media_project_rings_title.js";
+import { site_media_sample_short_caption } from "$paraglide/messages/site_media_sample_short_caption.js";
+import { site_media_sample_short_title } from "$paraglide/messages/site_media_sample_short_title.js";
+import { site_media_section_link_image } from "$paraglide/messages/site_media_section_link_image.js";
+import { site_media_section_logo } from "$paraglide/messages/site_media_section_logo.js";
+import { site_media_section_motion } from "$paraglide/messages/site_media_section_motion.js";
+import { site_media_splash_tall_caption } from "$paraglide/messages/site_media_splash_tall_caption.js";
+import { site_media_splash_tall_title } from "$paraglide/messages/site_media_splash_tall_title.js";
+import { site_media_splash_wide_caption } from "$paraglide/messages/site_media_splash_wide_caption.js";
+import { site_media_splash_wide_title } from "$paraglide/messages/site_media_splash_wide_title.js";
+import { site_media_title } from "$paraglide/messages/site_media_title.js";
 import Wordmark from "#brand/components/wordmark.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import PageHero from "#src/components/page/page-hero.astro";
@@ -10,63 +34,63 @@ import Splash from "#src/components/motion/splash.astro";
 import Site from "#src/layouts/Site.astro";
 
 const marks = [
-  ["/media/logo/wordmark.svg", "Wordmark, SVG"],
-  ["/media/logo/wordmark-1024.png", "Wordmark, 1024 px"],
-  ["/media/logo/lockup.svg", "Lockup, SVG"],
-  ["/media/logo/tile.svg", "Mark, SVG"],
-  ["/media/logo/mark-1024.png", "Mark, 1024 px"],
+  ["/media/logo/wordmark.svg", site_media_mark_wordmark_svg()],
+  ["/media/logo/wordmark-1024.png", site_media_mark_wordmark_png()],
+  ["/media/logo/lockup.svg", site_media_mark_lockup_svg()],
+  ["/media/logo/tile.svg", site_media_mark_tile_svg()],
+  ["/media/logo/mark-1024.png", site_media_mark_tile_png()],
 ];
 ---
 
-<Site title="Media assets" description="The live motion graphics, logos and link images behind every hmziq video.">
-  <PageHero title="The raw files for every video." />
+<Site title={site_media_title()} description={site_media_description()}>
+  <PageHero title={site_media_hero_title()} />
   <div class="pb-16 md:pb-24">
-    <PageSection title="Motion">
+    <PageSection title={site_media_section_motion()}>
       <div class="grid items-start gap-6 lg:grid-cols-[1fr_17rem]">
         <figure class="min-w-0" data-asset>
           <div class="overflow-hidden rounded-card ring-1 ring-foreground/10" data-stage><Splash layout="wide" /></div>
           <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-sm"><span class="font-medium">Splash, wide.</span> <span class="text-muted-foreground">For long videos.</span></span>
+            <span class="text-sm"><span class="font-medium">{site_media_splash_wide_title()}</span> <span class="text-muted-foreground">{site_media_splash_wide_caption()}</span></span>
             <span class="flex gap-2">
-              <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />Play again</Button>
-              <Button href="/media/raw/splash-wide/" variant="outline" size="sm">Open raw file</Button>
+              <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />{site_media_action_play_again()}</Button>
+              <Button href="/media/raw/splash-wide/" variant="outline" size="sm">{site_media_action_open_raw()}</Button>
             </span>
           </figcaption>
         </figure>
         <figure class="mx-auto w-full max-w-[17rem] min-w-0" data-asset>
           <div class="overflow-hidden rounded-card ring-1 ring-foreground/10" data-stage><Splash layout="tall" /></div>
           <figcaption class="mt-3 flex flex-col gap-3">
-            <span class="text-sm"><span class="font-medium">Splash, tall.</span> <span class="text-muted-foreground">For shorts.</span></span>
+            <span class="text-sm"><span class="font-medium">{site_media_splash_tall_title()}</span> <span class="text-muted-foreground">{site_media_splash_tall_caption()}</span></span>
             <span class="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />Play again</Button>
-              <Button href="/media/raw/splash-tall/" variant="outline" size="sm">Open raw file</Button>
+              <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />{site_media_action_play_again()}</Button>
+              <Button href="/media/raw/splash-tall/" variant="outline" size="sm">{site_media_action_open_raw()}</Button>
             </span>
           </figcaption>
         </figure>
       </div>
       <figure class="grid items-center gap-8 border-t border-foreground/10 pt-12 lg:grid-cols-[1fr_20rem]" data-asset>
         <figcaption class="flex flex-col items-start gap-3">
-          <h3 class="text-lg font-medium">Sample short</h3>
-          <span class="max-w-[30rem] text-muted-foreground">About 12 seconds, no video file. Every shot fills the screen. Only the logo stays clear of the buttons and captions.</span>
+          <h3 class="text-lg font-medium">{site_media_sample_short_title()}</h3>
+          <span class="max-w-[30rem] text-muted-foreground">{site_media_sample_short_caption()}</span>
           <span class="mt-2 flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />Play again</Button>
-            <Button variant="outline" size="sm" data-safe-toggle aria-pressed="false">Show safe areas</Button>
-            <Button href="/media/raw/short-sample/" variant="outline" size="sm">Open raw file</Button>
+            <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />{site_media_action_play_again()}</Button>
+            <Button variant="outline" size="sm" data-safe-toggle data-show-label={site_media_action_show_safe_areas()} data-hide-label={site_media_action_hide_safe_areas()} aria-pressed="false">{site_media_action_show_safe_areas()}</Button>
+            <Button href="/media/raw/short-sample/" variant="outline" size="sm">{site_media_action_open_raw()}</Button>
           </span>
         </figcaption>
         <div class="mx-auto w-full max-w-[20rem] overflow-hidden rounded-card ring-1 ring-foreground/10" data-stage><ShortSample /></div>
       </figure>
       <figure class="grid items-center gap-6 border-t border-foreground/10 pt-12 lg:grid-cols-[1fr_1.4fr]">
         <figcaption class="flex flex-col items-start gap-3">
-          <h3 class="text-lg font-medium">Project rings</h3>
-          <span class="text-muted-foreground">Drawn from the name "hmziq". The raw file is see-through, so it sits over footage.</span>
-          <Button href="/media/raw/rings/" variant="outline" size="sm" class="mt-2">Open raw file</Button>
+          <h3 class="text-lg font-medium">{site_media_project_rings_title()}</h3>
+          <span class="text-muted-foreground">{site_media_project_rings_caption()}</span>
+          <Button href="/media/raw/rings/" variant="outline" size="sm" class="mt-2">{site_media_action_open_raw()}</Button>
         </figcaption>
         <div class="overflow-hidden rounded-card ring-1 ring-foreground/10"><ProjectRings /></div>
       </figure>
     </PageSection>
 
-    <PageSection title="Logo">
+    <PageSection title={site_media_section_logo()}>
       <div class="flex flex-col gap-6">
       <div class="grid gap-4 lg:grid-cols-2">
         <div class="dark grid min-h-52 place-items-center rounded-card bg-background text-display text-foreground ring-1 ring-foreground/10"><Wordmark name="hmziq" /></div>
@@ -78,8 +102,8 @@ const marks = [
       </div>
     </PageSection>
 
-    <PageSection title="Link image">
-      <a href="/og.png" download class="group block max-w-3xl" aria-label="Download the link image">
+    <PageSection title={site_media_section_link_image()}>
+      <a href="/og.png" download class="group block max-w-3xl" aria-label={site_media_link_image_aria()}>
         <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10 group-hover:ring-primary/50" />
       </a>
     </PageSection>
@@ -96,7 +120,8 @@ const marks = [
     if (toggle && asset) {
       const on = asset.toggleAttribute("data-safe");
       toggle.setAttribute("aria-pressed", String(on));
-      toggle.textContent = on ? "Hide safe areas" : "Show safe areas";
+      const next = on ? toggle.dataset.hideLabel : toggle.dataset.showLabel;
+      if (next) toggle.textContent = next;
     }
   });
 </script>

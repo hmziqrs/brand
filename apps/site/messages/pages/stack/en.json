@@ -1,0 +1,19 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "site_stack_title": "My stack",
+  "site_stack_description": "The languages, frameworks, AI tools and checks I use now, and the ones I stopped using.",
+  "site_stack_hero_title": "What I use now.",
+  "site_stack_group_websites": "Websites",
+  "site_stack_group_apps": "Apps",
+  "site_stack_group_ai": "AI",
+  "site_stack_group_running_agents": "Running agents",
+  "site_stack_group_editors": "Editors",
+  "site_stack_group_tooling": "Tooling",
+  "site_stack_group_checks": "Checks",
+  "site_stack_group_look": "The look",
+  "site_stack_group_shipping": "Shipping",
+  "site_stack_past_title": "What I used to use.",
+  "site_stack_past_flutter": "I don't use it anymore.",
+  "site_stack_past_react": "The design lab started here. SvelteKit and Astro replaced it.",
+  "site_stack_past_pnpm": "This repo started on it. Bun replaced it."
+}

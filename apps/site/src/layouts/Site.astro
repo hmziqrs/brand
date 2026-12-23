@@ -26,7 +26,8 @@ interface Props {
 const { title, description, closing = true, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const chrome = siteChrome(Astro.locals as { locale?: string; originalPathname?: string }, path);
-const englishBody = chrome.locale !== "en" && chrome.basePath !== "/";
+const englishOnlyBodies = new Set(["/privacy/", "/terms/", "/changelog/"]);
+const englishBody = chrome.locale !== "en" && englishOnlyBodies.has(chrome.basePath);
 ---
 
 <SiteLayout head={{ title, description, noindex, image: ogImage(chrome.basePath) }} path={path} rhythm="flush" mainClassName="pt-16">

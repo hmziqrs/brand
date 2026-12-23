@@ -1,4 +1,20 @@
 ---
+import { site_stack_description } from "$paraglide/messages/site_stack_description.js";
+import { site_stack_group_ai } from "$paraglide/messages/site_stack_group_ai.js";
+import { site_stack_group_apps } from "$paraglide/messages/site_stack_group_apps.js";
+import { site_stack_group_checks } from "$paraglide/messages/site_stack_group_checks.js";
+import { site_stack_group_editors } from "$paraglide/messages/site_stack_group_editors.js";
+import { site_stack_group_look } from "$paraglide/messages/site_stack_group_look.js";
+import { site_stack_group_running_agents } from "$paraglide/messages/site_stack_group_running_agents.js";
+import { site_stack_group_shipping } from "$paraglide/messages/site_stack_group_shipping.js";
+import { site_stack_group_tooling } from "$paraglide/messages/site_stack_group_tooling.js";
+import { site_stack_group_websites } from "$paraglide/messages/site_stack_group_websites.js";
+import { site_stack_hero_title } from "$paraglide/messages/site_stack_hero_title.js";
+import { site_stack_past_flutter } from "$paraglide/messages/site_stack_past_flutter.js";
+import { site_stack_past_pnpm } from "$paraglide/messages/site_stack_past_pnpm.js";
+import { site_stack_past_react } from "$paraglide/messages/site_stack_past_react.js";
+import { site_stack_past_title } from "$paraglide/messages/site_stack_past_title.js";
+import { site_stack_title } from "$paraglide/messages/site_stack_title.js";
 import Container from "#brand/blocks/site/container.astro";
 import { siAstro, siBun, siClaude, siCloudflare, siGhostty, siGithub, siGooglegemini, siHelix, siLucide, siOpencode, siOxc, siRust, siStorybook, siSvelte, siTailwindcss, siTauri, siThreedotjs, siTypescript, siXcode, siZedindustries } from "simple-icons";
 import BrandIcon from "#brand/components/brand-icon.astro";
@@ -10,51 +26,51 @@ type Tool = { name: string; icon?: { path: string; title?: string } };
 
 const groups: { name: string; tools: Tool[] }[] = [
   {
-    name: "Websites",
+    name: site_stack_group_websites(),
     tools: [{ name: "Astro", icon: siAstro }, { name: "Starwind UI" }, { name: "SvelteKit", icon: siSvelte }, { name: "shadcn-svelte" }, { name: "Tailwind 4", icon: siTailwindcss }, { name: "three.js", icon: siThreedotjs }],
   },
   {
-    name: "Apps",
+    name: site_stack_group_apps(),
     tools: [{ name: "Rust", icon: siRust }, { name: "GPUI" }, { name: "Dioxus" }, { name: "Tauri", icon: siTauri }],
   },
   {
-    name: "AI",
+    name: site_stack_group_ai(),
     tools: [{ name: "Claude Code", icon: siClaude }, { name: "Codex" }, { name: "Gemini CLI", icon: siGooglegemini }, { name: "OpenCode", icon: siOpencode }, { name: "DeepSeek" }, { name: "ZCode" }],
   },
   {
-    name: "Running agents",
+    name: site_stack_group_running_agents(),
     tools: [{ name: "herdr-core" }, { name: "agent-browser" }],
   },
   {
-    name: "Editors",
+    name: site_stack_group_editors(),
     tools: [{ name: "Zed", icon: siZedindustries }, { name: "VS Code" }, { name: "Xcode", icon: siXcode }, { name: "Helix", icon: siHelix }, { name: "Ghostty", icon: siGhostty }, { name: "Zellij" }],
   },
   {
-    name: "Tooling",
+    name: site_stack_group_tooling(),
     tools: [{ name: "Bun", icon: siBun }, { name: "TypeScript", icon: siTypescript }, { name: "Storybook", icon: siStorybook }],
   },
   {
-    name: "Checks",
+    name: site_stack_group_checks(),
     tools: [{ name: "oxlint", icon: siOxc }, { name: "brand-check" }, { name: "svelte-check", icon: siSvelte }, { name: "astro check", icon: siAstro }, { name: "Playwright" }],
   },
   {
-    name: "The look",
+    name: site_stack_group_look(),
     tools: [{ name: "Onest" }, { name: "JetBrains Mono" }, { name: "Lucide", icon: siLucide }, { name: "Simple Icons" }],
   },
   {
-    name: "Shipping",
+    name: site_stack_group_shipping(),
     tools: [{ name: "Cloudflare Workers", icon: siCloudflare }, { name: "GitHub", icon: siGithub }],
   },
 ];
 const past = [
-  ["Flutter", "I don't use it anymore."],
-  ["React", "The design lab started here. SvelteKit and Astro replaced it."],
-  ["pnpm", "This repo started on it. Bun replaced it."],
+  ["Flutter", site_stack_past_flutter()],
+  ["React", site_stack_past_react()],
+  ["pnpm", site_stack_past_pnpm()],
 ];
 ---
 
-<Site title="My stack" description="The languages, frameworks, AI tools and checks I use now, and the ones I stopped using.">
-  <PageHero title="What I use now." />
+<Site title={site_stack_title()} description={site_stack_description()}>
+  <PageHero title={site_stack_hero_title()} />
   <div class="pb-16 md:pb-24">
     <Container size="wide" class="py-12 md:py-16">
       <ul>
@@ -75,7 +91,7 @@ const past = [
         }
       </ul>
     </Container>
-    <PageSection title="What I used to use.">
+    <PageSection title={site_stack_past_title()}>
       <ul>
         {
           past.map(([tool, why]) => (

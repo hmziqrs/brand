@@ -9,98 +9,166 @@ import Container from '#brand/blocks/site/container.astro';
 import { ArrowUpRight } from '@lucide/astro';
 import { Button } from '#brand/starwind/button/index.ts';
 import { links } from '#src/lib/links.ts';
+import { site_recipe_description } from '$paraglide/messages/site_recipe_description.js';
+import { site_recipe_hero_title } from '$paraglide/messages/site_recipe_hero_title.js';
+import { site_recipe_part1_title } from '$paraglide/messages/site_recipe_part1_title.js';
+import { site_recipe_part2_title } from '$paraglide/messages/site_recipe_part2_title.js';
+import { site_recipe_ready_01 } from '$paraglide/messages/site_recipe_ready_01.js';
+import { site_recipe_ready_02 } from '$paraglide/messages/site_recipe_ready_02.js';
+import { site_recipe_ready_03 } from '$paraglide/messages/site_recipe_ready_03.js';
+import { site_recipe_ready_04 } from '$paraglide/messages/site_recipe_ready_04.js';
+import { site_recipe_ready_title } from '$paraglide/messages/site_recipe_ready_title.js';
+import { site_recipe_step1_title } from '$paraglide/messages/site_recipe_step1_title.js';
+import { site_recipe_step1_todo } from '$paraglide/messages/site_recipe_step1_todo.js';
+import { site_recipe_step2_title } from '$paraglide/messages/site_recipe_step2_title.js';
+import { site_recipe_step2_todo } from '$paraglide/messages/site_recipe_step2_todo.js';
+import { site_recipe_step3_title } from '$paraglide/messages/site_recipe_step3_title.js';
+import { site_recipe_step3_todo } from '$paraglide/messages/site_recipe_step3_todo.js';
+import { site_recipe_step4_title } from '$paraglide/messages/site_recipe_step4_title.js';
+import { site_recipe_step4_todo } from '$paraglide/messages/site_recipe_step4_todo.js';
+import { site_recipe_step5_link_rings } from '$paraglide/messages/site_recipe_step5_link_rings.js';
+import { site_recipe_step5_title } from '$paraglide/messages/site_recipe_step5_title.js';
+import { site_recipe_step5_todo } from '$paraglide/messages/site_recipe_step5_todo.js';
+import { site_recipe_step6_link_theme } from '$paraglide/messages/site_recipe_step6_link_theme.js';
+import { site_recipe_step6_title } from '$paraglide/messages/site_recipe_step6_title.js';
+import { site_recipe_step6_todo } from '$paraglide/messages/site_recipe_step6_todo.js';
+import { site_recipe_step7_link_changelog } from '$paraglide/messages/site_recipe_step7_link_changelog.js';
+import { site_recipe_step7_link_logo } from '$paraglide/messages/site_recipe_step7_link_logo.js';
+import { site_recipe_step7_link_logo_tweaker } from '$paraglide/messages/site_recipe_step7_link_logo_tweaker.js';
+import { site_recipe_step7_title } from '$paraglide/messages/site_recipe_step7_title.js';
+import { site_recipe_step7_todo } from '$paraglide/messages/site_recipe_step7_todo.js';
+import { site_recipe_step8_link_glass } from '$paraglide/messages/site_recipe_step8_link_glass.js';
+import { site_recipe_step8_link_shader } from '$paraglide/messages/site_recipe_step8_link_shader.js';
+import { site_recipe_step8_title } from '$paraglide/messages/site_recipe_step8_title.js';
+import { site_recipe_step8_todo } from '$paraglide/messages/site_recipe_step8_todo.js';
+import { site_recipe_step9_link_checks } from '$paraglide/messages/site_recipe_step9_link_checks.js';
+import { site_recipe_step9_link_rules } from '$paraglide/messages/site_recipe_step9_link_rules.js';
+import { site_recipe_step9_title } from '$paraglide/messages/site_recipe_step9_title.js';
+import { site_recipe_step9_todo } from '$paraglide/messages/site_recipe_step9_todo.js';
+import { site_recipe_step10_link_cli } from '$paraglide/messages/site_recipe_step10_link_cli.js';
+import { site_recipe_step10_link_packages } from '$paraglide/messages/site_recipe_step10_link_packages.js';
+import { site_recipe_step10_title } from '$paraglide/messages/site_recipe_step10_title.js';
+import { site_recipe_step10_todo } from '$paraglide/messages/site_recipe_step10_todo.js';
+import { site_recipe_step11_link_measured } from '$paraglide/messages/site_recipe_step11_link_measured.js';
+import { site_recipe_step11_title } from '$paraglide/messages/site_recipe_step11_title.js';
+import { site_recipe_step11_todo } from '$paraglide/messages/site_recipe_step11_todo.js';
+import { site_recipe_title } from '$paraglide/messages/site_recipe_title.js';
 
-type Step = { title: string; todo: string; links?: { label: string; href: string }[] };
+type Step = { seed: string; title: string; todo: string; links?: { label: string; href: string }[] };
 
 const ready = {
-  title: 'Have these ready',
+  title: site_recipe_ready_title(),
   seed: 'recipe',
   items: [
-    { n: '01', emblem: 'claude' as const, title: 'Claude: the CLI or the desktop app.', body: '' },
-    { n: '02', emblem: 'globe' as const, title: "Your sites: all the sites you've built so far.", body: '' },
-    { n: '03', emblem: 'star' as const, title: 'Sites you love: sites whose look you love.', body: '' },
-    { n: '04', emblem: 'hourglass' as const, title: 'A couple of hours: what steps 1 to 6 took me.', body: '' },
+    { n: '01', emblem: 'claude' as const, title: site_recipe_ready_01(), body: '' },
+    { n: '02', emblem: 'globe' as const, title: site_recipe_ready_02(), body: '' },
+    { n: '03', emblem: 'star' as const, title: site_recipe_ready_03(), body: '' },
+    { n: '04', emblem: 'hourglass' as const, title: site_recipe_ready_04(), body: '' },
   ],
 };
 
 const first: Step[] = [
   {
-    title: 'Use Claude, and have it build artifacts.',
-    todo: "Use Claude Code, Claude Desktop or Claude Design. Don't ask for a framework like React or Astro. Let it use its default.",
+    seed: 'Use Claude, and have it build artifacts.',
+    title: site_recipe_step1_title(),
+    todo: site_recipe_step1_todo(),
   },
   {
-    title: 'Give it your sites and sites you love.',
-    todo: 'Your sites show it what the kit is for. Sites you love show it the look you want.',
+    seed: 'Give it your sites and sites you love.',
+    title: site_recipe_step2_title(),
+    todo: site_recipe_step2_todo(),
     links: [{ label: 'VoidZero', href: 'https://voidzero.dev' }],
   },
   {
-    title: 'Tell it something you like.',
-    todo: 'An inspiration, or just something you like.',
+    seed: 'Tell it something you like.',
+    title: site_recipe_step3_title(),
+    todo: site_recipe_step3_todo(),
     links: [{ label: 'Rust', href: 'https://www.rust-lang.org' }],
   },
   {
-    title: 'Pick one color from variants.',
-    todo: 'Ask for versions of your landing pages in a few colors, mix and match them, then pick one.',
+    seed: 'Pick one color from variants.',
+    title: site_recipe_step4_title(),
+    todo: site_recipe_step4_todo(),
   },
   {
-    title: 'Ask for a simple, unique graphic.',
-    todo: "Ask for a simple graphic that's only yours, in a bunch of versions.",
-    links: [{ label: 'The rings', href: '/docs/components/brand-art/#rings' }],
+    seed: 'Ask for a simple, unique graphic.',
+    title: site_recipe_step5_title(),
+    todo: site_recipe_step5_todo(),
+    links: [{ label: site_recipe_step5_link_rings(), href: '/docs/components/brand-art/#rings' }],
   },
   {
-    title: 'Ask for modes and section backgrounds.',
-    todo: 'Ask for a light and a dark mode, and for sections on different backgrounds.',
-    links: [{ label: 'Light and dark switch', href: '/docs/components/preferences/#theme-toggle' }],
+    seed: 'Ask for modes and section backgrounds.',
+    title: site_recipe_step6_title(),
+    todo: site_recipe_step6_todo(),
+    links: [{ label: site_recipe_step6_link_theme(), href: '/docs/components/preferences/#theme-toggle' }],
   },
 ];
 
 const second: Step[] = [
   {
-    title: 'Move on to other pages.',
-    todo: 'Wait until the color, sections, fonts, font weights and text colors are settled. Then start on other pages.',
-    links: [{ label: 'Changelog', href: '/blocks/pages/#release-timeline-page' }, { label: 'Logo', href: '/media/#logo' }, { label: 'Logo tweaker', href: '/docs/components/logo/' }],
+    seed: 'Move on to other pages.',
+    title: site_recipe_step7_title(),
+    todo: site_recipe_step7_todo(),
+    links: [
+      { label: site_recipe_step7_link_changelog(), href: '/blocks/pages/#release-timeline-page' },
+      { label: site_recipe_step7_link_logo(), href: '/media/#logo' },
+      { label: site_recipe_step7_link_logo_tweaker(), href: '/docs/components/logo/' },
+    ],
   },
   {
-    title: 'Create more identity.',
-    todo: 'Ask for extras you can put in a hero or a section.',
-    links: [{ label: 'Shader studio', href: '/docs/foundations/materials/' }, { label: 'Frosted glass', href: '/docs/foundations/materials/#glass' }],
+    seed: 'Create more identity.',
+    title: site_recipe_step8_title(),
+    todo: site_recipe_step8_todo(),
+    links: [
+      { label: site_recipe_step8_link_shader(), href: '/docs/foundations/materials/' },
+      { label: site_recipe_step8_link_glass(), href: '/docs/foundations/materials/#glass' },
+    ],
   },
   {
-    title: 'Turn your rules into checks.',
-    todo: "Once the look is settled, ask for a check for every rule you'd otherwise write down. Keep the file your agents read short, and delete the docs they don't need.",
-    links: [{ label: 'My agent rules', href: links.rules }, { label: 'The checks', href: '/rules/#the-checks' }],
+    seed: 'Turn your rules into checks.',
+    title: site_recipe_step9_title(),
+    todo: site_recipe_step9_todo(),
+    links: [
+      { label: site_recipe_step9_link_rules(), href: links.rules },
+      { label: site_recipe_step9_link_checks(), href: '/rules/#the-checks' },
+    ],
   },
   {
-    title: 'Make the kit discoverable, not readable.',
-    todo: 'Put a small CLI in front of split JSON registries so agents query only the piece they need instead of loading barrels or docs. Turn repeated compositions into family recipes instead of thin wrapper components.',
-    links: [{ label: 'Agent CLI', href: '/docs/agents/' }, { label: 'Packages', href: '/docs/packages/' }],
+    seed: 'Make the kit discoverable, not readable.',
+    title: site_recipe_step10_title(),
+    todo: site_recipe_step10_todo(),
+    links: [
+      { label: site_recipe_step10_link_cli(), href: '/docs/agents/' },
+      { label: site_recipe_step10_link_packages(), href: '/docs/packages/' },
+    ],
   },
   {
-    title: 'Keep the runtime lean by default.',
-    todo: 'Inline the few brand glyphs your kit uses instead of shipping a full icon pack, split heavy code like syntax highlighters and previews to load on demand, and run checks in parallel waves.',
-    links: [{ label: 'What I measured', href: '/rules/#what-i-measured' }],
+    seed: 'Keep the runtime lean by default.',
+    title: site_recipe_step11_title(),
+    todo: site_recipe_step11_todo(),
+    links: [{ label: site_recipe_step11_link_measured(), href: '/rules/#what-i-measured' }],
   },
 ];
 
 const parts = [
   {
     id: 'find-your-look',
-    title: 'Find your look.',
+    title: site_recipe_part1_title(),
     steps: first,
   },
   {
     id: 'build-it-out',
-    title: 'Build it out.',
+    title: site_recipe_part2_title(),
     steps: second,
   },
 ];
 ---
 
 <Site
-  title="The recipe: how to build your own brand kit"
-  description="The steps I took with Claude to make my design kit, written in the order I did them, so you can make your own."
+  title={site_recipe_title()}
+  description={site_recipe_description()}
 >
-  <PageHero title="How to build your own brand kit.">
+  <PageHero title={site_recipe_hero_title()}>
     <Scene slot="visual" kind="blocks" seed="recipe" class="absolute inset-0" />
   </PageHero>
   <div class="pb-16 md:pb-24">
@@ -114,7 +182,7 @@ const parts = [
             {part.steps.map((step) => (
               <li class="recipe-step group relative isolate row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
                 <span aria-hidden="true" class="recipe-rings pointer-events-none absolute -bottom-24 -end-2 -z-10 block w-40">
-                  <Rings seed={step.title} tall motion={{ gray: { kind: 'ripple', every: 1.8, cross: 1.2, glow: 1.8, strength: 1 } }} />
+                  <Rings seed={step.seed} tall motion={{ gray: { kind: 'ripple', every: 1.8, cross: 1.2, glow: 1.8, strength: 1 } }} />
                 </span>
                 <h3 class="text-xl font-medium text-balance text-foreground">{step.title}</h3>
                 <p class="mt-3 text-base text-pretty text-foreground/85">{step.todo}</p>

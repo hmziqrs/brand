@@ -18,6 +18,11 @@
       "./node_modules/@hmziqrs/brand-core/messages/pricing/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/pages/{locale}.json",
       "./messages/brand/{locale}.json",
+      "./messages/pages/recipe/{locale}.json",
+      "./messages/pages/rules/{locale}.json",
+      "./messages/pages/stack/{locale}.json",
+      "./messages/pages/media/{locale}.json",
+      "./messages/pages/promos/{locale}.json",
       "./messages/{locale}.json"
     ]
   }

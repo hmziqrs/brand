@@ -2,90 +2,164 @@
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import { siGithub } from "@hmziqrs/brand-core/brand-icons";
+import { site_rules_checking_1_rule } from "$paraglide/messages/site_rules_checking_1_rule.js";
+import { site_rules_checking_1_why } from "$paraglide/messages/site_rules_checking_1_why.js";
+import { site_rules_checking_2_rule } from "$paraglide/messages/site_rules_checking_2_rule.js";
+import { site_rules_checking_2_why } from "$paraglide/messages/site_rules_checking_2_why.js";
+import { site_rules_checks_1_rule } from "$paraglide/messages/site_rules_checks_1_rule.js";
+import { site_rules_checks_1_why } from "$paraglide/messages/site_rules_checks_1_why.js";
+import { site_rules_checks_2_rule } from "$paraglide/messages/site_rules_checks_2_rule.js";
+import { site_rules_checks_2_why } from "$paraglide/messages/site_rules_checks_2_why.js";
+import { site_rules_checks_3_rule } from "$paraglide/messages/site_rules_checks_3_rule.js";
+import { site_rules_checks_3_why } from "$paraglide/messages/site_rules_checks_3_why.js";
+import { site_rules_checks_4_rule } from "$paraglide/messages/site_rules_checks_4_rule.js";
+import { site_rules_checks_4_why } from "$paraglide/messages/site_rules_checks_4_why.js";
+import { site_rules_checks_5_rule } from "$paraglide/messages/site_rules_checks_5_rule.js";
+import { site_rules_checks_5_why } from "$paraglide/messages/site_rules_checks_5_why.js";
+import { site_rules_checks_6_rule } from "$paraglide/messages/site_rules_checks_6_rule.js";
+import { site_rules_checks_6_why } from "$paraglide/messages/site_rules_checks_6_why.js";
+import { site_rules_checks_7_rule } from "$paraglide/messages/site_rules_checks_7_rule.js";
+import { site_rules_checks_7_why } from "$paraglide/messages/site_rules_checks_7_why.js";
+import { site_rules_checks_8_rule } from "$paraglide/messages/site_rules_checks_8_rule.js";
+import { site_rules_checks_8_why } from "$paraglide/messages/site_rules_checks_8_why.js";
+import { site_rules_checks_9_rule } from "$paraglide/messages/site_rules_checks_9_rule.js";
+import { site_rules_checks_9_why } from "$paraglide/messages/site_rules_checks_9_why.js";
+import { site_rules_description } from "$paraglide/messages/site_rules_description.js";
+import { site_rules_design_1_rule } from "$paraglide/messages/site_rules_design_1_rule.js";
+import { site_rules_design_1_why } from "$paraglide/messages/site_rules_design_1_why.js";
+import { site_rules_design_2_rule } from "$paraglide/messages/site_rules_design_2_rule.js";
+import { site_rules_design_2_why } from "$paraglide/messages/site_rules_design_2_why.js";
+import { site_rules_feedback_1_rule } from "$paraglide/messages/site_rules_feedback_1_rule.js";
+import { site_rules_feedback_1_why } from "$paraglide/messages/site_rules_feedback_1_why.js";
+import { site_rules_feedback_2_rule } from "$paraglide/messages/site_rules_feedback_2_rule.js";
+import { site_rules_feedback_2_why } from "$paraglide/messages/site_rules_feedback_2_why.js";
+import { site_rules_file_1_rule } from "$paraglide/messages/site_rules_file_1_rule.js";
+import { site_rules_file_1_why } from "$paraglide/messages/site_rules_file_1_why.js";
+import { site_rules_file_2_rule } from "$paraglide/messages/site_rules_file_2_rule.js";
+import { site_rules_file_2_why } from "$paraglide/messages/site_rules_file_2_why.js";
+import { site_rules_file_3_rule } from "$paraglide/messages/site_rules_file_3_rule.js";
+import { site_rules_file_3_why } from "$paraglide/messages/site_rules_file_3_why.js";
+import { site_rules_file_4_rule } from "$paraglide/messages/site_rules_file_4_rule.js";
+import { site_rules_file_4_why } from "$paraglide/messages/site_rules_file_4_why.js";
+import { site_rules_git_1_rule } from "$paraglide/messages/site_rules_git_1_rule.js";
+import { site_rules_git_1_why } from "$paraglide/messages/site_rules_git_1_why.js";
+import { site_rules_git_2_rule } from "$paraglide/messages/site_rules_git_2_rule.js";
+import { site_rules_git_2_why } from "$paraglide/messages/site_rules_git_2_why.js";
+import { site_rules_git_3_rule } from "$paraglide/messages/site_rules_git_3_rule.js";
+import { site_rules_git_3_why } from "$paraglide/messages/site_rules_git_3_why.js";
+import { site_rules_hero_cta } from "$paraglide/messages/site_rules_hero_cta.js";
+import { site_rules_hero_title } from "$paraglide/messages/site_rules_hero_title.js";
+import { site_rules_measured_1_rule } from "$paraglide/messages/site_rules_measured_1_rule.js";
+import { site_rules_measured_1_why } from "$paraglide/messages/site_rules_measured_1_why.js";
+import { site_rules_measured_2_rule } from "$paraglide/messages/site_rules_measured_2_rule.js";
+import { site_rules_measured_2_why } from "$paraglide/messages/site_rules_measured_2_why.js";
+import { site_rules_measured_3_rule } from "$paraglide/messages/site_rules_measured_3_rule.js";
+import { site_rules_measured_3_why } from "$paraglide/messages/site_rules_measured_3_why.js";
+import { site_rules_measured_4_rule } from "$paraglide/messages/site_rules_measured_4_rule.js";
+import { site_rules_measured_4_why } from "$paraglide/messages/site_rules_measured_4_why.js";
+import { site_rules_measured_5_rule } from "$paraglide/messages/site_rules_measured_5_rule.js";
+import { site_rules_measured_5_why } from "$paraglide/messages/site_rules_measured_5_why.js";
+import { site_rules_measured_6_rule } from "$paraglide/messages/site_rules_measured_6_rule.js";
+import { site_rules_measured_6_why } from "$paraglide/messages/site_rules_measured_6_why.js";
+import { site_rules_measured_7_rule } from "$paraglide/messages/site_rules_measured_7_rule.js";
+import { site_rules_measured_7_why } from "$paraglide/messages/site_rules_measured_7_why.js";
+import { site_rules_section_checking_title } from "$paraglide/messages/site_rules_section_checking_title.js";
+import { site_rules_section_checks_title } from "$paraglide/messages/site_rules_section_checks_title.js";
+import { site_rules_section_design_title } from "$paraglide/messages/site_rules_section_design_title.js";
+import { site_rules_section_feedback_title } from "$paraglide/messages/site_rules_section_feedback_title.js";
+import { site_rules_section_file_title } from "$paraglide/messages/site_rules_section_file_title.js";
+import { site_rules_section_git_title } from "$paraglide/messages/site_rules_section_git_title.js";
+import { site_rules_section_measured_title } from "$paraglide/messages/site_rules_section_measured_title.js";
+import { site_rules_section_words_title } from "$paraglide/messages/site_rules_section_words_title.js";
+import { site_rules_title } from "$paraglide/messages/site_rules_title.js";
+import { site_rules_words_1_rule } from "$paraglide/messages/site_rules_words_1_rule.js";
+import { site_rules_words_1_why } from "$paraglide/messages/site_rules_words_1_why.js";
+import { site_rules_words_2_rule } from "$paraglide/messages/site_rules_words_2_rule.js";
+import { site_rules_words_2_why } from "$paraglide/messages/site_rules_words_2_why.js";
 import PageHero from "#src/components/page/page-hero.astro";
 import PageSection from "#src/components/page/page-section.astro";
 import Site from "#src/layouts/Site.astro";
 import { links } from "#src/lib/links.ts";
 
 const file = [
-  ["Use Bun for everything.", "One tool, one lockfile. A check fails if another lockfile shows up."],
-  ["Run the checks after every edit.", "Lint after each change, the full check before calling it done. Never pass --fix: a check reports, I decide what changes."],
-  ["No other docs.", "Read the code, its types and the check output. Agents did worse with 754 KB of docs than with a three-line file."],
-  ["Use the kit before writing markup.", "Query the CLI (hmziq-brand find and show --props) and import components by direct subpath. Never read barrels or hand-roll what already exists."],
+  [site_rules_file_1_rule(), site_rules_file_1_why()],
+  [site_rules_file_2_rule(), site_rules_file_2_why()],
+  [site_rules_file_3_rule(), site_rules_file_3_why()],
+  [site_rules_file_4_rule(), site_rules_file_4_why()],
 ];
 
 const checks = [
-  ["Colors come from the theme.", "No raw color values in a component. A color is a theme token or it fails."],
-  ["Nothing moves on hover or press.", "Color changes. Position doesn't."],
-  ["Eleven spacing steps, thirteen type styles, role radii with concentric inner tokens, three shadows.", "Anything else fails. Nested radii must subtract their inset. Off-steps round up: 5 becomes 6, 10 becomes 12."],
-  ["Every class has to exist.", "Each class is compiled against the kit's real Tailwind sheets, so a made-up utility or a typo fails."],
-  ["No comments, no suppressions.", "If code needs a comment, the names or types are wrong. Nothing can switch a check off."],
-  ["Text passes contrast in both modes.", "Every text and background pair is measured in light and dark."],
-  ["Svelte and Astro stay twins.", "The same component renders the same markup in both kits."],
-  ["No thin wrappers, copied primitives or grey boxes.", "Presetting a prop belongs in a family recipe, not a new component. Primitives come from the kit, and surfaces use OutlineCard or Glass."],
-  ["Clean page openings and footers.", "Nothing sits above h1 inside main, utility pages do not duplicate their meta description in a lede, and SiteFooter holds no forms."],
+  [site_rules_checks_1_rule(), site_rules_checks_1_why()],
+  [site_rules_checks_2_rule(), site_rules_checks_2_why()],
+  [site_rules_checks_3_rule(), site_rules_checks_3_why()],
+  [site_rules_checks_4_rule(), site_rules_checks_4_why()],
+  [site_rules_checks_5_rule(), site_rules_checks_5_why()],
+  [site_rules_checks_6_rule(), site_rules_checks_6_why()],
+  [site_rules_checks_7_rule(), site_rules_checks_7_why()],
+  [site_rules_checks_8_rule(), site_rules_checks_8_why()],
+  [site_rules_checks_9_rule(), site_rules_checks_9_why()],
 ];
 
 const measured = [
-  ["754 KB of docs scored 18 of 20. A three-line file scored 19.", "Same task, nine fresh copies of the repo, judged blind. The long docs sent two runs off to write files the repo no longer used."],
-  ["207 KB of comments scored 20 of 20. No comments scored 20 too.", "Nine more copies, identical code, only the comments removed. Every run passed a hidden 28-part test."],
-  ["2,564 off-scale values became 0.", "Across 459 files, once the token set was closed and checked."],
-  ["Every edit an agent makes is checked in under 100 ms.", "A hook runs the same rules as the lint and hands back the file, line and fix."],
-  ["28 check gates run in ~32 seconds.", "Parallel waves run lint, typechecks, tests, contrast, assets, a11y, markup parity and packed tarball checks together."],
-  ["963 KB of client syntax highlighting became 2.1 KB.", "SSR highlights synchronously; the browser loads Shiki and each language grammar only when a code block mounts."],
-  ["41 inlined glyphs replaced a 25 MB icon dependency.", "Built-in logos ship from brand-core/brand-icons. Apps install simple-icons only when they need extra company logos."],
+  [site_rules_measured_1_rule(), site_rules_measured_1_why()],
+  [site_rules_measured_2_rule(), site_rules_measured_2_why()],
+  [site_rules_measured_3_rule(), site_rules_measured_3_why()],
+  [site_rules_measured_4_rule(), site_rules_measured_4_why()],
+  [site_rules_measured_5_rule(), site_rules_measured_5_why()],
+  [site_rules_measured_6_rule(), site_rules_measured_6_why()],
+  [site_rules_measured_7_rule(), site_rules_measured_7_why()],
 ];
 
 const groups = [
   {
-    name: "Feedback",
+    name: site_rules_section_feedback_title(),
     rules: [
-      ["If I might be complaining, assume I am.", "I dictate. \"Bland\" once came through as \"blend\", and an agent kept the thing I hated."],
-      ["Never keep what I rejected as the default.", "I shouldn't have to say it twice."],
+      [site_rules_feedback_1_rule(), site_rules_feedback_1_why()],
+      [site_rules_feedback_2_rule(), site_rules_feedback_2_why()],
     ],
   },
   {
-    name: "Words",
+    name: site_rules_section_words_title(),
     rules: [
-      ["Never invent a fact.", "Real numbers and real quotes, or leave them out."],
-      ["Say it in as few words as you can.", "That goes for the agent talking to me, and for the page talking to you."],
+      [site_rules_words_1_rule(), site_rules_words_1_why()],
+      [site_rules_words_2_rule(), site_rules_words_2_why()],
     ],
   },
   {
-    name: "Design",
+    name: site_rules_section_design_title(),
     rules: [
-      ["One orange. No tints, no glow.", "Blurred color is the fastest way to look like everyone else."],
-      ["A material is a surface, never a picture.", "It sits behind something real, or it doesn't appear."],
+      [site_rules_design_1_rule(), site_rules_design_1_why()],
+      [site_rules_design_2_rule(), site_rules_design_2_why()],
     ],
   },
   {
-    name: "Git",
+    name: site_rules_section_git_title(),
     rules: [
-      ["Never commit without asking me.", "I read it first."],
-      ["Name every file you add.", "No git add -A."],
-      ["Never push. Never skip a hook.", "Those two stay mine."],
+      [site_rules_git_1_rule(), site_rules_git_1_why()],
+      [site_rules_git_2_rule(), site_rules_git_2_why()],
+      [site_rules_git_3_rule(), site_rules_git_3_why()],
     ],
   },
   {
-    name: "Checking",
+    name: site_rules_section_checking_title(),
     rules: [
-      ["\"It renders\" doesn't mean it's done.", "Unstyled but loading is a failure. Compare it to the reference."],
-      ["Back up my settings before testing.", "My real tweaks live in my browser's storage."],
+      [site_rules_checking_1_rule(), site_rules_checking_1_why()],
+      [site_rules_checking_2_rule(), site_rules_checking_2_why()],
     ],
   },
 ];
 
 const sections = [
-  { title: "The file", rows: file },
-  { title: "The checks", rows: checks },
-  { title: "What I measured", rows: measured },
+  { title: site_rules_section_file_title(), rows: file },
+  { title: site_rules_section_checks_title(), rows: checks },
+  { title: site_rules_section_measured_title(), rows: measured },
   ...groups.map((group) => ({ title: group.name, rows: group.rules })),
 ];
 ---
 
-<Site title="My AI rules" description="The short file every agent reads, the checks that replaced the rest, and what I measured.">
-  <PageHero title="The rules I give every agent.">
-    <div><Button href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</Button></div>
+<Site title={site_rules_title()} description={site_rules_description()}>
+  <PageHero title={site_rules_hero_title()}>
+    <div><Button href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{site_rules_hero_cta()}</Button></div>
   </PageHero>
   <div class="pb-16 md:pb-24">
     {
