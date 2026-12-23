@@ -4,6 +4,7 @@ import { changelogSummary } from "@hmziqrs/brand-core/changelog";
 import { localizedChrome, localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
 import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
 import { brandkit_pages_nav_changelog } from "$paraglide/messages/brandkit_pages_nav_changelog.js";
+import { brandkit_pages_nav_docs } from "$paraglide/messages/brandkit_pages_nav_docs.js";
 import { brandkit_pages_nav_privacy } from "$paraglide/messages/brandkit_pages_nav_privacy.js";
 import { brandkit_pages_nav_terms } from "$paraglide/messages/brandkit_pages_nav_terms.js";
 import { site_closing_recipe } from "$paraglide/messages/site_closing_recipe.js";
@@ -31,6 +32,7 @@ type LocaleLocals = { locale?: string; originalPathname?: string };
 type LabelFn = () => string;
 
 const LABELS: Record<string, LabelFn> = {
+  Docs: brandkit_pages_nav_docs,
   Recipe: site_nav_recipe,
   Rules: site_nav_rules,
   Stack: site_nav_stack,

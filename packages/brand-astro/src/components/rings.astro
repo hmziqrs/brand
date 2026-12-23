@@ -46,7 +46,7 @@ const ariaLabel = spec.decorative ? undefined : (label ?? labels?.label ?? brand
   role={spec.decorative ? undefined : "img"}
   aria-label={ariaLabel}
   aria-hidden={spec.decorative ? "true" : undefined}
-  class={cn(PLACEMENT_CLASS[placement], className)}
+  class={cn("rtl:-scale-x-100", PLACEMENT_CLASS[placement], className)}
   style={spec.center ? mergeStyle(spec.center, style) : styleText(style)}
   {...rest}
 >

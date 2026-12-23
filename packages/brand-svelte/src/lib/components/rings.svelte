@@ -45,7 +45,7 @@
 	role={spec.decorative ? undefined : "img"}
 	aria-label={ariaLabel}
 	aria-hidden={spec.decorative ? "true" : undefined}
-	class={cn(PLACEMENT_CLASS[placement], className)}
+	class={cn("rtl:-scale-x-100", PLACEMENT_CLASS[placement], className)}
 	style={styleText(spec.center ? { ...spec.center, ...style } : style)}
 	{...rest}
 >

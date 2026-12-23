@@ -2,7 +2,15 @@ import { defineSite } from "@hmziqrs/brand-core/site";
 import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";
 import { links } from "./lib/links";
 
+const navPages = [
+  { label: "Docs", href: "/docs/" },
+  { label: "Recipe", href: "/recipe/" },
+  { label: "Rules", href: "/rules/" },
+  { label: "Stack", href: "/stack/" },
+];
+
 const pages = [
+  { label: "Docs", href: "/docs/" },
   { label: "Recipe", href: "/recipe/" },
   { label: "Rules", href: "/rules/" },
   { label: "Stack", href: "/stack/" },
@@ -19,7 +27,7 @@ export default defineSite({
   wordmark: "hmziq",
   maker: "brand",
   description: "The hmziq brand: one look for every hmziq site and app, and the kit that builds it.",
-  nav: pages,
+  nav: navPages,
   cta: { label: "Build your own", href: "/recipe/" },
   github: links.github,
   footer: {
