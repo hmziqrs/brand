@@ -1,5 +1,7 @@
 ---
 import roster from "@hmziqrs/brand-roster/pieces.json";
+import { site_home_description } from "$paraglide/messages/site_home_description.js";
+import { site_home_title } from "$paraglide/messages/site_home_title.js";
 import PartsSection from "#src/components/home/parts-section.astro";
 import SixWall from "#src/components/home/six-wall.astro";
 import SpreadHero from "#src/components/home/spread-hero.astro";
@@ -17,7 +19,7 @@ const businesses = [
 ] as const;
 ---
 
-<Site title="brand by hmziq: my design identity as a kit, so AI stops making me slop" description={`AI builds the same page for everyone. My colour, font, rings and ${parts} parts are written down as a kit, so what it builds for me looks like mine. See it happen, then follow my steps.`}>
+<Site title={site_home_title()} description={site_home_description({ parts })}>
   <SpreadHero />
   <SixWall businesses={businesses} />
   <PartsSection parts={parts} />

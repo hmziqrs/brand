@@ -22,6 +22,7 @@ interface Props {
 const { title, description, closing = true, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const chrome = siteChrome(Astro.locals as { locale?: string; originalPathname?: string }, path);
+const englishBody = chrome.locale !== "en" && chrome.basePath !== "/";
 ---
 
 <SiteLayout head={{ title, description, noindex, image: ogImage(chrome.basePath) }} path={path} rhythm="flush" mainClassName="pt-16">
@@ -32,7 +33,7 @@ const chrome = siteChrome(Astro.locals as { locale?: string; originalPathname?: 
     </Fragment>
   </NavBar>
 
-  <slot />
+  {englishBody ? <div lang="en" dir="ltr"><slot /></div> : <slot />}
 
   <Fragment slot="footer">
     {

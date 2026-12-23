@@ -29,6 +29,7 @@ const styles = l && motion ? mergeStyle({ ...letterStyle(l), ...plateStyle, "--l
   !l ? (
     <span
       data-slot="wordmark"
+      dir="ltr"
       data-glint={glint ? (glintMaterial ? "material" : "plain") : undefined}
       class={cn(WORDMARK_CLASS, className)}
       style={glint ? mergeStyle(glintVars, style) : styleText(style)}
@@ -41,6 +42,7 @@ const styles = l && motion ? mergeStyle({ ...letterStyle(l), ...plateStyle, "--l
   ) : (
     <span
       data-slot="wordmark"
+      dir="ltr"
       data-look=""
       data-paused={paused || undefined}
       data-surface-move={plate && (l.surfaceMove === "breathe" || l.surfaceMove === "drift") ? l.surfaceMove : undefined}

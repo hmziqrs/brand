@@ -72,7 +72,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
   variant === "floating" ? (
     <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "true" : "false"} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
       <header class="relative isolate frost-ink before:absolute before:inset-0 before:-z-10 before:rounded-full before:ring-1 before:ring-foreground/15 before:shadow-overlay before:frost mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
-        <a href={href} class={brandClass} data-nav-aura="brand">
+        <a href={href} dir="ltr" class={brandClass} data-nav-aura="brand">
           <Wordmark name={wordmark} glint={config.material ?? true} />
           {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
         </a>
@@ -100,7 +100,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
             {hasStart && <slot name="start" />}
             <NavBarMenu links={links.slice(0, half)} labels={labels} />
           </div>
-          <a href={href} class={brandClass} data-nav-aura="brand">
+          <a href={href} dir="ltr" class={brandClass} data-nav-aura="brand">
             <Wordmark name={wordmark} glint={config.material ?? true} />
             {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
           </a>
@@ -116,7 +116,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
         </Container>
       ) : (
         <Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
-          <a href={href} class={brandClass} data-nav-aura="brand">
+          <a href={href} dir="ltr" class={brandClass} data-nav-aura="brand">
             <Wordmark name={wordmark} glint={config.material ?? true} />
             {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
           </a>

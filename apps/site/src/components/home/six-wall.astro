@@ -1,4 +1,6 @@
 ---
+import { site_six_label } from '$paraglide/messages/site_six_label.js';
+import { site_six_title } from '$paraglide/messages/site_six_title.js';
 import Container from '#brand/blocks/site/container.astro';
 import AfterPage, { type AfterBusiness } from '#src/components/after-page.astro';
 import SlopPage, { type SlopSkin } from '#src/components/slop-page.astro';
@@ -18,14 +20,14 @@ const { businesses } = Astro.props;
 >
   <Container size="wide" class="relative">
     <h2 id="ha-six-title" class="max-w-[18ch] text-section font-medium text-balance">
-      Six sites, demoed with and without my AI kit.
+      {site_six_title()}
     </h2>
   </Container>
   <div
       data-wall
       class="relative mt-12"
       role="img"
-      aria-label="Six made-up businesses. Each site first appears as AI makes it for anyone, with stock headlines and emoji cards, and turns into its own page built with the kit's rules and parts as the orange line passes over it."
+      aria-label={site_six_label()}
     >
       <canvas
         data-rust-canvas

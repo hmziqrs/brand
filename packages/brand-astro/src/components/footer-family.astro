@@ -25,7 +25,7 @@ const others = sites ?? config.family.sites.filter((f) => f.id !== leaveOut && f
       <ul class="flex flex-wrap gap-x-6 gap-y-3">
         {others.map((f) => (
           <li>
-            <a href={f.href} class={cn(footerLinkBox, "inline-flex items-center gap-2 text-sm")}>
+            <a href={f.href} dir="ltr" class={cn(footerLinkBox, "inline-flex items-center gap-2 text-sm")}>
               <Mark symbol={f.symbol} material={f.material} size={24} />
               <span class={footerLinkText}>{f.name}</span>
             </a>

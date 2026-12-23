@@ -110,7 +110,7 @@
 />
 
 {#snippet brand()}
-	<a {href} data-nav-aura="brand" class="flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+	<a {href} dir="ltr" data-nav-aura="brand" class="flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 		<Wordmark name={wordmark} glint={config.material ?? true} />
 		{#if maker}<span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>{/if}
 	</a>

@@ -40,10 +40,11 @@
 </script>
 
 {#if !l}
-	<span data-slot="wordmark" data-glint={glint ? (glintMaterial ? "material" : "plain") : undefined} class={cn(WORDMARK_CLASS, className)} style={styleText({ ...glintVars, ...style })} {...rest}>{name}<i aria-hidden="true" class="ms-[0.07em] inline-block size-[0.36em] bg-primary" ></i>{#if glint}<span data-part="sparks" aria-hidden="true">{#each glintSparks as spark (spark.left)}<b style={styleText(spark)}></b>{/each}</span>{/if}</span>
+	<span data-slot="wordmark" dir="ltr" data-glint={glint ? (glintMaterial ? "material" : "plain") : undefined} class={cn(WORDMARK_CLASS, className)} style={styleText({ ...glintVars, ...style })} {...rest}>{name}<i aria-hidden="true" class="ms-[0.07em] inline-block size-[0.36em] bg-primary" ></i>{#if glint}<span data-part="sparks" aria-hidden="true">{#each glintSparks as spark (spark.left)}<b style={styleText(spark)}></b>{/each}</span>{/if}</span>
 {:else}
 	<span
 		data-slot="wordmark"
+		dir="ltr"
 		data-look=""
 		data-paused={paused || undefined}
 		data-surface-move={plate && (l.surfaceMove === "breathe" || l.surfaceMove === "drift") ? l.surfaceMove : undefined}

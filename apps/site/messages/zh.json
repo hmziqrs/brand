@@ -14,5 +14,19 @@
   "site_footer_link_source": "源码",
   "site_closing_title": "现在，打造你的。",
   "site_closing_recipe": "阅读配方",
-  "site_closing_rules": "阅读规则"
+  "site_closing_rules": "阅读规则",
+  "site_home_title": "hmziq 品牌套件：把我的设计身份写成套件，让 AI 不再生成千篇一律的模板",
+  "site_home_description": "AI 为所有人生成的页面都差不多。我的配色、字体、圆环和 {parts} 个组件都写进了这套套件里，让它构建的页面真正属于我。先看效果，再跟着步骤做。",
+  "site_hero_prefix": "告别",
+  "site_hero_word": "廉价模板",
+  "site_hero_slop_1": "闪电般快速配置",
+  "site_hero_slop_2": "默认即精美",
+  "site_hero_slop_3": "交付提速 10 倍",
+  "site_hero_card_1": "一种橙色，深浅模式保持一致",
+  "site_hero_card_2": "全站统一使用 Onest 字体",
+  "site_hero_card_3": "由名字生成的圆环，如同指纹",
+  "site_six_title": "六个站点，对比使用与不使用我的 AI 套件。",
+  "site_six_label": "六个虚构项目。每个站点先以 AI 默认生成的模板形态呈现，当橙色线条扫过后，转变为使用套件规则和组件构建的页面。",
+  "site_parts_title": "已有 {parts} 个可用组件，持续增长中。",
+  "site_parts_cta": "浏览组件"
 }
