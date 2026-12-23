@@ -1,8 +1,4 @@
 ---
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { changelogSummary } from "@hmziqrs/brand-core/changelog";
-import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
 import "#src/styles/app.css";
 import Rings from "#brand/components/rings.astro";
 import NavBar from "#brand/components/nav-bar.astro";
@@ -14,7 +10,7 @@ import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import "#src/lib/brand-site.ts";
 import { ogImage } from "#src/lib/og-pages.ts";
-import { root } from "#src/lib/repo-root.ts";
+import { siteChrome } from "#src/lib/site-chrome.ts";
 
 interface Props {
   title: string;
@@ -25,18 +21,13 @@ interface Props {
 
 const { title, description, closing = true, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
-const { latest } = changelogSummary(readFileSync(join(root, "CHANGELOG.md"), "utf8"));
-const status = latest ? { label: `${brandkit_kit_changelog_latest_release()} ${latest.v}`, href: "/changelog/" } : undefined;
-const next = [
-  { label: "Read the recipe", href: "/recipe/" },
-  { label: "Read my rules", href: "/rules/" },
-].filter((n) => n.href !== path);
+const chrome = siteChrome(Astro.locals as { locale?: string; originalPathname?: string }, path);
 ---
 
-<SiteLayout head={{ title, description, noindex, image: ogImage(path) }} path={path} rhythm="flush" mainClassName="pt-16">
-  <NavBar slot="header" sticky={false} rowClass="h-16" class="fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150">
+<SiteLayout head={{ title, description, noindex, image: ogImage(chrome.basePath) }} path={path} rhythm="flush" mainClassName="pt-16">
+  <NavBar slot="header" links={chrome.nav.links} cta={chrome.nav.cta} sticky={false} rowClass="h-16" class="fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150">
     <Fragment slot="end">
-      <LocaleSwitcher path={path} hrefFor={() => path} data-site-locale-switcher />
+      <LocaleSwitcher path={chrome.basePath} hrefFor={chrome.switcherHref} />
       {Astro.slots.has("nav-end") && <slot name="nav-end" />}
     </Fragment>
   </NavBar>
@@ -49,15 +40,15 @@ const next = [
         <section aria-labelledby="closing-title" class="band-brand relative overflow-hidden py-24 md:py-32">
           <Rings placement="band" />
           <Container size="wide" class="relative">
-            <SectionHead id="closing-title" title="Now make yours." titleClass="max-w-[14em] text-title font-medium text-balance" />
+            <SectionHead id="closing-title" title={chrome.closing.title} titleClass="max-w-[14em] text-title font-medium text-balance" />
             <div class="mt-8 flex flex-wrap gap-3">
-              {next.map((n, i) => <Button href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</Button>)}
+              {chrome.closing.next.map((n, i) => <Button href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</Button>)}
             </div>
           </Container>
         </section>
       )
     }
-    <SiteFooter status={status} />
+    <SiteFooter columns={chrome.footer.columns} status={chrome.footer.status} />
   </Fragment>
 </SiteLayout>
 
@@ -66,9 +57,3 @@ const next = [
     --nav-h: 4rem;
   }
 </style>
-
-<script>
-  import { installSiteLocaleSwitcher } from "#src/lib/site-locale.ts";
-
-  installSiteLocaleSwitcher();
-</script>
