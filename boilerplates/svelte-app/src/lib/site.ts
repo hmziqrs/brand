@@ -4,9 +4,14 @@ export default defineSite({
   id: "example",
   url: "https://example.com",
   trailingSlash: "never",
+  name: "example",
+  wordmark: "example",
+  maker: "by Example author",
+  material: "white-sweep",
+  description: "The SvelteKit starter: the theme, the brand kit, a product landing page and the content pages.",
   contactEmail: "hello@example.com",
   feeds: { rss: "/feed.xml", atom: "/feed.atom" },
-  sitemap: "/sitemap.xml",
+  sitemap: "/sitemap-index.xml",
   firebase: {
     apiKey: "YOUR_FIREBASE_API_KEY",
     authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
@@ -16,10 +21,6 @@ export default defineSite({
     appId: "YOUR_FIREBASE_APP_ID",
     measurementId: "YOUR_FIREBASE_MEASUREMENT_ID",
   },
-  name: "example",
-  wordmark: "example",
-  maker: "by Example author",
-  description: "The SvelteKit starter: the theme, the brand kit, a product landing page and the content pages.",
   nav: [
     { label: "Docs", href: "/docs" },
     { label: "Blog", href: "/blog" },
@@ -30,7 +31,8 @@ export default defineSite({
   cta: { label: "Get started", href: "/docs/installation" },
   github: "https://github.com",
   footer: {
-    variant: "columns",
+    backdrop: "heat",
+    command: "bun add -g example-tool",
     columns: [
       {
         title: "Docs",

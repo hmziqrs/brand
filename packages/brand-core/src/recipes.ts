@@ -64,27 +64,35 @@ export const tabStrip = {
 
 export const tabStripItem = {
   segmented:
-    "inline-flex h-full items-center justify-center rounded-control-inner px-3 [&>svg]:me-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-foreground aria-selected:bg-primary/10 aria-selected:text-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground dark:aria-pressed:bg-primary/20 dark:aria-pressed:text-brand-ink dark:aria-selected:bg-primary/20 dark:aria-selected:text-brand-ink dark:aria-[current=page]:bg-primary/20 dark:aria-[current=page]:text-brand-ink",
+    "inline-flex h-full shrink-0 items-center justify-center whitespace-nowrap rounded-control-inner px-3 [&>svg]:me-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink aria-selected:bg-primary/10 aria-selected:text-brand-ink aria-[current=page]:bg-primary/10 aria-[current=page]:text-brand-ink dark:aria-pressed:bg-primary/20 dark:aria-selected:bg-primary/20 dark:aria-[current=page]:bg-primary/20",
   line: "-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground aria-selected:border-primary aria-selected:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground",
 } as const;
 
 export const signatureSize = (name: string): string =>
-  `${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw`;
+  `min(${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw, 88px)`;
 
 export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: "size-5" } as const;
 
 export const copyRow = {
   base: "flex min-w-0 items-center text-sm",
   width: { fit: "w-fit max-w-full", wide: "max-w-[52rem]" },
-  frame: { card: "gap-4 rounded-card border ps-6", control: "gap-2 rounded-control border ps-4" },
+  frame: { card: "gap-4 rounded-card border", control: "gap-2 rounded-control border" },
   edge: {
     card: { button: "py-2 pe-2", bare: "py-3 pe-6" },
     control: { button: "py-1 pe-1", bare: "py-1 pe-4" },
   },
   button: { card: "rounded-card-inner", control: "rounded-control-inner" },
   value: {
-    card: "min-w-0 flex-1 break-words",
-    control: "min-w-0 flex-1 break-words py-1",
+    card: "min-w-0 flex-1 ps-6 break-words",
+    control: "min-w-0 flex-1 py-1 ps-4 break-words",
   },
-  url: "min-w-0 flex-1 truncate text-start font-mono text-sm",
+  command: {
+    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none ps-6 whitespace-nowrap",
+    control: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 ps-4 whitespace-nowrap",
+  },
+  url: {
+    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none ps-6 text-start font-mono text-sm whitespace-nowrap",
+    control:
+      "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 ps-4 text-start font-mono text-sm whitespace-nowrap",
+  },
 } as const;

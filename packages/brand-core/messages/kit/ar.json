@@ -22,7 +22,6 @@
   "brandkit_kit_changelog_fold": "طيّ الإصدارات الأقدم",
   "brandkit_kit_changelog_hide": "إخفاء التغييرات",
   "brandkit_kit_changelog_in": "في {kind}",
-  "brandkit_kit_changelog_kinds": "أنواع التغيير",
   "brandkit_kit_changelog_latest": "الأحدث",
   "brandkit_kit_changelog_latest_release": "أحدث إصدار",
   "brandkit_kit_changelog_open_older": [
@@ -103,6 +102,7 @@
   "brandkit_kit_docs_pages": "صفحات التوثيق",
   "brandkit_kit_docs_reviewed": "رُوجع {date}",
   "brandkit_kit_docs_search": "ابحث في الوثائق",
+  "brandkit_kit_docs_search_empty": "لا توجد صفحات للبحث فيها بعد.",
   "brandkit_kit_docs_search_loading": "جارٍ البحث…",
   "brandkit_kit_docs_search_placeholder": "ابحث في الوثائق…",
   "brandkit_kit_docs_updated": "آخر تحديث {date}",
@@ -182,7 +182,6 @@
   "brandkit_kit_footer_socials": "في أماكن أخرى",
   "brandkit_kit_form_actions_save_changes": "حفظ التغييرات",
   "brandkit_kit_form_actions_unsaved": "لديك تغييرات غير محفوظة",
-  "brandkit_kit_glyph_footer_hint": "مرّر المؤشر على الاسم",
   "brandkit_kit_horizon_asleep_label": "غابت الشمس تحت الأفق، وظهرت النجوم",
   "brandkit_kit_horizon_awake_label": "شمس تشرق فوق الأفق، تحيط بها حلقات من الضوء",
   "brandkit_kit_install_docs": "الوثائق",

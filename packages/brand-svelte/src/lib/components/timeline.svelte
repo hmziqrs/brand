@@ -6,7 +6,7 @@
 
 	let {
 		items,
-		variant = "stack",
+		variant = "rail",
 		current,
 		node,
 		item,
@@ -60,23 +60,21 @@
 	});
 </script>
 
-<ol {...rest} bind:this={ol} data-slot={slot} data-variant={variant} class={cn(variant === "stack" ? "flex flex-col" : "relative", className)}>
+<ol {...rest} bind:this={ol} data-slot={slot} data-variant={variant} class={cn("relative", className)}>
 	{#if variant === "rail"}
 		<span aria-hidden="true" class="absolute start-[calc(0.40625rem-0.5px)] w-px bg-border" style:top="{line.top}px" style:height="{line.height}px"></span>
 		<span aria-hidden="true" class="absolute start-[calc(0.40625rem-0.5px)] w-px bg-primary" style:top="{line.top}px" style:height="{line.fill}px"></span>
 	{/if}
 	{#each items as entry, i (i)}
 		{const on = $derived(current?.(entry, i) ?? false)}
-		<li class={cn("relative", variant === "rail" && "pb-16 ps-8 last:pb-0 md:pb-24 md:ps-12", variant === "stack" && "pb-12 ps-8 last:pb-0 before:absolute before:top-[0.42rem] before:start-0 before:z-10 before:size-3.25 before:rounded-full before:border-[1.75px] before:border-primary before:bg-background", variant === "stack" && i < items.length - 1 && "after:absolute after:top-[1.45rem] after:bottom-1 after:start-[calc(0.4rem-0.5px)] after:w-px after:bg-border", variant === "axis" && "min-w-0 pt-8")}>
+		<li class={cn("relative", variant === "rail" && "pb-16 ps-8 last:pb-0 md:pb-24 md:ps-12", variant === "axis" && "min-w-0 pt-8")}>
 			{#if variant === "axis"}<span aria-hidden="true" class="absolute top-[7px] -end-8 start-0 h-px bg-border"></span>{/if}
-			{#if variant !== "stack"}
-				{#if node}
-					{@render node(entry, i)}
-				{:else if variant === "rail"}
-					<span data-node aria-hidden="true" data-passed={i < passed ? "" : undefined} class={cn("absolute top-[0.42rem] start-0 z-10 size-3.25 rounded-full border bg-background transition-colors duration-200 motion-reduce:transition-none border-foreground/35 data-[passed]:border-primary", on && "border-primary bg-primary")}></span>
-				{:else}
-					<span data-node aria-hidden="true" class={cn("absolute top-0 start-0 size-[15px] rounded-full border bg-background", on ? "border-primary" : "border-foreground/45")}></span>
-				{/if}
+			{#if node}
+				{@render node(entry, i)}
+			{:else if variant === "rail"}
+				<span data-node aria-hidden="true" data-passed={i < passed ? "" : undefined} class={cn("absolute top-[0.42rem] start-0 z-10 size-3.25 rounded-full border bg-background transition-colors duration-200 motion-reduce:transition-none border-foreground/35 data-[passed]:border-primary", on && "border-primary bg-primary")}></span>
+			{:else}
+				<span data-node aria-hidden="true" class={cn("absolute top-0 start-0 size-[15px] rounded-full border bg-background", on ? "border-primary" : "border-foreground/45")}></span>
 			{/if}
 			{#if item}{@render item(entry, i)}{/if}
 		</li>

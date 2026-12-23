@@ -10,6 +10,7 @@ import * as socialBanners from "../../assets/social/source/banners.ts";
 import * as socialOg from "../../assets/social/source/og.ts";
 import * as socialPostCover from "../../assets/social/source/post-cover.ts";
 import * as socialThumbnail from "../../assets/social/source/thumbnail.ts";
+import { hmziqMaterial } from "../../packages/brand-core/src/presets/hmziq.ts";
 import { settings as socialSettings } from "../../assets/social/source/settings.ts";
 import { render as logosRender } from "../../assets/logos/source/logos.ts";
 import { settings as logosSettings } from "../../assets/logos/source/settings.ts";
@@ -124,7 +125,7 @@ export const publicCopies: PublicCopy[] = [
     id: "site-icons",
     from: "assets/logos/exports/hmziq",
     to: "apps/site/icons",
-    files: servedIconFiles(null),
+    files: servedIconFiles(hmziqMaterial("Hq")),
   },
   {
     id: "svelte-static",

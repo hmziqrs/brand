@@ -213,7 +213,7 @@ describe("motion and scale: state, theme and weight shifts", () => {
 });
 
 const page = (main: string) =>
-  `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`;
+  `<!doctype html><html><body><header data-slot="nav-bar" data-sticky><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`;
 
 describe("checkHtml", () => {
   test("above-h1 reports text and its slot", async () => {

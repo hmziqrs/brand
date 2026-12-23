@@ -7,6 +7,8 @@ import {
   texturesFolder,
   texturesFor,
   texturesInText,
+  missingTextures,
+  TEXTURES_MISSING,
   TEXTURES_PATH,
 } from "@hmziqrs/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
@@ -23,6 +25,57 @@ function walk(dir: string, visit: (file: string) => void) {
   }
 }
 
+type TextureMode = "auto" | "all" | readonly string[];
+
+type Scan = { used: Set<string>; missing: Set<string>; dynamic: string | undefined };
+
+function scanOutput(out: string, folder: string): Scan {
+  const target = join(out, folder);
+  const targetPrefix = target.endsWith(sep) ? target : `${target}${sep}`;
+  const scan: Scan = { used: new Set(), missing: new Set(), dynamic: undefined };
+  walk(out, (file) => {
+    if (file.startsWith(targetPrefix)) return;
+    const ext = extname(file);
+    const kind = MARKUP.has(ext) ? "markup" : SCRIPT.has(ext) ? "script" : null;
+    if (!kind) return;
+    const text = readFileSync(file, "utf8");
+    if (kind === "markup") for (const name of missingTextures(text, folder)) scan.missing.add(name);
+    const found = texturesInText(text, kind, folder);
+    if (found === "all") scan.dynamic ??= file.slice(out.length);
+    else for (const name of found) scan.used.add(name);
+  });
+  return scan;
+}
+
+function reportMissing(missing: ReadonlySet<string>, logger: AstroIntegrationLogger): void {
+  if (!missing.size) return;
+  const names = [...missing].toSorted().join(", ");
+  if (!texturesDir) throw new Error(`${TEXTURES_MISSING}\nThe build uses ${names}.`);
+  logger.warn(`textures: @hmziqrs/brand-textures has no ${names}`);
+}
+
+function pickTextures(
+  out: string,
+  folder: string,
+  mode: TextureMode,
+  onDemand: boolean,
+  logger: AstroIntegrationLogger,
+): { files: Set<string>; reason: string } {
+  const all = () => new Set(textureFiles());
+  if (onDemand && mode !== "auto" && !texturesDir) logger.warn(TEXTURES_MISSING);
+  const scan = onDemand ? undefined : scanOutput(out, folder);
+  if (scan) reportMissing(scan.missing, logger);
+  if (mode === "all") return { files: all(), reason: 'textures: "all"' };
+  const listed = Array.isArray(mode) ? texturesFor(mode) : undefined;
+  if (listed?.unknown.length) logger.warn(`textures: no texture for ${listed.unknown.join(", ")}`);
+  if (!scan) {
+    if (listed) return { files: new Set(listed.files), reason: "explicit texture list" };
+    return { files: all(), reason: "on-demand routes can name any texture" };
+  }
+  if (scan.dynamic) return { files: all(), reason: `${scan.dynamic} builds texture URLs at run time` };
+  return { files: new Set([...(listed?.files ?? []), ...scan.used]), reason: "" };
+}
+
 export function copyTextures({
   dir,
   mode,
@@ -31,7 +84,7 @@ export function copyTextures({
   logger,
 }: {
   dir: URL;
-  mode: "auto" | "all" | readonly string[];
+  mode: TextureMode;
   path?: string;
   onDemand: boolean;
   logger: AstroIntegrationLogger;
@@ -39,55 +92,7 @@ export function copyTextures({
   const out = fileURLToPath(dir);
   const folder = texturesFolder(path ?? TEXTURES_PATH);
   const target = join(out, folder);
-  const targetPrefix = target.endsWith(sep) ? target : `${target}${sep}`;
-  let files: Set<string> = new Set();
-  let reason = "";
-
-  if (mode === "all") {
-    files = new Set(textureFiles());
-    reason = 'textures: "all"';
-  } else if (Array.isArray(mode)) {
-    const picked = texturesFor(mode);
-    if (picked.unknown.length) logger.warn(`textures: no texture for ${picked.unknown.join(", ")}`);
-    for (const name of picked.files) files.add(name);
-    if (onDemand) {
-      reason = "explicit texture list";
-    } else {
-      const dynamic: string[] = [];
-      walk(out, (file) => {
-        if (file.startsWith(targetPrefix)) return;
-        const ext = extname(file);
-        const kind = MARKUP.has(ext) ? "markup" : SCRIPT.has(ext) ? "script" : null;
-        if (!kind) return;
-        const found = texturesInText(readFileSync(file, "utf8"), kind, folder);
-        if (found === "all") dynamic.push(file.slice(out.length));
-        else for (const name of found) files.add(name);
-      });
-      if (dynamic.length) {
-        files = new Set(textureFiles());
-        reason = `${dynamic[0]} builds texture URLs at run time`;
-      }
-    }
-  } else if (onDemand) {
-    files = new Set(textureFiles());
-    reason = "on-demand routes can name any texture";
-  } else {
-    const dynamic: string[] = [];
-    walk(out, (file) => {
-      if (file.startsWith(targetPrefix)) return;
-      const ext = extname(file);
-      const kind = MARKUP.has(ext) ? "markup" : SCRIPT.has(ext) ? "script" : null;
-      if (!kind) return;
-      const found = texturesInText(readFileSync(file, "utf8"), kind, folder);
-      if (found === "all") dynamic.push(file.slice(out.length));
-      else for (const name of found) files.add(name);
-    });
-    if (dynamic.length) {
-      files = new Set(textureFiles());
-      reason = `${dynamic[0]} builds texture URLs at run time`;
-    }
-  }
-
+  const { files, reason } = pickTextures(out, folder, mode, onDemand, logger);
   if (!files.size) return { copied: [], reason };
   mkdirSync(target, { recursive: true });
   for (const name of files) {

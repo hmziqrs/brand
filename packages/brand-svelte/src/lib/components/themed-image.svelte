@@ -6,22 +6,31 @@
 
 	type Props = ThemedImageProps & Omit<HTMLImgAttributes, keyof ThemedImageProps | "src" | "alt" | "class"> & { class?: string };
 
-	let { image, loading = "lazy", fetchpriority, sizes, width, height, class: className, ...rest }: Props = $props();
+	let { image, dark, loading = "lazy", fetchpriority, sizes, width, height, class: className, ...rest }: Props = $props();
 
-	const src = $derived(typeof image.src === "string" ? brandSite().link(image.src) : image.src.src);
-	const cls = $derived(cn(image.lineArt && "invert dark:invert-0", className));
+	const urlOf = (src: ThemedImageProps["image"]["src"]) => (typeof src === "string" ? brandSite().link(src) : src.src);
+	const sources = $derived(
+		dark === undefined
+			? [{ src: urlOf(image.src), cls: cn(image.lineArt && "invert dark:invert-0", className) }]
+			: [
+					{ src: urlOf(image.src), cls: cn(className, "dark:hidden") },
+					{ src: urlOf(dark), cls: cn(className, "hidden dark:block") },
+				],
+	);
 </script>
 
-<img
-	data-slot="themed-image"
-	{src}
-	alt={image.alt}
-	width={width ?? image.width}
-	height={height ?? image.height}
-	{loading}
-	decoding="async"
-	{fetchpriority}
-	{sizes}
-	class={cls}
-	{...rest}
-/>
+{#each sources as { src, cls }, index (index)}
+	<img
+		data-slot="themed-image"
+		{src}
+		alt={image.alt}
+		width={width ?? image.width}
+		height={height ?? image.height}
+		{loading}
+		decoding="async"
+		{fetchpriority}
+		{sizes}
+		class={cls}
+		{...rest}
+	/>
+{/each}

@@ -2,12 +2,14 @@ import { describe, expect, it } from "bun:test";
 import {
   localeFromPath,
   localizedAlternates,
+  localizedChrome,
   localizedHrefFor,
   localizedPath,
   localizeMarkdownLinks,
   localizedSitemap,
   localizedUrl,
   robotsText,
+  sitemapIndex,
   stripLocale,
   suggestLocale,
 } from "../src/i18n/routing";
@@ -54,6 +56,30 @@ describe("localizedPath", () => {
   });
 });
 
+describe("localizedPath and the trailing slash of the site", () => {
+  it("follows the setting and leaves files alone", () => {
+    const always = { locales, trailingSlash: "always" } as const;
+    expect(localizedPath("/docs/submit?x=1#y", "en", always)).toBe("/docs/submit/?x=1#y");
+    expect(localizedPath("/", "ar", always)).toBe("/ar/");
+    expect(localizedPath("/rss.xml", "ar", always)).toBe("/ar/rss.xml");
+    expect(localizedPath("/docs/", "en", { locales, trailingSlash: "never" })).toBe("/docs");
+    expect(localizedPath("/docs", "en", { locales })).toBe("/docs");
+  });
+});
+
+describe("alternates and sitemap with a trailing slash setting", () => {
+  it("follows the setting, and changes nothing without one", () => {
+    const slashed = localizedAlternates("/docs", locales, { ...site, trailingSlash: "always" });
+    expect(slashed.canonical).toBe("https://brand.example/docs/");
+    expect(slashed.alternates.map((entry) => entry.href)).toContain("https://brand.example/ar/docs/");
+    expect(localizedAlternates("/docs", locales, site).canonical).toBe("https://brand.example/docs");
+    const xml = localizedSitemap([{ path: "/docs", mdTwin: true }], locales, { ...site, trailingSlash: "always" });
+    expect(xml).toContain("<loc>https://brand.example/ar/docs/</loc>");
+    expect(xml).toContain("https://brand.example/docs.md");
+    expect(localizedSitemap([{ path: "/docs" }], locales, site)).toContain("<loc>https://brand.example/docs</loc>");
+  });
+});
+
 describe("localizedHrefFor", () => {
   const docPages = { intro: {}, install: {} };
   it("localizes every link to the locale and falls back to the base locale for a docs page the locale lacks", () => {
@@ -67,6 +93,26 @@ describe("localizedHrefFor", () => {
     expect(go("/docs?x=1")).toBe("/kit/ar/docs?x=1");
     expect(go("/contact/")).toBe("/kit/ar/contact/");
     expect(go("/")).toBe("/kit/ar");
+  });
+});
+
+describe("localizedChrome", () => {
+  it("sends nav, call to action and footer links through the localizer", () => {
+    const chrome = localizedChrome(
+      {
+        nav: [
+          { label: "Docs", href: "/docs" },
+          { label: "More", children: [{ label: "About", href: "/about" }] },
+        ],
+        cta: { label: "Start", href: "/start" },
+        footer: { columns: [{ title: "Site", links: [{ label: "Blog", href: "/blog" }] }] },
+      },
+      (href) => `/ar${href}`,
+    );
+    expect(chrome.nav.href).toBe("/ar/");
+    expect(chrome.nav.links.map((link) => link.href ?? link.children?.[0]?.href)).toEqual(["/ar/docs", "/ar/about"]);
+    expect(chrome.nav.cta?.href).toBe("/ar/start");
+    expect(chrome.footer.columns[0]?.links[0]?.href).toBe("/ar/blog");
   });
 });
 
@@ -175,6 +221,12 @@ describe("sitemap twins, priority, and robots", () => {
     expect(rich).not.toContain("<lastmod>");
   });
 
+  it("points the sitemap index at the split sitemap", () => {
+    expect(sitemapIndex({ url: "https://brand.example/", basePath: "/kit" })).toContain(
+      "<sitemap><loc>https://brand.example/kit/sitemap-0.xml</loc></sitemap>",
+    );
+  });
+
   it("limits sitemap urls to the declared locale subset", () => {
     const xml = localizedSitemap([{ path: "/only-ar", locales: ["ar"] }], locales, site);
     expect(xml.match(/<loc>/g)).toHaveLength(1);
@@ -183,18 +235,18 @@ describe("sitemap twins, priority, and robots", () => {
   });
 
   it("builds robots text with allow, disallow, extra lines, and the sitemap", () => {
-    expect(robotsText({ sitemapUrl: "https://brand.example/sitemap.xml" })).toBe(
-      "User-agent: *\nAllow: /\nSitemap: https://brand.example/sitemap.xml\n",
+    expect(robotsText({ sitemapUrl: "https://brand.example/sitemap-index.xml" })).toBe(
+      "User-agent: *\nAllow: /\nSitemap: https://brand.example/sitemap-index.xml\n",
     );
     expect(
       robotsText({
-        sitemapUrl: "https://brand.example/sitemap.xml",
+        sitemapUrl: "https://brand.example/sitemap-index.xml",
         allow: ["/docs/"],
         disallow: ["/admin/", "/drafts/"],
         extra: "Host: brand.example",
       }),
     ).toBe(
-      "User-agent: *\nAllow: /docs/\nDisallow: /admin/\nDisallow: /drafts/\nHost: brand.example\nSitemap: https://brand.example/sitemap.xml\n",
+      "User-agent: *\nAllow: /docs/\nDisallow: /admin/\nDisallow: /drafts/\nHost: brand.example\nSitemap: https://brand.example/sitemap-index.xml\n",
     );
   });
 });

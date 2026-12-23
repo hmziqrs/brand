@@ -25,8 +25,8 @@ const labelText = labels?.label ?? brandkit_kit_docs_menu();
 const toItem = (link: DocsMenuLink): RailItemData => ({
   id: link.slug ?? link.key ?? link.href ?? link.title,
   label: link.title,
-  href: link.slug ? hrefForSlug(link.slug) : link.href,
-  external: !link.slug && Boolean(link.href),
+  href: link.slug === undefined ? link.href : hrefForSlug(link.slug),
+  external: link.slug === undefined && Boolean(link.href),
   badge: link.badge,
   children: link.children?.map(toItem),
 });

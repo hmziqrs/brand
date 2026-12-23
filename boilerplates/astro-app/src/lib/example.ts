@@ -4,7 +4,6 @@ import { Braces, Database, Gauge, PenLine, Rocket, Tent } from "@lucide/astro";
 import type { FaqPageData } from "@hmziqrs/brand-core/faq-search";
 import type { Tone } from "@hmziqrs/brand-core/tones";
 import type { CatalogItem } from "#brand/components/catalog-card.astro";
-import type { TerminalLineData } from "#brand/components/terminal-line.ts";
 import type { StepCard } from "#brand/components/step-cards.astro";
 import { socialIcon } from "@hmziqrs/brand-core/social";
 import type { Release } from "#brand/blocks/content/types.ts";
@@ -17,14 +16,11 @@ import type {
   PricingTier,
 } from "#brand/blocks/site/pricing-types.ts";
 
-export const install = "bun add -g example-tool";
-
 export const announcement = {
   text: latest
     ? `Example announcement: v${latest.v} is out, read what changed`
     : "Example announcement: read what changed",
   href: "/changelog",
-  preset: "copper-sweep",
 };
 
 export const landing = {
@@ -39,13 +35,6 @@ export const landing = {
     primary: "Get started",
     github: "GitHub",
   },
-  terminalTitle: "example-tool setup",
-  terminal: [
-    ["cmd", "example-tool add work"] as const,
-    ["step", "Config directory", "~/.example-work"],
-    ["step", "Command", "example-work"],
-    ["ok", "Added work. Example output."],
-  ] satisfies TerminalLineData[],
   catalog: {
     title: "Pick your example",
     accent: "example",

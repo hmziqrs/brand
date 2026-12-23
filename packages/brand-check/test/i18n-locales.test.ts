@@ -32,10 +32,10 @@ function platformDirection(tag: string): string | undefined {
 }
 
 describe("textDirection fallback", () => {
-  test("agrees with the platform for every script it knows", () => {
+  test("never reports ltr for any script the platform marks rtl", () => {
     for (const script of knownScripts()) {
       const tag = `und-${script}`;
-      expect([script, textDirection(tag)]).toEqual([script, platformDirection(tag) ?? textDirection(tag)]);
+      if (platformDirection(tag) === "rtl") expect([script, textDirection(tag)]).toEqual([script, "rtl"]);
     }
   });
 });

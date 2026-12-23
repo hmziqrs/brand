@@ -13,7 +13,6 @@
 
 	let {
 		columns,
-		linkClass,
 		labels,
 		class: className,
 		...rest
@@ -29,7 +28,7 @@
 			<ul class="mt-4 flex flex-col gap-3">
 				{#each col.links as l, i (i)}
 					<li>
-						<a href={l.href} rel={l.external ? "noopener" : undefined} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words", linkClass)}>
+						<a href={l.href} rel={l.external ? "noopener" : undefined} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words")}>
 							<span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
 							{#if l.tag}<Tag tone="brand">{l.tag}</Tag>{/if}
 						</a>

@@ -125,7 +125,7 @@
 {/snippet}
 
 {#snippet palette()}
-	<Glass variant="smoke" data-slot="command-palette" class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)} {...rest}>
+	<Glass data-slot="command-palette" class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)} {...rest}>
 		<div bind:this={root} role="presentation" onkeydown={onPaletteKey}>
 			<Command.Root
 				label={t.title}
@@ -195,7 +195,7 @@
 			</div>
 
 			{#if actionsOpen && current}
-				<Glass variant="smoke" class="absolute end-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
+				<Glass class="absolute end-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
 					<Command.Root label={t.actionsFor(current.title)} loop filter={(value, query) => searchScore([value], query, locale)}>
 						<Command.List class="p-2">
 							<p class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground">{current.title}</p>

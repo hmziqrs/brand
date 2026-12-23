@@ -6,12 +6,12 @@ import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "#brand/components/code-block.astro";
 import InlineCode from "#brand/components/inline-code.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import type { PromoFeedItem } from "../../components/promo-types";
-import PromoVariants from "../../components/promo-variants.astro";
-import Site from "../../layouts/Site.astro";
-import feed from "../../data/promos.json";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import type { PromoFeedItem } from "#src/components/promo-types.ts";
+import PromoVariants from "#src/components/promo-variants.astro";
+import Site from "#src/layouts/Site.astro";
+import feed from "#src/data/promos.json";
 
 const items = feed.items as PromoFeedItem[];
 const nutter = items.find((i) => i.id === "nutter-tools") ?? items[0];
@@ -82,21 +82,21 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
   </PageHero>
 
   <div class="pb-16 md:pb-24">
-    <PageSection title="Banner" layout="stack">
+    <PageSection title="Banner">
       <div>
         <p class={variantLabel}>1B · Cropped Watermark</p>
         <PromoVariants items={[nutter]} design="watermark" layout="banner" />
       </div>
     </PageSection>
 
-    <PageSection title="Slider" layout="stack">
+    <PageSection title="Slider">
       <div>
         <p class={variantLabel}>Cropped Watermark Slider</p>
         <PromoVariants items={items} design="watermark" layout="banner" slider interval={7000} />
       </div>
     </PageSection>
 
-    <PageSection title="Sidebar, at 260px" layout="stack">
+    <PageSection title="Sidebar, at 260px">
       <div class="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div class="w-full max-w-[16.25rem]">
           <p class={variantLabel}>B · Cropped Watermark</p>
@@ -109,7 +109,7 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
       </div>
     </PageSection>
 
-    <PageSection title="One-line strip" layout="stack">
+    <PageSection title="One-line strip">
       <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_23.4375rem]">
         <div class="flex min-w-0 flex-col gap-8">
           <div>
@@ -136,7 +136,7 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
       </div>
     </PageSection>
 
-    <PageSection title="Pop-up" layout="stack">
+    <PageSection title="Pop-up">
       <Fragment slot="aside">
         <div class="flex gap-2">
           <Button type="button" variant="outline" size="sm" data-popup-replay="popup-desktop">Replay desktop</Button>
@@ -172,7 +172,7 @@ const variantLabel = `mb-3 ${recipes.type.label}`;
       </div>
     </PageSection>
 
-    <PageSection title="Your own ad data and themes" layout="stack">
+    <PageSection title="Your own ad data and themes">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div class="flex min-w-0 flex-col gap-6">
           <p class="max-w-[46rem] text-sm text-muted-foreground">

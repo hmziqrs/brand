@@ -22,10 +22,8 @@ import type {
 } from "../data.ts";
 import type { DonateOption } from "../donate/chains.ts";
 import type { FirebaseAnalyticsConfig, FirebaseAnalyticsInput } from "../firebase-analytics.ts";
-import type { LiveBentoPreset, LiveBentoScene } from "../live-carousel.ts";
 import type { ShaderMountLabels } from "../shaders/mount.ts";
 import type { LogoLook } from "../logo.ts";
-import type { MaterialTextLook } from "../material-text.ts";
 import type { LineArtKind } from "../motion/line-art.ts";
 import type { RingMotion, RingPreset } from "../motion/rings.ts";
 import type { SceneKind } from "../motion/scenes/index.ts";
@@ -37,34 +35,18 @@ import type { TagVariant, Tone } from "../tones.ts";
 import type {
   ContactConfig,
   FamilyEntry,
+  FooterBackdrop,
   FooterColumn,
+  FooterStatus,
   HeadingLevel,
   Link,
   NavCta,
   NavItem,
   Newsletter,
   Picture,
-  Side,
   Social,
   TurnstileOptions,
 } from "../vocabulary.ts";
-
-export type MaterialGridProps = {
-  preset?: string;
-  presetLight?: string;
-  live?: boolean;
-  veil?: number;
-  veilLight?: number;
-  stain?: string;
-  stainLight?: string;
-  cell?: number;
-};
-
-export type MaterialTextProps = {
-  time?: number;
-  look?: Partial<MaterialTextLook>;
-  paused?: boolean;
-};
 
 export type AppMockProps = {
   kind?: "phone" | "desktop" | "web" | "terminal";
@@ -129,6 +111,7 @@ export type DragWindowProps = {
 export type FitWordmarkProps = {
   name: string;
   max?: number;
+  glint?: string | boolean;
 };
 
 export type FooterColumnsLabels = {
@@ -137,12 +120,10 @@ export type FooterColumnsLabels = {
 
 export type FooterColumnsProps = {
   columns: readonly FooterColumn[];
-  linkClass?: string;
   labels?: Partial<FooterColumnsLabels>;
 };
 
 export type GlassProps = {
-  variant?: "frost" | "smoke" | "tint" | "clear";
   grain?: boolean;
   as?: "div" | "section" | "article" | "aside" | "nav" | "header" | "span" | "li";
 };
@@ -171,28 +152,6 @@ export type LineArtProps = {
   held?: boolean;
 };
 
-export type LiveBentoCardLabels = {
-  label: string;
-  roledescription: string;
-  slideRoledescription: string;
-  pause: string;
-  play: string;
-  slidePosition: (index: number, total: number) => string;
-  chooseScene: string;
-  showScene: (title: string) => string;
-};
-
-export type LiveBentoCardProps = {
-  preset?: LiveBentoPreset;
-  items?: readonly LiveBentoScene[];
-  label?: string;
-  autoplay?: boolean;
-  glass?: boolean;
-  interval?: number;
-  initial?: number;
-  labels?: Partial<LiveBentoCardLabels>;
-};
-
 export type MarkProps = {
   symbol: string;
   size?: number;
@@ -208,16 +167,6 @@ export type MarkerProps = {
 export type NoticeProps = {
   tone?: "info" | "success" | "warning" | "destructive";
   title: string;
-};
-
-export type PixelNameProps = {
-  text: string;
-  label?: string;
-  look?: "dots" | "glyphs";
-  pitch?: number;
-  min?: number;
-  cols?: number;
-  reach?: number;
 };
 
 export type ProductWindowLabels = {
@@ -291,13 +240,6 @@ export type TerminalBodyProps = {
   style?: string | Record<string, string>;
 };
 
-export type VoxelFieldProps = {
-  size?: number;
-  reach?: number;
-  lift?: number;
-  quiet?: boolean;
-};
-
 export type WashGlowProps = {
   preset?: string;
   base?: number;
@@ -310,6 +252,7 @@ export type WordmarkProps = {
   name: string;
   look?: Partial<LogoLook>;
   paused?: boolean;
+  glint?: string | boolean;
 };
 
 export type CodeBlockFile = {
@@ -429,9 +372,7 @@ export type PictureCardProps = {
   art?: LineArtKind;
   href?: string;
   as?: HeadingLevel;
-  size?: "md" | "lg" | "xl" | "row";
-  layout?: "stack" | "split";
-  picture?: Side;
+  size?: "md" | "lg" | "xl";
   more?: string;
   loading?: "lazy" | "eager";
   fetchpriority?: "high" | "low" | "auto";
@@ -496,16 +437,9 @@ export type FooterSocialsProps = {
 
 export type SiteFooterLabels = {
   followRss: string;
-  hint: string;
 };
 
-export type FooterBackdrop = "none" | "dot" | "glyph" | "hatch" | "heat" | "material" | "voxel";
-
-export type FooterCta = {
-  title: string;
-  primary: { label: string; href: string };
-  secondary?: { label: string; href: string };
-};
+export type { FooterBackdrop };
 
 export type SiteFooterProps = {
   labels?: Partial<SiteFooterLabels>;
@@ -525,13 +459,9 @@ export type SiteFooterProps = {
   socials?: readonly Social[];
   size?: "default" | "wide";
   backdrop?: FooterBackdrop;
-  hint?: string;
-  status?: string | { label: string; href?: string };
-  command?: string;
-  contact?: { label: string; href: string };
-  cta?: FooterCta;
+  status?: FooterStatus | false;
+  command?: string | false;
   aside?: string;
-  preset?: string;
 };
 
 export type NavBarProps = {
@@ -737,6 +667,7 @@ export type ThemeInitProps = {
 
 export type ThemedImageProps = {
   image: Picture;
+  dark?: Picture["src"];
   loading?: "lazy" | "eager";
   fetchpriority?: "high" | "low" | "auto";
   sizes?: string;
@@ -908,27 +839,6 @@ export type CommandPaletteProps = {
   placeholder?: string;
   hotkey?: boolean;
   labels?: Partial<CommandPaletteLabels>;
-};
-
-export type MaterialCardProps = {
-  title: string;
-  preset?: string;
-  seed?: string;
-  href?: string;
-  named?: boolean;
-  animated?: boolean;
-  sizes?: string;
-};
-
-export type MaterialStageProps = {
-  preset?: string;
-  seed?: string;
-  window?: "solid" | "none";
-  title?: string;
-  padding?: "sm" | "md" | "lg";
-  named?: boolean;
-  animated?: boolean;
-  sizes?: string;
 };
 
 export type BentoProps = Record<never, never>;

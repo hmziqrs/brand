@@ -1,13 +1,13 @@
 ---
 import { localizedHrefFor, localizedPath } from "@hmziqrs/brand-core/i18n/routing";
-import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
-import { docsSite } from "../../lib/docs-site";
-import { blogGroups } from "../../lib/site-index";
+import { docsForLocale, docsSearchItems } from "@hmziqrs/brand-core/docs-reference";
+import { docsSite } from "#src/lib/docs-site";
+import { blogGroups } from "#src/lib/site-index";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import siteConfig from "../../site";
+import siteConfig from "#src/site";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import Prose from "#brand/blocks/site/prose.astro";
 import Byline from "#brand/blocks/content/byline.astro";
@@ -28,10 +28,8 @@ import DocsPager from "#brand/blocks/content/docs-pager.astro";
 import DocsSearch from "#brand/blocks/content/docs-search.astro";
 import type { ContactPageData } from "@hmziqrs/brand-core/contact-page";
 import type { AboutPageData } from "@hmziqrs/brand-core/about-page";
-import type { FaqDocumentData } from "@hmziqrs/brand-core/faq-document";
 import ContactPage from "#brand/blocks/content/contact-page.astro";
 import AboutPage from "#brand/blocks/content/about-page.astro";
-import FaqDocument from "#brand/blocks/content/faq-document.astro";
 import ReleaseHead from "#brand/blocks/content/release-head.astro";
 import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
@@ -49,13 +47,13 @@ import ProjectDetail from "#brand/blocks/content/project-detail.astro";
 import ProjectIndex from "#brand/blocks/content/project-index.astro";
 import ProviderPage from "#brand/blocks/content/provider-page.astro";
 import type { ProjectRow, ProviderPageData, ReleaseChannel } from "@hmziqrs/brand-core/data";
-import "../../styles/app.css";
-import { releases } from "../../lib/example";
-import { contactData } from "../../components/kit/company-data";
-import { multiReleases } from "../../components/kit/changelog-data";
-import { blogAuthor, blogPosts, blogTopics } from "../../components/kit/blog-data";
+import "#src/styles/app.css";
+import { releases } from "#src/lib/example";
+import { contactData } from "#src/components/kit/company-data";
+import { multiReleases } from "#src/components/kit/changelog-data";
+import { blogAuthor, blogPosts, blogTopics } from "#src/components/kit/blog-data";
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const routing = { locales, baseLocale, basePath: siteConfig.basePath };
+const routing = { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash };
 const go = localizedHrefFor(locale, routing, docsForLocale(await docsSite(), locale).pages);
 const twins = new Set((await blogGroups()).filter((group) => group.byLocale[locale]).map((group) => group.slug));
 const postHref = (slug: string) => (twins.has(slug) ? go(`/blog/${slug}`) : localizedPath(`/blog/${slug}`, baseLocale, routing));
@@ -67,6 +65,8 @@ const posts = [
   { title: "The second example post, shorter", summary: "A post without a cover, so its title takes the larger size.", date: "September 2, 2026", readingTime: "2 min read", topic: "Notes", href: postHref("example-second-post") },
   { title: "A design note, for the third topic", summary: "Example copy in a third topic.", date: "August 21, 2026", readingTime: "4 min read", updated: "August 25, 2026", topic: "Design", href: postHref("example-third-post") },
 ];
+
+const docsItems = docsSearchItems(Object.values(docsForLocale(await docsSite(), locale).pages), locale, (page) => go(`/docs/${page.slug}`));
 
 const toc = [
   { id: "piece-post-header", label: "PostHeader" },
@@ -110,15 +110,6 @@ const aboutPageData: AboutPageData = {
   principlesHeading: "How we work",
   principles: [{ title: "Plain markup", body: "Every piece renders the same HTML in Svelte and Astro." }],
   cta: { title: "Questions about the kit?", line: "Write to us and we reply within two working days.", href: go("/contact"), label: "Contact us" },
-};
-
-const faqDocumentData: FaqDocumentData = {
-  title: "Frequently asked questions",
-  accent: "asked questions",
-  entries: [
-    { id: "free", q: "Is it free to use?", a: "Yes. The kit is MIT licensed." },
-    { id: "install", q: "How do I install it?", a: "Add the package and import the pieces you need." },
-  ],
 };
 
 const galleryTunnel: ProjectRow = {
@@ -333,14 +324,6 @@ const galleryChannels: ReleaseChannel[] = [
         <PostList posts={posts} />
       </div>
       <div class="flex flex-col gap-3">
-        <p class={type.small}>List</p>
-        <PostList posts={posts} variant="list" />
-      </div>
-      <div class="flex flex-col gap-3">
-        <p class={type.small}>Archive</p>
-        <PostList posts={posts} variant="archive" />
-      </div>
-      <div class="flex flex-col gap-3">
         <p class={type.small}>Pictures</p>
         <PostList posts={posts} variant="pictures" />
       </div>
@@ -379,7 +362,7 @@ const galleryChannels: ReleaseChannel[] = [
     <section id="piece-docs-search" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DocsSearch</h2>
       <div class="flex items-center gap-4">
-        <DocsSearch />
+        <DocsSearch items={docsItems} />
         <span class="text-sm text-muted-foreground">Filters the docs menu's pages as you type; ⌘K focuses it.</span>
       </div>
     </section>
@@ -417,9 +400,8 @@ const galleryChannels: ReleaseChannel[] = [
 
     <section id="piece-release-timeline" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ReleaseTimeline</h2>
-      <ReleaseTimeline releases={releases} class="max-w-[52rem]" />
-      <p class="mt-4 text-sm text-muted-foreground">Rail: thin rings, the latest filled, a line that fills as you scroll</p>
-      <ReleaseTimeline releases={releases} rail latest={releases[0].v} class="max-w-[52rem]" />
+      <p class="mt-4 text-sm text-muted-foreground">Thin rings, the latest filled, a line that fills as you scroll</p>
+      <ReleaseTimeline releases={releases} latest={releases[0].v} class="max-w-[52rem]" />
     </section>
 
     <section id="piece-past-releases" class="flex flex-col gap-4 border-t pt-8">
@@ -438,18 +420,6 @@ const galleryChannels: ReleaseChannel[] = [
       <div class="flex flex-col gap-3">
         <p class={type.small}>Grouped, the default</p>
         <ReleaseNotes release={releases[2]} class="max-w-[52rem]" />
-      </div>
-      <div class="flex flex-col gap-3">
-        <p class={type.small}>Tagged</p>
-        <ReleaseNotes release={releases[2]} variant="tagged" class="max-w-[52rem]" />
-      </div>
-      <div class="flex flex-col gap-3">
-        <p class={type.small}>Columns</p>
-        <ReleaseNotes release={releases[2]} variant="columns" />
-      </div>
-      <div class="flex flex-col gap-3">
-        <p class={type.small}>Tabs</p>
-        <ReleaseNotes release={releases[2]} variant="tabs" class="max-w-[52rem]" />
       </div>
       <div class="flex flex-col gap-3">
         <p class={type.small}>Rich changes: bold leads, code, links and nested lines</p>
@@ -488,11 +458,6 @@ const galleryChannels: ReleaseChannel[] = [
       <h2 class="text-lg font-medium">AboutPage</h2>
       <AboutPage data={aboutPageData} />
     </section>
-    <section id="piece-faq-document" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">FaqDocument</h2>
-      <FaqDocument data={faqDocumentData} />
-    </section>
-
     <section id="piece-checks" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Checks</h2>
       <Checks items={["No account needed","Works offline","Free for teams under ten"]} />

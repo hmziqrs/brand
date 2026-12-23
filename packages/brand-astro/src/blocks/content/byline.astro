@@ -24,7 +24,7 @@ const authorOn = labels?.authorOn ?? ((personName: string, platform: string) => 
 const bylineLocale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const localizedAuthor = (candidate: Author | undefined): Author | undefined =>
   candidate?.href?.startsWith("/")
-    ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales: projectLocales, baseLocale: projectBaseLocale }) }
+    ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales: projectLocales, baseLocale: projectBaseLocale, trailingSlash: site.trailingSlash }) }
     : candidate;
 const author = localizedAuthor(authorProp ?? site.author);
 const markSymbol = author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : "");

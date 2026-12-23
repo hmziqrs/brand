@@ -8,7 +8,7 @@
 	import Rings from "$brand/components/rings.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import StatusRing from "$brand/components/status-ring.svelte";
-	import MaterialCard from "$brand/components/material-card.svelte";
+	import SurfaceTile from "$brand/components/surface-tile.svelte";
 	import Glass from "$brand/components/glass.svelte";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import Notice from "$brand/components/notice.svelte";
@@ -92,7 +92,7 @@
 	{:else if title === "Navigation"}
 		<div class="flex flex-wrap items-center gap-3 rounded-full border py-2 pe-2 ps-4 text-sm"><Wordmark name="acme" /><span class="ms-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ms-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
 	{:else if title === "Cards"}
-		<div class="grid max-w-md grid-cols-2 gap-3"><MaterialCard title="tunnel" preset="copper-sweep" body="A public link." class="min-h-0" sizes="200px" /><MaterialCard title="oxiwake" preset="liquid-chrome" class="min-h-0" sizes="200px" /></div>
+		<div class="max-w-sm"><SurfaceTile preset="copper-sweep" title="tunnel" body="A public link.">{#snippet art()}<Mark symbol="Tn" size={48} />{/snippet}</SurfaceTile></div>
 	{:else if title === "Data and status"}
 		<div class="flex flex-wrap items-center gap-8"><RingGauge value={0.72} /><RingGauge value={0.45} /></div>
 	{:else if title === "Input and choices"}

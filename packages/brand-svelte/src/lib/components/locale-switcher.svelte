@@ -45,13 +45,13 @@
 		class={cn(buttonVariants({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
 	>
 		<Languages class="lucide" aria-hidden="true" />
-		<span lang={locale} dir="auto">{endonym(locale)}</span>
+		<span lang={locale} dir="auto" class="in-data-[slot=nav-bar]:max-xl:sr-only">{endonym(locale)}</span>
 		<span class="sr-only">{label}</span>
 	</summary>
 	<ul
 		data-slot="locale-switcher-list"
 		aria-label={label}
-		class="absolute {align === 'start' ? 'start-0' : 'end-0'} z-50 mt-1 hidden min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10 group-open:flex"
+		class="absolute {align === 'start' ? 'start-0' : 'end-0'} z-50 mt-1 hidden min-w-40 flex-col gap-1 rounded-overlay frost frost-ink p-1 shadow-overlay ring-1 ring-foreground/10 group-open:flex"
 	>
 		{#each options as option (option.code)}
 			<li>

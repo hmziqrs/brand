@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import { color, readTheme, svgPaint } from "@hmziqrs/brand-core/color";
 import { ogCardFor, renderOgPng, type OgCtx, type OgEntryLike } from "@hmziqrs/brand-core/og";
-import site from "../site";
+import site from "#src/site";
 
 const require = createRequire(import.meta.url);
 

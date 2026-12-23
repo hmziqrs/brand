@@ -2,13 +2,13 @@
 import Rings from '#brand/components/rings.astro';
 import SectionHead from '#brand/blocks/sections/section-head.astro';
 import Scene from '#brand/components/scene.astro';
-import PageHero from '../../components/page/page-hero.astro';
-import Site from '../../layouts/Site.astro';
+import PageHero from '#src/components/page/page-hero.astro';
+import Site from '#src/layouts/Site.astro';
 import CommitmentCards from '#brand/blocks/sections/commitment-cards.astro';
 import Container from '#brand/blocks/site/container.astro';
 import { ArrowUpRight } from '@lucide/astro';
 import { Button } from '#brand/starwind/button/index.ts';
-import { links } from '../../lib/links';
+import { links } from '#src/lib/links.ts';
 
 type Step = { title: string; todo: string; links?: { label: string; href: string }[] };
 

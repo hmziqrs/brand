@@ -3,8 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { bayer8, mix, mountCanvas } from "../src/motion/canvas";
 import { ditherBlock } from "../src/motion/dither-name";
 import { heatLevel } from "../src/motion/heat-field";
-import { pixelPitch } from "../src/motion/pixel-name";
-import { voxelSpan } from "../src/motion/voxel-field";
 import { glowMask } from "../src/motion/wash-glow";
 
 describe("canvas helpers", () => {
@@ -21,15 +19,6 @@ describe("canvas helpers", () => {
   });
 });
 
-describe("pixel name", () => {
-  it("fits cols cells across, held between the smallest and largest cell", () => {
-    expect(pixelPitch(1260, 9, 5, 140)).toBe(9);
-    expect(pixelPitch(352, 9, 5, 140)).toBe(5);
-    expect(pixelPitch(2000, 14, 6, 90)).toBe(14);
-    expect(pixelPitch(900, 14, 6, 90)).toBe(10);
-  });
-});
-
 describe("dither name", () => {
   it("shrinks the block on narrow boxes, never below 2", () => {
     expect(ditherBlock(1232, 6)).toBe(6);
@@ -43,13 +32,6 @@ describe("heat field", () => {
     expect(heatLevel(0.3, 0, 0)).toBe(0);
     expect(heatLevel(0.3, 1, 0)).toBeGreaterThan(0.7);
     expect(heatLevel(0.3, 0.5, 2)).toBeLessThan(heatLevel(0.3, 1, 2));
-  });
-});
-
-describe("voxel field", () => {
-  it("covers the box with a margin of columns", () => {
-    expect(voxelSpan(1280, 420, 22)).toBe(Math.ceil(((420 + 320) / 11 + 1280 / 44) / 2) + 8);
-    expect(voxelSpan(400, 600, 22)).toBeGreaterThan(voxelSpan(400, 300, 22));
   });
 });
 

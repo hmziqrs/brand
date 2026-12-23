@@ -1367,7 +1367,6 @@
           }
         ],
         "skip": 0,
-        "rail": true,
         "latest": "1.2.0"
       }
     },
@@ -1469,34 +1468,6 @@
       },
       "slots": {
         "default": "<p>The build view, live.</p>"
-      }
-    },
-    "ReleaseDesk": {
-      "props": {
-        "releases": [
-          {
-            "v": "1.2.0",
-            "date": "2026-11-03",
-            "title": "Faster search",
-            "groups": [["Added", ["Search across every doc"]]]
-          },
-          {
-            "v": "1.1.0",
-            "date": "2026-09-14",
-            "title": "Dark mode",
-            "groups": [["Changed", ["Darker surfaces in dark mode"]]]
-          }
-        ],
-        "title": "Release notes",
-        "accent": "notes",
-        "lede": "Every change to the kit, newest first.",
-        "windowTitle": "Changelog",
-        "numbers": [["2", "Releases this quarter"]],
-        "open": 1
-      },
-      "slots": {
-        "default": "<p>v1.2.0 notes</p>",
-        "window": "<p>v1.2.0 notes</p>"
       }
     },
     "ReleaseTimelinePage": {
@@ -1703,7 +1674,6 @@
     },
     "Glass": {
       "props": {
-        "variant": "frost",
         "as": "div"
       },
       "slots": {
@@ -1721,28 +1691,6 @@
       "props": {
         "state": "on",
         "color": "var(--primary)"
-      }
-    },
-    "MaterialCard": {
-      "props": {
-        "title": "Copper sweep finish",
-        "href": "/materials/copper-sweep",
-        "named": true
-      },
-      "slots": {
-        "body": "<span>Warm metal with a slow sweep of light across the surface.</span>",
-        "footer": "<span>Read the finish notes</span>"
-      }
-    },
-    "MaterialStage": {
-      "props": {
-        "preset": "copper-sweep",
-        "title": "Product screen",
-        "padding": "md",
-        "named": true
-      },
-      "slots": {
-        "default": "<p>Ship notes stay inside the frame.</p><ul><li>Lattice</li><li>Ring</li></ul>"
       }
     },
     "CommandPalette": {
@@ -1837,9 +1785,6 @@
       "slots": {
         "default": "<p>Drag the window by its bar.</p>"
       }
-    },
-    "MaterialGrid": {
-      "props": {}
     },
     "DiagonalHatch": {
       "props": {}
@@ -1962,13 +1907,6 @@
         "legal": "Made by a small team."
       }
     },
-    "PixelName": {
-      "props": {
-        "text": "Fieldnotes",
-        "label": "Fieldnotes",
-        "look": "dots"
-      }
-    },
     "DotField": {
       "props": {}
     },
@@ -1984,13 +1922,6 @@
     "DitherName": {
       "props": {
         "name": "brand"
-      }
-    },
-    "VoxelField": {
-      "props": {
-        "size": 22,
-        "reach": 115,
-        "lift": 58
       }
     },
     "WashGlow": {
@@ -2430,143 +2361,6 @@
         "accent": "calm"
       }
     },
-    "SiteFooter#material": {
-      "props": {
-        "backdrop": "material",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "cta": {
-          "title": "Start a project with us",
-          "primary": {
-            "label": "Contact us",
-            "href": "/contact"
-          },
-          "secondary": {
-            "label": "Read the docs",
-            "href": "/docs"
-          }
-        },
-        "status": "All systems normal",
-        "aside": "Built with care"
-      },
-      "expect": ["data-backdrop=\"material\""]
-    },
-    "SiteFooter#dot": {
-      "props": {
-        "backdrop": "dot",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "status": "All systems normal",
-        "socials": [
-          {
-            "platform": "github",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["data-backdrop=\"dot\""]
-    },
-    "SiteFooter#glyph": {
-      "props": {
-        "backdrop": "glyph",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "socials": [
-          {
-            "platform": "github",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["data-backdrop=\"glyph\""]
-    },
     "SiteFooter#heat": {
       "props": {
         "backdrop": "heat",
@@ -2615,102 +2409,6 @@
         "aside": "Made in one place"
       },
       "expect": ["data-backdrop=\"heat\""]
-    },
-    "SiteFooter#voxel": {
-      "props": {
-        "backdrop": "voxel",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "cta": {
-          "title": "Ready to build something?",
-          "primary": {
-            "label": "Contact us",
-            "href": "/contact"
-          },
-          "secondary": {
-            "label": "Read the docs",
-            "href": "/docs"
-          }
-        },
-        "command": "npm create acme"
-      },
-      "expect": ["data-backdrop=\"voxel\""]
-    },
-    "SiteFooter#hatch": {
-      "props": {
-        "backdrop": "hatch",
-        "wordmark": "acme",
-        "maker": "by Acme Labs",
-        "lede": "Small, plain tools for people who build things.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Docs",
-                "href": "/docs"
-              },
-              {
-                "label": "Changelog",
-                "href": "/changelog"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              },
-              {
-                "label": "Contact",
-                "href": "/contact"
-              }
-            ]
-          }
-        ],
-        "contact": {
-          "label": "Get in touch",
-          "href": "/contact"
-        },
-        "socials": [
-          {
-            "platform": "github",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["data-backdrop=\"hatch\""]
     },
     "StepsSection": {
       "props": {
@@ -2904,34 +2602,6 @@
           }
         ],
         "picked": "mail"
-      }
-    },
-    "LiveBentoCard": {
-      "props": {
-        "items": [
-          {
-            "id": "one",
-            "type": "text",
-            "title": "Ship faster",
-            "body": "Plain words about the first scene."
-          },
-          {
-            "id": "two",
-            "type": "text",
-            "title": "Stay in sync",
-            "body": "Plain words about the second scene.",
-            "detail": "Two lines of detail"
-          }
-        ],
-        "label": "Highlights",
-        "autoplay": false
-      }
-    },
-    "MaterialText": {
-      "props": {
-        "look": {
-          "text": "Brand"
-        }
       }
     },
     "DocsReference": {
@@ -3477,11 +3147,10 @@
     "Section": {
       "props": {
         "width": "wide",
-        "band": "gray",
+        "band": "brand",
         "title": "Plans for every team",
         "accent": "every team",
         "lede": "Pick the plan that fits how you work.",
-        "layout": "split",
         "more": {
           "label": "See all plans",
           "href": "/pricing"
@@ -3506,7 +3175,6 @@
         "accent": "every team",
         "lede": "Pick a plan, then talk to us if you need more.",
         "note": "Updated May 20, 2026",
-        "layout": "split",
         "back": {
           "label": "Back to home",
           "href": "/"
@@ -3527,6 +3195,19 @@
           "width": 1200,
           "height": 675
         }
+      }
+    },
+    "ThemedImage#dark": {
+      "expect": ["class=\"rounded-card dark:hidden\"", "class=\"rounded-card hidden dark:block\""],
+      "props": {
+        "image": {
+          "src": "/covers/example.svg",
+          "alt": "A sketch of the product",
+          "width": 1200,
+          "height": 675
+        },
+        "dark": "/covers/example.svg?dark",
+        "class": "rounded-card"
       }
     },
     "NewsletterBand": {
@@ -4118,27 +3799,6 @@
             "href": "/contact",
             "label": "Contact us"
           }
-        }
-      },
-      "slots": {}
-    },
-    "FaqDocument": {
-      "props": {
-        "data": {
-          "title": "Frequently asked questions",
-          "accent": "asked questions",
-          "entries": [
-            {
-              "id": "free",
-              "q": "Is it free to use?",
-              "a": "Yes. The kit is MIT licensed."
-            },
-            {
-              "id": "install",
-              "q": "How do I install it?",
-              "a": "Add the package and import the pieces you need."
-            }
-          ]
         }
       },
       "slots": {}

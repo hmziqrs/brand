@@ -48,7 +48,6 @@
 	aria-labelledby={labelled}
 	class={cn(
 		brandBand && "band-brand relative overflow-hidden py-16 md:py-24",
-		band === "gray" && "band-gray py-16 md:py-24",
 		!band && pad === "section" && "py-24 sm:py-32",
 		className,
 	)}

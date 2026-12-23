@@ -3,4 +3,4 @@
 	import { contactPage } from '#lib/pages.js';
 </script>
 
-<ContactPage data={contactPage()} class="[--pages-top:4rem]" />
+<ContactPage data={contactPage()} />

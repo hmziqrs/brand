@@ -247,7 +247,7 @@ const neutralFill = /^bg-(?:(?:muted|secondary)(?:\/\d+)?|foreground\/\d+)$/;
 const paddingClass = /^p[xytrblse]?-/;
 const cardOwners = new Set(["Card", "Glass", "OutlineCard"]);
 const greyMessage =
-  "ad-hoc card fill: a rounded neutral surface with padding; compose Card, Glass or OutlineCard instead";
+  "ad-hoc card fill: a rounded neutral surface with padding; compose OutlineCard or Glass, which have no gray fill";
 
 function ownerOf(text: string, at: number): string | undefined {
   const open = text.lastIndexOf("<", at);

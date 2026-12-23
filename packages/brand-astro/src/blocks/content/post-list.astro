@@ -1,11 +1,8 @@
 ---
 import { artFor } from "@hmziqrs/brand-core/motion/line-art";
-import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
 import type { PostListProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
-import { site } from "#brand/site.ts";
 import type { PostItem, Root } from "#brand/types.ts";
-import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_kit_post_empty } from "$paraglide/messages/brandkit_kit_post_empty.js";
 import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
 import EmptyState from "#brand/blocks/site/empty-state.astro";
@@ -31,13 +28,8 @@ const {
   ...rest
 } = Astro.props;
 
-const pageLocale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const none = posts.length === 0;
 const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""} ${(post.tags ?? []).join(" ")}`.toLowerCase();
-const datetime = (post: PostItem) => {
-  const iso = isoDate(post.date);
-  return /^\d{4}-\d{2}(-\d{2})?$/.test(iso) ? iso : undefined;
-};
 const art = (post: PostItem) => post.art ?? artFor(post.href ?? post.title);
 const first = posts[0];
 const others = lead ? posts.slice(1) : posts;
@@ -53,7 +45,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
     <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)}>
       {lead && first && (
         <div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" layout="split" picture="end" more={readLabel} loading="eager" fetchpriority="high" pictureClass={pictureClass} class="w-full">
+          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" more={readLabel} loading="eager" fetchpriority="high" pictureClass={pictureClass} class="w-full">
             <PostMeta slot="head" post={first} tone={tone} link={false} />
           </PictureCard>
         </div>
@@ -73,7 +65,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
-  ) : variant === "cards" && promote ? (
+  ) : promote ? (
     <div {...rest} data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)}>
       {posts.map((post, i) => (
         <div data-lead={i} data-topic={post.topic} data-search={searchable(post)} hidden={i !== 0} class="contents">
@@ -91,7 +83,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
-  ) : variant === "cards" ? (
+  ) : (
     <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
       {first && <PostCard post={first} featured tone={tone} />}
       {posts.length > 1 && (
@@ -100,39 +92,6 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
             <PostCard post={post} tone={tone} />
           ))}
         </div>
-      )}
-      <div data-empty hidden={!none}>
-        <EmptyState size="inline">{emptyLabel}</EmptyState>
-      </div>
-    </div>
-  ) : (
-    <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-      {!none && (
-        <ul class={cn("flex flex-col border-t", variant === "archive" && "text-sm")}>
-          {posts.map((post) =>
-            variant === "list" ? (
-              <li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-                <a href={post.href} class="group grid gap-2 py-6 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
-                  <PostMeta post={post} tone={tone} link={false} />
-                  <span class="flex min-w-0 flex-col gap-2">
-                    <span class="text-base font-medium decoration-brand-ink underline-offset-4 group-hover:underline">{post.title}</span>
-                    {post.summary && <span class="text-sm text-muted-foreground">{post.summary}</span>}
-                  </span>
-                </a>
-              </li>
-            ) : (
-              <li data-post data-topic={post.topic} data-search={searchable(post)}>
-                <a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                  <bdi class="min-w-24 text-sm text-muted-foreground tabular-nums">
-                    <time datetime={datetime(post)}>{formatDate(post.date, { locale: pageLocale })}</time>
-                  </bdi>
-                  <span class="font-medium decoration-brand-ink underline-offset-4 group-hover:underline">{post.title}</span>
-                  {post.topic && <span class="ms-auto text-sm text-muted-foreground">{site.topicLabel(post.topic)}</span>}
-                </a>
-              </li>
-            ),
-          )}
-        </ul>
       )}
       <div data-empty hidden={!none}>
         <EmptyState size="inline">{emptyLabel}</EmptyState>

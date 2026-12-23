@@ -5,7 +5,7 @@
 </script>
 
 <script lang="ts">
-	import '../app.css';
+	import '#src/app.css';
 	import ThemeInit from '$brand/components/theme-init.svelte';
 	import { Toaster } from '$brand/ui/sonner/index.js';
 

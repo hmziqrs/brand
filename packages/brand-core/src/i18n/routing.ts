@@ -1,10 +1,13 @@
+import { applyTrailingSlash, type TrailingSlash } from "../paths.ts";
 import { matchLocale } from "./locale.ts";
+import type { FooterColumn, NavCta, NavItem } from "../vocabulary.ts";
 import { BRAND_BASE_LOCALE } from "./packs.ts";
 
 export type LocaleRouting = {
   locales: readonly string[];
   baseLocale?: string;
   basePath?: string;
+  trailingSlash?: TrailingSlash;
 };
 
 export type LocaleSite = {
@@ -12,6 +15,7 @@ export type LocaleSite = {
   locale?: string;
   baseLocale?: string;
   basePath?: string;
+  trailingSlash?: TrailingSlash;
 };
 
 export type LocaleAlternate = {
@@ -132,7 +136,7 @@ export function localizedPath(path: string, locale: string, routing: LocaleRouti
   const [route, suffix] = splitSuffix(`${stripLocale(withoutBase, routing.locales, baseLocale)}${rawSuffix}`);
   const prefix = locale === baseLocale ? "" : `/${locale}`;
   const tail = route === "/" ? prefix || "/" : `${prefix}${route}`;
-  return `${prefixBase}${tail}${suffix}`;
+  return applyTrailingSlash(`${prefixBase}${tail}${suffix}`, routing.trailingSlash);
 }
 
 export function localizedUrl(path: string, locale: string, url: string, routing: LocaleRouting): string {
@@ -142,16 +146,47 @@ export function localizedUrl(path: string, locale: string, url: string, routing:
 export function localizedHrefFor(
   locale: string,
   routing: LocaleRouting,
-  docPages: Readonly<Record<string, unknown>>,
+  docPages?: Readonly<Record<string, unknown>>,
 ): (href: string) => string {
   const baseLocale = routing.baseLocale ?? BRAND_BASE_LOCALE;
   return (href: string): string => {
+    if (!href.startsWith("/") || href.startsWith("//")) return href;
     const path = href.replace(/[?#].*$/, "");
     if (path === "/docs" || path.startsWith("/docs/")) {
       const slug = path.slice("/docs".length).replace(/^\/|\/$/g, "");
-      if (slug && !docPages[slug]) return localizedPath(href, baseLocale, routing);
+      if (slug && docPages && !docPages[slug]) return localizedPath(href, baseLocale, routing);
     }
     return localizedPath(href, locale, routing);
+  };
+}
+
+export type ChromeSite = {
+  nav: readonly NavItem[];
+  cta?: NavCta;
+  footer: { columns: readonly FooterColumn[] };
+};
+
+export type LocalizedChrome = {
+  nav: { href: string; links: NavItem[]; cta?: NavCta };
+  footer: { href: string; columns: FooterColumn[] };
+};
+
+export function localizedChrome(site: ChromeSite, go: (href: string) => string): LocalizedChrome {
+  const linked = <T extends { href: string }>(link: T): T => ({ ...link, href: go(link.href) });
+  return {
+    nav: {
+      href: go("/"),
+      links: site.nav.map((item) => ({
+        ...item,
+        href: item.href ? go(item.href) : undefined,
+        children: item.children?.map(linked),
+      })),
+      cta: site.cta ? linked(site.cta) : undefined,
+    },
+    footer: {
+      href: go("/"),
+      columns: site.footer.columns.map((column) => ({ ...column, links: column.links.map(linked) })),
+    },
   };
 }
 
@@ -172,7 +207,7 @@ export function localizeMarkdownLinks<T>(value: T, localize: (href: string) => s
 
 export function localizedAlternates(path: string, locales: readonly string[], site: LocaleSite): LocalizedAlternates {
   const baseLocale = site.baseLocale ?? BRAND_BASE_LOCALE;
-  const routing = { locales, baseLocale, basePath: site.basePath };
+  const routing = { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash };
   const href = (locale: string) => localizedUrl(path, locale, site.url, routing);
   const fallback = locales.includes(baseLocale) ? baseLocale : (locales[0] ?? baseLocale);
   return {
@@ -197,6 +232,20 @@ export function escapeXml(text: string): string {
   return text.replace(/[&<>"']/g, (char) => XML_ESCAPES[char] ?? char);
 }
 
+export function sitemapIndex(
+  site: Pick<LocaleSite, "url" | "basePath">,
+  files: readonly string[] = ["/sitemap-0.xml"],
+): string {
+  const root = `${site.url.replace(/\/+$/, "")}${basePrefix(site.basePath)}`;
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...files.map((file) => `  <sitemap><loc>${escapeXml(`${root}${rooted(file)}`)}</loc></sitemap>`),
+    "</sitemapindex>",
+    "",
+  ].join("\n");
+}
+
 export function localizedSitemap(
   entries: readonly SitemapEntry[],
   locales: readonly string[],
@@ -205,7 +254,12 @@ export function localizedSitemap(
   const urls = entries.flatMap((entry) => {
     const set = entry.locales ?? locales;
     const group = localizedAlternates(entry.path, set, site);
-    const routing = { locales, baseLocale: site.baseLocale ?? BRAND_BASE_LOCALE, basePath: site.basePath };
+    const routing = {
+      locales,
+      baseLocale: site.baseLocale ?? BRAND_BASE_LOCALE,
+      basePath: site.basePath,
+      trailingSlash: site.trailingSlash,
+    };
     return set.map((locale) => {
       const lines = [
         "  <url>",

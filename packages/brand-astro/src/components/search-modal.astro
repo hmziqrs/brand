@@ -41,8 +41,7 @@ const locale = getLocale();
     data-locale={locale}
     data-hotkey={hotkey ? undefined : "false"}
     data-label-nothing-matches={t.nothingMatches("{search}")}
-    variant="smoke"
-    class={cn("relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay", className)}
+    class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)}
     {...rest}
   >
     <div data-search-root tabindex="-1" class="flex flex-col">

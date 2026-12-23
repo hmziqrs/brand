@@ -1,11 +1,8 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
-	import { brandSite } from "$brand/site.js";
-	import { brandLocale } from "$brand/i18n.js";
 	import { brandkit_kit_post_empty } from "$paraglide/messages/brandkit_kit_post_empty.js";
 	import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
 	import { cn } from "$brand/brand-utils.js";
-	import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
 	import { artFor } from "@hmziqrs/brand-core/motion/line-art";
 	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
@@ -13,8 +10,6 @@
 	import PostMeta from "./post-meta.svelte";
 	import type { PostItem } from "./types.js";
 	import type { PostListProps } from "@hmziqrs/brand-core/props";
-
-	const site = brandSite();
 
 	let {
 		posts,
@@ -32,10 +27,6 @@
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PostListProps & { class?: string } = $props();
 
 	const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""} ${(post.tags ?? []).join(" ")}`.toLowerCase();
-	const datetime = (post: PostItem) => {
-		const iso = isoDate(post.date);
-		return /^\d{4}-\d{2}(-\d{2})?$/.test(iso) ? iso : undefined;
-	};
 	const art = (post: PostItem) => post.art ?? artFor(post.href ?? post.title);
 	const first = $derived<PostItem | undefined>(posts[0]);
 	const none = $derived(posts.length === 0);
@@ -51,7 +42,7 @@
 	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)}>
 		{#if lead && first}
 			<div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" layout="split" picture="end" more={readLabel} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
+				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" more={readLabel} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
 					{#snippet head()}<PostMeta post={first} {tone} link={false} />{/snippet}
 				</PictureCard>
 			</div>
@@ -71,7 +62,7 @@
 			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
-{:else if variant === "cards" && promote}
+{:else if promote}
 	<div {...rest} data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)}>
 		{#each posts as post, i (i)}
 			<div data-lead={i} data-topic={post.topic} data-search={searchable(post)} hidden={i !== 0} class="contents">
@@ -89,7 +80,7 @@
 			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
-{:else if variant === "cards"}
+{:else}
 	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
 		{#if first}<PostCard post={first} featured {tone} />{/if}
 		{#if posts.length > 1}
@@ -98,37 +89,6 @@
 					<PostCard {post} {tone} />
 				{/each}
 			</div>
-		{/if}
-		<div data-empty hidden={!none}>
-			<EmptyState size="inline" title={empty} />
-		</div>
-	</div>
-{:else}
-	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-		{#if !none}
-			<ul class={cn("flex flex-col border-t", variant === "archive" && "text-sm")}>
-				{#each posts as post, i (i)}
-					{#if variant === "list"}
-						<li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-							<a href={post.href} class="group grid gap-2 py-6 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
-								<PostMeta {post} {tone} link={false} />
-								<span class="flex min-w-0 flex-col gap-2">
-									<span class="text-base font-medium decoration-brand-ink underline-offset-4 group-hover:underline">{post.title}</span>
-									{#if post.summary}<span class="text-sm text-muted-foreground">{post.summary}</span>{/if}
-								</span>
-							</a>
-						</li>
-					{:else}
-						<li data-post data-topic={post.topic} data-search={searchable(post)}>
-							<a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-								<bdi class="min-w-24 text-sm text-muted-foreground tabular-nums"><time datetime={datetime(post)}>{formatDate(post.date, { locale: brandLocale() })}</time></bdi>
-								<span class="font-medium decoration-brand-ink underline-offset-4 group-hover:underline">{post.title}</span>
-								{#if post.topic}<span class="ms-auto text-sm text-muted-foreground">{site.topicLabel(post.topic)}</span>{/if}
-							</a>
-						</li>
-					{/if}
-				{/each}
-			</ul>
 		{/if}
 		<div data-empty hidden={!none}>
 			<EmptyState size="inline" title={empty} />

@@ -1,8 +1,8 @@
 ---
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import ContactPage from "#brand/blocks/content/contact-page.astro";
-import { contactPage } from "../lib/pages";
-import siteConfig from "../site";
+import { contactPage } from "#src/lib/pages";
+import siteConfig from "#src/site";
 import { brandkit_pages_head_contact_description } from "$paraglide/messages/brandkit_pages_head_contact_description.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
 
@@ -10,5 +10,5 @@ const page = contactPage();
 ---
 
 <Site head={{ title: brandkit_pages_head_title({ page: page.title, siteName: siteConfig.name }), description: brandkit_pages_head_contact_description({ siteName: siteConfig.name }) }}>
-  <ContactPage data={page} class="[--company-top:4rem]" />
+  <ContactPage data={page} />
 </Site>

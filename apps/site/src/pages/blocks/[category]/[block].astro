@@ -4,11 +4,11 @@ import CodeBlock from "#brand/components/code-block.astro";
 import CopyRow from "#brand/components/copy-row.astro";
 import Tag from "#brand/components/tag.astro";
 import { chipGroup } from "@hmziqrs/brand-core/recipes";
-import PageHero from "../../../components/page/page-hero.astro";
-import PageSection from "../../../components/page/page-section.astro";
-import { CATEGORIES, astroSnippet, blockCopy, svelteSnippet, type Category, type Entry } from "../../../components/blocks/catalog.ts";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import { CATEGORIES, astroSnippet, blockCopy, svelteSnippet, type Category, type Entry } from "#src/components/blocks/catalog.ts";
 import { Button } from "#brand/starwind/button/index.ts";
-import Site from "../../../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 
 export function getStaticPaths() {
   return CATEGORIES.flatMap((category) =>
@@ -30,7 +30,7 @@ const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u
     </div>
   </PageHero>
   <div class="flex flex-col gap-16 pb-24">
-    <PageSection title={blockCopy.preview} layout="stack">
+    <PageSection title={blockCopy.preview}>
       <div class="flex flex-col gap-6">
         <div data-block-width role="group" aria-label={blockCopy.previewWidth} class={chipGroup}>
           {
@@ -58,7 +58,7 @@ const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u
         </div>
       </div>
     </PageSection>
-    <PageSection title={blockCopy.use} layout="stack">
+    <PageSection title={blockCopy.use}>
       <div class="flex flex-col gap-6">
         {entry.installs.map((install) => (
           <CopyRow value={install.command} kind="command" size="card" width="fit" copy="label" />
@@ -69,7 +69,7 @@ const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u
     </PageSection>
     {
       entry.composes.length > 0 && (
-        <PageSection title={blockCopy.composes} layout="stack">
+        <PageSection title={blockCopy.composes}>
           <div class="flex flex-wrap gap-2">
             {entry.composes.map((name) => (
               <Tag>{name}</Tag>

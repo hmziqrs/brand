@@ -11,6 +11,7 @@
 	import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
 	import { brandkit_common_open } from "$paraglide/messages/brandkit_common_open.js";
 	import { brandkit_kit_docs_search } from "$paraglide/messages/brandkit_kit_docs_search.js";
+	import { brandkit_kit_docs_search_empty } from "$paraglide/messages/brandkit_kit_docs_search_empty.js";
 	import { brandkit_kit_docs_search_loading } from "$paraglide/messages/brandkit_kit_docs_search_loading.js";
 	import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandkit_kit_docs_search_placeholder.js";
 	import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
@@ -51,6 +52,7 @@
 	const placeholderText = $derived(placeholder ?? labels?.placeholder ?? brandkit_kit_docs_search_placeholder());
 	const loadingText = $derived(labels?.loading ?? brandkit_kit_docs_search_loading());
 	const closeText = $derived(labels?.close ?? brandkit_kit_sheet_close());
+	const emptyText = $derived(labels?.empty ?? brandkit_kit_docs_search_empty());
 	const openText = $derived(brandkit_common_open());
 	const nothingText = (query: string) =>
 		labels?.nothingMatches?.(query) ?? brandkit_command_palette_nothing_matches({ search: query });
@@ -86,7 +88,7 @@
 	}
 
 	function fallbackResults(query: string): SearchResult[] {
-		return (items ?? [])
+		return items
 			.filter((item) => item.locale === resolvedLocale)
 			.filter((item) => matchesSearch(item.title + " " + (item.lede ?? ""), query, resolvedLocale))
 			.map((item: DocsSearchItem) => ({
@@ -109,7 +111,8 @@
 
 	async function runSearch(query: string) {
 		if (query.trim().length < 2) {
-			results = [];
+			results = fallbackResults("");
+			activeIndex = 0;
 			loading = false;
 			return;
 		}
@@ -157,6 +160,7 @@
 	});
 
 	function openSearch() {
+		if (value.trim().length < 2) results = fallbackResults("");
 		open = true;
 		dispatch(value, results.length);
 	}
@@ -226,7 +230,7 @@
 		<Dialog.Overlay class="fixed inset-0 z-50 bg-background/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none" />
 		<Dialog.Content class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none">
 			<Dialog.Title class="sr-only">{searchLabel}</Dialog.Title>
-			<Glass variant="smoke" data-slot="docs-search-dialog" class="relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay">
+			<Glass data-slot="docs-search-dialog" class="relative flex flex-col overflow-hidden rounded-overlay shadow-overlay">
 				<div class="flex h-14 items-center gap-3 px-6">
 					<input
 						bind:this={input}
@@ -256,6 +260,8 @@
 						<p class="px-3 py-12 text-center text-sm text-muted-foreground" aria-live="polite">{loadingText}</p>
 					{:else if value.trim().length >= 2 && !results.length}
 						<p class="px-3 py-12 text-center text-sm text-muted-foreground" aria-live="polite">{nothingText(value)}</p>
+					{:else if !results.length}
+						<p class="px-3 py-12 text-center text-sm text-muted-foreground">{emptyText}</p>
 					{:else}
 						{#each results as result, i (result.url + i)}
 							<a

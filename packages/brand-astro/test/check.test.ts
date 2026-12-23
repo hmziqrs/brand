@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkBuiltHtml } from "../integration/check.ts";
+import { defineSite, type Site } from "@hmziqrs/brand-core/site";
 import type { AstroIntegrationLogger } from "astro";
 
 let dir = "";
@@ -57,12 +58,53 @@ const fixture = (name: string, config: unknown, pages: Record<string, string>): 
   return root;
 };
 
-const check = (root: string, level: "warn" | "error" = "error") => {
+const check = (root: string, level: "warn" | "error" = "error", site: Site | null = null) => {
   const { logger, messages } = fake();
-  return { run: checkBuiltHtml({ dir: pathToFileURL(join(root, "dist") + "/"), root, level, logger }), messages };
+  return { run: checkBuiltHtml({ dir: pathToFileURL(join(root, "dist") + "/"), root, level, site, logger }), messages };
 };
 
 describe("checkBuiltHtml", () => {
+  test("warns about a missing file, since a later build step can still add it", async () => {
+    const root = fixture(
+      "missing-asset",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["missing-asset"] }] },
+      { "dist/index.html": page('<h1>Title</h1><img src="/gone.png">') },
+    );
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.warn).toHaveLength(1);
+    expect(messages.warn[0]).toContain("/gone.png");
+  });
+
+  test("fails on a docs search with nothing to search", async () => {
+    const root = fixture(
+      "empty-search",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["empty-search"] }] },
+      { "dist/index.html": page('<h1>Title</h1><div data-docs-search-panel data-items="[]"></div>') },
+    );
+    const { run } = check(root);
+    await expectRejectsMessage(run, "empty-search");
+  });
+
+  test("knows the site's family, so an icon without its material is reported", async () => {
+    const root = fixture(
+      "flat-mark",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["flat-mark"] }] },
+      { "dist/index.html": page("<h1>Title</h1>").replace("<nav>", '<nav><span data-slot="mark">Ab</span>') },
+    );
+    const site = defineSite({
+      id: "sample",
+      url: "https://example.com",
+      name: "Sample",
+      description: "A sample site.",
+      family: {
+        sites: [{ id: "sample", name: "Sample", url: "https://example.com", symbol: "Ab", material: "copper-sweep" }],
+      },
+    });
+    await check(root).run;
+    await expectRejectsMessage(check(root, "error", site).run, "flat-mark");
+  });
+
   test("honors the owning scope's exemption for built pages", async () => {
     const root = fixture(
       "exempt",

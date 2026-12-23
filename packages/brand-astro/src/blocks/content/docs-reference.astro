@@ -12,7 +12,7 @@ import ReadingShell from "./reading-shell.astro";
 import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
-import { docsForLocale, docsHeadings, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+import { docsForLocale, docsHeadings, docsLinker, docsNeighbours, docsSearchItems } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsMenuLink, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
@@ -51,6 +51,8 @@ const view: DocsSiteData = {
 };
 const startId = pages.find((page) => page.key === site.start || page.slug === site.start || page.translationKey === site.start)?.key ?? site.start;
 const link = docsLinker(view, here, prefix);
+const searchLocale = site.locale ?? "en";
+const searchItems = docsSearchItems(pages, searchLocale, (page) => link.go(page.key ?? page.slug));
 const railed = pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2));
 const startPage = railed.find((page) => page.key === startId);
 const startToc = startPage ? docsHeadings(startPage, prefix).filter((h) => h.level === 2) : [];
@@ -61,10 +63,10 @@ const navGroups = view.menu.map((group) => ({
   items: group.pages.map((p) => ({
     id: p.key ?? p.href ?? "",
     label: p.title,
-    href: p.key ? link.go(p.key) : p.href,
-    external: !p.key,
+    href: p.key === undefined ? p.href : link.go(p.key),
+    external: p.key === undefined,
     itemAttrs: { "data-docs-page": "" },
-    linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+    linkAttrs: p.key === undefined ? undefined : { "data-docs-key": p.key },
   })),
 }));
 ---
@@ -81,7 +83,7 @@ const navGroups = view.menu.map((group) => ({
       }
         <Fragment slot="start">
           <nav aria-label={pagesLabel} class="flex flex-col gap-6">
-            <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
+            <DocsSearch items={searchItems} locale={searchLocale} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
             <Rail groups={navGroups} driver="route" current={startId} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
           </nav>
         </Fragment>
@@ -144,7 +146,7 @@ const navGroups = view.menu.map((group) => ({
 </style>
 
 <script>
-  import { docsFollow, docsJump } from "@hmziqrs/brand-core/docs-reference";
+  import { docsFollow, docsFollowHash, docsJump } from "@hmziqrs/brand-core/docs-reference";
   import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
@@ -196,7 +198,9 @@ const navGroups = view.menu.map((group) => ({
     };
     search?.addEventListener("input", filterMenu);
     root.addEventListener("click", onClick);
+    const stopHash = docsFollowHash(show);
     return () => {
+      stopHash();
       root.removeEventListener("click", onClick);
       search?.removeEventListener("input", filterMenu);
     };

@@ -16,8 +16,8 @@
 <TerminalWindow title="Terminal">
 	<TerminalBody>
 		{#each lines as line}
-			<TerminalLine {line} wrap />
+			<TerminalLine {line} />
 		{/each}
-		<TerminalLine line={["note", "Long lines wrap onto the next row, so the full text stays visible in a narrow window."]} wrap />
+		<TerminalLine line={["note", "Long lines wrap onto the next row, so the full text stays visible in a narrow window."]} />
 	</TerminalBody>
 </TerminalWindow>

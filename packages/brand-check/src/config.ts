@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { exemption } from "./files.ts";
-import { allRules, htmlRules, optInRules, sourceRules } from "./rules.ts";
+import { allRules, htmlRules, optInRules, sourceRules, warningRules } from "./rules.ts";
 import type { HtmlRule, Rule, SourceRule } from "./types.ts";
 
 export type Profile = "hmziq" | "core";
@@ -351,7 +351,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       sourceRules: rules.filter((rule): rule is SourceRule => sourceRules.some((candidate) => candidate === rule)),
       htmlRules: rules.filter((rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule)),
       exempt: resolvedExempt(scope, theme),
-      warn: scope.warn ?? [],
+      warn: [...(scope.warn ?? []), ...warningRules],
       ...(since !== undefined ? { since } : {}),
     };
   });

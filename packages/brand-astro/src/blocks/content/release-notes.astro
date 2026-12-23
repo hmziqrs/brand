@@ -4,11 +4,9 @@ import { ChevronDown, ChevronUp } from "@lucide/astro";
 import { changeCount, isBreaking, KIND_TONE, releaseSummary, spotFor } from "@hmziqrs/brand-core/changelog";
 import { cn } from "#brand/brand-utils.ts";
 import Tag from "#brand/components/tag.astro";
-import TabStrip from "#brand/components/tab-strip.astro";
 import { changeHtml } from "./release-list";
 import type { ChangeItem } from "./types";
 import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
-import { brandkit_kit_changelog_kinds } from "$paraglide/messages/brandkit_kit_changelog_kinds.js";
 import { brandkit_kit_changelog_hide } from "$paraglide/messages/brandkit_kit_changelog_hide.js";
 import { brandkit_kit_changelog_show_all } from "$paraglide/messages/brandkit_kit_changelog_show_all.js";
 import { getLocale } from "$paraglide/runtime.js";
@@ -23,17 +21,14 @@ const { release, variant = "grouped", collapsible = false, spots, full, open = f
 
 const dots = "absolute top-[0.6em] start-0 size-2 rounded-full border transition-colors motion-reduce:transition-none";
 const count = changeCount(release);
-const kindsLabel = labels?.kinds ?? brandkit_kit_changelog_kinds();
 const hideLabel = labels?.hide ?? brandkit_kit_changelog_hide();
 const showAll = labels?.showAll ?? ((n: number) => brandkit_kit_changelog_show_all({ count: n }));
 const partOf = (kind: string, item: ChangeItem) => spotFor(spots, full ?? release, kind, item);
-const foldable = variant === "grouped" || variant === "summary";
 const grouped = cn("group/notes mt-4 flex flex-col gap-4", className);
 const foldedCls = cn("group/notes mt-3", className);
 const summary = variant === "summary";
 const closed = (summary || collapsible) && !open;
 const topToggle = collapsible && !summary;
-const kindItems = release.groups.map(([kind], i) => ({ value: String(i), label: kind }));
 const toggleClass = (top: boolean) =>
   cn(
     "inline-flex items-center gap-2 self-start rounded-full border py-2 pe-3 ps-2 text-sm font-medium transition-colors outline-none hover:border-primary/55 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
@@ -41,117 +36,67 @@ const toggleClass = (top: boolean) =>
   );
 ---
 
-{
-  foldable ? (
-    <div {...rest} data-slot="release-notes" data-variant={variant} data-collapsible={collapsible || undefined} data-open={open || undefined} data-grouped-class={grouped} data-summary-class={foldedCls} class={summary ? foldedCls : grouped}>
-      {topToggle && (
+<div {...rest} data-slot="release-notes" data-variant={variant} data-collapsible={collapsible || undefined} data-open={open || undefined} data-grouped-class={grouped} data-summary-class={foldedCls} class={summary ? foldedCls : grouped}>
+  {topToggle && (
+    <button
+      type="button"
+      data-release-toggle
+      data-hide={hideLabel}
+      data-show={pluralTemplatesAttr(showAll, getLocale())}
+      aria-expanded={open ? "true" : "false"}
+      class={toggleClass(true)}
+    >
+      <span data-icon="down" hidden={open} class="contents"><ChevronDown class="lucide size-4" /></span>
+      <span data-icon="up" hidden={!open} class="contents"><ChevronUp class="lucide size-4" /></span>
+      <span data-label>{open ? hideLabel : showAll(count)}</span>
+    </button>
+  )}
+  <p data-release-summary hidden={!closed} class="max-w-[46rem] text-sm text-foreground/80 [overflow-wrap:anywhere]">{releaseSummary(release)}</p>
+  <div data-release-rest hidden={closed} class="contents">
+    {release.groups.map(([kind, items]) => (
+      <div data-group={kind} class="group/group flex flex-col gap-2 group-data-[variant=summary]/notes:mt-4">
         <button
           type="button"
-          data-release-toggle
-          data-hide={hideLabel}
-          data-show={pluralTemplatesAttr(showAll, getLocale())}
-          aria-expanded={open ? "true" : "false"}
-          class={toggleClass(true)}
+          data-group-toggle
+          aria-expanded="true"
+          class="inline-flex cursor-pointer items-center gap-1 self-start rounded-control pt-1 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <span data-icon="down" hidden={open} class="contents"><ChevronDown class="lucide size-4" /></span>
-          <span data-icon="up" hidden={!open} class="contents"><ChevronUp class="lucide size-4" /></span>
-          <span data-label>{open ? hideLabel : showAll(count)}</span>
+          <ChevronDown class="lucide size-4 shrink-0 text-muted-foreground transition-transform group-data-[closed]/group:-rotate-90 rtl:group-data-[closed]/group:rotate-90 motion-reduce:transition-none" />
+          <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
+          <span data-group-count class="text-xs text-muted-foreground tabular-nums">{items.length}</span>
         </button>
-      )}
-      <p data-release-summary hidden={!closed} class="max-w-[46rem] text-sm text-foreground/80 [overflow-wrap:anywhere]">{releaseSummary(release)}</p>
-      <div data-release-rest hidden={closed} class="contents">
-        {release.groups.map(([kind, items]) => (
-          <div data-group={kind} class="group/group grid items-start gap-x-4 gap-y-2 group-data-[variant=summary]/notes:mt-4 md:grid-cols-[7.5rem_minmax(0,1fr)]">
-            <button
-              type="button"
-              data-group-toggle
-              aria-expanded="true"
-              class="inline-flex cursor-pointer items-center gap-1 self-start rounded-control pt-1 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              <ChevronDown class="lucide size-4 shrink-0 text-muted-foreground transition-transform group-data-[closed]/group:-rotate-90 rtl:group-data-[closed]/group:rotate-90 motion-reduce:transition-none" />
-              <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
-              <span data-group-count class="text-xs text-muted-foreground tabular-nums">{items.length}</span>
-            </button>
-            <ul class="flex max-w-[46rem] min-w-0 flex-col gap-2">
-              {items.map((item) => {
-                const part = partOf(kind, item);
-                const breaking = isBreaking(item);
-                return (
-                  <li data-change data-breaking={breaking || undefined} data-spot={part ?? undefined} class={cn("group/change relative ps-4 text-sm [overflow-wrap:anywhere]", part && "cursor-default")}>
-                    <i aria-hidden="true" class={cn(dots, breaking ? "border-destructive bg-destructive" : "border-muted-foreground", "group-data-[lit]/change:border-primary group-data-[lit]/change:bg-primary")} />
-                    <Fragment set:html={changeHtml(item)} />
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {!topToggle && (
-        <button
-          type="button"
-          data-release-toggle
-          data-hide={hideLabel}
-          data-show={pluralTemplatesAttr(showAll, getLocale())}
-          hidden={!summary && !collapsible}
-          aria-expanded={open ? "true" : "false"}
-          class={toggleClass(false)}
-        >
-          <span data-icon="down" hidden={open} class="contents"><ChevronDown class="lucide size-4" /></span>
-          <span data-icon="up" hidden={!open} class="contents"><ChevronUp class="lucide size-4" /></span>
-          <span data-label>{open ? hideLabel : showAll(count)}</span>
-        </button>
-      )}
-    </div>
-  ) : variant === "tagged" ? (
-    <ul {...rest} data-slot="release-notes" data-variant={variant} class={cn("mt-4 flex max-w-[46rem] flex-col gap-2", className)}>
-      {release.groups.flatMap(([kind, items]) =>
-        items.map((item) => (
-          <li class="relative grid items-start gap-x-3 gap-y-1 ps-4 text-sm [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
-            <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
-            <span class="justify-self-start">
-              <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
-            </span>
-            <span class="min-w-0" set:html={changeHtml(item)} />
-          </li>
-        )),
-      )}
-    </ul>
-  ) : variant === "columns" ? (
-    <div {...rest} data-slot="release-notes" data-variant={variant} class={cn("mt-4 grid items-start gap-6 md:grid-cols-3", className)}>
-      {release.groups.map(([kind, items]) => (
-        <div class="flex flex-col gap-3 border-t pt-4">
-          <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>
-          <ul class="flex flex-col gap-2">
-            {items.map((item) => (
-              <li class="relative ps-4 text-sm [overflow-wrap:anywhere]">
-                <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
+        <ul class="flex max-w-[46rem] min-w-0 flex-col gap-2">
+          {items.map((item) => {
+            const part = partOf(kind, item);
+            const breaking = isBreaking(item);
+            return (
+              <li data-change data-breaking={breaking || undefined} data-spot={part ?? undefined} class={cn("group/change relative ps-4 text-sm [overflow-wrap:anywhere]", part && "cursor-default")}>
+                <i aria-hidden="true" class={cn(dots, breaking ? "border-destructive bg-destructive" : "border-muted-foreground", "group-data-[lit]/change:border-primary group-data-[lit]/change:bg-primary")} />
                 <Fragment set:html={changeHtml(item)} />
               </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  ) : (
-    <div {...rest} data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-card border", className)}>
-      <TabStrip variant="segmented" driver="panel" label={kindsLabel} items={kindItems} value="0" class="items-start gap-0 p-2">
-        {release.groups.map(([, items], i) => (
-          <Fragment slot={`panel-${i}`}>
-            <ul class="flex flex-col gap-2 px-6 py-4">
-              {items.map((item) => (
-                <li class="relative ps-4 text-sm [overflow-wrap:anywhere]">
-                  <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
-                  <Fragment set:html={changeHtml(item)} />
-                </li>
-              ))}
-            </ul>
-          </Fragment>
-        ))}
-      </TabStrip>
-    </div>
-  )
-}
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+  {!topToggle && (
+    <button
+      type="button"
+      data-release-toggle
+      data-hide={hideLabel}
+      data-show={pluralTemplatesAttr(showAll, getLocale())}
+      hidden={!summary && !collapsible}
+      aria-expanded={open ? "true" : "false"}
+      class={toggleClass(false)}
+    >
+      <span data-icon="down" hidden={open} class="contents"><ChevronDown class="lucide size-4" /></span>
+      <span data-icon="up" hidden={!open} class="contents"><ChevronUp class="lucide size-4" /></span>
+      <span data-label>{open ? hideLabel : showAll(count)}</span>
+    </button>
+  )}
+</div>
+
 <script>
   import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { paintNotes, wireSpots } from "./release-list";

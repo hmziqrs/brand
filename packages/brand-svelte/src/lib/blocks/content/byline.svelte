@@ -30,7 +30,7 @@
 
 	const bylineLocale = brandLocale();
 	const localizedAuthor = (candidate: Author | undefined): Author | undefined =>
-		candidate?.href?.startsWith("/") ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales, baseLocale }) } : candidate;
+		candidate?.href?.startsWith("/") ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales, baseLocale, trailingSlash: brandSite().trailingSlash }) } : candidate;
 	const author: Author | undefined = $derived(localizedAuthor(authorProp ?? brandSite().author));
 	const markSymbol = $derived(author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : ""));
 	const socials: readonly Social[] = $derived(showSocials ? (author?.socials ?? []) : []);

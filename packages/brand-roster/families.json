@@ -118,7 +118,9 @@
         }
       ],
       "replaces": ["SocialIcon"],
-      "replacedBy": { "SocialIcon": "BrandIcon platform" },
+      "replacedBy": {
+        "SocialIcon": "BrandIcon platform"
+      },
       "invariants": ["A platform icon without a label is hidden from assistive tech; with a label it is role=img"],
       "doNot": ["Give a single glyph its own component or docs page", "Inline an SVG path for a platform logo"]
     },
@@ -182,7 +184,9 @@
         }
       ],
       "replaces": ["KindTag"],
-      "replacedBy": { "KindTag": "Tag tone=KIND_TONE[kind] data-kind=kind" },
+      "replacedBy": {
+        "KindTag": "Tag tone=KIND_TONE[kind] data-kind=kind"
+      },
       "invariants": ["Tone maps live in brand-core: KIND_TONE, statusTone"],
       "doNot": ["Write a new pill span", "Use Badge outside ui/", "Wrap Tag to preset a tone"],
       "classes": "tagSurface (brand-core/tones)"
@@ -444,12 +448,14 @@
           "compose": "SiteFooter variant=\"calm\", the calm look"
         },
         {
-          "need": "Footer with a dot, glyph, heat, hatch, material or voxel backdrop",
-          "compose": "SiteFooter backdrop=\"dot\" (or glyph, heat, hatch, material, voxel)"
+          "need": "Footer with a drifting heat field behind the site name",
+          "compose": "SiteFooter backdrop=\"heat\""
         }
       ],
       "replaces": ["CalmFooter"],
-      "replacedBy": { "CalmFooter": "SiteFooter variant=calm" },
+      "replacedBy": {
+        "CalmFooter": "SiteFooter variant=calm"
+      },
       "invariants": ["Every footer variant renders through FooterShell"],
       "doNot": [
         "Build a footer from a bare footer element and links",
@@ -477,6 +483,253 @@
       ],
       "replaces": [],
       "doNot": ["Hand-roll a dated rail with a line and dots beside Timeline"]
+    }
+  ],
+  "choices": [
+    {
+      "job": "posts",
+      "needs": [
+        "blog list",
+        "post list",
+        "blog posts",
+        "posts",
+        "list of posts",
+        "article list",
+        "articles",
+        "blog index",
+        "blog page",
+        "latest posts",
+        "blog cards",
+        "blog",
+        "archive"
+      ],
+      "use": [
+        {
+          "piece": "PostList",
+          "as": "PostList variant=\"pictures\"",
+          "for": "posts with pictures"
+        },
+        {
+          "piece": "PostList",
+          "as": "PostList variant=\"cards\"",
+          "for": "posts without pictures"
+        }
+      ],
+      "rule": "Posts are pictures or cards, never vertical rows.",
+      "avoid": ["MagazineIndex", "TopicCards"]
+    },
+    {
+      "job": "changelog",
+      "needs": [
+        "changelog",
+        "changelog page",
+        "release notes",
+        "releases",
+        "release list",
+        "whats new",
+        "version history",
+        "release history"
+      ],
+      "use": [
+        {
+          "piece": "ReleaseTimelinePage",
+          "for": "the whole changelog page"
+        }
+      ],
+      "rule": "The changelog is one timeline page, not cards or a table.",
+      "avoid": ["ReleaseNotes"]
+    },
+    {
+      "job": "faq",
+      "needs": [
+        "faq",
+        "faqs",
+        "frequently asked questions",
+        "questions",
+        "questions and answers",
+        "faq page",
+        "faq section",
+        "faq list"
+      ],
+      "use": [
+        {
+          "piece": "FaqPage",
+          "for": "a page of its own"
+        },
+        {
+          "piece": "FaqSection",
+          "for": "a landing page"
+        }
+      ],
+      "rule": "A page gets FaqPage and a landing page gets FaqSection. Do not build a third layout.",
+      "avoid": []
+    },
+    {
+      "job": "card",
+      "needs": [
+        "card",
+        "cards",
+        "content card",
+        "card grid",
+        "feature card",
+        "feature cards",
+        "panel",
+        "box",
+        "surface",
+        "person card",
+        "team card",
+        "post card",
+        "blog card"
+      ],
+      "use": [
+        {
+          "piece": "Card",
+          "for": "content with a header, body and footer"
+        },
+        {
+          "piece": "OutlineCard",
+          "for": "a plain outlined box or link"
+        },
+        {
+          "piece": "PersonCard",
+          "for": "people only"
+        },
+        {
+          "piece": "PostCard",
+          "for": "posts only"
+        }
+      ],
+      "rule": "Cards are outlined on the page background, never filled gray. PersonCard is only for people and PostCard only for posts.",
+      "avoid": ["CatalogCard"]
+    },
+    {
+      "job": "hero",
+      "needs": [
+        "hero",
+        "hero section",
+        "landing hero",
+        "landing header",
+        "above the fold",
+        "main banner",
+        "product hero",
+        "launch hero",
+        "app hero",
+        "split hero",
+        "centered hero",
+        "hero window",
+        "hero screenshot"
+      ],
+      "use": [
+        {
+          "piece": "HeroShell",
+          "for": "heading and actions, with the product window in the aside slot and ShaderMaterial in the stage slot"
+        }
+      ],
+      "rule": "The hero shows the product in a window. Its material is the site's own.",
+      "avoid": ["BrandHero", "Hero", "PersonalHero", "ProductHero"]
+    },
+    {
+      "job": "closing-call-to-action",
+      "needs": [
+        "call to action",
+        "closing call to action",
+        "closing cta",
+        "closing band",
+        "closing section",
+        "final cta",
+        "cta section",
+        "cta band",
+        "orange band"
+      ],
+      "use": [
+        {
+          "piece": "Section",
+          "as": "<Section band=\"orange\">",
+          "for": "the last section of a landing page"
+        }
+      ],
+      "rule": "A landing page ends in one flat orange band with a heading and its buttons. No material and no glass.",
+      "avoid": ["GlassBand"]
+    },
+    {
+      "job": "section-heading",
+      "needs": [
+        "section heading",
+        "section head",
+        "section header",
+        "section title",
+        "heading",
+        "subheading",
+        "heading and text"
+      ],
+      "use": [
+        {
+          "piece": "SectionHead",
+          "as": "SectionHead layout=\"stack\"",
+          "for": "most sections"
+        },
+        {
+          "piece": "SectionHead",
+          "as": "SectionHead layout=\"center\"",
+          "for": "a centered section"
+        }
+      ],
+      "rule": "The heading sits above its content, never beside it, and has no lede.",
+      "avoid": ["NumberedHeading"]
+    },
+    {
+      "job": "material",
+      "needs": [
+        "material",
+        "materials",
+        "shader",
+        "texture",
+        "material tile",
+        "material background",
+        "material backdrop",
+        "material surface",
+        "shader background",
+        "textured background"
+      ],
+      "use": [
+        {
+          "piece": "SurfaceTile",
+          "for": "a product window or phone in a grid"
+        },
+        {
+          "piece": "ShaderMaterial",
+          "for": "the hero"
+        }
+      ],
+      "rule": "A material goes behind a real object: the hero, or a window, phone or code window. Use the site's own material, at most two on a page, and keep text off it.",
+      "avoid": []
+    },
+    {
+      "job": "glass",
+      "needs": [
+        "glass",
+        "frosted",
+        "frosted glass",
+        "glassmorphism",
+        "translucent panel",
+        "blur panel",
+        "panel over material",
+        "panel over picture",
+        "caption over picture",
+        "caption over image",
+        "caption over material",
+        "text over picture",
+        "text over image",
+        "text over material"
+      ],
+      "use": [
+        {
+          "piece": "Glass",
+          "for": "a panel or caption over a material, picture or video"
+        }
+      ],
+      "rule": "Use frosted glass over a material, a picture or moving content; never on the plain page.",
+      "avoid": []
     }
   ]
 }

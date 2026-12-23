@@ -1,9 +1,9 @@
 ---
 import roster from "@hmziqrs/brand-roster/pieces.json";
-import PartsSection from "../components/home/parts-section.astro";
-import SixWall from "../components/home/six-wall.astro";
-import SpreadHero from "../components/home/spread-hero.astro";
-import Site from "../layouts/Site.astro";
+import PartsSection from "#src/components/home/parts-section.astro";
+import SixWall from "#src/components/home/six-wall.astro";
+import SpreadHero from "#src/components/home/spread-hero.astro";
+import Site from "#src/layouts/Site.astro";
 
 const parts = roster.pieces.filter((p) => typeof p.docs === "string" && p.role !== "deprecated").length;
 

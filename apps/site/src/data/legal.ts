@@ -1,8 +1,8 @@
 import { standardLegalDocs } from "@hmziqrs/brand-core/pages";
 import { toLegalDocument, type LegalDocument } from "@hmziqrs/brand-core/legal-page";
 import { pagesMessages } from "#brand/pages.ts";
-import site from "../site.ts";
-import { links } from "../lib/links";
+import site from "#src/site.ts";
+import { links } from "#src/lib/links.ts";
 
 const updated = "2026-12-16";
 

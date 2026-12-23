@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { pageText, twinEntries, type TwinEntry } from "@hmziqrs/brand-core/twins";
-import site from "../site";
-import { siteIndex } from "../lib/site-index";
+import site from "#src/site";
+import { siteIndex } from "#src/lib/site-index";
 
 export const prerender = true;
 

@@ -8,6 +8,7 @@ import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
 import { brandkit_common_open } from "$paraglide/messages/brandkit_common_open.js";
 import { brandkit_kit_docs_search } from "$paraglide/messages/brandkit_kit_docs_search.js";
+import { brandkit_kit_docs_search_empty } from "$paraglide/messages/brandkit_kit_docs_search_empty.js";
 import { brandkit_kit_docs_search_loading } from "$paraglide/messages/brandkit_kit_docs_search_loading.js";
 import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandkit_kit_docs_search_placeholder.js";
 import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
@@ -18,7 +19,7 @@ interface Props extends DocsSearchProps, Omit<HTMLAttributes<"button">, keyof Do
 }
 
 const {
-  items = [],
+  items,
   label,
   placeholder,
   hotkey = true,
@@ -36,6 +37,7 @@ const text = label ?? labels?.search ?? brandkit_kit_docs_search();
 const placeholderText = placeholder ?? labels?.placeholder ?? brandkit_kit_docs_search_placeholder();
 const loadingText = labels?.loading ?? brandkit_kit_docs_search_loading();
 const nothingText = labels?.nothingMatches ? labels.nothingMatches("{search}") : brandkit_command_palette_nothing_matches({ search: "{search}" });
+const emptyText = labels?.empty ?? brandkit_kit_docs_search_empty();
 const openText = brandkit_common_open();
 const closeText = labels?.close ?? brandkit_kit_sheet_close();
 const resolvedLocale = locale ?? getLocale();
@@ -71,7 +73,6 @@ const uid = pageId(Astro.locals, "docs-search");
     class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
   >
     <Glass
-      variant="smoke"
       data-docs-search-panel
       data-locale={resolvedLocale}
       data-index-url={resolvedIndex}
@@ -80,6 +81,7 @@ const uid = pageId(Astro.locals, "docs-search");
       data-items={JSON.stringify(items)}
       data-label-loading={loadingText}
       data-label-nothing={nothingText}
+      data-label-empty={emptyText}
       data-label-open={openText}
       data-uid={uid}
       class="relative flex flex-col overflow-hidden rounded-overlay shadow-overlay"
@@ -297,10 +299,10 @@ const uid = pageId(Astro.locals, "docs-search");
     private render() {
       const query = this.input.value;
       this.list.replaceChildren();
-      if (query.trim().length >= 2 && !this.results.length) {
+      if (!this.results.length) {
         const empty = document.createElement("p");
         empty.className = "px-3 py-12 text-center text-sm text-muted-foreground";
-        empty.textContent = this.nothingText();
+        empty.textContent = query.trim().length >= 2 ? this.nothingText() : (this.panel.dataset.labelEmpty ?? "");
         this.list.append(empty);
       }
       let lastGroup = "";

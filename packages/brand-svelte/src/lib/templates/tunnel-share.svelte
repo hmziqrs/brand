@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Glass from "$brand/components/glass.svelte";
+	import OutlineCard from "$brand/blocks/site/outline-card.svelte";
 	import TabStrip from "$brand/components/tab-strip.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import StatusRing from "$brand/components/status-ring.svelte";
@@ -20,13 +20,13 @@
 	const link = "https://steady-harbor-figures-plan.trycloudflare.com";
 </script>
 
-<Glass class={cn("flex flex-col gap-6 p-6", className)}>
+<OutlineCard class={cn("gap-6", className)}>
 	<div class="flex items-center justify-between gap-3">
 		<p class="text-sm font-medium">What do you want to share?</p>
 		<p class="flex items-center gap-2 text-xs text-muted-foreground"><StatusRing />Live</p>
 	</div>
-	<TabStrip variant="segmented" driver="pressed" label="What to share" items={modes} {value} onvaluechange={(v) => (value = v)} class="bg-background/40" />
-	<div class="flex items-center gap-3 rounded-control border bg-background/55 py-2 pe-2 ps-4">
+	<TabStrip variant="segmented" driver="pressed" label="What to share" items={modes} {value} onvaluechange={(v) => (value = v)} class="max-sm:h-auto max-sm:flex-wrap max-sm:[&>button]:h-7" />
+	<div class="flex items-center gap-3 rounded-control border py-2 pe-2 ps-4">
 		<span aria-hidden="true" class="font-mono text-sm text-muted-foreground select-none">$</span>
 		<code class="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{mode.command}</code>
 		<CopyButton text={mode.command} />
@@ -39,4 +39,4 @@
 		</div>
 	</div>
 	<p class="min-h-[3lh] text-sm text-muted-foreground">{mode.says}</p>
-</Glass>
+</OutlineCard>

@@ -5,7 +5,9 @@
   "type": "module",
   "description": "The Astro starter for sites built with the kit: the theme, the brand kit through #brand imports, a landing page, the content pages and the /kit gallery of every piece. Start new projects with `bun run new-project astro <folder>`.",
   "imports": {
-    "#brand/*": "@hmziqrs/brand-astro/*"
+    "#brand/*": "@hmziqrs/brand-astro/*",
+    "#src/*": "./src/*",
+    "#root/*": "./*"
   },
   "scripts": {
     "dev": "astro dev",

@@ -20,6 +20,209 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 - `hmziq-brand i18n` no longer crashes on Urdu, Japanese or Korean.
 
+## [0.4.7] - 2026-12-23
+
+_Subpath alias imports across apps and starters._
+
+### Changed
+
+- `apps/site`, `boilerplates/astro-app`, and `boilerplates/svelte-app` use package subpath imports (`#src/*`, `#root/*`, `#lib/*`, `#brand/*`) instead of parent-relative (`../`) imports.
+- Added the no-parent-relative-imports rule to `AGENTS.md` and enforced it in `scripts/check-parity.ts` (exempting `kit/visual/`, generated `paraglide/`, and `apps/site/src/components/docs/catalog.ts`).
+- Regenerated `packages/brand-astro/registry.json`, `packages/brand-svelte/registry.json`, and `packages/brand-roster/registry.json`.
+
+## [0.4.6] - 2026-12-23
+
+_Sitemap defaults point to sitemap-index.xml._
+
+### Changed
+
+- `headTags`, `site-head.astro`, and `site-head.svelte` fall back to `/sitemap-index.xml` instead of `/sitemap.xml` when a site leaves `sitemap` unset.
+- `brand.hmziq.rs` serves `/sitemap-index.xml` and `/sitemap-0.xml`, names `/sitemap-index.xml` in `robots.txt`, and redirects `/sitemap.xml` to `/sitemap-index.xml`.
+
+## [0.4.5] - 2026-12-22
+
+_Selected segmented tabs use the brand orange in light mode._
+
+### Changed
+
+- The selected item of a segmented `TabStrip` shows its label in `text-brand-ink` in light mode too, as it already did in dark mode. This reverses the earlier move to `text-foreground`. In light mode the label has a contrast of about 2.4:1 on its `bg-primary/10` fill, below the 4.5:1 that WCAG AA asks for. In dark mode it is 5.7:1. The contrast check already waives this color pair in light mode. Fills and line tab strips are unchanged.
+
+## [0.4.4] - 2026-12-22
+
+_Heroes run behind the header, and long commands scroll to their end._
+
+### Changed
+
+- A `HeroShell` with a `stage` that comes first in `<main>` starts at the top of the page and runs behind the sticky header. The content keeps its distance from the header, and `<main>` loses its top padding on that page.
+- The `brand-migrate` and `brand-ui` skills say to draw app screens from the repository's own data when it has any, and not to frame an opaque window in glass.
+
+### Fixed
+
+- A long command or link in `CopyRow` scrolls to its end. It was cut off with "…" while also scrolling. A fade now marks the side that has more, and the text scrolls up to the row's edge.
+
+## [0.4.3] - 2026-12-22
+
+_Every kit link follows the site's trailing slash setting._
+
+### Added
+
+- `trailingSlash` in the input of `standardNotFoundPage`, `standardFaqIntro`, `llmsText` and `absoluteEntryUrl`, and in the site passed to `localizedAlternates` and `localizedSitemap`.
+  - Pass `trailingSlash: site.trailingSlash` where your site calls them. The kit's own components read it from the site config.
+
+### Fixed
+
+- Every link and canonical URL the kit writes follows the site's `trailingSlash`: `localizeHref`, `LocaleSwitcher`, `LocalizedHead`, `Byline`, `NotFoundPage`, `DocsLayout`, and post links in feeds and Markdown twins. Feed item ids stay the same. A site that does not set it gets the same links as before.
+- The docs index in `DocsSidebar` and `DocsReference` opens in the same tab. It was marked as an external link.
+- `astro build` after a kit update renders Markdown again. It reused headings from the old version, which failed `empty-link`.
+- All links in a new project match the trailing slash of its pages.
+- Definitions in `RichBlocks` keep their text next to the term when a neighbor is taller.
+
+## [0.4.2] - 2026-12-22
+
+_New Svelte projects build again._
+
+### Changed
+
+- The home pages of both starters open with `HeroShell` and a window that shows the first lines of the site's own `site.ts`. The window sits on the site's material, or on the plain page when the site has none.
+
+### Fixed
+
+- A new Svelte project builds again. The generator replaced the root layout that lists the docs pages, so Arabic and Chinese pages linked to docs that are not translated.
+- A new Svelte project sets `trailingSlash: "always"` in `src/lib/site.ts`, the value its pages are served with, so header, footer and docs links no longer redirect.
+
+## [0.4.1] - 2026-12-22
+
+_Docs links keep their trailing slash, and review finishes when a screenshot fails._
+
+### Added
+
+- `link-slash` warns about same-site links whose trailing slash differs from the linked page's canonical path.
+- `trailingSlash` in the docs site config and in the locale routing options.
+- `empty` in the `DocsSearch` labels.
+- `ThemedImage` takes `dark`, a second source shown in dark mode. `image` is then the light one.
+- `hmziq-brand find` has one answer for a closing call to action: `<Section band="orange">`.
+
+### Changed
+
+- `hmziq-brand review` captures the landing page of brand.hmziq.rs from top to bottom. It no longer compares with gpui-starter, whose live site does not use the kit yet.
+- `hmziq-brand find` leads more hero searches to `HeroShell`, and `Hero` is now a piece not to use. A search that names such a piece prints the warning from `show` and the piece to use instead.
+- `empty-search` fails a docs search whose list is empty, also when the search index is built.
+  - Migrate: pass `docsSearchItems(pages, locale, hrefFor)` to `DocsSearch`.
+- `hmziq-brand upgrade --dry-run` works on a git tree with changes.
+- The skills cover the footer's command and version, the hero and closing band, real app screenshots, testing an unpublished kit, social images per page, and Playwright for `review`.
+
+### Fixed
+
+- `hmziq-brand review` tries a failed capture three times and goes on with the other pages. It lists the captures still missing at the end and exits 1. Before, the first failure stopped the whole run.
+- `hmziq-brand doctor` says to rebuild first when a check fails on a build older than the sources or the installed kit. Before, it reported a gray dark card that the new kit had already fixed.
+- `brandTextures()` prints a warning in a SvelteKit build when a page uses a material without its textures.
+- The badge on `PricingCard` sits beside the plan name. On a phone it covered the art.
+- Labels in a segmented `TabStrip` stay on one line, and the tabs in the `tunnel-share` template wrap on a phone. The last ones were cut off.
+- The title, counts, filters and list on `ReleaseTimelinePage` are evenly spaced. The gaps were added twice.
+- In the Svelte starter, error pages link to English docs when a page is not translated, and use the site's social image. Both led to pages that do not exist.
+- Docs sidebar, pager and search links follow the site's `trailingSlash`.
+- Heading anchors no longer add a "#" to table of contents labels, and they have an accessible name by default.
+- `empty-link` reports heading anchors whose only name is "#". After updating without `hmziq-brand upgrade`, delete `.astro` and `node_modules/.astro`, because Astro caches the old anchors.
+- `CopyRow` keeps a command on one line and scrolls inside the row.
+- A closing `Section` with a `band` touches the footer.
+- `DocsSearch` shows a message when it has no pages.
+- Inline code that wraps no longer leaves an empty chip.
+- Code in a `ProductWindow` panel has enough contrast on every texture.
+- `hmziq-brand i18n` compares message content instead of file times, and names the folder to delete when it has only file times.
+
+## [0.4.0] - 2026-12-22
+
+_One look for each job, with the family header and footer built in._
+
+### Added
+
+- `defineSite` takes `footer.backdrop`, `footer.command` and `footer.status`. `SiteFooter` reads them when the props are not passed, so `<SiteFooter />` draws the full footer. Pass `command={false}` or `status={false}` to drop one on a page.
+- `defineSite` takes `material`, which defaults to the family entry's material. `ShaderMaterial`, `Banner`, `ProductWindow`, `WashGlow` and `AboutEssay` use it when no `preset` is passed. A site with no material and no `preset` draws none.
+- `DocsLayout` takes `nav` and `footer` props, the same as `SiteLayout`.
+- `localizedChrome` and `sitemapIndex` in `@hmziqrs/brand-core/i18n/routing`. The first localizes the nav, call to action and footer links of a site config. The second writes a sitemap index.
+- `docsSearchItems` in `@hmziqrs/brand-core/docs-reference` turns docs pages into `DocsSearch` items.
+- Hovering or focusing the site name in the header or footer fills it with the site's material and shows small twinkling stars. A site without a material uses the brand orange. With reduced motion there are no stars. `Wordmark` and `FitWordmark` take `glint` for this.
+- The hmziq family lists gpui-form.
+- `new-project` takes `--material`. A known family site gets its own symbol, material and the hmziq preset.
+- `hmziq-brand review` screenshots the built site at 1440 and 390 wide, in dark and light, and puts its header and footer next to the reference sites. It fails on sideways scrolling, console errors, a heading with its text beside it, glass on the plain page and glass inside glass.
+- `hmziq-brand check` has 15 new rules, on by default in the `hmziq` profile: `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `section-lede-prop`, `split-heading`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset` and `empty-search`.
+  - The `brand()` Astro integration runs the page rules at the end of the build, so an Astro build can fail on them. There `missing-asset` is a warning, because a later step can still add the file. To delay one, list it under `warn` or `exempt` in `brand.config`. `glass-ground` is always a warning.
+- `hmziq-brand find` prints one answer for posts, changelog, FAQ, cards, hero, section headings, materials and glass, marked `USE` and followed by its rule. `hmziq-brand show` says when a piece is not the one to use.
+- `hmziq-brand upgrade` moves every `@hmziqrs/brand-*` package to the latest version, clears the build caches, refreshes the copied skills, runs the type check, build, `check` and `doctor`, and lists what the new version rejects. It needs a clean git tree and never commits. `--dry-run` prints the steps.
+- `hmziq-brand doctor` checks the hmziq preset and maker, `@hmziqrs/brand-textures`, the favicon, the web manifest's name, the sitemap and robots.txt, and the dark `--card` color. It warns when a brand package is behind the latest version on npm.
+
+### Changed
+
+- **Breaking:** `NavBar` is sticky by default, and `data-sticky` is `"true"` or `"false"` instead of present or absent.
+  - Migrate: remove `sticky` where you pass it, pass `sticky={false}` to a bar that must scroll away, and change CSS that selects `[data-sticky]` to `[data-sticky="true"]`.
+- **Breaking:** The hmziq preset sets `signature: false`, `credit: false` and `footer.backdrop: "heat"`. A footer with a backdrop uses the columns layout and shows social links only when you pass `socials`.
+  - Migrate: remove these settings from your site config and `SiteFooter` props. To keep another footer, set `footer.backdrop: "none"`.
+- **Breaking:** On a site with nav links, `DocsLayout` shows `NavBar` with the docs search instead of `DocsHeader`.
+  - Migrate: remove a `header` slot that repeats the site's nav bar. To keep the old header, pass `DocsHeader` in the `header` slot.
+- **Breaking:** `PostHeader` defaults to `width="wide"`, `align="start"` and `coverMode="band"`, and `PostArticle` to `contents="float"`.
+  - Migrate: remove these props where you pass the same values. To keep the old layout, pass `contents="inline"` and `header={{ align: "rail", coverMode: "frame" }}`.
+- **Breaking:** `DocsSearch` requires `items`, and `DocsHeader` requires `searchItems`.
+  - Migrate: pass `docsSearchItems(pages, locale, hrefFor)`.
+- Each initiative in the hmziq family has one material: the freeoxide sites use copper-sweep. hmziq, Blog, Labs and claude-multi are personal projects and have none.
+- **Breaking:** `ShaderMaterial`, `ProductWindow`, `WashGlow` and `Banner` no longer fall back to a fixed material.
+  - Migrate: pass `preset`, or set `material` in the site config.
+- **Breaking:** `Glass` has one look, frosted. It no longer accepts `variant`.
+  - Migrate: remove `variant`, and change CSS that selects `[data-glass]` to `[data-slot="glass"]`.
+- Menus, search dialogs, the sticky header, the `SurfaceTile` caption and picture tags use the same frosted surface. Its `frost` and `frost-ink` utilities are in `system.css`.
+- `BrandHero` with `panel`, and `AboutEssay` on a site with a material, put the title and the lede on one frosted panel.
+- `FaqSection`, `AboutPage`, `AboutEssay`, `ContactDirect`, `CvPage`, `SettingsSection`, `SkeletonSettings` and `ReleaseNotes` put the heading above its content at every width.
+- **Breaking:** `Timeline` uses the rail by default and `ReleaseTimeline` always does.
+  - Migrate: remove `rail` from `ReleaseTimeline`.
+- `TerminalLine` wraps long lines by default. Pass `wrap={false}` to keep a line whole.
+- `FaqPage` and `ContactPage` have the page padding built in. A `class` with your own padding still replaces it.
+- The questions in `PricingPage` and `ContactDirect` line up with the rest of the page.
+- The starters serve `/sitemap-index.xml`, which points to `/sitemap-0.xml`. `/sitemap.xml` redirects to the index.
+- `new-project` puts the icons in one folder (`public/` for Astro, `static/` for SvelteKit), removes the template's `icons/` folder, and stops if they do not render.
+- A finding that repeats on many pages is printed once, with the number of other pages.
+- The `grey-surface` message suggests `OutlineCard` or `Glass`. It no longer suggests a gray fill.
+- The large site name at the bottom of `SiteFooter`, and a footer `signature`, are at most 88px tall instead of filling the page width.
+
+### Removed
+
+- **Breaking:** `SiteFooter` and `footer.backdrop` accept only `"heat"` and `"none"`. The `dot`, `glyph`, `hatch`, `material` and `voxel` backdrops are removed, with the props only they used: `hint`, `contact`, `cta` and `preset`, the `FooterCta` type, and the `top` slot of `FooterShell`.
+  - Migrate: use `"heat"` or `"none"`. Put a contact link in `columns`, and a closing call to action above the footer.
+- **Breaking:** `PixelName` and `VoxelField` are removed, with `mountPixelName` and `mountVoxelField`. So is `linkClass` on `FooterColumns`.
+  - Migrate: use `DotName` for a site name in dots, and `HeatField` or `DotField` behind content.
+- **Breaking:** `Section` no longer accepts `band="gray"`.
+  - Migrate: remove the prop, or use `band="brand"` or `band="orange"`.
+- **Breaking:** `PostList` no longer accepts `variant="list"` or `variant="archive"`.
+  - Migrate: remove the prop for cards, or use `variant="pictures"`.
+- **Breaking:** `FaqDocument` and `@hmziqrs/brand-core/faq-document`.
+  - Migrate: use `FaqPage` for a page and `FaqSection` for a section.
+- **Breaking:** `ReleaseDesk`.
+  - Migrate: use `ReleaseTimelinePage`.
+- **Breaking:** `ReleaseNotes` no longer accepts `variant="tagged"`, `"columns"` or `"tabs"`, or the `kinds` label. `Timeline` no longer accepts `variant="stack"`.
+  - Migrate: remove the prop.
+- **Breaking:** `MaterialCard`, `MaterialGrid`, `MaterialStage`, `MaterialText`, `MaterialTextTweaker`, `@hmziqrs/brand-core/material-text`, `material-text.css` and `motion/hover-grid`.
+  - Migrate: use `SurfaceTile` for a linked card, `ShaderMaterial` behind a hero, and `ProductWindow panel` around a product. Set text in a plain color.
+- **Breaking:** `LiveBentoCard`, the `live-carousel` modules and the `live` message pack.
+  - Migrate: use `Carousel` or `SurfaceTile`, and remove the `brand-core/messages/live/{locale}.json` line from `project.inlang/settings.json`.
+- **Breaking:** `SitePage` and `PictureCard` no longer accept `layout`. `PictureCard` no longer accepts `picture` or `size="row"`.
+  - Migrate: remove the props. An aside follows the body, and a picture sits above its text.
+- **Breaking:** The `Layout` type in `@hmziqrs/brand-core/vocabulary`.
+  - Migrate: write the union you need.
+
+### Fixed
+
+- A `ProductWindow` on a material stays dark in the light theme, like `TerminalWindow`. Orange code was hard to read on pale glass.
+- `NavBar` no longer overflows on phones and tablets. The language button shows only its icon below 1280px, and the GitHub and secondary links stay in the menu until there is room for them.
+- The Svelte `DocsSearch` lists every page before you type, like the Astro one. It opened empty.
+- The Astro `DocsLayout` header shows its search. The header treated an unused `search` slot as filled and left the space empty.
+- The commitment cards in `AboutEssay` line up with the sections around them.
+- The search in `DocsReference` finds the reference's own pages.
+- In the starters, `/docs/`, tag pages and category pages have their own titles, and every page has its own social image. The social images of Svelte tag and category pages were missing.
+- The Chinese tag and category pages in the Astro starter have Chinese headings.
+- An Astro build knows the site's family, so `flat-mark` runs there.
+- The `tunnel-share` template is an outlined card. It was glass on the plain page.
+- `hmziq-brand find glass` no longer suggests the removed `variant="frost"`, and the find choices no longer name removed pieces.
+- The `#` link beside a heading in posts and docs shows on hover and keyboard focus. It had no styles, so it always showed.
+- An Astro build that uses a material without `@hmziqrs/brand-textures` installed fails with the install command. Both dev servers print a warning when a page asks for a missing texture. Before, the marks rendered flat with no message.
+
 ## [0.3.6] - 2026-12-22
 
 _Folder trees fold, and docs pages set their own head tags._

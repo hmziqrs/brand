@@ -69,7 +69,7 @@
 							<SidebarMenuItem>
 								<SidebarMenuButton>
 									{#snippet child({ props })}
-										<a href="/tokens/" {...props}>
+										<a href="/docs/foundations/color/" {...props}>
 											<Palette />
 											<span>Tokens</span>
 										</a>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/brand-utils.js";
 	import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
+	import { glintSparks, glintStyle } from "@hmziqrs/brand-core/glint";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
 	import LogoLetters from "./logo-letters.svelte";
@@ -12,6 +13,7 @@
 		name,
 		look,
 		paused = false,
+		glint = false,
 		class: className,
 		style,
 		...rest
@@ -28,6 +30,8 @@
 			borderRadius: `${l.plateCorner}em`,
 		};
 	});
+	const glintMaterial = $derived(typeof glint === "string" ? glint : undefined);
+	const glintVars = $derived(glint ? glintStyle(glintMaterial, glintMaterial ? shaderPosters[glintMaterial]?.src : undefined) : {});
 	const styles = $derived(
 		l && motion
 			? { ...letterStyle(l), ...plateStyle, "--logo-color": paint(l.color), ...motion.vars, ...style }
@@ -36,7 +40,7 @@
 </script>
 
 {#if !l}
-	<span data-slot="wordmark" class={cn(WORDMARK_CLASS, className)} style={styleText(style)} {...rest}>{name}<i aria-hidden="true" class="ms-[0.07em] inline-block size-[0.36em] bg-primary" ></i></span>
+	<span data-slot="wordmark" data-glint={glint ? (glintMaterial ? "material" : "plain") : undefined} class={cn(WORDMARK_CLASS, className)} style={styleText({ ...glintVars, ...style })} {...rest}>{name}<i aria-hidden="true" class="ms-[0.07em] inline-block size-[0.36em] bg-primary" ></i>{#if glint}<span data-part="sparks" aria-hidden="true">{#each glintSparks as spark (spark.left)}<b style={styleText(spark)}></b>{/each}</span>{/if}</span>
 {:else}
 	<span
 		data-slot="wordmark"

@@ -2,10 +2,10 @@
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import { siGithub } from "@hmziqrs/brand-core/brand-icons";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import Site from "../../layouts/Site.astro";
-import { links } from "../../lib/links";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import Site from "#src/layouts/Site.astro";
+import { links } from "#src/lib/links.ts";
 
 const file = [
   ["Use Bun for everything.", "One tool, one lockfile. A check fails if another lockfile shows up."],
@@ -22,7 +22,7 @@ const checks = [
   ["No comments, no suppressions.", "If code needs a comment, the names or types are wrong. Nothing can switch a check off."],
   ["Text passes contrast in both modes.", "Every text and background pair is measured in light and dark."],
   ["Svelte and Astro stay twins.", "The same component renders the same markup in both kits."],
-  ["No thin wrappers, copied primitives or grey boxes.", "Presetting a prop belongs in a family recipe, not a new component. Primitives come from the kit, and surfaces use Card, Glass or OutlineCard."],
+  ["No thin wrappers, copied primitives or grey boxes.", "Presetting a prop belongs in a family recipe, not a new component. Primitives come from the kit, and surfaces use OutlineCard or Glass."],
   ["Clean page openings and footers.", "Nothing sits above h1 inside main, utility pages do not duplicate their meta description in a lede, and SiteFooter holds no forms."],
 ];
 
@@ -93,7 +93,7 @@ const sections = [
         <PageSection title={section.title}>
           <ul>
             {section.rows.map(([rule, why]) => (
-              <li class="grid gap-1 border-t border-foreground/10 py-6 lg:grid-cols-2 lg:items-baseline lg:gap-6">
+              <li class="flex max-w-[46rem] flex-col gap-1 border-t border-foreground/10 py-6">
                 <span class="text-lg font-medium text-balance">{rule}</span>
                 <span class="text-muted-foreground text-pretty">{why}</span>
               </li>

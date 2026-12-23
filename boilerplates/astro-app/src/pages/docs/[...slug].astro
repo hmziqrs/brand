@@ -1,11 +1,13 @@
 ---
 import { render } from "astro:content";
-import Docs from "../../layouts/Docs.astro";
+import Docs from "#src/layouts/Docs.astro";
 import { docsForLocale, docsNeighboursV2, docsTocFromMarkdown, docsTrail } from "@hmziqrs/brand-core/docs-reference";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { docsRawEntries, docsSite } from "../../lib/docs-site";
-import siteConfig from "../../site";
+import { docsRawEntries, docsSite } from "#src/lib/docs-site";
+import siteConfig from "#src/site";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_docs } from "$paraglide/messages/brandkit_pages_nav_docs.js";
 
 type Props = Record<string, never>;
 
@@ -18,7 +20,7 @@ export async function getStaticPaths() {
 }
 
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash });
 const rawSlug = Astro.params.slug ?? "";
 const segments = rawSlug.split("/").filter(Boolean);
 const first = segments[0] ?? "";
@@ -36,10 +38,11 @@ if (!raw) return Astro.redirect(go("/404"));
 const { Content } = await render(raw.entry);
 const toc = docsTocFromMarkdown(raw.entry.body ?? "", locale);
 const trail = docsTrail(view, page);
+const meta = slugPath ? undefined : { title: brandkit_pages_head_title({ page: brandkit_pages_nav_docs(), siteName: siteConfig.name }) };
 const neighbours = docsNeighboursV2(view, page);
 ---
 
-<Docs site={view} page={page} locale={locale} toc={toc} trail={trail} prev={neighbours.prev} next={neighbours.next}>
+<Docs site={view} page={page} locale={locale} toc={toc} trail={trail} meta={meta} prev={neighbours.prev} next={neighbours.next}>
   <Content />
 </Docs>
 <script is:inline>

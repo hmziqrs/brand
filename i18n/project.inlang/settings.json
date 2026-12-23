@@ -14,7 +14,6 @@
       "../packages/brand-core/messages/command/{locale}.json",
       "../packages/brand-core/messages/questionnaire/{locale}.json",
       "../packages/brand-core/messages/donate/{locale}.json",
-      "../packages/brand-core/messages/live/{locale}.json",
       "../packages/brand-core/messages/cv/{locale}.json",
       "../packages/brand-core/messages/pricing/{locale}.json",
       "../packages/brand-core/messages/pages/{locale}.json"

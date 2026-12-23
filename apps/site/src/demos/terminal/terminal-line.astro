@@ -15,7 +15,7 @@ const lines: TerminalLineData[] = [
 
 <TerminalWindow title="Terminal">
   <TerminalBody>
-    {lines.map((line) => <TerminalLine line={line} wrap />)}
-    <TerminalLine line={["note", "Long lines wrap onto the next row, so the full text stays visible in a narrow window."]} wrap />
+    {lines.map((line) => <TerminalLine line={line} />)}
+    <TerminalLine line={["note", "Long lines wrap onto the next row, so the full text stays visible in a narrow window."]} />
   </TerminalBody>
 </TerminalWindow>

@@ -9,6 +9,7 @@ import {
   type SiteIndexInput,
 } from "./site-index.ts";
 import { BRAND_BASE_LOCALE } from "./i18n/packs.ts";
+import type { TrailingSlash } from "./paths.ts";
 import type { TwinSiteLike } from "./twins.ts";
 
 export interface LlmsLink {
@@ -34,6 +35,7 @@ export interface LlmsInput {
   url?: string;
   origin?: string;
   site?: TwinSiteLike;
+  trailingSlash?: TrailingSlash;
   sections?: readonly LlmsSection[];
 }
 
@@ -64,21 +66,28 @@ function siteUrlOf(input: LlmsInput | LlmsFullInput): string | undefined {
   return input.url ?? input.origin ?? input.site?.url ?? input.site?.origin;
 }
 
-function resolveLinkUrl(link: LlmsLink, siteUrl: string | undefined): string {
-  const raw = link.url ?? link.href ?? link.path ?? "";
-  if (!siteUrl || /^[a-z][a-z\d+.-]*:/i.test(raw) || raw.startsWith("//")) return raw;
-  return absoluteEntryUrl(siteUrl, raw.startsWith("/") ? raw : `/${raw}`);
+type LinkSite = { url: string; trailingSlash?: TrailingSlash };
+
+function linkSiteOf(input: LlmsInput): LinkSite | undefined {
+  const url = siteUrlOf(input);
+  return url ? { url, trailingSlash: input.trailingSlash ?? input.site?.trailingSlash } : undefined;
 }
 
-function linkLine(link: LlmsLink, siteUrl: string | undefined): string {
-  const url = resolveLinkUrl(link, siteUrl);
+function resolveLinkUrl(link: LlmsLink, site: LinkSite | undefined): string {
+  const raw = link.url ?? link.href ?? link.path ?? "";
+  if (!site || /^[a-z][a-z\d+.-]*:/i.test(raw) || raw.startsWith("//")) return raw;
+  return absoluteEntryUrl(site, raw.startsWith("/") ? raw : `/${raw}`);
+}
+
+function linkLine(link: LlmsLink, site: LinkSite | undefined): string {
+  const url = resolveLinkUrl(link, site);
   const title = link.title ?? link.label ?? url;
   const description = link.description ?? link.note;
   return description ? `- [${title}](${url}): ${description}` : `- [${title}](${url})`;
 }
 
 export function llmsText(input: LlmsInput): string {
-  const siteUrl = siteUrlOf(input);
+  const site = linkSiteOf(input);
   const parts: string[] = [`# ${input.name}`];
   const summary = input.tagline ?? input.description;
   if (summary) parts.push(`> ${summary}`);
@@ -88,7 +97,7 @@ export function llmsText(input: LlmsInput): string {
     if (links.length === 0 && !section.note) continue;
     const sectionParts: string[] = [`## ${section.title}`];
     if (section.note) sectionParts.push(section.note);
-    if (links.length > 0) sectionParts.push(links.map((link) => linkLine(link, siteUrl)).join("\n"));
+    if (links.length > 0) sectionParts.push(links.map((link) => linkLine(link, site)).join("\n"));
     parts.push(sectionParts.join("\n\n"));
   }
   return `${parts.join("\n\n")}\n`;

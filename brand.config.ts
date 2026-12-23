@@ -39,7 +39,7 @@ const siteDefines = [...astroDefines, "apps/site/src"];
 const svelteDefines = ["packages/brand-core", "packages/brand-svelte/src", "boilerplates/svelte-app/src"];
 
 const ditherName = "packages/brand-core/src/motion/dither-name.ts";
-const materialTextCss = "packages/brand-core/material-text.css";
+const materialTextCss = "apps/site/src/lib/material-text/material-text.css";
 const drawings = [
   "packages/brand-core/src/logo.ts",
   ditherName,
@@ -58,6 +58,28 @@ const kitDemo = [
   "packages/brand-astro/src/components/app-mock.astro",
 ];
 const i18nRules = ["literal-text", "rtl", "intl", "messages", "locale-links"] as const;
+
+const builtPageRules = [
+  "above-h1",
+  "labels",
+  "footer-form",
+  "duplicate-lede",
+  "site-chrome",
+  "sticky-nav",
+  "flat-mark",
+  "section-lede",
+  "gray-band",
+  "post-rows",
+  "glass-ground",
+  "unique-title",
+  "shared-og",
+  "empty-link",
+  "missing-asset",
+  "empty-search",
+  "link-slash",
+] as const;
+
+const blockFrames = "apps/site/dist/blocks/*/*/frame/**";
 
 const starters = ["boilerplates/svelte-app/src", "boilerplates/astro-app/src"];
 
@@ -192,6 +214,11 @@ export default defineConfig({
       },
     },
     {
+      name: "headings",
+      paths: kit.filter((path) => path !== "packages/brand-core/src"),
+      rules: ["split-heading"],
+    },
+    {
       name: "comments",
       paths: ["packages", "scripts", "boilerplates", "apps", ...assetSources],
       rules: ["suppressions"],
@@ -233,13 +260,25 @@ export default defineConfig({
       name: "html-site",
       paths: [],
       html: "apps/site/dist",
-      rules: ["above-h1", "labels", "footer-form", "duplicate-lede"],
+      rules: builtPageRules,
+      exempt: {
+        "site-chrome": ["apps/site/dist/media/raw/**", blockFrames],
+        "section-lede": [blockFrames],
+        "missing-asset": [blockFrames],
+      },
+    },
+    {
+      name: "html-site-materials",
+      paths: [],
+      html: "apps/site/dist",
+      rules: ["material-use"],
+      exempt: { "material-use": ["apps/site/dist/docs/**", "apps/site/dist/blocks/**"] },
     },
     {
       name: "html-astro-app",
       paths: [],
       html: "boilerplates/astro-app/dist/client",
-      rules: ["above-h1", "labels", "footer-form", "duplicate-lede"],
+      rules: [...builtPageRules, "material-use"],
     },
   ],
 });

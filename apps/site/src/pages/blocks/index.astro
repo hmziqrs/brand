@@ -4,10 +4,10 @@ import Chip from "#brand/components/chip.astro";
 import Container from "#brand/blocks/site/container.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import { chipGroup, focusRing, type } from "@hmziqrs/brand-core/recipes";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import { CATEGORIES, kebab } from "../../components/blocks/catalog.ts";
-import Site from "../../layouts/Site.astro";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import { CATEGORIES, kebab } from "#src/components/blocks/catalog.ts";
+import Site from "#src/layouts/Site.astro";
 
 const items = ["all", ...CATEGORIES.map((category) => category.slug)];
 const titles: Record<string, string> = Object.fromEntries(
@@ -39,7 +39,7 @@ const rowClass = [
       </ul>
     </Container>
   </nav>
-  <div class="sticky top-16 z-30 border-b border-foreground/10 bg-background/90 py-4 backdrop-blur">
+  <div class="sticky top-16 z-30 border-b border-foreground/10 frost frost-ink py-4">
     <Container size="wide">
       <div data-block-filter role="group" aria-label="Filter blocks by category" class={chipGroup}>
         {
@@ -56,7 +56,7 @@ const rowClass = [
     {
       CATEGORIES.map((category) => (
         <div data-block-group={category.slug} class="scroll-mt-40">
-          <PageSection id={category.slug} title={category.title} lede={countText(category.entries.length)}>
+          <PageSection id={category.slug} title={category.title}>
             <div slot="aside" class="w-fit">
               <Button href={`/blocks/${category.slug}/`} variant="outline">View previews</Button>
             </div>

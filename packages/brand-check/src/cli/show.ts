@@ -2,6 +2,8 @@ import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { parseFramework, type Framework } from "./framework.ts";
 import {
+  avoidNote,
+  choiceUsing,
   closestNames,
   docsUrl,
   familyById,
@@ -14,6 +16,7 @@ import {
   registryIndex,
   registryPieceDetails,
   registryTypes,
+  usageOf,
   type CliPieceDetail,
   type Family,
   type KitSlots,
@@ -449,6 +452,22 @@ function sliceSections(md: string, keep: (heading: string) => boolean): string {
   return [...[head.join("\n").trimEnd()].filter(Boolean), ...kept].join("\n\n");
 }
 
+function choiceNote(name: string): string | null {
+  const using = choiceUsing(name);
+  if (using !== undefined) {
+    const uses = using.use.filter((use) => use.piece === name).map((use) => `${usageOf(use)} for ${use.for}`);
+    return `**The one to use:** ${uses.join("; ")}. ${using.rule}`;
+  }
+  return avoidNote(name);
+}
+
+function withChoice(markdown: string, name: string): string {
+  const note = choiceNote(name);
+  if (note === null) return markdown;
+  const [title = "", ...rest] = markdown.split("\n");
+  return [title, "", note, ...rest].join("\n");
+}
+
 function applyViewMode(md: string, options: { compact: boolean; props: boolean; section: string | undefined }): string {
   if (options.section !== undefined) {
     const wanted = options.section.trim().toLowerCase();
@@ -521,7 +540,7 @@ function renderTarget(
     : usePage
       ? renderPageMarkdown(page, options.full ? undefined : piece, piece.name, framework)
       : renderPieceMarkdown(piece, framework);
-  const markdown = applyViewMode(raw, options);
+  const markdown = withChoice(applyViewMode(raw, options), piece.name);
   const urlPath = piece.docs ?? page?.href;
   return {
     ok: true,

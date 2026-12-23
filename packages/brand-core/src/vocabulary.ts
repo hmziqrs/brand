@@ -18,6 +18,10 @@ export type FooterLink = Link & { tag?: string };
 
 export type FooterColumn = { title: string; links: readonly FooterLink[] };
 
+export type FooterBackdrop = "none" | "heat";
+
+export type FooterStatus = string | { label: string; href?: string };
+
 export type NavChild = Link & { description?: string; icon?: unknown };
 
 export type NavItem = {
@@ -68,8 +72,6 @@ export type ContactConfig = {
 };
 
 export type Width = "narrow" | "wide";
-
-export type Layout = "stack" | "split" | "center";
 
 export type Side = "start" | "end";
 

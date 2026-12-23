@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -167,4 +167,13 @@ function dropTrailingCommas(text: string): string {
     out += char;
   }
   return out;
+}
+
+export function holdsHtml(dir: string): boolean {
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) return false;
+  return readdirSync(dir, { withFileTypes: true }).some((entry) =>
+    entry.isDirectory()
+      ? !entry.name.startsWith(".") && entry.name !== "node_modules" && holdsHtml(join(dir, entry.name))
+      : entry.name.endsWith(".html"),
+  );
 }

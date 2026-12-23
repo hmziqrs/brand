@@ -11,7 +11,7 @@ import { stripFrontmatter, type SiteEntry, type SiteIndexInput } from "@hmziqrs/
 import { pageMarkdown, pageText, twinEntries, type TwinEntry } from "@hmziqrs/brand-core/twins";
 import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 import systemCss from "@hmziqrs/brand-core/system.css?raw";
-import settings from "../../project.inlang/settings.json";
+import settings from "#root/project.inlang/settings.json";
 import { allBlogEntries, allDocsEntries, groupTranslations, type BlogEntry, type DocsEntry } from "./content.ts";
 import site from "./site.ts";
 
@@ -171,26 +171,23 @@ export async function sitemapXml(): Promise<string> {
       mdTwin: true,
     })),
     SITE_LOCALES,
-    { url: site.url, baseLocale: BASE_LOCALE, basePath: site.basePath },
+    { url: site.url, baseLocale: BASE_LOCALE, basePath: site.basePath, trailingSlash: site.trailingSlash },
   );
 }
 
 export function robotsTxt(): string {
-  return robotsText({ sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap.xml` });
+  return robotsText({ sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap-index.xml` });
 }
 
 async function feedFor(locale: string, atom: boolean): Promise<string> {
   const entries = await siteEntries();
   const localizedRoot = localizedPath("/", locale, { locales: SITE_LOCALES, baseLocale: BASE_LOCALE });
   const prefix = localizedRoot === "/" ? "" : localizedRoot;
-  const localizedEntries =
-    locale === BASE_LOCALE
-      ? entries
-      : entries.map((entry) => ({
-          ...entry,
-          path: localizedPath(entry.path, locale, { locales: entry.locales, baseLocale: BASE_LOCALE }),
-        }));
-  const items = feedItems(localizedEntries, { locale, site: site.url });
+  const localizedEntries = entries.map((entry) => ({
+    ...entry,
+    path: localizedPath(entry.path, locale, { locales: entry.locales, baseLocale: BASE_LOCALE }),
+  }));
+  const items = feedItems(localizedEntries, { locale, site });
   const selfUrl = `${site.url.replace(/\/+$/, "")}${prefix}/${atom ? "feed.atom" : "feed.xml"}`;
   const channel = {
     title: site.name,
@@ -218,6 +215,7 @@ export async function llmsTxt(): Promise<string> {
     name: site.name,
     description: site.description,
     url: site.url,
+    trailingSlash: site.trailingSlash,
     sections: llmsSectionsFromIndex(index, { locale: BASE_LOCALE }),
   });
 }
@@ -271,8 +269,37 @@ function localizedEntryPaths(entry: SiteEntry): string[] {
   );
 }
 
+function labelEntries(
+  entries: readonly BlogEntry[],
+  folder: string,
+  labelsOf: (entry: BlogEntry) => readonly string[],
+): SiteEntry[] {
+  const present = new Map<string, { locale: string }[]>();
+  for (const entry of entries) {
+    if (entry.metadata.draft) continue;
+    for (const label of labelsOf(entry)) present.set(label, [...(present.get(label) ?? []), { locale: entry.locale }]);
+  }
+  return [...present].map(([label, found]) => ({
+    slug: `${folder}/${label}`,
+    kind: "page",
+    title: label,
+    path: `/${folder}/${label}`,
+    locales: orderedLocales(found),
+    body: "",
+  }));
+}
+
+async function ogEntries(): Promise<SiteEntry[]> {
+  const blog = await allBlogEntries();
+  return [
+    ...(await siteEntries()),
+    ...labelEntries(blog, "tags", (entry) => entry.metadata.tags ?? []),
+    ...labelEntries(blog, "category", (entry) => (entry.metadata.category ? [entry.metadata.category] : [])),
+  ];
+}
+
 export async function ogPngForPath(pathname?: string | null): Promise<Buffer> {
-  const entries = await siteEntries();
+  const entries = await ogEntries();
   const clean = pathname ? `${pathname.replace(/\/+$/, "")}/` : null;
   const found = clean
     ? entries.find((entry) =>
@@ -306,7 +333,7 @@ export function ogSlugForPath(pathname: string): string | null {
 }
 
 export async function ogSlugs(): Promise<string[]> {
-  const entries = await siteEntries();
+  const entries = await ogEntries();
   const slugs = entries.flatMap((entry) =>
     localizedEntryPaths(entry).flatMap((path) => {
       const slug = ogSlugForPath(path);

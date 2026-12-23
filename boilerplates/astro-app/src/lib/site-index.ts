@@ -3,8 +3,8 @@ import { groupTranslations, parseLocaleSuffix, toPostItem, type PostCoverInput }
 import type { SiteEntry } from "@hmziqrs/brand-core/site-index";
 import type { PostItem } from "@hmziqrs/brand-core/vocabulary";
 import { parseMarkdown } from "@hmziqrs/brand-core/markdown/extract";
-import settings from "../../project.inlang/settings.json";
-import site from "../site";
+import settings from "#root/project.inlang/settings.json";
+import site from "#src/site";
 
 export const locales: readonly string[] = (settings as { locales?: readonly string[] }).locales?.length
   ? (settings as { locales: readonly string[] }).locales
@@ -234,4 +234,44 @@ async function docsEntries(): Promise<SiteEntry[]> {
 
 async function buildSiteIndex(): Promise<readonly SiteEntry[]> {
   return [...staticEntries, ...(await postEntries()), ...(await docsEntries())];
+}
+
+const listingPages = [
+  { path: "/blog/", title: "Blog" },
+  { path: "/tags/", title: "Tags" },
+  { path: "/categories/", title: "Categories" },
+  { path: "/docs/", title: "Docs" },
+] as const;
+
+const listingEntry = (path: string, title: string, present: readonly string[]): SiteEntry => ({
+  slug: path.replace(/^\/|\/$/g, ""),
+  kind: "page",
+  title,
+  path,
+  locales: present,
+  body: "",
+});
+
+async function labelEntries(
+  folder: string,
+  labelsOf: (data: BlogCollectionEntry["data"]) => readonly string[],
+): Promise<SiteEntry[]> {
+  const present = new Map<string, Set<string>>();
+  for (const group of await blogGroups()) {
+    for (const locale of locales) {
+      const entry = group.byLocale[locale];
+      for (const label of entry ? labelsOf(entry.data) : [])
+        present.set(label, (present.get(label) ?? new Set()).add(locale));
+    }
+  }
+  return [...present].map(([label, found]) => listingEntry(`/${folder}/${label}/`, label, orderedLocales([...found])));
+}
+
+export async function ogEntries(): Promise<readonly SiteEntry[]> {
+  return [
+    ...(await siteIndex()),
+    ...listingPages.map(({ path, title }) => listingEntry(path, title, locales)),
+    ...(await labelEntries("tags", (data) => data.tags ?? [])),
+    ...(await labelEntries("category", (data) => (data.category ? [data.category] : []))),
+  ];
 }

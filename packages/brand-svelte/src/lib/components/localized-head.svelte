@@ -15,7 +15,7 @@
 		canonical = true,
 	}: LocalizedHeadProps = $props();
 
-	const alternates = $derived(localizedAlternates(path, locales, { url, locale, baseLocale, basePath }));
+	const alternates = $derived(localizedAlternates(path, locales, { url, locale, baseLocale, basePath, trailingSlash: brandSite().trailingSlash }));
 </script>
 
 <svelte:head>

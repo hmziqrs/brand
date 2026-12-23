@@ -13,9 +13,9 @@
 </script>
 
 <Section {...rest} data-slot="faq-section" class={className}>
-	<div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-		<SectionHead title={faq.title} lede={faq.lede} layout="stack" titleClass="max-w-[12ch]" class="lg:sticky lg:top-[calc(var(--pricing-top,0px)+2rem)] lg:self-start" />
-		<Questions class="max-w-none">
+	<div class="flex flex-col gap-12">
+		<SectionHead title={faq.title} lede={faq.lede} />
+		<Questions>
 			{#each faq.items as item, i (i)}
 				<Question number={i + 1} open={i === 0}>
 					{#snippet question()}{item.q}{/snippet}

@@ -34,6 +34,7 @@ function fixture(files: Record<string, string>): string {
 function run(cwd: string, args: string[]) {
   const result = Bun.spawnSync([process.execPath, bin, ...args], {
     cwd,
+    env: { ...process.env, npm_config_registry: "http://127.0.0.1:1" },
     stdout: "pipe",
     stderr: "pipe",
   });

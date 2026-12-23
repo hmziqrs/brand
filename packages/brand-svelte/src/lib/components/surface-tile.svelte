@@ -3,6 +3,7 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/brand-utils.js";
 	import type { SurfaceTileProps } from "@hmziqrs/brand-core/props";
+	import Glass from "./glass.svelte";
 	import ShaderMaterial from "./shader-material.svelte";
 	import Tag from "./tag.svelte";
 
@@ -32,14 +33,14 @@
 			{@render art()}
 		</span>
 	</span>
-	<span class="relative flex items-start justify-between gap-4 rounded-card-inner bg-background p-4">
+	<Glass as="span" class="flex items-start justify-between gap-4 rounded-card-inner p-4 shadow-none">
 		<span class="min-w-0">
 			<span class="block text-lg font-medium text-foreground">{title}</span>
-			<span class="mt-1 block text-sm text-foreground/80">{body}</span>
+			<span class="mt-1 block text-sm text-muted-foreground">{body}</span>
 		</span>
 		<span class="flex shrink-0 items-center gap-2">
 			{#if tag}<Tag class="hidden sm:inline-flex">{tag}</Tag>{/if}
 			<span class="grid size-8 place-items-center rounded-full text-foreground ring-1 ring-foreground/15 transition-[background-color,color] duration-500 group-hover/surface:bg-primary group-hover/surface:text-primary-foreground motion-reduce:transition-none"><ArrowUpRight class="lucide size-4" /></span>
 		</span>
-	</span>
+	</Glass>
 </a>

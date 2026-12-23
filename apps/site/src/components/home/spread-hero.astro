@@ -312,7 +312,7 @@ const cards = [
     mountRust,
     restful,
     scrollProgress,
-  } from '../../lib/rust';
+  } from '#src/lib/rust.ts';
 
   mountEach<HTMLElement>("[data-slot='home-hero']", (host) => {
     const canvas = host.querySelector<HTMLCanvasElement>('[data-rust-canvas]');

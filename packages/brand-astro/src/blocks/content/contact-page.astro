@@ -1,4 +1,5 @@
 ---
+import { cn } from "#brand/brand-utils.ts";
 import { ArrowUpRight } from "@lucide/astro";
 import { contactPageClasses } from "@hmziqrs/brand-core/contact-page";
 import type { ContactPageProps } from "@hmziqrs/brand-core/props";
@@ -21,7 +22,7 @@ const channelPlatform = (name: string, platform?: (typeof data.channels)[number]
   platform ?? platformOf(name) ?? "link";
 ---
 
-<SitePage title={data.title} accent={data.accent} class={className} {...rest}>
+<SitePage title={data.title} accent={data.accent} class={cn("pt-16 pb-24 md:pt-24 md:pb-32", className)} {...rest}>
   <div data-slot="contact-page" class={c.body}>
     {
       data.paragraphs.length > 0 && (

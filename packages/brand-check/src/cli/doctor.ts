@@ -5,13 +5,24 @@ import { parseArgs } from "node:util";
 import { ConfigError, findConfig, missingStylesheet, resolveScopes } from "../config.ts";
 import type { LoadedConfig } from "../config.ts";
 import { usageError, type Command } from "./command.ts";
+import { siteChecks, type CheckResult } from "./doctor-site.ts";
 import { detectFramework } from "./framework.ts";
+import { checkLatest } from "./latest.ts";
 import { registryFamilies, registryIndex } from "./registry.ts";
 import { hasPackage, resolveTool } from "./tools.ts";
 
 export const doctorUsage = `Usage: hmziq-brand doctor [options]
 
 Checks config, framework, installed brand packages, stylesheet, lint/fmt tools, registry, and runtime.
+Asks npm for the latest brand version; without a network that check only warns.
+In the hmziq profile it also checks, when the site config or built pages exist:
+  site       roster sites use the hmziq preset and the roster's maker
+  textures   @hmziqrs/brand-textures is installed when the build uses a material
+  favicon    favicon.svg is not the starter's icon, and has a material only when the site's roster entry does
+  manifest   the web manifest's name is the site's name
+  sitemap    the build has sitemap-index.xml and sitemap-0.xml, and robots.txt names the index
+  dark-card  dark --card equals --background in the built CSS
+When one of these fails on a build older than the sources or the installed kit, it says to rebuild first.
 
 Options:
   --json      print compact JSON
@@ -19,14 +30,12 @@ Options:
 
 Exit 0 when no check fails, 1 when any check fails, 2 for usage errors.`;
 
-type Status = "ok" | "warn" | "fail";
-type CheckResult = { id: string; status: Status; detail: string; fix?: string };
-
 const brandPackages = [
   "@hmziqrs/brand-core",
   "@hmziqrs/brand-svelte",
   "@hmziqrs/brand-astro",
   "@hmziqrs/brand-check",
+  "@hmziqrs/brand-textures",
 ] as const;
 
 const defaultStylesheetPaths = ["src/styles/app.css", "src/styles/global.css", "src/app.css"] as const;
@@ -98,15 +107,18 @@ function packageVersion(packageName: string, cwd: string): string | null {
   }
 }
 
-function checkPackages(cwd: string): CheckResult {
-  const installed: string[] = [];
-  const versions = new Set<string>();
-  for (const name of brandPackages) {
-    const version = packageVersion(name, cwd);
-    if (version === null) continue;
-    installed.push(`${name}@${version}`);
-    if (version !== "unknown") versions.add(version);
-  }
+function installedPackages(cwd: string): Map<string, string> {
+  return new Map(
+    brandPackages.flatMap((name): [string, string][] => {
+      const version = packageVersion(name, cwd);
+      return version === null ? [] : [[name, version]];
+    }),
+  );
+}
+
+function checkPackages(packages: ReadonlyMap<string, string>): CheckResult {
+  const installed = [...packages].map(([name, version]) => `${name}@${version}`);
+  const versions = new Set([...packages.values()].filter((version) => version !== "unknown"));
   if (installed.length === 0) {
     return {
       id: "packages",
@@ -258,14 +270,18 @@ export async function runDoctor(argv: string[], cwd: string): Promise<number> {
     return 0;
   }
   const { result: configResult, loaded } = await checkConfig(cwd);
+  const packages = installedPackages(cwd);
+  const [latest, site] = await Promise.all([checkLatest(packages), siteChecks(cwd, loaded)]);
   const checks: CheckResult[] = [
     configResult,
     checkFramework(cwd),
-    checkPackages(cwd),
+    checkPackages(packages),
+    ...(latest === undefined ? [] : [latest]),
     checkStylesheet(cwd, loaded),
     checkTools(cwd),
     checkRegistry(),
     checkRuntime(),
+    ...site,
   ];
   const ok = !checks.some((item) => item.status === "fail");
   if (parsed.values.json) {
@@ -278,7 +294,7 @@ export async function runDoctor(argv: string[], cwd: string): Promise<number> {
 
 export const doctor: Command = {
   name: "doctor",
-  summary: "check project config, packages, stylesheet, tools, registry, and runtime",
+  summary: "check project config, packages, tools, icons, sitemap and built theme",
   usage: doctorUsage,
   run: runDoctor,
 };

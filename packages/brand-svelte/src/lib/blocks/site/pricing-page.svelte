@@ -89,9 +89,7 @@
 	{/if}
 
 	{#if faq}
-		<Container size="wide" class="mt-24 md:mt-32">
-			<FaqSection {faq} />
-		</Container>
+		<FaqSection {faq} class="mt-24 md:mt-32" />
 	{/if}
 	{@render after?.()}
 </div>

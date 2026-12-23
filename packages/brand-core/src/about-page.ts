@@ -69,7 +69,7 @@ export const aboutPageClasses = {
   links: "flex flex-wrap gap-x-4 gap-y-2 text-body text-muted-foreground",
   link: "text-foreground underline underline-offset-4 transition-colors hover:text-primary",
   principles: "divide-y divide-border border-y border-border",
-  principleRow: "grid gap-2 py-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8",
+  principleRow: "flex max-w-[46rem] flex-col gap-2 py-6",
   principleTitle: "flex items-center gap-3 text-lg font-medium",
   closing: "border-t border-border pt-8 max-w-[46rem]",
 } as const;

@@ -13,9 +13,17 @@ export interface Family {
 
 export interface Piece {
   name: string;
+  svelteFile?: string;
   role?: string;
   family?: string;
   job?: string;
+}
+
+export interface Choice {
+  job: string;
+  needs: string[];
+  use: { piece: string }[];
+  avoid: string[];
 }
 
 export interface Roster {
@@ -131,7 +139,7 @@ function collectKitExports(dir: string, out: Set<string>): void {
   }
 }
 
-function loadRoster(): Roster {
+export function loadRoster(): Roster {
   const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8")) as unknown;
   const families = (read("packages/brand-roster/families.json") as { families: Family[] }).families;
   const pieces = (read("packages/brand-roster/pieces.json") as { pieces: Piece[] }).pieces;
@@ -145,6 +153,11 @@ function loadRoster(): Roster {
     collectKitExports(join(root, dir), exported);
   }
   return { families, pieces, exported };
+}
+
+export function loadChoices(): Choice[] {
+  const path = join(root, "packages/brand-roster/families.json");
+  return (JSON.parse(readFileSync(path, "utf8")) as { choices: Choice[] }).choices;
 }
 
 function keywordKeyProblem(
@@ -198,11 +211,65 @@ export function keywordProblems(
   return problems;
 }
 
+export function choiceProblems(choices: readonly Choice[], pieces: readonly Piece[]): string[] {
+  const names = new Set(pieces.filter((piece) => piece.role !== "deprecated").map((piece) => piece.name));
+  const chosen = new Set(choices.flatMap((choice) => choice.use.map((use) => use.piece)));
+  const owners = new Map<string, string>();
+  return choices.flatMap((choice) => {
+    const listed = [...choice.use.map((use) => use.piece), ...choice.avoid];
+    const problems = listed
+      .filter((name) => !names.has(name))
+      .map((name) => `choices: ${choice.job} names unknown piece ${name}`);
+    for (const name of choice.avoid)
+      if (chosen.has(name)) problems.push(`choices: ${choice.job} avoids ${name}, which another choice uses`);
+    for (const need of choice.needs) {
+      const owner = owners.get(need);
+      if (owner !== undefined) problems.push(`choices: "${need}" belongs to both ${owner} and ${choice.job}`);
+      owners.set(need, choice.job);
+    }
+    return problems;
+  });
+}
+
+const brandImport = /\bimport\b(?!\s+type\b)\s*(?:\(\s*|([^"'()]*?)\bfrom\s*)["'][#$]brand\/([^"']+)["']/g;
+const withoutExtension = (path: string): string => path.replace(/\.\w+$/, "");
+
+export function starterProblems(files: ReadonlyMap<string, string>, choices: Choice[], pieces: Piece[]): string[] {
+  const avoided = new Set(choices.flatMap((choice) => choice.avoid));
+  const rejected = pieces.filter((piece) => avoided.has(piece.name));
+  return [...files].flatMap(([file, source]) =>
+    [...source.matchAll(brandImport)].flatMap(([, clause = "", path = ""]) =>
+      rejected
+        .filter(
+          (piece) =>
+            (piece.svelteFile !== undefined && withoutExtension(piece.svelteFile) === withoutExtension(path)) ||
+            new RegExp(`\\b${piece.name}\\b`).test(clause),
+        )
+        .map((piece) => `${file} uses ${piece.name}, which packages/brand-roster/families.json says not to use`),
+    ),
+  );
+}
+
+export function loadStarterFiles(): Map<string, string> {
+  const files = new Bun.Glob("boilerplates/*/src/**/*.{astro,svelte,ts}").scanSync({ cwd: root });
+  return new Map(
+    [...files]
+      .filter((file) => !/\/(kit|paraglide)\//.test(file))
+      .sort()
+      .map((file) => [file, readFileSync(join(root, file), "utf8")]),
+  );
+}
+
 if (import.meta.main) {
   const roster = loadRoster();
-  const problems = [...familyProblems(roster), ...keywordProblems(KEYWORDS, roster)];
+  const problems = [
+    ...familyProblems(roster),
+    ...keywordProblems(KEYWORDS, roster),
+    ...choiceProblems(loadChoices(), roster.pieces),
+    ...starterProblems(loadStarterFiles(), loadChoices(), roster.pieces),
+  ];
   if (problems.length > 0) {
-    console.error("check:families: " + problems.length + " problem(s) in packages/brand-roster");
+    console.error("check:families: " + problems.length + " problem(s) in packages/brand-roster and the starters");
     for (const problem of problems) console.error("  " + problem);
     process.exit(1);
   }

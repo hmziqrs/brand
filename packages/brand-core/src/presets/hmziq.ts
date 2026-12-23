@@ -9,7 +9,14 @@ export const initiativeMaterials = {
 } as const;
 
 const roster = [
-  { id: "hmziq", name: "hmziq", symbol: "Hq", href: "https://hmziq.rs", note: "Personal site", material: null },
+  {
+    id: "hmziq",
+    name: "hmziq",
+    symbol: "Hq",
+    href: "https://hmziq.rs",
+    note: "Personal site",
+    material: null,
+  },
   {
     id: "blog",
     name: "Blog",
@@ -56,6 +63,15 @@ const roster = [
     maker: "by freeoxide",
   },
   {
+    id: "gpui-form",
+    name: "gpui-form",
+    symbol: "Gf",
+    href: "https://gpui-form.freeoxide.com",
+    note: "Typed forms for GPUI",
+    material: initiativeMaterials.freeoxide,
+    maker: "by freeoxide",
+  },
+  {
     id: "claude-multi",
     name: "claude-multi",
     symbol: "Cm",
@@ -97,6 +113,9 @@ export const hmziq: SitePreset = {
   author: { name: "hmziq", href: "https://hmziq.rs", symbol: "Hq", socials: hmziqSocials },
   socials: hmziqSocials,
   copyright: { holder: "hmziq" },
+  signature: false,
+  credit: false,
+  footer: { backdrop: "heat" },
   icons: true,
 };
 

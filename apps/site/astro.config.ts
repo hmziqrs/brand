@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import svelte from "@astrojs/svelte";
 import brand from "@hmziqrs/brand-astro/integration";
+import { pageImages } from "./scripts/page-images.ts";
 
 const svelteKit = ["@hmziqrs/brand-svelte", "bits-ui", "svelte-sonner"];
 const appNavigation = fileURLToPath(new URL("./src/lib/app-navigation.ts", import.meta.url));
@@ -22,7 +23,10 @@ export default defineConfig({
     "/blocks/footers/hatch-footer/": "/blocks/footers/#site-footer",
   },
   devToolbar: { enabled: false },
-  integrations: [brand({ site: "./src/site.ts", css: "all", check: "error", search: true }), svelte()],
+  integrations: [
+    brand({ site: "./src/site.ts", css: "all", check: "error", search: true, extensions: [pageImages()] }),
+    svelte(),
+  ],
   vite: {
     optimizeDeps: {
       include: [

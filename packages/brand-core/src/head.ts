@@ -201,7 +201,8 @@ function twinLinks(page: HeadPage, fromPage: Absolute): HeadTag[] {
 function sitemapHref(page: HeadPage, site: HeadSite, fromSite: Absolute): string | undefined {
   if (page.sitemap === false) return undefined;
   if (site.sitemap === false && page.sitemap !== true) return undefined;
-  const raw = typeof site.sitemap === "string" ? site.sitemap : page.sitemap === true ? "/sitemap.xml" : undefined;
+  const raw =
+    typeof site.sitemap === "string" ? site.sitemap : page.sitemap === true ? "/sitemap-index.xml" : undefined;
   return raw ? fromSite(raw) : undefined;
 }
 

@@ -5,7 +5,7 @@ import type { TerminalLineProps } from "@hmziqrs/brand-core/props";
 
 type Props = TerminalLineProps;
 
-const { line, wrap = false, ...rest} = Astro.props;
+const { line, wrap = true, ...rest} = Astro.props;
 
 const cls = wrap ? "whitespace-pre-wrap" : "whitespace-pre";
 const [kind, a, b] = line;
@@ -33,7 +33,7 @@ const [kind, a, b] = line;
       {b ? (
         <>
           {"   "}
-          <span class="text-muted-foreground">›</span> <span class="text-(--code-token-string)">{b}</span>
+          <span class="text-muted-foreground">›</span> <span class="inline-block text-(--code-token-string)">{b}</span>
         </>
       ) : null}
     </div>

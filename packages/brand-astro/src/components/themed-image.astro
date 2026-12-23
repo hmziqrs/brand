@@ -11,39 +11,46 @@ type Props = Omit<
   "src" | "alt"
 >;
 
-const { image, loading = "lazy", fetchpriority, sizes, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
+const { image, dark, loading = "lazy", fetchpriority, sizes, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
 
-const cls = cn(image.lineArt && "invert dark:invert-0", className);
-const src = image.src;
+const sources =
+  dark === undefined
+    ? [{ src: image.src, cls: cn(image.lineArt && "invert dark:invert-0", className) }]
+    : [
+        { src: image.src, cls: cn(className, "dark:hidden") },
+        { src: dark, cls: cn(className, "hidden dark:block") },
+      ];
 ---
 
 {
-  typeof src === "string" ? (
-    <img
-      data-slot="themed-image"
-      src={site.link(src)}
-      alt={image.alt}
-      width={width}
-      height={height}
-      loading={loading}
-      decoding="async"
-      fetchpriority={fetchpriority}
-      sizes={sizes}
-      class={cls}
-      {...rest}
-    />
-  ) : (
-    <Image
-      data-slot="themed-image"
-      src={src as ImageMetadata}
-      alt={image.alt}
-      width={width}
-      height={height}
-      loading={loading}
-      fetchpriority={fetchpriority}
-      sizes={sizes}
-      class={cls}
-      {...rest}
-    />
+  sources.map(({ src, cls }) =>
+    typeof src === "string" ? (
+      <img
+        data-slot="themed-image"
+        src={site.link(src)}
+        alt={image.alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding="async"
+        fetchpriority={fetchpriority}
+        sizes={sizes}
+        class={cls}
+        {...rest}
+      />
+    ) : (
+      <Image
+        data-slot="themed-image"
+        src={src as ImageMetadata}
+        alt={image.alt}
+        width={width}
+        height={height}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        sizes={sizes}
+        class={cls}
+        {...rest}
+      />
+    ),
   )
 }

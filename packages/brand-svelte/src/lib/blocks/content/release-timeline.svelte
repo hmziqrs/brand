@@ -9,7 +9,6 @@
 	let {
 		releases,
 		skip = 0,
-		rail = false,
 		latest,
 		item,
 		class: className,
@@ -27,4 +26,4 @@
 	{#if item}{@render item(release, i)}{:else}<PastReleases {release} />{/if}
 {/snippet}
 
-<Timeline items={list} variant={rail ? "rail" : "stack"} current={(release) => release.v === latest} item={content} {...rest} data-slot="release-timeline" class={className} />
+<Timeline items={list} current={(release) => release.v === latest} item={content} {...rest} data-slot="release-timeline" class={className} />

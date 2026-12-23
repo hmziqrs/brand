@@ -26,7 +26,7 @@
 </script>
 
 <div {...rest} data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
-	<Container size="wide" class="grid items-start gap-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+	<Container size="wide" class="flex flex-col gap-12 pt-16 md:pt-24">
 		<div class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground">{data.title}</h1>
 			{#if data.lede}<p class="mt-8 max-w-[34rem] text-lg text-pretty text-foreground">{data.lede}</p>{/if}
@@ -42,7 +42,7 @@
 				</div>
 			</OutlineCard>
 		</div>
-		<div class="min-w-0 lg:pt-3">
+		<div class="min-w-0">
 			{#if data.pick}<p class="mb-6 max-w-[34rem] text-lg text-foreground">{data.pick}</p>{/if}
 			<ContactChannels variant="cards" channels={data.channels} note={data.replies} />
 		</div>
@@ -62,7 +62,5 @@
 		</section>
 	</Container>
 
-	<Container size="wide" class="mt-24 md:mt-32">
-		<FaqSection faq={data.faq} class="[--pricing-top:var(--company-top,0px)]" />
-	</Container>
+	<FaqSection faq={data.faq} class="mt-24 md:mt-32" />
 </div>

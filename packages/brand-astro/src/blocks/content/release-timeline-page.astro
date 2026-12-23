@@ -68,11 +68,11 @@ const Wrap = bare ? "div" : Section;
       </PageIntro>
     )
   }
-  {numbers && <BigNumbers items={numbers} class={bare ? undefined : "mt-16 md:mt-24"} />}
-  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} class={bare ? undefined : "mt-16"} />}
+  {numbers && <BigNumbers items={numbers} />}
+  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} />}
 
-  <div class={bare ? undefined : filters ? "mt-12" : "mt-16 md:mt-24"}>
-    <ReleaseTimeline releases={releases} rail latest={latest?.v}>
+  <div>
+    <ReleaseTimeline releases={releases} latest={latest?.v}>
       {(r: Release, i: number) => {
         const folded = i >= open;
         const pic = art[r.v] !== undefined ? pictures[r.v] : undefined;

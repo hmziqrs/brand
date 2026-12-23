@@ -25,7 +25,7 @@ const {
   post,
   url,
   toc = [],
-  contents = "inline",
+  contents = "float",
   contentsSide = "left",
   author: authorProp,
   tagHref,
@@ -71,9 +71,9 @@ const railCols = endColumn
 <article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
   <div data-post-stage>
     <PostHeader
-      width={header.width ?? "wide"}
-      align={header.align ?? "rail"}
-      coverMode={header.coverMode ?? "frame"}
+      width={header.width}
+      align={header.align}
+      coverMode={header.coverMode}
       title={post.title}
       lede={post.summary}
       date={post.date}

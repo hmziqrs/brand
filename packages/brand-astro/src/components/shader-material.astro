@@ -5,6 +5,7 @@ import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import type { ShaderMaterialProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import { brandkit_kit_shader_pause } from "$paraglide/messages/brandkit_kit_shader_pause.js";
 import { brandkit_kit_shader_static_preview } from "$paraglide/messages/brandkit_kit_shader_static_preview.js";
@@ -48,7 +49,8 @@ const {
   ...rest
 } = Astro.props;
 
-const activePreset = preset ?? (wash ? "copper-sweep" : "oxide-bloom");
+const activePreset = preset ?? site.material ?? undefined;
+const drawn = Boolean(recipe ?? activePreset);
 const activeRendering = rendering ?? (wash ? "image" : "live");
 const activeAnimated = animated ?? false;
 const activeControls = controls ?? !wash;
@@ -79,80 +81,84 @@ const text = {
 };
 ---
 
-<div
-  data-slot="shader-material"
-  data-labels={activeRendering === "live" || Object.keys(switchTargets).length ? JSON.stringify(text) : undefined}
-  data-rendering={activeRendering}
-  data-status={activeRendering === "image" ? "image" : "loading"}
-  data-preset={activePreset}
-  data-poster-preset={selected.id}
-  data-recipe={recipe ? JSON.stringify(recipe) : undefined}
-  data-time={time}
-  data-animated={activeAnimated ? "true" : "false"}
-  data-quality={quality}
-  data-output={output}
-  data-compare={compare}
-  data-controls={activeControls ? "true" : "false"}
-  data-loading={activeLoading}
-  data-image-status={activeRendering === "image" ? "ready" : undefined}
-  data-poster-custom={poster ? "true" : "false"}
-  data-poster-state="source"
-  data-poster-src={posterInfo.src}
-  data-poster-srcset={posterInfo.srcset}
-  data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined}
-  class={cn(
-    wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased",
-    blend === "normal" && "isolate",
-    transparent || blend !== "normal" ? "bg-transparent" : "bg-muted",
-    className,
-  )}
-  {...rest}
->
-  <img
-    data-shader-poster
-    src={poster ?? posterInfo.src}
-    srcset={poster ? posterSrcset : posterInfo.srcset}
-    sizes={sizes}
-    loading={activeLoading}
-    fetchpriority={fetchpriority}
-    width={posterInfo.width}
-    height={posterInfo.height}
-    decoding="async"
-    alt=""
-    aria-hidden="true"
-    class="absolute inset-0 h-full w-full object-cover"
-    style={`opacity:${visualOpacity};mix-blend-mode:${blend}`}
-  />
-  {
-    activeRendering === "live" && (
-      <canvas
-        data-shader-canvas
+{
+  drawn && (
+    <div
+      data-slot="shader-material"
+      data-labels={activeRendering === "live" || Object.keys(switchTargets).length ? JSON.stringify(text) : undefined}
+      data-rendering={activeRendering}
+      data-status={activeRendering === "image" ? "image" : "loading"}
+      data-preset={activePreset}
+      data-poster-preset={selected.id}
+      data-recipe={recipe ? JSON.stringify(recipe) : undefined}
+      data-time={time}
+      data-animated={activeAnimated ? "true" : "false"}
+      data-quality={quality}
+      data-output={output}
+      data-compare={compare}
+      data-controls={activeControls ? "true" : "false"}
+      data-loading={activeLoading}
+      data-image-status={activeRendering === "image" ? "ready" : undefined}
+      data-poster-custom={poster ? "true" : "false"}
+      data-poster-state="source"
+      data-poster-src={posterInfo.src}
+      data-poster-srcset={posterInfo.srcset}
+      data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined}
+      class={cn(
+        wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased",
+        blend === "normal" && "isolate",
+        transparent || blend !== "normal" ? "bg-transparent" : "bg-muted",
+        className,
+      )}
+      {...rest}
+    >
+      <img
+        data-shader-poster
+        src={poster ?? posterInfo.src}
+        srcset={poster ? posterSrcset : posterInfo.srcset}
+        sizes={sizes}
+        loading={activeLoading}
+        fetchpriority={fetchpriority}
+        width={posterInfo.width}
+        height={posterInfo.height}
+        decoding="async"
+        alt=""
         aria-hidden="true"
-        class="absolute inset-0 h-full w-full"
-        style={`opacity:${visualOpacity};mix-blend-mode:${blend};visibility:hidden`}
+        class="absolute inset-0 h-full w-full object-cover"
+        style={`opacity:${visualOpacity};mix-blend-mode:${blend}`}
       />
-    )
-  }
-  {
-    activeControls && activeRendering === "live" && activeAnimated && (
-      <Button
-        data-shader-pause
-        hidden
-        variant="secondary"
-        size="sm"
-        class="absolute end-3 bottom-3 bg-background text-foreground"
-        aria-label={text.pause}
-        aria-pressed="false"
-      >
-        <Pause class="lucide" />
-        <Play class="lucide hidden" />
-        <span data-shader-label>{text.pauseLabel}</span>
-      </Button>
-    )
-  }
-  {activeControls && activeRendering === "live" && <span data-shader-static hidden class="absolute end-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">{text.staticPreview}</span>}
-  {wash && <div aria-hidden="true" class="absolute inset-0 bg-background/42 dark:bg-background/56"></div>}
-</div>
+      {
+        activeRendering === "live" && (
+          <canvas
+            data-shader-canvas
+            aria-hidden="true"
+            class="absolute inset-0 h-full w-full"
+            style={`opacity:${visualOpacity};mix-blend-mode:${blend};visibility:hidden`}
+          />
+        )
+      }
+      {
+        activeControls && activeRendering === "live" && activeAnimated && (
+          <Button
+            data-shader-pause
+            hidden
+            variant="secondary"
+            size="sm"
+            class="absolute end-3 bottom-3 bg-background text-foreground"
+            aria-label={text.pause}
+            aria-pressed="false"
+          >
+            <Pause class="lucide" />
+            <Play class="lucide hidden" />
+            <span data-shader-label>{text.pauseLabel}</span>
+          </Button>
+        )
+      }
+      {activeControls && activeRendering === "live" && <span data-shader-static hidden class="absolute end-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">{text.staticPreview}</span>}
+      {wash && <div aria-hidden="true" class="absolute inset-0 bg-background/42 dark:bg-background/56"></div>}
+    </div>
+  )
+}
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";

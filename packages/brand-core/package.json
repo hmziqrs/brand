@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-core",
-  "version": "0.3.6",
+  "version": "0.4.7",
   "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit and the Astro kit.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://brand.hmziq.rs",
@@ -39,11 +39,6 @@
     "shader-posters-lazy.js",
     "shader-posters-lazy.d.ts",
     "assets",
-    "live-media",
-    "live-carousel-scenes.js",
-    "live-carousel-scenes.d.ts",
-    "live-carousel.css",
-    "material-text.css",
     "prose.css",
     "site-env.d.ts",
     "CHANGELOG.md"
@@ -245,6 +240,10 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./glint": {
+      "types": "./dist/glint.d.ts",
+      "default": "./dist/glint.js"
+    },
     "./logo": {
       "types": "./dist/logo.d.ts",
       "default": "./dist/logo.js"
@@ -284,10 +283,6 @@
     "./about-page": {
       "types": "./dist/about-page.d.ts",
       "default": "./dist/about-page.js"
-    },
-    "./faq-document": {
-      "types": "./dist/faq-document.d.ts",
-      "default": "./dist/faq-document.js"
     },
     "./cv-page": {
       "types": "./dist/cv-page.d.ts",
@@ -406,10 +401,6 @@
       "types": "./dist/motion/dot-name.d.ts",
       "default": "./dist/motion/dot-name.js"
     },
-    "./motion/hover-grid": {
-      "types": "./dist/motion/hover-grid.d.ts",
-      "default": "./dist/motion/hover-grid.js"
-    },
     "./motion/resolve-title": {
       "types": "./dist/motion/resolve-title.d.ts",
       "default": "./dist/motion/resolve-title.js"
@@ -429,14 +420,6 @@
     "./motion/heat-field": {
       "types": "./dist/motion/heat-field.d.ts",
       "default": "./dist/motion/heat-field.js"
-    },
-    "./motion/pixel-name": {
-      "types": "./dist/motion/pixel-name.d.ts",
-      "default": "./dist/motion/pixel-name.js"
-    },
-    "./motion/voxel-field": {
-      "types": "./dist/motion/voxel-field.d.ts",
-      "default": "./dist/motion/voxel-field.js"
     },
     "./motion/wash-glow": {
       "types": "./dist/motion/wash-glow.d.ts",
@@ -539,20 +522,6 @@
       "types": "./dist/shaders/source.d.ts",
       "default": "./dist/shaders/source.js"
     },
-    "./live-carousel": {
-      "types": "./dist/live-carousel.d.ts",
-      "default": "./dist/live-carousel.js"
-    },
-    "./live-carousel-scenes": {
-      "types": "./live-carousel-scenes.d.ts",
-      "default": "./live-carousel-scenes.js"
-    },
-    "./live-carousel.css": "./live-carousel.css",
-    "./material-text": {
-      "types": "./dist/material-text.d.ts",
-      "default": "./dist/material-text.js"
-    },
-    "./material-text.css": "./material-text.css",
     "./command-score": {
       "types": "./dist/command-score.d.ts",
       "default": "./dist/command-score.js"

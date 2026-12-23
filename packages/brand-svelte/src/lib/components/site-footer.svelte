@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
 	import type { Social } from "@hmziqrs/brand-core/vocabulary";
 	import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
@@ -9,23 +8,16 @@
 	import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
 	import { brandSite } from "$brand/site.js";
 	import { brandLocale } from "$brand/i18n.js";
-	import { Button } from "$brand/ui/button/index.js";
 	import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 	import { baseLocale, locales } from "$paraglide/runtime.js";
 	import { brandkit_kit_footer_follow_rss } from "$paraglide/messages/brandkit_kit_footer_follow_rss.js";
-	import { brandkit_kit_glyph_footer_hint } from "$paraglide/messages/brandkit_kit_glyph_footer_hint.js";
 	import { footerLink, linkSegments } from "./footer-ui.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import DiagonalHatch from "./diagonal-hatch.svelte";
 	import CopyRow from "./copy-row.svelte";
-	import DitherName from "./dither-name.svelte";
-	import DotName from "./dot-name.svelte";
 	import FitWordmark from "./fit-wordmark.svelte";
 	import HeatField from "./heat-field.svelte";
-	import PixelName from "./pixel-name.svelte";
-	import ShaderMaterial from "./shader-material.svelte";
 	import Tag from "./tag.svelte";
-	import VoxelField from "./voxel-field.svelte";
 	import FooterShell from "./footer-shell.svelte";
 	import FooterBrand from "./footer-brand.svelte";
 	import FooterColumns from "./footer-columns.svelte";
@@ -46,7 +38,7 @@
 
 	let {
 		variant: variantProp,
-		backdrop = "none",
+		backdrop = config.footer.backdrop,
 		wordmark: wordmarkProp,
 		lede: ledeProp,
 		columns: columnsProp,
@@ -66,13 +58,9 @@
 		legalAfter: legalAfterProp,
 		end: endProp,
 		labels,
-		hint: hintProp,
-		status,
-		command,
-		contact,
-		cta,
+		status = config.footer.status,
+		command = config.footer.command,
 		aside,
-		preset = "folded-foil",
 		class: className,
 		...rest
 	}: Props = $props();
@@ -105,7 +93,6 @@
 	const followSegments = $derived(
 		labels?.followRss ? [{ text: labels.followRss, link: true }] : linkSegments(brandkit_kit_footer_follow_rss.parts()),
 	);
-	const hint = $derived(hintProp ?? labels?.hint ?? brandkit_kit_glyph_footer_hint());
 	const statusTag = $derived(typeof status === "string" ? { label: status, href: undefined } : status);
 	const legalText = $derived(typeof legalProp === "string" ? legalProp.trim() !== "" : Boolean(legalProp));
 
@@ -124,78 +111,19 @@
 
 {#snippet stageContent()}
 	{#if stageProp}{@render stageProp()}
-	{:else if backdrop === "material"}
-		<div class="absolute -inset-10 [filter:blur(10px)_brightness(0.7)_saturate(1.2)]">
-			<ShaderMaterial {preset} rendering="image" controls={false} sizes="100vw" opacity={0.85} class="absolute inset-0 h-full w-full" />
-		</div>
-		<div class="absolute inset-0 bg-[linear-gradient(to_bottom,var(--background)_0%,color-mix(in_oklab,var(--background)_76%,transparent)_34%,color-mix(in_oklab,var(--background)_38%,transparent)_72%,color-mix(in_oklab,var(--background)_22%,transparent))]"></div>
 	{:else}<DiagonalHatch class="-z-10 opacity-35" />{/if}
 {/snippet}
 
-{#snippet ctaButtons()}
-	{#if cta}
-		<Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
-		{#if cta.secondary}<Button href={cta.secondary.href} size="lg" variant="outline">{cta.secondary.label}</Button>{/if}
-	{/if}
-{/snippet}
-
-{#snippet backdropTop()}
-	{#if backdrop === "glyph"}
-		<div data-pointer-host>
-			<Container {size} class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-12">
-				{#if hint}<p class={cn(typeRole.small, "hidden sm:block")}>{hint}</p>{/if}
-			</Container>
-			<Container {size} class="pt-6 pb-4">
-				<PixelName text={wordmark} look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" />
-			</Container>
-		</div>
-	{:else if backdrop === "voxel"}
-		<div data-pointer-host class="relative isolate overflow-hidden border-b border-border">
-			<VoxelField size={22} reach={150} lift={72} quiet class="-z-20" />
-			<div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_90%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))] lg:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)] rtl:lg:bg-[linear-gradient(to_left,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)]"></div>
-			<Container {size} class="flex min-h-[clamp(320px,30vw,420px)] flex-col justify-center gap-6 py-16">
-				{#if cta}<h2 class="max-w-[14ch] text-title font-medium text-balance">{cta.title}</h2>{/if}
-				{#if command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-xl bg-background" />{/if}
-				{#if cta}<div class="flex flex-wrap gap-3">{@render ctaButtons()}</div>{/if}
-			</Container>
-		</div>
-	{:else if backdrop === "material" && cta}
-		<Container {size} class="pt-16 sm:pt-24">
-			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-border pb-12">
-				<h2 class="max-w-[16ch] text-title font-medium text-balance">{cta.title}</h2>
-				<div class="flex flex-wrap gap-3">{@render ctaButtons()}</div>
-			</div>
-		</Container>
-	{/if}
-{/snippet}
-
 {#snippet backdropBody()}
-	{#if backdrop === "dot"}
-		<Container {size} class="mt-12">
-			<div class="border-t border-border pt-8">
-				<PixelName text={wordmark} look="dots" pitch={9} min={5} cols={140} reach={130} class="aspect-[5.4/1]" />
-			</div>
-		</Container>
-	{:else if backdrop === "hatch"}
-		<div data-pointer-host class="relative isolate mt-16 overflow-hidden border-t border-border">
-			<DiagonalHatch variant="frame" class="-z-10 opacity-60" />
-			<Container {size} class="py-12 sm:py-16">
-				<DotName word={wordmark} class="mx-auto w-[min(100%,820px)]" />
-			</Container>
-		</div>
-	{:else if backdrop === "heat"}
+	{#if backdrop === "heat"}
 		<div class="relative mt-6">
-			<div class="relative h-[clamp(150px,21vw,300px)]">
+			<div class="relative h-[clamp(120px,13vw,190px)]">
 				<HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" />
 			</div>
-			<Container {size} class="relative -mt-[clamp(52px,9.6vw,136px)]">
-				<FitWordmark name={wordmark} max={250} />
+			<Container {size} class="relative -mt-[clamp(28px,4.6vw,60px)]">
+				<FitWordmark name={wordmark} max={88} glint={config.material ?? true} />
 			</Container>
 		</div>
-	{:else if backdrop === "material"}
-		<Container {size} class="mt-16">
-			<DitherName name={wordmark} block={6} animate />
-		</Container>
 	{/if}
 {/snippet}
 
@@ -218,16 +146,15 @@
 	data-slot="site-footer"
 	data-variant={variant}
 	data-backdrop={backdropOn ? backdrop : undefined}
-	data-pointer-host={stageProp || calm || backdrop === "dot" ? "" : undefined}
+	data-pointer-host={stageProp || calm ? "" : undefined}
 	family={resolvedFamily}
 	{size}
 	{credit}
 	legal={legalProp}
 	legalAfter={backdrop === "heat" && aside ? heatLegalAfter : legalAfterProp}
-	stage={stageProp || calm || backdrop === "material" ? stageContent : undefined}
-	top={backdropOn ? backdropTop : undefined}
+	stage={stageProp || calm ? stageContent : undefined}
 	children={footerChildren}
-	class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && "dark", className)}
+	class={cn(backdrop === "heat" && "overflow-hidden", className)}
 	{...rest}
 >
 	{#snippet brand()}
@@ -241,7 +168,6 @@
 		{/if}
 		{#if full}{@render introProp?.()}{/if}
 		{#if backdrop === "heat" && command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />{/if}
-		{#if backdrop === "hatch" && contact}<Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>{/if}
 		{#if statusTag}<Tag tone="green" marker href={statusTag.href} class="self-start">{statusTag.label}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}
@@ -252,15 +178,10 @@
 				{/each}
 			</ul>
 		{:else if full && columnList.length > 0}
-			<FooterColumns
-				columns={columnList}
-				class={backdrop === "material" ? "sm:grid-cols-4" : undefined}
-				linkClass={backdrop === "material" ? "[text-shadow:0_1px_12px_var(--background)]" : undefined}
-			/>
+			<FooterColumns columns={columnList} />
 		{/if}
 	{/snippet}
 	{#snippet end()}
-		{#if backdrop === "material" && aside}<span>{aside}</span>{/if}
 		<FooterSocials {socials} />
 		{#if edit}<a href={edit.href} class={footerLink}>{edit.label}</a>{/if}
 		{@render endProp?.()}

@@ -26,7 +26,6 @@ const t = {
 <figure data-slot="drag-window" data-bounds={bounds} class={cn("group/window relative m-0 data-[held]:z-30", className)} {...rest}>
   {drag && <span id={helpId} class="sr-only">{t.help}</span>}
   <Glass
-    variant="frost"
     class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25"
   >
     <WindowChrome

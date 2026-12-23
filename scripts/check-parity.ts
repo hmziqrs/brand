@@ -190,6 +190,13 @@ function checkPiece(piece: Piece, roster: readonly Piece[], kits: Kits): void {
 const IMPORT_RE =
   /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
 
+const APP_IMPORT_DIRS = new Set(["apps/site/src", "boilerplates/astro-app/src", "boilerplates/svelte-app/src"]);
+const PARENT_IMPORT_EXEMPT = new Set(["apps/site/src/components/docs/catalog.ts"]);
+
+function isParentRelativeExempt(where: string): boolean {
+  return where.includes("/kit/visual/") || where.includes("/paraglide/") || PARENT_IMPORT_EXEMPT.has(where);
+}
+
 function checkSpec(spec: string, where: string, dir: string): void {
   if (spec.startsWith("$brand")) {
     problems.push(
@@ -204,19 +211,43 @@ function checkSpec(spec: string, where: string, dir: string): void {
   if (kit && !/\.[a-z0-9]+$/i.test(last)) problems.push(`${where}: imports "${spec}" without a file extension`);
 }
 
-function checkFileImports(file: string, dir: string): void {
-  const raw = readFileSync(file, "utf8");
-  if (!raw.includes("brand")) return;
-  const where = file.slice(root.length);
+function checkParentRelative(spec: string, where: string): boolean {
+  if (spec !== ".." && !spec.startsWith("../")) return false;
+  problems.push(`${where}: imports "${spec}"; use an alias/subpath import instead of parent-relative "../"`);
+  return true;
+}
+
+type ImportFlags = { brand: boolean; parent: boolean };
+
+function fileImportFlags(file: string, where: string, dir: string): ImportFlags {
+  return {
+    brand: dir !== "boilerplates/svelte-app/src" && !file.endsWith(".svelte"),
+    parent: APP_IMPORT_DIRS.has(dir) && !isParentRelativeExempt(where),
+  };
+}
+
+function scanImportSpecs(raw: string, target: { where: string; dir: string }, flags: ImportFlags): void {
   for (const m of blankTemplateLiterals(stripBlockComments(raw)).matchAll(IMPORT_RE)) {
     const spec = m.slice(1).find((v) => typeof v === "string" && v !== "");
-    if (spec !== undefined) checkSpec(spec, where, dir);
+    if (spec === undefined) continue;
+    if (flags.parent && checkParentRelative(spec, target.where)) continue;
+    if (flags.brand) checkSpec(spec, target.where, target.dir);
   }
 }
 
+function checkFileImports(file: string, dir: string): void {
+  const where = file.slice(root.length);
+  const flags = fileImportFlags(file, where, dir);
+  if (!flags.brand && !flags.parent) return;
+  const raw = readFileSync(file, "utf8");
+  const mightMatch = (flags.brand && raw.includes("brand")) || (flags.parent && raw.includes(".."));
+  if (!mightMatch) return;
+  scanImportSpecs(raw, { where, dir }, flags);
+}
+
 function checkImports(): void {
-  const importFiles = /\.(astro|ts|tsx|js|mjs|mts|css|md|mdx)$/;
-  for (const dir of ["packages/brand-astro/src", "boilerplates/astro-app/src", "apps/site/src"]) {
+  const importFiles = /\.(astro|svelte|ts|tsx|js|mjs|mts|css|md|mdx)$/;
+  for (const dir of ["packages/brand-astro/src", ...APP_IMPORT_DIRS]) {
     for (const file of walk(at(dir)))
       if (importFiles.test(file) && !file.includes("/node_modules/")) checkFileImports(file, dir);
   }

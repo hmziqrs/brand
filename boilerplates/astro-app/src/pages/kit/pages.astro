@@ -1,7 +1,7 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import NotFoundPage from "#brand/blocks/content/not-found-page.astro";
 import LegalPage from "#brand/blocks/content/legal-page.astro";
 import LegalDocument from "#brand/blocks/content/legal-document.astro";
@@ -10,8 +10,8 @@ import FaqPage from "#brand/blocks/content/faq-page.astro";
 import RichBlocks from "#brand/blocks/content/rich-blocks.astro";
 import CvPage from "#brand/blocks/site/cv-page.astro";
 import type { RichBlock } from "@hmziqrs/brand-core/rich-blocks";
-import "../../styles/app.css";
-import { cvData, faqData, legalDocs, notFoundData } from "../../components/kit/pages-data";
+import "#src/styles/app.css";
+import { cvData, faqData, legalDocs, notFoundData } from "#src/components/kit/pages-data";
 
 const termsDoc = {
   ...toLegalDocument(legalDocs[1]),

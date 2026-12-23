@@ -3,4 +3,4 @@
 	import { legalDocs } from '#lib/pages.js';
 </script>
 
-<LegalPage docs={legalDocs()} class="[--pages-top:4rem]" />
+<LegalPage docs={legalDocs()} />

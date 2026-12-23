@@ -19,7 +19,7 @@ const commands: readonly CommandEntry[] = [
   },
   {
     name: "doctor",
-    summary: "check project config, packages, stylesheet, tools, registry, and runtime",
+    summary: "check project config, packages, tools, icons, sitemap and built theme",
     load: async () => (await import("../src/cli/doctor.ts")).doctor,
   },
   {
@@ -58,9 +58,19 @@ const commands: readonly CommandEntry[] = [
     load: async () => (await import("../src/cli/i18n.ts")).i18n,
   },
   {
+    name: "review",
+    summary: "screenshot the built site next to reference sites",
+    load: async () => (await import("../src/cli/review.ts")).review,
+  },
+  {
     name: "show",
     summary: "print a component's docs page as markdown",
     load: async () => (await import("../src/cli/show.ts")).show,
+  },
+  {
+    name: "upgrade",
+    summary: "move the brand packages to the latest version and list what it rejects",
+    load: async () => (await import("../src/cli/upgrade.ts")).upgrade,
   },
 ];
 

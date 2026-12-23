@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { packCheck, packCore, packTextures, serveRegistries, type PackedCore } from "./local-kit.ts";
+import { checkHtml } from "../../packages/brand-check/src/engine.ts";
 import { REGISTRY_BASE } from "../registry-lib.ts";
 import { textDirection } from "../../packages/brand-core/src/i18n/locale.ts";
 
@@ -81,14 +82,15 @@ try {
   }
   checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
   checkGeneratedCopy(dest, kind);
+  await checkLinkSlashes(join(dest, kind === "astro" ? "dist" : "build"));
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
   console.log(
     `(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`,
   );
   if (keep) console.log(`Kept ${dest} (--keep).`);
   else rmSync(workDir, { recursive: true, force: true });
-} catch {
-  console.error(`\ncheck:fresh-copy ${kind}: FAIL`);
+} catch (error) {
+  console.error(`\ncheck:fresh-copy ${kind}: FAIL: ${error instanceof Error ? error.message : String(error)}`);
   console.error(`The copy is kept at ${dest} for inspection.`);
   process.exitCode = 1;
 } finally {
@@ -106,7 +108,8 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
     "_redirects",
     "404.html",
     join("about", "index.html"),
-    "sitemap.xml",
+    "sitemap-index.xml",
+    "sitemap-0.xml",
     "feed.xml",
     "llms.txt",
     "index.md",
@@ -116,6 +119,8 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
   for (const file of requiredOut)
     if (!existsSync(join(out, file)))
       throw new Error(`generated copy is missing ${join(copyKind === "astro" ? "dist" : "build", file)}`);
+  checkIcons(out);
+  checkTrailingSlash(copy, copyKind);
   const pkg = JSON.parse(readFileSync(join(copy, "package.json"), "utf8")) as {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
@@ -133,6 +138,37 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
   console.log(
     "== Generated copy has Workers config, headers, redirects and infra endpoints, with no example.com canonicals",
   );
+}
+
+function checkTrailingSlash(copy: string, copyKind: string): void {
+  const [site, served] = (
+    copyKind === "astro" ? ["src/site.ts", "astro.config.ts"] : ["src/lib/site.ts", "src/routes/+layout.ts"]
+  ).map((file) => {
+    const value = /\btrailingSlash\s*[:=]\s*["']([^"']+)["']/.exec(readFileSync(join(copy, file), "utf8"))?.[1];
+    if (value === undefined) throw new Error(`${file} sets no trailingSlash`);
+    return { file, value };
+  });
+  if (site?.value !== served?.value)
+    throw new Error(
+      `trailingSlash is "${site?.value}" in ${site?.file} and "${served?.value}" in ${served?.file}; links would redirect`,
+    );
+}
+
+async function checkLinkSlashes(out: string): Promise<void> {
+  const findings = await checkHtml(out, { rules: ["link-slash"], cwd: out });
+  if (findings.length > 0)
+    throw new Error(
+      [
+        `${findings.length} links do not match the trailing slash of the page they open:`,
+        ...findings.slice(0, 20).map((finding) => `  ${finding.file}:${finding.line} ${finding.snippet}`),
+      ].join("\n"),
+    );
+  console.log("== Every link matches the trailing slash of the page it opens");
+}
+
+function checkIcons(out: string): void {
+  const manifest = readFileSync(join(out, "site.webmanifest"), "utf8");
+  if (/paperplane/i.test(manifest)) throw new Error("generated copy still ships the Paperplane icons");
 }
 
 function collectHtml(dir: string): string[] {

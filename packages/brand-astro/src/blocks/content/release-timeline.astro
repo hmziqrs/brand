@@ -6,7 +6,7 @@ import PastReleases from "./past-releases.astro";
 
 type Props = Root<"ol", ReleaseTimelineProps>;
 
-const { releases, skip = 0, rail = false, latest, class: className, ...rest } = Astro.props;
+const { releases, skip = 0, latest, class: className, ...rest } = Astro.props;
 
 const list = releases.slice(skip);
 const custom = Astro.slots.has("default");
@@ -14,7 +14,7 @@ const bodies = custom ? await Promise.all(list.map((release, i) => Astro.slots.r
 const flags = list.map((release) => release.v === latest);
 ---
 
-<Timeline {...rest} items={list} variant={rail ? "rail" : "stack"} current={(_, i) => Boolean(flags[i])} data-slot="release-timeline" class={className}>
+<Timeline {...rest} items={list} current={(_, i) => Boolean(flags[i])} data-slot="release-timeline" class={className}>
   {
     list.map((release, i) => (
       <Fragment slot={`item-${i}`}>

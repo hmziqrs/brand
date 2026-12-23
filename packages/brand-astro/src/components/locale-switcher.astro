@@ -27,7 +27,7 @@ const {
 } = Astro.props as Props;
 
 const label = labels?.label ?? brandkit_common_language();
-const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : localizedPath(path, code, { locales, baseLocale, basePath }) }));
+const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : localizedPath(path, code, { locales, baseLocale, basePath, trailingSlash: site.trailingSlash }) }));
 ---
 
 <details data-slot={slot} data-locale={locale} class={cn("group relative inline-block", className)} {...rest}>
@@ -37,13 +37,13 @@ const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : l
     class={cn(ButtonVariants.button({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
   >
     <Languages class="lucide" aria-hidden="true" />
-    <span lang={locale} dir="auto">{endonym(locale)}</span>
+    <span lang={locale} dir="auto" class="in-data-[slot=nav-bar]:max-xl:sr-only">{endonym(locale)}</span>
     <span class="sr-only">{label}</span>
   </summary>
   <ul
     data-slot="locale-switcher-list"
     aria-label={label}
-    class={`absolute ${align === "start" ? "start-0" : "end-0"} z-50 mt-1 hidden min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10 group-open:flex`}
+    class={`absolute ${align === "start" ? "start-0" : "end-0"} z-50 mt-1 hidden min-w-40 flex-col gap-1 rounded-overlay frost frost-ink p-1 shadow-overlay ring-1 ring-foreground/10 group-open:flex`}
   >
     {
       options.map((option) => (

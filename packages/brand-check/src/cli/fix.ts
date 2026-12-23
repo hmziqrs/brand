@@ -11,7 +11,7 @@ export const ruleFixes: Partial<Record<Rule, string>> = {
   classes: "fix unknown Tailwind classes or check @hmziqrs/brand-core import in your stylesheet",
   "primitive-copy": "import the kit primitive instead of copying its implementation (run hmziq-brand find)",
   wrapper: "remove thin wrapper component; use the family recipe (run hmziq-brand show <Name> --section recipes)",
-  "grey-surface": "replace grey/neutral fill with bg-surface, bg-muted, or bg-card",
+  "grey-surface": "remove the fill: use OutlineCard or Glass, or a border on the page background",
   comments: "delete comments; keep only single-line `why:` external-fact invariants or `@deprecated`",
   suppressions: "remove lint/brand-check suppressions and fix the underlying finding",
   "literal-text": "move user-facing string into a message key (m.key())",
@@ -24,4 +24,6 @@ export const ruleFixes: Partial<Record<Rule, string>> = {
   "above-h1": "move eyebrows, tags, or badges below the page h1 (or keep only the nav above it)",
   "footer-form": "remove or move the newsletter/contact form out of the footer",
   "duplicate-lede": "remove the repeated lede/intro copy below the heading",
+  "section-lede-prop": "delete lede from Section and SectionHead; page intros keep theirs",
+  "split-heading": "remove the two-column grid and put the heading above its content",
 };

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildGraph } from "../registry-lib.ts";
 import {
   BLOCK_GROUPS,
+  CHOICES,
   cliRegistryData,
   docsPages,
   docsProblems,
@@ -842,7 +843,7 @@ const outputs = (): { path: string; text: string }[] => {
     { path: propsPath, text: JSON.stringify(sitePropsFor(props), null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },
     { path: cliRegistryFamiliesPath, text: JSON.stringify(families) + "\n" },
-    { path: cliRegistryIndexPath, text: JSON.stringify({ keywords, pieces, pageSlugs }) + "\n" },
+    { path: cliRegistryIndexPath, text: JSON.stringify({ keywords, pieces, pageSlugs, choices: CHOICES }) + "\n" },
     { path: cliRegistryPiecesPath, text: JSON.stringify(compactedPieces) + "\n" },
     { path: cliRegistryPagesPath, text: JSON.stringify(cliRegistry.details.pages) + "\n" },
     { path: cliRegistryTypesPath, text: JSON.stringify(cliRegistry.details.types ?? {}) + "\n" },

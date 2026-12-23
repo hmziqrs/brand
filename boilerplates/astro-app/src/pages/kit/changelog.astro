@@ -1,35 +1,26 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "../../layouts/KitSite.astro";
+import SiteLayout from "#src/layouts/KitSite.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 import DragWindow from "#brand/components/drag-window.astro";
-import ReleaseDesk from "#brand/blocks/content/release-desk.astro";
 import ReleaseFilters from "#brand/blocks/content/release-filters.astro";
 import ReleasePicture from "#brand/blocks/content/release-picture.astro";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
-import "../../styles/app.css";
-import ChangelogEndpoints from "../../components/kit/changelog-endpoints.astro";
-import ChangelogSettings from "../../components/kit/changelog-settings.astro";
-import ChangelogTemplates from "../../components/kit/changelog-templates.astro";
-import { blogChangelog, blogReleases, multiChangelog, multiReleases } from "../../components/kit/changelog-data";
+import "#src/styles/app.css";
+import ChangelogEndpoints from "#src/components/kit/changelog-endpoints.astro";
+import ChangelogSettings from "#src/components/kit/changelog-settings.astro";
+import ChangelogTemplates from "#src/components/kit/changelog-templates.astro";
+import { multiChangelog, multiReleases } from "#src/components/kit/changelog-data";
 
 const pic = multiChangelog.pictures["0.13.2"];
 ---
 
-<SiteLayout rhythm="page" head={{ title: "Changelog pages · the kit", description: "The release desk and the release timeline page from the Astro kit.", canonical: "https://example.com/kit/changelog" }}>
+<SiteLayout rhythm="page" head={{ title: "Changelog pages · the kit", description: "The release timeline page from the Astro kit.", canonical: "https://example.com/kit/changelog" }}>
 
   <Container size="wide">
-    <PageIntro class="max-w-2xl" title="Changelog pages" lede="The two changelog blocks, each across the whole width with the real releases, then the window, the filters and the picture frame they are built from." />
+    <PageIntro class="max-w-2xl" title="Changelog pages" lede="The changelog page with real releases, then the window, the filters and the picture frame they are built from." />
   </Container>
-
-  <section id="piece-release-desk" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">ReleaseDesk</h2></Container>
-    <ReleaseDesk releases={blogReleases} {...blogChangelog}>
-      <ChangelogEndpoints />
-    </ReleaseDesk>
-    <Container size="wide"><p class="text-sm text-muted-foreground">blog.acme.test: drag the window by its title bar (a double click sends it home); point at a 0.0.2 change to open its address, or at a tab to light its change; each head stays beside its changes.</p></Container>
-  </section>
 
   <section id="piece-release-timeline-page" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">ReleaseTimelinePage</h2></Container>

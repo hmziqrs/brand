@@ -2,9 +2,11 @@
 import type { HTMLAttributes } from "astro/types";
 import { Pencil } from "@lucide/astro";
 import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
-import { docsForLocale, docsHref, docsNeighboursV2, docsTrail } from "@hmziqrs/brand-core/docs-reference";
-import type { DocsLayoutProps, DocsSearchItem } from "@hmziqrs/brand-core/props";
+import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
+import { docsForLocale, docsHref, docsNeighboursV2, docsSearchItems, docsTrail } from "@hmziqrs/brand-core/docs-reference";
+import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
+import { site as config } from "#brand/site.ts";
 import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_kit_docs_copy_heading_link } from "$paraglide/messages/brandkit_kit_docs_copy_heading_link.js";
 import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
@@ -15,6 +17,7 @@ import { brandkit_kit_docs_updated } from "$paraglide/messages/brandkit_kit_docs
 import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 import CopyButton from "#brand/components/copy-button.astro";
 import LocalizedHead from "#brand/components/localized-head.astro";
+import NavBar from "#brand/components/nav-bar.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
 import Tag from "#brand/components/tag.astro";
 import Container from "#brand/blocks/site/container.astro";
@@ -23,6 +26,7 @@ import Prose from "#brand/blocks/site/prose.astro";
 import DocsHeader from "./docs-header.astro";
 import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
+import DocsSearch from "./docs-search.astro";
 import DocsSidebar from "./docs-sidebar.astro";
 import DocsTitle from "./docs-title.astro";
 import ReadingShell from "./reading-shell.astro";
@@ -48,32 +52,27 @@ const {
   chrome = true,
   path,
   meta,
+  nav = {},
+  footer = {},
   labels,
   class: className,
   ...rest
 } = Astro.props as Props;
 
 const resolvedLocale = locale ?? page.locale ?? getLocale();
-const localized = docsForLocale(site, resolvedLocale);
+const localized = docsForLocale({ ...site, trailingSlash: site.trailingSlash ?? config.trailingSlash }, resolvedLocale);
+const slashed = <T extends { href?: string }>(link: T): T => (link.href ? { ...link, href: applyTrailingSlash(link.href, localized.trailingSlash) } : link);
 const hrefForSlug = (slug: string) => docsHref(localized, resolvedLocale, slug);
 const home = homeHref ?? site.homeHref ?? hrefForSlug("");
 const versionsResolved = versions ?? site.versions;
-const trailResolved = trail ?? docsTrail(localized, page);
-const neighbours = prev || next ? { prev, next } : docsNeighboursV2(localized, page);
+const trailResolved = (trail ?? docsTrail(localized, page)).map(slashed);
+const neighbours = prev || next ? { prev: prev && slashed(prev), next: next && slashed(next) } : docsNeighboursV2(localized, page);
 const tocResolved = [...(toc ?? [])];
 const groupText = page.group ?? (page.groupPath?.length ? page.groupPath.join(" / ") : "");
-const searchItems: DocsSearchItem[] = localized.order
-  .map((slug) => localized.pages[slug])
-  .filter(Boolean)
-  .filter((entry) => !entry.draft)
-  .map((entry) => ({
-    title: entry.title,
-    href: hrefForSlug(entry.slug),
-    slug: entry.slug,
-    locale: resolvedLocale,
-    group: entry.group ?? (entry.groupPath?.length ? entry.groupPath.join(" / ") : null),
-    lede: entry.lede,
-  }));
+const ordered = localized.order.map((slug) => localized.pages[slug]).filter(Boolean);
+const searchItems = docsSearchItems(ordered, resolvedLocale, (entry) => hrefForSlug(entry.slug));
+const siteNav = nav !== false && (nav.links ?? config.nav).length > 0 ? nav : undefined;
+const searchHtml = Astro.slots.has("search") ? (await Astro.slots.render("search")).trim() : "";
 const menuLabel = labels?.sidebar?.label ?? brandkit_kit_docs_menu();
 const updatedText = page.updated
   ? (labels?.updated?.(formatDate(page.updated, { locale: resolvedLocale })) ??
@@ -91,7 +90,7 @@ const editText = page.edit
   : (labels?.github?.(site.product) ?? brandkit_kit_docs_github({ product: site.product }));
 const contentsLabel = labels?.contents ?? brandkit_kit_post_contents();
 const copyHeadingLabel = labels?.copyHeadingLink ?? brandkit_kit_docs_copy_heading_link();
-const pathResolved = path ?? Astro.url.pathname;
+const pathResolved = applyTrailingSlash(path ?? Astro.url.pathname, config.trailingSlash);
 const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
 ---
 
@@ -110,7 +109,19 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
     chrome &&
       (Astro.slots.has("header") ? (
         <slot name="header" slot="header" />
-      ) : (
+      ) : siteNav ? (
+        <NavBar slot="header" currentPath={pathResolved} data-pagefind-ignore {...siteNav}>
+          {Astro.slots.has("product") && <slot name="product" slot="start" />}
+          <Fragment slot="end">
+            {searchHtml ? (
+              <Fragment set:html={searchHtml} />
+            ) : (
+              <DocsSearch items={searchItems} locale={resolvedLocale} indexUrl={searchIndexUrl} labels={labels?.search} />
+            )}
+            {Astro.slots.has("nav-end") && <slot name="nav-end" />}
+          </Fragment>
+        </NavBar>
+      ) : nav === false ? null : (
         <DocsHeader
           slot="header"
           product={site.product}
@@ -123,7 +134,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
           labels={{ version: labels?.version, github: labels?.github, search: labels?.search }}
         >
           {Astro.slots.has("product") && <slot name="product" slot="product" />}
-          {Astro.slots.has("search") && <slot name="search" slot="search" />}
+          {searchHtml && <Fragment slot="search" set:html={searchHtml} />}
           {Astro.slots.has("nav-end") && <slot name="nav-end" slot="nav-end" />}
         </DocsHeader>
       ))
@@ -132,7 +143,16 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
     chrome && (
       <Fragment slot="footer">
         <div data-slot="docs-footer" data-pagefind-ignore>
-          {Astro.slots.has("footer") ? <slot name="footer" /> : <SiteFooter />}
+          {Astro.slots.has("footer") ? (
+            <slot name="footer" />
+          ) : (
+            footer && (
+              <SiteFooter {...footer}>
+                {Astro.slots.has("legal") && <slot name="legal" slot="legal" />}
+                {Astro.slots.has("legalAfter") && <slot name="legalAfter" slot="legalAfter" />}
+              </SiteFooter>
+            )
+          )}
         </div>
       </Fragment>
     )
@@ -239,6 +259,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
 
 <style is:global>
   @media print {
+    body:has([data-slot="docs-layout"]) [data-slot="nav-bar"],
     [data-slot="docs-header"],
     [data-slot="docs-footer"] {
       display: none !important;

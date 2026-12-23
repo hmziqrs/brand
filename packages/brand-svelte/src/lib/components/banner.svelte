@@ -55,7 +55,7 @@
 	const effectivePersist = $derived(persist ?? (announcement?.id ? `${storageKey}:${announcement.id}` : undefined));
 	const poster = $derived(
 		announcement
-			? (shaderPosters[announcement.preset ?? "copper-sweep"] ?? shaderPosters["copper-sweep"]).src
+			? shaderPosters[announcement.preset ?? brandSite().material ?? ""]?.src
 			: undefined,
 	);
 	const dismissLabel = $derived(

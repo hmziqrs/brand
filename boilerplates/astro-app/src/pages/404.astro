@@ -1,14 +1,14 @@
 ---
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import NotFoundPage from "#brand/blocks/content/not-found-page.astro";
-import { notFoundPage } from "../lib/pages";
-import siteConfig from "../site";
+import { notFoundPage } from "#src/lib/pages";
+import siteConfig from "#src/site";
 import { brandkit_pages_head_not_found_description } from "$paraglide/messages/brandkit_pages_head_not_found_description.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
 
 const page = notFoundPage();
 ---
 
-<Site head={{ title: brandkit_pages_head_title({ page: page.title, siteName: siteConfig.name }), description: brandkit_pages_head_not_found_description({ siteName: siteConfig.name }) }}>
+<Site head={{ title: brandkit_pages_head_title({ page: page.title, siteName: siteConfig.name }), description: brandkit_pages_head_not_found_description({ siteName: siteConfig.name }), image: siteConfig.og.image }}>
   <NotFoundPage data={page} />
 </Site>

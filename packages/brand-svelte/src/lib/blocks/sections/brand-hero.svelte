@@ -32,30 +32,40 @@
 	} = $props();
 
 	const center = $derived(align === "center");
+	const ledeClass = $derived(cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]"));
 </script>
 
-{#snippet body()}
-	{#if lede}<p class={cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>{/if}
+{#snippet actionRow()}
 	{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", center && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}
-{#snippet headingBlock()}
-	{#if wordmark}<div data-display class={cn("mb-8 w-full", center && "flex justify-center")}>{@render wordmark()}</div>{/if}
+{#snippet titleBlock()}
 	{#if heading}{@render heading()}{:else}<AccentTitle
 			{title}
 			{accent}
 			class={cn(
 				"font-semibold text-foreground",
-				(scrim ?? panel) && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
+				scrim && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
 				center ? "max-w-[15ch] text-display" : "max-w-[14ch] text-display",
 				titleClass,
 			)}
 		/>{/if}
 {/snippet}
+{#snippet headingBlock()}
+	{#if wordmark}<div data-display class={cn("mb-8 w-full", center && "flex justify-center")}>{@render wordmark()}</div>{/if}
+	{#if panel}
+		<Glass class={cn("p-6 sm:p-8", center && "text-center")}>
+			{@render titleBlock()}
+			{#if lede}<p class={cn("mt-6", ledeClass)}>{lede}</p>{/if}
+			{@render actionRow()}
+		</Glass>
+	{:else}{@render titleBlock()}{/if}
+{/snippet}
 {#snippet ledeBlock()}
-	{#if panel && (lede || actions)}
-		<Glass variant="smoke" class={cn("mt-6 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>{@render body()}</Glass>
-	{:else if lede || actions}
-		<div class="mt-2">{@render body()}</div>
+	{#if !panel && (lede || actions)}
+		<div class="mt-2">
+			{#if lede}<p class={ledeClass}>{lede}</p>{/if}
+			{@render actionRow()}
+		</div>
 	{/if}
 {/snippet}
 {#snippet metaBlock()}
@@ -65,7 +75,7 @@
 <HeroShell
 	data-slot="brand-hero"
 	align={center ? "center" : "start"}
-	scrim={scrim === false ? false : stage && !center ? "reading" : false}
+	scrim={scrim !== false && !panel && stage && !center ? "reading" : false}
 	class={cn("flex min-h-[min(88svh,820px)] flex-col justify-center py-24 lg:py-32", className)}
 	{stage}
 	heading={headingBlock}

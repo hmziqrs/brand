@@ -130,6 +130,7 @@ export type AboutEssayLabels = {
 export type AboutEssayProps = {
   data: AboutEssayData;
   href?: string;
+  preset?: string;
   workHref?: string;
   labels?: Partial<AboutEssayLabels>;
 };
@@ -162,7 +163,7 @@ export type ProseProps = {
 
 export type SectionProps = {
   width?: Width;
-  band?: "brand" | "orange" | "gray";
+  band?: "brand" | "orange";
   title?: string;
   accent?: string;
   lede?: string;
@@ -225,7 +226,6 @@ export type SitePageProps = {
   lede?: string;
   note?: string;
   size?: "title" | "headline";
-  layout?: "stack" | "split";
   back?: Link;
 };
 

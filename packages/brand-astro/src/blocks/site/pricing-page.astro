@@ -69,11 +69,7 @@ const tierCols = tiers.length === 1 ? "grid-cols-1" : tiers.length === 2 ? "sm:g
     </Container>
   )}
 
-  {faq && (
-    <Container size="wide" class="mt-24 md:mt-32">
-      <FaqSection {faq} />
-    </Container>
-  )}
+  {faq && <FaqSection {faq} class="mt-24 md:mt-32" />}
   {Astro.slots.has("after") && <slot name="after" />}
 </div>
 

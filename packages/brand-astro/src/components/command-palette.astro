@@ -60,7 +60,6 @@ const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) 
     data-label-nothing-matches={t.nothingMatches("{search}")}
     data-label-actions-for={t.actionsFor("{title}")}
     data-slot="command-palette"
-    variant="smoke"
     class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)}
     {...rest}
   >
@@ -192,7 +191,7 @@ const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) 
       </div>
 
       <template data-command-actions-panel>
-        <Glass variant="smoke" class="absolute end-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
+        <Glass class="absolute end-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
           <div role="application" data-command-actions-root>
             <div role="listbox" data-command-actions-list class="p-2">
               <p data-command-actions-title class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground"></p>

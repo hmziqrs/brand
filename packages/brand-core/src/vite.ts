@@ -5,6 +5,9 @@ import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REQUIRED_PACKS } from "./i18n/packs.ts";
+import { stampMessages } from "./i18n/stamp.ts";
+import { familyMaterialIn } from "./presets/family.ts";
+import { shaderLooks } from "./shaders/catalog.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
 import { brandSources, type BrandSourcesOptions } from "./vite-sources.ts";
 export { brandSources, type BrandSourcesOptions };
@@ -84,6 +87,29 @@ export function texturesFor(list: readonly string[]): { files: string[]; unknown
   return { files: [...files].toSorted(), unknown };
 }
 
+export const TEXTURES_MISSING =
+  "@hmziqrs/brand-textures is not installed, so every material renders as a flat tile. Run: bun add @hmziqrs/brand-textures";
+
+const PRESET_MATERIAL = /\b(?:material|preset)\s*[:=]\s*\{?\s*["'`]([a-z0-9-]+)["'`]/g;
+
+export function materialInSource(code: string): string | undefined {
+  for (const [, name] of code.matchAll(PRESET_MATERIAL)) if (shaderLooks.some((look) => look.id === name)) return name;
+  return familyMaterialIn(code);
+}
+
+function textureNamesIn(text: string, folder: string): string[] {
+  const names = text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g"));
+  return [...names].flatMap((match) => match[1] ?? []);
+}
+
+export function missingTextures(
+  markup: string,
+  path: string = TEXTURES_PATH,
+  installed: readonly string[] = textureFiles(),
+): string[] {
+  return [...new Set(textureNamesIn(markup, texturesFolder(path)))].filter((name) => !installed.includes(name));
+}
+
 export function texturesInText(
   text: string,
   kind: "markup" | "script",
@@ -94,8 +120,7 @@ export function texturesInText(
   if (!text.includes(folder.slice(0, -1))) return found;
   const files = textureFiles();
   if (kind === "markup") {
-    for (const match of text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g")))
-      if (match[1] && files.includes(match[1])) found.add(match[1]);
+    for (const name of textureNamesIn(text, folder)) if (files.includes(name)) found.add(name);
     return found;
   }
   for (const name of files) if (text.includes(name)) found.add(name);
@@ -338,6 +363,9 @@ export async function brandI18n(options: BrandI18nOptions = {}): Promise<BrandVi
     configResolved(config) {
       for (const issue of issues) config.logger.warn(`brandI18n: ${issue}`);
     },
+    generateBundle() {
+      if (existsSync(join(projectDir, "settings.json"))) stampMessages(projectDir, resolve(root, outdir));
+    },
   };
   const sources = options.sources === false ? [] : [brandSources({ root, ...options.sources })];
   return [...(Array.isArray(compiler) ? compiler : [compiler]), plugin, ...sources];
@@ -354,6 +382,13 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
   const emit = options.emit ?? "all";
   const texturesPath = texturesFolder(options.path);
   const lazy = slash(join(core, "shader-posters-lazy.js"));
+  let warned = false;
+  let projectRoot = "";
+  const warnMissing = (warn: (message: string) => void) => {
+    if (warned || texturesDir) return;
+    warned = true;
+    warn(`brandTextures: ${TEXTURES_MISSING}`);
+  };
   return {
     name: "hmziq:brand:textures",
     enforce: "pre",
@@ -362,6 +397,9 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
         define: { __BRAND_TEXTURES_PATH__: JSON.stringify(texturesPath) },
         resolve: { alias: [{ find: /^@hmziqrs\/brand-core\/shaders\/posters$/, replacement: lazy }] },
       };
+    },
+    configResolved(config) {
+      projectRoot = `${slash(config.root).replace(/\/$/, "")}/`;
     },
     resolveId(id) {
       return id === POSTERS ? lazy : null;
@@ -386,6 +424,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
           name = "";
         }
         if (!isTextureFile(name)) {
+          warnMissing((message) => server.config.logger.warn(message));
           res.statusCode = 404;
           res.end("Not found");
           return;
@@ -404,10 +443,18 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
         stream.pipe(res);
       });
     },
+    transform(code, id) {
+      if (emit === false || texturesDir || warned) return null;
+      const path = slash(id);
+      if (!path.startsWith(projectRoot) || path.includes("/node_modules/")) return null;
+      if (materialInSource(code)) warnMissing((message) => this.warn(message));
+      return null;
+    },
     generateBundle() {
       if (emit === false) return;
       const env = this.environment;
       if (env && env.name !== "client" && env.config?.consumer !== "client") return;
+      if (options.emit) warnMissing((message) => this.warn(message));
       let files = textureFiles();
       if (emit !== "all") {
         const picked = texturesFor(emit);

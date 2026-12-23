@@ -8,14 +8,14 @@ interface Props extends FitWordmarkProps {
   class?: string;
 }
 
-const { name, max = 360, class: className, ...rest} = Astro.props;
+const { name, max = 360, glint = false, class: className, ...rest} = Astro.props;
 ---
 
 <div data-slot="fit-wordmark" data-max={max} dir="ltr" class={cn("relative", className)} {...rest}>
   <span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
     <span data-fit-probe class={FIT_PROBE_CLASS}><Wordmark name={name} class={FIT_TRACKING_CLASS} /></span>
   </span>
-  <Wordmark data-fit-name name={name} class={FIT_NAME_CLASS} style={{ fontSize: "12vw" }} />
+  <Wordmark data-fit-name name={name} glint={glint} class={cn(FIT_NAME_CLASS, "w-fit")} style={{ fontSize: "12vw" }} />
 </div>
 
 <script>

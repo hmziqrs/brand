@@ -6,9 +6,9 @@ import "@hmziqrs/brand-core/glass.css";
 
 type Props = GlassProps & HTMLAttributes<"div">;
 
-const { variant = "frost", grain = false, as: Tag = "div", class: className, ...rest } = Astro.props;
+const { grain = false, as: Tag = "div", class: className, ...rest } = Astro.props;
 ---
 
-<Tag data-slot="glass" data-glass={variant} data-grain={grain || undefined} class={cn(className)} {...rest}>
+<Tag data-slot="glass" data-grain={grain || undefined} class={cn("frost frost-ink", className)} {...rest}>
   <slot />
 </Tag>

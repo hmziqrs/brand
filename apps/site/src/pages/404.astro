@@ -1,8 +1,8 @@
 ---
 import NotFoundPage from "#brand/blocks/content/not-found-page.astro";
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import { site } from "#brand/site.ts";
-import { links } from "../lib/links";
+import { links } from "#src/lib/links.ts";
 import { brandkit_pages_head_not_found_description } from "$paraglide/messages/brandkit_pages_head_not_found_description.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
 
@@ -17,7 +17,7 @@ const data = {
   hint: "Point at the dots",
   next: {
     title: "Try one of these.",
-    command: "sitemap.xml",
+    command: "sitemap-index.xml",
     line: "lists every page.",
     pages: [
       { title: "Rules", dek: "Four lines, then the checks.", meta: `${host}/rules/`, href: "/rules/" },
@@ -30,5 +30,5 @@ const data = {
 ---
 
 <Site title={brandkit_pages_head_title({ page: "Page not found", siteName: site.name })} description={brandkit_pages_head_not_found_description({ siteName: site.name })} closing={false} noindex>
-  <NotFoundPage data={data} />
+  <NotFoundPage data={data} class="py-16 md:py-24" />
 </Site>

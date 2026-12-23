@@ -3,4 +3,4 @@
 	import { aboutData } from '#lib/example.js';
 </script>
 
-<AboutEssay data={aboutData} class="[--company-top:4rem]" />
+<AboutEssay data={aboutData} />

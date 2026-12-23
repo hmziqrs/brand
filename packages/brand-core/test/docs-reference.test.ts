@@ -306,6 +306,35 @@ describe("docsHref and docsTrail", () => {
   });
 });
 
+describe("docs links and the trailing slash of the site", () => {
+  const entries = [
+    entry("en", "guide/index", "Guidebook", { order: 1 }),
+    entry("en", "guide/install", "Install", { order: 2 }),
+    entry("en", "guide/v0.4", "Version 0.4", { order: 3 }),
+    entry("ar", "guide/install", "تثبيت", { order: 2 }),
+  ];
+
+  it("ends every link with a slash when the site always does", () => {
+    const built = docsSiteFromEntries(entries, { ...builderConfig(), trailingSlash: "always" });
+    const install = must(built.pages["en/guide/install"]);
+    expect(docsHref(built, "en", "guide/install")).toBe("/docs/guide/install/");
+    expect(docsHref(built, "ar", "")).toBe("/ar/docs/");
+    expect(docsHref(built, "en", "guide/v0.4")).toBe("/docs/guide/v0.4/");
+    expect(docsTrail(built, install)).toEqual([{ label: "Guidebook", href: "/docs/guide/" }]);
+    expect(docsNeighboursV2(built, install)).toEqual({
+      prev: { title: "Guidebook", href: "/docs/guide/" },
+      next: { title: "Version 0.4", href: "/docs/guide/v0.4/" },
+    });
+    expect(JSON.stringify(built.menu)).toContain('"href":"/docs/guide/install/"');
+  });
+
+  it("drops the slash when the site never has one", () => {
+    const built = docsSiteFromEntries(entries, { ...builderConfig(), docsRoot: "/", trailingSlash: "never" });
+    expect(docsHref(built, "en", "guide/install")).toBe("/guide/install");
+    expect(docsHref(built, "en", "")).toBe("/");
+  });
+});
+
 describe("docsNeighbours v2", () => {
   it("resolves neighbours in the page locale and skips drafts there", () => {
     const built = docsSiteFromEntries(

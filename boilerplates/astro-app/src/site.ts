@@ -7,6 +7,7 @@ export default defineSite({
   name: "example",
   wordmark: "example",
   maker: "by Example author",
+  material: "white-sweep",
   description: "The Astro starter: the theme, the brand kit, a product landing page and the content pages.",
   contactEmail: "hello@example.com",
   firebase: {
@@ -16,7 +17,7 @@ export default defineSite({
     measurementId: "G-XXXXXXXXXX",
   },
   feeds: { rss: "/feed.xml", atom: "/feed.atom" },
-  sitemap: "/sitemap.xml",
+  sitemap: "/sitemap-index.xml",
   nav: [
     { label: "Docs", href: "/docs" },
     { label: "Blog", href: "/blog" },
@@ -27,7 +28,8 @@ export default defineSite({
   cta: { label: "Get started", href: "/docs/installation" },
   github: "https://github.com",
   footer: {
-    variant: "columns",
+    backdrop: "heat",
+    command: "bun add -g example-tool",
     columns: [
       {
         title: "Docs",

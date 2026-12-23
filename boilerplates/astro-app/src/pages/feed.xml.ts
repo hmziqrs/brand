@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { rssFor } from "../lib/feeds";
-import { baseLocale } from "../lib/site-index";
+import { rssFor } from "#src/lib/feeds";
+import { baseLocale } from "#src/lib/site-index";
 
 export const prerender = true;
 

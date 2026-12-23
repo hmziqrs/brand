@@ -1,9 +1,9 @@
 ---
-import Site from "../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import FaqPage from "#brand/blocks/content/faq-page.astro";
-import { faqEntries } from "../lib/example";
-import { faqIntro } from "../lib/pages";
-import siteConfig from "../site";
+import { faqEntries } from "#src/lib/example";
+import { faqIntro } from "#src/lib/pages";
+import siteConfig from "#src/site";
 import { localizedPath, localizeMarkdownLinks } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_faq_description } from "$paraglide/messages/brandkit_pages_head_faq_description.js";
@@ -11,10 +11,10 @@ import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_he
 
 const intro = faqIntro();
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash });
 const entries = localizeMarkdownLinks(faqEntries, go);
 ---
 
 <Site head={{ title: brandkit_pages_head_title({ page: `${intro.title[0]}${intro.title[1]}`.trim(), siteName: siteConfig.name }), description: brandkit_pages_head_faq_description({ siteName: siteConfig.name }) }}>
-  <FaqPage data={{ intro, entries }} class="[--pages-top:4rem]" />
+  <FaqPage data={{ intro, entries }} />
 </Site>

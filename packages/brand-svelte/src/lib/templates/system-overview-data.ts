@@ -40,8 +40,8 @@ export const groups: Group[] = [
       },
       {
         name: "Hero stages",
-        use: "Full-width backgrounds behind a hero: a material wash, a material grid the cursor opens, a hatch, a ring field, a scene",
-        id: "custom-material-grid--live",
+        use: "Full-width backgrounds behind a hero: a material wash, a hatch, a ring field, a scene",
+        id: "custom-hatch--default",
         fresh: true,
       },
       {
@@ -76,8 +76,8 @@ export const groups: Group[] = [
       },
       {
         name: "Footer fields",
-        use: "What a footer ends on: a name in dots or glyphs, a dithered name, a heat field, a voxel ridge, a faded wash",
-        id: "custom-pixel-name--dots",
+        use: "What a footer ends on: a name in dots, a dithered name, a heat field",
+        id: "custom-dot-name--default",
         fresh: true,
       },
       {
@@ -110,7 +110,7 @@ export const groups: Group[] = [
       },
       {
         name: "Footers",
-        use: "Footer with a backdrop: dot, glyph, hatch, heat, material or voxel",
+        use: "Footer with the site name standing in a heat field",
         id: "/blocks/footers/#site-footer",
         fresh: true,
       },
@@ -149,7 +149,7 @@ export const groups: Group[] = [
       {
         name: "Brand hero",
         use: "A studio or a lab: one big statement over a stage that carries the identity",
-        id: "sections-brand-hero--left-over-the-material-grid",
+        id: "sections-brand-hero--left-over-a-material",
         fresh: true,
       },
       {
@@ -215,7 +215,7 @@ export const groups: Group[] = [
       },
       {
         name: "About page",
-        use: "A material hero with the lede on glass, beliefs beside a sticky title, commitment cards, the stack as picture cards and a person with an experience rail",
+        use: "A material hero with the lede on glass, beliefs under their title, commitment cards, the stack as picture cards and a person with an experience rail",
         id: "site-company-about-page--studio-dev",
         fresh: true,
       },
@@ -292,12 +292,6 @@ export const groups: Group[] = [
         id: "custom-surface-tile--desktop",
         fresh: true,
       },
-      {
-        name: "Material card",
-        use: "Cover, glass panel, side or frame",
-        id: "custom-material-card--default",
-        fresh: true,
-      },
       { name: "Post card", use: "A blog post", id: "content-blog-post-card--default" },
       { name: "Person card", use: "Someone on the team", id: "custom-person-card--team", fresh: true },
     ],
@@ -315,12 +309,6 @@ export const groups: Group[] = [
         name: "Release notes & timeline",
         use: "What changed, release by release: bold leads, code and links, a rail that fills as you read",
         id: "content-changelog-release-notes--grouped",
-      },
-      {
-        name: "Release desk",
-        use: "A changelog page: the latest release in a window on the hero, each release's head sticky beside its changes",
-        id: "content-changelog-release-desk--blog-sample",
-        fresh: true,
       },
       {
         name: "Release timeline page",
@@ -416,25 +404,7 @@ export const groups: Group[] = [
     line: "What things sit on.",
     items: [
       { name: "Glass", use: "Frosted, over rings or a material", id: "custom-glass--over-a-shader", fresh: true },
-      {
-        name: "Material text",
-        use: "Material fills inside selectable lettering",
-        id: "custom-material-text--copper",
-        fresh: true,
-      },
-      {
-        name: "Material text tweaker",
-        use: "Tune typography, texture and light",
-        id: "tweakers-material-text--page",
-        fresh: true,
-      },
       { name: "Shader material", use: "The materials themselves, still or moving", id: "custom-shaders--static-oxide" },
-      {
-        name: "Material stage",
-        use: "A product screen or code on metal",
-        id: "custom-material-stage--product-screen",
-        fresh: true,
-      },
       { name: "3D scenes", use: "The lattice and friends, opt-in", id: "custom-scenes-3d--default" },
     ],
   },

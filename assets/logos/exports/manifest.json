@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "8d3e1d8ee91a9f016946f561a37a862be928fa6b59460c73484d94d232111f72",
+  "digest": "6f2d826d49f89f5b24c46db5c07b397597da2cf619a5f7f1076680b7ed12f915",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -136,20 +136,12 @@
       "sha256": "5e504d1ee14bbaad07756668355d03e5171b183c4fe5aafcb45e089570be2c76"
     },
     {
-      "path": "packages/brand-core/src/motion/hover-grid.ts",
-      "sha256": "764419ba410f446c093eb5a5a69207295ff825e53774616bc8ce18729f7c738c"
-    },
-    {
       "path": "packages/brand-core/src/motion/line-art-kinds.ts",
       "sha256": "f7369075bf4167a77aeb23b05cef2562c42b4f1deb2dcc65b096397626da8a57"
     },
     {
       "path": "packages/brand-core/src/motion/line-art.ts",
       "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/pixel-name.ts",
-      "sha256": "edf3eb03bea212adbc569b2a5b0fe2f6b2868a2adbe36db8c1c1e5d24c536464"
     },
     {
       "path": "packages/brand-core/src/motion/release-loop.ts",
@@ -220,20 +212,16 @@
       "sha256": "7cc219d6825e2363d1ef2fc2b73339300f274a2f73154bcc86725d79a34ae58d"
     },
     {
-      "path": "packages/brand-core/src/motion/voxel-field.ts",
-      "sha256": "a4ef89405016abfa90635e52ed3344abafc4ebcea08f5c20ff75d2096a39caa0"
-    },
-    {
       "path": "packages/brand-core/src/motion/wash-glow.ts",
       "sha256": "4ec0ba4b27c4577966ecf6102fa02f75dd5ea85567f19df8c88736d06a59a87b"
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "4b31cae3b1581fd458f2e22abd74802a7198e18762c7b19a6be789ff05b2c51f"
+      "sha256": "88a17ab53e521ddb0541e01565f4692c6cd0e1ead08e727cd4cf8886493afe36"
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "ccd3c03ee9bf21021ac81f8276860cfbb0397719078efc7a547f52fcb5e88778"
+      "sha256": "1b33cbedc5ffec16942ec11f0f590b084ab36c72fb01f7824770835e0e6ae689"
     },
     {
       "path": "packages/brand-core/theme.css",
@@ -257,11 +245,11 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "1028790c29729e09bd12d162384d970b3d2f1bfb9263814b69a25e9c7491baad"
+      "sha256": "e49aed90f150f3c2eb12a41f704b03f8e85a4ce9e475a3a7222b37ff9adcb87a"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "669ba0f3d4e4baca2f8593174dfa79a645ea72010a11a58759a6c82917a2ce18"
+      "sha256": "904678e156044dcff03d1f5895ba0f36dbcd1512a1b4d0e137f9bf7e85da468c"
     }
   ],
   "files": [

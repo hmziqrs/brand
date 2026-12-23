@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { cn } from "$brand/brand-utils.js";
 	import type { SitePageProps } from "@hmziqrs/brand-core/props";
 	import Section from "./section.svelte";
 	import PageIntro from "./page-intro.svelte";
@@ -13,7 +12,6 @@
 		lede,
 		note,
 		size = "title",
-		layout = "stack",
 		back,
 		class: className,
 		actions,
@@ -29,12 +27,10 @@
 			after?: Snippet;
 			children?: Snippet;
 		} = $props();
-
-	const split = $derived(layout === "split" && Boolean(aside));
 </script>
 
-<Section data-slot="site-page" data-layout={layout} class={className} {...rest}>
-	<div class={cn("flex flex-col gap-12", split && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-16")}>
+<Section data-slot="site-page" class={className} {...rest}>
+	<div class="flex flex-col gap-12">
 		<div class="flex min-w-0 flex-col gap-12">
 			<PageIntro {title} {accent} {lede} {note} {size}>
 				{#if actions}<div class="flex flex-wrap gap-3 pt-2">{@render actions()}</div>{/if}

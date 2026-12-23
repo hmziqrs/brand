@@ -337,6 +337,12 @@ describe("standard not found and faq pages", () => {
     expect(page.host).toBeUndefined();
   });
 
+  it("ends the docs links with a slash when the site does", () => {
+    const input = { ...base, trailingSlash: "always" } as const;
+    expect(standardNotFoundPage(input, messages).docs?.href).toBe("/docs/");
+    expect(standardFaqIntro(input, messages, "2026-12-01").close.secondary?.href).toBe("https://example.com/docs/");
+  });
+
   it("points the faq primary action at github issues when a github url is present", () => {
     const intro = standardFaqIntro(base, messages, "2026-12-01");
     expect(intro).toEqual({
@@ -372,7 +378,7 @@ describe("pages message pack", () => {
       .filter((key) => key !== "$schema")
       .sort();
     expect(en.$schema).toBe(translated.$schema);
-    expect(enKeys).toHaveLength(120);
+    expect(enKeys).toHaveLength(122);
     expect(translatedKeys).toEqual(enKeys);
     for (const key of enKeys) {
       const enVariants = variantList(en[key]);

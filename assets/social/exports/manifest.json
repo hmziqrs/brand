@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "fc7c1d935780be48a67fa89422ca2a3141de0783b371e4a2f3fca2447958080e",
+  "digest": "ef302afb34cff2f74caff92d3d138a5a64baf1a949f1ec602df3c65e98f3e2f4",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -196,20 +196,12 @@
       "sha256": "5e504d1ee14bbaad07756668355d03e5171b183c4fe5aafcb45e089570be2c76"
     },
     {
-      "path": "packages/brand-core/src/motion/hover-grid.ts",
-      "sha256": "764419ba410f446c093eb5a5a69207295ff825e53774616bc8ce18729f7c738c"
-    },
-    {
       "path": "packages/brand-core/src/motion/line-art-kinds.ts",
       "sha256": "f7369075bf4167a77aeb23b05cef2562c42b4f1deb2dcc65b096397626da8a57"
     },
     {
       "path": "packages/brand-core/src/motion/line-art.ts",
       "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/pixel-name.ts",
-      "sha256": "edf3eb03bea212adbc569b2a5b0fe2f6b2868a2adbe36db8c1c1e5d24c536464"
     },
     {
       "path": "packages/brand-core/src/motion/release-loop.ts",
@@ -280,20 +272,16 @@
       "sha256": "7cc219d6825e2363d1ef2fc2b73339300f274a2f73154bcc86725d79a34ae58d"
     },
     {
-      "path": "packages/brand-core/src/motion/voxel-field.ts",
-      "sha256": "a4ef89405016abfa90635e52ed3344abafc4ebcea08f5c20ff75d2096a39caa0"
-    },
-    {
       "path": "packages/brand-core/src/motion/wash-glow.ts",
       "sha256": "4ec0ba4b27c4577966ecf6102fa02f75dd5ea85567f19df8c88736d06a59a87b"
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "4b31cae3b1581fd458f2e22abd74802a7198e18762c7b19a6be789ff05b2c51f"
+      "sha256": "88a17ab53e521ddb0541e01565f4692c6cd0e1ead08e727cd4cf8886493afe36"
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "ccd3c03ee9bf21021ac81f8276860cfbb0397719078efc7a547f52fcb5e88778"
+      "sha256": "1b33cbedc5ffec16942ec11f0f590b084ab36c72fb01f7824770835e0e6ae689"
     },
     {
       "path": "packages/brand-core/theme.css",
@@ -317,11 +305,11 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "1028790c29729e09bd12d162384d970b3d2f1bfb9263814b69a25e9c7491baad"
+      "sha256": "e49aed90f150f3c2eb12a41f704b03f8e85a4ce9e475a3a7222b37ff9adcb87a"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "669ba0f3d4e4baca2f8593174dfa79a645ea72010a11a58759a6c82917a2ce18"
+      "sha256": "904678e156044dcff03d1f5895ba0f36dbcd1512a1b4d0e137f9bf7e85da468c"
     }
   ],
   "files": [
@@ -406,6 +394,20 @@
       "path": "sites/gpui-query/x-1200x675.png",
       "sha256": "5819b691d1d57696543c90fd5728873b929e09c44a5c7748285e2ecc2562514d",
       "bytes": 43076,
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "path": "sites/gpui-form/og-1200x630.png",
+      "sha256": "229f6e0feb8e3f397612f338e4bdacceec2b57266a577d1e237798fb1871b0e9",
+      "bytes": 14129,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "sites/gpui-form/x-1200x675.png",
+      "sha256": "e8f96b55fe5d304fa2eb37face4b88f042009585fc1dfdbe0306801cdf62b219",
+      "bytes": 14461,
       "width": 1200,
       "height": 675
     },
@@ -522,6 +524,13 @@
       "height": 400
     },
     {
+      "path": "avatars/gpui-form-400x400.png",
+      "sha256": "9ba79d3821d4d8a11ae516d1e54a29dbc61ed2d5a5ee4fb671c5b6613181edd4",
+      "bytes": 4462,
+      "width": 400,
+      "height": 400
+    },
+    {
       "path": "avatars/claude-multi-400x400.png",
       "sha256": "29f8e16462a8922ae51cfdde3a1a25c472b3e5608e8bb6e542020d0db764f15a",
       "bytes": 4799,
@@ -551,8 +560,8 @@
     },
     {
       "path": "upload-list.md",
-      "sha256": "7cc4285b1cc8abbf891d6328930b1d9595be56ea1fc82ba4dda7561e783588e8",
-      "bytes": 2555
+      "sha256": "fcc5e37cc0aca76372be341b206b61f92e4b45b401698f47a6240ab008f5f659",
+      "bytes": 2640
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",

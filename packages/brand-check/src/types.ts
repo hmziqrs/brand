@@ -19,8 +19,28 @@ export type SourceRule =
   | "messages"
   | "locale-links"
   | "kit-shadow"
-  | "sources";
-export type HtmlRule = "above-h1" | "labels" | "footer-form" | "duplicate-lede";
+  | "sources"
+  | "section-lede-prop"
+  | "split-heading";
+export type HtmlRule =
+  | "above-h1"
+  | "labels"
+  | "footer-form"
+  | "duplicate-lede"
+  | "site-chrome"
+  | "sticky-nav"
+  | "flat-mark"
+  | "section-lede"
+  | "gray-band"
+  | "post-rows"
+  | "material-use"
+  | "glass-ground"
+  | "unique-title"
+  | "shared-og"
+  | "empty-link"
+  | "missing-asset"
+  | "empty-search"
+  | "link-slash";
 export type Rule = SourceRule | HtmlRule;
 
 export type Exemption = readonly string[] | ((file: string, rule: Rule) => boolean);
@@ -67,8 +87,16 @@ export interface SourceOptions {
   cache?: ScanCache;
 }
 
+export interface FamilyIcon {
+  symbol: string;
+  material?: string | null;
+}
+
 export interface HtmlOptions {
   rules?: readonly Rule[];
+  finished?: boolean;
+  siteMaterial?: string | null;
+  family?: readonly FamilyIcon[];
   exempt?: Exemption;
   cwd?: string;
   cache?: ScanCache;

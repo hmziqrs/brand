@@ -8,24 +8,22 @@ import { brandkit_pages_head_terms_description } from "$paraglide/messages/brand
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
 import { brandkit_pages_nav_about } from "$paraglide/messages/brandkit_pages_nav_about.js";
 import { brandkit_pages_nav_blog } from "$paraglide/messages/brandkit_pages_nav_blog.js";
+import { brandkit_pages_nav_categories } from "$paraglide/messages/brandkit_pages_nav_categories.js";
 import { brandkit_pages_nav_changelog } from "$paraglide/messages/brandkit_pages_nav_changelog.js";
 import { brandkit_pages_nav_contact } from "$paraglide/messages/brandkit_pages_nav_contact.js";
 import { brandkit_pages_nav_faq } from "$paraglide/messages/brandkit_pages_nav_faq.js";
 import { brandkit_pages_nav_pricing } from "$paraglide/messages/brandkit_pages_nav_pricing.js";
 import { brandkit_pages_nav_privacy } from "$paraglide/messages/brandkit_pages_nav_privacy.js";
+import { brandkit_pages_nav_tags } from "$paraglide/messages/brandkit_pages_nav_tags.js";
 import { brandkit_pages_nav_terms } from "$paraglide/messages/brandkit_pages_nav_terms.js";
 import { baseLocale, locales } from "$paraglide/runtime.js";
 import { stripLocale } from "@hmziqrs/brand-core/i18n/routing";
 import type { SiteHeadProps } from "@hmziqrs/brand-core/props";
+import { OG_SIZE, ogPathFor } from "@hmziqrs/brand-core/og";
 import { twinPath } from "@hmziqrs/brand-core/site-index";
-import { blogEntries, docsSite, groupTranslations, post } from "#lib/content.js";
+import { blogEntries, groupTranslations, post } from "#lib/content.js";
 import site from "#lib/site.js";
 import type { LayoutLoad } from "./$types";
-
-function ogSrc(pathname: string): string {
-  const clean = pathname.replace(/\/+$/, "");
-  return clean ? `/og${clean}.png` : "/og.png";
-}
 
 export const load: LayoutLoad = async ({ url, params }) => {
   const bare = stripLocale(url.pathname, locales, baseLocale);
@@ -64,8 +62,8 @@ export const load: LayoutLoad = async ({ url, params }) => {
       title: titleFor(brandkit_pages_nav_blog()),
       description: "Example posts, written in Markdown through the kit's blocks.",
     },
-    "/categories": { title: titleFor("Categories"), description: "Browse posts by category." },
-    "/tags": { title: titleFor("Tags"), description: "Browse posts by tag." },
+    "/categories": { title: titleFor(brandkit_pages_nav_categories()), description: "Browse posts by category." },
+    "/tags": { title: titleFor(brandkit_pages_nav_tags()), description: "Browse posts by tag." },
   };
   let title: string = siteName;
   let description: string | undefined = site.description;
@@ -93,14 +91,14 @@ export const load: LayoutLoad = async ({ url, params }) => {
     presentLocales = group ? Object.keys(group.byLocale) : undefined;
   } else if (bare.startsWith("/category/")) {
     const label = decodeURIComponent(bare.slice("/category/".length));
-    title = titleFor(label);
+    title = titleFor(`${label} · ${brandkit_pages_nav_categories()}`);
     const groups = await groupsOf();
     presentLocales = locales.filter((candidate) =>
       groups.some((group) => group.byLocale[candidate]?.metadata.category === label),
     );
   } else if (bare.startsWith("/tags/")) {
     const label = decodeURIComponent(bare.slice("/tags/".length));
-    title = titleFor(label);
+    title = titleFor(`${label} · ${brandkit_pages_nav_tags()}`);
     const groups = await groupsOf();
     presentLocales = locales.filter((candidate) =>
       groups.some((group) => (group.byLocale[candidate]?.metadata.tags ?? []).includes(label)),
@@ -116,9 +114,8 @@ export const load: LayoutLoad = async ({ url, params }) => {
     pathname: url.pathname,
     canonical: false,
     theme: false,
-    image: { src: ogSrc(url.pathname), width: 1200, height: 630, alt: title },
+    image: { src: ogPathFor(url.pathname), ...OG_SIZE, alt: title },
     twins: hasTwin ? { md: twinPath(url.pathname, ".md"), txt: twinPath(url.pathname, ".txt") } : undefined,
   };
-  const view = await docsSite();
-  return { head, locales: presentLocales, docSlugs: Object.keys(view.pages) };
+  return { head, locales: presentLocales };
 };

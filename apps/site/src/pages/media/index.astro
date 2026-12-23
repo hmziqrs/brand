@@ -2,12 +2,12 @@
 import { RotateCcw } from "@lucide/astro";
 import Wordmark from "#brand/components/wordmark.astro";
 import { Button } from "#brand/starwind/button/index.ts";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import ProjectRings from "../../components/motion/project-rings.astro";
-import ShortSample from "../../components/motion/short-sample.astro";
-import Splash from "../../components/motion/splash.astro";
-import Site from "../../layouts/Site.astro";
+import PageHero from "#src/components/page/page-hero.astro";
+import PageSection from "#src/components/page/page-section.astro";
+import ProjectRings from "#src/components/motion/project-rings.astro";
+import ShortSample from "#src/components/motion/short-sample.astro";
+import Splash from "#src/components/motion/splash.astro";
+import Site from "#src/layouts/Site.astro";
 
 const marks = [
   ["/media/logo/wordmark.svg", "Wordmark, SVG"],
@@ -21,7 +21,7 @@ const marks = [
 <Site title="Media assets" description="The live motion graphics, logos and link images behind every hmziq video.">
   <PageHero title="The raw files for every video." />
   <div class="pb-16 md:pb-24">
-    <PageSection title="Motion" layout="stack">
+    <PageSection title="Motion">
       <div class="grid items-start gap-6 lg:grid-cols-[1fr_17rem]">
         <figure class="min-w-0" data-asset>
           <div class="overflow-hidden rounded-card ring-1 ring-foreground/10" data-stage><Splash layout="wide" /></div>
@@ -66,7 +66,7 @@ const marks = [
       </figure>
     </PageSection>
 
-    <PageSection title="Logo" layout="stack">
+    <PageSection title="Logo">
       <div class="flex flex-col gap-6">
       <div class="grid gap-4 lg:grid-cols-2">
         <div class="dark grid min-h-52 place-items-center rounded-card bg-background text-display text-foreground ring-1 ring-foreground/10"><Wordmark name="hmziq" /></div>
@@ -78,7 +78,7 @@ const marks = [
       </div>
     </PageSection>
 
-    <PageSection title="Link image" layout="stack">
+    <PageSection title="Link image">
       <a href="/og.png" download class="group block max-w-3xl" aria-label="Download the link image">
         <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10 group-hover:ring-primary/50" />
       </a>

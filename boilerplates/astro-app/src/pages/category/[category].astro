@@ -1,13 +1,14 @@
 ---
-import Site from "../../layouts/Site.astro";
+import Site from "#src/layouts/Site.astro";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import PostList from "#brand/blocks/content/post-list.astro";
-import { blogGroups, blogItems } from "../../lib/site-index";
-import siteConfig from "../../site";
+import { blogGroups, blogItems } from "#src/lib/site-index";
+import siteConfig from "#src/site";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_categories } from "$paraglide/messages/brandkit_pages_nav_categories.js";
 
 type Props = Record<string, never>;
 
@@ -24,7 +25,7 @@ export async function getStaticPaths() {
 }
 
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath, trailingSlash: siteConfig.trailingSlash });
 const label = decodeURIComponent(Astro.params.category ?? "");
 const posts = (await blogItems(locale, (slug) => go("/blog/" + slug + "/"))).filter((post) => post.topic === label);
 const groups = await blogGroups();
@@ -34,13 +35,13 @@ const presentLocales = locales.filter((candidate) =>
 if (!posts.length) return Astro.redirect(go("/404"));
 ---
 
-<Site locales={presentLocales} head={{ title: brandkit_pages_head_title({ page: label, siteName: siteConfig.name }), description: siteConfig.description }}>
+<Site locales={presentLocales} head={{ title: brandkit_pages_head_title({ page: `${label} · ${brandkit_pages_nav_categories()}`, siteName: siteConfig.name }), description: siteConfig.description }}>
   <section class="pt-16 pb-32 md:pt-24">
     <Container size="wide">
       <PageIntro title={label} />
     </Container>
     <Container size="wide" class="mt-12">
-      <PostList posts={posts} variant="list" />
+      <PostList posts={posts} />
     </Container>
   </section>
 </Site>

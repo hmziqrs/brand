@@ -1,5 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { familyProblems, type Family, type Piece } from "../../../scripts/check-families.ts";
+import {
+  choiceProblems,
+  familyProblems,
+  loadChoices,
+  loadRoster,
+  loadStarterFiles,
+  starterProblems,
+  type Choice,
+  type Family,
+  type Piece,
+} from "../../../scripts/check-families.ts";
 
 const card: Piece = { name: "Card", role: "primitive", family: "card" };
 const tabs: Piece = { name: "Tabs", role: "recipe", family: "rail" };
@@ -92,5 +102,53 @@ describe("familyProblems", () => {
     expect(familyProblems(base({ families: [tabsDriver, cardFamily] }))).toEqual([
       'rail: recipe "Tabs driver=missing and Rail" uses driver=missing on Tabs, which family rail does not define',
     ]);
+  });
+});
+
+describe("choiceProblems", () => {
+  const choice: Choice = { job: "toc", needs: ["toc"], use: [{ piece: "Rail" }], avoid: ["Tabs"] };
+
+  test("accepts choices that name known pieces and share no need", () => {
+    expect(choiceProblems([choice], [card, tabs, rail])).toEqual([]);
+  });
+
+  test("reports an unknown piece, a shared need and a piece both used and avoided", () => {
+    const other: Choice = { job: "cards", needs: ["toc"], use: [{ piece: "Ghost" }], avoid: ["Rail"] };
+    expect(choiceProblems([choice, other], [card, tabs, rail])).toEqual([
+      "choices: cards names unknown piece Ghost",
+      "choices: cards avoids Rail, which another choice uses",
+      'choices: "toc" belongs to both toc and cards',
+    ]);
+  });
+});
+
+describe("starterProblems", () => {
+  const choice: Choice = { job: "hero", needs: ["hero"], use: [{ piece: "HeroShell" }], avoid: ["ProductHero"] };
+  const pieces: Piece[] = [{ name: "ProductHero", svelteFile: "blocks/sections/product-hero.svelte" }];
+  const problems = (source: string) => starterProblems(new Map([["page", source]]), [choice], pieces);
+
+  test.each([
+    'import ProductHero from "#brand/blocks/sections/product-hero.astro";',
+    "import Top from '$brand/blocks/sections/product-hero.svelte';",
+    'import { ProductHero } from "$brand/blocks/sections/index.js";',
+    'const hero = await import("$brand/blocks/sections/product-hero.svelte");',
+  ])("reports %s", (source) => {
+    expect(problems(source)).toEqual([
+      "page uses ProductHero, which packages/brand-roster/families.json says not to use",
+    ]);
+  });
+
+  test.each([
+    'import HeroShell from "#brand/blocks/site/hero-shell.astro";',
+    'import type { Visual } from "$brand/blocks/sections/product-hero.svelte";',
+  ])("accepts %s", (source) => {
+    expect(problems(source)).toEqual([]);
+  });
+
+  test("both starters use only the pieces the roster allows", () => {
+    const files = loadStarterFiles();
+    expect(files.has("boilerplates/astro-app/src/pages/index.astro")).toBe(true);
+    expect(files.has("boilerplates/svelte-app/src/routes/(site)/+page.svelte")).toBe(true);
+    expect(starterProblems(files, loadChoices(), loadRoster().pieces)).toEqual([]);
   });
 });

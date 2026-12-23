@@ -1,0 +1,198 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { runUpgrade, type UpgradeTools } from "../src/cli/upgrade.ts";
+
+let root = "";
+let counter = 0;
+let printed: string[] = [];
+
+beforeAll(() => {
+  root = mkdtempSync(join(tmpdir(), "brand-upgrade-"));
+  const keep = (...parts: unknown[]) => {
+    printed.push(parts.join(" "));
+  };
+  spyOn(console, "log").mockImplementation(keep);
+  spyOn(console, "error").mockImplementation(keep);
+});
+beforeEach(() => {
+  printed = [];
+});
+afterAll(() => {
+  rmSync(root, { recursive: true, force: true });
+});
+
+const git = (cwd: string, ...args: string[]) =>
+  Bun.spawnSync(["git", "-c", "user.name=t", "-c", "user.email=t@t.test", ...args], { cwd, stdout: "pipe" });
+
+const manifest = `{
+  "name": "site",
+  "scripts": { "check-types": "astro check", "build": "astro build" },
+  "dependencies": {
+    "@hmziqrs/brand-astro": "0.3.3",
+    "@hmziqrs/brand-core": "^0.3.3",
+    "@hmziqrs/brand-textures": "workspace:*",
+    "astro": "^7.0.0"
+  }
+}
+`;
+const checkRoot = "node_modules/@hmziqrs/brand-check";
+
+function site(extra: Record<string, string> = {}): string {
+  counter++;
+  const dir = join(root, `site-${counter}`);
+  const files = {
+    "package.json": manifest,
+    ".gitignore": "node_modules\n.astro\n",
+    ".astro/types.d.ts": "",
+    ".agents/skills/brand-ui/SKILL.md": "old",
+    [`${checkRoot}/package.json`]: '{ "name": "@hmziqrs/brand-check", "bin": { "hmziq-brand": "bin.js" } }',
+    [`${checkRoot}/dist/skills/brand-ui/SKILL.md`]: "new",
+    [`${checkRoot}/dist/skills/brand-migrate/SKILL.md`]: "new",
+    ...extra,
+  };
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  }
+  git(dir, "init", "-q");
+  git(dir, "add", ".");
+  git(dir, "commit", "-q", "-m", "start");
+  return dir;
+}
+
+const finding = (rule: string, level = "error") => ({ rule, level, file: "a.astro", message: "stop", snippet: rule });
+
+function fakeTools(reports: object[][], failing: string[] = [], versions: Record<string, string> = {}) {
+  const ran: string[] = [];
+  const left = [...reports];
+  const tools: UpgradeTools = {
+    latest: (name) => Promise.resolve(versions[name] ?? "0.4.0"),
+    run: (command, cwd) => {
+      if (command[0] === "git") {
+        const result = Bun.spawnSync([...command], { cwd, stdout: "pipe", stderr: "pipe" });
+        return { code: result.exitCode, stdout: result.stdout.toString() };
+      }
+      const line = command[0] === process.execPath ? `hmziq-brand ${command.slice(2).join(" ")}` : command.join(" ");
+      ran.push(line);
+      const stdout = line.startsWith("hmziq-brand check") ? JSON.stringify({ findings: left.shift() ?? [] }) : "";
+      return { code: failing.includes(line) ? 1 : 0, stdout };
+    },
+  };
+  return { tools, ran };
+}
+
+describe("upgrade", () => {
+  test("refuses to start outside git or on a dirty tree, and changes nothing", async () => {
+    const outside = join(root, "outside");
+    mkdirSync(outside);
+    writeFileSync(join(outside, "package.json"), manifest);
+    const { tools, ran } = fakeTools([]);
+    expect(await runUpgrade([], outside, tools)).toBe(2);
+    expect(printed.join("\n")).toContain("needs a git repository");
+
+    const dirty = site();
+    writeFileSync(join(dirty, "note.txt"), "x");
+    expect(await runUpgrade([], dirty, tools)).toBe(2);
+    expect(printed.join("\n")).toContain("?? note.txt");
+    expect(readFileSync(join(dirty, "package.json"), "utf8")).toBe(manifest);
+    expect(ran).toEqual([]);
+  });
+
+  test("--dry-run prints the steps and changes nothing", async () => {
+    const dir = site();
+    const { tools, ran } = fakeTools([]);
+    expect(await runUpgrade(["--dry-run"], dir, tools)).toBe(0);
+    expect(printed.join("\n").split("\n")).toEqual([
+      "1. hmziq-brand check, to record what already fails",
+      "2. set @hmziqrs/brand-* to 0.4.0 in package.json",
+      "3. bun install",
+      "4. delete .astro",
+      "5. refresh the brand skills in .agents/skills and .claude/skills",
+      "6. bun run check-types",
+      "7. bun run build",
+      "8. hmziq-brand check and hmziq-brand doctor, from the new version",
+    ]);
+    expect(ran).toEqual([]);
+    expect(existsSync(join(dir, ".astro"))).toBe(true);
+    expect(git(dir, "status", "--porcelain").stdout.toString()).toBe("");
+  });
+
+  test("--dry-run works on a dirty tree and leaves it as it is", async () => {
+    const dir = site();
+    writeFileSync(join(dir, "note.txt"), "x");
+    const { tools, ran } = fakeTools([]);
+    expect(await runUpgrade(["--dry-run"], dir, tools)).toBe(0);
+    expect(printed[0]).toContain("set @hmziqrs/brand-* to 0.4.0 in package.json");
+    expect(ran).toEqual([]);
+    expect(git(dir, "status", "--porcelain").stdout.toString()).toBe("?? note.txt\n");
+  });
+
+  test("keeps ranges and workspace links, clears caches and refreshes only the skills that are there", async () => {
+    const dir = site();
+    const { tools, ran } = fakeTools([[], []]);
+    expect(await runUpgrade([], dir, tools)).toBe(0);
+    const next = readFileSync(join(dir, "package.json"), "utf8");
+    expect(next).toBe(manifest.replaceAll("0.3.3", "0.4.0"));
+    expect(existsSync(join(dir, ".astro"))).toBe(false);
+    expect(readFileSync(join(dir, ".agents/skills/brand-ui/SKILL.md"), "utf8")).toBe("new");
+    expect(existsSync(join(dir, ".agents/skills/brand-migrate"))).toBe(false);
+    expect(existsSync(join(dir, ".claude"))).toBe(false);
+    expect(ran).toEqual([
+      "hmziq-brand check --json",
+      "bun install",
+      "bun run check-types",
+      "bun run build",
+      "hmziq-brand check --json",
+      "hmziq-brand doctor",
+    ]);
+    expect(git(dir, "log", "--oneline").stdout.toString().trim().split("\n")).toHaveLength(1);
+  });
+
+  test("lists only what the new version rejects, and fails", async () => {
+    const { tools } = fakeTools([[finding("colors")], [finding("colors"), finding("split-heading")]]);
+    expect(await runUpgrade([], site(), tools)).toBe(1);
+    const text = printed.join("\n");
+    expect(text).toContain("1 findings the old one did not (1 errors)");
+    expect(text).toContain("split-heading (1): stop");
+    expect(text).not.toContain("colors (1)");
+    expect(text).toContain("these fail: check.");
+  });
+
+  test("runs the later steps when one fails, and names it", async () => {
+    const { tools, ran } = fakeTools([[], []], ["bun run build"]);
+    expect(await runUpgrade([], site(), tools)).toBe(1);
+    expect(ran.at(-1)).toBe("hmziq-brand doctor");
+    expect(printed.join("\n")).toContain("these fail: build.");
+  });
+
+  test("stops after a failed install and says how to undo it", async () => {
+    const { tools, ran } = fakeTools([[]], ["bun install"]);
+    expect(await runUpgrade([], site(), tools)).toBe(1);
+    expect(ran.at(-1)).toBe("bun install");
+    expect(printed.join("\n")).toContain("git restore .");
+  });
+
+  test("does not start when the latest versions differ", async () => {
+    const { tools } = fakeTools([], [], { "@hmziqrs/brand-core": "0.3.9" });
+    const dir = site();
+    expect(await runUpgrade([], dir, tools)).toBe(2);
+    expect(printed.join("\n")).toContain("half published");
+    expect(readFileSync(join(dir, "package.json"), "utf8")).toBe(manifest);
+  });
+
+  test("keeps a cache folder that git tracks", async () => {
+    const dir = site({ "project.inlang/cache/plugin.js": "x" });
+    const { tools } = fakeTools([[], []]);
+    await runUpgrade([], dir, tools);
+    expect(existsSync(join(dir, "project.inlang/cache/plugin.js"))).toBe(true);
+  });
+
+  test("says so when everything is already on the latest version", async () => {
+    const { tools, ran } = fakeTools([], [], { "@hmziqrs/brand-astro": "0.3.3", "@hmziqrs/brand-core": "0.3.3" });
+    expect(await runUpgrade([], site(), tools)).toBe(0);
+    expect(printed.join("\n")).toContain("already on 0.3.3");
+    expect(ran).toEqual([]);
+  });
+});

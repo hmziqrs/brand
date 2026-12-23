@@ -22,7 +22,6 @@
   "brandkit_kit_changelog_fold": "Fold the older releases",
   "brandkit_kit_changelog_hide": "Hide the changes",
   "brandkit_kit_changelog_in": "in {kind}",
-  "brandkit_kit_changelog_kinds": "Kinds of change",
   "brandkit_kit_changelog_latest": "Latest",
   "brandkit_kit_changelog_latest_release": "Latest release",
   "brandkit_kit_changelog_open_older": [
@@ -95,6 +94,7 @@
   "brandkit_kit_docs_pages": "Docs pages",
   "brandkit_kit_docs_reviewed": "Reviewed {date}",
   "brandkit_kit_docs_search": "Search the docs",
+  "brandkit_kit_docs_search_empty": "No pages to search yet.",
   "brandkit_kit_docs_search_loading": "Searching…",
   "brandkit_kit_docs_search_placeholder": "Search docs…",
   "brandkit_kit_docs_updated": "Last updated {date}",
@@ -162,7 +162,6 @@
   "brandkit_kit_footer_socials": "Elsewhere",
   "brandkit_kit_form_actions_save_changes": "Save changes",
   "brandkit_kit_form_actions_unsaved": "You have unsaved changes",
-  "brandkit_kit_glyph_footer_hint": "Run the cursor through the name",
   "brandkit_kit_horizon_asleep_label": "The sun set below the horizon, with stars out",
   "brandkit_kit_horizon_awake_label": "A sun rising over the horizon, with rings of light around it",
   "brandkit_kit_install_docs": "Documentation",

@@ -3,47 +3,46 @@
 	import { siGithub } from 'simple-icons';
 	import { Button } from '$brand/ui/button/index.js';
 	import Section from '$brand/blocks/site/section.svelte';
-	import ProductHero from '$brand/blocks/sections/product-hero.svelte';
+	import HeroShell from '$brand/blocks/site/hero-shell.svelte';
+	import AccentTitle from '$brand/blocks/sections/accent-title.svelte';
 	import CatalogSection from '$brand/blocks/sections/catalog-section.svelte';
 	import StepsSection from '$brand/blocks/sections/steps-section.svelte';
-	import ShaderMaterial from '$brand/components/shader-material.svelte';
+	import CodeLines from '$brand/components/code-lines.svelte';
+	import CopyRow from '$brand/components/copy-row.svelte';
+	import ProductWindow from '$brand/components/product-window.svelte';
 	import StatTile from '$brand/components/stat-tile.svelte';
 	import BrandIcon from '$brand/components/brand-icon.svelte';
-	import TerminalWindow from '$brand/components/terminal-window.svelte';
-	import TerminalBody from '$brand/components/terminal-body.svelte';
-	import TerminalLine from '$brand/components/terminal-line.svelte';
-	import { localizeHref } from '$brand/i18n/href.js';
-	import { baseLocale } from '$paraglide/runtime.js';
 	import StepDemo from '#lib/step-demo.svelte';
-	import { install, landing } from '#lib/example.js';
+	import { landing } from '#lib/example.js';
+	import { siteGo } from '#lib/site-chrome.js';
+	import site from '#lib/site.js';
+	import siteSource from '#lib/site.ts?raw';
 
 	let { data } = $props();
 
-	const docAware = (href: string): string => {
-		if (href === '/docs' || href.startsWith('/docs/')) {
-			const slug = href.slice('/docs'.length).replace(/^\/|\/$/g, '');
-			if (slug && !data.docSlugs.includes(slug)) return localizeHref(href, baseLocale);
-		}
-		return localizeHref(href);
-	};
+	const go = $derived(siteGo(data.docSlugs));
+
+	const onMaterial = Boolean(site.material);
+	const siteCode = siteSource.split('\n').slice(0, 10).join('\n');
 
 	let picked = $state(landing.catalog.picked);
 </script>
 
-<ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} {install}>
+<HeroShell align="center" class="py-16 lg:pt-24">
+	{#snippet heading()}<AccentTitle title={landing.hero.title} accent={landing.hero.accent} class="max-w-[18ch] text-display font-semibold" />{/snippet}
 	{#snippet actions()}
-		<Button href={docAware('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
-		<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</Button>
+		<div class="flex flex-wrap justify-center gap-3">
+			<Button href={go('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
+			<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</Button>
+		</div>
 	{/snippet}
-	{#snippet stage()}<ShaderMaterial wash preset="white-sweep" />{/snippet}
-	{#snippet visual()}
-		<TerminalWindow title={landing.terminalTitle}>
-			<TerminalBody>
-				{#each landing.terminal as line, i (i)}<TerminalLine {line} />{/each}
-			</TerminalBody>
-		</TerminalWindow>
+	{#snippet note()}{#if site.footer.command}<CopyRow value={site.footer.command} kind="command" size="control" width="wide" copy="icon" class="max-w-[30rem] text-start" />{/if}{/snippet}
+	{#snippet aside()}
+		<ProductWindow panel={onMaterial} title="src/lib/site.ts" class={onMaterial ? 'p-4 sm:p-12' : undefined}>
+			<CodeLines code={siteCode} lang="typescript" />
+		</ProductWindow>
 	{/snippet}
-</ProductHero>
+</HeroShell>
 
 <CatalogSection
 	title={landing.catalog.title}
@@ -60,13 +59,13 @@
 </CatalogSection>
 
 <StepsSection title={landing.steps.title} steps={landing.steps.items}>
-	{#snippet actions()}<Button href={docAware('/docs/quick-start')} size="lg">{landing.steps.cta}<ArrowRight class="lucide" data-icon="inline-end" /></Button>{/snippet}
+	{#snippet actions()}<Button href={go('/docs/quick-start')} size="lg">{landing.steps.cta}<ArrowRight class="lucide" data-icon="inline-end" /></Button>{/snippet}
 	{#snippet demo(i)}<StepDemo {i} />{/snippet}
 </StepsSection>
 
 <Section title={landing.closing.title} layout="center" class="pb-24 sm:pb-32 [&>div]:gap-8">
 	<div class="flex flex-wrap justify-center gap-3">
-		<Button href={docAware('/docs/installation')} size="lg">{landing.closing.docs}</Button>
-		<Button href={localizeHref('/contact')} size="lg" variant="outline">{landing.closing.contact}</Button>
+		<Button href={go('/docs/installation')} size="lg">{landing.closing.docs}</Button>
+		<Button href={go('/contact')} size="lg" variant="outline">{landing.closing.contact}</Button>
 	</div>
 </Section>
