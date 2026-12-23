@@ -6,6 +6,20 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-23
+
+_Browser accessibility fixes and starter route cleanup._
+
+### Fixed
+
+- `TabStrip` segmented active items now use `text-foreground` in light mode (keeping `text-brand-ink` in dark mode) to meet WCAG AA contrast on the tinted active background.
+- `CopyRow` command and URL scroll regions now carry `tabindex="0"` for keyboard scrolling in both Astro and Svelte, with matching `a11y_no_noninteractive_tabindex` compiler filters in `brand-svelte` and `svelte-app`.
+- Block preview iframes on the docs site now mirror parent theme changes via `brand:theme-set`.
+
+### Removed
+
+- Removed leftover hardcoded `zh/feed.xml` and `zh/feed.atom` routes from `boilerplates/svelte-app`, which were superseded by the dynamic `[locale]` feed routes.
+
 ## [0.5.1] - 2026-12-23
 
 _RTL component fixes, consistent search modal spacing, and translated docs._

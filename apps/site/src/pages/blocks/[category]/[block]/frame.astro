@@ -42,9 +42,13 @@ const { entry } = Astro.props as { category: Category; entry: Entry };
           const dir = source.getAttribute("dir");
           if (dir) root.setAttribute("dir", dir);
           else root.removeAttribute("dir");
+          const isDark = source.matches(".dark");
+          if (root.matches(".dark") !== isDark) {
+            document.dispatchEvent(new CustomEvent("brand:theme-set", { detail: { mode: isDark ? "dark" : "light" } }));
+          }
         };
         mirror();
-        new MutationObserver(mirror).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+        new MutationObserver(mirror).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["lang", "dir", "class", "style"] });
       })();
     </script>
   </head>
