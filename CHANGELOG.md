@@ -6,6 +6,21 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+_RTL component fixes, consistent search modal spacing, and translated docs._
+
+### Fixed
+
+- `DocsSearch`, `CommandPalette`, and `SearchModal` now use consistent 24px inline rails, symmetric 48px header/footer bars, borderless unpadded search inputs, and `inset-x-0 mx-auto` `<dialog>` centering in RTL.
+- Fixed RTL layout, directional icons, and bidi isolation across `brand-core`, `brand-astro`, and `brand-svelte`: `Book` 3D rotation and faces, `Prose` inline code and table padding, `CodeBlock` pre direction, `Calendar` Arabic narrow weekday headers, `Carousel`, `Sheet`, `Sidebar`, `Tooltip`, `Progress`, `CopyRow`, `BigNumbers`, `RollingNumber`, `MetricTrend`, `Kbd`, `InputOtp`, `AppMock`, `PostHeader`, `CommentList`, `NotificationList`, `RailItem`, and `SurfaceTile`.
+- Fixed the `Slider` and `PostContents` infinite `MutationObserver` loop under RTL.
+
+### Changed
+
+- Localized all 66 docs pages into Arabic (`/ar/docs/...`) and Simplified Chinese (`/zh/docs/...`) with Paraglide messages, `[locale]/docs` routes, sitemap entries, and localized search.
+- Trimmed and redesigned `/rules/` (using `RingGauge` stats and an open unnumbered layout) and `/stack/` (using `Rings` and a cardless 3-column index with `simple-icons` glyphs).
+
 ## [0.5.0] - 2026-12-23
 
 _Support any locale without per-language code._
