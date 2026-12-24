@@ -109,7 +109,8 @@ function labelled(node: Node, root: Node): boolean {
   });
   if (byId) return true;
   if (closest(node.parent, (n) => n.name === "label" && squash(contentName(n)) !== "") !== undefined) return true;
-  const id = attr(node, "id");
+  // why: Starwind prints a control's id as data-id, and only its script sets the real id in the browser.
+  const id = attr(node, "id") ?? attr(node, "data-id");
   if (id === undefined) return false;
   const label = find(root, (n) => n.name === "label" && attr(n, "for") === id);
   return label !== undefined && squash(contentName(label)) !== "";
