@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compile } from "@inlang/paraglide-js";
@@ -42,12 +42,6 @@ export async function compileI18n(options: { force?: boolean; only?: string[] } 
     compiled.push(relative(root, outdir));
   }
   return compiled;
-}
-
-export function compiledDirs(): string[] {
-  return I18N_PROJECTS.map((entry) => join(root, entry.outdir)).filter(
-    (dir) => existsSync(dir) && statSync(dir).isDirectory() && readdirSync(dir).length > 0,
-  );
 }
 
 if (import.meta.main) {
