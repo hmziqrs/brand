@@ -1,5 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { INGOT_FLAT_MAX, ingotStyle, ingotTone } from "../src/logo";
+import { FAMILY_MARK_SQUARE, INGOT_FLAT_MAX, ingotStyle, ingotTone, paint } from "../src/logo";
+
+describe("FAMILY_MARK_SQUARE", () => {
+  it("resolves directly to the canonical orange without depending on theme vars", () => {
+    expect(FAMILY_MARK_SQUARE).toBe("oklch(0.72 0.165 52)");
+    expect(paint(FAMILY_MARK_SQUARE)).toBe("oklch(0.72 0.165 52)");
+  });
+});
 
 describe("ingotStyle", () => {
   it("wears the flat tone and no image at 20px and under", () => {

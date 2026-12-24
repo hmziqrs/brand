@@ -23,7 +23,7 @@ import type {
 import type { DonateOption } from "../donate/chains.ts";
 import type { FirebaseAnalyticsConfig, FirebaseAnalyticsInput } from "../firebase-analytics.ts";
 import type { ShaderMountLabels } from "../shaders/mount.ts";
-import type { LogoLook } from "../logo.ts";
+import type { LogoColor, LogoLook } from "../logo.ts";
 import type { LineArtKind } from "../motion/line-art.ts";
 import type { RingMotion, RingPreset } from "../motion/rings.ts";
 import type { SceneKind } from "../motion/scenes/index.ts";
@@ -156,6 +156,7 @@ export type MarkProps = {
   symbol: string;
   size?: number;
   material?: string | null;
+  square?: LogoColor;
   look?: Partial<LogoLook>;
   paused?: boolean;
 };

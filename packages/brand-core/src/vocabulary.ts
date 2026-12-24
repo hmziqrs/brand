@@ -117,4 +117,5 @@ export interface FamilyEntry {
   readonly note: string;
   readonly material: string | null;
   readonly maker?: string;
+  readonly square?: string;
 }

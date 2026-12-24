@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { FAMILY_MARK_SQUARE } from "@hmziqrs/brand-core/logo";
 import type { FooterFamilyProps } from "@hmziqrs/brand-core/props";
 import { brandkit_kit_footer_family } from "$paraglide/messages/brandkit_kit_footer_family.js";
 import { cn } from "#brand/brand-utils.ts";
@@ -26,7 +27,7 @@ const others = sites ?? config.family.sites.filter((f) => f.id !== leaveOut && f
         {others.map((f) => (
           <li>
             <a href={f.href} target="_blank" rel="noopener noreferrer" dir="ltr" class={cn(footerLinkBox, "inline-flex items-center gap-2 text-sm")}>
-              <Mark symbol={f.symbol} material={f.material} size={24} />
+              <Mark symbol={f.symbol} material={f.material} square={f.square ?? FAMILY_MARK_SQUARE} size={24} />
               <span class={footerLinkText}>{f.name}</span>
             </a>
           </li>

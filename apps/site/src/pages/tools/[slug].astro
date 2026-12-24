@@ -1,4 +1,7 @@
 ---
+import Container from "#brand/blocks/site/container.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
+import { type } from "@hmziqrs/brand-core/recipes";
 import Site from "#src/layouts/Site.astro";
 import LogoTweaker from "#src/lib/tools/logo-tweaker.svelte";
 import LatticeTweaker from "#src/lib/tools/lattice-tweaker.svelte";
@@ -7,21 +10,24 @@ import ShaderStudio from "#src/lib/tools/shader-studio.svelte";
 import CarbonTweaker from "#src/lib/tools/carbon-tweaker.svelte";
 import MaterialTextTweaker from "#src/lib/tools/material-text-tweaker.svelte";
 import TweaksPanel from "#src/lib/tools/tweaks-panel.svelte";
-import { tools, toolsCopy, tweaksDemoConfig } from "#src/lib/tools.ts";
+import { tools, toolsCopy, tweaksDemoConfig, tweaksDemoRows } from "#src/lib/tools.ts";
 
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
 }
 
 const { tool } = Astro.props;
+const tabs = tools.map(({ slug, tab }) => ({ value: slug, label: tab, href: `/tools/${slug}/` }));
 ---
 
-<Site title={tool.name} description={tool.line} closing={false} noindex>
-  <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 pt-24 pb-16">
-    <header class="flex flex-col gap-2">
-      <h1 class="text-title font-medium break-words">{tool.name}</h1>
-      <p>{tool.line}</p>
-      <a class="underline underline-offset-4" href="/tools/">{toolsCopy.allTools}</a>
+<Site title={tool.name} description={toolsCopy.pageDescription(tool.line)} closing={false}>
+  <Container size="wide" class="flex flex-col gap-4 pt-6 pb-16 lg:h-[calc(100dvh-var(--nav-h))] lg:min-h-[40rem] lg:pb-6">
+    <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div class="flex flex-col gap-1">
+        <h1 class={type.section}>{tool.name}</h1>
+        <p class={type.small}>{tool.line}</p>
+      </div>
+      <TabStrip driver="route" variant="segmented" label={toolsCopy.switcher} items={tabs} value={tool.slug} class="min-w-0" data-tool-switcher />
     </header>
     {tool.slug === "logo-tweaker" && <LogoTweaker client:only="svelte" />}
     {tool.slug === "lattice-tweaker" && <LatticeTweaker client:only="svelte" />}
@@ -29,10 +35,14 @@ const { tool } = Astro.props;
     {tool.slug === "shader-studio" && <ShaderStudio client:only="svelte" />}
     {tool.slug === "carbon-tweaker" && <CarbonTweaker client:only="svelte" />}
     {tool.slug === "material-text-tweaker" && <MaterialTextTweaker client:only="svelte" />}
-    {tool.slug === "tweaks-panel" && <TweaksPanel client:only="svelte" config={tweaksDemoConfig} />}
-  </section>
+    {tool.slug === "tweaks-panel" && <TweaksPanel client:only="svelte" config={tweaksDemoConfig} rows={tweaksDemoRows} />}
+  </Container>
 </Site>
 
 <script>
-  import "#src/lib/brand-site.ts";
+  import { onPage } from "@hmziqrs/brand-core/page";
+
+  onPage(() => {
+    document.querySelector("[data-tool-switcher] [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  });
 </script>

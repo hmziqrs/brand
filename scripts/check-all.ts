@@ -37,6 +37,7 @@ const wave1: readonly Task[] = [
   { name: "test:roster", command: ["bun", "run", "--filter", "@hmziqrs/brand-roster", "test"] },
   { name: "test:check:dist", command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test:dist"] },
   { name: "test:astro", command: ["bun", "run", "--filter", "@hmziqrs/brand-astro", "test"] },
+  { name: "test:site", command: ["bun", "run", "--filter", "brand-site", "test"] },
   {
     name: "check:kit:svelte",
     command: [

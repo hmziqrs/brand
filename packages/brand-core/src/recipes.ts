@@ -58,14 +58,15 @@ export const chip =
 export const chipGroup = "flex flex-wrap gap-2";
 
 export const tabStrip = {
-  segmented: "inline-flex h-9 w-fit max-w-full min-w-0 items-center gap-1 overflow-x-auto rounded-control border p-1",
-  line: "flex gap-6 overflow-x-auto border-b",
+  segmented:
+    "inline-flex h-9 w-fit max-w-full min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden scrollbar-none rounded-control border p-1",
+  line: "flex max-w-full min-w-0 gap-6 overflow-x-auto overflow-y-hidden scrollbar-none border-b",
 } as const;
 
 export const tabStripItem = {
   segmented:
     "inline-flex h-full shrink-0 items-center justify-center whitespace-nowrap rounded-control-inner px-3 [&>svg]:me-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-foreground aria-selected:bg-primary/10 aria-selected:text-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground dark:aria-pressed:bg-primary/20 dark:aria-pressed:text-brand-ink dark:aria-selected:bg-primary/20 dark:aria-selected:text-brand-ink dark:aria-[current=page]:bg-primary/20 dark:aria-[current=page]:text-brand-ink",
-  line: "-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground aria-selected:border-primary aria-selected:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground",
+  line: "flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground aria-selected:border-primary aria-selected:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground",
 } as const;
 
 export const signatureSize = (name: string): string =>

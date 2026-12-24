@@ -49,7 +49,7 @@
   "site_rules_measured_2_why": "另外九份副本，代码完全相同，只删掉注释。每次运行都通过了隐藏的 28 项测试。",
   "site_rules_measured_3_rule": "2,564 个越界值清零。",
   "site_rules_measured_3_why": "横跨 459 个文件，令牌集封闭并启用检查后。",
-  "site_rules_measured_4_rule": "28 道检查关卡并行运行。",
+  "site_rules_measured_4_rule": "29 道检查关卡并行运行。",
   "site_rules_measured_4_why": "lint、类型检查、测试、对比度、资源、a11y、标记一致性和打包 tarball 检查一起运行，约一分钟完成。",
   "site_rules_measured_5_rule": "963 KB 的客户端语法高亮降到了 2.1 KB。",
   "site_rules_measured_5_why": "SSR 同步高亮；浏览器只在代码块挂载时才加载 Shiki 和对应语言语法。",

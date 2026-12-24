@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { untrack } from "svelte";
-	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { siGithub } from "@hmziqrs/brand-core/brand-icons";
-	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Rings from "$brand/components/rings.svelte";
 	import Scene from "$brand/components/scene.svelte";
@@ -12,7 +10,8 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziqrs/brand-core/motion/scenes/lattice";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved";
-	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
+	import { latticeSketch } from "./lattice-sketch";
+	import Tweaker, { Choice, Group, Looks, Setting } from "./tweaker-parts.svelte";
 
 	type Key = keyof LatticeSettings;
 
@@ -33,7 +32,7 @@
 	};
 
 	const presets: { name: string; note: string; settings: Partial<LatticeSettings> }[] = [
-		{ name: "Previous", note: "The one from before, to start from.", settings: {} },
+		{ name: "Brand default", note: "The lattice as the kit ships it.", settings: {} },
 		{ name: "Fewer atoms", note: "A smaller ball.", settings: { atoms: 2, iron: 0.085, oxygen: 0.045 } },
 		{ name: "Smaller atoms", note: "Same ball, smaller dots.", settings: { iron: 0.07, oxygen: 0.035 } },
 		{ name: "More room", note: "Atoms further apart.", settings: { atoms: 2.2, spacing: 1.4, iron: 0.08, oxygen: 0.04 } },
@@ -71,6 +70,16 @@
 	}
 
 	const counts = $derived.by(() => latticeModel(s));
+	const current = $derived(JSON.stringify(s));
+	const items = $derived(
+		presets.map((p) => ({
+			name: p.name,
+			note: p.note,
+			active: current === JSON.stringify({ ...latticeDefaults, ...p.settings }),
+			pick: () => (s = { ...latticeDefaults, ...p.settings }),
+		})),
+	);
+	const settingsOf = (name: string) => ({ ...latticeDefaults, ...presets.find((p) => p.name === name)?.settings });
 
 	function load(pasted: unknown): string | undefined {
 		const source = (pasted as { lattice?: unknown })?.lattice ?? pasted;
@@ -92,9 +101,9 @@
 	}
 </script>
 
-{#snippet scene()}
+{#snippet scene(className: string)}
 	{#key mode}
-		<Scene kind="lattice" seed="acme" settings={s} class="aspect-[520/440] w-full">
+		<Scene kind="lattice" seed="acme" settings={s} class={className}>
 			{#snippet fallback()}
 				<Rings seed="acme" />
 			{/snippet}
@@ -102,34 +111,33 @@
 	{/key}
 {/snippet}
 
-{#snippet preview()}
-	<div class="flex flex-col gap-4">
-		<div class="flex flex-wrap items-center gap-3">
-			<TabStrip variant="segmented" driver="pressed"
-				label="Show"
-				items={[
-					{ value: "lattice", label: "Just the lattice" },
-					{ value: "hero", label: "In the hero" },
-				]}
-				value={view}
-				onvaluechange={(v) => (view = v as "lattice" | "hero")}
-			/>
-			<TabStrip variant="segmented" driver="pressed"
-				label="Mode"
-				items={[
-					{ value: "dark", label: "Dark" },
-					{ value: "light", label: "Light" },
-				]}
-				value={mode}
-				onvaluechange={(v) => (mode = v as "dark" | "light")}
-			/>
-		</div>
-		<div class={cn(mode, "overflow-hidden rounded-card border", view === "lattice" ? "p-6 sm:p-12" : "py-12")}>
-			{#if view === "lattice"}
-				<div class="mx-auto max-w-xl">
-					{@render scene()}
-				</div>
-			{:else}
+{#snippet toolbar()}
+	<TabStrip variant="segmented" driver="pressed"
+		label="Show"
+		items={[
+			{ value: "lattice", label: "Just the lattice" },
+			{ value: "hero", label: "In the hero" },
+		]}
+		value={view}
+		onvaluechange={(v) => (view = v as "lattice" | "hero")}
+	/>
+	<TabStrip variant="segmented" driver="pressed"
+		label="Mode"
+		items={[
+			{ value: "dark", label: "Dark" },
+			{ value: "light", label: "Light" },
+		]}
+		value={mode}
+		onvaluechange={(v) => (mode = v as "dark" | "light")}
+	/>
+{/snippet}
+
+{#snippet stage()}
+	{#if view === "lattice"}
+		<div class="absolute inset-0 p-3 sm:p-6">{@render scene("size-full")}</div>
+	{:else}
+		<div class="flex min-h-full items-center py-8">
+			<div class="w-full">
 				<Hero>
 					{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
 					{#snippet lede()}Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away.{/snippet}
@@ -141,79 +149,85 @@
 						</Button>
 					{/snippet}
 					{#snippet note()}<HeroNote>Free and open source. MIT or Apache-2.0.</HeroNote>{/snippet}
-					{#snippet aside()}{@render scene()}{/snippet}
+					{#snippet aside()}{@render scene("aspect-[520/440] w-full")}{/snippet}
 				</Hero>
-			{/if}
+			</div>
 		</div>
-		<p class="text-sm text-muted-foreground tabular-nums">
-			{counts.iron.length} iron · {counts.oxygen.length} oxygen · {counts.bonds.length / 6} bonds
-		</p>
-	</div>
+	{/if}
+{/snippet}
+
+{#snippet foot()}
+	<p class="tabular-nums">{counts.iron.length} iron atoms, {s.oxygen > 0 ? counts.oxygen.length : 0} oxygen atoms and {s.bonds > 0 ? counts.bonds.length / 6 : 0} bonds.</p>
 {/snippet}
 
 {#snippet atomsGroup()}
-	{@render Setting(slider("atoms", "How many atoms", () => `${counts.iron.length + counts.oxygen.length}`))}
-	{@render Setting(slider("spacing", "Room between atoms", times))}
-	{@render Setting(slider("iron", "Iron (orange) size", size))}
-	{@render Setting(slider("oxygen", "Oxygen (grey) size", size))}
-	{@render Setting(slider("oxygenTone", "Oxygen grey strength", percent))}
+	{@render Setting(slider("atoms", "Atoms", () => `${counts.iron.length + counts.oxygen.length}`))}
+	{@render Setting(slider("spacing", "Spacing", times))}
+	{@render Setting(slider("iron", "Iron size", size))}
+	{@render Setting(slider("oxygen", "Oxygen size", size))}
+	{@render Setting(slider("oxygenTone", "Oxygen strength", percent))}
 {/snippet}
 
 {#snippet linesGroup()}
 	{@render Setting(slider("bonds", "Bond thickness", px))}
 	{@render Setting(slider("bondTone", "Bond strength", percent))}
-	{@render Setting(slider("cell", "Cell outline thickness", px))}
-	{@render Setting(slider("cellTone", "Cell near edges strength", percent))}
-	{@render Setting(slider("cellBack", "Cell far edges strength", (v) => (v === 0 ? "Hidden" : percent(v))))}
+	{@render Setting(slider("cell", "Cell outline", px))}
+	{@render Setting(slider("cellTone", "Near edges", percent))}
+	{@render Setting(slider("cellBack", "Far edges", (v) => (v === 0 ? "Hidden" : percent(v))))}
 	{@render Setting(slider("fade", "Far side fades", percent))}
 {/snippet}
 
 {#snippet movementGroup()}
-	<TabStrip variant="segmented" driver="pressed"
-		label="Movement"
-		items={[
+	{@render Choice({
+		label: "Movement",
+		value: s.turn > 0 ? "turns" : "still",
+		options: [
 			{ value: "turns", label: "Turns" },
 			{ value: "still", label: "Still" },
-		]}
-		value={s.turn > 0 ? "turns" : "still"}
-		onvaluechange={(v) => {
+		],
+		onChange: (v) => {
 			if (v === "still") lastTurn = s.turn || lastTurn;
 			set({ turn: v === "still" ? 0 : lastTurn });
-		}}
-	/>
-	{#if s.turn > 0}
-		{@render Setting({ label: "One full turn takes", value: s.turn, min: 20, max: ranges.turn.max, step: ranges.turn.step, format: seconds, onChange: (v) => set({ turn: v }) })}
-	{/if}
-	{@render Setting(slider("tilt", "Leans toward you", (v) => `${v}°`))}
-{/snippet}
-
-{#snippet settings()}
-	<section class="flex flex-col gap-4">
-		<div class="flex items-center justify-between gap-4">
-			<h2 class="text-base font-medium">Start from</h2>
-			<Button variant="ghost" size="sm" onclick={() => (s = latticeDefaults)} class="text-muted-foreground">
-				<RotateCcw class="lucide" data-icon="inline-start" />
-				Start again
-			</Button>
-		</div>
-		<div class="flex flex-wrap gap-2">
-			{#each presets as p, i (i)}
-				<Button variant="outline" size="sm" title={p.note} onclick={() => (s = { ...latticeDefaults, ...p.settings })}>
-					{p.name}
-				</Button>
-			{/each}
-		</div>
-	</section>
-
-	{@render Group({ title: "Atoms", note: "Iron is orange, oxygen is grey.", children: atomsGroup })}
-	{@render Group({
-		title: "Lines",
-		note: "Bonds join each oxygen to its nearest iron. The cell is the football around the atoms: 20 six-sided faces and 12 five-sided ones.",
-		children: linesGroup,
+		},
 	})}
-	{@render Group({ title: "Movement", children: movementGroup })}
-
-	<ExportBox name="lattice" settings={{ lattice: s }} {code} onLoad={load} />
+	{#if s.turn > 0}
+		{@render Setting({ label: "One turn takes", value: s.turn, min: 20, max: ranges.turn.max, step: ranges.turn.step, format: seconds, onChange: (v) => set({ turn: v }) })}
+	{/if}
+	{@render Setting(slider("tilt", "Tilt", (v) => `${v}°`))}
 {/snippet}
 
-{@render TweakerPage({ preview, children: settings })}
+{#snippet picture(name: string)}
+	{const settings = $derived(settingsOf(name))}
+	{const sketch = $derived(latticeSketch(settings))}
+	<svg viewBox={sketch.viewBox} class="h-full w-auto py-2" fill="none" stroke-linecap="round">
+		{#if settings.bonds > 0}<path d={sketch.bonds} stroke="var(--foreground)" stroke-width="0.03" opacity={settings.bondTone} />{/if}
+		{#each [{ side: "far", opacity: 0.4 }, { side: "near", opacity: 1 }] as const as layer (layer.side)}
+			<g opacity={layer.opacity}>
+				{#if settings.oxygen > 0}<path d={sketch.oxygen[layer.side]} stroke="var(--muted-foreground)" stroke-width={(settings.oxygen * 2) / settings.spacing} />{/if}
+				<path d={sketch.iron[layer.side]} stroke="var(--primary)" stroke-width={(settings.iron * 2) / settings.spacing} />
+			</g>
+		{/each}
+	</svg>
+{/snippet}
+
+{#snippet looks()}
+	{@render Looks({ items, picture })}
+{/snippet}
+
+<Tweaker
+	name="lattice"
+	settings={{ lattice: s }}
+	{code}
+	onLoad={load}
+	onReset={() => (s = latticeDefaults)}
+	open={["Atoms", "Lines"]}
+	stageClass={mode}
+	{toolbar}
+	{stage}
+	{foot}
+	{looks}
+>
+	{@render Group({ title: "Atoms", note: "Iron is orange, oxygen is grey.", children: atomsGroup })}
+	{@render Group({ title: "Lines", note: "Bonds join each oxygen to its nearest iron. The cell is the football shape around the atoms.", children: linesGroup })}
+	{@render Group({ title: "Movement", children: movementGroup })}
+</Tweaker>

@@ -49,7 +49,7 @@
   "site_rules_measured_2_why": "Nine more copies, identical code, only the comments removed. Every run passed a hidden 28-part test.",
   "site_rules_measured_3_rule": "2,564 off-scale values became 0.",
   "site_rules_measured_3_why": "Across 459 files, once the token set was closed and checked.",
-  "site_rules_measured_4_rule": "28 check gates run in parallel.",
+  "site_rules_measured_4_rule": "29 check gates run in parallel.",
   "site_rules_measured_4_why": "Lint, typechecks, tests, contrast, assets, a11y, markup parity and packed tarball checks run together in around a minute.",
   "site_rules_measured_5_rule": "963 KB of client syntax highlighting became 2.1 KB.",
   "site_rules_measured_5_why": "SSR highlights synchronously; the browser loads Shiki and each grammar only when a code block mounts.",

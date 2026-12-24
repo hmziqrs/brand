@@ -12,6 +12,7 @@
     "dev": "astro dev --port 4323",
     "build": "bun ../../scripts/ensure-built.ts && astro build",
     "preview": "astro preview --port 4323",
+    "test": "bun test test",
     "typecheck": "astro check --minimumFailingSeverity hint",
     "render:og": "bun scripts/render-og.ts"
   },

@@ -9,7 +9,9 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "$paraglide/*": ["./src/paraglide/*"]
+      "$paraglide/*": ["./src/paraglide/*"],
+      "$brand/*": ["../../packages/brand-svelte/src/lib/*"],
+      "#tweakers/*": ["../../packages/brand-svelte/src/lib/tweakers/*"]
     }
   }
 }

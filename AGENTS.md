@@ -1,7 +1,7 @@
 # AGENTS.md
 
 - Bun only: `bun install`, `bun add`, `bun run <script>`, `bun file.ts`, `bunx`. Never npm, npx, yarn, pnpm or node.
-- After every edit run `bun run lint` (`ensure-built.ts`, `sync-kits.ts`, `bun lint`, `lint-brand.ts`); before you finish run `bun run check` (`scripts/check-all.ts`, 28 parallel gates). `bun run test` runs all 6 package test suites in parallel (`scripts/test-all.ts`). Fix what they report; never pass `--fix` or `--write` to a gate.
+- After every edit run `bun run lint` (`ensure-built.ts`, `sync-kits.ts`, `bun lint`, `lint-brand.ts`); before you finish run `bun run check` (`scripts/check-all.ts`, 29 parallel gates). `bun run test` runs all 7 test suites in parallel (`scripts/test-all.ts`). Fix what they report; never pass `--fix` or `--write` to a gate.
 - `bun lint` (`bunfig.toml`) limits: `complexity <= 15` (`8` strict), `max-depth <= 3`, `max-params <= 5` (`3` strict), `max-lines-per-function <= 100` (`50` strict), no `any`/`!`/`console` in `**/src/**`.
 - No other docs: read the code, its types and the check output.
 - Before building UI, load `brand-ui` (`skills/brand-ui/SKILL.md`); use `bunx hmziq-brand find` / `show` and direct subpath imports (`#brand/*`, `@hmziqrs/brand-svelte/*`).

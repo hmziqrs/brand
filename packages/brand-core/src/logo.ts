@@ -195,6 +195,8 @@ export const SIGNATURE_CLASS = "block pb-[0.2em] leading-[0.74] tracking-[-0.05e
 
 export const INGOT_FLAT_MAX = 20;
 
+export const FAMILY_MARK_SQUARE = "oklch(0.72 0.165 52)";
+
 const INGOT_FALLBACK_TONE = "rgb(64 64 64)";
 
 export const ingotTone = (material: string): string => ingotToneByMaterial[material] ?? INGOT_FALLBACK_TONE;

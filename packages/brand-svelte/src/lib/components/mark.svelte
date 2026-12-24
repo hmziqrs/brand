@@ -14,6 +14,7 @@
 		symbol,
 		size = 20,
 		material,
+		square,
 		look,
 		paused = false,
 		class: className,
@@ -39,7 +40,7 @@
 		dir="ltr"
 		data-material={ingot ? resolvedMaterial : undefined}
 		aria-hidden="true"
-		style={styleText({ fontSize: `${size}px`, ...ingot, ...style })}
+		style={styleText({ fontSize: `${size}px`, ...ingot, ...(square ? { "--mark-square": paint(square) } : {}), ...style })}
 		class={cn(
 			MARK_CLASS,
 			!ingot && "bg-foreground text-background",
