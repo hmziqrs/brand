@@ -74,6 +74,23 @@ describe("DocsSearch", () => {
   }, 15_000);
 });
 
+describe("ReadingShell", () => {
+  const namesOf = (html: string) =>
+    [...html.matchAll(/<aside\b([^>]*)>/g)].map(([, attributes = ""]) => /aria-label="([^"]*)"/.exec(attributes)?.[1]);
+  const slots = { start: "<p>Menu</p>", end: "<p>Contents</p>" };
+
+  it("gives its two side landmarks different names", async () => {
+    expect(namesOf(await draw("blocks/content/reading-shell.astro", {}, slots))).toEqual(["Pages", "On this page"]);
+  }, 15_000);
+
+  it("names the side columns of the other layouts only when asked", async () => {
+    const shell = (props: Record<string, unknown>) =>
+      draw("blocks/content/reading-shell.astro", { railAt: "lg", ...props }, slots);
+    expect(namesOf(await shell({}))).toEqual([undefined, undefined]);
+    expect(namesOf(await shell({ labels: { menu: "Series", contents: "Sources" } }))).toEqual(["Series", "Sources"]);
+  });
+});
+
 describe("DocsLayout", () => {
   it("keeps the group and the locale as search metadata, and out of the indexed text", async () => {
     const page = {

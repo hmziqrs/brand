@@ -46,7 +46,7 @@ const mainClass = measure ? "min-w-0 max-w-[46rem] pb-24" : "min-w-0 pb-24";
   <div {...rest} data-slot="reading-shell" data-docs-grid class={cn("grid gap-12 pt-12", columns, className)}>
     {
       hasStart && (
-        <aside data-slot="reading-shell-start" data-pagefind-ignore class={startClass}>
+        <aside data-slot="reading-shell-start" aria-label={menu ? menuLabel : labels?.menu} data-pagefind-ignore class={startClass}>
           {
             menu && (
               <button
@@ -85,7 +85,7 @@ const mainClass = measure ? "min-w-0 max-w-[46rem] pb-24" : "min-w-0 pb-24";
     </article>
     {
       hasEnd && (
-        <aside data-slot="reading-shell-end" data-pagefind-ignore class="hidden min-w-0 @min-[60rem]:lg:block">
+        <aside data-slot="reading-shell-end" aria-label={menu ? contentsLabel : labels?.contents} data-pagefind-ignore class="hidden min-w-0 @min-[60rem]:lg:block">
           <div class="sticky top-(--reading-top) max-h-[calc(100vh-var(--reading-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
             <Fragment set:html={endHtml} />
           </div>

@@ -64,7 +64,7 @@
 <div data-slot="reading-shell-frame" class="@container">
 	<div {...rest} data-slot="reading-shell" data-docs-grid class={cn("grid gap-12 pt-12", columns, className)}>
 		{#if start}
-			<aside data-slot="reading-shell-start" data-pagefind-ignore class={startClass}>
+			<aside data-slot="reading-shell-start" aria-label={railAt === "md" ? menuLabel : labels?.menu} data-pagefind-ignore class={startClass}>
 				{#if railAt === "md"}
 					<button
 						type="button"
@@ -98,7 +98,7 @@
 			{@render children?.()}
 		</article>
 		{#if end}
-			<aside data-slot="reading-shell-end" data-pagefind-ignore class="hidden min-w-0 @min-[60rem]:lg:block">
+			<aside data-slot="reading-shell-end" aria-label={railAt === "md" ? contentsLabel : labels?.contents} data-pagefind-ignore class="hidden min-w-0 @min-[60rem]:lg:block">
 				<div class="sticky top-(--reading-top) max-h-[calc(100vh-var(--reading-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
 					{@render end()}
 				</div>
