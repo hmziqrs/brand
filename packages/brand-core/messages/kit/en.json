@@ -307,6 +307,7 @@
   "brandkit_kit_shader_recipe_invalid": "That recipe could not be loaded.",
   "brandkit_kit_shader_recipes_downloaded": "Recipes downloaded.",
   "brandkit_kit_shader_settings_restore_failed": "Previous settings could not be restored.",
+  "brandkit_kit_shader_slow": "Still starting WebGPU. This is taking longer than usual.",
   "brandkit_kit_shader_starting": "Starting WebGPU.",
   "brandkit_kit_shader_static_image": "Static image. No shader device or animation loop.",
   "brandkit_kit_shader_static_preview": "Static preset preview",

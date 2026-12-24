@@ -299,6 +299,7 @@
   "brandkit_kit_shader_recipe_invalid": "无法加载该配方。",
   "brandkit_kit_shader_recipes_downloaded": "配方已下载。",
   "brandkit_kit_shader_settings_restore_failed": "无法恢复之前的设置。",
+  "brandkit_kit_shader_slow": "仍在启动 WebGPU，所需时间比平时更长。",
   "brandkit_kit_shader_starting": "正在启动 WebGPU。",
   "brandkit_kit_shader_static_image": "静态图片。无着色器设备或动画循环。",
   "brandkit_kit_shader_static_preview": "静态预设预览",

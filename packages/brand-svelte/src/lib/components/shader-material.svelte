@@ -10,6 +10,7 @@
 	import { brandkit_kit_shader_play } from "$paraglide/messages/brandkit_kit_shader_play.js";
 	import { brandkit_kit_shader_waiting } from "$paraglide/messages/brandkit_kit_shader_waiting.js";
 	import { brandkit_kit_shader_starting } from "$paraglide/messages/brandkit_kit_shader_starting.js";
+	import { brandkit_kit_shader_slow } from "$paraglide/messages/brandkit_kit_shader_slow.js";
 	import { brandkit_kit_shader_ready } from "$paraglide/messages/brandkit_kit_shader_ready.js";
 	import { brandkit_kit_shader_static_image } from "$paraglide/messages/brandkit_kit_shader_static_image.js";
 	import { brandkit_kit_shader_poster_failed } from "$paraglide/messages/brandkit_kit_shader_poster_failed.js";
@@ -63,6 +64,7 @@
 		pauseLabel: labels?.pauseLabel ?? brandkit_common_pause(),
 		waiting: labels?.waiting ?? brandkit_kit_shader_waiting(),
 		starting: labels?.starting ?? brandkit_kit_shader_starting(),
+		slow: labels?.slow ?? brandkit_kit_shader_slow(),
 		ready: labels?.ready ?? brandkit_kit_shader_ready(),
 		staticImage: labels?.staticImage ?? brandkit_kit_shader_static_image(),
 		posterFailed: labels?.posterFailed ?? brandkit_kit_shader_poster_failed(),
