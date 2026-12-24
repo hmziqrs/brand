@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, expect, test } from "bun:test";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/svelte";
+import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/svelte";
 import { compile } from "svelte/compiler";
 import LatticeTweaker from "./lattice-tweaker.svelte";
 import LogoTweaker from "./logo-tweaker.svelte";
@@ -111,4 +111,47 @@ test("the lattice tool exports code that Svelte compiles", () => {
   expect(() => compile(code, {})).not.toThrow();
   expect(code).toContain("<Scene");
   expect(code).not.toContain("className");
+});
+
+function stickyPanel(container: HTMLElement) {
+  const panel = container.querySelector<HTMLElement>('[data-slot="workbench-panel"]');
+  const bar = panel?.firstElementChild;
+  if (!panel || !(bar instanceof HTMLElement)) throw new Error("the workbench has no panel bar");
+  bar.style.position = "sticky";
+  bar.style.top = "300px";
+  return { panel, bar, scrollBy: spyOn(window, "scrollBy").mockImplementation(() => {}) };
+}
+
+test("a control that gets keyboard focus under the bar moves out from under it", async () => {
+  const { container } = render(RingTweaker);
+  const { bar, scrollBy } = stickyPanel(container);
+  const [covered, clear] = container.querySelectorAll<HTMLButtonElement>("ul button[aria-pressed]");
+  spyOn(bar, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 300, 390, 60));
+  spyOn(covered, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 310, 180, 100));
+  spyOn(clear, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 500, 180, 100));
+
+  covered.focus();
+  await waitFor(() => expect(scrollBy).toHaveBeenCalledTimes(1));
+  expect(scrollBy.mock.calls[0]?.[0]).toMatchObject({ top: -58 });
+
+  clear.focus();
+  await new Promise(requestAnimationFrame);
+  expect(scrollBy).toHaveBeenCalledTimes(1);
+  scrollBy.mockRestore();
+});
+
+test("changing tabs brings the panel back below the bar", async () => {
+  const { container } = render(RingTweaker);
+  const { panel, scrollBy } = stickyPanel(container);
+  const placed = spyOn(panel, "getBoundingClientRect");
+
+  placed.mockReturnValue(new DOMRect(0, -500, 390, 2000));
+  await openTab("Adjust");
+  expect(scrollBy).toHaveBeenCalledTimes(1);
+  expect(scrollBy.mock.calls[0]?.[0]).toMatchObject({ top: -800 });
+
+  placed.mockReturnValue(new DOMRect(0, 420, 390, 2000));
+  await openTab("Looks");
+  expect(scrollBy).toHaveBeenCalledTimes(1);
+  scrollBy.mockRestore();
 });

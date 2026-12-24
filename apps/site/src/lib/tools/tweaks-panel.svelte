@@ -47,4 +47,4 @@
   </div>
 {/snippet}
 
-<Workbench {stage} {foot} {bar} {panel} />
+<Workbench {stage} {foot} {bar} {panel} {tab} />

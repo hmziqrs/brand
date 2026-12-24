@@ -298,4 +298,4 @@
 	</div>
 {/snippet}
 
-<Workbench {toolbar} {stage} {stageClass} {foot} {bar} {panel} />
+<Workbench {toolbar} {stage} {stageClass} {foot} {bar} {panel} {tab} />
