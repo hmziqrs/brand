@@ -115,7 +115,7 @@ ends with the captures still missing.
 It prints the image paths grouped by what to look at, and exits 1 for one of
 those, for sideways scrolling, for a console error or for a missing capture. It uses Playwright when the project
 can resolve it, then the `agent-browser` command. Images go to a temp folder, or
-to `--out`, which gets its own `.gitignore`.
+to `--out`, which gets its own `.gitignore` if it has none.
 
 ### upgrade
 
