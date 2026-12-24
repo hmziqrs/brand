@@ -1,6 +1,7 @@
 import { visit } from "unist-util-visit";
 import type { Content, Element, Root } from "hast";
 import { readingMinutes } from "../content.ts";
+import { escapedCharacter } from "./meta.ts";
 import { createMarkdownProcessor, type BrandMarkdownOptions } from "./processor.ts";
 
 export { assignHeadingIds, headingAnchor } from "./heading-anchor.ts";
@@ -35,6 +36,8 @@ const blockTags = new Set([
   "section",
   "article",
   "tr",
+  "td",
+  "th",
   "figure",
   "figcaption",
 ]);
@@ -63,12 +66,12 @@ function skipped(node: Element): boolean {
 
 function plainText(node: Element | Root | Content, inPre = false): string {
   if (node.type === "text") return inPre ? "" : node.value;
+  if (node.type === "raw") return inPre ? "" : escapedCharacter(node.value);
   if (node.type === "root") return node.children.map((child) => plainText(child, inPre)).join(" ");
   if (node.type === "element") {
     if (skipped(node)) return "";
-    const block = blockTags.has(node.tagName);
-    const inner = node.children.map((child) => plainText(child, inPre)).join(block ? " " : "");
-    return block ? ` ${inner} ` : inner;
+    const inner = node.children.map((child) => plainText(child, inPre)).join("");
+    return blockTags.has(node.tagName) ? ` ${inner} ` : inner;
   }
   return "";
 }

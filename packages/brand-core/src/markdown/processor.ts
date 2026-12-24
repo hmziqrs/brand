@@ -6,7 +6,7 @@ import remarkRehype from "remark-rehype";
 import rehypeSanitize, { defaultSchema, type Options as SanitizeOptions } from "rehype-sanitize";
 import { callout } from "./callout.ts";
 import { codeMeta, type CodeMetaOptions } from "./code-meta.ts";
-import { brandDirectiveHandlers } from "./directive.ts";
+import { brandDirectiveHandlers, directiveSource } from "./directive.ts";
 import { figure } from "./figure.ts";
 import { fileTree } from "./file-tree.ts";
 import { flow } from "./flow.ts";
@@ -52,7 +52,7 @@ const sanitizeSchema: SanitizeOptions = {
 
 export function brandRemarkPlugins(options?: BrandMarkdownOptions) {
   void options;
-  return [remarkGfm, remarkDirective, fenceMetaRemark] as const;
+  return [remarkGfm, remarkDirective, directiveSource, fenceMetaRemark] as const;
 }
 
 export type BrandRehypePluginEntry =
@@ -82,6 +82,7 @@ export function createMarkdownProcessor(options: BrandMarkdownOptions = {}) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkDirective)
+    .use(directiveSource)
     .use(fenceMetaRemark)
     .use(remarkRehype, { allowDangerousHtml: false, handlers: brandDirectiveHandlers })
     .use(fenceMetaRehype)
