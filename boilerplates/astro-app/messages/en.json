@@ -1,5 +1,3 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format",
-  "app_tags_title": "Tags",
-  "app_categories_title": "Categories"
+  "$schema": "https://inlang.com/schema/inlang-message-format"
 }

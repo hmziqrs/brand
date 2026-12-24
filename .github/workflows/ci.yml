@@ -204,6 +204,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.name.outputs.artifact }}
+      ready: ${{ steps.assemble.outputs.ready }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -215,36 +216,39 @@ jobs:
           name: site-${{ needs.build.outputs.tree || github.event.head_commit.tree_id }}
           run-id: ${{ needs.plan.outputs.verified-run || github.run_id }}
           github-token: ${{ github.token }}
-      - name: Assemble the Pages site
+      - id: assemble
+        name: Assemble the registries
         run: |
-          mkdir -p pages
-          cp -R apps/site-deploy/.cloudflare/output/v1/workers/default/assets/docs apps/site-deploy/.cloudflare/output/v1/workers/default/assets/blocks pages/
+          ready=false
           VERSION=$(jq -r .version packages/brand-core/package.json)
           if [ "$VERSION" = "0.0.0" ]; then
-            echo "@hmziqrs/brand-core $VERSION is unreleased; skipping registries"
+            echo "@hmziqrs/brand-core $VERSION is unreleased; keeping the published registries"
           else
             STATUS=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2fbrand-core/$VERSION")
             if [ "$STATUS" = "200" ]; then
               mkdir -p pages/r
               cp -R dist/registries/r/. pages/r/
               cp dist/registries/theme.css pages/theme.css
+              ready=true
             elif [ "$STATUS" = "404" ]; then
-              echo "@hmziqrs/brand-core $VERSION is not on npm yet; skipping registries"
+              echo "@hmziqrs/brand-core $VERSION is not on npm yet; keeping the published registries"
             else
               echo "Unexpected HTTP $STATUS from registry.npmjs.org for @hmziqrs/brand-core@$VERSION" >&2
               exit 1
             fi
           fi
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
       - id: name
         run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@v5
+      - if: steps.assemble.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ steps.name.outputs.artifact }}
           path: pages
 
   pages:
     needs: pages-bundle
-    if: ${{ !failure() && !cancelled() && needs.pages-bundle.result == 'success' }}
+    if: ${{ !failure() && !cancelled() && needs.pages-bundle.outputs.ready == 'true' }}
     runs-on: ubuntu-latest
     concurrency:
       group: pages

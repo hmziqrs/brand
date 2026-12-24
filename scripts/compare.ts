@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare");
 const roster: Piece[] = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")).pieces;
 
-const DOCS = process.env.DOCS_URL ?? "http://localhost:4700";
+const DOCS = process.env.DOCS_URL ?? "http://localhost:4323";
 const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4321";
 const SVELTE_APP = process.env.SVELTE_APP_URL ?? "http://localhost:5173";
 const ASTRO_APP = process.env.ASTRO_APP_URL ?? "http://localhost:4322";
