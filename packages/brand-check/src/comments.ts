@@ -38,6 +38,7 @@ const isWord = (c: string | undefined) => c !== undefined && (/[\w$]/.test(c) ||
 const isSpace = (c: string | undefined) => c === " " || c === "\t" || c === "\n" || c === "\r";
 const opensTag = (c: string | undefined) => c !== undefined && /[A-Za-z>]/.test(c);
 const isName = (c: string | undefined) => isWord(c) || c === "." || c === ":" || c === "-";
+const blockEnd = /\{\s*\/(?![/*])/y;
 const nesting = (c: string) => (c === "{" ? 1 : c === "}" ? -1 : 0);
 const operandAfter = (c: string, operand: boolean) => (isSpace(c) ? operand : c !== ")" && c !== "]");
 
@@ -262,6 +263,11 @@ class CommentTokenizer {
     return this.n;
   }
 
+  private endsBlock() {
+    blockEnd.lastIndex = this.i;
+    return this.ext === "svelte" && blockEnd.test(this.source);
+  }
+
   private markup(braces: boolean) {
     while (this.i < this.n) {
       const c = this.source[this.i];
@@ -281,7 +287,7 @@ class CommentTokenizer {
         if (region === "script") this.script(end, "end", false);
         else this.css(end);
         this.i = end;
-      } else if (braces && c === "{") this.expression(this.n, this.ext === "astro");
+      } else if (braces && c === "{" && !this.endsBlock()) this.expression(this.n, this.ext === "astro");
       else this.i++;
     }
   }

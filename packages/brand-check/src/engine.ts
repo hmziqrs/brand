@@ -250,7 +250,7 @@ export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise
   const requested = (options.rules ?? htmlRules.filter((rule) => !warningRules.includes(rule))).filter(isHtmlRule);
   const rules = requested.filter((rule) => options.finished === true || !finishedBuildRules.includes(rule));
   const exempt = exemption(options.exempt, cwd);
-  const files = await collectWithCache([dir], (file) => file.endsWith(".html"), { cwd, cache });
+  const files = await collectWithCache([dir], (file) => file.endsWith(".html"), { cwd, cache, built: true });
   const contents = await readFiles(files, cache);
   const target = resolve(cwd, dir);
   const root = target.endsWith(".html") ? dirname(target) : target;

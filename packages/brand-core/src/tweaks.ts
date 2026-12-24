@@ -344,6 +344,9 @@ export function tweaksRuntime(config: TweaksConfig): void {
       return Object.assign({}, state);
     },
   };
+  doc.addEventListener("astro:after-swap", function () {
+    paint(state);
+  });
   w.addEventListener("storage", function (event: StorageEvent) {
     if (event.key !== null && event.key !== key) return;
     state = merge(defaults, read());

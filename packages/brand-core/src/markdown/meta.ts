@@ -36,6 +36,9 @@ const fenceChars: Record<string, string> = {
   ">": "&gt;",
 };
 
+export const escapedCharacter = (entity: string): string =>
+  Object.keys(fenceChars).find((character) => fenceChars[character] === entity) ?? "";
+
 function escapeText(value: string): ElementContent[] {
   return value
     .split(/([{}<>])/)

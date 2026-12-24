@@ -69,6 +69,7 @@ export type BrandAnalyticsEventDetail = {
 type FirebaseAnalyticsHandle = {
   analytics: unknown;
   logEvent: (analytics: unknown, name: string, params: Record<string, AnalyticsParamValue>) => void;
+  setCollection: (analytics: unknown, enabled: boolean) => void;
 };
 
 type FirebaseAppModule = {
@@ -79,6 +80,7 @@ type FirebaseAnalyticsModule = {
   isSupported: () => Promise<boolean>;
   initializeAnalytics: (app: unknown, options: unknown) => unknown;
   logEvent: FirebaseAnalyticsHandle["logEvent"];
+  setAnalyticsCollectionEnabled: FirebaseAnalyticsHandle["setCollection"];
 };
 
 type FirebaseAnalyticsRuntimePayload = {
@@ -99,10 +101,9 @@ type AnalyticsRuntimeContext = {
   loading: Promise<void> | null;
   lastPageKey: string | null;
   pageTimer: number | null;
-  themeSeen: boolean;
+  theme: string;
   consent: boolean;
-  consentGranted: boolean;
-  consentWaiting: boolean;
+  consentChoice: boolean | null;
 };
 
 const FIREBASE_CONFIG_FIELDS = [
@@ -552,7 +553,8 @@ function analyticsEnqueue(ctx: AnalyticsRuntimeContext, name: string, params: Re
 }
 
 function analyticsFlushQueue(ctx: AnalyticsRuntimeContext): void {
-  if (!ctx.firebase) return;
+  if (ctx.consent && ctx.consentChoice === false) ctx.queue.length = 0;
+  if (!ctx.firebase || !analyticsAllowed(ctx)) return;
   var firebase = ctx.firebase;
   while (ctx.queue.length > 0) {
     var entry = ctx.queue[0];
@@ -577,63 +579,46 @@ function analyticsFlushQueue(ctx: AnalyticsRuntimeContext): void {
   }
 }
 
-function analyticsConsentGranted(): boolean {
+function analyticsConsentChoice(): boolean | null {
   try {
-    var raw = window.localStorage.getItem("consent");
-    if (!raw) return false;
-    var parsed: unknown = JSON.parse(raw);
-    return (
-      parsed !== null &&
-      typeof parsed === "object" &&
-      !Array.isArray(parsed) &&
-      (parsed as Record<string, unknown>).analytics === true
-    );
+    var parsed: unknown = JSON.parse(window.localStorage.getItem("consent") ?? "null");
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    var choice = (parsed as Record<string, unknown>).analytics;
+    return typeof choice === "boolean" ? choice : null;
   } catch (_error) {
-    return false;
+    return null;
   }
 }
 
-function analyticsAwaitConsent(ctx: AnalyticsRuntimeContext): void {
-  if (ctx.consentGranted || ctx.consentWaiting) return;
-  if (analyticsConsentGranted()) {
-    ctx.consentGranted = true;
-    return;
+function analyticsAllowed(ctx: AnalyticsRuntimeContext): boolean {
+  return !ctx.consent || ctx.consentChoice === true;
+}
+
+function analyticsSyncConsent(ctx: AnalyticsRuntimeContext): void {
+  var before = ctx.consentChoice;
+  var choice = analyticsConsentChoice();
+  if (choice === before) return;
+  ctx.consentChoice = choice;
+  if (choice !== true) ctx.queue.length = 0;
+  if (ctx.firebase) ctx.firebase.setCollection(ctx.firebase.analytics, choice === true);
+  if (choice !== true) return;
+  if (before === false) analyticsSchedulePageView(ctx);
+  analyticsLoadFirebase(ctx);
+  analyticsFlushQueue(ctx);
+}
+
+function analyticsWatchConsent(ctx: AnalyticsRuntimeContext): void {
+  function sync(): void {
+    analyticsSyncConsent(ctx);
   }
-  ctx.consentWaiting = true;
-  var stop = function (): void {
-    window.removeEventListener("consent:change", onChange);
-    window.removeEventListener("storage", onStorage);
-  };
-  var check = function (): void {
-    if (!analyticsConsentGranted()) return;
-    ctx.consentWaiting = false;
-    ctx.consentGranted = true;
-    stop();
-    analyticsLoadFirebase(ctx);
-  };
-  var onChange = function (event: Event): void {
-    var detail = (event as CustomEvent<{ key?: unknown }>).detail;
-    if (detail && detail.key && detail.key !== "consent") return;
-    check();
-  };
-  var onStorage = function (event: Event): void {
-    var key = (event as StorageEvent).key;
-    if (key !== null && key !== "consent") return;
-    check();
-  };
-  window.addEventListener("consent:change", onChange);
-  window.addEventListener("storage", onStorage);
+  window.addEventListener("consent:change", sync);
+  window.addEventListener("storage", sync);
+  window.addEventListener("pageshow", sync);
+  sync();
 }
 
 function analyticsLoadFirebase(ctx: AnalyticsRuntimeContext): void {
-  if (ctx.consent && !ctx.consentGranted) {
-    if (analyticsConsentGranted()) ctx.consentGranted = true;
-    else {
-      analyticsAwaitConsent(ctx);
-      return;
-    }
-  }
-  if (ctx.firebase || ctx.loading) return;
+  if (!analyticsAllowed(ctx) || ctx.firebase || ctx.loading) return;
   ctx.loading = Promise.all([
     import(ctx.appUrl) as Promise<FirebaseAppModule>,
     import(ctx.analyticsUrl) as Promise<FirebaseAnalyticsModule>,
@@ -642,17 +627,22 @@ function analyticsLoadFirebase(ctx: AnalyticsRuntimeContext): void {
       var appModule = modules[0];
       var analyticsModule = modules[1];
       return analyticsModule.isSupported().then(function (supported) {
-        if (!supported) return null;
+        if (!supported) return;
+        if (!analyticsAllowed(ctx)) {
+          ctx.loading = null;
+          return;
+        }
         var app = appModule.initializeApp(ctx.config);
         var analytics = analyticsModule.initializeAnalytics(app, {
           config: { send_page_view: false },
         });
-        return { analytics: analytics, logEvent: analyticsModule.logEvent };
+        ctx.firebase = {
+          analytics: analytics,
+          logEvent: analyticsModule.logEvent,
+          setCollection: analyticsModule.setAnalyticsCollectionEnabled,
+        };
+        analyticsFlushQueue(ctx);
       });
-    })
-    .then(function (handle) {
-      ctx.firebase = handle;
-      analyticsFlushQueue(ctx);
     })
     .catch(function () {
       ctx.firebase = null;
@@ -730,12 +720,17 @@ function analyticsOnBridge(ctx: AnalyticsRuntimeContext, seenBridge: WeakSet<obj
   } catch (_error) {}
 }
 
+function analyticsPaintedTheme(): string {
+  var root = document.documentElement;
+  var resolved = root.classList.contains("dark") ? "dark" : "light";
+  return (root.getAttribute("data-theme-mode") ?? resolved) + "/" + resolved;
+}
+
 function analyticsOnTheme(ctx: AnalyticsRuntimeContext, event: Event): void {
-  if (!ctx.themeSeen) {
-    ctx.themeSeen = true;
-    return;
-  }
   var detail = (event as CustomEvent<{ mode?: unknown; resolved?: unknown }>).detail ?? {};
+  var theme = String(detail.mode) + "/" + String(detail.resolved);
+  if (theme === ctx.theme) return;
+  ctx.theme = theme;
   analyticsEnqueue(ctx, "theme_change", { mode: detail.mode, resolved: detail.resolved });
 }
 
@@ -750,6 +745,8 @@ function analyticsOnCopied(ctx: AnalyticsRuntimeContext, event: Event): void {
 
 function analyticsStart(ctx: AnalyticsRuntimeContext, seenBridge: WeakSet<object> | null): void {
   analyticsPatchHistory(ctx);
+  ctx.theme = analyticsPaintedTheme();
+  if (ctx.consent) analyticsWatchConsent(ctx);
   function enqueue(name: string, params: Record<string, unknown>): void {
     analyticsEnqueue(ctx, name, params);
   }
@@ -799,10 +796,9 @@ function firebaseAnalyticsRuntime(payload: FirebaseAnalyticsRuntimePayload): voi
     loading: null,
     lastPageKey: null,
     pageTimer: null,
-    themeSeen: false,
+    theme: "",
     consent: payload.consent === true,
-    consentGranted: payload.consent === true ? analyticsConsentGranted() : false,
-    consentWaiting: false,
+    consentChoice: null,
   };
   var seenBridge: WeakSet<object> | null = typeof WeakSet === "function" ? new WeakSet<object>() : null;
   function start(): void {
@@ -907,13 +903,16 @@ export function firebaseAnalyticsCode(
     analyticsHasLaterPageView,
     analyticsEnqueue,
     analyticsFlushQueue,
-    analyticsConsentGranted,
-    analyticsAwaitConsent,
+    analyticsConsentChoice,
+    analyticsAllowed,
+    analyticsSyncConsent,
+    analyticsWatchConsent,
     analyticsLoadFirebase,
     analyticsLogPageView,
     analyticsSchedulePageView,
     analyticsPatchHistory,
     analyticsOnBridge,
+    analyticsPaintedTheme,
     analyticsOnTheme,
     analyticsOnCopied,
     onPage,

@@ -14,12 +14,13 @@ import { table } from "../src/markdown/table";
 import { figure } from "../src/markdown/figure";
 import { fileTree, parseFileTree } from "../src/markdown/file-tree";
 import { flow } from "../src/markdown/flow";
-import { createMarkdownProcessor } from "../src/markdown/processor";
+import { brandRemarkPlugins, createMarkdownProcessor } from "../src/markdown/processor";
 import { parseMarkdown, headingsFromHast } from "../src/markdown/extract";
-import { tocFrom } from "../src/scroll-spy";
+import { slug, tocFrom } from "../src/scroll-spy";
 import { canonicalLang, brandLangs } from "../src/markdown/langs";
 import { el, text, textOf } from "../src/markdown/hast";
 import type { Root } from "hast";
+import type { Root as MdastRoot } from "mdast";
 
 let sample = "";
 
@@ -546,6 +547,44 @@ describe("createMarkdownProcessor", () => {
     expect(html).toContain('<div data-directive="customthing"><p>Keep me.</p></div>');
   });
 
+  it("keeps a text or leaf directive that has no handler as it was written", async () => {
+    const source =
+      "The call is at 10:30, see node:fs and localhost:4321 or :kbd[Ctrl]{.key}.\n\n::video[Intro]{#v1}\n\n:::note\nUntil 11:45.\n:::\n";
+    const html = await renderBrand(source);
+    expect(html).toContain(
+      "<p>The call is at 10:30, see node:fs and localhost:4321 or :kbd[Ctrl]&#123;.key&#125;.</p>",
+    );
+    expect(html).toContain("<p>::video[Intro]&#123;#v1&#125;</p>");
+    expect(html).toContain("<p>Until 11:45.</p>");
+    const plugins = String(
+      await unified()
+        .use(remarkParse)
+        .use([...brandRemarkPlugins()])
+        .use(remarkRehype)
+        .use(rehypeStringify)
+        .process(source),
+    );
+    expect(plugins).toContain("<p>The call is at 10:30, see node:fs and localhost:4321 or :kbd[Ctrl]{.key}.</p>");
+  });
+
+  it.each(["before", "after"])("leaves a directive to a plugin that handles it, placed %s the kit's", async (place) => {
+    const video: Plugin<[], MdastRoot> = () => (tree) => {
+      visit(tree, "leafDirective", (node) => {
+        node.data = { hName: "video", hProperties: { id: node.attributes?.id ?? "" } };
+      });
+    };
+    const plugins = place === "before" ? [video, ...brandRemarkPlugins()] : [...brandRemarkPlugins(), video];
+    const html = String(
+      await unified()
+        .use(remarkParse)
+        .use(plugins)
+        .use(remarkRehype)
+        .use(rehypeStringify)
+        .process("::video[Intro]{#v1}\n"),
+    );
+    expect(html).toBe('<video id="v1">Intro</video>');
+  });
+
   it("does not let a directive label leak into an alert body twice", async () => {
     const html = await renderBrand(":::tip[Only here]\nThe body.\n:::\n");
     expect((html.match(/Only here/g) ?? []).length).toBe(1);
@@ -590,6 +629,19 @@ describe("parseMarkdown", () => {
     expect(parsed.words).toBe(13);
     expect(parsed.minutes).toBe(1);
     expect(parsed.hast.type).toBe("root");
+  });
+
+  it("labels headings with the same text their ids come from", async () => {
+    const { headings } = await parseMarkdown(
+      "## The call is at 10:30\n\n## Map<K, V> { a }\n\n### Using `node:fs`, then stop\n",
+    );
+    const labels = ["The call is at 10:30", "Map<K, V> { a }", "Using node:fs, then stop"];
+    expect(headings.map((heading) => heading.text)).toEqual(labels);
+    expect(headings.map((heading) => heading.id)).toEqual(labels.map((label) => slug(label)));
+  });
+
+  it("keeps table cells apart in the word count", async () => {
+    expect((await parseMarkdown("| a | b |\n| --- | --- |\n| c | d |\n")).words).toBe(4);
   });
 
   it("keeps headingsFromHast to the requested depths", async () => {

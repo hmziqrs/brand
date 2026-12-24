@@ -18,7 +18,7 @@ import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceRule } from
 import type { Command } from "./command.ts";
 import { siteIconsOf } from "./doctor-site.ts";
 import { ruleFixes } from "./fix.ts";
-import { holdsHtml } from "./tools.ts";
+import { holdsHtml, pagesDir } from "./tools.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
 
@@ -260,7 +260,7 @@ function defaultTargets(
     : values.html !== undefined
       ? resolve(cwd, values.html)
       : holdsHtml(join(htmlBase, "dist"))
-        ? join(htmlBase, "dist")
+        ? pagesDir(join(htmlBase, "dist"))
         : undefined;
   if (paths.length === 0 && htmlDir === undefined)
     return stop(2, "Nothing to check: no paths given, no ./src, and no built pages in ./dist.");
@@ -336,7 +336,7 @@ function scopeHtml(
       `warning: scope "${scope.name}" html ${show(cwd, scope.html)} ${state}, so ${pageRules.join(" and ")} did not run on built pages. Build the site first, or pass --no-html.`,
     );
   }
-  return existsSync(scope.html) ? scope.html : undefined;
+  return existsSync(scope.html) ? pagesDir(scope.html) : undefined;
 }
 
 function scopeRun(
