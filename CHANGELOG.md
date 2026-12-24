@@ -800,7 +800,25 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.0...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...HEAD
+[0.5.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.2...@hmziqrs/brand-core@0.5.3
+[0.5.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.1...@hmziqrs/brand-core@0.5.2
+[0.5.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.0...@hmziqrs/brand-core@0.5.1
+[0.5.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.7...@hmziqrs/brand-core@0.5.0
+[0.4.7]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.5...@hmziqrs/brand-core@0.4.7
+[0.4.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.5...a4a72052b046d4d2c781a942fba17a537da523ee
+[0.4.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.4...@hmziqrs/brand-core@0.4.5
+[0.4.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.3...@hmziqrs/brand-core@0.4.4
+[0.4.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.2...@hmziqrs/brand-core@0.4.3
+[0.4.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.1...@hmziqrs/brand-core@0.4.2
+[0.4.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.0...@hmziqrs/brand-core@0.4.1
+[0.4.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.6...@hmziqrs/brand-core@0.4.0
+[0.3.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.5...@hmziqrs/brand-core@0.3.6
+[0.3.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.4...@hmziqrs/brand-core@0.3.5
+[0.3.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.3...@hmziqrs/brand-core@0.3.4
+[0.3.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.2...@hmziqrs/brand-core@0.3.3
+[0.3.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.1...@hmziqrs/brand-core@0.3.2
+[0.3.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.0...@hmziqrs/brand-core@0.3.1
 [0.3.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.7...@hmziqrs/brand-core@0.3.0
 [0.2.7]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.6...@hmziqrs/brand-core@0.2.7
 [0.2.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.5...@hmziqrs/brand-core@0.2.6
