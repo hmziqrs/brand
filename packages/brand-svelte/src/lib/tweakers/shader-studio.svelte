@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { onMount } from "svelte";
+	import Bookmark from "@lucide/svelte/icons/bookmark";
 	import Copy from "@lucide/svelte/icons/copy";
 	import Download from "@lucide/svelte/icons/download";
+	import Maximize from "@lucide/svelte/icons/maximize";
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
-	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import Shuffle from "@lucide/svelte/icons/shuffle";
 	import { normalizeShaderRecipe, shaderAlgorithms, shaderLooks, shaderPalettes, shaderRecipeDocument, type ShaderRecipe } from "@hmziqrs/brand-core/shaders/catalog";
 	import { shaderSource } from "@hmziqrs/brand-core/shaders/source";
@@ -31,17 +32,16 @@
 	import { brandkit_kit_shader_filter_mono } from "$paraglide/messages/brandkit_kit_shader_filter_mono.js";
 	import { brandkit_kit_shader_filter_original } from "$paraglide/messages/brandkit_kit_shader_filter_original.js";
 	import TabStrip from "$brand/components/tab-strip.svelte";
-	import CodeBlock from "$brand/components/code-block.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import { Label } from "$brand/ui/label/index.js";
 	import * as Select from "$brand/ui/select/index.js";
-	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
+	import { Slider } from "$brand/ui/slider/index.js";
+	import Tweaker, { Choice, ColorSetting, Group, Looks, Setting, Toggle, row } from "./tweaker-parts.svelte";
 
 	type LayerKey = keyof ShaderRecipe["a"];
 	type FinishKey = "relief" | "roughness" | "lightAngle" | "lightIntensity" | "grain" | "exposure" | "saturation" | "vignette";
 	type Control<K extends string> = { key: K; label: string; min: number; max: number; step: number; format: (value: number) => string };
-	type Option = { value: string; label: string };
 
 	const id = $props.id();
 	const STORE = "brand-shader-tweaks";
@@ -75,6 +75,15 @@
 	const blends = ["Normal", "Multiply", "Screen", "Overlay", "Soft light", "Difference"].map((label, index) => ({ value: String(index), label }));
 	const outputs = ["Surface", "Height", "Normal", "Pigment"].map((label, index) => ({ value: String(index), label }));
 	const paletteOptions = [{ value: "custom", label: "Custom" }, ...Object.keys(shaderPalettes).map((label) => ({ value: label, label }))];
+	const qualities = [{ value: "0.5", label: "Fast" }, { value: "0.75", label: "Balanced" }, { value: "1", label: "Full" }];
+	const speeds = [{ value: "0.25", label: "¼×" }, { value: "0.5", label: "½×" }, { value: "1", label: "1×" }, { value: "2", label: "2×" }];
+	const filters = [
+		{ value: "all", label: brandkit_kit_shader_filter_all() },
+		{ value: "new", label: brandkit_kit_shader_filter_new() },
+		{ value: "previous", label: brandkit_kit_shader_filter_previous() },
+		{ value: "mono", label: brandkit_kit_shader_filter_mono() },
+		{ value: "original", label: brandkit_kit_shader_filter_original() },
+	];
 	const clone = (value: ShaderRecipe) => normalizeShaderRecipe(value);
 	let recipe = $state.raw<ShaderRecipe>(clone(shaderLooks[0]));
 	let baseline = $state.raw<ShaderRecipe>(clone(shaderLooks[0]));
@@ -99,7 +108,7 @@
 	let rendererMessage = $state("Starting WebGPU.");
 	let message = $state("");
 	let messageError = $state(false);
-	let stage = $state<HTMLDivElement>();
+	let frame = $state<HTMLDivElement>();
 	const edited = $derived(JSON.stringify(recipe) !== JSON.stringify(baseline));
 	const paletteName = $derived(Object.keys(shaderPalettes).find((name) => JSON.stringify(shaderPalettes[name]) === JSON.stringify(recipe.palette)) ?? "custom");
 	const filteredLooks = $derived(shaderLooks.filter((look, index) => {
@@ -107,6 +116,11 @@
 		const mono = look.palette.every((color) => color.slice(1, 3) === color.slice(3, 5) && color.slice(3, 5) === color.slice(5, 7));
 		return (filter === "all" || filter === collection || filter === "mono" && mono) && look.name.toLowerCase().includes(search.toLowerCase());
 	}));
+	const items = $derived(filteredLooks.map((look) => ({ name: look.name, active: look.id === recipe.id, pick: () => applyLook(look) })));
+	const posterOf = (name: string) => shaderPosters[shaderLooks.find((look) => look.name === name)?.id ?? shaderLooks[0].id];
+	const locked = $derived(
+		status === "ready" ? undefined : status === "loading" ? "Starting the live preview." : "These controls need WebGPU, which this browser doesn't offer. You can still browse the looks.",
+	);
 	const exportHeight = $derived(Math.round(exportWidth * 2 / 3));
 	const documentRecipe = $derived(shaderRecipeDocument({ ...recipe, time }, exportWidth, exportHeight, output));
 	const usage = $derived(`import ShaderMaterial from "$brand/components/shader-material.svelte";\nimport settings from "./${recipe.id}.json";\n\n<ShaderMaterial recipe={settings.recipe} animated={false} class="aspect-[3/2] w-full" />`);
@@ -150,6 +164,12 @@
 	function update(patch: Partial<ShaderRecipe>) {
 		recipe = normalizeShaderRecipe(patch, recipe);
 		persist();
+	}
+
+	function seek(value: number) {
+		animated = false;
+		time = value;
+		update({ time: value });
 	}
 
 	function updateLayer(key: LayerKey, value: number) {
@@ -231,41 +251,24 @@
 	}
 </script>
 
-{#snippet choice(label: string, value: string, options: Option[], onChange: (value: string) => void)}
-	{const controlId = $derived(`${id}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`)}
-	<div class="flex flex-col gap-2">
-		<Label for={controlId}>{label}</Label>
-		<Select.Root type="single" {value} onValueChange={(next) => { if (next) onChange(next); }}>
-			<Select.Trigger id={controlId} class="w-full">{options.find((option) => option.value === value)?.label ?? value}</Select.Trigger>
-			<Select.Content>
-				{#each options as option (option.value)}<Select.Item value={option.value} label={option.label} />{/each}
-			</Select.Content>
-		</Select.Root>
+{#snippet toolbar()}
+	<TabStrip variant="segmented" driver="pressed" label="Preview" items={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
+	<Button variant="outline" disabled={status !== "ready"} aria-pressed={compare >= 0} onclick={() => compare = compare < 0 ? .5 : -1}>Compare layers</Button>
+	<div class="ms-auto flex gap-1">
+		<Button variant="ghost" onclick={saveLook}><Bookmark class="lucide" data-icon="inline-start" />Save look</Button>
+		<Button variant="ghost" size="icon" aria-label="Fullscreen" title="Fullscreen" onclick={() => frame?.requestFullscreen().catch(() => notify(brandkit_kit_shader_fullscreen_unavailable(), true))}><Maximize class="lucide" /></Button>
 	</div>
 {/snippet}
 
-{#snippet preview()}
-	<div class="flex flex-col gap-6">
-		<div class="flex flex-wrap items-center justify-between gap-3">
-			<div class="flex flex-col gap-1">
-				<h1 class="text-xl font-semibold">{recipe.name}{#if edited}<span class="ms-2 text-sm font-normal text-muted-foreground">Edited</span>{/if}</h1>
-				<p class="text-sm text-muted-foreground">{shaderLooks.length} looks · {shaderAlgorithms.length} material algorithms</p>
-			</div>
-			<Button variant="outline" size="sm" onclick={saveLook}>Save look</Button>
-		</div>
-		<div class="flex flex-wrap items-center gap-3">
-			<TabStrip variant="segmented" driver="pressed" class="max-w-full" label="Preview" items={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
-			<Button variant="outline" size="sm" disabled={status !== "ready"} aria-pressed={compare >= 0} onclick={() => compare = compare < 0 ? .5 : -1}>Compare A / mix</Button>
-			<Button variant="outline" size="sm" onclick={() => stage?.requestFullscreen().catch(() => notify(brandkit_kit_shader_fullscreen_unavailable(), true))}>Fullscreen</Button>
-		</div>
-		<div bind:this={stage} class="relative overflow-hidden rounded-card border bg-background">
-			<ShaderMaterial {recipe} {animated} {time} {output} {quality} {compare} controls={false} bind:exportPng class="aspect-[3/2] w-full" onstatus={(next, detail) => { status = next; rendererMessage = detail; }} ontime={(next) => time = next} />
+{#snippet stage()}
+	<div class="@container-[size] absolute inset-3 grid place-items-center sm:inset-6">
+		<div bind:this={frame} class="relative aspect-[3/2] w-[min(100cqw,150cqh)] overflow-hidden rounded-card border bg-background">
+			<ShaderMaterial {recipe} {animated} {time} {output} {quality} {compare} controls={false} bind:exportPng class="size-full" onstatus={(next, detail) => { status = next; rendererMessage = detail; }} ontime={(next) => time = next} />
 			{#if withText}
 				<div class="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-3 bg-background/65 p-6 sm:p-12">
 					<p class="text-xs font-medium">acme</p>
-					<h2 class="max-w-sm text-section font-semibold break-words sm:text-title">{previewHeadline}</h2>
+					<p class="max-w-sm text-section font-semibold break-words sm:text-title">{previewHeadline}</p>
 					<p class="max-w-sm text-sm break-words text-muted-foreground">{previewDescription}</p>
-					<span class="text-sm font-medium">Explore the tools ↗</span>
 				</div>
 			{/if}
 			{#if compare >= 0}
@@ -273,68 +276,49 @@
 				<div class="pointer-events-none absolute top-3 end-3 start-3 flex justify-between text-xs"><span class="rounded-control bg-background/80 px-2 py-1">Layer A</span><span class="rounded-control bg-background/80 px-2 py-1">Mix</span></div>
 			{/if}
 		</div>
-		<fieldset disabled={status !== "ready"} inert={status !== "ready"} class="flex min-w-0 flex-wrap items-center gap-3 disabled:opacity-50">
-			<Button variant="outline" size="sm" disabled={status !== "ready" || reduced} aria-pressed={animated} onclick={() => { animated = !animated; if (!animated) persist(); }}>
-				{#if animated}<Pause class="lucide" data-icon="inline-start" />Pause{:else}<Play class="lucide" data-icon="inline-start" />Play{/if}
-			</Button>
-			<div class="min-w-40 flex-1">{@render Setting({ label: "Animation time", value: time, min: 0, max: 60, step: .1, format: (v) => `${v.toFixed(1)} s`, onChange: (value) => { animated = false; time = value; update({ time: value }); } })}</div>
-		</fieldset>
-		<fieldset disabled={status !== "ready"} inert={status !== "ready"} class="grid min-w-0 grid-cols-2 gap-3 disabled:opacity-50 sm:grid-cols-3">
-			{@render choice("View", String(output), outputs, (value) => output = Number(value) as 0 | 1 | 2 | 3)}
-			{@render choice("Quality", String(quality), [{ value: ".5", label: "Fast" }, { value: ".75", label: "Balanced" }, { value: "1", label: "Full" }].map((option) => ({ ...option, value: String(Number(option.value)) })), (value) => quality = Number(value))}
-			{@render choice("Speed", String(recipe.speed), [{ value: ".25", label: "¼×" }, { value: ".5", label: "½×" }, { value: "1", label: "1×" }, { value: "2", label: "2×" }].map((option) => ({ ...option, value: String(Number(option.value)) })), (value) => update({ speed: Number(value) }))}
-		</fieldset>
-		<p role="status" class="text-sm text-muted-foreground">{rendererMessage}{#if reduced} Animation is off because your device requests reduced motion.{/if}</p>
-		{#if message}<p role="status" class={messageError ? "text-sm text-destructive" : "text-sm text-success"}>{message}</p>{/if}
-		<section class="flex flex-col gap-4 border-t pt-6" aria-label="Starting looks">
-			<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-base font-medium">Starting points</h2><span class="text-sm text-muted-foreground">{filteredLooks.length} looks</span></div>
-			<TabStrip variant="segmented" driver="pressed" class="max-w-full" label={brandkit_kit_shader_filter_label()} items={[{ value: "all", label: brandkit_kit_shader_filter_all() }, { value: "new", label: brandkit_kit_shader_filter_new() }, { value: "previous", label: brandkit_kit_shader_filter_previous() }, { value: "mono", label: brandkit_kit_shader_filter_mono() }, { value: "original", label: brandkit_kit_shader_filter_original() }]} value={filter} onvaluechange={(value) => filter = value} />
-			<Input aria-label="Search starting looks" placeholder="Search materials" bind:value={search} />
-			{@render Toggle({ label: "Keep palette when switching looks", checked: keepPalette, onChange: (value) => keepPalette = value })}
-			<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-				{#each filteredLooks as look (look.id)}
-					<button type="button" aria-label={`Load ${look.name}`} aria-pressed={look.id === recipe.id} onclick={() => applyLook(look)} class="overflow-hidden rounded-card border text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary">
-						<img src={shaderPosters[look.id].src} srcset={shaderPosters[look.id].srcset} sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" width="960" height="600" decoding="async" alt="" loading="lazy" class="aspect-[3/2] w-full object-cover" />
-						<span class="block px-3 py-2 text-xs font-medium">{look.name}</span>
-					</button>
-				{/each}
-			</div>
-			{#if !filteredLooks.length}<p class="text-sm text-muted-foreground">No materials match that search.</p>{/if}
-		</section>
-		{#if saved.length}
-			<section class="flex flex-col gap-4 border-t pt-6" aria-label="Saved looks">
-				<div class="flex flex-col gap-1"><h2 class="text-base font-medium">Your saved looks</h2><p class="text-sm text-muted-foreground">Stored in this browser.</p></div>
-				<div class="flex flex-wrap gap-2">{#each saved as look (look)}<Button variant="outline" size="sm" onclick={() => applyLook(look)}>{look.name}</Button>{/each}</div>
-			</section>
-		{/if}
 	</div>
 {/snippet}
 
+{#snippet foot()}
+	{#if status === "ready"}
+		<div class="flex items-center gap-3">
+			<Button variant="ghost" size="icon-sm" disabled={reduced} aria-label={animated ? "Pause" : "Play"} title={animated ? "Pause" : "Play"} onclick={() => { animated = !animated; if (!animated) persist(); }}>
+				{#if animated}<Pause class="lucide" />{:else}<Play class="lucide" />{/if}
+			</Button>
+			<Slider type="single" aria-label="Animation time" min={0} max={60} step={.1} value={Math.min(60, Number(time.toFixed(1)))} onValueChange={seek} />
+			<span class="w-12 shrink-0 text-end tabular-nums">{time.toFixed(1)} s</span>
+		</div>
+	{/if}
+	<p role="status" class={message && messageError ? "text-destructive" : undefined}>
+		{#if message}{message}{:else}<span class="font-medium text-foreground">{recipe.name}</span>{edited ? ", edited" : ""}. {rendererMessage}{#if reduced} Animation is off because your device requests reduced motion.{/if}{/if}
+	</p>
+{/snippet}
+
 {#snippet mixGroup()}
-	{@render choice("Blend", String(recipe.blend), blends, (value) => update({ blend: Number(value) }))}
+	{@render Choice({ label: "Blend", value: String(recipe.blend), options: blends, onChange: (value) => update({ blend: Number(value) }) })}
 	{@render Setting({ label: "Layer B amount", value: recipe.mix, min: 0, max: 1, step: .01, format: percent, onChange: (value) => update({ mix: value }) })}
-	{#if compare >= 0}{@render Setting({ label: "Comparison split", value: compare, min: 0, max: 1, step: .01, format: percent, onChange: (value) => compare = value })}{/if}
+	{#if compare >= 0}{@render Setting({ label: "Compare split", value: compare, min: 0, max: 1, step: .01, format: percent, onChange: (value) => compare = value })}{/if}
 {/snippet}
 
 {#snippet layerGroup()}
 	<TabStrip variant="segmented" driver="pressed" class="max-w-full" label="Edit layer" items={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onvaluechange={(value) => activeLayer = value as "a" | "b"} />
-	{@render choice("Material algorithm", String(recipe[activeLayer].mode), algorithms, (value) => updateLayer("mode", Number(value)))}
+	{@render Choice({ label: "Algorithm", value: String(recipe[activeLayer].mode), options: algorithms, onChange: (value) => updateLayer("mode", Number(value)) })}
 	<p class="text-sm text-muted-foreground">{shaderAlgorithms[recipe[activeLayer].mode].note}</p>
 	{#if activeLayer === "b" && recipe.mix === 0}<p class="text-sm text-muted-foreground">Layer B is at 0%. Increase its amount to see it.</p>{/if}
 	{#each layerControls as control (control.key)}
 		{@render Setting({ ...control, value: recipe[activeLayer][control.key], onChange: (value) => updateLayer(control.key, value) })}
 	{/each}
-	<div class="flex flex-col gap-2">
-		<Label for={`${id}-seed`}>Seed</Label>
+	<div class={row}>
+		<label for={`${id}-seed`} class="text-muted-foreground">Seed</label>
 		<div class="flex items-center gap-2">
 			<Input id={`${id}-seed`} type="number" min={0} max={9999} step={1} value={recipe[activeLayer].seed} oninput={(event) => { if (Number.isFinite(event.currentTarget.valueAsNumber)) updateLayer("seed", event.currentTarget.valueAsNumber); }} />
-			<Button variant="outline" size="sm" onclick={() => updateLayer("seed", Math.floor(Math.random() * 10000))}><Shuffle class="lucide" data-icon="inline-start" />New seed</Button>
+			<Button variant="outline" size="icon" aria-label="New seed" title="New seed" onclick={() => updateLayer("seed", Math.floor(Math.random() * 10000))}><Shuffle class="lucide" /></Button>
 		</div>
 	</div>
 {/snippet}
 
 {#snippet paletteGroup()}
-	{@render choice("Color palette", paletteName, paletteOptions, (value) => { if (value !== "custom") update({ palette: [...shaderPalettes[value]] }); })}
+	{@render Choice({ label: "Palette", value: paletteName, options: paletteOptions, onChange: (value) => { if (value !== "custom") update({ palette: [...shaderPalettes[value]] }); } })}
 	{#each ["Shadow", "Midtone", "Highlight"] as label, index (label)}
 		{@render ColorSetting({ label, value: recipe.palette[index], options: [...new Set(Object.values(shaderPalettes).map((palette) => palette[index]))], onChange: (value) => { const palette = [...recipe.palette]; palette[index] = value; update({ palette }); } })}
 	{/each}
@@ -356,46 +340,88 @@
 {/snippet}
 
 {#snippet previewTextGroup()}
-	<div class="flex flex-col gap-2">
-		<Label for={`${id}-headline`}>Preview headline</Label>
+	<div class={row}>
+		<label for={`${id}-headline`} class="text-muted-foreground">Headline</label>
 		<Input id={`${id}-headline`} bind:value={previewHeadline} maxlength={160} />
 	</div>
-	<div class="flex flex-col gap-2">
-		<Label for={`${id}-description`}>Preview description</Label>
+	<div class={row}>
+		<label for={`${id}-description`} class="text-muted-foreground">Description</label>
 		<Input id={`${id}-description`} bind:value={previewDescription} maxlength={240} />
 	</div>
 {/snippet}
 
-{#snippet exportGroup()}
-	<div class="flex flex-col gap-2">
-		<Label for={`${id}-recipe-file`}>Load recipe file</Label>
-		<Input id={`${id}-recipe-file`} type="file" accept=".json,application/json" onchange={(event) => loadFile(event.currentTarget)} />
-	</div>
-	{@render choice("PNG width", String(exportWidth), [1024, 2048, 4096].map((value) => ({ value: String(value), label: `${value} px` })), (value) => exportWidth = Number(value))}
-	<p class="text-sm text-muted-foreground">Exports the selected surface or map at {exportWidth} × {exportHeight}. Preview text and comparison stay out of the file.</p>
-	<div class="flex flex-wrap gap-2">
-		<Button size="sm" disabled={!exportPng || exporting || status !== "ready"} onclick={exportImage}><Download class="lucide" data-icon="inline-start" />{exporting ? "Exporting…" : "Export PNG"}</Button>
-		<Button variant="outline" size="sm" onclick={downloadAllRecipes}><Download class="lucide" data-icon="inline-start" />All recipes</Button>
-		<Button variant="outline" size="sm" onclick={copyRecipe}><Copy class="lucide" data-icon="inline-start" />Copy recipe</Button>
-		<Button variant="outline" size="sm" onclick={() => download(new Blob([shaderSource], { type: "text/plain" }), "materials.wgsl")}><Download class="lucide" data-icon="inline-start" />WGSL source</Button>
-	</div>
-	<details class="rounded-control border p-3"><summary class="cursor-pointer text-sm font-medium">Shader source</summary><div class="mt-3 max-h-96 overflow-auto"><CodeBlock code={shaderSource} lang="text" /></div></details>
+{#snippet viewGroup()}
+	{@render Choice({ label: "Shows", value: String(output), options: outputs, onChange: (value) => output = Number(value) as 0 | 1 | 2 | 3 })}
+	{@render Choice({ label: "Quality", value: String(quality), options: qualities, onChange: (value) => quality = Number(value) })}
+	{@render Choice({ label: "Speed", value: String(recipe.speed), options: speeds, onChange: (value) => update({ speed: Number(value) }) })}
 {/snippet}
 
-{#snippet controls()}
-	<div class="flex items-center justify-between gap-3"><h2 class="text-xl font-semibold">Shader studio</h2><Button variant="outline" size="sm" onclick={() => applyLook(baseline, false)}><RotateCcw class="lucide" data-icon="inline-start" />Reset look</Button></div>
-	<fieldset disabled={status !== "ready"} inert={status !== "ready"} class="flex min-w-0 flex-col gap-8 disabled:opacity-50">
-	{@render Group({ title: "Mix two materials", children: mixGroup })}
-	{@render Group({ title: "Material layers", children: layerGroup })}
-	{@render Group({ title: "Palette", children: paletteGroup })}
-	{@render Group({ title: "Light & finish", children: finishGroup })}
+{#snippet picture(name: string)}
+	{const poster = $derived(posterOf(name))}
+	<img src={poster.src} srcset={poster.srcset} sizes="200px" width="960" height="600" decoding="async" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
+{/snippet}
+
+{#snippet looks()}
+	<div class="flex flex-col gap-4">
+		<div class="flex gap-2">
+			<Input aria-label="Search looks" placeholder="Search looks" bind:value={search} />
+			<Select.Root type="single" value={filter} onValueChange={(value) => { if (value) filter = value; }}>
+				<Select.Trigger aria-label={brandkit_kit_shader_filter_label()} class="shrink-0">{filters.find((option) => option.value === filter)?.label}</Select.Trigger>
+				<Select.Content>{#each filters as option (option.value)}<Select.Item value={option.value} label={option.label} />{/each}</Select.Content>
+			</Select.Root>
+		</div>
+		{@render Toggle({ label: "Keep my colors when I switch", checked: keepPalette, onChange: (value) => keepPalette = value })}
+		{#if saved.length}
+			<section class="flex flex-col gap-3">
+				<h2 class="text-sm font-medium">Saved in this browser</h2>
+				<div class="flex flex-wrap gap-2">{#each saved as look (look)}<Button variant="outline" size="sm" onclick={() => applyLook(look)}>{look.name}</Button>{/each}</div>
+			</section>
+		{/if}
+		{@render Looks({ items, picture })}
+		{#if !items.length}<p class="text-sm text-muted-foreground">No looks match that search.</p>{/if}
+	</div>
+{/snippet}
+
+{#snippet exports()}
+	<section class="flex flex-col gap-3">
+		<h2 class="text-sm font-medium">Picture</h2>
+		{@render Choice({ label: "Width", value: String(exportWidth), options: [1024, 2048, 4096].map((value) => ({ value: String(value), label: `${value} px` })), onChange: (value) => exportWidth = Number(value) })}
+		<p class="text-sm text-muted-foreground">Saves {exportWidth} × {exportHeight} pixels, without the preview text.</p>
+		<Button size="sm" class="self-start" disabled={!exportPng || exporting || status !== "ready"} onclick={exportImage}><Download class="lucide" data-icon="inline-start" />{exporting ? "Exporting…" : "Export PNG"}</Button>
+	</section>
+	<section class="flex flex-col gap-3">
+		<h2 class="text-sm font-medium">Files</h2>
+		<div class="flex flex-wrap gap-2">
+			<Button variant="outline" size="sm" onclick={copyRecipe}><Copy class="lucide" data-icon="inline-start" />Copy recipe</Button>
+			<Button variant="outline" size="sm" onclick={downloadAllRecipes}><Download class="lucide" data-icon="inline-start" />All recipes</Button>
+			<Button variant="outline" size="sm" onclick={() => download(new Blob([shaderSource], { type: "text/plain" }), "materials.wgsl")}><Download class="lucide" data-icon="inline-start" />Shader source</Button>
+		</div>
+		<div class="flex flex-col gap-2">
+			<Label for={`${id}-recipe-file`}>Load recipe file</Label>
+			<Input id={`${id}-recipe-file`} type="file" accept=".json,application/json" onchange={(event) => loadFile(event.currentTarget)} />
+		</div>
+	</section>
+{/snippet}
+
+<Tweaker
+	name={recipe.id}
+	settings={documentRecipe}
+	code={usage}
+	onLoad={load}
+	onReset={() => applyLook(baseline, false)}
+	open={["Colors", "Material"]}
+	{locked}
+	{toolbar}
+	{stage}
+	{foot}
+	{looks}
+	{exports}
+>
+	{@render Group({ title: "Colors", children: paletteGroup })}
+	{@render Group({ title: "Material", note: "A look can mix two layers. Pick one to edit.", children: layerGroup })}
+	{@render Group({ title: "Mix", children: mixGroup })}
+	{@render Group({ title: "Light and finish", children: finishGroup })}
 	{@render Group({ title: "Framing", children: framingGroup })}
-	</fieldset>
-	{#if withText}{@render Group({ title: "Preview text", note: "Text stays out of PNG exports.", children: previewTextGroup })}{/if}
-	{@render Group({ title: "Export & source", children: exportGroup })}
-	<ExportBox name={recipe.id} settings={documentRecipe} code={usage} onLoad={load} />
-{/snippet}
-
-<div class="[&>div]:grid-cols-[minmax(0,1fr)] [&>div>div]:min-w-0 lg:[&>div]:grid-cols-[minmax(0,1fr)_27rem]">
-	{@render TweakerPage({ preview, children: controls })}
-</div>
+	{@render Group({ title: "Preview", children: viewGroup })}
+	{#if withText}{@render Group({ title: "Preview text", note: "Text stays out of exported pictures.", children: previewTextGroup })}{/if}
+</Tweaker>

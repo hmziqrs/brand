@@ -132,6 +132,7 @@
 	}
 
 	const STORE = "brand-logo-tweaks"
+	const OWN = "own"
 
 	const em = (v: number) => `${Number(v.toFixed(3))} em`
 	const seconds = (v: number) => (v === 0 ? "None" : `${Number(v.toFixed(1))} s`)
@@ -153,10 +154,11 @@
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
-	import { Label } from "$brand/ui/label/index.js";
+	import * as Select from "$brand/ui/select/index.js";
+	import { signatureSize } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
-	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
+	import Tweaker, { Choice, ColorSetting, Group, Looks, Setting, Toggle, row } from "./tweaker-parts.svelte";
 
 	let look = $state(loadSaved(STORE, logoDefaults));
 	const config = brandSite();
@@ -169,6 +171,7 @@
 	let backdrop = $state<Backdrop>("page");
 	let paused = $state(false);
 	let allMaterials = $state(untrack(() => look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material)));
+	let hovered = $state("");
 	const swatch = "min-w-0 overflow-hidden rounded-control border text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 	let round = $state(0);
 
@@ -178,6 +181,8 @@
 	const set = (patch: Partial<LogoLook>) => (look = { ...look, ...patch });
 	const moving = $derived(look.squareMove !== "still" || look.textMove !== "still" || look.surfaceMove !== "still");
 
+	const siteOptions = [...family.map((f) => ({ value: f.name, label: f.name })), { value: OWN, label: "Your own" }];
+
 	function pickSite(value: string) {
 		const f = family.find((s) => s.name === value);
 		site = value;
@@ -186,6 +191,26 @@
 			symbol = f.symbol;
 		}
 	}
+
+	const allLooks: Preset[] = [{ name: "Brand default", note: "The logo as the kit ships it.", look: {} }, ...presets, ...materialPresets];
+	const worn = $derived(JSON.stringify(look));
+	const toLooks = (list: readonly Preset[]) =>
+		list.map((p) => ({
+			name: p.name,
+			note: p.note,
+			active: worn === JSON.stringify({ ...logoDefaults, ...p.look }),
+			pick: () => (look = { ...logoDefaults, ...p.look }),
+		}));
+	const backdrops: { value: Backdrop; label: string }[] = [
+		{ value: "page", label: "On the page" },
+		{ value: "gray", label: "On a grey band" },
+		{ value: "brand", label: "On the brand band" },
+	];
+	const still: Partial<LogoLook> = { squareMove: "still", textMove: "still", surfaceMove: "still" };
+	const thumb = (title: string) => {
+		const own = { ...logoDefaults, ...allLooks.find((p) => p.name === title)?.look };
+		return hovered === title ? own : { ...own, ...still };
+	};
 
 	const slider = (key: NumberKey, label: string, format: (v: number) => string) => ({
 		label,
@@ -225,13 +250,13 @@
 {/snippet}
 
 {#snippet wordmarkView()}
-	<div class="py-6 text-center">{@render wordmarkPart("text-display")}</div>
+	<div class="text-center">{@render wordmarkPart("inline-block text-display")}</div>
 {/snippet}
 
 {#snippet markView()}
-	<div class="flex flex-wrap items-end justify-center gap-6 py-4">
+	<div class="flex flex-wrap items-end justify-center gap-6">
 		{#each [16, 24, 32, 48, 72, 120] as size (size)}
-			<span>{@render markPart(size)}</span>
+			<span class={cn(size > 72 && "max-sm:hidden")}>{@render markPart(size)}</span>
 		{/each}
 	</div>
 {/snippet}
@@ -251,112 +276,106 @@
 {/snippet}
 
 {#snippet signatureView()}
-	<div class="@container overflow-hidden border-t pt-12">
-		{@render wordmarkPart(`${SIGNATURE_BLOCK_CLASS} text-[33cqw]`, { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
+	<div class="@container overflow-hidden border-t pt-6">
+		{@render wordmarkPart(SIGNATURE_BLOCK_CLASS, { fontSize: signatureSize(config.signature || name), letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
 	</div>
 {/snippet}
 
-{#snippet preview()}
-	<div class="flex flex-col gap-4">
-		<div class="flex flex-wrap items-center gap-3">
-			<TabStrip variant="segmented" driver="pressed"
-				label="Show"
-				items={[
-					{ value: "all", label: "Everything" },
-					{ value: "wordmark", label: "Wordmark" },
-					{ value: "mark", label: "Mark" },
-					{ value: "header", label: "Header" },
-					{ value: "signature", label: "Signature" },
-				]}
-				value={show}
-				onvaluechange={(v) => (show = v as Show)}
-			/>
-			<TabStrip variant="segmented" driver="pressed"
-				label="Mode"
-				items={[
-					{ value: "dark", label: "Dark" },
-					{ value: "light", label: "Light" },
-				]}
-				value={mode}
-				onvaluechange={(v) => (mode = v as "dark" | "light")}
-			/>
-			<TabStrip variant="segmented" driver="pressed"
-				label="Sits on"
-				items={[
-					{ value: "page", label: "Page" },
-					{ value: "gray", label: "Grey band" },
-					{ value: "brand", label: "Brand band" },
-				]}
-				value={backdrop}
-				onvaluechange={(v) => (backdrop = v as Backdrop)}
-			/>
-			{#if moving}
-				<Button variant="outline" size="sm" onclick={() => (paused = !paused)}>
-					{#if paused}<Play class="lucide" data-icon="inline-start" />{:else}<Pause class="lucide" data-icon="inline-start" />{/if}
-					{paused ? "Play" : "Pause"}
-				</Button>
-				<Button variant="outline" size="sm" onclick={() => (round += 1)}>
-					<RotateCcw class="lucide" data-icon="inline-start" />
-					Play again
-				</Button>
-			{/if}
+{#snippet toolbar()}
+	<TabStrip variant="segmented" driver="pressed"
+		label="Show"
+		items={[
+			{ value: "all", label: "All" },
+			{ value: "wordmark", label: "Wordmark" },
+			{ value: "mark", label: "Mark" },
+			{ value: "header", label: "Header" },
+			{ value: "signature", label: "Footer" },
+		]}
+		value={show}
+		onvaluechange={(v) => (show = v as Show)}
+	/>
+	<TabStrip variant="segmented" driver="pressed"
+		label="Mode"
+		items={[
+			{ value: "dark", label: "Dark" },
+			{ value: "light", label: "Light" },
+		]}
+		value={mode}
+		onvaluechange={(v) => (mode = v as "dark" | "light")}
+	/>
+	<Select.Root type="single" value={backdrop} onValueChange={(v) => { if (v) backdrop = v as Backdrop; }}>
+		<Select.Trigger aria-label="Background">{backdrops.find((b) => b.value === backdrop)?.label}</Select.Trigger>
+		<Select.Content>
+			{#each backdrops as b (b.value)}<Select.Item value={b.value} label={b.label} />{/each}
+		</Select.Content>
+	</Select.Root>
+	{#if moving}
+		<div class="ms-auto flex gap-1">
+			<Button variant="ghost" size="icon" aria-label={paused ? "Play" : "Pause"} title={paused ? "Play" : "Pause"} onclick={() => (paused = !paused)}>
+				{#if paused}<Play class="lucide" />{:else}<Pause class="lucide" />{/if}
+			</Button>
+			<Button variant="ghost" size="icon" aria-label="Play again" title="Play again" onclick={() => (round += 1)}><RotateCcw class="lucide" /></Button>
 		</div>
-		<div class={cn(mode, "overflow-hidden rounded-card border bg-background p-6 sm:p-12", backdrop === "gray" && "band-gray", backdrop === "brand" && "band-brand")}>
-			{#if show === "all"}
-				<div class="flex flex-col gap-12">
-					{@render headerView()}
-					{@render wordmarkView()}
-					{@render markView()}
-					<div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-						{#each family as f, i (i)}
-							<span class="inline-flex items-center gap-2 text-muted-foreground">
-								{@render markPart(20, f.symbol)}
-								{f.name}
-							</span>
-						{/each}
-					</div>
-					{@render signatureView()}
+	{/if}
+{/snippet}
+
+{#snippet stage()}
+	<div class={cn("flex min-h-full flex-col gap-8 p-6 sm:px-12 sm:py-8", show === "all" ? "justify-between" : "justify-center")}>
+		{#if show === "all"}
+			{@render headerView()}
+			{@render wordmarkView()}
+			{@render markView()}
+			{#if family.length > 1}
+				<div class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
+					{#each family as f, i (i)}
+						<span class="inline-flex items-center gap-2 text-muted-foreground">
+							{@render markPart(20, f.symbol)}
+							{f.name}
+						</span>
+					{/each}
 				</div>
-			{:else if show === "wordmark"}
-				{@render wordmarkView()}
-			{:else if show === "mark"}
-				{@render markView()}
-			{:else if show === "header"}
-				{@render headerView()}
-			{:else}
-				{@render signatureView()}
 			{/if}
-		</div>
-		<p class="text-sm text-muted-foreground">Visitors who ask their device for reduced motion always see the logo still. Without a look, the Wordmark and Mark are the brand's own logo.</p>
+			{@render signatureView()}
+		{:else if show === "wordmark"}
+			{@render wordmarkView()}
+		{:else if show === "mark"}
+			{@render markView()}
+		{:else if show === "header"}
+			{@render headerView()}
+		{:else}
+			{@render signatureView()}
+		{/if}
 	</div>
+{/snippet}
+
+{#snippet foot()}
+	<p>Visitors who ask their device for reduced motion always see the logo still.</p>
 {/snippet}
 
 {#snippet nameGroup()}
-	<TabStrip variant="segmented" driver="pressed" label="Site" items={family.map((f) => ({ value: f.name, label: f.name }))} value={site} onvaluechange={pickSite} />
-	<div class="grid grid-cols-[1fr_6rem] gap-3">
-		<div class="flex flex-col gap-2">
-			<Label for="logo-name">Name</Label>
-			<Input
-				id="logo-name"
-				value={name}
-				oninput={(e) => {
-					name = e.currentTarget.value;
-					site = "";
-				}}
-			/>
-		</div>
-		<div class="flex flex-col gap-2">
-			<Label for="logo-symbol">Symbol</Label>
-			<Input
-				id="logo-symbol"
-				value={symbol}
-				maxlength={3}
-				oninput={(e) => {
-					symbol = e.currentTarget.value;
-					site = "";
-				}}
-			/>
-		</div>
+	{@render Choice({ label: "Site", value: site, options: siteOptions, onChange: pickSite })}
+	<div class={row}>
+		<label for="logo-name" class="text-muted-foreground">Name</label>
+		<Input
+			id="logo-name"
+			value={name}
+			oninput={(e) => {
+				name = e.currentTarget.value;
+				site = OWN;
+			}}
+		/>
+	</div>
+	<div class={row}>
+		<label for="logo-symbol" class="text-muted-foreground">Symbol</label>
+		<Input
+			id="logo-symbol"
+			value={symbol}
+			maxlength={3}
+			oninput={(e) => {
+				symbol = e.currentTarget.value;
+				site = OWN;
+			}}
+		/>
 	</div>
 {/snippet}
 
@@ -368,11 +387,11 @@
 {/snippet}
 
 {#snippet squareGroup()}
-	<TabStrip variant="segmented" driver="pressed" label="Shape" items={shapes} value={look.shape} onvaluechange={(shape) => set({ shape: shape as SquareShape })} />
+	{@render Choice({ label: "Shape", value: look.shape, options: shapes, onChange: (shape) => set({ shape: shape as SquareShape }) })}
 	{#if look.shape !== "none"}
 		{@render Setting(slider("size", "Size", em))}
 		{@render Setting(slider("gap", "Room before it", em))}
-		{@render Setting(slider("lift", "Lifted off the baseline", em))}
+		{@render Setting(slider("lift", "Lifted", em))}
 		{@render ColorSetting(color("square", "Color"))}
 	{/if}
 {/snippet}
@@ -382,8 +401,8 @@
 	{@render ColorSetting(color("symbol", "Letters"))}
 	{@render ColorSetting(color("markSquare", "Square"))}
 	{@render Setting(slider("corner", "Round corners", (v) => (v === 50 ? "Circle" : `${v}%`)))}
-	{@render Setting(slider("symbolSize", "Letters' size", em))}
-	{@render Setting(slider("markSize", "Square's size", em))}
+	{@render Setting(slider("symbolSize", "Letter size", em))}
+	{@render Setting(slider("markSize", "Square size", em))}
 {/snippet}
 
 {#snippet plateGroup()}
@@ -396,14 +415,10 @@
 
 {#snippet materialGroup()}
 	<div class="flex flex-col gap-3">
-		<div class="flex items-baseline justify-between gap-4 text-sm">
-			<span class="text-muted-foreground">Material</span>
-			<span class="font-mono text-sm">{look.material}</span>
-		</div>
 		<div class="grid grid-cols-4 gap-2">
 			<button type="button" aria-pressed={look.material === "none"} onclick={() => set({ material: "none" })} class={swatch}>
 				<span class="grid aspect-square w-full place-items-center bg-muted text-xs text-muted-foreground">None</span>
-				<span class="block truncate px-2 py-1 text-xs">Plain color</span>
+				<span class="block truncate px-2 py-1 text-xs">Plain</span>
 			</button>
 			{#each allMaterials ? brandFirst : brandMaterials as id (id)}
 				<button type="button" aria-pressed={look.material === id} title={materialName(id)} onclick={() => set({ material: id })} class={swatch}>
@@ -417,8 +432,8 @@
 		</Button>
 	</div>
 	{#if look.material !== "none"}
-		<TabStrip variant="segmented" driver="pressed" label="Wears it" items={materialParts} value={look.materialOn} onvaluechange={(materialOn) => set({ materialOn: materialOn as MaterialPart })} />
-		{@render Setting(slider("materialFill", "Shows on the face", (v) => (v === 0 ? "Border only" : percent(v))))}
+		{@render Choice({ label: "Used on", value: look.materialOn, options: materialParts, onChange: (materialOn) => set({ materialOn: materialOn as MaterialPart }) })}
+		{@render Setting(slider("materialFill", "On the face", (v) => (v === 0 ? "None" : percent(v))))}
 		{@render Setting(slider("materialEdge", "Border", (v) => (v === 0 ? "None" : em(v))))}
 		{@render Setting(slider("materialZoom", "Zoom", (v) => `${Number(v.toFixed(2))}×`))}
 		{@render Setting(slider("materialX", "Across", (v) => `${v}%`))}
@@ -427,10 +442,10 @@
 {/snippet}
 
 {#snippet squareMovesGroup()}
-	<TabStrip variant="segmented" driver="pressed" label="How the square moves" items={squareMoves} value={look.squareMove} onvaluechange={(squareMove) => set({ squareMove: squareMove as SquareMove })} />
+	{@render Choice({ label: "Square", value: look.squareMove, options: squareMoves, onChange: (squareMove) => set({ squareMove: squareMove as SquareMove }) })}
 	{#if look.squareMove !== "still"}
-		{@render Setting(slider("squareSeconds", "One move takes", seconds))}
-		{@render Setting(slider("squareRest", "Rests between moves", seconds))}
+		{@render Setting(slider("squareSeconds", "Takes", seconds))}
+		{@render Setting(slider("squareRest", "Rests for", seconds))}
 		{#if look.squareMove !== "blink" && look.squareMove !== "spin"}
 			{@render Setting(slider("squareAmount", "How much", percent))}
 		{/if}
@@ -438,10 +453,10 @@
 {/snippet}
 
 {#snippet textMovesGroup()}
-	<TabStrip variant="segmented" driver="pressed" label="How the letters move" items={textMoves} value={look.textMove} onvaluechange={(textMove) => set({ textMove: textMove as TextMove })} />
+	{@render Choice({ label: "Letters", value: look.textMove, options: textMoves, onChange: (textMove) => set({ textMove: textMove as TextMove }) })}
 	{#if look.textMove !== "still"}
-		{@render Setting(slider("textSeconds", "One pass takes", seconds))}
-		{@render Setting(slider("textRest", "Rests between passes", seconds))}
+		{@render Setting(slider("textSeconds", "Takes", seconds))}
+		{@render Setting(slider("textRest", "Rests for", seconds))}
 		{#if look.textMove === "wave"}
 			{@render Setting(slider("textAmount", "How high", percent))}
 		{:else if look.textMove === "shimmer"}
@@ -452,10 +467,10 @@
 {/snippet}
 
 {#snippet surfaceMovesGroup()}
-	<TabStrip variant="segmented" driver="pressed" label="How the tile moves" items={surfaceMoves} value={look.surfaceMove} onvaluechange={(surfaceMove) => set({ surfaceMove: surfaceMove as SurfaceMove })} />
+	{@render Choice({ label: "Tile and plate", value: look.surfaceMove, options: surfaceMoves, onChange: (surfaceMove) => set({ surfaceMove: surfaceMove as SurfaceMove }) })}
 	{#if look.surfaceMove !== "still"}
-		{@render Setting(slider("surfaceSeconds", "One pass takes", seconds))}
-		{@render Setting(slider("surfaceRest", "Rests between passes", seconds))}
+		{@render Setting(slider("surfaceSeconds", "Takes", seconds))}
+		{@render Setting(slider("surfaceRest", "Rests for", seconds))}
 		{@render Setting(slider("surfaceAmount", look.surfaceMove === "shimmer" ? "Sheen width" : look.surfaceMove === "drift" ? "How far" : "How much", percent))}
 		{#if look.surfaceMove === "drift" && look.material === "none"}
 			<p class="text-sm text-muted-foreground">Drift moves the material. Pick one under Material first.</p>
@@ -466,43 +481,50 @@
 	{/if}
 {/snippet}
 
-{#snippet timingGroup()}
+{#snippet motionGroup()}
+	{@render squareMovesGroup()}
+	{@render textMovesGroup()}
+	{@render surfaceMovesGroup()}
 	{@render Toggle({ label: "Play once, then stay still", checked: look.once, onChange: (once) => set({ once }) })}
-	{@render Setting(slider("delay", "Wait before starting", seconds))}
+	{@render Setting(slider("delay", "Starts after", seconds))}
 {/snippet}
 
-{#snippet settings()}
-	<section class="flex flex-col gap-4">
-		<div class="flex items-center justify-between gap-4">
-			<h2 class="text-base font-medium">Start from</h2>
-			<Button variant="ghost" size="sm" onclick={() => (look = logoDefaults)} class="text-muted-foreground">
-				<RotateCcw class="lucide" data-icon="inline-start" />
-				The brand's logo
-			</Button>
-		</div>
-		<div class="flex flex-wrap gap-2">
-			{#each presets as p, i (i)}
-				<Button variant="outline" size="sm" title={p.note} onclick={() => (look = { ...logoDefaults, ...p.look })}>{p.name}</Button>
-			{/each}
-		</div>
-		<h3 class="text-sm text-muted-foreground">Materials</h3>
-		<div class="flex flex-wrap gap-2">
-			{#each materialPresets as p, i (i)}
-				<Button variant="outline" size="sm" title={p.note} onclick={() => (look = { ...logoDefaults, ...p.look })}>{p.name}</Button>
-			{/each}
-		</div>
-	</section>
-	{@render Group({ title: "Name", note: "Pick a site, or type any name and symbol to try.", children: nameGroup })}
+{#snippet wordmarkThumb(title: string)}
+	<Wordmark name={name || " "} look={thumb(title)} class="text-xl" />
+{/snippet}
+
+{#snippet markThumb(title: string)}
+	<Mark symbol={symbol || " "} size={56} look={thumb(title)} />
+{/snippet}
+
+{#snippet looks()}
+	<div class="flex flex-col gap-6">
+		{@render Looks({ items: toLooks(allLooks.slice(0, presets.length + 1)), picture: wordmarkThumb, onHover: (title) => (hovered = title) })}
+		<section class="flex flex-col gap-3">
+			<h2 class="text-sm font-medium">With a material</h2>
+			{@render Looks({ items: toLooks(materialPresets), picture: markThumb, onHover: (title) => (hovered = title) })}
+		</section>
+	</div>
+{/snippet}
+
+<Tweaker
+	name="logo"
+	settings={{ logo: look }}
+	{code}
+	onLoad={load}
+	onReset={() => (look = logoDefaults)}
+	open={["Name", "Letters", "Square"]}
+	stageClass={cn(mode, backdrop === "gray" && "band-gray", backdrop === "brand" && "band-brand")}
+	{toolbar}
+	{stage}
+	{foot}
+	{looks}
+>
+	{@render Group({ title: "Name", children: nameGroup })}
 	{@render Group({ title: "Letters", children: lettersGroup })}
-	{@render Group({ title: "The square", note: "The mark at the end of the name.", children: squareGroup })}
-	{@render Group({ title: "The mark", note: "The symbol and square on a tile: favicons, app icons, the family row.", children: markGroup })}
+	{@render Group({ title: "Square", note: "The square at the end of the name.", children: squareGroup })}
+	{@render Group({ title: "Mark", note: "The symbol and square on a tile, for favicons and app icons.", children: markGroup })}
 	{@render Group({ title: "Plate", note: "A tile behind the wordmark, for a logo that needs its own background.", children: plateGroup })}
-	{@render Group({ title: "Material", note: "A shader material on the tile and the plate: as the whole face, under a veil of the tile or plate color, or only as a border. The colors above set the veil.", children: materialGroup })}
-	{@render Group({ title: "The square moves", children: squareMovesGroup })}
-	{@render Group({ title: "The letters move", note: "Shimmer runs a band of light across the letters; wave lifts them in turn; type writes them out.", children: textMovesGroup })}
-	{@render Group({ title: "The tile and plate move", children: surfaceMovesGroup })}
-	{@render Group({ title: "Timing", children: timingGroup })}
-	<ExportBox name="logo" settings={{ logo: look }} {code} onLoad={load} />
-{/snippet}
-
-{@render TweakerPage({ preview, children: settings })}
+	{@render Group({ title: "Material", note: "Fills the tile and the plate, or only their border. The tile and plate colors sit over it as a veil.", children: materialGroup })}
+	{@render Group({ title: "Motion", children: motionGroup })}
+</Tweaker>

@@ -14,11 +14,13 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Changed
 
 - The marks in `FooterFamily` keep the brand orange square on every site, whatever that site's theme color is.
+- The tools on `brand.hmziq.rs` have a new layout: the preview and the controls stay in view together, and each tool sorts its controls into Looks, Adjust and Export. The `/tools/` page shows a picture of each tool.
 
 ### Fixed
 
 - `TabStrip` no longer scrolls vertically or shows a scrollbar.
 - The tools pages on `brand.hmziq.rs` line up with the header and footer.
+- The logo and ring tools show the real site names, and the carbon tool shows carbon in browsers without WebGPU.
 
 ## [0.5.3] - 2026-12-23
 

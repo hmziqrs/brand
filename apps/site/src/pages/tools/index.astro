@@ -3,8 +3,11 @@ import Container from "#brand/blocks/site/container.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import PageHero from "#src/components/page/page-hero.astro";
+import ToolPicture from "#src/components/tools/tool-picture.astro";
 import Site from "#src/layouts/Site.astro";
-import { tools, toolsCopy } from "#src/lib/tools.ts";
+import { tools, toolsCopy, type ToolSlug } from "#src/lib/tools.ts";
+
+const wide: readonly ToolSlug[] = ["logo-tweaker", "material-text-tweaker"];
 ---
 
 <Site title={toolsCopy.indexTitle} description={toolsCopy.indexDescription} closing={false}>
@@ -13,10 +16,13 @@ import { tools, toolsCopy } from "#src/lib/tools.ts";
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         tools.map((tool) => (
-          <li>
-            <OutlineCard href={`/tools/${tool.slug}/`} class="h-full gap-1">
-              <span class="text-lg font-medium">{tool.name}</span>
-              <span class={type.small}>{tool.line}</span>
+          <li class={wide.includes(tool.slug) ? "lg:col-span-2" : undefined}>
+            <OutlineCard href={`/tools/${tool.slug}/`} class="h-full gap-0 p-0">
+              <ToolPicture slug={tool.slug} />
+              <span class="flex flex-col gap-1 p-6">
+                <span class={type.item}>{tool.name}</span>
+                <span class={type.small}>{tool.line}</span>
+              </span>
             </OutlineCard>
           </li>
         ))
