@@ -306,6 +306,40 @@ describe("docsHref and docsTrail", () => {
   });
 });
 
+describe("docsTrail and the menu", () => {
+  const entries = [
+    entry("en", "api/tokens", "Tokens", { order: 1 }),
+    entry("en", "api/errors/codes", "Codes", { order: 2 }),
+    entry("ar", "api/tokens", "الرموز", { order: 1, section: "مرجع الواجهة" }),
+  ];
+  const built = docsSiteFromEntries(entries, { ...builderConfig(), groupLabels: { api: "API Reference" } });
+
+  it("names a folder without its own page after its menu group", () => {
+    expect(docsTrail(built, must(built.pages["en/api/tokens"]))).toEqual([{ label: "API Reference" }]);
+    expect(docsTrail(built, must(built.pages["ar/api/tokens"]))).toEqual([{ label: "مرجع الواجهة" }]);
+  });
+
+  it("gives the group's name to the first folder only", () => {
+    expect(docsTrail(built, must(built.pages["en/api/errors/codes"]))).toEqual([
+      { label: "API Reference" },
+      { label: "Errors" },
+    ]);
+  });
+
+  it("finds pages nested in a hand-written menu, and leaves the page's own path names alone", () => {
+    const menu = [
+      { group: "Reference guide", pages: [{ title: "Tokens", children: [{ title: "New", slug: "api/tokens/new" }] }] },
+    ];
+    const named = { ...site, menu };
+    const nested = { ...page("api/tokens/new", "New"), groupPath: ["api", "tokens"] };
+    expect(docsTrail(named, nested)).toEqual([{ label: "Reference guide" }, { label: "Tokens" }]);
+    expect(docsTrail(named, { ...nested, groupPath: ["Manual", "Tokens"] })).toEqual([
+      { label: "Manual" },
+      { label: "Tokens" },
+    ]);
+  });
+});
+
 describe("docs links and the trailing slash of the site", () => {
   const entries = [
     entry("en", "guide/index", "Guidebook", { order: 1 }),

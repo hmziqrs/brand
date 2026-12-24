@@ -224,10 +224,20 @@ export function docsHref(site: DocsHrefSite, locale: string, slugValue: string):
   return applyTrailingSlash(href, site.trailingSlash);
 }
 
+function menuGroupOf(site: DocsSiteData, locale: string, page: DocsPageData): string | undefined {
+  const wanted = pageSlug(page);
+  const holdsPage = (link: DocsMenuLink): boolean =>
+    (link.slug !== undefined && stripDocsIndex(link.slug) === wanted) || (link.children ?? []).some(holdsPage);
+  const menu = site.menus?.[locale] ?? site.menu;
+  return menu.find((entry) => entry.pages.some(holdsPage))?.group ?? undefined;
+}
+
 export function docsTrail(site: DocsSiteData, page: DocsPageData): DocsTrailCrumb[] {
   const locale = pageLocale(site, page);
   const derived = pageSlug(page).split("/").filter(Boolean).slice(0, -1);
   const segments = (page.groupPath ?? derived).flatMap((entry) => entry.split("/").filter(Boolean));
+  const startsAtGroup = segments.length === 1 || segments[0] === derived[0];
+  const groupLabel = startsAtGroup ? menuGroupOf(site, locale, page) : undefined;
   const crumbs: DocsTrailCrumb[] = [];
   for (let i = 1; i <= segments.length; i++) {
     const segment = segments[i - 1] ?? "";
@@ -235,7 +245,7 @@ export function docsTrail(site: DocsSiteData, page: DocsPageData): DocsTrailCrum
     const found = findDocsPage(site, locale, path) ?? findDocsPage(site, locale, `${path}/index`);
     const indexPage = found?.draft ? undefined : found;
     crumbs.push({
-      label: indexPage?.title ?? titleizeSegment(segment),
+      label: indexPage?.title ?? (i === 1 ? groupLabel : undefined) ?? titleizeSegment(segment),
       ...(indexPage ? { href: docsHref(site, locale, pageSlug(indexPage) || path) } : {}),
     });
   }
