@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/svelte";
+import { compile } from "svelte/compiler";
 import LatticeTweaker from "./lattice-tweaker.svelte";
 import LogoTweaker from "./logo-tweaker.svelte";
 import RingTweaker from "./ring-tweaker.svelte";
@@ -103,4 +104,11 @@ test.each([
     await fireEvent(window, new StorageEvent("storage", { key, newValue }));
     expect(exported(container).settings).toBe(settings);
   }
+});
+
+test("the lattice tool exports code that Svelte compiles", () => {
+  const { code } = exported(render(LatticeTweaker).container);
+  expect(() => compile(code, {})).not.toThrow();
+  expect(code).toContain("<Scene");
+  expect(code).not.toContain("className");
 });

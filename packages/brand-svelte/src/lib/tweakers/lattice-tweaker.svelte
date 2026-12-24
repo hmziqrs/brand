@@ -47,15 +47,17 @@
 	const times = (v: number) => `${Number(v.toFixed(2))}×`;
 	const seconds = (v: number) => (v >= 60 ? `${Number((v / 60).toFixed(1))} min` : `${v} s`);
 
-	const code = `import settings from "./lattice.json"
+	const code = `<script>
+  import Rings from "@hmziqrs/brand-svelte/components/rings.svelte";
+  import Scene from "@hmziqrs/brand-svelte/components/scene.svelte";
+  import settings from "./lattice.json";
+<\/script>
 
-<Scene
-  kind="lattice"
-  seed="acme"
-  settings={settings.lattice}
-  fallback={<Rings seed="acme" />}
-  className="aspect-[520/440] w-full"
-/>`;
+<Scene kind="lattice" seed="acme" settings={settings.lattice} class="aspect-[520/440] w-full">
+  {#snippet fallback()}
+    <Rings seed="acme" />
+  {/snippet}
+</Scene>`;
 
 	let s = $state(loadSaved(STORE, latticeDefaults, fromPasted));
 	let lastTurn = $state(untrack(() => s.turn || latticeDefaults.turn));
