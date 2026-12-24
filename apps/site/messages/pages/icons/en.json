@@ -42,5 +42,6 @@
   "site_icons_download_pack": "Download web + social pack (.zip)",
   "site_icons_pack_building": "Building pack...",
   "site_icons_pack_contents": "Includes circle social avatars (512 & 1024 px), selected shape SVG/PNG, favicon.ico, favicon.svg, Apple touch, maskable 512 px, site.webmanifest, and head.html.",
+  "site_icons_export_error": "The export failed. Check your SVG if you pasted one, then try again.",
   "site_icons_reset_label": "Reset"
 }
