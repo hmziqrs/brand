@@ -27,7 +27,7 @@
 	import { CONSENT_EVENT, CONSENT_KEY, onConsentOpen, readConsent, writeConsent } from "@hmziqrs/brand-core/consent";
 	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import type { ConsentBannerProps } from "@hmziqrs/brand-core/props";
-	import type { Snippet } from "svelte";
+	import { tick, type Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import Cookie from "@lucide/svelte/icons/cookie";
 	import Banner from "./banner.svelte";
@@ -100,6 +100,13 @@
 		};
 	});
 
+	async function showKinds(on: boolean, button: HTMLElement) {
+		const banner = button.closest("[data-slot='consent-banner']");
+		choosing = on;
+		await tick();
+		banner?.querySelector<HTMLElement>(on ? "[data-consent-panel] [role='switch']:not(:disabled)" : "[data-consent='choose']")?.focus();
+	}
+
 	function save(list: string[]) {
 		writeConsent(Object.fromEntries(kinds.map((k) => [k.id, list.includes(k.id)])), storageKey);
 		open = false;
@@ -163,12 +170,12 @@
 			<div data-consent-actions hidden={choosing} class="flex flex-wrap gap-2">
 				<Button size="sm" variant="outline" data-consent="none" onclick={() => save([])}>{words.decline}</Button>
 				<Button size="sm" variant="outline" data-consent="all" onclick={() => save(kinds.map((k) => k.id))}>{words.accept}</Button>
-				{#if choose}<Button size="sm" variant="ghost" data-consent="choose" onclick={() => (choosing = true)}>{words.choose}</Button>{/if}
+				{#if choose}<Button size="sm" variant="ghost" data-consent="choose" onclick={(event) => void showKinds(true, event.currentTarget)}>{words.choose}</Button>{/if}
 			</div>
 			{#if choose}
 				<div data-consent-save hidden={!choosing} class="flex flex-wrap gap-2">
 					<Button size="sm" data-consent="save" onclick={() => save(kinds.filter((k) => allowed[k.id]).map((k) => k.id))}>{words.save}</Button>
-					<Button size="sm" variant="ghost" data-consent="back" onclick={() => (choosing = false)}>{words.back}</Button>
+					<Button size="sm" variant="ghost" data-consent="back" onclick={(event) => void showKinds(false, event.currentTarget)}>{words.back}</Button>
 				</div>
 			{/if}
 		{/if}
