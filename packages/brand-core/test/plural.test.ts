@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { pickPlural, pluralTemplates, pluralTemplatesAttr } from "../src/i18n/plural";
+import { pickPlural, pluralTemplates, pluralTemplatesAttr, splitAtCount } from "../src/i18n/plural";
 
 const en = (count: number) => (count === 1 ? `Show the ${count} change` : `Show all ${count} changes`);
 const ar = (count: number) =>
@@ -23,6 +23,25 @@ describe("pluralTemplates", () => {
     expect(Object.keys(templates).toSorted()).toEqual(["few", "many", "one", "other", "two", "zero"]);
     expect(templates.two).toBe("عرض تغييرين");
     expect(templates.few).toBe("عرض {count} تغييرات");
+  });
+});
+
+describe("splitAtCount", () => {
+  it("cuts the count out of a label and keeps the words on both sides", () => {
+    expect(splitAtCount("2 posts", 2, "en")).toEqual(["", " posts"]);
+    expect(splitAtCount("Showing 2 posts", 2, "en")).toEqual(["Showing ", " posts"]);
+    expect(splitAtCount("4 مقالات", 4, "ar")).toEqual(["", " مقالات"]);
+  });
+
+  it("finds the count with or without digit grouping, and never inside another number", () => {
+    expect(splitAtCount("1,234 posts", 1234, "en")).toEqual(["", " posts"]);
+    expect(splitAtCount("1234 posts", 1234, "en")).toEqual(["", " posts"]);
+    expect(splitAtCount("Since 2024: 2 posts", 2, "en")).toEqual(["Since 2024: ", " posts"]);
+  });
+
+  it("returns nothing for a label without the number", () => {
+    expect(splitAtCount("مقالان", 2, "ar")).toBeUndefined();
+    expect(splitAtCount("posts", 2, "en")).toBeUndefined();
   });
 });
 

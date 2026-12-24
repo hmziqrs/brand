@@ -12,12 +12,12 @@ type Piece = Parameters<Container["renderToString"]>[0];
 export type RenderOptions = { props?: Record<string, unknown>; slots?: Record<string, string>; locals?: object };
 export type Renderer = { render(path: string, options?: RenderOptions): Promise<string>; close(): Promise<void> };
 
-export async function startRenderer(): Promise<Renderer> {
+export async function startRenderer(site?: string): Promise<Renderer> {
   const kitRequire = createRequire(join(kitRoot, "package.json"));
   const vite = (await import(createRequire(kitRequire.resolve("astro/package.json")).resolve("vite"))) as Vite;
   const config = (await getViteConfig(
     { logLevel: "silent" },
-    { root: kitRoot, logLevel: "silent", integrations: [brand({ check: false })] },
+    { root: kitRoot, logLevel: "silent", integrations: [brand({ check: false, site })] },
   )({ command: "serve", mode: "test" })) as Record<string, unknown>;
   const server = await vite.createServer({
     ...config,

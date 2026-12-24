@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
+	import { brandLocale } from "$brand/i18n.js";
 	import { brandSite } from "$brand/site.js";
 	import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 	import { brandkit_kit_topics_showing } from "$paraglide/messages/brandkit_kit_topics_showing.js";
 	import { brandkit_kit_topics_posts } from "$paraglide/messages/brandkit_kit_topics_posts.js";
 	import { brandkit_kit_topics_minutes } from "$paraglide/messages/brandkit_kit_topics_minutes.js";
 	import { brandkit_kit_topics_latest_title } from "$paraglide/messages/brandkit_kit_topics_latest_title.js";
+	import { splitAtCount } from "@hmziqrs/brand-core/i18n/plural";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import Tag from "$brand/components/tag.svelte";
@@ -31,6 +33,14 @@
 	const posts = $derived(labels?.posts ?? ((count: number) => brandkit_kit_topics_posts({ count })));
 	const minutes = $derived(labels?.minutes ?? ((total: number) => brandkit_kit_topics_minutes({ minutes: total })));
 	const latest = $derived(labels?.latest ?? ((title: string) => brandkit_kit_topics_latest_title({ title })));
+	const locale = brandLocale();
+	const factsOf = (s: TopicShelf) => {
+		const text = posts(s.count);
+		const parts = splitAtCount(text, s.count, locale);
+		const [before, after] = parts ?? ["", text];
+		const reading = s.minutes === undefined ? "" : ` · ${minutes(s.minutes)}`;
+		return { before, after: `${after}${reading}`, countInWords: !parts && !labels?.posts };
+	};
 	const card = $derived(
 		cn(
 			"group flex flex-col rounded-card text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-primary/70 motion-reduce:transition-none",
@@ -40,13 +50,15 @@
 </script>
 
 {#snippet body(s: TopicShelf)}
+	{const facts = $derived(factsOf(s))}
 	<span class="flex items-center justify-between gap-3">
 		<Tag tone={s.tone ?? tone?.(s.topic) ?? site.topicTone(s.topic)}>{site.topicLabel(s.topic)}</Tag>
 		{#if !href}<span data-showing hidden={value !== s.topic} class={type.label}>{showing(s.count)}</span>{/if}
 	</span>
 	<span class="mt-auto flex items-baseline gap-3">
-		<span class={cn("font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure")}>{s.count}</span>
-		<span class="text-sm text-muted-foreground">{posts(s.count)}{s.minutes === undefined ? "" : ` · ${minutes(s.minutes)}`}</span>
+		{#if facts.before}<span class="text-sm text-muted-foreground">{facts.before}</span>{/if}
+		<span aria-hidden={facts.countInWords ? "true" : undefined} class={cn("font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure")}>{s.count}</span>
+		<span class="text-sm text-muted-foreground">{facts.after}</span>
 	</span>
 	{#if s.latest}<span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{latest(s.latest)}</span>{/if}
 {/snippet}

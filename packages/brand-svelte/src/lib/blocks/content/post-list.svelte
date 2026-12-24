@@ -66,13 +66,13 @@
 	<div {...rest} data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)}>
 		{#each posts as post, i (i)}
 			<div data-lead={i} data-topic={post.topic} data-search={searchable(post)} hidden={i !== 0} class="contents">
-				<PostCard {post} featured {tone} />
+				<PostCard {post} featured more={readLabel} {tone} />
 			</div>
 		{/each}
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each posts as post, i (i)}
 				<div data-rest={i} hidden={i === 0} class="contents">
-					<PostCard {post} {tone} />
+					<PostCard {post} more={readLabel} {tone} />
 				</div>
 			{/each}
 		</div>
@@ -82,11 +82,11 @@
 	</div>
 {:else}
 	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-		{#if first}<PostCard post={first} featured {tone} />{/if}
+		{#if first}<PostCard post={first} featured more={readLabel} {tone} />{/if}
 		{#if posts.length > 1}
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each posts.slice(1) as post, i (i)}
-					<PostCard {post} {tone} />
+					<PostCard {post} more={readLabel} {tone} />
 				{/each}
 			</div>
 		{/if}

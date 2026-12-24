@@ -102,7 +102,9 @@
 
 <svelte:document
 	onkeydown={(event) => {
-		if (event.key === "Escape" && open && claimHotkey(event, phone)) open = false;
+		if (event.key !== "Escape" || !open || !claimHotkey(event, phone)) return;
+		if (phone?.contains(document.activeElement)) phone.querySelector("summary")?.focus();
+		open = false;
 	}}
 	onclick={(event) => {
 		if (open && !phone?.contains(event.target as Node)) open = false;

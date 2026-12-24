@@ -244,6 +244,19 @@ describe("site.link", () => {
     expect(never.link("/posts/")).toBe("/posts");
     expect(never.link("/")).toBe("/");
   });
+
+  it("posts the contact form to the endpoint as written, whatever trailingSlash says", () => {
+    const actionFor = (action: string) =>
+      defineSite({
+        id: "blog",
+        url: "https://blog.hmziq.rs",
+        basePath: "/kit",
+        trailingSlash: "always",
+        contact: { action },
+      }).contact?.action;
+    expect(actionFor("/api/contact")).toBe("/kit/api/contact");
+    expect(actionFor("https://api.example.com/contact")).toBe("https://api.example.com/contact");
+  });
 });
 
 describe("site.isCurrent", () => {

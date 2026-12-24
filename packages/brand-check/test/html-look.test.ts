@@ -136,6 +136,13 @@ describe("empty-link", () => {
     expect(await snippets("empty-link", body)).toEqual(['<a href="#a">']);
   });
 
+  test("reports a checkbox that no label names", async () => {
+    const box = '<button type="button" role="checkbox" data-id="rtl"><input hidden></button>';
+    expect(await snippets("empty-link", box)).toEqual(['<button type="button">']);
+    expect(await snippets("empty-link", `<label for="other">Other</label>${box}`)).toEqual(['<button type="button">']);
+    expect(await snippets("empty-link", `<label for="rtl"></label>${box}`)).toEqual(['<button type="button">']);
+  });
+
   test.each([
     '<h2 id="a">A<a href="#a" aria-label="A">#</a></h2>',
     '<a href="/languages/c-sharp">C#</a>',
@@ -145,6 +152,7 @@ describe("empty-link", () => {
     '<button title="Close"></button>',
     '<span id="t">Menu</span><button aria-labelledby="t"></button>',
     '<label for="s">Dark mode</label><button id="s" role="switch"></button>',
+    '<label for="rtl">Right to left</label><button role="checkbox" data-id="rtl"><input hidden></button>',
     '<div aria-hidden="true"><a href="/x"></a></div>',
     '<a id="anchor"></a>',
   ])("accepts %s", async (body) => {

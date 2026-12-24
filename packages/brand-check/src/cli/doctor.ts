@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { join, relative, resolve } from "node:path";
+import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 import { ConfigError, findConfig, missingStylesheet, resolveScopes } from "../config.ts";
 import type { LoadedConfig } from "../config.ts";
@@ -9,7 +8,7 @@ import { siteChecks, type CheckResult } from "./doctor-site.ts";
 import { detectFramework } from "./framework.ts";
 import { checkLatest } from "./latest.ts";
 import { registryFamilies, registryIndex } from "./registry.ts";
-import { hasPackage, resolveTool } from "./tools.ts";
+import { packageVersion, resolveTool } from "./tools.ts";
 
 export const doctorUsage = `Usage: hmziq-brand doctor [options]
 
@@ -94,17 +93,6 @@ async function checkConfig(cwd: string): Promise<{ result: CheckResult; loaded: 
 function checkFramework(cwd: string): CheckResult {
   const fw = detectFramework(cwd, true);
   return { id: "framework", status: "ok", detail: fw };
-}
-
-function packageVersion(packageName: string, cwd: string): string | null {
-  if (!hasPackage(packageName, cwd)) return null;
-  try {
-    const manifestPath = createRequire(join(resolve(cwd), "package.json")).resolve(`${packageName}/package.json`);
-    const parsed = JSON.parse(readFileSync(manifestPath, "utf8")) as { version?: unknown };
-    return typeof parsed.version === "string" ? parsed.version : "unknown";
-  } catch {
-    return "unknown";
-  }
 }
 
 function installedPackages(cwd: string): Map<string, string> {

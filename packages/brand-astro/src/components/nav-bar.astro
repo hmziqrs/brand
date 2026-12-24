@@ -227,7 +227,10 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
     const phones = openPhones();
     if (!itemOpen && phones.length === 0) return;
     event.preventDefault();
-    for (const menu of phones) menu.open = false;
+    for (const menu of phones) {
+      if (menu.contains(document.activeElement)) menu.querySelector("summary")?.focus();
+      menu.open = false;
+    }
     if (item && itemOpen) {
       setOpen(item, false);
       triggerOf(item)?.focus();

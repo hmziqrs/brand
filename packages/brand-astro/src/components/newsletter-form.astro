@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import type { NewsletterMessage } from "@hmziqrs/brand-core/data";
 import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
 import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
+import { joinBase } from "@hmziqrs/brand-core/paths";
 import { type as typeRole } from "@hmziqrs/brand-core/recipes";
 import { cn, pageId } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
@@ -43,7 +44,7 @@ const {
 } = Astro.props;
 
 const config: Newsletter | undefined =
-  configProp ?? (site.newsletter ? { ...site.newsletter, action: site.link(site.newsletter.action), page: site.newsletter.page ? site.link(site.newsletter.page) : undefined } : undefined);
+  configProp ?? (site.newsletter ? { ...site.newsletter, action: joinBase(site.basePath, site.newsletter.action), page: site.newsletter.page ? site.link(site.newsletter.page) : undefined } : undefined);
 const method = config?.method ?? (config?.mode === "form" ? "get" : "post");
 const mode = config?.mode ?? (method === "get" ? "form" : "json");
 const field = config?.rename?.email && mode === "form" ? config.rename.email : "email";

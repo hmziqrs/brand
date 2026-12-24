@@ -190,6 +190,57 @@ describe("Mark", () => {
   });
 });
 
+describe("NavBar", () => {
+  const phone = () => find<HTMLDetailsElement>("[data-nav-bar-phone]");
+  const mountOpen = async () => {
+    await mountPiece(renderer, "components/nav-bar.astro", { links: [{ label: "Blog", href: "/blog/" }] });
+    phone().open = true;
+  };
+
+  it("returns focus to the menu button when Escape closes the phone menu around it", async () => {
+    await mountOpen();
+    const link = find("[data-nav-bar-phone] a[href='/blog/']");
+    link.focus();
+    press(link, { key: "Escape" });
+    expect(phone().open).toBe(false);
+    expect(document.activeElement).toBe(find("[data-nav-bar-phone] > summary"));
+  });
+
+  it("leaves focus where it is when it was outside the phone menu", async () => {
+    await mountOpen();
+    const brand = find("[data-nav-aura='brand']");
+    brand.focus();
+    press(brand, { key: "Escape" });
+    expect(phone().open).toBe(false);
+    expect(document.activeElement).toBe(brand);
+  });
+});
+
+describe("ReleaseTimelinePage", () => {
+  const releases = [
+    { v: "1.2.0", date: "2026-11-03", groups: [["Added", ["Cache for CI runs"]]] },
+    { v: "1.1.0", date: "2026-10-03", groups: [["Fixed", ["Crash on start"]]] },
+  ];
+  const shownRows = () =>
+    [...document.querySelectorAll<HTMLElement>("[data-slot='release-timeline'] > li")].map((row) => !row.hidden);
+  const search = (query: string) => {
+    const input = find<HTMLInputElement>("[data-release-search] input");
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+
+  it("hides the whole timeline row of a release that does not match, and brings it back", async () => {
+    await mountPiece(renderer, "blocks/content/release-timeline-page.astro", { releases, filters: true });
+    expect(shownRows()).toEqual([true, true]);
+    search("crash");
+    expect(shownRows()).toEqual([false, true]);
+    search("nothing like this");
+    expect(shownRows()).toEqual([false, false]);
+    search("");
+    expect(shownRows()).toEqual([true, true]);
+  });
+});
+
 describe("DocsReference", () => {
   const page = (slug: string, headings: string[]) => ({
     slug,

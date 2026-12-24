@@ -121,11 +121,11 @@ const navGroups = view.menu.map((group) => ({
       <Fragment slot="end">
         {
           railed.map((page) => (
-            <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === startId ? "lg:block" : "")}>
+            <div data-docs-page-rail={page.key} class={cn("hidden", page.key === startId ? "lg:block" : "")}>
               <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
                 <PostContents items={tocOf(page)} variant="rail" />
               </div>
-            </aside>
+            </div>
           ))
         }
       </Fragment>

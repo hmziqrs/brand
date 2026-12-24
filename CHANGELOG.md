@@ -12,6 +12,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - The footer of `brand.hmziq.rs` links to `/blocks/` and `/tools/`, and the tools pages are open to search engines.
 - `ShaderMaterial` says when the live preview takes longer than usual to start. Set the text with the optional `slow` label.
 - `startLiveShader` in `@hmziqrs/brand-core/shaders/mount` runs a live shader and starts it once more after a lost GPU.
+- `splitAtCount` in `@hmziqrs/brand-core/i18n/plural` splits a counted label around its number.
 
 ### Changed
 
@@ -38,6 +39,14 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `hmziq-brand doctor`, `review` and `check` read `dist/client` for sites with an Astro server adapter.
 - `hmziq-brand check` covers built pages in folders named `build`, `vendor`, `coverage`, `dist` or `paraglide`, and reads Svelte markup after closing tags such as `{/if}` correctly. You may see new findings.
 - `hmziq-brand review --out` keeps an existing `.gitignore`.
+- `hmziq-brand upgrade` refreshes the brand skills in the site's folder and every folder above it in the repository, also when the packages are already on the latest version.
+- The `empty-link` rule accepts `<label for>` on Starwind controls.
+- `NewsletterForm` and `ContactForm` no longer add a trailing slash to the address they send to.
+- Filtering the Astro changelog hides the whole row, and the timeline line disappears when nothing matches.
+- Escape in the phone menu returns keyboard focus to the menu button.
+- `labels.read` works on every `PostList` card, and `TopicCards` shows the post count once.
+- Docs search excerpts no longer start with the group and locale, and docs breadcrumbs use the menu group's name.
+- The docs search button has a name on phones, and the two side columns of docs pages have different names for screen readers.
 - New projects allow WebAssembly and `blob:` images in their security policy, so docs search finds words in the page text. Existing sites: add `'wasm-unsafe-eval'` to `script-src` and `blob:` to `img-src` in `_headers`.
 - Docs search on `brand.hmziq.rs` finds words in the page text, and the icon generator exports pasted SVGs and says when an export fails.
 - On phones, the tools on `brand.hmziq.rs` stay in view when you change tabs, and keyboard focus no longer hides behind the preview.

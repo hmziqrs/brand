@@ -102,11 +102,11 @@
 	{/snippet}
 	{#snippet endRails()}
 		{#each railed as page (pageId(page))}
-			<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
+			<div data-docs-page-rail={pageId(page)} class={cn("hidden", pageId(page) === key && "lg:block")}>
 				<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
 					<PostContents items={tocOf(page)} variant="rail" />
 				</div>
-			</aside>
+			</div>
 		{/each}
 	{/snippet}
 	<Container size="wide">

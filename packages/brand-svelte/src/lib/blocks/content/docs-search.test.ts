@@ -52,6 +52,11 @@ afterEach(() => {
 });
 
 describe("DocsSearch", () => {
+  test("names the button when a phone hides its words", () => {
+    render(DocsSearch, { items, label: "Search the guide" });
+    expect(screen.getByRole("button").getAttribute("aria-label")).toBe("Search the guide");
+  });
+
   test("ignores the Enter that ends an IME composition", async () => {
     await openSearch();
     await fireEvent.keyDown(input(), { key: "Enter", isComposing: true });

@@ -9,14 +9,25 @@ function sampleFor(rules: Intl.PluralRules, category: Intl.LDMLPluralRule): numb
   return undefined;
 }
 
-function templateOf(text: string, sample: number, locale: string): string {
-  const display = formatNumber(sample, locale, { maximumFractionDigits: 0 });
+function withCountSlot(text: string, display: string): string {
   const digits = new RegExp(display.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
   return text.replace(digits, (match, offset: number, source: string) => {
     const before = source.charAt(offset - 1);
     const after = source.charAt(offset + match.length);
     return !/\d/.test(before) && !/\d/.test(after) ? COUNT : match;
   });
+}
+
+function templateOf(text: string, sample: number, locale: string): string {
+  return withCountSlot(text, formatNumber(sample, locale, { maximumFractionDigits: 0 }));
+}
+
+export function splitAtCount(text: string, count: number, locale: string): [before: string, after: string] | undefined {
+  for (const display of [formatNumber(count, locale), String(count)]) {
+    const at = withCountSlot(text, display).indexOf(COUNT);
+    if (at >= 0) return [text.slice(0, at), text.slice(at + display.length)];
+  }
+  return undefined;
 }
 
 export function pluralTemplates(render: (count: number) => string, locale: string): PluralTemplates {

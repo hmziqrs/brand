@@ -242,9 +242,9 @@ function tagHref(tags: NonNullable<SiteInput["tags"]>, link: (path: string) => s
   return (tag: string) => link(href(tag));
 }
 
-function contactConfig(contact: ContactConfig | undefined, link: (path: string) => string): ContactConfig | undefined {
+function contactConfig(contact: ContactConfig | undefined, basePath: string): ContactConfig | undefined {
   if (!contact) return undefined;
-  return { ...contact, action: link(contact.action) };
+  return { ...contact, action: joinBase(basePath, contact.action) };
 }
 
 function footerStatus(status: FooterStatus | undefined, link: (path: string) => string): SiteFooterConfig["status"] {
@@ -352,7 +352,7 @@ export function defineSite(siteInput: SiteInput): Site {
     theme: { default: pick(input.theme?.default, "dark"), storageKey: pick(input.theme?.storageKey, "theme") },
     firebase: input.firebase,
     contactEmail: input.contactEmail,
-    contact: contactConfig(input.contact, link),
+    contact: contactConfig(input.contact, basePath),
     tweaks: tweaksConfig(input.tweaks),
     software: input.software,
     searchUrlTemplate: input.searchUrlTemplate,

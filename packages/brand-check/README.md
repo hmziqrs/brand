@@ -133,9 +133,11 @@ commits or pushes.
 It records what `check` already reports, writes the version into every
 `package.json`, runs `bun install`, and deletes the Astro, Vite, SvelteKit and
 Paraglide caches that git does not track. It refreshes the brand skills that are
-already in `.agents/skills` and `.claude/skills`, then runs the type check and
-build scripts, `check` and `doctor`. The findings it lists are the ones the old
-version did not report. `--dry-run` prints the steps.
+already in `.agents/skills` and `.claude/skills`, in the site's folder and the
+folders above it up to the top of the git repository. Then it runs the type check
+and build scripts, `check` and `doctor`. The findings it lists are the ones the
+old version did not report. When every package is already on the latest version,
+it only refreshes the skills. `--dry-run` prints the steps.
 
 A site older than this command can run it with
 `bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade`.

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, spyOn, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { runUpgrade, type UpgradeTools } from "../src/cli/upgrade.ts";
@@ -47,7 +47,8 @@ function site(extra: Record<string, string> = {}): string {
     ".gitignore": "node_modules\n.astro\n",
     ".astro/types.d.ts": "",
     ".agents/skills/brand-ui/SKILL.md": "old",
-    [`${checkRoot}/package.json`]: '{ "name": "@hmziqrs/brand-check", "bin": { "hmziq-brand": "bin.js" } }',
+    [`${checkRoot}/package.json`]:
+      '{ "name": "@hmziqrs/brand-check", "version": "0.3.3", "bin": { "hmziq-brand": "bin.js" } }',
     [`${checkRoot}/dist/skills/brand-ui/SKILL.md`]: "new",
     [`${checkRoot}/dist/skills/brand-migrate/SKILL.md`]: "new",
     ...extra,
@@ -150,6 +151,45 @@ describe("upgrade", () => {
     expect(git(dir, "log", "--oneline").stdout.toString().trim().split("\n")).toHaveLength(1);
   });
 
+  test("refreshes skills between a site in a subfolder and the top of the repository, and none above it", async () => {
+    const above = join(root, ".agents/skills/brand-ui/SKILL.md");
+    mkdirSync(dirname(above), { recursive: true });
+    writeFileSync(above, "old");
+    const dir = site({
+      "apps/web/package.json": manifest,
+      "apps/.claude/skills/brand-migrate/SKILL.md": "old",
+    });
+    const { tools } = fakeTools([[], []]);
+    expect(await runUpgrade([], join(dir, "apps/web"), tools)).toBe(0);
+    expect(readFileSync(join(dir, ".agents/skills/brand-ui/SKILL.md"), "utf8")).toBe("new");
+    expect(readFileSync(join(dir, "apps/.claude/skills/brand-migrate/SKILL.md"), "utf8")).toBe("new");
+    expect(readFileSync(above, "utf8")).toBe("old");
+    expect(printed.filter((line) => line.startsWith("Refreshed"))).toEqual([
+      "Refreshed ../.claude/skills/brand-migrate",
+      "Refreshed ../../.agents/skills/brand-ui",
+    ]);
+    for (const missing of ["apps/web/.agents", "apps/web/.claude", "apps/.agents", ".claude"])
+      expect(existsSync(join(dir, missing))).toBe(false);
+  });
+
+  test("leaves a skill alone when it links out of the repository", async () => {
+    const outside = join(root, "shared-skills");
+    mkdirSync(outside);
+    writeFileSync(join(outside, "SKILL.md"), "old");
+    const dir = site({ ".claude/skills/brand-migrate/notes.md": "mine" });
+    symlinkSync(outside, join(dir, ".claude/skills/brand-ui"));
+    symlinkSync(join(outside, "SKILL.md"), join(dir, ".claude/skills/brand-migrate/SKILL.md"));
+    git(dir, "add", ".");
+    git(dir, "commit", "-q", "-m", "link the skills");
+    const { tools } = fakeTools([[], []]);
+    expect(await runUpgrade([], dir, tools)).toBe(0);
+    expect(readFileSync(join(outside, "SKILL.md"), "utf8")).toBe("old");
+    expect(printed.filter((line) => line.startsWith("Skipped")).toSorted()).toEqual([
+      "Skipped .claude/skills/brand-migrate: it links to a place outside the git repository.",
+      "Skipped .claude/skills/brand-ui: it links to a place outside the git repository.",
+    ]);
+  });
+
   test("lists only what the new version rejects, and fails", async () => {
     const { tools } = fakeTools([[finding("colors")], [finding("colors"), finding("split-heading")]]);
     expect(await runUpgrade([], site(), tools)).toBe(1);
@@ -189,10 +229,36 @@ describe("upgrade", () => {
     expect(existsSync(join(dir, "project.inlang/cache/plugin.js"))).toBe(true);
   });
 
-  test("says so when everything is already on the latest version", async () => {
-    const { tools, ran } = fakeTools([], [], { "@hmziqrs/brand-astro": "0.3.3", "@hmziqrs/brand-core": "0.3.3" });
-    expect(await runUpgrade([], site(), tools)).toBe(0);
-    expect(printed.join("\n")).toContain("already on 0.3.3");
-    expect(ran).toEqual([]);
+  describe("when every pin is already on the latest version", () => {
+    const latest = { "@hmziqrs/brand-astro": "0.3.3", "@hmziqrs/brand-core": "0.3.3" };
+
+    test("says so and only refreshes the skills", async () => {
+      const dir = site();
+      const { tools, ran } = fakeTools([], [], latest);
+      expect(await runUpgrade([], dir, tools)).toBe(0);
+      expect(printed).toEqual([
+        "Every @hmziqrs/brand-* package is already on 0.3.3.",
+        "Refreshed .agents/skills/brand-ui",
+      ]);
+      expect(readFileSync(join(dir, ".agents/skills/brand-ui/SKILL.md"), "utf8")).toBe("new");
+      expect(ran).toEqual([]);
+    });
+
+    test("--dry-run names that step and leaves the skills alone", async () => {
+      const dir = site();
+      const { tools } = fakeTools([], [], latest);
+      expect(await runUpgrade(["--dry-run"], dir, tools)).toBe(0);
+      expect(printed.at(-1)).toBe("1. refresh the brand skills in .agents/skills and .claude/skills");
+      expect(readFileSync(join(dir, ".agents/skills/brand-ui/SKILL.md"), "utf8")).toBe("old");
+    });
+
+    test("installs first when node_modules still holds another version", async () => {
+      const older = '{ "name": "@hmziqrs/brand-check", "version": "0.3.2", "bin": { "hmziq-brand": "bin.js" } }';
+      const dir = site({ [`${checkRoot}/package.json`]: older });
+      const { tools, ran } = fakeTools([[], []], [], latest);
+      expect(await runUpgrade([], dir, tools)).toBe(0);
+      expect(ran).toContain("bun install");
+      expect(printed.join("\n")).not.toContain("already on");
+    });
   });
 });

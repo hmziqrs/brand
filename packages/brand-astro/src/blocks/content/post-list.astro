@@ -69,13 +69,13 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
     <div {...rest} data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)}>
       {posts.map((post, i) => (
         <div data-lead={i} data-topic={post.topic} data-search={searchable(post)} hidden={i !== 0} class="contents">
-          <PostCard post={post} featured tone={tone} />
+          <PostCard post={post} featured more={readLabel} tone={tone} />
         </div>
       ))}
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (
           <div data-rest={i} hidden={i === 0} class="contents">
-            <PostCard post={post} tone={tone} />
+            <PostCard post={post} more={readLabel} tone={tone} />
           </div>
         ))}
       </div>
@@ -85,11 +85,11 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
     </div>
   ) : (
     <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-      {first && <PostCard post={first} featured tone={tone} />}
+      {first && <PostCard post={first} featured more={readLabel} tone={tone} />}
       {posts.length > 1 && (
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {posts.slice(1).map((post) => (
-            <PostCard post={post} tone={tone} />
+            <PostCard post={post} more={readLabel} tone={tone} />
           ))}
         </div>
       )}
