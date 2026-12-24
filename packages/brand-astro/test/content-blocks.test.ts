@@ -16,6 +16,13 @@ function draw(path: string, props: Record<string, unknown> = {}, slots: Record<s
   return renderer.render(path, { props, slots });
 }
 
+const wordsOf = (html: string): string =>
+  html
+    .replace(/<script\b[\s\S]*?<\/script>/g, "")
+    .replace(/<(?:"[^"]*"|[^">])*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
 describe("NewsletterForm", () => {
   it("posts to the endpoint as written behind the base path, also when pages end with a slash", async () => {
     expect(await draw("components/newsletter-form.astro")).toContain('action="/app/api/subscribe"');
@@ -40,4 +47,22 @@ describe("PostList", () => {
     expect(promoted.match(/Open the note/g)).toHaveLength(6);
     expect(cards + promoted).not.toContain("Read the post");
   }, 15_000);
+});
+
+describe("TopicCards", () => {
+  const items = [{ topic: "Design", count: 2, minutes: 14 }];
+  const href = (topic: string) => `/category/${topic}`;
+  const facts = async (labels: Record<string, unknown> = {}) =>
+    wordsOf(await draw("blocks/content/topic-cards.astro", { items, href, labels }));
+
+  it("says the count once, inside the words of the label", async () => {
+    expect(await facts()).toBe("Design 2 posts · 14 min of reading");
+    expect(await facts({ posts: (count: number) => `In total ${count} notes` })).toBe(
+      "Design In total 2 notes · 14 min of reading",
+    );
+  }, 15_000);
+
+  it("keeps the count for a label that leaves it out", async () => {
+    expect(await facts({ posts: () => "notes" })).toBe("Design 2 notes · 14 min of reading");
+  });
 });

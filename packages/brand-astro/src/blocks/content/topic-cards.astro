@@ -1,8 +1,10 @@
 ---
+import { splitAtCount } from "@hmziqrs/brand-core/i18n/plural";
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { TopicCardsProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
+import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 import { brandkit_kit_topics_showing } from "$paraglide/messages/brandkit_kit_topics_showing.js";
 import { brandkit_kit_topics_posts } from "$paraglide/messages/brandkit_kit_topics_posts.js";
@@ -25,7 +27,14 @@ const card = cn(
   "group flex flex-col rounded-card text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
   size === "sm" ? "gap-4 p-6" : "min-h-52 gap-6 p-6",
 );
-const facts = (s: TopicShelf) => `${posts(s.count)}${s.minutes === undefined ? "" : ` · ${minutes(s.minutes)}`}`;
+const locale = getLocale();
+const factsOf = (s: TopicShelf) => {
+  const text = posts(s.count);
+  const parts = splitAtCount(text, s.count, locale);
+  const [before, after] = parts ?? ["", text];
+  const reading = s.minutes === undefined ? "" : ` · ${minutes(s.minutes)}`;
+  return { before, after: `${after}${reading}`, countInWords: !parts && !labels?.posts };
+};
 ---
 
 <div
@@ -36,15 +45,17 @@ const facts = (s: TopicShelf) => `${posts(s.count)}${s.minutes === undefined ? "
   class={cn("grid gap-4", size === "sm" ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3", className)}
 >
   {
-    items.map((s) =>
-      href ? (
+    items.map((s) => {
+      const facts = factsOf(s);
+      return href ? (
         <a href={href(s.topic)} data-topic={s.topic} class={cn(card, "no-underline")}>
           <span class="flex items-center justify-between gap-3">
             <Tag tone={toneOf(s)}>{site.topicLabel(s.topic)}</Tag>
           </span>
           <span class="mt-auto flex items-baseline gap-3">
-            <span class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
-            <span class="text-sm text-muted-foreground">{facts(s)}</span>
+            {facts.before && <span class="text-sm text-muted-foreground">{facts.before}</span>}
+            <span aria-hidden={facts.countInWords ? "true" : undefined} class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
+            <span class="text-sm text-muted-foreground">{facts.after}</span>
           </span>
           {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{latest(s.latest)}</span>}
         </a>
@@ -57,13 +68,14 @@ const facts = (s: TopicShelf) => `${posts(s.count)}${s.minutes === undefined ? "
             </span>
           </span>
           <span class="mt-auto flex items-baseline gap-3">
-            <span class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
-            <span class="text-sm text-muted-foreground">{facts(s)}</span>
+            {facts.before && <span class="text-sm text-muted-foreground">{facts.before}</span>}
+            <span aria-hidden={facts.countInWords ? "true" : undefined} class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
+            <span class="text-sm text-muted-foreground">{facts.after}</span>
           </span>
           {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{latest(s.latest)}</span>}
         </button>
-      ),
-    )
+      );
+    })
   }
 </div>
 
