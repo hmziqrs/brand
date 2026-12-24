@@ -5,9 +5,10 @@ import { locales } from "$paraglide/runtime.js";
 import { CATEGORIES } from "#src/components/blocks/catalog.ts";
 import { isBuiltDocsPage } from "#src/components/docs/catalog.ts";
 import { LOCALIZED_SITE_PATHS } from "#src/lib/locale-paths.ts";
+import { tools } from "#src/lib/tools.ts";
 import site from "#src/site.ts";
 
-const staticPaths = ["/blocks/"];
+const staticPaths = ["/blocks/", "/tools/"];
 const docsPaths = docsPages()
   .filter((page) => isBuiltDocsPage(page))
   .map((page) => page.href);
@@ -15,7 +16,8 @@ const blockPaths = CATEGORIES.flatMap((category) => [
   `/blocks/${category.slug}/`,
   ...category.entries.flatMap((entry) => (entry.href ? [entry.href] : [])),
 ]);
-const englishOnlyPaths = [...new Set([...staticPaths, ...blockPaths])];
+const toolPaths = tools.map((tool) => `/tools/${tool.slug}/`);
+const englishOnlyPaths = [...new Set([...staticPaths, ...blockPaths, ...toolPaths])];
 const localizedPaths = [...new Set([...LOCALIZED_SITE_PATHS, ...docsPaths])];
 
 export const GET: APIRoute = () => {

@@ -19,8 +19,8 @@ export function getStaticPaths() {
 const { tool } = Astro.props;
 ---
 
-<Site title={tool.name} description={tool.line} closing={false} noindex>
-  <PageHero title={tool.name}>
+<Site title={tool.name} description={toolsCopy.pageDescription(tool.line)} closing={false}>
+  <PageHero title={tool.name} lede={tool.line}>
     <div class="w-fit">
       <Button href="/tools/" variant="outline">{toolsCopy.allTools}</Button>
     </div>

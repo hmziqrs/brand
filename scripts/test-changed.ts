@@ -32,6 +32,7 @@ const touchedRoster = files.some((file) => file.startsWith("packages/brand-roste
 const touchedCheck = files.some((file) => file.startsWith("packages/brand-check/") || file.startsWith("skills/"));
 const touchedSvelte = files.some((file) => file.startsWith("packages/brand-svelte/"));
 const touchedAstro = files.some((file) => file.startsWith("packages/brand-astro/"));
+const touchedSite = files.some((file) => file.startsWith("apps/site/"));
 
 const steps: string[][] = [];
 if (touchedCore) steps.push(["bun", "run", "--filter", "@hmziqrs/brand-core", "test"]);
@@ -44,6 +45,7 @@ if (touchedAstro || touchedCore) {
   steps.push(["bun", "scripts/ensure-built.ts"]);
   steps.push(["bun", "run", "--filter", "@hmziqrs/brand-astro", "test"]);
 }
+if (touchedSite) steps.push(["bun", "run", "--filter", "brand-site", "test"]);
 
 if (steps.length === 0) {
   console.log(`test:changed: no package test targets for ${files.length} changed file(s)`);

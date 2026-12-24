@@ -33,12 +33,14 @@ export const tools = [
 export type ToolSlug = (typeof tools)[number]["slug"];
 
 export const toolsCopy = {
-  indexTitle: "Tools",
-  indexDescription: "Dev aids for the brand kit: logo, ring, lattice, shader, carbon and material text tweakers.",
+  indexTitle: "Brand kit tools",
+  indexDescription:
+    "Browser tools for the hmziq brand kit. Tune the logo, rings, lattice, shaders, carbon and material text, then export the result.",
   heading: "Tools",
-  intro: "Dev aids for the brand kit. They are not part of the kit's docs or the npm package.",
+  intro:
+    "Tune the kit's logo, rings, lattice, shaders and materials in your browser, then export the result. The tweakers are not in the npm packages.",
   allTools: "All tools",
-  linkLabel: "Dev tools",
+  pageDescription: (line: string) => `${line} A browser tool for the hmziq brand kit.`,
 } as const;
 
 export const tweaksDemoConfig: TweaksConfig = {

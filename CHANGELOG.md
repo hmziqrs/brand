@@ -9,6 +9,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Added
 
 - `Mark` takes a `square` color, and a `FamilyEntry` can set its own `square` for the footer.
+- The footer of `brand.hmziq.rs` links to `/blocks/` and `/tools/`, and the tools pages are open to search engines.
 
 ### Changed
 
@@ -17,6 +18,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Fixed
 
 - `TabStrip` no longer scrolls vertically or shows a scrollbar.
+- The tools pages on `brand.hmziq.rs` line up with the header and footer.
 
 ## [0.5.3] - 2026-12-23
 

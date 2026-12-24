@@ -7,7 +7,7 @@ import Site from "#src/layouts/Site.astro";
 import { tools, toolsCopy } from "#src/lib/tools.ts";
 ---
 
-<Site title={toolsCopy.indexTitle} description={toolsCopy.indexDescription} closing={false} noindex>
+<Site title={toolsCopy.indexTitle} description={toolsCopy.indexDescription} closing={false}>
   <PageHero title={toolsCopy.heading} lede={toolsCopy.intro} />
   <Container size="wide" class="pb-16 md:pb-24">
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

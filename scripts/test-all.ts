@@ -12,6 +12,7 @@ const tasks: readonly Task[] = [
   { name: "test:check:dist", command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test:dist"] },
   { name: "test:svelte", command: ["bun", "run", "--filter", "@hmziqrs/brand-svelte", "test"] },
   { name: "test:astro", command: ["bun", "run", "--filter", "@hmziqrs/brand-astro", "test"] },
+  { name: "test:site", command: ["bun", "run", "--filter", "brand-site", "test"] },
 ];
 
 function formatMs(ms: number): string {
