@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { claimHotkey, isEditableTarget } from "@hmziqrs/brand-core/interactive";
+	import { claimHotkey, isComposing, isEditableTarget, isModifiedClick } from "@hmziqrs/brand-core/interactive";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { Dialog } from "bits-ui";
 	import CornerDownLeft from "@lucide/svelte/icons/corner-down-left";
@@ -69,6 +69,7 @@
 	let trigger = $state<HTMLButtonElement>();
 	let pagefindPromise: Promise<PagefindApi> | undefined;
 	let indexFailed = false;
+	let latestRun = 0;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	const escapeHtml = (text: string) =>
@@ -110,6 +111,7 @@
 	}
 
 	async function runSearch(query: string) {
+		const run = ++latestRun;
 		if (query.trim().length < 2) {
 			results = fallbackResults("");
 			activeIndex = 0;
@@ -132,8 +134,10 @@
 					group: data.meta?.group ?? "",
 				});
 			}
+			if (run !== latestRun) return;
 			results = found;
 		} catch {
+			if (run !== latestRun) return;
 			indexFailed = true;
 			results = fallbackResults(query);
 		}
@@ -180,6 +184,7 @@
 	}
 
 	function onInputKey(event: KeyboardEvent) {
+		if (isComposing(event)) return;
 		if (event.key === "ArrowDown" || event.key === "ArrowUp") {
 			if (!results.length) return;
 			event.preventDefault();
@@ -274,6 +279,7 @@
 								data-selected={i === activeIndex ? "" : undefined}
 								onpointermove={() => (activeIndex = i)}
 								onclick={(event) => {
+									if (isModifiedClick(event)) return;
 									event.preventDefault();
 									choose(result);
 								}}

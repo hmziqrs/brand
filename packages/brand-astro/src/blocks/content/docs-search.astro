@@ -140,7 +140,7 @@ const uid = pageId(Astro.locals, "docs-search");
 </div>
 
 <script>
-  import { claimHotkey, isEditableTarget } from "@hmziqrs/brand-core/interactive";
+  import { claimHotkey, isComposing, isEditableTarget, isModifiedClick } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
   import { mountEach } from "@hmziqrs/brand-core/page";
@@ -198,6 +198,7 @@ const uid = pageId(Astro.locals, "docs-search");
     private timer: ReturnType<typeof setTimeout> | undefined;
     private pagefindPromise: Promise<PagefindApi> | undefined;
     private indexFailed = false;
+    private run = 0;
 
     constructor(root: HTMLElement) {
       this.root = root;
@@ -266,6 +267,7 @@ const uid = pageId(Astro.locals, "docs-search");
     }
 
     private async runSearch() {
+      const run = ++this.run;
       const query = this.input.value;
       if (query.trim().length < 2) {
         this.results = this.fallback("");
@@ -289,8 +291,10 @@ const uid = pageId(Astro.locals, "docs-search");
             group: data.meta?.group ?? "",
           });
         }
+        if (run !== this.run) return;
         this.results = found;
       } catch {
+        if (run !== this.run) return;
         this.indexFailed = true;
         this.results = this.fallback(query);
       }
@@ -339,6 +343,7 @@ const uid = pageId(Astro.locals, "docs-search");
         }
         anchor.addEventListener("pointermove", () => this.setActive(i), { signal: this.ac.signal });
         anchor.addEventListener("click", (event) => {
+          if (isModifiedClick(event)) return;
           event.preventDefault();
           this.choose(i);
         }, { signal: this.ac.signal });
@@ -404,6 +409,7 @@ const uid = pageId(Astro.locals, "docs-search");
       this.openButton.addEventListener("click", () => this.choose(this.active), { signal });
       this.input.addEventListener("input", () => this.schedule(), { signal });
       this.input.addEventListener("keydown", (event) => {
+        if (isComposing(event)) return;
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
           if (!this.results.length) return;
           event.preventDefault();

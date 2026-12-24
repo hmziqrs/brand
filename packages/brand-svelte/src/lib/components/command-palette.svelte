@@ -12,7 +12,7 @@
 </script>
 
 <script lang="ts">
-	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
+	import { claimHotkey, isModifiedClick } from "@hmziqrs/brand-core/interactive";
 	import { Command, Dialog } from "bits-ui";
 	import CornerDownLeft from "@lucide/svelte/icons/corner-down-left";
 	import type { Snippet } from "svelte";
@@ -152,7 +152,14 @@
 											onSelect={() => choose(item)}
 										>
 											{#snippet child({ props })}
-												<ListRow {...props} href={item.href} class="group/item min-h-11 cursor-default rounded-card-inner px-4 py-2 text-sm outline-none data-selected:bg-foreground/8">
+												<ListRow
+													{...props}
+													href={item.href}
+													onclick={(event: MouseEvent) => {
+														if (!item.href || !isModifiedClick(event)) (props.onclick as (event: MouseEvent) => void)(event);
+													}}
+													class="group/item min-h-11 cursor-default rounded-card-inner px-4 py-2 text-sm outline-none data-selected:bg-foreground/8"
+												>
 													{#snippet leading()}
 														{#if item.icon}
 															<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack } from "svelte";
 	import { Dialog } from "bits-ui";
-	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
+	import { claimHotkey, isComposing } from "@hmziqrs/brand-core/interactive";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { CommandPaletteItem } from "@hmziqrs/brand-core/data";
 	import type { SearchModalProps } from "@hmziqrs/brand-core/props";
@@ -79,6 +79,11 @@
 		}
 	});
 
+	$effect(() => {
+		if (!open || !results.length) return;
+		document.getElementById(`${uid}-result-${highlighted}`)?.scrollIntoView({ block: "nearest" });
+	});
+
 	function choose(item: CommandPaletteItem): void {
 		onselect?.(item);
 		open = false;
@@ -97,6 +102,7 @@
 	}
 
 	function onSearchKey(event: KeyboardEvent): void {
+		if (isComposing(event)) return;
 		if (event.key === "ArrowDown" || event.key === "ArrowUp") {
 			event.preventDefault();
 			move(event.key === "ArrowDown" ? 1 : -1);
