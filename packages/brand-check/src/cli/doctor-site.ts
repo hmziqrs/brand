@@ -9,7 +9,7 @@ import { find, findAll, hasSlot } from "../rules/dom.ts";
 import { symbolOf } from "../rules/look.ts";
 import { pageOf } from "../rules/page.ts";
 import { staleReason } from "./stale-build.ts";
-import { hasPackage, holdsHtml } from "./tools.ts";
+import { hasPackage, holdsHtml, pagesDir } from "./tools.ts";
 
 export type Status = "ok" | "warn" | "fail";
 export type CheckResult = { id: string; status: Status; detail: string; fix?: string };
@@ -29,7 +29,7 @@ type SiteIcons = Pick<HtmlOptions, "siteMaterial" | "family">;
 type SiteContext = { cwd: string; dist: string | undefined; loaded: LoadedSite | undefined; icons: SiteIcons };
 
 const siteFiles = ["src/site.ts", "src/lib/site.ts", "site.ts", "src/site.js", "src/lib/site.js"];
-const buildDirs = ["dist", "dist/client", "build"];
+const buildDirs = ["dist", "build"];
 const publicDirs = ["public", "static"];
 
 export const templateFaviconHashes: readonly string[] = [
@@ -44,7 +44,7 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 export function buildDirOf(cwd: string, loaded: LoadedConfig | null): string | undefined {
   const scoped = loaded === null ? [] : resolveScopes(loaded).flatMap((scope) => scope.html ?? []);
   const own = scoped.filter((dir) => !relative(cwd, dir).startsWith(".."));
-  return [...own, ...buildDirs.map((dir) => join(cwd, dir)), ...scoped].find((dir) => holdsHtml(dir));
+  return [...own, ...buildDirs.map((dir) => join(cwd, dir)), ...scoped].map(pagesDir).find(holdsHtml);
 }
 
 export function usesHmziqProfile(loaded: LoadedConfig | null): boolean {

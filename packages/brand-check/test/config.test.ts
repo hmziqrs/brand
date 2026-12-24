@@ -402,6 +402,18 @@ describe("check command", () => {
     expect(out.stdout).toContain("above-h1");
   });
 
+  test("checks dist/client when a server build puts its pages there", () => {
+    const root = join(dir, "cli-server-build");
+    write(root, "dist/server/entry.mjs", "");
+    write(root, "dist/client/index.html", '<!doctype html><html><body><h1>T</h1><img src="/ok.png"></body></html>');
+    write(root, "dist/client/ok.png", "");
+    const rules = ["missing-asset"];
+    const bare = run(["check", "--rules", rules.join(",")], root);
+    expect(bare.stdout).toBe("Brand check passed (html: dist/client).\n");
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: [], html: "dist", rules }] });
+    expect(run(["check"], root).status).toBe(0);
+  });
+
   test("a scope warn turns its findings into warnings", () => {
     const root = join(dir, "cli-warn");
     write(root, "src/a.astro", label);

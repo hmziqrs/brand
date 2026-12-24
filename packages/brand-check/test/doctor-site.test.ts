@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildDirOf,
   darkTokens,
   faviconHash,
   siteChecks,
@@ -149,6 +150,30 @@ describe("sitemap", () => {
       "dist/robots.txt": "Sitemap: https://a.test/sitemap-index.xml\n",
     });
     expect(result?.status).toBe("ok");
+  });
+});
+
+describe("a server build", () => {
+  const files = {
+    "dist/server/entry.mjs": "",
+    "dist/client/index.html": "",
+    "dist/client/sitemap-index.xml": "",
+    "dist/client/sitemap-0.xml": "",
+    "dist/client/robots.txt": "Sitemap: https://a.test/sitemap-index.xml\n",
+  };
+
+  test("is read from dist/client, also when the config says dist", async () => {
+    const dir = project(files);
+    const config = { scopes: [{ paths: ["src"], html: "dist" }] };
+    const loaded = { path: join(dir, "brand.config.json"), dir, config };
+    expect(buildDirOf(dir, null)).toBe(join(dir, "dist/client"));
+    expect(buildDirOf(dir, loaded)).toBe(join(dir, "dist/client"));
+    expect((await check("sitemap", files))?.status).toBe("ok");
+  });
+
+  test("is not mistaken for a static site with a /client/ page", () => {
+    const dir = project({ "dist/index.html": "", "dist/client/index.html": "" });
+    expect(buildDirOf(dir, null)).toBe(join(dir, "dist"));
   });
 });
 

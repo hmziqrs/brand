@@ -169,6 +169,12 @@ function dropTrailingCommas(text: string): string {
   return out;
 }
 
+export function pagesDir(dir: string): string {
+  const client = join(dir, "client");
+  const ownPage = (): boolean => readdirSync(dir).some((name) => name.endsWith(".html"));
+  return holdsHtml(client) && !ownPage() ? client : dir;
+}
+
 export function holdsHtml(dir: string): boolean {
   if (!existsSync(dir) || !statSync(dir).isDirectory()) return false;
   return readdirSync(dir, { withFileTypes: true }).some((entry) =>
