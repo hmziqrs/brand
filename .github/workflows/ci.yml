@@ -204,43 +204,55 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.name.outputs.artifact }}
-      ready: ${{ steps.assemble.outputs.ready }}
+      ready: ${{ steps.release.outputs.ready }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          sparse-checkout: packages/brand-core/package.json
-          sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v8
-        with:
-          name: site-${{ needs.build.outputs.tree || github.event.head_commit.tree_id }}
-          run-id: ${{ needs.plan.outputs.verified-run || github.run_id }}
-          github-token: ${{ github.token }}
-      - id: assemble
-        name: Assemble the registries
+      - id: release
+        name: Find the released version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          ready=false
-          VERSION=$(jq -r .version packages/brand-core/package.json)
-          if [ "$VERSION" = "0.0.0" ]; then
-            echo "@hmziqrs/brand-core $VERSION is unreleased; keeping the published registries"
-          else
-            STATUS=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2fbrand-core/$VERSION")
-            if [ "$STATUS" = "200" ]; then
-              mkdir -p pages/r
-              cp -R dist/registries/r/. pages/r/
-              cp dist/registries/theme.css pages/theme.css
-              ready=true
-            elif [ "$STATUS" = "404" ]; then
-              echo "@hmziqrs/brand-core $VERSION is not on npm yet; keeping the published registries"
-            else
-              echo "Unexpected HTTP $STATUS from registry.npmjs.org for @hmziqrs/brand-core@$VERSION" >&2
+          api="repos/$GITHUB_REPOSITORY"
+          manifest=$(gh api -H "Accept: application/vnd.github.raw+json" "$api/contents/packages/brand-core/package.json?ref=$GITHUB_SHA")
+          version=$(jq -er .version <<<"$manifest")
+          tag="@hmziqrs/brand-core@$version"
+          refs=$(gh api "$api/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if ! grep -qxF "refs/tags/$tag" <<<"$refs"; then
+            echo "::notice::$tag is not released; keeping the published registries"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # why: npm can take several minutes to serve a version it has accepted.
+          for name in brand-core brand-textures brand-check brand-astro brand-svelte; do
+            status=""
+            for _ in $(seq 40); do
+              status=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2f$name/$version")
+              [ "$status" = 200 ] && break
+              sleep 15
+            done
+            if [ "$status" != 200 ]; then
+              echo "::error::npm answers HTTP $status for @hmziqrs/$name@$version, so the registries were not updated"
               exit 1
             fi
-          fi
-          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+          done
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - if: steps.release.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+      - if: steps.release.outputs.ready == 'true'
+        uses: ./.github/actions/setup
+      - if: steps.release.outputs.ready == 'true'
+        name: Build the registries from the release
+        run: |
+          bun run registry:build
+          mkdir -p pages
+          cp -R dist/registries/r pages/r
+          cp dist/registries/theme.css pages/theme.css
       - id: name
         run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      - if: steps.assemble.outputs.ready == 'true'
+      - if: steps.release.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ steps.name.outputs.artifact }}
