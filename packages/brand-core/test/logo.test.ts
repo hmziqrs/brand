@@ -1,10 +1,24 @@
 import { describe, expect, it } from "bun:test";
-import { FAMILY_MARK_SQUARE, INGOT_FLAT_MAX, ingotStyle, ingotTone, paint } from "../src/logo";
+import { FAMILY_MARK_SQUARE, INGOT_FLAT_MAX, ingotPoster, ingotStyle, ingotTone, paint } from "../src/logo";
+import { shaderPosters } from "../shader-posters-lazy.js";
 
 describe("FAMILY_MARK_SQUARE", () => {
   it("resolves directly to the canonical orange without depending on theme vars", () => {
     expect(FAMILY_MARK_SQUARE).toBe("oklch(0.72 0.165 52)");
     expect(paint(FAMILY_MARK_SQUARE)).toBe("oklch(0.72 0.165 52)");
+  });
+});
+
+describe("ingotPoster", () => {
+  it("picks the 480px file for small marks and the 960px file for large ones", () => {
+    const poster = shaderPosters["copper-sweep"];
+    for (const size of [24, 48, 56]) expect(ingotPoster(poster, size)).toContain("copper-sweep-480.webp");
+    for (const size of [64, 120]) expect(ingotPoster(poster, size)).toContain("copper-sweep-960.webp");
+  });
+
+  it("keeps the large file when a poster has no small one", () => {
+    expect(ingotPoster({ src: "/poster.webp" }, 24)).toBe("/poster.webp");
+    expect(ingotPoster(undefined, 24)).toBeUndefined();
   });
 });
 

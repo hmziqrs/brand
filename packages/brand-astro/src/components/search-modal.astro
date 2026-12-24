@@ -116,7 +116,7 @@ const locale = getLocale();
 </dialog>
 
 <script>
-  import { claimHotkey } from "@hmziqrs/brand-core/interactive";
+  import { claimHotkey, isComposing } from "@hmziqrs/brand-core/interactive";
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
 
@@ -199,6 +199,7 @@ const locale = getLocale();
       if (el && !el.hidden) choose(el);
     }, { signal });
     root.addEventListener("keydown", (event) => {
+      if (isComposing(event)) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         highlight(step(visible(), highlighted, event.key === "ArrowDown" ? 1 : -1));

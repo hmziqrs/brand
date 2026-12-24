@@ -217,7 +217,7 @@ const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) 
 </Host>
 
 <script>
-  import { claimHotkey } from "@hmziqrs/brand-core/interactive";
+  import { claimHotkey, isComposing, isModifiedClick } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { searchScore } from "@hmziqrs/brand-core/command-score";
@@ -512,11 +512,12 @@ const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) 
       }, { signal });
     }
 
-    private onClick(event: Event) {
+    private onClick(event: MouseEvent) {
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
       const option = target.closest<HTMLElement>("[data-command-item]");
       if (option) {
+        if (option.matches("a[href]") && isModifiedClick(event)) return;
         if (this.panel?.contains(option)) {
           const current = this.currentEl();
           if (current) this.choose(current, this.panelActionFor.get(option));
@@ -540,6 +541,7 @@ const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) 
     }
 
     private onKeydown(event: KeyboardEvent) {
+      if (isComposing(event)) return;
       const inPanel = this.panel !== null && this.panel.contains(event.target as Node);
       if (event.key === "Escape" && this.panel) {
         event.preventDefault();

@@ -198,8 +198,13 @@ export const INGOT_FLAT_MAX = 20;
 export const FAMILY_MARK_SQUARE = "oklch(0.72 0.165 52)";
 
 const INGOT_FALLBACK_TONE = "rgb(64 64 64)";
+const INGOT_SMALL_POSTER_MAX = 56;
 
 export const ingotTone = (material: string): string => ingotToneByMaterial[material] ?? INGOT_FALLBACK_TONE;
+
+export function ingotPoster(poster: { src: string; small?: string } | undefined, size = 20): string | undefined {
+  return size <= INGOT_SMALL_POSTER_MAX ? (poster?.small ?? poster?.src) : poster?.src;
+}
 
 export function ingotStyle(material: string, src: string | undefined, size = 20): Record<string, string> {
   const { center, edge } = ingotScrim(material);

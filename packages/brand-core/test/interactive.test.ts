@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { claimHotkey, isEditableTarget, isIslandOwned, isInteractive, pageStep } from "../src/interactive";
+import {
+  claimHotkey,
+  isComposing,
+  isEditableTarget,
+  isIslandOwned,
+  isInteractive,
+  isModifiedClick,
+  pageStep,
+} from "../src/interactive";
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -137,6 +145,22 @@ describe("isEditableTarget", () => {
     }
     expect(isEditableTarget(null)).toBe(false);
     expect(isEditableTarget(window)).toBe(false);
+  });
+});
+
+describe("isComposing", () => {
+  it("is true while a composition runs and for the key that ends it in Safari", () => {
+    expect(isComposing(new KeyboardEvent("keydown", { key: "Enter", isComposing: true }))).toBe(true);
+    expect(isComposing(new KeyboardEvent("keydown", { key: "Enter", keyCode: 229 }))).toBe(true);
+    expect(isComposing(new KeyboardEvent("keydown", { key: "Enter", keyCode: 13 }))).toBe(false);
+  });
+});
+
+describe("isModifiedClick", () => {
+  it("is true only while a modifier key is held", () => {
+    for (const key of ["metaKey", "ctrlKey", "shiftKey", "altKey"])
+      expect(isModifiedClick(new MouseEvent("click", { [key]: true }))).toBe(true);
+    expect(isModifiedClick(new MouseEvent("click"))).toBe(false);
   });
 });
 

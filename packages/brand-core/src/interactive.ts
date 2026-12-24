@@ -17,6 +17,15 @@ export function isEditableTarget(target: EventTarget | null): boolean {
   );
 }
 
+// why: Safari sends the Enter that ends an IME composition with isComposing false and keyCode 229.
+export function isComposing(event: KeyboardEvent): boolean {
+  return event.isComposing || event.keyCode === 229;
+}
+
+export function isModifiedClick(event: MouseEvent): boolean {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+}
+
 export function pageStep(
   current: number,
   range: { min: number; max: number; step: number; largeStep: number },

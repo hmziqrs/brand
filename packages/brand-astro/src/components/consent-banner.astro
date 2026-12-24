@@ -170,8 +170,13 @@ const customActions = Astro.slots.has("actions");
       if (action === "none") allow(() => false);
       else if (action === "all") allow(() => true);
       else if (action === "save") allow(switchOn);
-      else if (action === "choose") choosing(true);
-      else if (action === "back") choosing(false);
+      else if (action === "choose") {
+        choosing(true);
+        panel?.querySelector<HTMLElement>("[role='switch']:not(:disabled)")?.focus();
+      } else if (action === "back") {
+        choosing(false);
+        banner.querySelector<HTMLElement>("[data-consent='choose']")?.focus();
+      }
     };
     const onChange = () => {
       if (readConsent(key) !== null) banner.hidden = true;

@@ -76,9 +76,9 @@
 		})),
 	);
 
-	const railed = $derived(pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2)));
-	const currentPage = $derived(railed.find((page) => pageId(page) === key));
-	const currentToc = $derived(currentPage ? docsHeadings(currentPage, prefix).filter((h) => h.level === 2) : []);
+	const tocOf = (page: DocsPageData) => docsHeadings(page, prefix).filter((h) => h.level === 2);
+	const railed = $derived(pages.filter((page) => tocOf(page).length > 0));
+	const hasContents = $derived(railed.some((page) => pageId(page) === key));
 
 	$effect(() => docsFollowHash((next, anchor) => void show(next, anchor)));
 
@@ -94,20 +94,23 @@
 
 <div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} data-no-match={navNoMatch("{query}")} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
 	{#snippet mobileToc()}
-		<PostContents items={currentToc} variant="inline" />
+		{#each railed as page (pageId(page))}
+			<div data-docs-page-contents={pageId(page)} hidden={pageId(page) !== key}>
+				<PostContents items={tocOf(page)} variant="inline" />
+			</div>
+		{/each}
 	{/snippet}
 	{#snippet endRails()}
 		{#each railed as page (pageId(page))}
-			{const toc = $derived(docsHeadings(page, prefix).filter((h) => h.level === 2))}
 			<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
 				<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
-					<PostContents items={toc} variant="rail" />
+					<PostContents items={tocOf(page)} variant="rail" />
 				</div>
 			</aside>
 		{/each}
 	{/snippet}
 	<Container size="wide">
-				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} mobileEnd={currentToc.length > 0 ? mobileToc : undefined} end={railed.length > 0 ? endRails : undefined}>
+				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} mobileEnd={hasContents ? mobileToc : undefined} end={railed.length > 0 ? endRails : undefined}>
 			{#snippet start()}
 				<nav aria-label={pagesLabel} class="flex flex-col gap-6">
 					<DocsSearch items={searchItems} locale={searchLocale} bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
@@ -117,7 +120,7 @@
 {#each pages as page (pageId(page))}
 				{const near = $derived(docsNeighbours(view, pageId(page)))}
 				{const stamp = $derived([page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · "))}
-				<article data-docs-page-body={pageId(page)} class={cn("max-w-[46rem] min-w-0", pageId(page) !== key && "hidden")}>
+				<article data-docs-page-body={pageId(page)} hidden={pageId(page) !== key} class="max-w-[46rem] min-w-0">
 					<DocsTitle title={page.title} seed={site.product} thin />
 					{#if page.applies}<Tag marker tone="brand" class="relative mt-6">{page.applies}</Tag>{/if}
 					<Prose class="docs-prose mt-8 text-sm [&_h2]:mt-8 [&>h2:first-child]:mt-0">
