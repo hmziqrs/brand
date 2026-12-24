@@ -101,7 +101,7 @@ type AnalyticsRuntimeContext = {
   loading: Promise<void> | null;
   lastPageKey: string | null;
   pageTimer: number | null;
-  themeSeen: boolean;
+  theme: string;
   consent: boolean;
   consentChoice: boolean | null;
 };
@@ -720,12 +720,17 @@ function analyticsOnBridge(ctx: AnalyticsRuntimeContext, seenBridge: WeakSet<obj
   } catch (_error) {}
 }
 
+function analyticsPaintedTheme(): string {
+  var root = document.documentElement;
+  var resolved = root.classList.contains("dark") ? "dark" : "light";
+  return (root.getAttribute("data-theme-mode") ?? resolved) + "/" + resolved;
+}
+
 function analyticsOnTheme(ctx: AnalyticsRuntimeContext, event: Event): void {
-  if (!ctx.themeSeen) {
-    ctx.themeSeen = true;
-    return;
-  }
   var detail = (event as CustomEvent<{ mode?: unknown; resolved?: unknown }>).detail ?? {};
+  var theme = String(detail.mode) + "/" + String(detail.resolved);
+  if (theme === ctx.theme) return;
+  ctx.theme = theme;
   analyticsEnqueue(ctx, "theme_change", { mode: detail.mode, resolved: detail.resolved });
 }
 
@@ -740,6 +745,7 @@ function analyticsOnCopied(ctx: AnalyticsRuntimeContext, event: Event): void {
 
 function analyticsStart(ctx: AnalyticsRuntimeContext, seenBridge: WeakSet<object> | null): void {
   analyticsPatchHistory(ctx);
+  ctx.theme = analyticsPaintedTheme();
   if (ctx.consent) analyticsWatchConsent(ctx);
   function enqueue(name: string, params: Record<string, unknown>): void {
     analyticsEnqueue(ctx, name, params);
@@ -790,7 +796,7 @@ function firebaseAnalyticsRuntime(payload: FirebaseAnalyticsRuntimePayload): voi
     loading: null,
     lastPageKey: null,
     pageTimer: null,
-    themeSeen: false,
+    theme: "",
     consent: payload.consent === true,
     consentChoice: null,
   };
@@ -906,6 +912,7 @@ export function firebaseAnalyticsCode(
     analyticsSchedulePageView,
     analyticsPatchHistory,
     analyticsOnBridge,
+    analyticsPaintedTheme,
     analyticsOnTheme,
     analyticsOnCopied,
     onPage,

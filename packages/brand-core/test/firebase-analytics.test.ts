@@ -585,7 +585,7 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
     const win = new Window({ url: "https://example.com/docs" });
     const doc = win.document;
     doc.write(
-      `<!doctype html><html><head><title>Docs</title></head><body>
+      `<!doctype html><html class="dark" data-theme-mode="dark"><head><title>Docs</title></head><body>
         <button id="explicit" data-analytics="search" data-analytics-surface="docs" data-analytics-result-count="5" data-analytics-query-length="3"></button>
         <div data-slot="toc"><a id="toc-link" href="#getting-started">toc</a></div>
         <details data-slot="locale-switcher" data-locale="en"><a id="locale-link" href="/de/docs" hreflang="de" lang="de" data-slot="locale-switcher-item">Deutsch</a></details>
@@ -632,8 +632,8 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
     click("#locale-link");
     click("#download-link");
     click("#external-link");
-    doc.dispatchEvent(new win.CustomEvent("brand:theme-change", { detail: { mode: "dark", resolved: "dark" } }));
-    doc.dispatchEvent(new win.CustomEvent("brand:theme-change", { detail: { mode: "light", resolved: "light" } }));
+    for (const theme of ["light", "light", "dark", "dark"])
+      doc.dispatchEvent(new win.CustomEvent("brand:theme-change", { detail: { mode: theme, resolved: theme } }));
     const copyButton = doc.querySelector("#copy-button");
     if (!copyButton) throw new Error("Missing copy button");
     copyButton.dispatchEvent(
@@ -661,6 +661,7 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
     });
     expect(bridge.queue.filter((entry) => entry.name === "theme_change")).toEqual([
       { name: "theme_change", params: { mode: "light", resolved: "light" } },
+      { name: "theme_change", params: { mode: "dark", resolved: "dark" } },
     ]);
     expect(bridge.queue).toContainEqual({
       name: "install_copy",
