@@ -4,6 +4,7 @@
 	import type { NewsletterMessage } from "@hmziqrs/brand-core/data";
 	import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
 	import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
+	import { joinBase } from "@hmziqrs/brand-core/paths";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import { brandSite } from "$brand/site.js";
 	import { brandLocale } from "$brand/i18n.js";
@@ -153,7 +154,7 @@
 	let form = $state<HTMLFormElement>();
 
 	const config = $derived<Newsletter | undefined>(
-		configProp ?? (site.newsletter ? { ...site.newsletter, action: site.link(site.newsletter.action), page: site.newsletter.page ? site.link(site.newsletter.page) : undefined } : undefined),
+		configProp ?? (site.newsletter ? { ...site.newsletter, action: joinBase(site.basePath, site.newsletter.action), page: site.newsletter.page ? site.link(site.newsletter.page) : undefined } : undefined),
 	);
 	const method = $derived(config?.method ?? (config?.mode === "form" ? "get" : "post"));
 	const mode = $derived(config?.mode ?? (method === "get" ? "form" : "json"));
