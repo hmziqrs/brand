@@ -96,7 +96,7 @@
 	let phone = $state<HTMLDetailsElement | null>(null);
 	const half = $derived(Math.ceil(links.length / 2));
 
-	const linkClass = "h-8 justify-center bg-transparent px-3 text-sm font-normal text-foreground underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-150 hover:bg-transparent hover:decoration-brand-ink focus:bg-transparent focus-visible:decoration-brand-ink data-open:bg-transparent data-open:decoration-brand-ink aria-[current=page]:decoration-brand-ink motion-reduce:transition-none";
+	const linkClass = "h-8 justify-center bg-transparent px-3 text-sm font-normal text-foreground underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-150 hover:bg-transparent hover:decoration-brand-ink focus:bg-transparent focus-visible:decoration-brand-ink data-open:bg-transparent data-open:decoration-brand-ink data-current:decoration-brand-ink aria-[current=page]:decoration-brand-ink motion-reduce:transition-none";
 	const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 </script>
 
@@ -129,12 +129,12 @@
 				{const items = $derived(link.children)}
 				<NavigationMenu.Item>
 					{#if items.length}
-						<NavigationMenu.Trigger data-nav-aura class={linkClass}>{link.label}</NavigationMenu.Trigger>
+						<NavigationMenu.Trigger data-nav-aura data-current={link.current ? "" : undefined} class={linkClass}>{link.label}</NavigationMenu.Trigger>
 						<NavigationMenu.Content class="left-1/2 mt-2 -translate-x-1/2 rounded-overlay border p-2 shadow-overlay ring-0 group-data-[viewport=false]/navigation-menu:rounded-overlay group-data-[viewport=false]/navigation-menu:shadow-overlay group-data-[viewport=false]/navigation-menu:ring-0">
 							<ul class={cn("grid gap-1", items.length > 3 ? "w-[440px] grid-cols-2" : "w-[300px]")}>
 								{#each items as item, i (i)}
 									<li>
-										<NavigationMenu.Link href={item.href} class="block rounded-card-inner p-3 hover:bg-foreground/5 focus:bg-foreground/5">
+										<NavigationMenu.Link href={item.href} aria-current={item.current ? "page" : undefined} class="block rounded-card-inner p-3 hover:bg-foreground/5 focus:bg-foreground/5">
 											<span class="flex items-center gap-2 text-sm text-foreground">
 												{#if item.icon}<item.icon class="lucide size-4 shrink-0 text-brand-ink" />{:else}<i class="size-2 shrink-0 bg-primary" aria-hidden="true"></i>{/if}
 												{item.label}
