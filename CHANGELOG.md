@@ -10,17 +10,43 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 - `Mark` takes a `square` color, and a `FamilyEntry` can set its own `square` for the footer.
 - The footer of `brand.hmziq.rs` links to `/blocks/` and `/tools/`, and the tools pages are open to search engines.
+- `ShaderMaterial` says when the live preview takes longer than usual to start. Set the text with the optional `slow` label.
+- `startLiveShader` in `@hmziqrs/brand-core/shaders/mount` runs a live shader and starts it once more after a lost GPU.
 
 ### Changed
 
 - The marks in `FooterFamily` keep the brand orange square on every site, whatever that site's theme color is.
 - The tools on `brand.hmziq.rs` have a new layout: the preview and the controls stay in view together, and each tool sorts its controls into Looks, Adjust and Export. The `/tools/` page shows a picture of each tool.
+- `Mark` loads a smaller texture up to 56 px, which cuts the family footer's textures from 379 KB to 80 KB.
 
 ### Fixed
 
 - `TabStrip` no longer scrolls vertically or shows a scrollbar.
 - The tools pages on `brand.hmziq.rs` line up with the header and footer.
 - The logo and ring tools show the real site names, and the carbon tool shows carbon in browsers without WebGPU.
+- With `consent: true`, analytics stops as soon as a visitor withdraws consent, and resumes if they grant it again.
+- `theme_change` records the visitor's first toggle and no longer fires on page navigation.
+- Visitor tweaks stay applied after client-side navigation.
+- Markdown keeps text such as `10:30` and `node:fs`, and contents labels keep `{ } < >`.
+- `ShaderMaterial` starts once more after the browser loses the GPU, instead of staying a still picture until a reload. It no longer hides its poster over an empty canvas, and GPU failures show the translated `gpuUnavailable` label.
+- `DocsReference` lists the headings of the open page after you switch pages, also on narrow screens.
+- `DocsSearch` no longer replaces newer results with those of a slower, older search.
+- Pressing Enter to confirm Chinese or Japanese text no longer opens a result in `DocsSearch`, `SearchModal` or the Astro `CommandPalette`.
+- Cmd-click and Ctrl-click on results in `DocsSearch` and `CommandPalette` open a new tab and leave the current one alone.
+- `ConsentBanner` moves keyboard focus to the first switch on Choose, and back on Back.
+- Svelte: `SearchModal` keeps the highlighted result in view, `MagazineIndex` shows covers on its large cards, and `NavBar` marks the current page in dropdowns.
+- `hmziq-brand doctor`, `review` and `check` read `dist/client` for sites with an Astro server adapter.
+- `hmziq-brand check` covers built pages in folders named `build`, `vendor`, `coverage`, `dist` or `paraglide`, and reads Svelte markup after closing tags such as `{/if}` correctly. You may see new findings.
+- `hmziq-brand review --out` keeps an existing `.gitignore`.
+- New projects allow WebAssembly and `blob:` images in their security policy, so docs search finds words in the page text. Existing sites: add `'wasm-unsafe-eval'` to `script-src` and `blob:` to `img-src` in `_headers`.
+- Docs search on `brand.hmziq.rs` finds words in the page text, and the icon generator exports pasted SVGs and says when an export fails.
+- On phones, the tools on `brand.hmziq.rs` stay in view when you change tabs, and keyboard focus no longer hides behind the preview.
+- The lattice tool exports Svelte code, the ring tool loads back its "Still" look, and damaged saved settings no longer leave a tool blank.
+- `@hmziqrs/brand-textures` now includes `CHANGELOG.md`, like the other packages.
+
+### Security
+
+- The Svelte starter is locked to Vite 8.4.5. Vite 8.3.0 to 8.3.6 allows remote code execution through a dev server exposed to the network (GHSA-p4f5-76q4-ffq7). If your site's lockfile has one of those versions, run `bun update vite`.
 
 ## [0.5.3] - 2026-12-23
 
