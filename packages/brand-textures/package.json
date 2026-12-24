@@ -22,7 +22,8 @@
     "shader-posters.d.ts",
     "shader-posters-manifest.json",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "exports": {
     "./shader-textures/*": "./shader-textures/*",
