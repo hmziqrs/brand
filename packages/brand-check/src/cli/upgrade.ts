@@ -1,10 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { cpSync, existsSync, lstatSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { latestVersion } from "./latest.ts";
-import { hasPackage, resolvePackageBin } from "./tools.ts";
+import { packageVersion, resolvePackageBin } from "./tools.ts";
 
 export const upgradeUsage = `Usage: hmziq-brand upgrade [options]
 
@@ -13,9 +13,11 @@ Run it from the site's folder, on a clean git tree (--dry-run accepts any tree).
   1. runs check, to know what the site already fails
   2. writes the new version into package.json and runs bun install
   3. deletes the Astro, Vite, SvelteKit and Paraglide caches
-  4. refreshes the brand skills in .agents/skills and .claude/skills that are already there
+  4. refreshes the brand skills in .agents/skills and .claude/skills that are already there,
+     in the site's folder and the folders above it, up to the top of the git repository
   5. runs the site's type check and build scripts, then check and doctor from the new version
   6. lists what the new version rejects and the old one did not
+When every package is already on the latest version, it only refreshes the skills.
 
 It never commits or pushes. To undo it, run git restore . and bun install.
 
@@ -38,6 +40,8 @@ type Plan = { version: string; root: string; changed: Manifest[]; caches: string
 const brandVersion = /(?<="(@hmziqrs\/brand-[a-z-]+)"\s*:\s*"[~^]?)\d[^"]*(?=")/g;
 const cacheDirs = [".astro", "node_modules/.astro", "node_modules/.vite", ".svelte-kit", "project.inlang/cache"];
 const skillTargets = [".agents/skills", ".claude/skills"];
+const skillStep = `refresh the brand skills in ${skillTargets.join(" and ")}`;
+const bundledSkills = "node_modules/@hmziqrs/brand-check/dist/skills";
 const typeScripts = ["typecheck", "check-types", "check:types", "types"];
 
 const systemTools: UpgradeTools = {
@@ -128,7 +132,7 @@ function printPlan(plan: Plan, cwd: string): void {
     ...plan.changed.map(({ file }) => `set @hmziqrs/brand-* to ${plan.version} in ${show(file)}`),
     "bun install",
     ...plan.caches.map((dir) => `delete ${show(dir)}`),
-    `refresh the brand skills in ${skillTargets.join(" and ")}`,
+    skillStep,
     ...plan.scripts.map(({ name }) => `bun run ${name}`),
     "hmziq-brand check and hmziq-brand doctor, from the new version",
   ];
@@ -154,17 +158,42 @@ function findingsNow(cwd: string, { run }: UpgradeTools): Finding[] | undefined 
   }
 }
 
-function refreshSkills(cwd: string): string[] {
-  const bundled = join(cwd, "node_modules/@hmziqrs/brand-check/dist/skills");
-  if (!existsSync(bundled)) return [];
+function isInside(root: string, path: string): boolean {
+  const way = relative(root, path);
+  return way !== ".." && !way.startsWith(`..${sep}`) && !isAbsolute(way);
+}
+
+function foldersUpTo(root: string, folder: string): string[] {
+  if (!isInside(root, folder)) return [];
+  return folder === root ? [folder] : [folder, ...foldersUpTo(root, dirname(folder))];
+}
+
+function landsInside(root: string, path: string): boolean {
+  if (lstatSync(path, { throwIfNoEntry: false }) === undefined) return true;
+  try {
+    return isInside(root, realpathSync(path));
+  } catch {
+    return false;
+  }
+}
+
+function refreshSkills(root: string, cwd: string): void {
+  const folders = foldersUpTo(root, cwd);
+  const bundled = folders.map((folder) => join(folder, bundledSkills)).find((dir) => existsSync(dir));
+  if (bundled === undefined) return;
   const names = readdirSync(bundled).filter((name) => existsSync(join(bundled, name, "SKILL.md")));
-  return skillTargets
-    .flatMap((target) => names.map((name) => ({ name, path: join(target, name) })))
-    .filter(({ path }) => existsSync(join(cwd, path)))
-    .map(({ name, path }) => {
-      cpSync(join(bundled, name), join(cwd, path), { recursive: true, force: true });
-      return path;
-    });
+  for (const folder of folders.flatMap((dir) => skillTargets.map((target) => join(dir, target)))) {
+    for (const name of names.filter((entry) => existsSync(join(folder, entry)))) {
+      const from = join(bundled, name);
+      const to = join(folder, name);
+      const shown = relative(cwd, to);
+      const written = ["", ...readdirSync(from, { recursive: true, encoding: "utf8" })].map((path) => join(to, path));
+      if (written.every((path) => landsInside(root, path))) {
+        cpSync(from, realpathSync(to), { recursive: true, force: true });
+        console.log(`Refreshed ${shown}`);
+      } else console.log(`Skipped ${shown}: it links to a place outside the git repository.`);
+    }
+  }
 }
 
 const keyOf = ({ rule, file, snippet }: Finding): string => [rule, file, snippet].join("\0");
@@ -221,8 +250,7 @@ function apply(plan: Plan, cwd: string, tools: UpgradeTools): number {
     return 1;
   }
   for (const dir of plan.caches) rmSync(dir, { recursive: true, force: true });
-  const skills = refreshSkills(cwd);
-  if (skills.length > 0) console.log(`Refreshed ${skills.join(", ")}`);
+  refreshSkills(plan.root, cwd);
   return verify(plan, cwd, before ?? [], tools);
 }
 
@@ -250,8 +278,10 @@ export async function runUpgrade(argv: string[], cwd: string, tools: UpgradeTool
     const root = repoRoot(site, tools);
     if (!dryRun) requireClean(root, tools);
     const plan = await planFor(root, site, tools);
-    if (plan.changed.length === 0 && hasPackage("@hmziqrs/brand-check", site)) {
+    if (plan.changed.length === 0 && packageVersion("@hmziqrs/brand-check", site) === plan.version) {
       console.log(`Every @hmziqrs/brand-* package is already on ${plan.version}.`);
+      if (dryRun) console.log(`1. ${skillStep}`);
+      else refreshSkills(root, site);
       return 0;
     }
     printPlan(plan, site);

@@ -23,6 +23,17 @@ export function hasPackage(packageName: string, cwd: string): boolean {
   return tryResolve(packageName, cwd) !== null;
 }
 
+export function packageVersion(packageName: string, cwd: string): string | null {
+  const manifest = tryResolve(packageName, cwd);
+  if (manifest === null) return null;
+  try {
+    const parsed = JSON.parse(readFileSync(manifest, "utf8")) as { version?: unknown };
+    return typeof parsed.version === "string" ? parsed.version : "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
 function tryResolve(packageName: string, base: string): string | null {
   try {
     return createRequire(join(resolve(base), "package.json")).resolve(`${packageName}/package.json`);
