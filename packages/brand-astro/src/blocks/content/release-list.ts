@@ -225,6 +225,9 @@ export function applyFilterFromUrl(root: HTMLElement) {
   }
 }
 
+const rowOf = (item: HTMLElement): HTMLElement =>
+  item.closest<HTMLElement>("[data-slot='release-timeline'] > li") ?? item;
+
 export function applyReleases(root: HTMLElement, writeUrl = false) {
   const filter = readReleaseFilter(root);
   if (writeUrl) syncUrlFromFilter(root, filter);
@@ -235,6 +238,7 @@ export function applyReleases(root: HTMLElement, writeUrl = false) {
     const { counts, breaking, total } = filterItem(item, filter);
     updateHeads(item, counts, breaking);
     item.hidden = total === 0;
+    rowOf(item).hidden = item.hidden;
     item.removeAttribute("data-last");
     if (item.hidden) continue;
     const fold = !filter.searching && shown >= filter.keep;

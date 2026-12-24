@@ -39,14 +39,13 @@ const bodies = await Promise.all(items.map((entry, i) => (Astro.slots.has(`item-
 
   function measure(ol: HTMLElement) {
     const nodes = [...ol.querySelectorAll<HTMLElement>("[data-node]")].filter((n) => n.getClientRects().length > 0);
-    if (!nodes.length) return;
     const box = ol.getBoundingClientRect();
     const ys = nodes.map((n) => {
       const r = n.getBoundingClientRect();
       return r.top + r.height / 2 - box.top;
     });
-    const first = ys[0];
-    const last = ys[ys.length - 1];
+    const first = ys[0] ?? 0;
+    const last = ys.at(-1) ?? 0;
     const reading = window.innerHeight * 0.45 - box.top;
     const track = ol.querySelector<HTMLElement>("[data-rail='track']");
     const fill = ol.querySelector<HTMLElement>("[data-rail='fill']");

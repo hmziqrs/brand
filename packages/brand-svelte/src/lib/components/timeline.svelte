@@ -31,14 +31,13 @@
 		const measure = () => {
 			raf = 0;
 			const nodes = [...el.querySelectorAll<HTMLElement>("[data-node]")];
-			if (!nodes.length) return;
 			const box = el.getBoundingClientRect();
 			const ys = nodes.map((n) => {
 				const r = n.getBoundingClientRect();
 				return r.top + r.height / 2 - box.top;
 			});
-			const first = ys[0];
-			const last = ys[ys.length - 1];
+			const first = ys[0] ?? 0;
+			const last = ys.at(-1) ?? 0;
 			const reading = window.innerHeight * 0.45 - box.top;
 			line = { top: first, height: Math.max(0, last - first), fill: Math.max(0, Math.min(last - first, reading - first)) };
 			passed = ys.filter((y) => y <= reading).length;

@@ -109,6 +109,12 @@ const Wrap = bare ? "div" : Section;
   </div>
 </Wrap>
 
+<style is:global>
+  [data-slot="release-timeline"] > li:has(> [data-last]) {
+    padding-bottom: 0;
+  }
+</style>
+
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { applyFilterFromUrl, applyReleases, wireReleases } from "./release-list";

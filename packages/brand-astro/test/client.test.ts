@@ -190,6 +190,31 @@ describe("Mark", () => {
   });
 });
 
+describe("ReleaseTimelinePage", () => {
+  const releases = [
+    { v: "1.2.0", date: "2026-11-03", groups: [["Added", ["Cache for CI runs"]]] },
+    { v: "1.1.0", date: "2026-10-03", groups: [["Fixed", ["Crash on start"]]] },
+  ];
+  const shownRows = () =>
+    [...document.querySelectorAll<HTMLElement>("[data-slot='release-timeline'] > li")].map((row) => !row.hidden);
+  const search = (query: string) => {
+    const input = find<HTMLInputElement>("[data-release-search] input");
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+
+  it("hides the whole timeline row of a release that does not match, and brings it back", async () => {
+    await mountPiece(renderer, "blocks/content/release-timeline-page.astro", { releases, filters: true });
+    expect(shownRows()).toEqual([true, true]);
+    search("crash");
+    expect(shownRows()).toEqual([false, true]);
+    search("nothing like this");
+    expect(shownRows()).toEqual([false, false]);
+    search("");
+    expect(shownRows()).toEqual([true, true]);
+  });
+});
+
 describe("DocsReference", () => {
   const page = (slug: string, headings: string[]) => ({
     slug,
