@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { checkHtml } from "../src/engine.ts";
 import { collect, sourceExtensions } from "../src/files.ts";
 
 let dir = "";
@@ -101,6 +102,17 @@ describe("collect", () => {
     write(root, "src/keep.css", ".a { color: red; }");
 
     expect(await collect([join(root, "dist")], (file) => file.endsWith(".html"), root)).toEqual([page]);
+  });
+
+  test("checks built pages in folders that are skipped in sources, but not node_modules", async () => {
+    const root = join(dir, "built");
+    const folders = ["build", "coverage", "dist", "paraglide", "vendor"];
+    for (const name of [...folders, "node_modules"])
+      write(root, `dist/docs/${name}/index.html`, "<p>Kicker</p><h1>T</h1>");
+
+    const found = await checkHtml(join(root, "dist"), { rules: ["above-h1"], cwd: root });
+
+    expect(found.map(({ file }) => file)).toEqual(folders.map((name) => join(root, `dist/docs/${name}/index.html`)));
   });
 
   test("skips dot directories on the git and walk paths alike", async () => {

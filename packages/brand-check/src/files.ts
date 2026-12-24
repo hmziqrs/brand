@@ -42,11 +42,11 @@ const defaultIgnores = new Set([
   "vendor",
 ]);
 
-const ignored = (file: string, root: string): boolean => {
+const builtIgnores = new Set(["node_modules"]);
+
+const ignored = (file: string, { root, ignores }: Walk): boolean => {
   const rel = relative(root, file);
-  return (
-    rel.endsWith(".d.ts") || rel.split(sep).some((segment) => segment.startsWith(".") || defaultIgnores.has(segment))
-  );
+  return rel.endsWith(".d.ts") || rel.split(sep).some((segment) => segment.startsWith(".") || ignores.has(segment));
 };
 
 export function collect(roots: readonly string[], accept: (file: string) => boolean, cwd: string): Promise<string[]> {
@@ -56,21 +56,22 @@ export function collect(roots: readonly string[], accept: (file: string) => bool
 export async function collectWithCache(
   roots: readonly string[],
   accept: (file: string) => boolean,
-  options: { cwd: string; cache?: ScanCache },
+  options: { cwd: string; cache?: ScanCache; built?: boolean },
 ): Promise<string[]> {
+  const ignores = options.built === true ? builtIgnores : defaultIgnores;
   const missing: string[] = [];
   const found: string[] = [];
   for (const root of roots.map((r) => resolve(options.cwd, r))) {
     const info = await stat(root).catch(() => null);
     if (info === null) missing.push(root);
     else if (info.isFile()) found.push(root);
-    else await discover(root, { accept, out: found, root }, options.cache);
+    else await discover(root, { accept, out: found, root, ignores }, options.cache);
   }
   if (missing.length > 0) throw new MissingRootError(missing);
   return found;
 }
 
-type Walk = { accept: (file: string) => boolean; out: string[]; root: string };
+type Walk = { accept: (file: string) => boolean; out: string[]; root: string; ignores: ReadonlySet<string> };
 
 function gitTopOf(dir: string, cache?: ScanCache): string | null {
   if (cache !== undefined && cache.gitTop.has(dir)) return cache.gitTop.get(dir) ?? null;
@@ -107,7 +108,7 @@ async function discover(root: string, state: Walk, cache?: ScanCache): Promise<v
     return;
   }
   for (const file of names) {
-    if (existsSync(file) && !ignored(file, root) && state.accept(file)) state.out.push(file);
+    if (existsSync(file) && !ignored(file, state) && state.accept(file)) state.out.push(file);
   }
 }
 
@@ -163,7 +164,7 @@ async function walk(dir: string, state: Walk): Promise<void> {
   const entries = (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name));
   for (const entry of entries) {
     const path = join(dir, entry.name);
-    if (ignored(path, state.root)) continue;
+    if (ignored(path, state)) continue;
     if (await isDirectory(path, entry)) await walk(path, state);
     else if (state.accept(path)) state.out.push(path);
   }
