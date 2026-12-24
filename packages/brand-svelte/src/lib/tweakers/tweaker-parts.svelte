@@ -102,7 +102,7 @@
 	}: {
 		name: string;
 		settings: unknown;
-		code: string;
+		code?: string;
 		onLoad: (pasted: unknown) => string | undefined;
 		onReset: () => void;
 		open?: string[];
@@ -270,7 +270,7 @@
 			{@render exports?.()}
 			<section class="flex flex-col gap-3">
 				<h2 class="text-sm font-medium">Your settings</h2>
-				<CodeBlock files={[{ label: "Settings", code: json, lang: "json" }, { label: "Code", code, lang: "typescript" }]} class="[&_pre]:max-h-80 [&_pre]:overflow-auto" />
+				<CodeBlock code={json} lang="json" files={code ? [{ label: "Settings", code: json, lang: "json" }, { label: "Code", code, lang: "typescript" }] : undefined} class="[&_pre]:max-h-80 [&_pre]:overflow-auto" />
 				<Button variant="outline" size="sm" class="self-start" onclick={download}>
 					<Download class="lucide" data-icon="inline-start" />
 					Download settings
@@ -298,4 +298,4 @@
 	</div>
 {/snippet}
 
-<Workbench {toolbar} {stage} {stageClass} {foot} {bar} {panel} />
+<Workbench {toolbar} {stage} {stageClass} {foot} {bar} {panel} {tab} />

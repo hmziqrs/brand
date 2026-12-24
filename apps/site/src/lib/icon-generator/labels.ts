@@ -38,5 +38,6 @@ export interface IconGeneratorLabels {
   downloadPack: string;
   packBuilding: string;
   packContents: string;
+  exportError: string;
   resetLabel: string;
 }

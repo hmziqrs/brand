@@ -1,13 +1,9 @@
 const SAVED = "brand:tweaks-saved";
 
-export function mergeSaved<T extends object>(start: T, saved: unknown): T {
-  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return start;
-  return { ...start, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in start)) };
-}
-
-export function loadSaved<T extends object>(key: string, start: T): T {
+export function loadSaved<T extends object>(key: string, start: T, read: (saved: unknown) => T | string): T {
   try {
-    return mergeSaved(start, JSON.parse(localStorage.getItem(key) ?? "null"));
+    const saved = read(JSON.parse(localStorage.getItem(key) ?? "null"));
+    return typeof saved === "string" ? start : saved;
   } catch {
     return start;
   }

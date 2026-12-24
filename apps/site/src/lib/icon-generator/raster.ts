@@ -51,6 +51,7 @@ export function loadTexture(material: MaterialSurface): Promise<LoadedTexture> {
     return { image, dataUri };
   })();
   textureCache.set(material, pending);
+  pending.catch(() => textureCache.delete(material));
   return pending;
 }
 

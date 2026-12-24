@@ -30,7 +30,6 @@
   const items = $derived(filtered.map((item) => ({ name: item.label, active: look.material === item.value, pick: () => update({ material: item.value }) })));
   const posterOf = (name: string) => shaderPosters[materialTextMaterials.find((item) => item.label === name)?.value ?? materialTextDefaults.material];
   const sides: Partial<Record<MaterialTextLook["align"], string>> = { left: "start", right: "end" };
-  const code = 'import settings from "./material-text.json";\n\n<MaterialText look={settings.materialText} />';
   const settings = $derived({ materialText: look });
   onMount(() => {
     try {
@@ -141,10 +140,13 @@
   </div>
 {/snippet}
 
+{#snippet exports()}
+  <p class="text-sm text-muted-foreground">The kit has no component for this text. Save the settings to load them here again.</p>
+{/snippet}
+
 <Tweaker
   name="material-text"
   {settings}
-  {code}
   onLoad={load}
   onReset={reset}
   open={["Text", "Material"]}
@@ -153,6 +155,7 @@
   {stage}
   {foot}
   {looks}
+  {exports}
 >
   {@render Group({ title: "Text", note: "The font shrinks when the preview is narrow.", children: typography })}
   {@render Group({ title: "Material", children: surface })}

@@ -46,6 +46,7 @@
   let busyPack = $state(false);
   let busyPng = $state(false);
   let busySvg = $state(false);
+  let exportFailed = $state(false);
   let fileInput: HTMLInputElement | undefined = $state();
 
   const svgValid = $derived(config.svgRaw.trim() === "" || parseSvgArtwork(config.svgRaw) !== null);
@@ -117,40 +118,42 @@
     input.value = "";
   }
 
+  async function runExport(work: () => Promise<void>): Promise<void> {
+    exportFailed = false;
+    try {
+      await work();
+    } catch {
+      exportFailed = true;
+    }
+  }
+
   async function onDownloadSvg(): Promise<void> {
     busySvg = true;
-    try {
-      await downloadSvg(config);
-    } finally {
-      busySvg = false;
-    }
+    await runExport(() => downloadSvg(config));
+    busySvg = false;
   }
 
   async function onDownloadPng(): Promise<void> {
     busyPng = true;
-    try {
-      await downloadPng(config, pngSize);
-    } finally {
-      busyPng = false;
-    }
+    await runExport(() => downloadPng(config, pngSize));
+    busyPng = false;
   }
 
-  async function onCopySvg(): Promise<void> {
-    const svg = await buildStandaloneSvg(config, { size: 512 });
-    await navigator.clipboard.writeText(svg);
-    copied = true;
-    setTimeout(() => {
-      copied = false;
-    }, 1800);
+  function onCopySvg(): Promise<void> {
+    return runExport(async () => {
+      const svg = await buildStandaloneSvg(config, { size: 512 });
+      await navigator.clipboard.writeText(svg);
+      copied = true;
+      setTimeout(() => {
+        copied = false;
+      }, 1800);
+    });
   }
 
   async function onDownloadPack(): Promise<void> {
     busyPack = true;
-    try {
-      await downloadIconPack(config);
-    } finally {
-      busyPack = false;
-    }
+    await runExport(() => downloadIconPack(config));
+    busyPack = false;
   }
 </script>
 
@@ -442,6 +445,7 @@
         </Button>
         <p class="text-xs text-muted-foreground">{labels.packContents}</p>
       </div>
+      {#if exportFailed}<p role="alert" class="text-sm text-destructive">{labels.exportError}</p>{/if}
     </div>
   </div>
 </div>

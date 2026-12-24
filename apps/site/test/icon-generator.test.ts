@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { buildIco, buildZip, crc32 } from "#src/lib/icon-generator/archive.ts";
 import { slugifyName } from "#src/lib/icon-generator/export.ts";
+import { loadTexture } from "#src/lib/icon-generator/raster.ts";
 import { buildIconSvg, cornerRadius, parseSvgArtwork } from "#src/lib/icon-generator/svg.ts";
 import { defaultIconConfig } from "#src/lib/icon-generator/types.ts";
 
@@ -57,6 +58,27 @@ describe("icon-generator svg", () => {
     expect(svg).toContain("scale(");
     expect(svg).toContain('<circle cx="12" cy="12" r="10"/>');
     expect(svg).not.toContain(">Hq</text>");
+  });
+});
+
+describe("icon-generator materials", () => {
+  test("asks for a material again after it failed to load", async () => {
+    let requests = 0;
+    const { Image } = globalThis;
+    globalThis.Image = class {
+      onerror = () => {};
+      set src(_: string) {
+        requests++;
+        queueMicrotask(() => this.onerror());
+      }
+    } as unknown as typeof Image;
+    try {
+      await expect(loadTexture("copper-sweep")).rejects.toThrow("Failed to load image");
+      await expect(loadTexture("copper-sweep")).rejects.toThrow("Failed to load image");
+      expect(requests).toBe(2);
+    } finally {
+      globalThis.Image = Image;
+    }
   });
 });
 
