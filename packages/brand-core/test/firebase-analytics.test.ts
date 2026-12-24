@@ -1,7 +1,8 @@
 import { stubGlobal, unstubAllGlobals } from "./globals.js";
+import { writeConsent } from "../src/consent";
 import { Window } from "happy-dom";
 import { Script, runInNewContext } from "node:vm";
-import { afterEach, describe, expect, it } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import {
   analyticsPageKey,
   firebaseAnalyticsCode,
@@ -36,6 +37,12 @@ const minimal: FirebaseAnalyticsInput = {
 afterEach(() => {
   unstubAllGlobals();
 });
+
+function bridgeIn(win: unknown): BrandAnalyticsBridge {
+  const found = (win as { __brandAnalytics?: BrandAnalyticsBridge }).__brandAnalytics;
+  if (!found) throw new Error("Missing analytics bridge");
+  return found;
+}
 
 describe("firebaseAnalyticsEnabled", () => {
   it("runs in production builds unless explicitly disabled, and stays off in dev unless enabled", () => {
@@ -698,6 +705,117 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
     });
   });
 });
+describe("analytics consent", () => {
+  const sent: string[] = [];
+  const collection: boolean[] = [];
+  let started = 0;
+
+  beforeEach(async () => {
+    started = 0;
+    sent.length = 0;
+    collection.length = 0;
+    const base = "https://www.gstatic.com/firebasejs/13.5.1";
+    await mock.module(`${base}/firebase-app.js`, () => ({ initializeApp: () => ({}) }));
+    await mock.module(`${base}/firebase-analytics.js`, () => ({
+      isSupported: () => Promise.resolve(true),
+      initializeAnalytics: () => {
+        started++;
+        return {};
+      },
+      logEvent: (_analytics: unknown, name: string, params: { page_path?: string; slug?: string }) =>
+        sent.push(`${name} ${params.slug ?? params.page_path ?? ""}`),
+      setAnalyticsCollectionEnabled: (_analytics: unknown, enabled: boolean) => collection.push(enabled),
+    }));
+  });
+
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+
+  const startModule = () => initFirebaseAnalytics(config, { consent: true });
+  const startInline = async () => {
+    const code = firebaseAnalyticsCode(config, { consent: true });
+    await import(`data:text/javascript,${encodeURIComponent(code)}`);
+  };
+
+  async function visit(stored?: string, start: () => void | Promise<void> = startModule) {
+    const win = new Window({ url: "https://example.com/one" });
+    win.document.write("<!doctype html><html><head></head><body></body></html>");
+    if (stored !== undefined) win.localStorage.setItem("consent", stored);
+    Object.assign(win, { requestIdleCallback: (callback: () => void) => callback() });
+    stubGlobal("window", win);
+    stubGlobal("document", win.document);
+    stubGlobal("CustomEvent", win.CustomEvent);
+    await start();
+    await settle();
+    const choose = async (analytics: boolean) => {
+      writeConsent({ analytics });
+      await settle();
+    };
+    return { win, choose };
+  }
+
+  const log = (slug: string) => logAnalyticsEvent("post_view", { slug });
+
+  it("holds events until the first choice and sends them once it is granted", async () => {
+    const { choose } = await visit();
+    log("held");
+    expect(sent).toEqual([]);
+    await choose(true);
+    expect(sent).toEqual(["page_view /one", "post_view held"]);
+  });
+
+  it.each([
+    ["module", startModule],
+    ["inline script", startInline],
+  ])("%s: stops on withdrawal, drops what happens meanwhile, resumes when granted again", async (_name, start) => {
+    const { win, choose } = await visit('{"analytics":true}', start);
+    log("granted");
+    expect(sent).toEqual(["page_view /one", "post_view granted"]);
+
+    await choose(false);
+    expect(collection).toEqual([false]);
+    log("withdrawn");
+    win.history.pushState({}, "", "/two");
+    await settle();
+    expect(sent).toHaveLength(2);
+    expect(bridgeIn(win).queue).toEqual([]);
+
+    await choose(true);
+    log("again");
+    expect(collection).toEqual([false, true]);
+    expect(sent.slice(2)).toEqual(["page_view /two", "post_view again"]);
+
+    await choose(false);
+    log("withdrawn-again");
+    expect(sent).toHaveLength(4);
+  });
+
+  it("drops what happened on a page opened after a refusal, except the page itself, once granted", async () => {
+    const { choose } = await visit('{"analytics":false}');
+    log("refused");
+    await choose(true);
+    expect(sent).toEqual(["page_view /one"]);
+  });
+
+  it.each(["storage", "pageshow"])("follows a withdrawal made on another page, told by %s", async (type) => {
+    const { win } = await visit('{"analytics":true}');
+    win.localStorage.setItem("consent", '{"analytics":false}');
+    win.dispatchEvent(new win.Event(type));
+    log("withdrawn");
+    expect(collection).toEqual([false]);
+    expect(sent).toEqual(["page_view /one"]);
+  });
+
+  it("does not start Firebase when consent is withdrawn while it loads", async () => {
+    const { choose } = await visit();
+    writeConsent({ analytics: true });
+    await choose(false);
+    log("withdrawn");
+    expect([started, sent]).toEqual([0, []]);
+    await choose(true);
+    expect([started, sent]).toEqual([1, ["page_view /one"]]);
+  });
+});
+
 describe("initFirebaseAnalytics", () => {
   it("is a no-op on the server and never throws", () => {
     expect(() => initFirebaseAnalytics(config)).not.toThrow();
