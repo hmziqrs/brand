@@ -28,3 +28,16 @@ describe("NewsletterForm", () => {
     );
   });
 });
+
+describe("PostList", () => {
+  const posts = ["One", "Two", "Three"].map((title) => ({ title, date: "2026-05-10", href: `/blog/${title}` }));
+
+  it("puts labels.read on every card, featured or not, with and without promote", async () => {
+    const props = { posts, labels: { read: "Open the note" } };
+    const cards = await draw("blocks/content/post-list.astro", props);
+    expect(cards.match(/Open the note/g)).toHaveLength(3);
+    const promoted = await draw("blocks/content/post-list.astro", { ...props, promote: true });
+    expect(promoted.match(/Open the note/g)).toHaveLength(6);
+    expect(cards + promoted).not.toContain("Read the post");
+  }, 15_000);
+});
