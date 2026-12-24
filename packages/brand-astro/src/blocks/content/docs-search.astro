@@ -48,6 +48,7 @@ const uid = pageId(Astro.locals, "docs-search");
 <div data-docs-search-root>
   <button
     type="button"
+    aria-label={text}
     {...rest}
     data-slot="docs-search"
     data-docs-search-trigger

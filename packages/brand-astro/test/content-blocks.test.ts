@@ -67,6 +67,13 @@ describe("TopicCards", () => {
   });
 });
 
+describe("DocsSearch", () => {
+  it("names the button when a phone hides its words", async () => {
+    const html = await draw("blocks/content/docs-search.astro", { items: [], label: "Search the guide" });
+    expect(html).toMatch(/<button\b[^>]*aria-label="Search the guide"[^>]*data-docs-search-trigger/);
+  }, 15_000);
+});
+
 describe("DocsLayout", () => {
   it("keeps the group and the locale as search metadata, and out of the indexed text", async () => {
     const page = {

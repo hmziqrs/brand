@@ -208,6 +208,7 @@
 <button
 	bind:this={trigger}
 	type="button"
+	aria-label={searchLabel}
 	{...rest}
 	data-slot="docs-search"
 	aria-haspopup="dialog"
