@@ -190,6 +190,32 @@ describe("Mark", () => {
   });
 });
 
+describe("NavBar", () => {
+  const phone = () => find<HTMLDetailsElement>("[data-nav-bar-phone]");
+  const mountOpen = async () => {
+    await mountPiece(renderer, "components/nav-bar.astro", { links: [{ label: "Blog", href: "/blog/" }] });
+    phone().open = true;
+  };
+
+  it("returns focus to the menu button when Escape closes the phone menu around it", async () => {
+    await mountOpen();
+    const link = find("[data-nav-bar-phone] a[href='/blog/']");
+    link.focus();
+    press(link, { key: "Escape" });
+    expect(phone().open).toBe(false);
+    expect(document.activeElement).toBe(find("[data-nav-bar-phone] > summary"));
+  });
+
+  it("leaves focus where it is when it was outside the phone menu", async () => {
+    await mountOpen();
+    const brand = find("[data-nav-aura='brand']");
+    brand.focus();
+    press(brand, { key: "Escape" });
+    expect(phone().open).toBe(false);
+    expect(document.activeElement).toBe(brand);
+  });
+});
+
 describe("ReleaseTimelinePage", () => {
   const releases = [
     { v: "1.2.0", date: "2026-11-03", groups: [["Added", ["Cache for CI runs"]]] },
