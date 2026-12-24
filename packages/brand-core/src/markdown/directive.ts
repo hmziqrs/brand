@@ -1,4 +1,6 @@
 import type { Element, ElementContent } from "hast";
+import type {} from "remark-parse";
+import type { Data, Processor } from "unified";
 import { alertElement } from "./callout.ts";
 import { el } from "./hast.ts";
 
@@ -69,6 +71,28 @@ export function containerDirectiveHandler(state: DirectiveState, node: Directive
   if (node.attributes?.id) properties.id = node.attributes.id;
   if (node.attributes?.class) properties.className = node.attributes.class.split(/\s+/).filter(Boolean);
   return el("div", properties, ...state.all(node as never));
+}
+
+type ParserExtension = Exclude<NonNullable<Data["fromMarkdownExtensions"]>[number], unknown[]>;
+
+const keepSource: ParserExtension = {
+  exit: {
+    directiveText(token) {
+      Object.assign(this.stack.at(-1) ?? {}, { value: this.sliceSerialize(token) });
+      this.exit(token);
+    },
+    directiveLeaf(token) {
+      Object.assign(this.stack.at(-1) ?? {}, { value: this.sliceSerialize(token), data: { hName: "p" } });
+      this.exit(token);
+    },
+  },
+};
+
+// why: remark-rehype renders a node that has no handler as its `value`, and as an empty div without one
+export function directiveSource(this: Processor): undefined {
+  const data = this.data();
+  data.fromMarkdownExtensions ??= [];
+  data.fromMarkdownExtensions.push(keepSource);
 }
 
 export const brandDirectiveHandlers = {

@@ -41,7 +41,7 @@ export const tools = [
     slug: "material-text-tweaker",
     name: "Text tweaker",
     tab: "Text",
-    line: "Fill any words with one of the kit's materials.",
+    line: "Preview any words in one of the kit's materials.",
   },
 ] as const;
 

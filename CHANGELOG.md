@@ -10,17 +10,43 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 - `Mark` takes a `square` color, and a `FamilyEntry` can set its own `square` for the footer.
 - The footer of `brand.hmziq.rs` links to `/blocks/` and `/tools/`, and the tools pages are open to search engines.
+- `ShaderMaterial` says when the live preview takes longer than usual to start. Set the text with the optional `slow` label.
+- `startLiveShader` in `@hmziqrs/brand-core/shaders/mount` runs a live shader and starts it once more after a lost GPU.
 
 ### Changed
 
 - The marks in `FooterFamily` keep the brand orange square on every site, whatever that site's theme color is.
 - The tools on `brand.hmziq.rs` have a new layout: the preview and the controls stay in view together, and each tool sorts its controls into Looks, Adjust and Export. The `/tools/` page shows a picture of each tool.
+- `Mark` loads a smaller texture up to 56 px, which cuts the family footer's textures from 379 KB to 80 KB.
 
 ### Fixed
 
 - `TabStrip` no longer scrolls vertically or shows a scrollbar.
 - The tools pages on `brand.hmziq.rs` line up with the header and footer.
 - The logo and ring tools show the real site names, and the carbon tool shows carbon in browsers without WebGPU.
+- With `consent: true`, analytics stops as soon as a visitor withdraws consent, and resumes if they grant it again.
+- `theme_change` records the visitor's first toggle and no longer fires on page navigation.
+- Visitor tweaks stay applied after client-side navigation.
+- Markdown keeps text such as `10:30` and `node:fs`, and contents labels keep `{ } < >`.
+- `ShaderMaterial` starts once more after the browser loses the GPU, instead of staying a still picture until a reload. It no longer hides its poster over an empty canvas, and GPU failures show the translated `gpuUnavailable` label.
+- `DocsReference` lists the headings of the open page after you switch pages, also on narrow screens.
+- `DocsSearch` no longer replaces newer results with those of a slower, older search.
+- Pressing Enter to confirm Chinese or Japanese text no longer opens a result in `DocsSearch`, `SearchModal` or the Astro `CommandPalette`.
+- Cmd-click and Ctrl-click on results in `DocsSearch` and `CommandPalette` open a new tab and leave the current one alone.
+- `ConsentBanner` moves keyboard focus to the first switch on Choose, and back on Back.
+- Svelte: `SearchModal` keeps the highlighted result in view, `MagazineIndex` shows covers on its large cards, and `NavBar` marks the current page in dropdowns.
+- `hmziq-brand doctor`, `review` and `check` read `dist/client` for sites with an Astro server adapter.
+- `hmziq-brand check` covers built pages in folders named `build`, `vendor`, `coverage`, `dist` or `paraglide`, and reads Svelte markup after closing tags such as `{/if}` correctly. You may see new findings.
+- `hmziq-brand review --out` keeps an existing `.gitignore`.
+- New projects allow WebAssembly and `blob:` images in their security policy, so docs search finds words in the page text. Existing sites: add `'wasm-unsafe-eval'` to `script-src` and `blob:` to `img-src` in `_headers`.
+- Docs search on `brand.hmziq.rs` finds words in the page text, and the icon generator exports pasted SVGs and says when an export fails.
+- On phones, the tools on `brand.hmziq.rs` stay in view when you change tabs, and keyboard focus no longer hides behind the preview.
+- The lattice tool exports Svelte code, the ring tool loads back its "Still" look, and damaged saved settings no longer leave a tool blank.
+- `@hmziqrs/brand-textures` now includes `CHANGELOG.md`, like the other packages.
+
+### Security
+
+- The Svelte starter is locked to Vite 8.4.5. Vite 8.3.0 to 8.3.6 allows remote code execution through a dev server exposed to the network (GHSA-p4f5-76q4-ffq7). If your site's lockfile has one of those versions, run `bun update vite`.
 
 ## [0.5.3] - 2026-12-23
 
@@ -800,7 +826,25 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.0...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...HEAD
+[0.5.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.2...@hmziqrs/brand-core@0.5.3
+[0.5.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.1...@hmziqrs/brand-core@0.5.2
+[0.5.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.0...@hmziqrs/brand-core@0.5.1
+[0.5.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.7...@hmziqrs/brand-core@0.5.0
+[0.4.7]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.5...@hmziqrs/brand-core@0.4.7
+[0.4.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.5...a4a72052b046d4d2c781a942fba17a537da523ee
+[0.4.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.4...@hmziqrs/brand-core@0.4.5
+[0.4.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.3...@hmziqrs/brand-core@0.4.4
+[0.4.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.2...@hmziqrs/brand-core@0.4.3
+[0.4.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.1...@hmziqrs/brand-core@0.4.2
+[0.4.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.4.0...@hmziqrs/brand-core@0.4.1
+[0.4.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.6...@hmziqrs/brand-core@0.4.0
+[0.3.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.5...@hmziqrs/brand-core@0.3.6
+[0.3.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.4...@hmziqrs/brand-core@0.3.5
+[0.3.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.3...@hmziqrs/brand-core@0.3.4
+[0.3.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.2...@hmziqrs/brand-core@0.3.3
+[0.3.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.1...@hmziqrs/brand-core@0.3.2
+[0.3.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.3.0...@hmziqrs/brand-core@0.3.1
 [0.3.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.7...@hmziqrs/brand-core@0.3.0
 [0.2.7]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.6...@hmziqrs/brand-core@0.2.7
 [0.2.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.5...@hmziqrs/brand-core@0.2.6

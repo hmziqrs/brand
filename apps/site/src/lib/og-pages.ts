@@ -5,7 +5,7 @@ export type OgPage = { path: string; file: string; title: string; lede?: string 
 export const ogPages: readonly OgPage[] = [
   { path: "/", file: "og.png", title: "Brand kit", lede: "One look for every hmziq site and app." },
   { path: "/recipe/", file: "og/recipe.png", title: "Recipe", lede: "The steps I took to make this kit with Claude." },
-  { path: "/rules/", file: "og/rules.png", title: "Rules", lede: "Four lines in a file. The rest are checks." },
+  { path: "/rules/", file: "og/rules.png", title: "Rules", lede: "A short file of rules. The rest are checks." },
   { path: "/stack/", file: "og/stack.png", title: "Stack", lede: "The tools I use now, and the ones I dropped." },
   {
     path: "/icons/",

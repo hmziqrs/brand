@@ -44,6 +44,9 @@ async function ensurePipeline(
   return entry;
 }
 
+const lossMessage = (info: GPUDeviceLostInfo): string =>
+  `GPU connection lost: ${info.message || "showing the preset snapshot."}`;
+
 async function setupGpu(canvas: HTMLCanvasElement, signal: AbortSignal, aborted: () => boolean): Promise<GpuSetup> {
   if (!navigator.gpu) throw new Error("WebGPU unavailable. Showing the preset snapshot.");
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: "low-power" });
@@ -64,6 +67,8 @@ async function setupGpu(canvas: HTMLCanvasElement, signal: AbortSignal, aborted:
     const pipelines = new Map<GPUTextureFormat, { pipeline: GPURenderPipeline; bind: GPUBindGroup }>();
     if (signal.aborted) throw new Error("Shader mount cancelled.");
     await ensurePipeline({ device, module, uniformBuffer, pipelines }, format);
+    const lost = await Promise.race([device.lost, Promise.resolve(undefined)]);
+    if (lost) throw new Error(lossMessage(lost));
     if (signal.aborted || aborted()) throw new Error("Shader mount cancelled.");
     return { device, context, format, module, uniformBuffer, pipelines };
   } catch (error) {
@@ -116,8 +121,11 @@ function resizeTarget(device: GPUDevice, canvas: HTMLCanvasElement, quality: num
   const rect = canvas.getBoundingClientRect();
   const ratio = Math.min(devicePixelRatio || 1, 1.5) * Math.max(0.25, Math.min(1, quality));
   const limit = device.limits.maxTextureDimension2D;
-  canvas.width = Math.max(1, Math.min(limit, Math.round(rect.width * ratio)));
-  canvas.height = Math.max(1, Math.min(limit, Math.round(rect.height * ratio)));
+  const width = Math.max(1, Math.min(limit, Math.round(rect.width * ratio)));
+  const height = Math.max(1, Math.min(limit, Math.round(rect.height * ratio)));
+  // why: assigning a canvas size clears the canvas, even when the size is the same.
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
   schedule();
 }
 
@@ -172,11 +180,24 @@ async function exportPng(
 
 function watchGpuErrors(device: GPUDevice, disposed: () => boolean, fail: (message: string) => void) {
   void device.lost.then((info) => {
-    if (!disposed()) fail(`GPU connection lost: ${info.message || "showing the preset snapshot."}`);
+    if (!disposed()) fail(lossMessage(info));
   });
   device.addEventListener("uncapturederror", (event) => {
     if (!disposed()) fail(event.error.message);
   });
+}
+
+function drawCanvas(state: RenderState, canvas: HTMLCanvasElement, compare: number) {
+  renderGpu(
+    state,
+    {
+      width: canvas.width,
+      height: canvas.height,
+      texture: state.gpu.context.getCurrentTexture(),
+      format: state.gpu.format,
+    },
+    { compare },
+  );
 }
 
 function renderFrame(
@@ -186,16 +207,7 @@ function renderFrame(
   fail: (message: string) => void,
 ): boolean {
   try {
-    renderGpu(
-      state,
-      {
-        width: canvas.width,
-        height: canvas.height,
-        texture: state.gpu.context.getCurrentTexture(),
-        format: state.gpu.format,
-      },
-      { compare },
-    );
+    drawCanvas(state, canvas, compare);
     return true;
   } catch (error) {
     fail(error instanceof Error ? error.message : "GPU rendering failed.");
@@ -255,7 +267,7 @@ export async function mountShader(
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let options = initial;
   let activeTime = initial.recipe.time;
-  let visible = false,
+  let visible = true,
     dirty = true;
   let drawFrame: FrameRequestCallback | undefined;
 
@@ -317,6 +329,7 @@ export async function mountShader(
       schedule,
     );
     resize();
+    drawCanvas(state, canvas, options.compare);
 
     return {
       update(next) {
@@ -327,9 +340,7 @@ export async function mountShader(
         if (qualityChanged) resize();
         else schedule();
       },
-      png(requestedWidth) {
-        return exportShaderPng(state, canvas, requestedWidth);
-      },
+      png: (requestedWidth) => exportShaderPng(state, canvas, requestedWidth),
       dispose,
     };
   } catch (error) {

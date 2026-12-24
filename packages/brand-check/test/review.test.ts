@@ -8,7 +8,7 @@ import { measureLayout, type Layout } from "../src/cli/review/layout.ts";
 import { findPages } from "../src/cli/review/pages.ts";
 import { serveBuild } from "../src/cli/review/server.ts";
 import { sheetHtml, writeSheets } from "../src/cli/review/sheet.ts";
-import { defaultReferences, runReview } from "../src/cli/review.ts";
+import { defaultReferences, outputDir, runReview } from "../src/cli/review.ts";
 
 let root = "";
 let counter = 0;
@@ -305,6 +305,15 @@ describe("command", () => {
     } finally {
       process.env.PATH = PATH;
     }
+  });
+
+  test("--out ignores its images but keeps a .gitignore that is there", () => {
+    const fresh = outputDir({ out: "shots" }, build(["readme.txt"]));
+    expect(readFileSync(join(fresh, ".gitignore"), "utf8")).toBe("*\n");
+    const project = build(["readme.txt"]);
+    writeFileSync(join(project, ".gitignore"), "node_modules\n");
+    expect(outputDir({ out: "." }, project)).toBe(project);
+    expect(readFileSync(join(project, ".gitignore"), "utf8")).toBe("node_modules\n");
   });
 
   test("the reference sites are the ones the docs and the skill name", () => {

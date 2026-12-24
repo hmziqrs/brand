@@ -42,5 +42,6 @@
   "site_icons_download_pack": "تنزيل حزمة الويب والتواصل (.zip)",
   "site_icons_pack_building": "جارٍ تجهيز الحزمة...",
   "site_icons_pack_contents": "تشمل صور حسابات دائرية (512 و1024 بكسل)، والشكل المختار بـ SVG/PNG، وfavicon.ico، وfavicon.svg، وأيقونة Apple، وأيقونة maskable، وsite.webmanifest، وhead.html.",
+  "site_icons_export_error": "فشل التصدير. إن كنت قد ألصقت ملف SVG فتحقق منه، ثم حاول مرة أخرى.",
   "site_icons_reset_label": "إعادة ضبط"
 }

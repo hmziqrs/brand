@@ -187,6 +187,22 @@ describe("tokenizeComments", () => {
       ]);
     });
 
+    test("reads the markup after a closing block tag as markup", () => {
+      const source = [
+        "<li>{#if a}<b>1</b>{/if}</li>",
+        "<!-- <Old /> -->",
+        "<p>Don't stop</p>{ /each}</ul>",
+        "{/* kept */}",
+        "<a class={/a\\/\\/b/.test(c) ? 'x' : 'y'}>{a /* tail */}</a>",
+      ].join("\n");
+
+      expect(shape("a.svelte", source)).toEqual([
+        { kind: "html", line: 2, text: "<!-- <Old /> -->" },
+        { kind: "block", line: 4, text: "/* kept */" },
+        { kind: "block", line: 5, text: "/* tail */" },
+      ]);
+    });
+
     test("ignores comment markers inside expression strings", () => {
       const source = [
         '<p class={ok ? "a // b" : "c"}>{value /* inline */}</p>',

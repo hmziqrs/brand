@@ -9,7 +9,7 @@
 	import HeroNote from "$brand/blocks/site/hero-note.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziqrs/brand-core/motion/scenes/lattice";
-	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved";
+	import { loadSaved, onSaved, save, within } from "./saved";
 	import { latticeSketch } from "./lattice-sketch";
 	import Tweaker, { Choice, Group, Looks, Setting } from "./tweaker-parts.svelte";
 
@@ -47,23 +47,28 @@
 	const times = (v: number) => `${Number(v.toFixed(2))}×`;
 	const seconds = (v: number) => (v >= 60 ? `${Number((v / 60).toFixed(1))} min` : `${v} s`);
 
-	const code = `import settings from "./lattice.json"
+	const code = `<script>
+  import Rings from "@hmziqrs/brand-svelte/components/rings.svelte";
+  import Scene from "@hmziqrs/brand-svelte/components/scene.svelte";
+  import settings from "./lattice.json";
+<\/script>
 
-<Scene
-  kind="lattice"
-  seed="acme"
-  settings={settings.lattice}
-  fallback={<Rings seed="acme" />}
-  className="aspect-[520/440] w-full"
-/>`;
+<Scene kind="lattice" seed="acme" settings={settings.lattice} class="aspect-[520/440] w-full">
+  {#snippet fallback()}
+    <Rings seed="acme" />
+  {/snippet}
+</Scene>`;
 
-	let s = $state(loadSaved(STORE, latticeDefaults));
+	let s = $state(loadSaved(STORE, latticeDefaults, fromPasted));
 	let lastTurn = $state(untrack(() => s.turn || latticeDefaults.turn));
 	let mode = $state<"dark" | "light">("dark");
 	let view = $state<"lattice" | "hero">("lattice");
 
 	$effect(() => save(STORE, s));
-	$effect(() => onSaved(STORE, (value) => (s = mergeSaved(latticeDefaults, value))));
+	$effect(() => onSaved(STORE, (value) => {
+		const next = fromPasted(value);
+		if (typeof next !== "string") s = next;
+	}));
 
 	function set(patch: Partial<LatticeSettings>) {
 		s = { ...s, ...patch };
@@ -81,7 +86,7 @@
 	);
 	const settingsOf = (name: string) => ({ ...latticeDefaults, ...presets.find((p) => p.name === name)?.settings });
 
-	function load(pasted: unknown): string | undefined {
+	function fromPasted(pasted: unknown): LatticeSettings | string {
 		const source = (pasted as { lattice?: unknown })?.lattice ?? pasted;
 		if (!source || typeof source !== "object") return "Those aren't lattice settings. Paste what the lattice tweaker's Settings tab gives you.";
 		const next: Partial<LatticeSettings> = {};
@@ -90,7 +95,13 @@
 			if (value !== undefined) next[key] = value;
 		}
 		if (!Object.keys(next).length) return "None of those settings belong to the lattice. Paste what the lattice tweaker's Settings tab gives you.";
-		s = { ...latticeDefaults, ...next };
+		return { ...latticeDefaults, ...next };
+	}
+
+	function load(pasted: unknown): string | undefined {
+		const next = fromPasted(pasted);
+		if (typeof next === "string") return next;
+		s = next;
 		if (next.turn) lastTurn = next.turn;
 		return undefined;
 	}

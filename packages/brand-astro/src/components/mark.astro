@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import { cn, mergeStyle, styleText } from "#brand/brand-utils.ts";
 import { familyMaterial } from "@hmziqrs/brand-core/site";
 import { site } from "#brand/site.ts";
-import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
+import { MARK_CLASS, ingotPoster, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
 import type { MarkProps } from "@hmziqrs/brand-core/props";
 import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
@@ -19,7 +19,7 @@ const { symbol, size = 20, material, square, look, paused = false, class: classN
 
 const l = look ? { ...logoDefaults, ...look } : undefined;
 const resolvedMaterial = material === undefined ? familyMaterial(symbol, site.family.sites) : material;
-const ingotSrc = resolvedMaterial ? shaderPosters[resolvedMaterial]?.src : undefined;
+const ingotSrc = resolvedMaterial ? ingotPoster(shaderPosters[resolvedMaterial], size) : undefined;
 const ingot = !l && resolvedMaterial && ingotSrc ? ingotStyle(resolvedMaterial, ingotSrc, size) : undefined;
 const motion = l ? logoMotion(l, [...symbol].length) : undefined;
 const lookStyle = l && motion

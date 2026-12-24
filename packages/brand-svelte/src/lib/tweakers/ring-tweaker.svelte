@@ -18,7 +18,7 @@
 		type RingMotion,
 		type RingPreset,
 	} from "@hmziqrs/brand-core/motion/rings";
-	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
+	import { loadSaved, onSaved, save, within } from "./saved.js";
 	import Tweaker, { Choice, Group, Looks, Setting } from "./tweaker-parts.svelte";
 
 	type BrandKind = BrandMotion["kind"];
@@ -75,13 +75,14 @@
 	const brandKinds = ["still", "turn", "breathe", "orbit"] as const;
 	const grayKinds = ["still", "ripple", "dial", "turn"] as const;
 
-	function motionOf(pasted: unknown): Record<string, unknown> | undefined {
-		const candidate = pasted as { rings?: { motion?: RingMotion }; motion?: RingMotion } & RingMotion;
-		return (candidate?.rings?.motion ?? candidate?.motion ?? candidate) as Record<string, unknown> | undefined;
-	}
+	const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
+	const record = (value: unknown) => (isRecord(value) ? value : {});
 
-	function hasMotion(motion: Record<string, unknown> | undefined): boolean {
-		return Boolean(motion) && typeof motion === "object" && ("brand" in motion || "orange" in motion || "gray" in motion);
+	function motionOf(pasted: unknown): Record<string, unknown> | undefined {
+		const named = record(record(pasted).rings).motion ?? record(pasted).motion;
+		if (isRecord(named) && !Object.keys(named).length) return named;
+		const motion = named ?? pasted;
+		return isRecord(motion) && ("brand" in motion || "orange" in motion || "gray" in motion) ? motion : undefined;
 	}
 
 	function brandKindOf(value: Record<string, unknown> | undefined): BrandKind | undefined {
@@ -107,16 +108,16 @@
 
 	function fromPasted(pasted: unknown, current: Tweaks): Tweaks | string {
 		const motion = motionOf(pasted);
-		if (!hasMotion(motion)) return "Those aren't ring settings. Paste what the ring tweaker's Settings tab gives you.";
+		if (!motion) return "Those aren't ring settings. Paste what the ring tweaker's Settings tab gives you.";
 		const next: Tweaks = { ...current, brand: "still", gray: "still" };
-		const brand = (motion?.brand ?? motion?.orange) as Record<string, unknown> | undefined;
+		const brand = (motion.brand ?? motion.orange) as Record<string, unknown> | undefined;
 		const brandInput = brand ?? {};
 		const brandKind = brandKindOf(brand);
 		if (brandKind) {
 			next.brand = brandKind;
 			if (brandKind !== "still") (next as Record<string, unknown>)[brandKind] = take(current, brandKind, brandInput);
 		}
-		const gray = motion?.gray as Record<string, unknown> | undefined;
+		const gray = motion.gray as Record<string, unknown> | undefined;
 		const grayInput = gray ?? {};
 		const grayKind = grayKindOf(gray);
 		if (grayKind) {
@@ -125,6 +126,15 @@
 			else if (grayKind !== "still") (next as Record<string, unknown>)[grayKind] = take(current, grayKind, grayInput);
 		}
 		return next;
+	}
+
+	function fromSaved(saved: unknown): Tweaks {
+		const from = record(saved);
+		const next: Record<string, unknown> = { ...start };
+		for (const key of Object.keys(ranges) as (keyof typeof ranges)[]) next[key] = take(start, key, record(from[key]));
+		next.brand = brandKinds.find((kind) => kind === from.brand) ?? start.brand;
+		next.gray = grayKinds.find((kind) => kind === from.gray) ?? start.gray;
+		return next as Tweaks;
 	}
 
 	const STORE = "brand-ring-tweaks";
@@ -147,14 +157,14 @@
 	const familyNames = brandSite().family.sites.map((f) => f.name);
 	const sites: readonly string[] = familyNames.length ? familyNames.slice(0, 4) : ["acme", "northwind", "globex", "initech"];
 
-	let t = $state(loadSaved(STORE, start));
+	let t = $state(loadSaved(STORE, start, fromSaved));
 	let seed = $state<string>(sites[0]);
 	let paused = $state(false);
 	let mode = $state<"dark" | "light">("dark");
 	let view = $state<"rings" | "hero">("rings");
 
 	$effect(() => save(STORE, t));
-	$effect(() => onSaved(STORE, (value) => (t = mergeSaved(start, value))));
+	$effect(() => onSaved(STORE, (value) => (t = fromSaved(value))));
 
 	function set<K extends keyof Tweaks>(key: K, value: Partial<Tweaks[K]> | Tweaks[K]) {
 		t = { ...t, [key]: typeof value === "object" ? { ...(t[key] as object), ...value } : value } as Tweaks;

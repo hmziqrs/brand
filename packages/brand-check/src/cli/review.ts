@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -42,7 +42,7 @@ Options:
                      (the last one for the landing page only, captured from top to bottom)
   --no-against       capture the site alone
   --max-tiles <n>    tiles per page, default ${DEFAULT_MAX_TILES}; the output says when a page has more
-  --out <dir>        where images go, default a new temp folder; a folder you name gets its own .gitignore
+  --out <dir>        where images go, default a new temp folder; a folder you name gets its own .gitignore if it has none
   --browser <name>   playwright or agent-browser; default the first one installed
   -h, --help         show this
 
@@ -129,11 +129,12 @@ async function sourceOf(options: Options, cwd: string, config: LoadedConfig | nu
   };
 }
 
-function outputDir(options: Options, cwd: string): string {
-  if (options.out === undefined) return mkdtempSync(join(tmpdir(), "hmziq-brand-review-"));
-  const out = resolve(cwd, options.out);
+export function outputDir({ out: named }: Pick<Options, "out">, cwd: string): string {
+  if (named === undefined) return mkdtempSync(join(tmpdir(), "hmziq-brand-review-"));
+  const out = resolve(cwd, named);
   mkdirSync(out, { recursive: true });
-  if (!isIgnored(out)) writeFileSync(join(out, ".gitignore"), "*\n");
+  const ignoreFile = join(out, ".gitignore");
+  if (!existsSync(ignoreFile) && !isIgnored(out)) writeFileSync(ignoreFile, "*\n");
   return out;
 }
 

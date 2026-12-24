@@ -2,7 +2,7 @@
 	import { cn, styleText } from "$brand/brand-utils.js";
 	import { familyMaterial } from "@hmziqrs/brand-core/site";
 	import { brandSite } from "$brand/site.js";
-	import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
+	import { MARK_CLASS, ingotPoster, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
 	import type { MarkProps } from "@hmziqrs/brand-core/props";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
@@ -24,7 +24,7 @@
 
 	const l = $derived(look ? { ...logoDefaults, ...look } : undefined);
 	const resolvedMaterial = $derived(material === undefined ? familyMaterial(symbol, brandSite().family.sites) : material);
-	const ingotSrc = $derived(resolvedMaterial ? shaderPosters[resolvedMaterial]?.src : undefined);
+	const ingotSrc = $derived(resolvedMaterial ? ingotPoster(shaderPosters[resolvedMaterial], size) : undefined);
 	const ingot = $derived(!l && resolvedMaterial && ingotSrc ? ingotStyle(resolvedMaterial, ingotSrc, size) : undefined);
 	const motion = $derived(l ? logoMotion(l, [...symbol].length) : undefined);
 	const styles = $derived(

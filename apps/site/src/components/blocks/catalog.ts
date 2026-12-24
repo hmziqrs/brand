@@ -149,14 +149,6 @@ function buildCategories(): Category[] {
 
 export const CATEGORIES: readonly Category[] = buildCategories();
 
-export function categoryBySlug(slug: string): Category | undefined {
-  return CATEGORIES.find((category) => category.slug === slug);
-}
-
-export function blockCount(): number {
-  return CATEGORIES.reduce((total, category) => total + category.entries.length, 0);
-}
-
 const plainValue = (value: unknown): value is string => typeof value === "string" && !value.includes('"');
 
 const attributes = (props: Record<string, unknown> = {}): string =>

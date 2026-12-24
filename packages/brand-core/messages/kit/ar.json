@@ -339,6 +339,7 @@
   "brandkit_kit_shader_recipe_invalid": "تعذّر تحميل هذه الوصفة.",
   "brandkit_kit_shader_recipes_downloaded": "تم تنزيل الوصفات.",
   "brandkit_kit_shader_settings_restore_failed": "تعذّرت استعادة الإعدادات السابقة.",
+  "brandkit_kit_shader_slow": "ما زال تشغيل WebGPU جاريًا. يستغرق ذلك وقتًا أطول من المعتاد.",
   "brandkit_kit_shader_starting": "جارٍ تشغيل WebGPU.",
   "brandkit_kit_shader_static_image": "صورة ثابتة. لا يوجد جهاز تظليل ولا حلقة حركة.",
   "brandkit_kit_shader_static_preview": "معاينة ثابتة للنمط",

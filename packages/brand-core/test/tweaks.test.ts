@@ -381,6 +381,18 @@ describe("tweaks runtime (init script)", () => {
     expect(t.changes.at(-1)).toEqual(defaultState);
   });
 
+  it("repaints the root after a client-side navigation, without announcing a change", () => {
+    const t = boot();
+    t.runtime().set({ density: "compact", intensity: 0.9 });
+    const before = t.changes.length;
+    for (const name of t.root.getAttributeNames()) t.root.removeAttribute(name);
+    t.doc.dispatchEvent(new t.win.Event("astro:after-swap"));
+    expect(t.root.dataset.density).toBe("compact");
+    expect(t.root.dataset.intensity).toBe("0.9");
+    expect(t.root.style.getPropertyValue("--tweak-gap")).toBe("0.5rem");
+    expect(t.changes.length).toBe(before);
+  });
+
   it("re-reads storage on pageshow only when persisted", () => {
     const t = boot();
     t.win.localStorage.setItem("brand:tweaks", JSON.stringify({ intensity: 0.3 }));

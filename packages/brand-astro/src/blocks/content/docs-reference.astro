@@ -53,9 +53,8 @@ const startId = pages.find((page) => page.key === site.start || page.slug === si
 const link = docsLinker(view, here, prefix);
 const searchLocale = site.locale ?? "en";
 const searchItems = docsSearchItems(pages, searchLocale, (page) => link.go(page.key ?? page.slug));
-const railed = pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2));
-const startPage = railed.find((page) => page.key === startId);
-const startToc = startPage ? docsHeadings(startPage, prefix).filter((h) => h.level === 2) : [];
+const tocOf = (page: DocsPageData) => docsHeadings(page, prefix).filter((h) => h.level === 2);
+const railed = pages.filter((page) => tocOf(page).length > 0);
 const navLabel = labels?.nav?.label ?? brandkit_kit_docs_nav();
 const navNoMatch = labels?.nav?.noMatch ?? ((value: string) => brandkit_kit_docs_no_match({ query: value }));
 const navGroups = view.menu.map((group) => ({
@@ -75,9 +74,13 @@ const navGroups = view.menu.map((group) => ({
   <Container size="wide">
     <ReadingShell labels={{ menu: menuLabel, contents: contentsLabel }}>
       {
-        startToc.length > 0 && (
+        railed.length > 0 && (
           <Fragment slot="mobile-end">
-            <PostContents items={startToc} variant="inline" />
+            {railed.map((page) => (
+              <div data-docs-page-contents={page.key} hidden={page.key !== startId}>
+                <PostContents items={tocOf(page)} variant="inline" />
+              </div>
+            ))}
           </Fragment>
         )
       }
@@ -92,7 +95,7 @@ const navGroups = view.menu.map((group) => ({
           const near = docsNeighbours(view, page.key ?? "");
           const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ");
           return (
-            <article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== startId && "hidden")}>
+            <article data-docs-page-body={page.key} hidden={page.key !== startId} class="max-w-[46rem] min-w-0">
               <DocsTitle title={page.title} seed={site.product} thin />
               {page.applies && (
                 <Tag marker tone="brand" class="relative mt-6">
@@ -117,16 +120,13 @@ const navGroups = view.menu.map((group) => ({
 
       <Fragment slot="end">
         {
-          railed.map((page) => {
-            const toc = docsHeadings(page, prefix).filter((h) => h.level === 2);
-            return (
-              <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === startId ? "lg:block" : "")}>
-                <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
-                  <PostContents items={toc} variant="rail" />
-                </div>
-              </aside>
-            );
-          })
+          railed.map((page) => (
+            <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === startId ? "lg:block" : "")}>
+              <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
+                <PostContents items={tocOf(page)} variant="rail" />
+              </div>
+            </aside>
+          ))
         }
       </Fragment>
     </ReadingShell>
@@ -134,6 +134,9 @@ const navGroups = view.menu.map((group) => ({
 </div>
 
 <style is:global>
+  [data-slot="reading-shell-main"] > details:has([data-docs-page-contents]):not(:has([data-docs-page-contents]:not([hidden]))) {
+    display: none;
+  }
   .docs-prose :is(p, li, td, th, span, blockquote) > code,
   .docs-prose :is(p, li, td, th, span, blockquote) > :is(a, strong, em) > code {
     border-radius: var(--radius-control);
@@ -156,7 +159,8 @@ const navGroups = view.menu.map((group) => ({
     const show = (key: string, anchor?: string) => {
       const next = root.querySelector(`[data-docs-page-body="${CSS.escape(key)}"]`);
       if (!next) return;
-      for (const el of root.querySelectorAll<HTMLElement>("[data-docs-page-body]")) el.classList.toggle("hidden", el !== next);
+      for (const el of root.querySelectorAll<HTMLElement>("[data-docs-page-body]")) el.hidden = el !== next;
+      for (const el of root.querySelectorAll<HTMLElement>("[data-docs-page-contents]")) el.hidden = el.dataset.docsPageContents !== key;
       for (const el of root.querySelectorAll<HTMLElement>("[data-docs-page-rail]")) {
         const mine = el.dataset.docsPageRail === key;
         el.classList.toggle("lg:block", mine);

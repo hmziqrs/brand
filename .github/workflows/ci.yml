@@ -147,6 +147,7 @@ jobs:
         run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
       - name: Build the site
         run: bun run --cwd apps/site-deploy build:site
+      - run: bun run check:a11y --no-build
       - run: bun run --cwd apps/site-deploy bundle
       - run: bun run registry:build
       - if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
