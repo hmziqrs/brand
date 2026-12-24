@@ -131,6 +131,6 @@
   <ExportBox name="material-text" {settings} {code} onLoad={load} />
 {/snippet}
 
-<main class="[&>div]:grid-cols-[minmax(0,1fr)] [&>div>div]:min-w-0 lg:[&>div]:grid-cols-[minmax(0,1fr)_27rem]">
+<div class="[&>div]:grid-cols-[minmax(0,1fr)] [&>div>div]:min-w-0 lg:[&>div]:grid-cols-[minmax(0,1fr)_27rem]">
   {@render TweakerPage({preview,children:controls})}
-</main>
+</div>

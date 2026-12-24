@@ -18,6 +18,7 @@ const pages = [
   { label: "Stack", href: "/stack/" },
   { label: "Media", href: "/media/" },
   { label: "Promos", href: "/promos/" },
+  { label: "Tools", href: "/tools/" },
 ];
 
 export default defineSite({

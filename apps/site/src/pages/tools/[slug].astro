@@ -1,4 +1,7 @@
 ---
+import Container from "#brand/blocks/site/container.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import PageHero from "#src/components/page/page-hero.astro";
 import Site from "#src/layouts/Site.astro";
 import LogoTweaker from "#src/lib/tools/logo-tweaker.svelte";
 import LatticeTweaker from "#src/lib/tools/lattice-tweaker.svelte";
@@ -17,12 +20,12 @@ const { tool } = Astro.props;
 ---
 
 <Site title={tool.name} description={tool.line} closing={false} noindex>
-  <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 pt-24 pb-16">
-    <header class="flex flex-col gap-2">
-      <h1 class="text-title font-medium break-words">{tool.name}</h1>
-      <p>{tool.line}</p>
-      <a class="underline underline-offset-4" href="/tools/">{toolsCopy.allTools}</a>
-    </header>
+  <PageHero title={tool.name}>
+    <div class="w-fit">
+      <Button href="/tools/" variant="outline">{toolsCopy.allTools}</Button>
+    </div>
+  </PageHero>
+  <Container size="wide" class="pb-16 md:pb-24">
     {tool.slug === "logo-tweaker" && <LogoTweaker client:only="svelte" />}
     {tool.slug === "lattice-tweaker" && <LatticeTweaker client:only="svelte" />}
     {tool.slug === "ring-tweaker" && <RingTweaker client:only="svelte" />}
@@ -30,7 +33,7 @@ const { tool } = Astro.props;
     {tool.slug === "carbon-tweaker" && <CarbonTweaker client:only="svelte" />}
     {tool.slug === "material-text-tweaker" && <MaterialTextTweaker client:only="svelte" />}
     {tool.slug === "tweaks-panel" && <TweaksPanel client:only="svelte" config={tweaksDemoConfig} />}
-  </section>
+  </Container>
 </Site>
 
 <script>

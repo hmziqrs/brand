@@ -23,6 +23,7 @@ import { site_nav_promos } from "$paraglide/messages/site_nav_promos.js";
 import { site_nav_recipe } from "$paraglide/messages/site_nav_recipe.js";
 import { site_nav_rules } from "$paraglide/messages/site_nav_rules.js";
 import { site_nav_stack } from "$paraglide/messages/site_nav_stack.js";
+import { site_nav_tools } from "$paraglide/messages/site_nav_tools.js";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { links } from "#src/lib/links.ts";
 import { hasLocalizedSitePath } from "#src/lib/locale-paths.ts";
@@ -40,6 +41,7 @@ const LABELS: Record<string, LabelFn> = {
   Icons: site_nav_icons,
   Media: site_nav_media,
   Promos: site_nav_promos,
+  Tools: site_nav_tools,
   "Build your own": site_cta_build,
   "This site": site_footer_col_site,
   "The kit": site_footer_col_kit,

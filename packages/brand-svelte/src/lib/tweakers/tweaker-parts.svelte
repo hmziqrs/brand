@@ -111,9 +111,9 @@
 </script>
 
 {#snippet TweakerPage({ preview, children }: TweakerPageProps)}
-	<div class="grid grid-cols-[minmax(0,1fr)] gap-12 p-4 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-0 lg:p-0">
-		<div class="min-w-0 lg:overflow-y-auto lg:p-8">{@render preview()}</div>
-		<div class="flex flex-col gap-8 lg:overflow-y-auto lg:border-s lg:p-8">{@render children()}</div>
+	<div class="grid grid-cols-[minmax(0,1fr)] gap-12 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-0">
+		<div class="min-w-0 lg:-ms-1 lg:overflow-y-auto lg:py-8 lg:ps-1 lg:pe-8">{@render preview()}</div>
+		<div class="flex flex-col gap-8 lg:-me-1 lg:overflow-y-auto lg:border-s lg:py-8 lg:ps-8 lg:pe-1">{@render children()}</div>
 	</div>
 {/snippet}
 

@@ -1,25 +1,26 @@
 ---
+import Container from "#brand/blocks/site/container.astro";
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
+import { type } from "@hmziqrs/brand-core/recipes";
+import PageHero from "#src/components/page/page-hero.astro";
 import Site from "#src/layouts/Site.astro";
 import { tools, toolsCopy } from "#src/lib/tools.ts";
 ---
 
 <Site title={toolsCopy.indexTitle} description={toolsCopy.indexDescription} closing={false} noindex>
-  <section class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 pt-24 pb-16">
-    <header class="flex flex-col gap-2">
-      <h1 class="text-title font-medium">{toolsCopy.heading}</h1>
-      <p>{toolsCopy.intro}</p>
-    </header>
-    <ul class="flex flex-col gap-3">
+  <PageHero title={toolsCopy.heading} lede={toolsCopy.intro} />
+  <Container size="wide" class="pb-16 md:pb-24">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         tools.map((tool) => (
           <li>
-            <a class="font-medium underline underline-offset-4" href={`/tools/${tool.slug}/`}>
-              {tool.name}
-            </a>
-            : {tool.line}
+            <OutlineCard href={`/tools/${tool.slug}/`} class="h-full gap-1">
+              <span class="text-lg font-medium">{tool.name}</span>
+              <span class={type.small}>{tool.line}</span>
+            </OutlineCard>
           </li>
         ))
       }
     </ul>
-  </section>
+  </Container>
 </Site>
