@@ -183,8 +183,8 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
           }
         </Fragment>
         <Fragment slot="leading">
-          {groupText && <span class="sr-only" data-pagefind-meta="group">{groupText}</span>}
-          <span class="sr-only" data-pagefind-meta="locale" data-pagefind-filter={`locale:${resolvedLocale}`}>{resolvedLocale}</span>
+          {groupText && <span class="sr-only" data-pagefind-ignore data-pagefind-meta="group">{groupText}</span>}
+          <span class="sr-only" data-pagefind-ignore data-pagefind-meta="locale" data-pagefind-filter={`locale:${resolvedLocale}`}>{resolvedLocale}</span>
           <DocsTitle title={page.title} lede={visibleLede} trail={trailResolved} seed={site.product} thin />
           {
             (page.applies || updatedText || reviewedText) && (

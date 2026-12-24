@@ -66,3 +66,32 @@ describe("TopicCards", () => {
     expect(await facts({ posts: () => "notes" })).toBe("Design 2 notes · 14 min of reading");
   });
 });
+
+describe("DocsLayout", () => {
+  it("keeps the group and the locale as search metadata, and out of the indexed text", async () => {
+    const page = {
+      slug: "guide/retry",
+      translationKey: "guide/retry",
+      locale: "en",
+      title: "Retry",
+      group: "Guides",
+      groupPath: ["guide"],
+    };
+    const site = {
+      product: "acme",
+      base: "/",
+      github: "https://github.com/acme/acme",
+      locale: "en",
+      locales: ["en"],
+      start: "guide/retry",
+      order: ["guide/retry"],
+      menu: [{ group: "Guides", pages: [{ slug: "guide/retry", title: "Retry" }] }],
+      pages: { "guide/retry": page },
+    };
+    const html = await draw("blocks/content/docs-layout.astro", { site, page });
+    const tags = html.match(/<span\b[^>]*data-pagefind-meta="(?:group|locale)"[^>]*>/g) ?? [];
+    expect(tags).toHaveLength(2);
+    for (const tag of tags) expect(tag).toMatch(/\sdata-pagefind-ignore(?=[\s>])/);
+    expect(html).toContain('data-pagefind-filter="locale:en"');
+  }, 15_000);
+});

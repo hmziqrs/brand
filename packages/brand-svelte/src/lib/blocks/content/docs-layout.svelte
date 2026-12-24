@@ -230,8 +230,8 @@
 {/snippet}
 
 {#snippet docsLeading()}
-	{#if groupText}<span class="sr-only" data-pagefind-meta="group">{groupText}</span>{/if}
-	<span class="sr-only" data-pagefind-meta="locale" data-pagefind-filter={"locale:" + resolvedLocale}>{resolvedLocale}</span>
+	{#if groupText}<span class="sr-only" data-pagefind-ignore data-pagefind-meta="group">{groupText}</span>{/if}
+	<span class="sr-only" data-pagefind-ignore data-pagefind-meta="locale" data-pagefind-filter={"locale:" + resolvedLocale}>{resolvedLocale}</span>
 	<DocsTitle title={page.title} lede={visibleLede} trail={trailResolved} seed={site.product} thin />
 	{#if page.applies || updatedText || reviewedText}
 		<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
