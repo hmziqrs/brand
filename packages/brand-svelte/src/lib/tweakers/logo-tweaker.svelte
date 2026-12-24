@@ -425,7 +425,7 @@
 			</button>
 			{#each allMaterials ? brandFirst : brandMaterials as id (id)}
 				<button type="button" aria-pressed={look.material === id} title={materialName(id)} onclick={() => set({ material: id })} class={swatch}>
-					<img src={shaderPosters[id]?.src} alt="" width="960" height="600" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
+					<img src={shaderPosters[id]?.src} srcset={shaderPosters[id]?.srcset} sizes="9rem" alt="" width="960" height="600" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
 					<span class="block truncate px-2 py-1 text-xs">{materialName(id)}</span>
 				</button>
 			{/each}

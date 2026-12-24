@@ -106,6 +106,14 @@ test.each([
   }
 });
 
+test("the logo tool offers small files for its material thumbnails", async () => {
+  const { container } = render(LogoTweaker);
+  await fireEvent.click(screen.getByRole("button", { name: "Material", hidden: true }));
+  const thumbs = [...container.querySelectorAll("img")];
+  expect(thumbs.length).toBeGreaterThan(0);
+  expect(thumbs.filter((img) => !img.srcset.includes("480w") || !img.sizes)).toEqual([]);
+});
+
 test("the lattice tool exports code that Svelte compiles", () => {
   const { code } = exported(render(LatticeTweaker).container);
   expect(() => compile(code, {})).not.toThrow();
