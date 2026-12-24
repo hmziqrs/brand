@@ -567,7 +567,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "bun test --isolate --environment=happy-dom test/page.test.ts test/theme.test.ts test/rail.test.ts test/tab-strip.test.ts test/interactive.test.ts && bun test --isolate --path-ignore-patterns='test/{page,theme,rail,tab-strip,interactive}.test.ts' test",
+    "test": "bun test --isolate --environment=happy-dom test/page.test.ts test/theme.test.ts test/rail.test.ts test/tab-strip.test.ts test/interactive.test.ts test/shader-mount.test.ts && bun test --isolate --path-ignore-patterns='test/{page,theme,rail,tab-strip,interactive,shader-mount}.test.ts' test",
     "typecheck": "bun check --no-script -p tsconfig.json",
     "tokens": "bun scripts/generate-tokens.ts",
     "prepack": "bun ../../scripts/ensure-built.ts --force",

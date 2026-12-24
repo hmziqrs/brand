@@ -10,11 +10,21 @@ export type ShaderMountLabels = {
   pauseLabel: string;
   waiting: string;
   starting: string;
+  slow?: string;
   ready: string;
   staticImage: string;
   posterFailed: string;
   gpuUnavailable: string;
   invalidRecipe: string;
+};
+export type LiveShaderOptions = {
+  canvas: HTMLCanvasElement;
+  signal: AbortSignal;
+  options: () => ShaderRenderOptions | undefined;
+  onLoading: (slow: boolean, cause?: string) => void;
+  onReady: (handle: ShaderHandle) => void;
+  onFailure: (cause: string) => void;
+  onTime?: (time: number) => void;
 };
 export type ShaderMountOptions = {
   labels: ShaderMountLabels;
@@ -26,6 +36,7 @@ export type ShaderMountOptions = {
 type ShaderRoot = HTMLElement & { exportPng?: ShaderExport };
 type Posters = Record<string, [string, string]>;
 
+const SLOW_START_MS = 8000;
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const WATCHED = [
   "data-preset",
@@ -80,13 +91,17 @@ type ReportParts = {
   signal: AbortSignal;
 };
 
-function reportShader(parts: ReportParts, next: ShaderStatus, text: string) {
+function reportShader(parts: ReportParts, next: ShaderStatus, text: string, cause?: string) {
   const { shader, canvas, image, button, badge, media, options, signal } = parts;
   if (signal.aborted) return;
   shader.dataset.status = shader.dataset.rendering === "image" && next === "ready" ? "image" : next;
   shader.dataset.imageStatus = next;
   shader.dataset.imageMessage = text;
-  shader.dispatchEvent(new CustomEvent("shader:status", { bubbles: true, detail: { status: next, message: text } }));
+  if (cause) shader.dataset.imageCause = cause;
+  else delete shader.dataset.imageCause;
+  shader.dispatchEvent(
+    new CustomEvent("shader:status", { bubbles: true, detail: { status: next, message: text, cause } }),
+  );
   options.onStatus?.(next, text);
   if (canvas) canvas.style.visibility = next === "ready" ? "visible" : "hidden";
   if (image) image.hidden = next === "ready" && shader.dataset.rendering === "live";
@@ -94,6 +109,11 @@ function reportShader(parts: ReportParts, next: ShaderStatus, text: string) {
   if (!badge) return;
   badge.hidden = next !== "fallback";
   badge.title = text;
+}
+
+function reportTime({ shader, options }: ReportParts, time: number) {
+  shader.dispatchEvent(new CustomEvent("shader:time", { bubbles: true, detail: { time } }));
+  options.onTime?.(time);
 }
 
 function pauseUi(button: HTMLButtonElement | null, paused: boolean, labels: ShaderMountLabels) {
@@ -147,15 +167,51 @@ function shaderRenderOptions(shader: HTMLElement, paused: boolean): ShaderRender
   };
 }
 
-async function startShader(
-  canvas: HTMLCanvasElement,
+async function startRenderer(
+  { canvas, signal, onTime }: LiveShaderOptions,
   initial: ShaderRenderOptions,
-  signal: AbortSignal,
-  fail: (text: string) => void,
-  onTime: (time: number) => void,
+  fail: (cause: string) => void,
 ): Promise<ShaderHandle | undefined> {
   const { mountShader } = await import("./renderer.js");
-  return mountShader(canvas, initial, signal, fail, onTime);
+  return signal.aborted ? undefined : mountShader(canvas, initial, signal, fail, onTime);
+}
+
+export function startLiveShader(live: LiveShaderOptions): void {
+  let restarted = false;
+  const attempt = (cause?: string) => {
+    live.onLoading(false, cause);
+    const initial = live.options();
+    if (!initial) return;
+    let state: "starting" | "ready" | "failed" = "starting";
+    const slow = setTimeout(() => {
+      if (!live.signal.aborted) live.onLoading(true, cause);
+    }, SLOW_START_MS);
+    const fail = (reason: string) => {
+      if (state === "failed" || live.signal.aborted) return;
+      const restart = state === "ready" && !restarted;
+      state = "failed";
+      clearTimeout(slow);
+      if (!restart) {
+        live.onFailure(reason);
+        return;
+      }
+      restarted = true;
+      attempt(reason);
+    };
+    void startRenderer(live, initial, fail)
+      .then((handle) => {
+        clearTimeout(slow);
+        if (!handle) return;
+        if (state === "failed" || live.signal.aborted || !live.canvas.isConnected) {
+          handle.dispose();
+          return;
+        }
+        state = "ready";
+        live.onReady(handle);
+      })
+      .catch((error: unknown) => fail(detail(error, "The shader renderer failed to start.")));
+  };
+  attempt();
 }
 
 function initialOptions(
@@ -227,13 +283,16 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     options.onExport?.(next);
   };
   const parts: ReportParts = { shader, canvas, image, button, badge, media, options, signal };
-  const report = (next: ShaderStatus, text: string) => reportShader(parts, next, text);
-  const fail = (text: string) => {
-    if (signal.aborted) return;
+  const report = (next: ShaderStatus, text: string, cause?: string) => reportShader(parts, next, text, cause);
+  const release = () => {
     handle?.dispose();
     handle = undefined;
     setExport(undefined);
-    report("fallback", text);
+  };
+  const fail = (text: string, cause?: string) => {
+    if (signal.aborted) return;
+    release();
+    report("fallback", text, cause);
   };
   const setPauseUi = () => pauseUi(button, paused, labels);
   const renderOptions = () => shaderRenderOptions(shader, paused);
@@ -255,31 +314,31 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
   };
   const motionChanged = () => {
     push();
-    report((shader.dataset.imageStatus as ShaderStatus | undefined) ?? "loading", shader.dataset.imageMessage ?? "");
+    const { imageStatus, imageMessage, imageCause } = shader.dataset;
+    report((imageStatus as ShaderStatus | undefined) ?? "loading", imageMessage ?? "", imageCause);
   };
   const start = () => {
     if (started || signal.aborted || !canvas) return;
     started = true;
-    report("loading", labels.starting);
-    const initial = initialOptions(renderOptions, fail, labels);
-    if (!initial) return;
-    void startShader(canvas, initial, signal, fail, (time) => {
-      shader.dispatchEvent(new CustomEvent("shader:time", { bubbles: true, detail: { time } }));
-      options.onTime?.(time);
-    })
-      .then((mounted) => {
-        if (!mounted) return;
-        if (signal.aborted || !shader.isConnected) {
-          mounted.dispose();
-          return;
-        }
+    startLiveShader({
+      canvas,
+      signal,
+      options: () => initialOptions(renderOptions, fail, labels),
+      onLoading: (slow, cause) => {
+        if (handle) release();
+        report("loading", slow ? (labels.slow ?? labels.starting) : labels.starting, cause);
+      },
+      onReady: (mounted) => {
         handle = mounted;
         push();
+        if (!handle) return;
         setExport((width) => mounted.png(width));
         report("ready", labels.ready);
         setPauseUi();
-      })
-      .catch((error: unknown) => fail(detail(error, labels.gpuUnavailable)));
+      },
+      onFailure: (cause) => fail(labels.gpuUnavailable, cause),
+      onTime: (time) => reportTime(parts, time),
+    });
   };
   const watched = new MutationObserver((records) => {
     if (records.some((record) => record.attributeName === "data-preset")) swapPoster();
@@ -304,8 +363,6 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     media.removeEventListener("change", motionChanged);
     button?.removeEventListener("click", togglePause);
     image?.removeEventListener("error", posterFailed);
-    handle?.dispose();
-    handle = undefined;
-    setExport(undefined);
+    release();
   };
 }
