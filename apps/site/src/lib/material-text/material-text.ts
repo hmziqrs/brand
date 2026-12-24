@@ -1,4 +1,5 @@
 import { normalizeShaderRecipe, shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
+import { startLiveShader } from "@hmziqrs/brand-core/shaders/mount";
 import type { ShaderHandle, ShaderRenderOptions } from "@hmziqrs/brand-core/shaders/renderer";
 import { logoColors, paint } from "@hmziqrs/brand-core/logo";
 
@@ -215,48 +216,43 @@ function renderMask(
   root.dataset.mask = "ready";
 }
 
-function reportStatus(root: HTMLElement, status: string, message: string) {
+function reportStatus(root: HTMLElement, status: string, message: string, cause?: string) {
   root.dataset.status = status;
-  root.dispatchEvent(new CustomEvent("material-text:status", { detail: { status, message } }));
+  if (cause) root.dataset.cause = cause;
+  else delete root.dataset.cause;
+  root.dispatchEvent(new CustomEvent("material-text:status", { detail: { status, message, cause } }));
 }
 
-async function startMaterialShader(
+function startMaterialShader(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
   options: () => ShaderRenderOptions,
   signal: AbortSignal,
-): Promise<ShaderHandle | undefined> {
-  reportStatus(root, "loading", "Starting the live material renderer.");
-  try {
-    const { mountShader } = await import("@hmziqrs/brand-core/shaders/renderer");
-    if (signal.aborted) return undefined;
-    const handle = await mountShader(
-      canvas,
-      options(),
-      signal,
-      (msg) => reportStatus(root, "fallback", msg),
-      (time) => {
-        root.dataset.time = String(time);
-        root.dispatchEvent(new CustomEvent("material-text:time", { detail: time }));
-      },
-    );
-    if (signal.aborted) {
-      handle.dispose();
-      return undefined;
-    }
-    handle.update(options());
-    reportStatus(root, "ready", "Live shader material.");
-    return handle;
-  } catch (error) {
-    if (!signal.aborted) {
-      reportStatus(
-        root,
-        "fallback",
-        error instanceof Error ? error.message : "Live renderer unavailable. Showing one continuous poster.",
-      );
-    }
-    return undefined;
-  }
+  onHandle: (handle: ShaderHandle | undefined) => void,
+) {
+  startLiveShader({
+    canvas,
+    signal,
+    options,
+    onLoading: (slow, cause) => {
+      onHandle(undefined);
+      const wait = slow ? " This is taking longer than usual." : "";
+      reportStatus(root, "loading", `Starting the live material renderer.${wait}`, cause);
+    },
+    onReady: (handle) => {
+      onHandle(handle);
+      handle.update(options());
+      reportStatus(root, "ready", "Live shader material.");
+    },
+    onFailure: (cause) => {
+      onHandle(undefined);
+      reportStatus(root, "fallback", "Live renderer unavailable. Showing one continuous poster.", cause);
+    },
+    onTime: (time) => {
+      root.dataset.time = String(time);
+      root.dispatchEvent(new CustomEvent("material-text:time", { detail: time }));
+    },
+  });
 }
 
 export function mountMaterialText(root: HTMLElement) {
@@ -290,17 +286,19 @@ export function mountMaterialText(root: HTMLElement) {
     cancelAnimationFrame(maskFrame);
     maskFrame = requestAnimationFrame(drawMask);
   };
-  const start = async () => {
+  const start = () => {
     if (started || controller.signal.aborted) return;
     started = true;
-    handle = await startMaterialShader(root, canvas, options, controller.signal);
+    startMaterialShader(root, canvas, options, controller.signal, (next) => {
+      handle = next;
+    });
   };
   const update = () => {
     root.dataset.active = String(
       visible && !document.hidden && !media.matches && root.dataset.paused !== "true" && look.animated,
     );
     handle?.update(options());
-    if (visible) void start();
+    if (visible) start();
   };
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry) return;
