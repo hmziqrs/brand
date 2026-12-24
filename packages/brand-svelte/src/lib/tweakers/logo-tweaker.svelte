@@ -157,10 +157,10 @@
 	import * as Select from "$brand/ui/select/index.js";
 	import { signatureSize } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
-	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
+	import { loadSaved, onSaved, save, within } from "./saved.js";
 	import Tweaker, { Choice, ColorSetting, Group, Looks, Setting, Toggle, row } from "./tweaker-parts.svelte";
 
-	let look = $state(loadSaved(STORE, logoDefaults));
+	let look = $state(loadSaved(STORE, logoDefaults, fromPasted));
 	const config = brandSite();
 	const family = config.family.sites.length ? config.family.sites : [{ id: config.id, name: config.wordmark, symbol: config.author?.symbol ?? config.wordmark.slice(0, 2).replace(/^./, (c) => c.toUpperCase()), href: "/", note: "", material: null }];
 	let site = $state(family[0].name);
@@ -176,7 +176,10 @@
 	let round = $state(0);
 
 	$effect(() => save(STORE, look));
-	$effect(() => onSaved(STORE, (value) => (look = mergeSaved(logoDefaults, value))));
+	$effect(() => onSaved(STORE, (value) => {
+		const next = fromPasted(value);
+		if (typeof next !== "string") look = next;
+	}));
 
 	const set = (patch: Partial<LogoLook>) => (look = { ...look, ...patch });
 	const moving = $derived(look.squareMove !== "still" || look.textMove !== "still" || look.surfaceMove !== "still");
