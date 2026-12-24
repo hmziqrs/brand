@@ -462,11 +462,11 @@
     },
     {
       "path": "packages/brand-textures/shader-posters.js",
-      "sha256": "031745e25c3c6d4845aac4cbb0a1272b095200e5f5eb56b5e8d201a48b0e45a2"
+      "sha256": "ab687bd7234857ad190d2b15df317a1768031db1492c7e3b6d664b05d32ed7c8"
     },
     {
       "path": "packages/brand-textures/shader-posters.d.ts",
-      "sha256": "e7b8463ab983107f4255727f343277c7e0b3697e4b43b2732352baca32190bc9"
+      "sha256": "1b8d4ec49c117715c3ef6ddd5fa5e34160c0db5c41c4d77a0a7efccf89a397d5"
     }
   ]
 }

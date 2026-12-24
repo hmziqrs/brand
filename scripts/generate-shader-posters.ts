@@ -28,6 +28,7 @@ const hashOf = (file: string): string => {
 
 const outputs = manifest.outputs;
 const largest = outputs.reduce((a, b) => (b.width > a.width ? b : a));
+const smallest = outputs.reduce((a, b) => (b.width < a.width ? b : a));
 const ascending = outputs.toSorted((a, b) => a.width - b.width);
 const fileFor = (id: string, output: Output): string => `${id}-${output.suffix}.${output.format ?? "webp"}`;
 
@@ -42,7 +43,7 @@ function eager(): string {
     const name = pascal(id);
     const srcset = ascending.map((o) => `\${${name}${o.suffix}} ${o.width}w`).join(", ");
     lines.push(
-      `\t'${id}': { src: ${name}${largest.suffix}, srcset: \`${srcset}\`, width: ${largest.width}, height: ${largest.height} },`,
+      `\t'${id}': { src: ${name}${largest.suffix}, small: ${name}${smallest.suffix}, srcset: \`${srcset}\`, width: ${largest.width}, height: ${largest.height} },`,
     );
   }
   lines.push("};", "");
@@ -63,7 +64,7 @@ function lazy(): string {
     );
     const srcset = ascending.map((o) => `\${${urls[o.suffix]}} ${o.width}w`).join(", ");
     lines.push(
-      `\t'${id}': { src: ${urls[largest.suffix]}, srcset: \`${srcset}\`, width: ${largest.width}, height: ${largest.height} },`,
+      `\t'${id}': { src: ${urls[largest.suffix]}, small: ${urls[smallest.suffix]}, srcset: \`${srcset}\`, width: ${largest.width}, height: ${largest.height} },`,
     );
   }
   lines.push("};", "");
@@ -71,7 +72,7 @@ function lazy(): string {
 }
 
 const types =
-  "export declare const shaderPosters: Record<string, { src: string; srcset: string; width: number; height: number }>\n";
+  "export declare const shaderPosters: Record<string, { src: string; small?: string; srcset: string; width: number; height: number }>\n";
 
 const files: Record<string, { dir: string; text: string }> = {
   "shader-posters.js": { dir: textures, text: eager() },
