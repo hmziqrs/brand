@@ -5,6 +5,7 @@
 	import { brandSite } from "$brand/site.js";
 	import Mark from "./mark.svelte";
 	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
+	import { FAMILY_MARK_SQUARE } from "@hmziqrs/brand-core/logo";
 	import type { FooterFamilyProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -33,7 +34,7 @@
 		<h2 class={cn(footerLabel, "shrink-0")}>{heading}</h2>
 		<ul class="flex flex-wrap gap-x-6 gap-y-3">
 			{#each others as f (f.id)}
-				<li><a href={f.href} target="_blank" rel="noopener noreferrer" dir="ltr" class={cn(footerLinkBox, "inline-flex items-center gap-2 text-sm")}><Mark symbol={f.symbol} material={f.material} size={24} /><span class={footerLinkText}>{f.name}</span></a></li>
+				<li><a href={f.href} target="_blank" rel="noopener noreferrer" dir="ltr" class={cn(footerLinkBox, "inline-flex items-center gap-2 text-sm")}><Mark symbol={f.symbol} material={f.material} square={f.square ?? FAMILY_MARK_SQUARE} size={24} /><span class={footerLinkText}>{f.name}</span></a></li>
 			{/each}
 		</ul>
 	</div>

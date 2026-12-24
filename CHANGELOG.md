@@ -6,6 +6,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `Mark` takes a `square` color, and a `FamilyEntry` can set its own `square` for the footer.
+
+### Changed
+
+- The marks in `FooterFamily` keep the brand orange square on every site, whatever that site's theme color is.
+
+### Fixed
+
+- `TabStrip` no longer scrolls vertically or shows a scrollbar.
+
 ## [0.5.3] - 2026-12-23
 
 _Website icon generator, supernsh in the family footer, and new-tab footer links._
