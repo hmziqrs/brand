@@ -119,7 +119,7 @@
 	const items = $derived(filteredLooks.map((look) => ({ name: look.name, active: look.id === recipe.id, pick: () => applyLook(look) })));
 	const posterOf = (name: string) => shaderPosters[shaderLooks.find((look) => look.name === name)?.id ?? shaderLooks[0].id];
 	const locked = $derived(
-		status === "ready" ? undefined : status === "loading" ? "Starting the live preview." : "These controls need WebGPU, which this browser doesn't offer. You can still browse the looks.",
+		status === "ready" ? undefined : status === "loading" ? "Starting the live preview." : "These controls need the live preview, which isn't running. You can still browse the looks.",
 	);
 	const exportHeight = $derived(Math.round(exportWidth * 2 / 3));
 	const documentRecipe = $derived(shaderRecipeDocument({ ...recipe, time }, exportWidth, exportHeight, output));

@@ -129,7 +129,7 @@
 	};
 	const items = $derived(carbonLooks.map((look) => ({ name: look.name, note: notes[look.id], active: look.id === recipe.id, pick: () => (recipe = normalizeShaderRecipe(look)) })));
 	const locked = $derived(
-		status === "ready" ? undefined : status === "loading" ? "Starting the live preview." : "These controls need WebGPU, which this browser doesn't offer. The preview shows a still picture of the twill.",
+		status === "ready" ? undefined : status === "loading" ? "Starting the live preview." : "These controls need the live preview, which isn't running. The preview shows a still picture of the twill.",
 	);
 </script>
 
