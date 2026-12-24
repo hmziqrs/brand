@@ -39,13 +39,14 @@ In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`.
 
 ## Release
 
-```sh
-bunx npm login
-bun run release
-git push --follow-tags
-```
+1. Set the same new version in the five published packages and write the release in `CHANGELOG.md` in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format: a `## [<version>] - YYYY-MM-DD` heading, an optional italic title line and `### Added` / `Changed` / `Fixed` lists. Move the `## [Unreleased]` items under it, add its compare link and point the `[Unreleased]` link at the new version.
+2. Merge to `master`, then start the [Publish to NPM](.github/workflows/publish.yml) workflow from the Actions tab or with `gh workflow run publish.yml`.
 
-`bun run release` runs `bun run check`, publishes `brand-core`, `brand-textures`, `brand-check`, `brand-astro` and `brand-svelte` in that order (skipping versions already on npm) and tags each one as `<name>@<version>`. Bump the versions and write the release in `CHANGELOG.md` first in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format (a `## [<version>] - YYYY-MM-DD` heading, an optional italic title line, `### Added` / `Changed` / `Fixed` lists; move the `## [Unreleased]` items under it and add its compare link); the release refuses a version with no entry, ships the file in each package, and the site renders it at `/changelog/`. `bun run release:dry` packs without publishing.
+The workflow runs `bun run check`, then publishes `brand-core`, `brand-textures`, `brand-check`, `brand-astro` and `brand-svelte` in that order with npm trusted publishing. It skips versions already on npm, tags each package as `<name>@<version>` and pushes the tags. Last, it starts the CI workflow on `master`, which updates the registries on GitHub Pages from the new release.
+
+The release refuses a version with no `CHANGELOG.md` entry and ships the file in each package. The site renders it at `/changelog/`.
+
+To pack without publishing, start the workflow with `dry_run` on, or run `bun run release:dry` locally.
 
 ## Repository standards
 
