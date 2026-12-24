@@ -1,0 +1,237 @@
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
+import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+import { mountPiece } from "./mount.ts";
+import { startRenderer, type Renderer } from "./render.ts";
+
+type Hit = { data(): Promise<{ url: string; excerpt: string; meta: Record<string, string> }> };
+type Pending = { resolve(titles: string[]): void; reject(error: Error): void };
+
+const searches = new Map<string, Pending>();
+const hit = (title: string): Hit => ({
+  data: () => Promise.resolve({ url: `/docs/${title}/`, excerpt: title, meta: { title } }),
+});
+
+await mock.module("docs-search-index", () => ({
+  search: (query: string) =>
+    new Promise((resolve, reject) => {
+      searches.set(query, { resolve: (titles) => resolve({ results: titles.map(hit) }), reject });
+    }),
+}));
+
+let renderer: Renderer;
+let assign: ReturnType<typeof spyOn>;
+let rects: ReturnType<typeof spyOn>;
+
+const isHidden = (el: Element) => el.closest("[hidden], [data-docs-page-body].hidden") !== null;
+const find = <E extends HTMLElement = HTMLElement>(selector: string): E => {
+  const el = document.querySelector<E>(selector);
+  if (!el) throw new Error(`nothing matches ${selector}`);
+  return el;
+};
+const settle = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
+const press = (el: HTMLElement, init: KeyboardEventInit) =>
+  el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...init }));
+const click = (el: HTMLElement, init: MouseEventInit = {}) =>
+  el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ...init }));
+
+function expectImeSafe(input: HTMLElement, href: string) {
+  press(input, { isComposing: true });
+  press(input, { keyCode: 229 });
+  expect(assign).not.toHaveBeenCalled();
+  press(input, {});
+  expect(assign).toHaveBeenCalledWith(href);
+}
+
+beforeAll(async () => {
+  renderer = await startRenderer();
+});
+afterAll(() => renderer.close());
+
+beforeEach(() => {
+  searches.clear();
+  assign = spyOn(window.location, "assign").mockImplementation(() => {});
+  rects = spyOn(Element.prototype, "getClientRects").mockImplementation(function (this: Element) {
+    return (isHidden(this) ? [] : [{}]) as unknown as DOMRectList;
+  });
+});
+afterEach(() => {
+  assign.mockRestore();
+  rects.mockRestore();
+});
+
+describe("DocsSearch", () => {
+  const items = [
+    { title: "Install", href: "/docs/install/", slug: "install", locale: "en", group: null },
+    { title: "Theme", href: "/docs/theme/", slug: "theme", locale: "en", group: null },
+  ];
+  const input = () => find<HTMLInputElement>("[data-docs-search-input]");
+  const options = () => [...document.querySelectorAll<HTMLElement>("[data-docs-search-list] [role='option']")];
+  const urls = () => options().map((option) => option.getAttribute("href"));
+
+  async function openSearch() {
+    await mountPiece(renderer, "blocks/content/docs-search.astro", {
+      items,
+      locale: "en",
+      indexUrl: "docs-search-index",
+    });
+    click(find("[data-docs-search-trigger]"));
+    expect(options()).toHaveLength(2);
+  }
+
+  async function searchFor(query: string): Promise<Pending> {
+    input().value = query;
+    input().dispatchEvent(new Event("input", { bubbles: true }));
+    await settle(200);
+    const pending = searches.get(query);
+    if (!pending) throw new Error(`no search ran for ${query}`);
+    return pending;
+  }
+
+  it("ignores the Enter that ends an IME composition", async () => {
+    await openSearch();
+    expectImeSafe(input(), "/docs/install/");
+  });
+
+  it("leaves a click with a modifier key to the browser", async () => {
+    await openSearch();
+    const [, theme] = options();
+    if (!theme) throw new Error("the second result is missing");
+    expect(click(theme, { metaKey: true })).toBe(true);
+    expect(click(theme, { ctrlKey: true })).toBe(true);
+    expect(assign).not.toHaveBeenCalled();
+    expect(click(theme)).toBe(false);
+    expect(assign).toHaveBeenCalledWith("/docs/theme/");
+  });
+
+  it("keeps the newer results when an older search answers or fails last", async () => {
+    await openSearch();
+    const slow = await searchFor("ins");
+    const broken = await searchFor("inst");
+    const newer = await searchFor("theme");
+    newer.resolve(["newer"]);
+    await settle();
+    expect(urls()).toEqual(["/docs/newer/"]);
+
+    slow.resolve(["older"]);
+    broken.reject(new Error("offline"));
+    await settle();
+    expect(urls()).toEqual(["/docs/newer/"]);
+    expect(await searchFor("again")).toBeTruthy();
+  });
+});
+
+describe("CommandPalette", () => {
+  const groups = [
+    {
+      heading: "Pages",
+      items: [
+        { id: "docs", title: "Docs", href: "/docs/" },
+        { id: "theme", title: "Toggle theme" },
+      ],
+    },
+  ];
+  const mountPalette = () => mountPiece(renderer, "components/command-palette.astro", { groups, modal: false });
+
+  it("ignores the Enter that ends an IME composition", async () => {
+    await mountPalette();
+    expectImeSafe(find("[data-command-input]"), "/docs/");
+  });
+
+  it("leaves a link clicked with a modifier key to the browser and still runs other items", async () => {
+    await mountPalette();
+    const chosen: unknown[] = [];
+    find("[data-command-palette]").addEventListener(BRAND_EVENTS.CommandPalette.event, (event) =>
+      chosen.push((event as CustomEvent<{ id: string }>).detail.id),
+    );
+    click(find("[data-value='docs']"), { metaKey: true });
+    click(find("[data-value='docs']"), { ctrlKey: true });
+    expect(assign).not.toHaveBeenCalled();
+    expect(chosen).toEqual([]);
+
+    click(find("[data-value='theme']"), { metaKey: true });
+    click(find("[data-value='docs']"));
+    expect(chosen).toEqual(["theme", "docs"]);
+    expect(assign).toHaveBeenCalledWith("/docs/");
+  });
+});
+
+describe("SearchModal", () => {
+  it("ignores the Enter that ends an IME composition", async () => {
+    await mountPiece(renderer, "components/search-modal.astro", {
+      results: [{ id: "install", title: "Install", href: "/docs/install/" }],
+    });
+    expectImeSafe(find("[data-search-input]"), "/docs/install/");
+  });
+});
+
+describe("ConsentBanner", () => {
+  it("moves focus to the first switch on Choose and back to Choose on Back", async () => {
+    await mountPiece(renderer, "components/consent-banner.astro", {
+      kinds: [
+        { id: "analytics", label: "Analytics", body: "Counts visits." },
+        { id: "marketing", label: "Marketing", body: "Shows offers." },
+      ],
+    });
+    find("[data-consent='choose']").focus();
+    click(find("[data-consent='choose']"));
+    expect(document.activeElement).toBe(find("[data-consent-kind='analytics']"));
+    click(find("[data-consent='back']"));
+    expect(document.activeElement).toBe(find("[data-consent='choose']"));
+  });
+});
+
+describe("Mark", () => {
+  it("wears the 480px texture when small and the 960px one when large", async () => {
+    const mark = (size: number) =>
+      renderer.render("components/mark.astro", { props: { symbol: "Fx", material: "copper-sweep", size } });
+    expect(await mark(24)).toContain("copper-sweep-480.webp");
+    expect(await mark(24)).not.toContain("copper-sweep-960.webp");
+    expect(await mark(120)).toContain("copper-sweep-960.webp");
+  });
+});
+
+describe("DocsReference", () => {
+  const page = (slug: string, headings: string[]) => ({
+    slug,
+    translationKey: slug,
+    locale: "en",
+    title: slug,
+    groupPath: [],
+    blocks: headings.map((text) => ({ kind: "h2", id: text.toLowerCase(), text })),
+  });
+  const slugs = ["welcome", "install", "license"];
+  const site = {
+    product: "Example",
+    base: "https://example.com",
+    github: "https://github.com/example/example",
+    locale: "en",
+    locales: ["en"],
+    start: "welcome",
+    order: slugs,
+    menu: [{ group: null, pages: slugs.map((slug) => ({ title: slug, slug })) }],
+    pages: {
+      welcome: page("welcome", ["Overview"]),
+      install: page("install", ["Steps", "Verify"]),
+      license: page("license", []),
+    },
+  };
+  const contents = (holder: string) =>
+    [...document.querySelectorAll<HTMLElement>(`${holder} [data-rail-driver='scrollspy'] a`)]
+      .filter((link) => !isHidden(link))
+      .map((link) => link.textContent?.trim());
+
+  it("lists the headings of the page that was opened, beside it and above it", async () => {
+    await mountPiece(renderer, "blocks/content/docs-reference.astro", { site });
+    expect(contents("[data-docs-page-rail='welcome']")).toEqual(["Overview"]);
+    expect(contents("details")).toEqual(["Overview"]);
+
+    click(find("[data-docs-key='install']"));
+    await settle();
+    expect(contents("[data-docs-page-rail='install']")).toEqual(["Steps", "Verify"]);
+    expect(contents("details")).toEqual(["Steps", "Verify"]);
+
+    click(find("[data-docs-key='license']"));
+    await settle();
+    expect(contents("details")).toEqual([]);
+  });
+});
