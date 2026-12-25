@@ -1,10 +1,14 @@
 # Changelog
 
-Every release of the hmziq brand kit. `@hmziqrs/brand-core`, `@hmziqrs/brand-astro`, `@hmziqrs/brand-svelte` and `@hmziqrs/brand-check` share one version and ship together, each with this file. The site shows it at [brand.hmziq.rs/changelog](https://brand.hmziq.rs/changelog/).
+Every release of the hmziq brand kit. `@hmziqrs/brand-core`, `@hmziqrs/brand-textures`, `@hmziqrs/brand-astro`, `@hmziqrs/brand-svelte` and `@hmziqrs/brand-check` share one version and ship together, each with this file. The site shows it at [brand.hmziq.rs/changelog](https://brand.hmziq.rs/changelog/).
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [Semantic Versioning](https://semver.org/). Each release is a `## [version] - YYYY-MM-DD` heading, an optional one-line title in italics, then `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed` or `### Security` lists. Changes waiting for the next release go under `## [Unreleased]`. A change a site has to act on starts with `**Breaking:**` and has a `Migrate:` sub-item, so moving up a version means reading only those.
 
 ## [Unreleased]
+
+## [0.5.4] - 2026-12-25
+
+_Working analytics, better docs search and keyboard use, and shaders that recover from a lost GPU._
 
 ### Added
 
@@ -25,6 +29,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `TabStrip` no longer scrolls vertically or shows a scrollbar.
 - The tools pages on `brand.hmziq.rs` line up with the header and footer.
 - The logo and ring tools show the real site names, and the carbon tool shows carbon in browsers without WebGPU.
+- Firebase Analytics works under the security policy of new projects and on `brand.hmziq.rs`. The old policy blocked Google's tag, so no visits were counted. Existing sites that use analytics: in `_headers`, add `https://www.googletagmanager.com` to `script-src`; add `https://*.google-analytics.com` and `https://*.googletagmanager.com` to `img-src`; and add `https://firebase.googleapis.com`, `https://firebaseinstallations.googleapis.com`, `https://*.google-analytics.com`, `https://*.analytics.google.com` and `https://*.googletagmanager.com` to `connect-src`.
 - With `consent: true`, analytics stops as soon as a visitor withdraws consent, and resumes if they grant it again.
 - `theme_change` records the visitor's first toggle and no longer fires on page navigation.
 - Visitor tweaks stay applied after client-side navigation.
@@ -835,7 +840,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.4...HEAD
+[0.5.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...@hmziqrs/brand-core@0.5.4
 [0.5.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.2...@hmziqrs/brand-core@0.5.3
 [0.5.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.1...@hmziqrs/brand-core@0.5.2
 [0.5.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.0...@hmziqrs/brand-core@0.5.1
