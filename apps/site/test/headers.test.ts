@@ -22,4 +22,18 @@ describe("content security policy", () => {
   test.each(policies)("lets a page draw the pictures it makes in $path", ({ sources }) => {
     expect(sources.get("img-src")).toContain("blob:");
   });
+
+  test.each(policies)("lets Firebase Analytics load its Google tag and report visits in $path", ({ sources }) => {
+    expect(sources.get("script-src")).toEqual(
+      expect.arrayContaining(["https://www.gstatic.com", "https://www.googletagmanager.com"]),
+    );
+    expect(sources.get("connect-src")).toEqual(
+      expect.arrayContaining([
+        "https://firebase.googleapis.com",
+        "https://firebaseinstallations.googleapis.com",
+        "https://*.google-analytics.com",
+        "https://*.analytics.google.com",
+      ]),
+    );
+  });
 });
