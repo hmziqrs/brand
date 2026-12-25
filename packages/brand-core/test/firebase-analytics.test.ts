@@ -732,9 +732,10 @@ describe("analytics consent", () => {
   const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
 
   const startModule = () => initFirebaseAnalytics(config, { consent: true });
+  let inlineRuns = 0;
   const startInline = async () => {
     const code = firebaseAnalyticsCode(config, { consent: true });
-    await import(`data:text/javascript,${encodeURIComponent(code)}`);
+    await import(`data:text/javascript,${encodeURIComponent(`${code}\n${inlineRuns++};`)}`);
   };
 
   async function visit(stored?: string, start: () => void | Promise<void> = startModule) {
@@ -788,6 +789,22 @@ describe("analytics consent", () => {
     await choose(false);
     log("withdrawn-again");
     expect(sent).toHaveLength(4);
+  });
+
+  it.each([
+    ["module", startModule],
+    ["inline script", startInline],
+  ])("%s: tells Google's tag to leave page views to the kit before Firebase starts it", async (_name, start) => {
+    let queued: unknown[] = [];
+    await mock.module("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js", () => ({
+      initializeApp: () => {
+        queued = [...((window as unknown as { dataLayer?: unknown[] }).dataLayer ?? [])];
+        return {};
+      },
+    }));
+    await visit('{"analytics":true}', start);
+    expect(queued.map((entry) => Object.prototype.toString.call(entry))).toEqual(["[object Arguments]"]);
+    expect(Array.from(queued[0] as ArrayLike<unknown>)).toEqual(["set", { send_page_view: false }]);
   });
 
   it("drops what happened on a page opened after a refusal, except the page itself, once granted", async () => {

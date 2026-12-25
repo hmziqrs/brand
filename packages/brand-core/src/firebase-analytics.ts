@@ -617,6 +617,16 @@ function analyticsWatchConsent(ctx: AnalyticsRuntimeContext): void {
   sync();
 }
 
+function analyticsOwnPageViews(): void {
+  var page = window as unknown as { dataLayer?: unknown[] };
+  var layer = (page.dataLayer = page.dataLayer ?? []);
+  function gtag(_command: string, _params: Record<string, unknown>): void {
+    // why: Google's tag skips dataLayer entries that are plain arrays.
+    layer.push(arguments);
+  }
+  gtag("set", { send_page_view: false });
+}
+
 function analyticsLoadFirebase(ctx: AnalyticsRuntimeContext): void {
   if (!analyticsAllowed(ctx) || ctx.firebase || ctx.loading) return;
   ctx.loading = Promise.all([
@@ -632,6 +642,7 @@ function analyticsLoadFirebase(ctx: AnalyticsRuntimeContext): void {
           ctx.loading = null;
           return;
         }
+        analyticsOwnPageViews();
         var app = appModule.initializeApp(ctx.config);
         var analytics = analyticsModule.initializeAnalytics(app, {
           config: { send_page_view: false },
@@ -907,6 +918,7 @@ export function firebaseAnalyticsCode(
     analyticsAllowed,
     analyticsSyncConsent,
     analyticsWatchConsent,
+    analyticsOwnPageViews,
     analyticsLoadFirebase,
     analyticsLogPageView,
     analyticsSchedulePageView,
