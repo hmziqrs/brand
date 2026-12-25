@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Fixed
+
+- Firebase Analytics counts each page once. Newer Google Analytics properties also sent their own page view, which doubled the visits.
+
 ## [0.5.4] - 2026-12-25
 
 _Working analytics, better docs search and keyboard use, and shaders that recover from a lost GPU._
