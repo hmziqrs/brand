@@ -491,6 +491,38 @@
   ],
   "choices": [
     {
+      "job": "social-image",
+      "needs": [
+        "og",
+        "og image",
+        "og card",
+        "og png",
+        "og template",
+        "open graph",
+        "open graph image",
+        "social image",
+        "social card",
+        "social preview",
+        "social share image",
+        "link preview",
+        "link preview image",
+        "share image",
+        "share card",
+        "twitter card",
+        "github preview"
+      ],
+      "use": [
+        {
+          "page": "social-images",
+          "as": "renderOgPng",
+          "import": "import { ogCardFor, renderOgPng } from \"@hmziqrs/brand-core/og\"",
+          "for": "every social image"
+        }
+      ],
+      "rule": "Social images always come from renderOgPng. Never build one by hand or copy an existing og.png.",
+      "avoid": []
+    },
+    {
       "job": "posts",
       "needs": [
         "blog list",

@@ -309,6 +309,29 @@ describe("the owner's choices", () => {
     });
   }
 
+  test.each(["og image", "og", "social image", "social card", "link preview image", "open graph"])(
+    '"%s" finds the social image template first',
+    (query) => {
+      for (const framework of ["astro", "svelte", "all"]) {
+        const [first] = findMatches(query, undefined, framework as "astro" | "svelte" | "all");
+        expect(first?.name).toBe("renderOgPng");
+      }
+      const { stdout, status } = run(["find", query, "--compact"]);
+      expect(status).toBe(0);
+      expect(stdout.split("\n")[0]).toStartWith("1. renderOgPng  USE for every social image");
+      expect(stdout).toContain("Never build one by hand");
+    },
+  );
+
+  test("show explains how to draw a social image", () => {
+    for (const name of ["renderOgPng", "social-images"]) {
+      const { stdout, status } = run(["show", name]);
+      expect(status).toBe(0);
+      expect(stdout).toContain("**The one to use:** renderOgPng");
+      expect(stdout).toContain("## Logo and background");
+    }
+  });
+
   test("names Glass for glass", () => {
     expect(run(["find", "glass"]).stdout).toContain("1. Glass  USE for");
   });
@@ -339,7 +362,7 @@ describe("the owner's choices", () => {
     for (const { avoid, use } of choices) {
       for (const name of avoid) {
         const matches = findMatches(name);
-        expect(matches.map((match) => match.name)).toEqual(use.map(({ piece }) => piece));
+        expect(matches.map((match) => match.name)).toEqual(use.map((entry) => entry.piece ?? entry.as));
         expect(matches[0]?.warning).toBe(`${name}: ${avoidNote(name)}`);
       }
     }
