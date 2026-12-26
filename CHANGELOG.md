@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-26
+
+_A contour line footer, and page views counted once._
+
 ### Added
 
 - `SiteFooter` takes `backdrop="contour"`: contour lines drift behind the whole footer, with frosted links and a large site name.
