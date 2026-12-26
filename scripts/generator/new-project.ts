@@ -33,7 +33,7 @@ const TRAILING_SLASH = "always";
 const TEMPLATE_MATERIAL = "white-sweep";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
-  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--material copper-sweep] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--check <version-or-tarball>] [--no-install] [--keep-failed]';
+  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--material copper-sweep] [--description "What it is."] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--check <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
   name: string;
@@ -60,6 +60,7 @@ const { values: flags, positionals } = (() => {
         name: { type: "string" },
         symbol: { type: "string" },
         material: { type: "string" },
+        description: { type: "string" },
         url: { type: "string" },
         domain: { type: "string" },
         worker: { type: "string" },
@@ -94,6 +95,9 @@ if (/["'`\\$<>{}\n]/.test(name))
   fail(
     "--name can't hold quotes, backslashes, $, braces or angle brackets, since it is written into the source: " + name,
   );
+const description = flags.description ?? `The ${name} website.`;
+if (/["'`\\$<>{}\n]/.test(description))
+  fail("--description can't hold quotes, backslashes, $, braces or angle brackets: " + description);
 const slug = name
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, "-")
@@ -247,8 +251,8 @@ try {
   log("Done");
   console.log(`  ${dest}`);
   console.log("  cd into it, then `bun run dev`.");
-  const placeholder = kind === "astro" ? "public/og.png" : "static/og.png";
-  console.log(`  Still placeholders: the words in src/lib/example.ts and the social card ${placeholder}.`);
+  console.log("  Still placeholders: the words in src/lib/example.ts.");
+  console.log("  The build draws /og.png from the site config with renderOgPng. Don't add an og.png file.");
 } catch (error) {
   console.error(`\nnew-project failed: ${(error as Error).message}`);
   process.exitCode = 1;
@@ -352,6 +356,7 @@ function wireKit(): void {
       [/\bid:\s*(["'])[^"']*\1/, `id: ${JSON.stringify(slug)}`],
       [/^(\s*)material: "[^"]*",/m, "$1material: " + JSON.stringify(material) + ","],
       ...presetRewrites(),
+      ...cardRewrites(),
     ]);
     return;
   }
@@ -384,6 +389,14 @@ function presetRewrites(): [RegExp, string][] {
   ];
 }
 
+function cardRewrites(): [RegExp, string][] {
+  return [
+    [/^(\s*)description: "[^"]*",/m, "$1description: " + JSON.stringify(description) + ","],
+    [/(\bog: \{ image: \{[^}]*\balt: )"[^"]*"/, "$1" + JSON.stringify(name)],
+    ...(known ? [] : ([[/^ {2}maker: "[^"]*",\n/m, ""]] as [RegExp, string][])),
+  ];
+}
+
 function writeSiteModule(): void {
   const file = join(dest, "src/site.ts");
   if (existsSync(file)) {
@@ -395,6 +408,7 @@ function writeSiteModule(): void {
       [/^(\s*)material: "[^"]*",/m, "$1material: " + JSON.stringify(material) + ","],
       [/\bicons:\s*\{\s*dir:\s*(["'])[^"']*\1\s*\}/, 'icons: { dir: "./public" }'],
       ...presetRewrites(),
+      ...cardRewrites(),
     ]);
     return;
   }
@@ -407,6 +421,7 @@ function writeSiteModule(): void {
       `  id: ${JSON.stringify(slug)},`,
       `  name: ${JSON.stringify(name)},`,
       `  url: ${JSON.stringify(siteUrl)},`,
+      `  description: ${JSON.stringify(description)},`,
       `  material: ${JSON.stringify(material)},`,
       '  icons: { dir: "./public" },',
       "  nav: [],",
@@ -805,7 +820,7 @@ function writeReadme(): void {
       "",
       "## Before launch",
       "",
-      "Replace the placeholders: the example words in `src/lib/example.ts`, the social card `og.png`, and the Firebase config in the site config or `.env`. Pricing is opt-out: remove the pricing page and its nav and footer links if the site has nothing to price.",
+      "Replace the placeholders: the example words in `src/lib/example.ts` and the Firebase config in the site config or `.env`. The build draws `/og.png` from the site config with `renderOgPng`, so set the name, description and URL there and do not add an `og.png` file. Pricing is opt-out: remove the pricing page and its nav and footer links if the site has nothing to price.",
       "",
       `Migrating an existing site? See the [brand-migrate skill](${repoUrl}/blob/master/skills/brand-migrate/SKILL.md).`,
       "",
