@@ -20,6 +20,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Fixed
 
+- The links in the contour footer are all the same color. A mask faded the lower ones to grey.
 - A new project's social image and its alt text no longer carry the starter's description or "by Example author".
 - `new-project` no longer says to replace `og.png`, which the build draws.
 
