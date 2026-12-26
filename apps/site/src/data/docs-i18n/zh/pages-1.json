@@ -177,6 +177,10 @@
         "title": "DotField",
         "text": "在指针周围隆起变形的画布点阵"
       },
+      "contour-field": {
+        "title": "ContourField",
+        "text": "在指针下隆起的品牌色等高线着色器"
+      },
       "heat-field": {
         "title": "HeatField",
         "text": "以品牌色跟随指针移动的画布热力辉光"

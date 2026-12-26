@@ -6,6 +6,11 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `SiteFooter` takes `backdrop="contour"`: contour lines drift behind the whole footer, with frosted links and a large site name.
+- A `ContourField` piece, `mountContourField` in `@hmziqrs/brand-core/motion/contour-field`, and a `veil` option on `FooterShell` that drops the divider lines and frosts its content.
+
 ### Fixed
 
 - Firebase Analytics counts each page once. Newer Google Analytics properties also sent their own page view, which doubled the visits.

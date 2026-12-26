@@ -450,6 +450,10 @@
         {
           "need": "Footer with a drifting heat field behind the site name",
           "compose": "SiteFooter backdrop=\"heat\""
+        },
+        {
+          "need": "Footer with contour line shader behind frosted links",
+          "compose": "SiteFooter backdrop=\"contour\""
         }
       ],
       "replaces": ["CalmFooter"],

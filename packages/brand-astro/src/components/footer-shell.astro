@@ -5,10 +5,11 @@ import { cn } from "#brand/brand-utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import FooterBottom from "./footer-bottom.astro";
 import FooterFamily from "./footer-family.astro";
+import "@hmziqrs/brand-core/footer-veil.css";
 
 export type Props = FooterShellProps & Omit<HTMLAttributes<"footer">, keyof FooterShellProps | "children" | "class"> & { class?: string; "data-slot"?: string };
 
-const { family = true, size = "wide", credit = true, class: className, "data-slot": slot = "footer-shell", ...rest } = Astro.props;
+const { family = true, size = "wide", credit = true, veil = false, class: className, "data-slot": slot = "footer-shell", ...rest } = Astro.props;
 const has = (name: string) => Astro.slots.has(name);
 const clean = (value: string) => (value.trim() === "" ? "" : value);
 const stageHtml = has("stage") ? (await Astro.slots.render("stage")).trim() : "";
@@ -17,20 +18,22 @@ const legalAfterHtml = has("legalAfter") ? clean(await Astro.slots.render("legal
 const familyProps = typeof family === "object" ? family : {};
 ---
 
-<footer {...rest} data-slot={slot} class={cn("relative border-t border-border bg-background text-foreground", stageHtml && "isolate overflow-hidden", className)}>
+<footer {...rest} data-slot={slot} data-veil={veil ? "" : undefined} class={cn("relative bg-background text-foreground", !veil && "border-t border-border", stageHtml && "isolate overflow-hidden", className)}>
   {stageHtml && <div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10 overflow-hidden" set:html={stageHtml} />}
-  <Container size={size} class="flex flex-col gap-16 pt-16">
-    {(has("brand") || has("columns")) && (
-      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div class="flex min-w-0 flex-col gap-6">{has("brand") && <slot name="brand" />}</div>
-        {has("columns") && <slot name="columns" />}
-      </div>
-    )}
-    {family !== false && <FooterFamily {...familyProps} class="border-t border-border pt-8" />}
-  </Container>
+  <div data-slot="footer-body" class={veil ? undefined : "contents"}>
+    <Container size={size} class="flex flex-col gap-16 pt-16">
+      {(has("brand") || has("columns")) && (
+        <div data-slot="footer-lead" class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div class="flex min-w-0 flex-col gap-6">{has("brand") && <slot name="brand" />}</div>
+          {has("columns") && <slot name="columns" />}
+        </div>
+      )}
+      {family !== false && <FooterFamily {...familyProps} class={veil ? undefined : "border-t border-border pt-8"} />}
+    </Container>
+  </div>
   <slot />
-  <Container size={size} class="mt-12 pb-12">
-    <FooterBottom credit={credit}>
+  <Container size={size} class={cn("mt-12 pb-12", veil && "relative")}>
+    <FooterBottom credit={credit} class={veil ? "border-t-0" : undefined}>
       {has("legal") && <Fragment slot="legal" set:html={legalHtml} />}
       {has("legalAfter") && <Fragment slot="legalAfter" set:html={legalAfterHtml} />}
       {has("end") && <Fragment slot="end"><slot name="end" /></Fragment>}

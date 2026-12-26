@@ -116,6 +116,7 @@
 @hmziqrs/brand-astro/components/comment-thread.astro
 @hmziqrs/brand-astro/components/consent-banner.astro
 @hmziqrs/brand-astro/components/contact-form.astro
+@hmziqrs/brand-astro/components/contour-field.astro
 @hmziqrs/brand-astro/components/copy-button.astro
 @hmziqrs/brand-astro/components/copy-icons.astro
 @hmziqrs/brand-astro/components/copy-row.astro
@@ -457,6 +458,7 @@
 @hmziqrs/brand-core/faq-search
 @hmziqrs/brand-core/feed
 @hmziqrs/brand-core/firebase-analytics
+@hmziqrs/brand-core/footer-veil.css
 @hmziqrs/brand-core/format
 @hmziqrs/brand-core/glass.css
 @hmziqrs/brand-core/glint
@@ -490,6 +492,7 @@
 @hmziqrs/brand-core/messages/*
 @hmziqrs/brand-core/motion/book
 @hmziqrs/brand-core/motion/canvas
+@hmziqrs/brand-core/motion/contour-field
 @hmziqrs/brand-core/motion/diagonal-hatch
 @hmziqrs/brand-core/motion/dither-name
 @hmziqrs/brand-core/motion/dot-field

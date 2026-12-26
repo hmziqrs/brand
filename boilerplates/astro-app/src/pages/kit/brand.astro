@@ -29,6 +29,7 @@ import FooterShell from "#brand/components/footer-shell.astro";
 import FooterSocials from "#brand/components/footer-socials.astro";
 import Glass from "#brand/components/glass.astro";
 import HeatField from "#brand/components/heat-field.astro";
+import ContourField from "#brand/components/contour-field.astro";
 import HorizonRings from "#brand/components/horizon-rings.astro";
 import IconTile from "#brand/components/icon-tile.astro";
 import InlineCode from "#brand/components/inline-code.astro";
@@ -666,6 +667,12 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         </FooterShell>
       </div>
       <p class="text-sm text-muted-foreground">The footer frame: a brand block, columns and family links, then the bottom row with legal text and an end slot.</p>
+    </section>
+
+    <section id="piece-contour-field" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ContourField</h2>
+      <div class="relative h-64 overflow-hidden rounded-card border"><ContourField /></div>
+      <p class="text-sm text-muted-foreground">Drifting contour lines in the brand colours. The pointer raises a hill.</p>
     </section>
 
     <section id="piece-heat-field" class="flex flex-col gap-4 border-t pt-8">

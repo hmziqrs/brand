@@ -748,6 +748,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "SceneStage",
         "DotField",
         "HeatField",
+        "ContourField",
         "WashGlow",
       ]),
     ],

@@ -128,6 +128,8 @@ export type GlassProps = {
   as?: "div" | "section" | "article" | "aside" | "nav" | "header" | "span" | "li";
 };
 
+export type ContourFieldProps = Record<never, never>;
+
 export type HeatFieldProps = {
   cell?: number;
   lens?: number;

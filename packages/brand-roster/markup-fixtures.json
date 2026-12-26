@@ -2361,6 +2361,10 @@
         "accent": "calm"
       }
     },
+    "ContourField": {
+      "props": {},
+      "expect": ["data-slot=\"contour-field\""]
+    },
     "SiteFooter#heat": {
       "props": {
         "backdrop": "heat",
@@ -2409,6 +2413,55 @@
         "aside": "Made in one place"
       },
       "expect": ["data-backdrop=\"heat\""]
+    },
+    "SiteFooter#contour": {
+      "props": {
+        "backdrop": "contour",
+        "wordmark": "acme",
+        "maker": "by Acme Labs",
+        "lede": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "command": "npm install acme",
+        "status": {
+          "label": "All systems normal",
+          "href": "/status"
+        },
+        "socials": [
+          {
+            "platform": "github",
+            "href": "https://github.com/example"
+          }
+        ],
+        "aside": "Made in one place"
+      },
+      "expect": ["data-backdrop=\"contour\""]
     },
     "StepsSection": {
       "props": {
