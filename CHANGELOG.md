@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-26
+
+_A contour line footer, and page views counted once._
+
 ### Added
 
 - `SiteFooter` takes `backdrop="contour"`: contour lines drift behind the whole footer, with frosted links and a large site name.
@@ -849,7 +853,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.4...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.5...HEAD
+[0.5.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.4...@hmziqrs/brand-core@0.5.5
 [0.5.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...@hmziqrs/brand-core@0.5.4
 [0.5.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.2...@hmziqrs/brand-core@0.5.3
 [0.5.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.1...@hmziqrs/brand-core@0.5.2
