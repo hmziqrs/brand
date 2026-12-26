@@ -17,7 +17,21 @@ export type SignedCard = {
   cover?: { data: Uint8Array; mime: string; look?: Partial<CoverLook> };
   pad?: number;
   rings?: string;
+  logo?: SignedLogo;
+  logoSize?: number;
+  background?: SignedBackground;
 };
+
+export type SignedImage = { data: Uint8Array; mime: string };
+export type SignedLogo = string | SignedImage;
+export type FadeStop = { at: number; opacity: number };
+export type SignedBackground = SignedImage & { fade?: readonly FadeStop[] };
+
+export const backgroundFade: readonly FadeStop[] = [
+  { at: 0, opacity: 0.8 },
+  { at: 0.45, opacity: 0.68 },
+  { at: 1, opacity: 0 },
+];
 
 export type CoverLook = {
   center: number;
@@ -63,6 +77,7 @@ export const signed = {
   lede: { size: 26, leading: 1.35, gap: 24, maxCh: 34 },
   cover: { aspect: 16 / 9, text: 0.5 },
   rings: { box: 540, text: 0.58 },
+  logo: { width: 0.35 },
   pill: { x: 16, y: 10, fill: 0.72, edge: 0.14 },
 } as const;
 
@@ -72,6 +87,7 @@ const attrs = (size: number, weight = 400, tracking = 0) =>
   `font-family="Onest" font-weight="${weight}" font-size="${round(size)}" letter-spacing="${round(tracking * size)}"`;
 const withAlpha = (c: Color, alpha: number): Color => ({ ...c, alpha });
 const svgHex = (ctx: Ctx, c: Color) => /fill="([^"]+)"/.exec(ctx.svgPaint({ ...c, alpha: 1 }))?.[1] ?? "#000";
+const dataUrl = ({ data, mime }: SignedImage) => `data:${mime};base64,${Buffer.from(data).toString("base64")}`;
 
 function ch(ctx: Ctx, size: number): number {
   return measure(ctx, "00", { size }).width - measure(ctx, "0", { size }).width;
@@ -122,7 +138,7 @@ function rings(ctx: Ctx, page: Page, seed: string, box: { x: number; y: number; 
 
 function cover(ctx: Ctx, page: Page, c: NonNullable<SignedCard["cover"]>, W: number, H: number): string {
   const { center, zoom, y: yAlign, soft, sharp, blur, fadeFrom, fadeTo, veil } = { ...coverLook, ...c.look };
-  const href = `data:${c.mime};base64,${Buffer.from(c.data).toString("base64")}`;
+  const href = dataUrl(c);
   const h = H * zoom;
   const w = h * signed.cover.aspect;
   const x = W * center - w / 2;
@@ -152,6 +168,47 @@ function cover(ctx: Ctx, page: Page, c: NonNullable<SignedCard["cover"]>, W: num
     `</g>`,
     `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#dim)"/>`,
   ].join("\n");
+}
+
+function backdrop(ctx: Ctx, page: Page, image: SignedBackground, W: number, H: number): string[] {
+  const picture = `<image href="${dataUrl(image)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`;
+  const stops = image.fade ?? backgroundFade;
+  if (stops.length === 0) return [picture];
+  const hex = svgHex(ctx, ctx.color(page, "background"));
+  const list = stops.map((s) => `<stop offset="${s.at}" stop-color="${hex}" stop-opacity="${s.opacity}"/>`).join("");
+  return [
+    picture,
+    `<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${list}</linearGradient></defs>`,
+    `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#fade)"/>`,
+  ];
+}
+
+function trimmed(ctx: Ctx, svg: string): SignedImage {
+  const box = new ctx.Resvg(svg, { font: { loadSystemFonts: false } }).getBBox();
+  if (!box || box.width <= 0 || box.height <= 0) throw new Error("The logo SVG draws nothing.");
+  const { x, y, width, height } = box;
+  const source = svg.replace(/<svg\b[^>]*>/, (tag) =>
+    tag
+      .replace(/\s(?:width|height|viewBox|preserveAspectRatio)\s*=\s*(?:"[^"]*"|'[^']*')/g, "")
+      .replace(/^<svg/, `<svg width="${width}" height="${height}" viewBox="${x} ${y} ${width} ${height}"`),
+  );
+  return { data: Buffer.from(source), mime: "image/svg+xml" };
+}
+
+function corner(ctx: Ctx, page: Page, card: SignedCard, pad: number): string {
+  const { width: W, height: H, logo } = card;
+  if (logo === undefined) {
+    const size = signed.markSize;
+    return `<g transform="translate(${W - pad - size} ${H - pad - size})">${mark(ctx, page, card.site.symbol, size)}</g>`;
+  }
+  const height = cornerHeight(card);
+  const width = (W - 2 * pad) * signed.logo.width;
+  const image = typeof logo === "string" ? trimmed(ctx, logo) : logo;
+  return `<image href="${dataUrl(image)}" x="${round(W - pad - width)}" y="${round(H - pad - height)}" width="${round(width)}" height="${round(height)}" preserveAspectRatio="xMaxYMax meet"/>`;
+}
+
+function cornerHeight(card: SignedCard): number {
+  return card.logo === undefined ? signed.markSize : (card.logoSize ?? signed.markSize);
 }
 
 type LineStyle = { size: number; weight: number; tracking: number; token: string; accentTail?: boolean };
@@ -225,11 +282,12 @@ function titleSize(card: SignedCard): number {
 
 export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
   const { width: W, height: H, site } = card;
-  const { wordmarkSize, bylineScale, bylineGap, cornerSize, markSize } = signed;
+  const { wordmarkSize, bylineScale, bylineGap, cornerSize } = signed;
   const pad = card.pad ?? signed.pad;
   const out: string[] = [background(ctx, page, W, H)];
   const inner = W - 2 * pad;
 
+  if (card.background) out.push(...backdrop(ctx, page, card.background, W, H));
   if (card.cover) out.push(cover(ctx, page, card.cover, W, H));
   else if (card.rings) {
     const box = signed.rings.box;
@@ -266,9 +324,7 @@ export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
       { size: cornerSize, weight: 400, tracking: 0, token: "muted-foreground" },
     ),
   );
-  out.push(
-    `<g transform="translate(${W - pad - markSize} ${H - pad - markSize})">${mark(ctx, page, site.symbol, markSize)}</g>`,
-  );
+  out.push(corner(ctx, page, card, pad));
 
   const t = signed.title;
   const size = titleSize(card);
@@ -293,7 +349,7 @@ export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
     ? ledeOffset + (ledeLines.length - 1) * ledeLead + lastLedeInk.bottom
     : (titleLines.length - 1) * lead + lastTitleInk.bottom;
   const bandTop = topBaseline;
-  const bandBottom = H - pad - markSize;
+  const bandBottom = H - pad - cornerHeight(card);
   const baseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2;
 
   titleLines.forEach((str, i) =>

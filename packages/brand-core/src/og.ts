@@ -16,7 +16,7 @@ export interface SignedSiteLike {
   host: string;
 }
 
-export type OgSiteLike = SiteLike;
+export type OgSiteLike = SiteLike & { og?: { logo?: string; logoSize?: number } };
 
 export interface OgCoverLook {
   center: number;
@@ -36,6 +36,17 @@ export interface OgCoverData {
   look?: Partial<OgCoverLook>;
 }
 
+export interface OgImageData {
+  data: Uint8Array;
+  mime: string;
+}
+
+export type OgLogo = string | OgImageData;
+
+export interface OgBackground extends OgImageData {
+  fade?: readonly { at: number; opacity: number }[];
+}
+
 export interface OgCardInput {
   width: number;
   height: number;
@@ -47,6 +58,9 @@ export interface OgCardInput {
   hasCover: boolean;
   coverData?: OgCoverData;
   accent?: boolean;
+  logo?: OgLogo;
+  logoSize?: number;
+  background?: OgBackground;
   site: SignedSiteLike;
 }
 
@@ -58,6 +72,8 @@ export interface OgEntryLike {
   path?: string;
   cover?: SiteEntry["cover"];
   coverData?: OgCoverData;
+  logo?: OgLogo;
+  background?: OgBackground;
 }
 
 export function ogPathFor(path: string): string {
@@ -107,6 +123,10 @@ function cardPath(path: string | undefined): string {
   return clean === "/" ? "" : clean;
 }
 
+function cardArt(entry: OgEntryLike | null | undefined, site: OgSiteLike) {
+  return { logo: entry?.logo ?? site.og?.logo, logoSize: site.og?.logoSize, background: entry?.background };
+}
+
 export function ogCardFor(entry: OgEntryLike | null | undefined, site: OgSiteLike): OgCardInput {
   const cover = coverSrc(entry?.cover);
   const hasCover = (cover !== undefined && cover !== "") || entry?.coverData !== undefined;
@@ -120,6 +140,7 @@ export function ogCardFor(entry: OgEntryLike | null | undefined, site: OgSiteLik
     cover: hasCover,
     hasCover,
     coverData: entry?.coverData,
+    ...cardArt(entry, site),
     site: signedSiteFor(site),
   };
 }
@@ -145,5 +166,8 @@ export function renderOgPng(
     path: card.path,
     cover: card.coverData,
     accent: card.accent,
+    logo: card.logo,
+    logoSize: card.logoSize,
+    background: card.background,
   });
 }

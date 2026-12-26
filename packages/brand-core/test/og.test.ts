@@ -68,6 +68,13 @@ describe("ogCardFor", () => {
     expect(bare.lede).toBe("Writing");
   });
 
+  it("takes the logo from the site config and the background from the entry", () => {
+    const background = { data: new Uint8Array([1]), mime: "image/png" };
+    const card = ogCardFor({ title: "Hello", background }, { ...site, og: { logo: "<svg/>", logoSize: 68 } });
+    expect(card).toMatchObject({ logo: "<svg/>", logoSize: 68, background });
+    expect(ogCardFor({ logo: "<svg id='own'/>" }, { ...site, og: { logo: "<svg/>" } }).logo).toBe("<svg id='own'/>");
+  });
+
   it("falls back to the site name and an empty path for the home card", () => {
     const card = ogCardFor(null, site);
     expect(card.title).toBe("Notes");

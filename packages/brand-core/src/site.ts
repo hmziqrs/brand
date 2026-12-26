@@ -91,7 +91,7 @@ export interface SiteInput {
   material?: string | null;
   dates?: { month?: MonthStyle };
   feeds?: { rss?: string; atom?: string; json?: string; title?: string };
-  og?: { image?: HeadImage; xImage?: HeadImage };
+  og?: { image?: HeadImage; xImage?: HeadImage; logo?: string; logoSize?: number };
   icons?: boolean | { dir: string };
   theme?: { default?: ThemeMode; storageKey?: string };
   firebase?: FirebaseAnalyticsInput;
