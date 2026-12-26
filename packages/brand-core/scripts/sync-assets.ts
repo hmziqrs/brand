@@ -7,7 +7,7 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const assetsOut = join(packageDir, "assets");
 const socialOut = join(packageDir, ".social");
 const socialSource = join(repoRoot, "assets/social/source");
-const social = ["banners", "og", "parts", "settings", "signed", "thumbnail"];
+const social = ["banners", "og", "parts", "settings", "signed", "site-cover", "thumbnail"];
 
 rmSync(assetsOut, { recursive: true, force: true });
 mkdirSync(join(assetsOut, "fonts"), { recursive: true });

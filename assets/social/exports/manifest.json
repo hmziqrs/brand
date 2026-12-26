@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "02557a3c03119cbd32d6c592c168ef910bb14ced67bd541fc9bc89f0f160f02d",
+  "digest": "c8c482c71895f77754390285aa420511b6cb122988a23bc120de3583e9422bbd",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -36,6 +36,10 @@
       "linkedinBackground": {
         "width": 1584,
         "height": 396
+      },
+      "facebookCover": {
+        "width": 1702,
+        "height": 630
       },
       "githubPreview": {
         "width": 1280,
@@ -132,7 +136,7 @@
     },
     {
       "path": "assets/social/source/banners.ts",
-      "sha256": "af6dd40674375ac697ec88c75b69820e35456206531387f5107792b7b624a23f"
+      "sha256": "c07414402560cadcc60160b018af02b7814d32d9dcfa6045c41c399f40f2b7ac"
     },
     {
       "path": "assets/social/source/og.ts",
@@ -148,11 +152,15 @@
     },
     {
       "path": "assets/social/source/settings.ts",
-      "sha256": "d5269d928c547f166bcf6583859ded223840fdb3143b16929c0ead071989996a"
+      "sha256": "7a4d8469263bf75c7a8ffd7f45f7b4c4973bcf3ada45c55cbb3c64a66964be1a"
     },
     {
       "path": "assets/social/source/signed.ts",
-      "sha256": "dfa81b9cb967449b3b39501f87528286dd4d5ac49b1558f1a4eb9f1a62578c52"
+      "sha256": "cd07667005d8296a4964b89d60c1bf51b5f21d5d2769b5b40accf9a75ed5d66d"
+    },
+    {
+      "path": "assets/social/source/site-cover.ts",
+      "sha256": "1b94588700494070e730d3c36ac4a6c230b1a9b7871806ab43f2edaef01de33d"
     },
     {
       "path": "assets/social/source/thumbnail.ts",
@@ -595,9 +603,16 @@
       "height": 396
     },
     {
+      "path": "facebook/cover-sample-1702x630.png",
+      "sha256": "758f3e7f57d35167bd3ac02b2562a2c882cd44601de3e58c310a04a1f67cae42",
+      "bytes": 14132,
+      "width": 1702,
+      "height": 630
+    },
+    {
       "path": "upload-list.md",
-      "sha256": "73d862e89fceff2381797f34858ad30ec97d8f4495bebd7f2abbaec6f33e814c",
-      "bytes": 2722
+      "sha256": "c38b406d05adf8358cb3e5fdbc9c2e1880cbf0fff65e045a87ca4d7ed10f13d6",
+      "bytes": 2959
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",

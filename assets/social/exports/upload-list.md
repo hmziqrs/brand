@@ -44,6 +44,10 @@ Each site's cards go live when that site serves its own head; until then they st
 
 `blog/cover-sample-1200x675.png`, `blog/og-sample-1200x630.png`, `blog/og-sample-rings-1200x630.png`, and `blog/og-sample-page-1200x630.png` prove the cover templates (`assets/social/source/post-cover.ts`); real covers render per post from its title and date.
 
+## Facebook
+
+`facebook/cover-sample-1702x630.png` proves the cover template (`assets/social/source/site-cover.ts`), at twice the 851 by 315 Facebook asks for. The name stays in the middle third, so the phone and computer crops keep it.
+
 ## YouTube
 
 `youtube/thumbnail-sample-3840x2160.png` proves the 16:9 thumbnail template (`assets/social/source/thumbnail.ts`); real thumbnails render per video from its title. Nothing uploads until the channel is confirmed.

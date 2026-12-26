@@ -323,6 +323,14 @@ describe("the owner's choices", () => {
     },
   );
 
+  test.each(["facebook cover", "x header", "twitter banner", "cover photo"])(
+    '"%s" finds the profile cover template first',
+    (query) => {
+      expect(findMatches(query, undefined, "all")[0]?.name).toBe("renderCoverPng");
+      expect(run(["show", "renderCoverPng"]).stdout).toContain("## Profile covers");
+    },
+  );
+
   test("show explains how to draw a social image", () => {
     for (const name of ["renderOgPng", "social-images"]) {
       const { stdout, status } = run(["show", name]);

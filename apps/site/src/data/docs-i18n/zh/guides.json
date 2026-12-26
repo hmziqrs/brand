@@ -13,7 +13,7 @@
   "meta": {
     "social-images": {
       "title": "社交分享图",
-      "visual": "社交分享图模板及其徽标与背景选项。"
+      "visual": "社交分享图模板及其徽标与背景选项，以及主页封面。"
     },
     "index": {
       "title": "简介",
@@ -385,7 +385,8 @@
   "socialImages": {
     "sections": {
       "draw-it": "绘制图片",
-      "logo-and-background": "徽标与背景"
+      "logo-and-background": "徽标与背景",
+      "profile-covers": "主页封面"
     },
     "intro": "所有社交分享图都由 renderOgPng 生成。不要手工制作，也不要复制已有的 og.png。两个起步项目已在构建时绘制 /og.png 和每个页面的图片。",
     "draw": "ogCardFor 读取标题、描述、日期和路径。renderOgPng 绘制 1200×630 的 PNG。用 ogPathFor(path) 提供它。起步项目在 src/lib 中配置 fontFiles 和 themeDark。",
@@ -393,6 +394,12 @@
       "站点配置中的 og.logo 是一段 SVG 字符串。它在同一角落取代字母方块，背后不加底块。logoSize 是它的高度（px），默认 60。",
       "SVG 徽标会裁剪到实际绘制范围。请把其中的文字转为路径。位图请在条目上以 { data, mime } 传入 logo，不会裁剪。",
       "条目上的 background 为 { data, mime, fade }，铺满整张卡片。fade 是从左到右的 { at, opacity } 列表，[] 表示关闭。"
+    ],
+    "covers": [
+      "renderCoverPng 绘制社交账号主页的封面：站点名称居中，下方可加背景图。文件需手动上传。",
+      "facebook 为 1702×630，是 Facebook 要求的 851×315 的两倍。手机和电脑的裁剪方式不同，因此名称保持在中间三分之一。",
+      "x 为 1500×500。两个网站都会把头像盖在左下角。",
+      "background 为 { data, mime, fade }。封面的 fade 从中心向边缘变化。"
     ]
   }
 }

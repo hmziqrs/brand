@@ -1,11 +1,19 @@
 import type { Ctx } from "../.social/parts.ts";
 import { signedCard, signedSite } from "../.social/signed.ts";
+import { siteCover, siteCovers } from "../.social/site-cover.ts";
 import { coverSrc, type SiteEntry } from "./site-index.ts";
 import type { SiteLike } from "./structured-data.ts";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 export const OG_SIZE = { width: OG_WIDTH, height: OG_HEIGHT } as const;
+
+export type CoverPlatform = "x" | "facebook";
+
+export const COVER_SIZES: Readonly<Record<CoverPlatform, { width: number; height: number }>> = {
+  x: { width: siteCovers.x.width, height: siteCovers.x.height },
+  facebook: { width: siteCovers.facebook.width, height: siteCovers.facebook.height },
+};
 
 export type OgCtx = Ctx;
 
@@ -170,4 +178,18 @@ export function renderOgPng(
     logoSize: card.logoSize,
     background: card.background,
   });
+}
+
+export interface CoverOptions {
+  platform: CoverPlatform;
+  background?: OgBackground;
+}
+
+export function renderCoverPng(
+  ctx: OgCtx,
+  themeDark: Record<string, string>,
+  site: Pick<OgSiteLike, "name" | "wordmark">,
+  { platform, background }: CoverOptions,
+): Buffer {
+  return siteCover(ctx, themeDark, { name: site.wordmark ?? site.name, platform, background });
 }

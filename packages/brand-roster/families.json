@@ -523,6 +523,33 @@
       "avoid": []
     },
     {
+      "job": "profile-cover",
+      "needs": [
+        "facebook cover",
+        "facebook cover photo",
+        "x cover",
+        "x header",
+        "twitter cover",
+        "twitter header",
+        "twitter banner",
+        "social cover",
+        "social media cover",
+        "profile cover",
+        "profile banner",
+        "cover photo"
+      ],
+      "use": [
+        {
+          "page": "social-images",
+          "as": "renderCoverPng",
+          "import": "import { renderCoverPng } from \"@hmziqrs/brand-core/og\"",
+          "for": "the cover of a Facebook page or an X profile"
+        }
+      ],
+      "rule": "Profile covers always come from renderCoverPng, so the name survives every crop.",
+      "avoid": []
+    },
+    {
       "job": "posts",
       "needs": [
         "blog list",

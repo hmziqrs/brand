@@ -2,6 +2,7 @@ import { hmziqSites as family } from "../../../packages/brand-core/src/presets/h
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts";
 import { background, type Ctx, mark, measure, png, symbolAndSquare, text, wrap, wordmark } from "./parts.ts";
 import { settings, sizes } from "./settings.ts";
+import { siteCover } from "./site-cover.ts";
 
 type RenderCtx = Ctx & { theme: { dark: Record<string, string> } };
 
@@ -142,6 +143,10 @@ ${sites}
 
 \`blog/cover-sample-${sizes.cover.width}x${sizes.cover.height}.png\`, \`blog/og-sample-${sizes.blogOg.width}x${sizes.blogOg.height}.png\`, \`blog/og-sample-rings-${sizes.blogOg.width}x${sizes.blogOg.height}.png\`, and \`blog/og-sample-page-${sizes.blogOg.width}x${sizes.blogOg.height}.png\` prove the cover templates (\`assets/social/source/post-cover.ts\`); real covers render per post from its title and date.
 
+## Facebook
+
+\`facebook/cover-sample-${sizes.facebookCover.width}x${sizes.facebookCover.height}.png\` proves the cover template (\`assets/social/source/site-cover.ts\`), at twice the 851 by 315 Facebook asks for. The name stays in the middle third, so the phone and computer crops keep it.
+
 ## YouTube
 
 \`youtube/thumbnail-sample-${sizes.thumbnail.width}x${sizes.thumbnail.height}.png\` proves the 16:9 thumbnail template (\`assets/social/source/thumbnail.ts\`); real thumbnails render per video from its title. Nothing uploads until the channel is confirmed.
@@ -169,6 +174,11 @@ export function render(ctx: RenderCtx): Record<string, Buffer | string> {
     sizes.linkedinBackground.height,
     "linkedin",
   );
+  const { width, height } = sizes.facebookCover;
+  files[`facebook/cover-sample-${width}x${height}.png`] = siteCover(ctx, ctx.theme.dark, {
+    name: hmziq.name,
+    platform: "facebook",
+  });
   files["upload-list.md"] = uploadList();
   return files;
 }

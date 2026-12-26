@@ -12,6 +12,7 @@ import type { Ctx } from "../../../assets/social/source/parts.ts";
 import { settings } from "../../../assets/social/source/settings.ts";
 import { signedCard, type SignedCard } from "../../../assets/social/source/signed.ts";
 import { color, readTheme, svgPaint } from "../../../packages/brand-core/src/color.ts";
+import { COVER_SIZES, renderCoverPng, type CoverPlatform } from "../../../packages/brand-core/src/og.ts";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const read = (path: string) => readFileSync(join(root, path));
@@ -102,6 +103,66 @@ describe("the logo and background options", () => {
     expect(left).toBeLessThan(220);
     expect(right).toBe(255);
     expect(redAt([])).toEqual([255, 255]);
+  });
+});
+
+function inkBox(png: Buffer): { left: number; right: number; top: number; bottom: number } {
+  const { data, width, height } = PNG.sync.read(png);
+  const box = { left: width, right: 0, top: height, bottom: 0 };
+  for (let i = 0; i < data.length; i += 4) {
+    if (Math.max(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0) < 120) continue;
+    const x = (i / 4) % width;
+    const y = Math.floor(i / 4 / width);
+    box.left = Math.min(box.left, x);
+    box.right = Math.max(box.right, x);
+    box.top = Math.min(box.top, y);
+    box.bottom = Math.max(box.bottom, y);
+  }
+  return box;
+}
+
+describe("profile covers", () => {
+  const site = { name: "supernsh" };
+  const draw = (platform: CoverPlatform, name = "supernsh") => renderCoverPng(ctx, theme, { name }, { platform });
+
+  test.each(["x", "facebook"] as const)("%s has its upload size and a centered name", (platform) => {
+    const png = draw(platform);
+    const { width, height } = PNG.sync.read(png);
+    expect({ width, height }).toEqual(COVER_SIZES[platform]);
+    const { left, right } = inkBox(png);
+    expect(Math.abs(left + right + 1 - width)).toBeLessThanOrEqual(3);
+  });
+
+  test.each(["Hq", "supernsh", "a much longer site name"])(
+    "the Facebook name %s survives a 16:9 crop from either side and clears the profile picture",
+    (name) => {
+      const { width, height } = COVER_SIZES.facebook;
+      const { left, right, top, bottom } = inkBox(draw("facebook", name));
+      const crop = (height * 16) / 9;
+      expect(right).toBeLessThan(crop);
+      expect(left).toBeGreaterThan(width - crop);
+      expect(top).toBeGreaterThan(height * 0.08);
+      expect(bottom).toBeLessThan(height * 0.68);
+    },
+  );
+
+  test("prefers the wordmark over the site name", () => {
+    const options = { platform: "x" } as const;
+    expect(renderCoverPng(ctx, theme, { name: "SuperNSH", wordmark: "supernsh" }, options)).toEqual(draw("x"));
+  });
+
+  test("fades the background from the center to the edges", () => {
+    const white = new Resvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500"><rect width="1500" height="500" fill="#fff"/></svg>',
+    )
+      .render()
+      .asPng();
+    const png = renderCoverPng(ctx, theme, site, { platform: "x", background: { data: white, mime: "image/png" } });
+    const { data } = PNG.sync.read(png);
+    const redAt = (x: number, y: number) => data[(y * 1500 + x) * 4] ?? 0;
+    expect(redAt(750, 100)).toBeLessThan(120);
+    expect(redAt(4, 4)).toBe(255);
+    expect(redAt(1495, 495)).toBe(255);
   });
 });
 

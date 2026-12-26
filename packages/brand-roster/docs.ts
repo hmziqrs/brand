@@ -1094,7 +1094,7 @@ const PAGE_VISUALS: Readonly<Partial<Record<string, string>>> = {
   install: "Package install commands and the brand check CLI setup.",
   packages: "Overview of the five published brand packages and their subpath exports.",
   config: "Reference for brand.config.ts scopes, rules, profiles and exemptions.",
-  "social-images": "The social image template, with its logo and background options.",
+  "social-images": "The social image template, with its logo and background options, and profile covers.",
   upgrade: "Adopting the brand kit in an existing app and migrating decoupled shader textures.",
   agents: "How coding agents find, compose and check brand components.",
   color: "Functional and component colors, each with its name and contrast ratio.",
@@ -1317,6 +1317,12 @@ export const SOCIAL_IMAGES_OPTIONS_EXAMPLE = `const site = defineSite({
 const background = { data: readFileSync("og-background.png"), mime: "image/png" };
 const card = ogCardFor({ title, description, background }, site);`;
 
+export const SOCIAL_COVERS_EXAMPLE = `import { renderCoverPng } from "@hmziqrs/brand-core/og";
+
+const background = { data: readFileSync("cover-background.png"), mime: "image/png" };
+const facebook = renderCoverPng(ctx, themeDark, site, { platform: "facebook", background });
+const x = renderCoverPng(ctx, themeDark, site, { platform: "x", background });`;
+
 export const SOCIAL_IMAGES_TEXT = {
   intro:
     "Every social image comes from renderOgPng. Never build one by hand or copy an existing og.png. Both starters already draw /og.png and one image per page at build time.",
@@ -1326,13 +1332,20 @@ export const SOCIAL_IMAGES_TEXT = {
     "An SVG logo is cropped to what it draws. Turn any text in it into paths. For a bitmap, pass logo as { data, mime } on the entry; it is not cropped.",
     "background on the entry is { data, mime, fade }. It fills the card. fade is a list of { at, opacity } stops from left to right, and [] turns it off.",
   ],
+  covers: [
+    "renderCoverPng draws the cover of a social profile: the site name in the middle, over an optional background. Upload the file by hand.",
+    "facebook is 1702 by 630, twice the 851 by 315 Facebook asks for. Phones and computers crop it differently, so the name stays in the middle third.",
+    "x is 1500 by 500. Both sites put the profile picture over the bottom left corner.",
+    "background is { data, mime, fade }. For covers, fade runs from the center to the edges.",
+  ],
 } as const;
 
 function socialImagesMarkdown(): string {
-  const { intro, draw, options } = SOCIAL_IMAGES_TEXT;
+  const { intro, draw, options, covers } = SOCIAL_IMAGES_TEXT;
   return [
     `## Draw it\n\n${intro}\n\n${draw}\n\n${fence("typescript", SOCIAL_IMAGES_EXAMPLE)}`,
     `## Logo and background\n\n${options.map((text) => `- ${text}`).join("\n")}\n\n${fence("typescript", SOCIAL_IMAGES_OPTIONS_EXAMPLE)}`,
+    `## Profile covers\n\n${covers.map((text) => `- ${text}`).join("\n")}\n\n${fence("typescript", SOCIAL_COVERS_EXAMPLE)}`,
   ].join("\n\n");
 }
 
