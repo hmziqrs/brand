@@ -1,3 +1,5 @@
+import type { SignedCard } from "./signed.ts";
+
 export const sizes = {
   og: { width: 1200, height: 630 },
   xCard: { width: 1200, height: 675 },
@@ -31,12 +33,22 @@ export const settings = {
   },
   sampleVideo: { title: "A thumbnail for every video" },
   github: [
-    { id: "brand", repo: "hmziqrs/brand", kind: "signed" },
+    {
+      id: "brand",
+      repo: "hmziqrs/brand",
+      card: {
+        site: { name: "hmziq", byline: "brand", symbol: "Hq", host: "brand.hmziq.rs" },
+        title: "Brand kit",
+        lede: "One look for every hmziq site and app.",
+        path: "",
+        rings: "Brand kit",
+      },
+    },
     { id: "claude-multi", repo: "hmziqrs/claude-multi" },
     { id: "freeoxide", repo: null },
     { id: "gpui-starter", repo: null },
     { id: "gpui-query", repo: null },
-  ] as { id: string; repo: string | null; kind?: "signed" }[],
+  ] as { id: string; repo: string | null; card?: Omit<SignedCard, "width" | "height"> }[],
   accounts: {
     github: "hmziqrs",
     x: "hmziqrs",

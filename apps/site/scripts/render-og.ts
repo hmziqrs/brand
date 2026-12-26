@@ -10,7 +10,7 @@ import { ogPages } from "../src/lib/og-pages.ts";
 import config from "../src/site.ts";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
-const publicDir = fileURLToPath(new URL("../public", import.meta.url));
+const publicDir = process.argv[2] ?? fileURLToPath(new URL("../public", import.meta.url));
 const page = readTheme(
   ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"),
 ).dark;
