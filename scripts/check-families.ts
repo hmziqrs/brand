@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { docsPages } from "../packages/brand-roster/docs.ts";
 import { KEYWORDS } from "../packages/brand-roster/keywords.ts";
 
 export interface Family {
@@ -22,7 +23,7 @@ export interface Piece {
 export interface Choice {
   job: string;
   needs: string[];
-  use: { piece: string }[];
+  use: { piece?: string; page?: string }[];
   avoid: string[];
 }
 
@@ -213,13 +214,18 @@ export function keywordProblems(
 
 export function choiceProblems(choices: readonly Choice[], pieces: readonly Piece[]): string[] {
   const names = new Set(pieces.filter((piece) => piece.role !== "deprecated").map((piece) => piece.name));
-  const chosen = new Set(choices.flatMap((choice) => choice.use.map((use) => use.piece)));
+  const chosen = new Set(choices.flatMap((choice) => choice.use.flatMap((use) => use.piece ?? [])));
+  const pages = new Set(docsPages().map((page) => page.slug));
   const owners = new Map<string, string>();
   return choices.flatMap((choice) => {
-    const listed = [...choice.use.map((use) => use.piece), ...choice.avoid];
-    const problems = listed
-      .filter((name) => !names.has(name))
-      .map((name) => `choices: ${choice.job} names unknown piece ${name}`);
+    const listed = [...choice.use.flatMap((use) => use.piece ?? []), ...choice.avoid];
+    const problems = [
+      ...listed.filter((name) => !names.has(name)).map((name) => `choices: ${choice.job} names unknown piece ${name}`),
+      ...choice.use
+        .flatMap((use) => use.page ?? [])
+        .filter((slug) => !pages.has(slug))
+        .map((slug) => `choices: ${choice.job} names unknown docs page ${slug}`),
+    ];
     for (const name of choice.avoid)
       if (chosen.has(name)) problems.push(`choices: ${choice.job} avoids ${name}, which another choice uses`);
     for (const need of choice.needs) {

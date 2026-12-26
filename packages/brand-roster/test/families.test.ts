@@ -106,6 +106,11 @@ describe("familyProblems", () => {
 });
 
 describe("choiceProblems", () => {
+  test("rejects a docs page that does not exist", () => {
+    const choice: Choice = { job: "social-image", needs: ["og"], use: [{ page: "ghost" }], avoid: [] };
+    expect(choiceProblems([choice], [])).toEqual(["choices: social-image names unknown docs page ghost"]);
+  });
+
   const choice: Choice = { job: "toc", needs: ["toc"], use: [{ piece: "Rail" }], avoid: ["Tabs"] };
 
   test("accepts choices that name known pieces and share no need", () => {

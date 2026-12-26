@@ -6,6 +6,28 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
+_One social image template, with your own logo and background._
+
+### Added
+
+- The social image template takes a `logo`, an SVG string or `{ data, mime }`, drawn in place of the letter tile, and a `background` image with a left fade you can set. `renderOgPng`, `ogCardFor` and `signedCard` take both, and `site.og` takes `logo` and `logoSize`. Cards without them look as before.
+- `hmziq-brand find` answers "og image", "social card", "link preview image" and similar needs with `renderOgPng`, and `show renderOgPng` explains how to draw one.
+- `brand.hmziq.rs` has a Social images guide.
+- `new-project` takes `--description`.
+
+### Changed
+
+- **Breaking:** the social images in the kit's exports use the current template. The old layout with the large letter tile is gone.
+  - Migrate: if a site has a static `og.png` copied from the old exports, delete it and draw the image with `renderOgPng`.
+
+### Fixed
+
+- The links in the contour footer are all the same color. A mask faded the lower ones to grey.
+- A new project's social image and its alt text no longer carry the starter's description or "by Example author".
+- `new-project` no longer says to replace `og.png`, which the build draws.
+
 ## [0.5.5] - 2026-12-26
 
 _A contour line footer, and page views counted once._
@@ -853,7 +875,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.5...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.0...HEAD
+[0.6.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.5...@hmziqrs/brand-core@0.6.0
 [0.5.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.4...@hmziqrs/brand-core@0.5.5
 [0.5.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...@hmziqrs/brand-core@0.5.4
 [0.5.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.2...@hmziqrs/brand-core@0.5.3

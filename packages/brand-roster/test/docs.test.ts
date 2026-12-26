@@ -88,11 +88,11 @@ const APPENDIX_A_PAGE_SLUGS = [
 const pagesOf = (kind: string) => DOCS_GROUPS.flatMap((group) => group.pages).filter((page) => page.kind === kind);
 
 describe("DOCS_GROUPS", () => {
-  test("has 7 guides, 4 foundations and 55 component pages", () => {
-    expect(pagesOf("guide")).toHaveLength(7);
+  test("has 8 guides, 4 foundations and 55 component pages", () => {
+    expect(pagesOf("guide")).toHaveLength(8);
     expect(pagesOf("foundation")).toHaveLength(4);
     expect(pagesOf("component")).toHaveLength(55);
-    expect(docsPages()).toHaveLength(66);
+    expect(docsPages()).toHaveLength(67);
   });
 
   test("component and foundation slugs match Appendix A of the architecture plan", () => {
@@ -110,6 +110,7 @@ describe("DOCS_GROUPS", () => {
       "/docs/setup/",
       "/docs/packages/",
       "/docs/config/",
+      "/docs/social-images/",
       "/docs/upgrade/",
       "/docs/agents/",
     ]);

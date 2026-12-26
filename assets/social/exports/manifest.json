@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "407ff83dd3d9f358e2ce136ead2856d329cd9af865e782ffe480d47975cbcb4a",
+  "digest": "02557a3c03119cbd32d6c592c168ef910bb14ced67bd541fc9bc89f0f160f02d",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -77,7 +77,18 @@
       {
         "id": "brand",
         "repo": "hmziqrs/brand",
-        "kind": "signed"
+        "card": {
+          "site": {
+            "name": "hmziq",
+            "byline": "brand",
+            "symbol": "Hq",
+            "host": "brand.hmziq.rs"
+          },
+          "title": "Brand kit",
+          "lede": "One look for every hmziq site and app.",
+          "path": "",
+          "rings": "Brand kit"
+        }
       },
       {
         "id": "claude-multi",
@@ -125,7 +136,7 @@
     },
     {
       "path": "assets/social/source/og.ts",
-      "sha256": "b3d19f23d098a739b49ed06be48205023e34117069be4b987d5f6f33cfe0f513"
+      "sha256": "953cc2bc09b3b7d62282d088247289515c35957ccfe8641bba67a46bc2261c8a"
     },
     {
       "path": "assets/social/source/parts.ts",
@@ -137,11 +148,11 @@
     },
     {
       "path": "assets/social/source/settings.ts",
-      "sha256": "afd5378bbf215d8edb430a3f2520c9ac2f3e38893f6a54a7899d2d1563e582b2"
+      "sha256": "d5269d928c547f166bcf6583859ded223840fdb3143b16929c0ead071989996a"
     },
     {
       "path": "assets/social/source/signed.ts",
-      "sha256": "01108262fb225d609188df3f4770624b1f61388458260e4334d25b973ef9f81e"
+      "sha256": "dfa81b9cb967449b3b39501f87528286dd4d5ac49b1558f1a4eb9f1a62578c52"
     },
     {
       "path": "assets/social/source/thumbnail.ts",
@@ -319,141 +330,141 @@
   "files": [
     {
       "path": "sites/hmziq/og-1200x630.png",
-      "sha256": "5e1946c8e9ad18be986eabbf88114a53b947f535cbc3d98dc293e9ded7af189b",
-      "bytes": 36773,
+      "sha256": "b0b669986da6b5942bbeffe9ec9a3aa08a7a32015547070579e945df0b2fb534",
+      "bytes": 36018,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/hmziq/x-1200x675.png",
-      "sha256": "3aac04887fe8653d8095f341bc505c83a29ba6611eb137c20744e9e291176039",
-      "bytes": 41054,
+      "sha256": "c6187dd6141d17ea902f1b3fd314e961374acb260d8ccf8189af97fa02701ea7",
+      "bytes": 36262,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/blog/og-1200x630.png",
-      "sha256": "94d2463892c31cde9d4905966db878577de30a6c2f9c0f8c6bf9f10e6fa9b7f8",
-      "bytes": 27747,
+      "sha256": "bb42cd4e64575a445ba0e1a5015045a59de6a75c255a81d5c4f7c15db2880649",
+      "bytes": 24626,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/blog/x-1200x675.png",
-      "sha256": "fdb9a12f78f6f57e6a0932cda274c4da64a54c6630b3a1c7432a071468409628",
-      "bytes": 27941,
+      "sha256": "2888d847d0be0e2c69b21f3c0fc2325b2bcdbb122e3e6913e4fd290f8b51527a",
+      "bytes": 24979,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/labs/og-1200x630.png",
-      "sha256": "a1538742a2cbf499b837b7d60eabcf11464662ffa28f954a9f5df95d674c9fea",
-      "bytes": 22889,
+      "sha256": "93e86f7be223ea9672af310f307b015969f8def5f5ace096b4f5f12b5d60c6ce",
+      "bytes": 20690,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/labs/x-1200x675.png",
-      "sha256": "8be82f6aea3e6eb9c1502543d11c679a441a11c84884eacfcb1a865482d9bc93",
-      "bytes": 23232,
+      "sha256": "c3fd21931f75736d3505bffb73a0c8257e51a56853dfbf6128bc774a631d84ef",
+      "bytes": 21093,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/freeoxide/og-1200x630.png",
-      "sha256": "1d4dcac601687d5c5f9a8b26c52bbd145ca589f1f4e0454114b3ccf136e06047",
-      "bytes": 33503,
+      "sha256": "e85cc665f4bce4039b2c77a7e87293b1c889895d6cda155b62fc842aa7f553a1",
+      "bytes": 30672,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/freeoxide/x-1200x675.png",
-      "sha256": "7951633628dff36ed591d6c85bbf43eba3ceedfad94881549bb89c8067a784b5",
-      "bytes": 34097,
+      "sha256": "2d2a5904c7b5f53067a3ac0e65a4dd74f0d041f4f30723b35bd45873ff8e87d1",
+      "bytes": 31227,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/gpui-starter/og-1200x630.png",
-      "sha256": "e12092552122e9942d445c0ba67a6cc83243914a2e79042283c7f877a145592e",
-      "bytes": 41646,
+      "sha256": "de86a3f15e82412e35aa0add8a51465584b512df172ff2cc22984721228bd5c3",
+      "bytes": 38471,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/gpui-starter/x-1200x675.png",
-      "sha256": "81b9a3c462f460a88a5754084d370201ba519087ecf9232320aaf35213c07f0a",
-      "bytes": 41998,
+      "sha256": "791de1e210137afd7f3dc9ec0a1624b6be65c978e54a2e5afce899a0d62a1632",
+      "bytes": 38911,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/gpui-query/og-1200x630.png",
-      "sha256": "1bc2795ee24ccc13b0702e39dfa18b0d7c2184a8946d7697f94095a917cc8ecc",
-      "bytes": 42803,
+      "sha256": "a8a5b1d6c9b2decd7df93a938f1b7488f5d3886df69a4f412f18e076295f27ca",
+      "bytes": 39569,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/gpui-query/x-1200x675.png",
-      "sha256": "5819b691d1d57696543c90fd5728873b929e09c44a5c7748285e2ecc2562514d",
-      "bytes": 43076,
+      "sha256": "02adeb3440af49130471e9d12b7c694dc284f2ec4d4a6e51926f5cb2dd181524",
+      "bytes": 39994,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/gpui-form/og-1200x630.png",
-      "sha256": "229f6e0feb8e3f397612f338e4bdacceec2b57266a577d1e237798fb1871b0e9",
-      "bytes": 14129,
+      "sha256": "ecde3c1e2319b19b72c343e841cdfe930565974dc5dcb2385ff370c4270621b5",
+      "bytes": 23595,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/gpui-form/x-1200x675.png",
-      "sha256": "e8f96b55fe5d304fa2eb37face4b88f042009585fc1dfdbe0306801cdf62b219",
-      "bytes": 14461,
+      "sha256": "155474968271f387d3ffceb513daf4f5b7c774ebf348b22c1d5b7826c5bb6ebc",
+      "bytes": 23907,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/claude-multi/og-1200x630.png",
-      "sha256": "4dbc8bb7c72a02e0b4fab1e37f85a58d011cf84eaa63b59c39f00f7fe5448acf",
-      "bytes": 34728,
+      "sha256": "7cc0c3e54f23dea340b4f65294d647adfc1de24a6e3fbfb16857473f11073b62",
+      "bytes": 31385,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/claude-multi/x-1200x675.png",
-      "sha256": "6845fe59b3b8a7b6a48cf046fae5f05d15edfb83ee1f34b69b6a490e1394eaf5",
-      "bytes": 34840,
+      "sha256": "a1d557ca08baabb87b35d508d99a61d31cff1de17f508411c47666f55db4e3f9",
+      "bytes": 31638,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/supernsh/og-1200x630.png",
-      "sha256": "473d2334d36b763e86ca47fe43b07ff11bb701b8695d5e76eaffadb04ba722a5",
-      "bytes": 12322,
+      "sha256": "79e3a3e1c413eddf2179badd0252c2ce8fb6747facb3b90701530f091bf8b5a7",
+      "bytes": 25487,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/supernsh/x-1200x675.png",
-      "sha256": "7513d86dff3b5e204cb2266df14a83ba8421b49b7fbd6fa3bad52bce8b22146d",
-      "bytes": 12648,
+      "sha256": "448310952a683eb2311cd7e2c6c035f08314e0e9d2c74446324ad6dd0cdb940e",
+      "bytes": 25731,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/oxlabs/og-1200x630.png",
-      "sha256": "244becad4eec7f6274d4ee172fcbe22d7c1dd7acb7179f6bf597bee2eb3638ed",
-      "bytes": 43337,
+      "sha256": "6385cbc3969a1ebff5e7d15587ca647156858025b324ca4b39fe3ce01c9dbb22",
+      "bytes": 42565,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/oxlabs/x-1200x675.png",
-      "sha256": "a015880923d7f2d768184b2629a67f27bda2ce6a4acc99e7be62a9426d4f886c",
-      "bytes": 45946,
+      "sha256": "77942a968fcb8f6a7c791e3909bdfb9ff2307500a9aed1fc22568d25752c7736",
+      "bytes": 42806,
       "width": 1200,
       "height": 675
     },
@@ -466,8 +477,8 @@
     },
     {
       "path": "github/claude-multi-1280x640.png",
-      "sha256": "2e51fe9dbde25ab38df7f053565f01dbac821708a5ff91c3ad7fcfc51b6d2495",
-      "bytes": 28598,
+      "sha256": "8811b5c6b9d02ddbdaaba3667d83e6bb50cc96ce2c1d02f5bd882862697c9a1a",
+      "bytes": 31583,
       "width": 1280,
       "height": 640
     },

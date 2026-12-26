@@ -45,6 +45,12 @@ export interface GuidePack {
     roles: Record<string, string>;
     installBullets: string[];
   };
+  socialImages: {
+    sections: Record<string, string>;
+    intro: string;
+    draw: string;
+    options: string[];
+  };
   upgrade: {
     sections: Record<string, string>;
     movingBullets: string[];

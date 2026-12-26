@@ -11,6 +11,10 @@
     "Content": "内容"
   },
   "meta": {
+    "social-images": {
+      "title": "社交分享图",
+      "visual": "社交分享图模板及其徽标与背景选项。"
+    },
     "index": {
       "title": "简介",
       "visual": "品牌套件概览、品牌指南以及各页面的组织方式。"
@@ -377,5 +381,18 @@
       }
     },
     "toolsLine": "套件调试器的开发辅助工具列于"
+  },
+  "socialImages": {
+    "sections": {
+      "draw-it": "绘制图片",
+      "logo-and-background": "徽标与背景"
+    },
+    "intro": "所有社交分享图都由 renderOgPng 生成。不要手工制作，也不要复制已有的 og.png。两个起步项目已在构建时绘制 /og.png 和每个页面的图片。",
+    "draw": "ogCardFor 读取标题、描述、日期和路径。renderOgPng 绘制 1200×630 的 PNG。用 ogPathFor(path) 提供它。起步项目在 src/lib 中配置 fontFiles 和 themeDark。",
+    "options": [
+      "站点配置中的 og.logo 是一段 SVG 字符串。它在同一角落取代字母方块，背后不加底块。logoSize 是它的高度（px），默认 60。",
+      "SVG 徽标会裁剪到实际绘制范围。请把其中的文字转为路径。位图请在条目上以 { data, mime } 传入 logo，不会裁剪。",
+      "条目上的 background 为 { data, mime, fade }，铺满整张卡片。fade 是从左到右的 { at, opacity } 列表，[] 表示关闭。"
+    ]
   }
 }

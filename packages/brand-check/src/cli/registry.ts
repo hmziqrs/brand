@@ -35,10 +35,13 @@ export type CliPieceDetail = {
   example?: { svelte?: string; astro?: string };
 };
 export type Page = { slug: string; title: string; href: string; md: string };
+export type PieceUse = { piece: string; page?: undefined; as?: string; for: string };
+export type PageUse = { piece?: undefined; page: string; as: string; import: string; for: string };
+export type ChoiceUse = PieceUse | PageUse;
 export type Choice = {
   job: string;
   needs: readonly string[];
-  use: readonly { piece: string; as?: string; for: string }[];
+  use: readonly ChoiceUse[];
   rule: string;
   avoid: readonly string[];
 };
@@ -209,15 +212,26 @@ export function pieceNamed(name: string): Piece | undefined {
   return registryIndex().pieces.find((piece) => piece.name.toLowerCase() === wanted);
 }
 
+export function isUseNamed(use: ChoiceUse, name: string): boolean {
+  return use.page === undefined ? use.piece === name : use.page === name || use.as === name;
+}
+
+export function pageUseNamed(name: string): PageUse | undefined {
+  const wanted = name.toLowerCase();
+  return registryIndex()
+    .choices.flatMap((choice) => choice.use)
+    .find((use): use is PageUse => use.page !== undefined && use.as.toLowerCase() === wanted);
+}
+
 export function choiceUsing(name: string): Choice | undefined {
-  return registryIndex().choices.find((choice) => choice.use.some((use) => use.piece === name));
+  return registryIndex().choices.find((choice) => choice.use.some((use) => isUseNamed(use, name)));
 }
 
 export function choiceAvoiding(name: string): Choice | undefined {
   return registryIndex().choices.find((choice) => choice.avoid.includes(name));
 }
 
-export const usageOf = (use: Choice["use"][number]): string => use.as ?? use.piece;
+export const usageOf = (use: ChoiceUse): string => (use.page === undefined ? (use.as ?? use.piece) : use.as);
 
 export function avoidNote(name: string): string | null {
   const choice = choiceAvoiding(name);

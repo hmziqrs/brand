@@ -723,6 +723,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       ref("guide", "setup", "Setup", SETUP),
       ref("guide", "packages", "Packages", []),
       ref("guide", "config", "Config", []),
+      ref("guide", "social-images", "Social images", []),
       ref("guide", "upgrade", "Upgrade", []),
       ref("guide", "agents", "Agents", []),
     ],
@@ -1093,6 +1094,7 @@ const PAGE_VISUALS: Readonly<Partial<Record<string, string>>> = {
   install: "Package install commands and the brand check CLI setup.",
   packages: "Overview of the five published brand packages and their subpath exports.",
   config: "Reference for brand.config.ts scopes, rules, profiles and exemptions.",
+  "social-images": "The social image template, with its logo and background options.",
   upgrade: "Adopting the brand kit in an existing app and migrating decoupled shader textures.",
   agents: "How coding agents find, compose and check brand components.",
   color: "Functional and component colors, each with its name and contrast ratio.",
@@ -1298,6 +1300,42 @@ function configMarkdown(): string {
   ].join("\n\n");
 }
 
+export const SOCIAL_IMAGES_EXAMPLE = `import { Resvg } from "@resvg/resvg-js";
+import { color, svgPaint } from "@hmziqrs/brand-core/color";
+import { ogCardFor, renderOgPng } from "@hmziqrs/brand-core/og";
+
+const ctx = { Resvg, fontFiles, color, svgPaint };
+const card = ogCardFor({ title, description, path }, site);
+const png = renderOgPng(ctx, themeDark, site, card);`;
+
+export const SOCIAL_IMAGES_OPTIONS_EXAMPLE = `const site = defineSite({
+  name: "example",
+  url: "https://example.com",
+  og: { logo: logoSvg, logoSize: 68 },
+});
+
+const background = { data: readFileSync("og-background.png"), mime: "image/png" };
+const card = ogCardFor({ title, description, background }, site);`;
+
+export const SOCIAL_IMAGES_TEXT = {
+  intro:
+    "Every social image comes from renderOgPng. Never build one by hand or copy an existing og.png. Both starters already draw /og.png and one image per page at build time.",
+  draw: "ogCardFor reads the title, description, date and path. renderOgPng draws a 1200 by 630 PNG. Serve it at ogPathFor(path). The starters set up fontFiles and themeDark in src/lib.",
+  options: [
+    "og.logo in the site config is an SVG string. It replaces the letter tile in the same corner, with no tile behind it. logoSize is its height in px, 60 by default.",
+    "An SVG logo is cropped to what it draws. Turn any text in it into paths. For a bitmap, pass logo as { data, mime } on the entry; it is not cropped.",
+    "background on the entry is { data, mime, fade }. It fills the card. fade is a list of { at, opacity } stops from left to right, and [] turns it off.",
+  ],
+} as const;
+
+function socialImagesMarkdown(): string {
+  const { intro, draw, options } = SOCIAL_IMAGES_TEXT;
+  return [
+    `## Draw it\n\n${intro}\n\n${draw}\n\n${fence("typescript", SOCIAL_IMAGES_EXAMPLE)}`,
+    `## Logo and background\n\n${options.map((text) => `- ${text}`).join("\n")}\n\n${fence("typescript", SOCIAL_IMAGES_OPTIONS_EXAMPLE)}`,
+  ].join("\n\n");
+}
+
 function upgradeMarkdown(): string {
   return [
     "## Adopting in an existing app\n\n1. Install the kit package for your framework alongside `@hmziqrs/brand-core` and `@hmziqrs/brand-check`.\n2. Run `bunx hmziq-brand init` to scaffold `brand.config.ts`, `oxlint.config.ts`, `.oxfmtrc.json`, and the `AGENTS.md` rules without overwriting an existing `tsconfig.json`.\n3. Add `since` in `brand.config.ts` or pass `--since HEAD` to `hmziq-brand check` so `comments` and `suppressions` report only new lines while existing files are migrated incrementally.\n4. Run `bunx hmziq-brand doctor` to verify config, packages, stylesheet, tools, registry, and runtime.",
@@ -1322,6 +1360,7 @@ function guideMarkdown(slug: string): string | undefined {
   if (slug === "setup") return setupMarkdown();
   if (slug === "packages") return packagesMarkdown();
   if (slug === "config") return configMarkdown();
+  if (slug === "social-images") return socialImagesMarkdown();
   if (slug === "upgrade") return upgradeMarkdown();
   if (slug === "agents") return agentsMarkdown();
   return undefined;

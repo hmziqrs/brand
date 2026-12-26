@@ -13,10 +13,6 @@ footer[data-veil] [data-slot="footer-body"]::before {
   mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
 
-footer[data-veil] [data-slot="footer-lead"] {
-  mask-image: linear-gradient(to bottom, black calc(100% - 6rem), rgb(0 0 0 / 55%));
-}
-
 footer[data-veil] [data-slot="footer-stage"] [data-slot="contour-field"] {
   mask-image: linear-gradient(to bottom, transparent 4rem, black 24rem);
 }

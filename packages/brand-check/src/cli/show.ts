@@ -5,10 +5,12 @@ import {
   avoidNote,
   choiceUsing,
   closestNames,
+  isUseNamed,
   docsUrl,
   familyById,
   pageForDocs,
   pageForSlug,
+  pageUseNamed,
   pathOnly,
   pieceNamed,
   primitiveOf,
@@ -68,7 +70,7 @@ function resolveTarget(name: string): ResolvedTarget {
       if (page !== undefined || hasPieceView(primitive)) return { kind: "piece", piece: primitive, page };
     }
   }
-  const slugPage = pageForSlug(name);
+  const slugPage = pageForSlug(pageUseNamed(name)?.page ?? name);
   if (slugPage) return { kind: "page", page: slugPage };
   return { kind: "missing", query: name };
 }
@@ -455,7 +457,7 @@ function sliceSections(md: string, keep: (heading: string) => boolean): string {
 function choiceNote(name: string): string | null {
   const using = choiceUsing(name);
   if (using !== undefined) {
-    const uses = using.use.filter((use) => use.piece === name).map((use) => `${usageOf(use)} for ${use.for}`);
+    const uses = using.use.filter((use) => isUseNamed(use, name)).map((use) => `${usageOf(use)} for ${use.for}`);
     return `**The one to use:** ${uses.join("; ")}. ${using.rule}`;
   }
   return avoidNote(name);
@@ -512,6 +514,16 @@ type ShowResult =
   | { ok: true; name: string; url: string; markdown: string; dedupeKey: string }
   | { ok: false; error: string; suggestions: string[] };
 
+function renderSlug(
+  page: Page,
+  framework: Framework,
+  options: { compact: boolean; props: boolean; section: string | undefined },
+): ShowResult {
+  const rendered = applyViewMode(renderPageMarkdown(page, undefined, undefined, framework), options);
+  const markdown = withChoice(rendered, page.href.split("/").at(-2) ?? "");
+  return { ok: true, name: page.title, url: docsUrl(page.href), markdown, dedupeKey: `page:${page.href}` };
+}
+
 function renderTarget(
   target: ResolvedTarget,
   framework: Framework,
@@ -522,16 +534,7 @@ function renderTarget(
     const suggestions = target.piece ? [] : closestNames(target.query);
     return { ok: false, error, suggestions };
   }
-  if (target.kind === "page") {
-    const markdown = applyViewMode(renderPageMarkdown(target.page, undefined, undefined, framework), options);
-    return {
-      ok: true,
-      name: target.page.title,
-      url: docsUrl(target.page.href),
-      markdown,
-      dedupeKey: `page:${target.page.href}`,
-    };
-  }
+  if (target.kind === "page") return renderSlug(target.page, framework, options);
   const { piece, page } = target;
   const otherLabel = !options.full ? otherFrameworkLabel(piece, framework) : undefined;
   const usePage = page !== undefined && (options.full || isPrimaryPiece(piece, page));

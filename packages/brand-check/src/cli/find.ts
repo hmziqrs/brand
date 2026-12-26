@@ -6,6 +6,7 @@ import {
   choiceAvoiding,
   closestNames,
   docsUrl,
+  pageForSlug,
   pieceNamed,
   primitiveOf,
   registryFamilies,
@@ -14,6 +15,7 @@ import {
   usageOf,
   type Choice,
   type Family,
+  type PageUse,
   type Piece,
   type Recipe,
 } from "./registry.ts";
@@ -227,8 +229,24 @@ function avoidedPiece(need: string): string | undefined {
   return choices.flatMap((choice) => choice.avoid).find((name) => joinedWords(name) === wanted);
 }
 
+function pageMatch(use: PageUse, framework: Framework): Match {
+  const page = pageForSlug(use.page);
+  return {
+    title: use.as,
+    name: use.as,
+    replaces: [],
+    driver: null,
+    recipe: `bunx hmziq-brand show ${use.as}`,
+    svelte: framework === "astro" ? null : use.import,
+    astro: framework === "svelte" ? null : use.import,
+    docs: page ? docsUrl(page.href) : null,
+    score: 100,
+  };
+}
+
 function choiceMatches(choice: Choice, framework: Framework, withProps: boolean): Match[] {
   return choice.use.flatMap((use) => {
+    if (use.page !== undefined) return [{ ...pageMatch(use, framework), use: use.for, rule: choice.rule }];
     const primitive = pieceNamed(use.piece) ?? null;
     const entry = { label: usageOf(use), primitive, replaces: [], driver: null, recipe: null, score: 100 };
     if (!supportsFramework(entry, framework)) return [];
