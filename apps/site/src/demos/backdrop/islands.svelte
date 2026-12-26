@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { BitsConfig } from "bits-ui";
 	import type { Component } from "svelte";
+	import ContourFieldDemo from "./contour-field.svelte";
 	import DiagonalHatchDemo from "./diagonal-hatch.svelte";
 	import DotFieldDemo from "./dot-field.svelte";
 	import HeatFieldDemo from "./heat-field.svelte";
@@ -10,6 +11,7 @@
 	import WashGlowDemo from "./wash-glow.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
+		"contour-field": ContourFieldDemo,
 		"diagonal-hatch": DiagonalHatchDemo,
 		"dot-field": DotFieldDemo,
 		"heat-field": HeatFieldDemo,

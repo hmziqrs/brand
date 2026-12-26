@@ -177,6 +177,10 @@
         "title": "DotField",
         "text": "مساحة canvas من النقاط تبرز حول مؤشر الفأرة"
       },
+      "contour-field": {
+        "title": "ContourField",
+        "text": "خطوط كنتورية بتظليل WebGL بألوان الهوية ترتفع تحت مؤشر الفأرة"
+      },
       "heat-field": {
         "title": "HeatField",
         "text": "توهّج حراري على canvas يتتبع مؤشر الفأرة بألوان الهوية"

@@ -66,6 +66,7 @@ export type FooterShellProps = {
   family?: boolean | FooterFamilyProps;
   size?: ContainerSize;
   credit?: boolean;
+  veil?: boolean;
 };
 
 export type FooterBrandProps = {

@@ -16,6 +16,7 @@
 	import DiagonalHatch from "./diagonal-hatch.svelte";
 	import CopyRow from "./copy-row.svelte";
 	import FitWordmark from "./fit-wordmark.svelte";
+	import ContourField from "./contour-field.svelte";
 	import HeatField from "./heat-field.svelte";
 	import Tag from "./tag.svelte";
 	import FooterShell from "./footer-shell.svelte";
@@ -67,6 +68,8 @@
 
 	const variant = $derived(variantProp ?? (backdrop === "none" ? config.footer.variant : "columns"));
 	const backdropOn = $derived(backdrop !== "none");
+	const contour = $derived(backdrop === "contour");
+	const actions = $derived(backdrop === "heat" || contour);
 	const wordmark = $derived(wordmarkProp ?? config.wordmark);
 	const maker = $derived(makerProp === false ? undefined : (makerProp ?? config.maker));
 	const lede = $derived(ledeProp ?? config.tagline);
@@ -111,6 +114,9 @@
 
 {#snippet stageContent()}
 	{#if stageProp}{@render stageProp()}
+	{:else if contour}
+		<ContourField />
+		<div data-slot="footer-floor"></div>
 	{:else}<DiagonalHatch class="-z-10 opacity-35" />{/if}
 {/snippet}
 
@@ -124,6 +130,11 @@
 				<FitWordmark name={wordmark} max={88} glint={config.material ?? true} />
 			</Container>
 		</div>
+	{:else if contour}
+		<div data-slot="footer-clearing" aria-hidden="true"></div>
+		<Container {size} class="relative">
+			<FitWordmark name={wordmark} max={88} glint />
+		</Container>
 	{/if}
 {/snippet}
 
@@ -138,7 +149,7 @@
 	{/if}
 {/snippet}
 
-{#snippet heatLegalAfter()}
+{#snippet asideLegalAfter()}
 	{#if aside}{#if legalText}{" · "}{/if}{aside}{/if}{@render legalAfterProp?.()}
 {/snippet}
 
@@ -146,13 +157,14 @@
 	data-slot="site-footer"
 	data-variant={variant}
 	data-backdrop={backdropOn ? backdrop : undefined}
-	data-pointer-host={stageProp || calm ? "" : undefined}
+	data-pointer-host={stageProp || calm || contour ? "" : undefined}
+	veil={contour}
 	family={resolvedFamily}
 	{size}
 	{credit}
 	legal={legalProp}
-	legalAfter={backdrop === "heat" && aside ? heatLegalAfter : legalAfterProp}
-	stage={stageProp || calm ? stageContent : undefined}
+	legalAfter={actions && aside ? asideLegalAfter : legalAfterProp}
+	stage={stageProp || calm || contour ? stageContent : undefined}
 	children={footerChildren}
 	class={cn(backdrop === "heat" && "overflow-hidden", className)}
 	{...rest}
@@ -167,7 +179,7 @@
 			</p>
 		{/if}
 		{#if full}{@render introProp?.()}{/if}
-		{#if backdrop === "heat" && command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />{/if}
+		{#if actions && command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />{/if}
 		{#if statusTag}<Tag tone="green" marker href={statusTag.href} target={statusTag.href ? "_blank" : undefined} rel={statusTag.href ? "noopener noreferrer" : undefined} class="self-start">{statusTag.label}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}

@@ -6,11 +6,13 @@
 	import Container from "$brand/blocks/site/container.svelte";
 	import FooterBottom from "./footer-bottom.svelte";
 	import FooterFamily from "./footer-family.svelte";
+	import "@hmziqrs/brand-core/footer-veil.css";
 
 	let {
 		family = true,
 		size = "wide",
 		credit = true,
+		veil = false,
 		stage,
 		brand,
 		columns,
@@ -35,19 +37,21 @@
 	const familyProps = $derived(typeof family === "object" ? family : {});
 </script>
 
-<footer data-slot="footer-shell" class={cn("relative border-t border-border bg-background text-foreground", stage && "isolate overflow-hidden", className)} {...rest}>
+<footer data-slot="footer-shell" data-veil={veil ? "" : undefined} class={cn("relative bg-background text-foreground", !veil && "border-t border-border", stage && "isolate overflow-hidden", className)} {...rest}>
 	{#if stage}<div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10 overflow-hidden">{@render stage()}</div>{/if}
-	<Container {size} class="flex flex-col gap-16 pt-16">
-		{#if brand || columns}
-			<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-				<div class="flex min-w-0 flex-col gap-6">{@render brand?.()}</div>
-				{@render columns?.()}
-			</div>
-		{/if}
-		{#if family}<FooterFamily {...familyProps} class="border-t border-border pt-8" />{/if}
-	</Container>
+	<div data-slot="footer-body" class={veil ? undefined : "contents"}>
+		<Container {size} class="flex flex-col gap-16 pt-16">
+			{#if brand || columns}
+				<div data-slot="footer-lead" class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+					<div class="flex min-w-0 flex-col gap-6">{@render brand?.()}</div>
+					{@render columns?.()}
+				</div>
+			{/if}
+			{#if family}<FooterFamily {...familyProps} class={veil ? undefined : "border-t border-border pt-8"} />{/if}
+		</Container>
+	</div>
 	{@render children?.()}
-	<Container {size} class="mt-12 pb-12">
-		<FooterBottom {credit} {legal} {legalAfter} {end} />
+	<Container {size} class={cn("mt-12 pb-12", veil && "relative")}>
+		<FooterBottom {credit} {legal} {legalAfter} {end} class={veil ? "border-t-0" : undefined} />
 	</Container>
 </footer>

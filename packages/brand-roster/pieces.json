@@ -3296,8 +3296,8 @@
       "name": "SiteFooter",
       "group": "brand",
       "job": "sections/site-footer",
-      "visual": "Footer with brand, link columns, socials and an optional heat backdrop",
-      "sharedJobReason": "Default column footer. The heat backdrop adds a drifting field with the site name standing in it",
+      "visual": "Footer with brand, link columns, socials and an optional heat or contour backdrop",
+      "sharedJobReason": "Default column footer. The heat backdrop adds a drifting field with the site name standing in it, the contour backdrop runs contour lines behind a frosted footer",
       "astro": "site-footer",
       "svelteFile": "components/site-footer.svelte",
       "svelteItem": "site-footer",
@@ -3320,6 +3320,20 @@
       "props": "DotFieldProps",
       "role": "primitive",
       "docs": "/docs/components/backdrop/#dot-field"
+    },
+    {
+      "name": "ContourField",
+      "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "WebGL topographic lines in brand colours that rise under the pointer",
+      "sharedJobReason": "Drifting contour lines behind SiteFooter backdrop contour",
+      "astro": "contour-field",
+      "svelteFile": "components/contour-field.svelte",
+      "svelteItem": "contour-field",
+      "astroItem": "contour-field",
+      "props": "ContourFieldProps",
+      "role": "primitive",
+      "docs": "/docs/components/backdrop/#contour-field"
     },
     {
       "name": "HeatField",

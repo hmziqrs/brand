@@ -10,6 +10,7 @@ import { brandkit_kit_footer_follow_rss } from "$paraglide/messages/brandkit_kit
 import Container from "#brand/blocks/site/container.astro";
 import CopyRow from "./copy-row.astro";
 import FitWordmark from "./fit-wordmark.astro";
+import ContourField from "./contour-field.astro";
 import HeatField from "./heat-field.astro";
 import Tag from "./tag.astro";
 import Wordmark from "./wordmark.astro";
@@ -52,6 +53,8 @@ const {
 
 const variant = variantProp ?? (backdrop === "none" ? config.footer.variant : "columns");
 const backdropOn = backdrop !== "none";
+const contour = backdrop === "contour";
+const actions = backdrop === "heat" || contour;
 const wordmark = wordmarkProp ?? config.wordmark;
 const maker = makerProp === false ? undefined : (makerProp ?? config.maker);
 const lede = ledeProp ?? config.tagline;
@@ -101,14 +104,22 @@ const signed = full && Boolean(signature) && !backdropOn;
   data-slot={dataSlot}
   data-variant={variant}
   data-backdrop={backdropOn ? backdrop : undefined}
-  data-pointer-host={stageHtml || calm ? "" : undefined}
+  data-pointer-host={stageHtml || calm || contour ? "" : undefined}
+  veil={contour}
   family={resolvedFamily}
   size={size}
   credit={creditProp}
   class={cn(backdrop === "heat" && "overflow-hidden", className ?? undefined)}
 >
   <Fragment slot="stage">
-    {stageHtml ? <Fragment set:html={stageHtml} /> : calm && <DiagonalHatch class="-z-10 opacity-35" />}
+    {stageHtml && <Fragment set:html={stageHtml} />}
+    {!stageHtml && contour && (
+      <Fragment>
+        <ContourField />
+        <div data-slot="footer-floor"></div>
+      </Fragment>
+    )}
+    {!stageHtml && !contour && calm && <DiagonalHatch class="-z-10 opacity-35" />}
   </Fragment>
   <Fragment slot="brand">
     <FooterBrand site={wordmark} maker={calm || backdropOn ? maker : undefined} href={href} />
@@ -125,7 +136,7 @@ const signed = full && Boolean(signature) && !backdropOn;
       </p>
     )}
     {full && Astro.slots.has("intro") && <slot name="intro" />}
-    {backdrop === "heat" && command && <CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />}
+    {actions && command && <CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />}
     {statusTag && <Tag tone="green" marker href={statusTag.href} target={statusTag.href ? "_blank" : undefined} rel={statusTag.href ? "noopener noreferrer" : undefined} class="self-start">{statusTag.label}</Tag>}
   </Fragment>
   <Fragment slot="columns">
@@ -146,9 +157,9 @@ const signed = full && Boolean(signature) && !backdropOn;
     )}
   </Fragment>
   {(legalHtml || legal?.trim()) && <Fragment slot="legal">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}</Fragment>}
-  {((backdrop === "heat" && aside) || resolvedLegalAfter) && (
+  {((actions && aside) || resolvedLegalAfter) && (
     <Fragment slot="legalAfter">
-      {backdrop === "heat" && aside && (
+      {actions && aside && (
         <Fragment>
           {legalPresent ? " · " : ""}
           {aside}
@@ -171,6 +182,14 @@ const signed = full && Boolean(signature) && !backdropOn;
         <FitWordmark name={wordmark} max={88} glint={config.material ?? true} />
       </Container>
     </div>
+  )}
+  {contour && (
+    <Fragment>
+      <div data-slot="footer-clearing" aria-hidden="true"></div>
+      <Container size={size} class="relative">
+        <FitWordmark name={wordmark} max={88} glint />
+      </Container>
+    </Fragment>
   )}
   {signed && typeof signature === "string" && (
     <Container size={size} class="mt-12">

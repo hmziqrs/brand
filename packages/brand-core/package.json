@@ -26,6 +26,7 @@
     "book.css",
     "logo.css",
     "glass.css",
+    "footer-veil.css",
     "materials.css",
     "resolve-title.css",
     "sources.css",
@@ -55,6 +56,7 @@
     "./book.css": "./book.css",
     "./logo.css": "./logo.css",
     "./glass.css": "./glass.css",
+    "./footer-veil.css": "./footer-veil.css",
     "./materials.css": "./materials.css",
     "./resolve-title.css": "./resolve-title.css",
     "./sources.css": "./sources.css",
@@ -412,6 +414,10 @@
     "./motion/dither-name": {
       "types": "./dist/motion/dither-name.d.ts",
       "default": "./dist/motion/dither-name.js"
+    },
+    "./motion/contour-field": {
+      "types": "./dist/motion/contour-field.d.ts",
+      "default": "./dist/motion/contour-field.js"
     },
     "./motion/dot-field": {
       "types": "./dist/motion/dot-field.d.ts",
