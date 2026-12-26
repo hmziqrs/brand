@@ -1,4 +1,28 @@
-# @hmziqrs/brand-svelte
+<p align="center">
+  <a href="https://brand.hmziq.rs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hmziqrs/brand/master/assets/logos/exports/hmziq/lockup.svg" />
+      <img src="https://raw.githubusercontent.com/hmziqrs/brand/master/assets/logos/exports/hmziq/lockup-light.svg" alt="hmziq" height="48" />
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">@hmziqrs/brand-svelte</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@hmziqrs/brand-svelte"><img src="https://img.shields.io/npm/v/@hmziqrs/brand-svelte?style=flat-square&labelColor=0a0a0a&color=f38230&label=npm" alt="npm version" /></a>
+  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f38230?style=flat-square&labelColor=0a0a0a&logo=bun&logoColor=white" alt="Bun 1.5" /></a>
+  <a href="https://svelte.dev"><img src="https://img.shields.io/badge/Svelte-5-f38230?style=flat-square&labelColor=0a0a0a&logo=svelte&logoColor=white" alt="Svelte 5" /></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.1%2B-f38230?style=flat-square&labelColor=0a0a0a&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.1 or newer" /></a>
+  <a href="https://github.com/hmziqrs/brand/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-free_for_personal_use-f38230?style=flat-square&labelColor=0a0a0a" alt="License: free for personal use" /></a>
+</p>
+
+<p align="center">
+  <a href="https://brand.hmziq.rs"><b>Website</b></a> ·
+  <a href="https://brand.hmziq.rs/docs/"><b>Docs</b></a> ·
+  <a href="https://github.com/hmziqrs/brand"><b>GitHub</b></a> ·
+  <a href="https://github.com/hmziqrs/brand/blob/master/CHANGELOG.md"><b>Changelog</b></a>
+</p>
 
 The hmziq brand kit for SvelteKit, built on [shadcn-svelte](https://shadcn-svelte.com).
 

@@ -1,4 +1,26 @@
-# @hmziqrs/brand-check
+<p align="center">
+  <a href="https://brand.hmziq.rs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hmziqrs/brand/master/assets/logos/exports/hmziq/lockup.svg" />
+      <img src="https://raw.githubusercontent.com/hmziqrs/brand/master/assets/logos/exports/hmziq/lockup-light.svg" alt="hmziq" height="48" />
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">@hmziqrs/brand-check</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@hmziqrs/brand-check"><img src="https://img.shields.io/npm/v/@hmziqrs/brand-check?style=flat-square&labelColor=0a0a0a&color=f38230&label=npm" alt="npm version" /></a>
+  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f38230?style=flat-square&labelColor=0a0a0a&logo=bun&logoColor=white" alt="Bun 1.5" /></a>
+  <a href="https://github.com/hmziqrs/brand/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-free_for_personal_use-f38230?style=flat-square&labelColor=0a0a0a" alt="License: free for personal use" /></a>
+</p>
+
+<p align="center">
+  <a href="https://brand.hmziq.rs"><b>Website</b></a> ·
+  <a href="https://brand.hmziq.rs/docs/"><b>Docs</b></a> ·
+  <a href="https://github.com/hmziqrs/brand"><b>GitHub</b></a> ·
+  <a href="https://github.com/hmziqrs/brand/blob/master/CHANGELOG.md"><b>Changelog</b></a>
+</p>
 
 The hmziq brand rules as a check: theme colors only, no movement on hover, no
 mono or tracked uppercase labels, spacing and type on the scale, nothing above a
@@ -12,10 +34,7 @@ bun add -D oxlint-tsgolint   # optional: type-aware lint rules
 bunx hmziq-brand init
 ```
 
-The `hmziq-brand` command runs on Node 22.18 or later and on Bun. That is
-the first Node that strips types by default, which `brand.config.ts` and
-`oxlint.config.ts` need. With type stripping turned off, `init` writes
-`.mjs` files instead.
+The `hmziq-brand` command runs on Bun.
 
 ## Commands
 
