@@ -27,6 +27,7 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 ## 3. Page Structure, i18n, and Hygiene
 
 - **Page opening (`above-h1`):** Nothing above `<h1>` inside `<main>` (no eyebrows, kickers, or badges).
+- **Social images (hard rule):** Social images always come from `renderOgPng` (`@hmziqrs/brand-core/og`). Never build one by hand, and never copy an existing `og.png`. A real logo goes in `og.logo` or the card's `logo`, and a picture behind the card in `background` (`bunx hmziq-brand show renderOgPng`).
 - **One choice per job (hard rule):** Use the piece `find` marks as the one to use. A variant existing in the kit is not a reason to use it.
 - **Hero and closing band:** `HeroShell` opens a landing page and `<Section band="orange">` closes it. `find` and `show` warn about the pieces not to use.
 - **Screens of an app:** draw them in HTML from the repository's own data (theme files, locale strings) when it has any. Otherwise use a real capture in dark and light with `<ThemedImage image={{ src: light, alt }} dark={dark} />`. Never one screenshot per theme, and never invented output.

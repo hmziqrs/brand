@@ -6,6 +6,23 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- The social image template takes a `logo`, an SVG string or `{ data, mime }`, drawn in place of the letter tile, and a `background` image with a left fade you can set. `renderOgPng`, `ogCardFor` and `signedCard` take both, and `site.og` takes `logo` and `logoSize`. Cards without them look as before.
+- `hmziq-brand find` answers "og image", "social card", "link preview image" and similar needs with `renderOgPng`, and `show renderOgPng` explains how to draw one.
+- `brand.hmziq.rs` has a Social images guide.
+- `new-project` takes `--description`.
+
+### Changed
+
+- **Breaking:** the social images in the kit's exports use the current template. The old layout with the large letter tile is gone.
+  - Migrate: if a site has a static `og.png` copied from the old exports, delete it and draw the image with `renderOgPng`.
+
+### Fixed
+
+- A new project's social image and its alt text no longer carry the starter's description or "by Example author".
+- `new-project` no longer says to replace `og.png`, which the build draws.
+
 ## [0.5.5] - 2026-12-26
 
 _A contour line footer, and page views counted once._

@@ -90,7 +90,7 @@ Load `skills/brand-ui/SKILL.md` for shared discovery, import, token, motion, `ab
 - **Full-page embeds** (e.g. `/api-docs`): use `min-height`, never fixed `100vh`, so `SiteFooter` never overlaps overflow.
 - **URLs & SEO:** match internal links to trailing-slash canonical URLs; exclude drafts from production builds.
 - **Localization:** use real locale URL prefixes (`/ar/...`, `/zh/...`, base locale at `/`). Never use `localStorage`, cookies, or `?lang=` query params. Wire `createI18nMiddleware`, `[locale]` routes, default `LocaleSwitcher` URLs (do not override `hrefFor` to `?lang=` or `#` outside isolated component demos), `localizedSitemap`, and `siteChrome` with `brandkit_pages_nav_*` so nav, footer, and CTA labels translate per locale.
-- **Social images:** one per page (`shared-og`). The layout sets `image: { src: ogPathFor(path), ...OG_SIZE, alt: title }`, and the build draws each file at that path with `ogCardFor` and `renderOgPng`. All four are in `@hmziqrs/brand-core/og`.
+- **Social images:** one per page (`shared-og`). The layout sets `image: { src: ogPathFor(path), ...OG_SIZE, alt: title }`, and the build draws each file at that path with `ogCardFor` and `renderOgPng`. All four are in `@hmziqrs/brand-core/og`. This is the only way to make a social image: never build one by hand or copy an existing `og.png`, and delete any static `og.png` the build should draw. A real logo goes in `og.logo`, and a picture behind the card in the entry's `background` (`bunx hmziq-brand show renderOgPng`).
 - **Changelog:** single root `CHANGELOG.md` (Keep a Changelog) via `changelogPage` (`@hmziqrs/brand-core/changelog`), driving the footer badge and CI release deploys.
 
 ## 8. Deployment (Cloudflare Workers)
