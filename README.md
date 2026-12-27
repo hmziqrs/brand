@@ -9,19 +9,19 @@
 <h1 align="center">hmziq brand</h1>
 
 <p align="center">
-  <a href="https://github.com/hmziqrs/brand/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hmziqrs/brand/ci.yml?branch=master&style=flat-square&labelColor=0a0a0a&label=ci" alt="CI status" /></a>
-  <a href="https://github.com/hmziqrs/brand/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/hmziqrs/brand/publish.yml?style=flat-square&labelColor=0a0a0a&label=release" alt="Release status" /></a>
-  <a href="https://www.npmjs.com/package/@hmziqrs/brand-core"><img src="https://img.shields.io/npm/v/@hmziqrs/brand-core?style=flat-square&labelColor=0a0a0a&color=f38230&label=npm" alt="npm version" /></a>
-  <a href="https://brand.hmziq.rs"><img src="https://img.shields.io/badge/website-brand.hmziq.rs-f38230?style=flat-square&labelColor=0a0a0a" alt="Website: brand.hmziq.rs" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-free_for_personal_use-f38230?style=flat-square&labelColor=0a0a0a" alt="License: free for personal use" /></a>
+  <a href="https://github.com/hmziqrs/brand/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hmziqrs/brand/ci.yml?branch=master&label=ci" alt="CI status" /></a>
+  <a href="https://github.com/hmziqrs/brand/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/hmziqrs/brand/publish.yml?label=release" alt="Release status" /></a>
+  <a href="https://www.npmjs.com/package/@hmziqrs/brand-core"><img src="https://img.shields.io/npm/v/@hmziqrs/brand-core?label=npm&color=cb3837" alt="npm version" /></a>
+  <a href="https://brand.hmziq.rs"><img src="https://img.shields.io/badge/website-brand.hmziq.rs-f38230" alt="Website: brand.hmziq.rs" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-free_for_personal_use-blue" alt="License: free for personal use" /></a>
 </p>
 
 <p align="center">
-  <a href="https://svelte.dev"><img src="https://img.shields.io/badge/Svelte-5-f38230?style=flat-square&labelColor=0a0a0a&logo=svelte&logoColor=white" alt="Svelte 5" /></a>
-  <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7-f38230?style=flat-square&labelColor=0a0a0a&logo=astro&logoColor=white" alt="Astro 7" /></a>
-  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.1%2B-f38230?style=flat-square&labelColor=0a0a0a&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.1 or newer" /></a>
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-6.0-f38230?style=flat-square&labelColor=0a0a0a&logo=typescript&logoColor=white" alt="TypeScript 6.0" /></a>
-  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f38230?style=flat-square&labelColor=0a0a0a&logo=bun&logoColor=white" alt="Bun 1.5" /></a>
+  <a href="https://svelte.dev"><img src="https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white" alt="Svelte 5" /></a>
+  <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7-bc52ee?logo=astro&logoColor=white" alt="Astro 7" /></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.1%2B-06b6d4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.1 or newer" /></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white" alt="TypeScript 6.0" /></a>
+  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f472b6?logo=bun&logoColor=white" alt="Bun 1.5" /></a>
 </p>
 
 <p align="center">

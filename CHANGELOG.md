@@ -6,6 +6,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-27
+
+_New README badges._
+
+### Changed
+
+- The badges in the root and package READMEs are rounded, with gray labels and a color for each tool.
+- 0.6.1 was not published to npm, so its README changes ship in this release.
+
 ## [0.6.1] - 2026-12-27
 
 _New READMEs, with an animated before and after._
@@ -885,8 +894,9 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.1...HEAD
-[0.6.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.0...@hmziqrs/brand-core@0.6.1
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.2...HEAD
+[0.6.2]: https://github.com/hmziqrs/brand/compare/c2fd4585...@hmziqrs/brand-core@0.6.2
+[0.6.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.0...c2fd4585
 [0.6.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.5...@hmziqrs/brand-core@0.6.0
 [0.5.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.4...@hmziqrs/brand-core@0.5.5
 [0.5.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.3...@hmziqrs/brand-core@0.5.4
