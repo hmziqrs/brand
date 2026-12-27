@@ -10,9 +10,9 @@
 <h1 align="center">@hmziqrs/brand-check</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@hmziqrs/brand-check"><img src="https://img.shields.io/npm/v/@hmziqrs/brand-check?style=flat-square&labelColor=0a0a0a&color=f38230&label=npm" alt="npm version" /></a>
-  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f38230?style=flat-square&labelColor=0a0a0a&logo=bun&logoColor=white" alt="Bun 1.5" /></a>
-  <a href="https://github.com/hmziqrs/brand/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-free_for_personal_use-f38230?style=flat-square&labelColor=0a0a0a" alt="License: free for personal use" /></a>
+  <a href="https://www.npmjs.com/package/@hmziqrs/brand-check"><img src="https://img.shields.io/npm/v/@hmziqrs/brand-check?label=npm&color=cb3837" alt="npm version" /></a>
+  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f472b6?logo=bun&logoColor=white" alt="Bun 1.5" /></a>
+  <a href="https://github.com/hmziqrs/brand/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-free_for_personal_use-blue" alt="License: free for personal use" /></a>
 </p>
 
 <p align="center">
