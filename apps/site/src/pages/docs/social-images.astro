@@ -3,7 +3,13 @@ import Bullets from "#brand/blocks/site/bullets.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CodeBlock from "#brand/components/code-block.astro";
-import { docsPage, SOCIAL_IMAGES_EXAMPLE, SOCIAL_IMAGES_OPTIONS_EXAMPLE, SOCIAL_IMAGES_TEXT } from "@hmziqrs/brand-roster/docs";
+import {
+  docsPage,
+  SOCIAL_COVERS_EXAMPLE,
+  SOCIAL_IMAGES_EXAMPLE,
+  SOCIAL_IMAGES_OPTIONS_EXAMPLE,
+  SOCIAL_IMAGES_TEXT,
+} from "@hmziqrs/brand-roster/docs";
 import { getLocale } from "$paraglide/runtime.js";
 import DocsLayout from "#src/components/docs/docs-layout.astro";
 import { docsGuidePack } from "#src/lib/docs-i18n.ts";
@@ -18,6 +24,7 @@ const text = pack ?? SOCIAL_IMAGES_TEXT;
 const sections = [
   { id: "draw-it", label: pack?.sections["draw-it"] ?? "Draw it" },
   { id: "logo-and-background", label: pack?.sections["logo-and-background"] ?? "Logo and background" },
+  { id: "profile-covers", label: pack?.sections["profile-covers"] ?? "Profile covers" },
 ];
 ---
 
@@ -34,5 +41,10 @@ const sections = [
     <SectionHead as="h2" id="logo-and-background" title={sections[1].label} size="md" />
     <Bullets items={[...text.options]} />
     <CodeBlock lang="typescript" code={SOCIAL_IMAGES_OPTIONS_EXAMPLE} />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="profile-covers" title={sections[2].label} size="md" />
+    <Bullets items={[...text.covers]} />
+    <CodeBlock lang="typescript" code={SOCIAL_COVERS_EXAMPLE} />
   </section>
 </DocsLayout>

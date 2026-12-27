@@ -83,7 +83,7 @@ if (added.length) {
 console.log(`Export snapshot matches (${current.length} paths).`);
 
 const coreDir = join(root, "packages/brand-core");
-const social = ["banners", "og", "parts", "settings", "signed", "thumbnail"];
+const social = ["banners", "og", "parts", "settings", "signed", "site-cover", "thumbnail"];
 const coreRequired = [
   "assets/fonts/onest-latin-400-normal.ttf",
   "assets/fonts/onest-latin-500-normal.ttf",

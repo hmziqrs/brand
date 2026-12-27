@@ -6,6 +6,20 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-27
+
+_Facebook and X covers from one template._
+
+### Added
+
+- `renderCoverPng` in `@hmziqrs/brand-core/og` draws the cover of a Facebook page (1702 by 630) or an X profile (1500 by 500): the site name in the middle, over an optional `background` image that fades from the center. On Facebook the name stays in the middle third, so phone and computer crops keep it. `COVER_SIZES` has both sizes.
+- `hmziq-brand find` answers "facebook cover", "x header", "cover photo" and similar needs with `renderCoverPng`.
+- The Social images guide has a Profile covers section.
+
+### Fixed
+
+- The title of `WindowChrome`, and of the product, terminal and drag windows built on it, sits in the middle of the window. It was centered in the space left beside the dots.
+
 ## [0.6.2] - 2026-12-27
 
 _New README badges._
@@ -894,7 +908,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.2...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.3...HEAD
+[0.6.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.2...@hmziqrs/brand-core@0.6.3
 [0.6.2]: https://github.com/hmziqrs/brand/compare/c2fd4585...@hmziqrs/brand-core@0.6.2
 [0.6.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.0...c2fd4585
 [0.6.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.5.5...@hmziqrs/brand-core@0.6.0

@@ -50,6 +50,7 @@ export interface GuidePack {
     intro: string;
     draw: string;
     options: string[];
+    covers: string[];
   };
   upgrade: {
     sections: Record<string, string>;

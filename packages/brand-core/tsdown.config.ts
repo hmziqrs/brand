@@ -3,7 +3,7 @@ import { defineConfig } from "tsdown";
 
 // why: the export map points at dist/, so plain Node must load it; Node refuses to strip types under node_modules.
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
-const social = ["banners", "og", "parts", "settings", "signed", "thumbnail"];
+const social = ["banners", "og", "parts", "settings", "signed", "site-cover", "thumbnail"];
 const entry: Record<string, string> = Object.fromEntries(
   Object.values(pkg.exports as Record<string, string | Record<string, string>>)
     .flatMap((target) => (typeof target === "string" ? [target] : Object.values(target)))

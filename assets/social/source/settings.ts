@@ -1,4 +1,5 @@
 import type { SignedCard } from "./signed.ts";
+import { siteCovers } from "./site-cover.ts";
 
 export const sizes = {
   og: { width: 1200, height: 630 },
@@ -8,6 +9,7 @@ export const sizes = {
   avatar: 400,
   xHeader: { width: 1500, height: 500 },
   linkedinBackground: { width: 1584, height: 396 },
+  facebookCover: { width: siteCovers.facebook.width, height: siteCovers.facebook.height },
   githubPreview: { width: 1280, height: 640 },
   thumbnail: { width: 3840, height: 2160 },
 } as const;

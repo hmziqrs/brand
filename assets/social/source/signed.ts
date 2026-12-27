@@ -170,17 +170,20 @@ function cover(ctx: Ctx, page: Page, c: NonNullable<SignedCard["cover"]>, W: num
   ].join("\n");
 }
 
-function backdrop(ctx: Ctx, page: Page, image: SignedBackground, W: number, H: number): string[] {
+type BackdropBox = { width: number; height: number; from: "left" | "center" };
+
+export function backdrop(ctx: Ctx, page: Page, image: SignedBackground, box: BackdropBox): string[] {
+  const { width: W, height: H, from } = box;
   const picture = `<image href="${dataUrl(image)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`;
   const stops = image.fade ?? backgroundFade;
   if (stops.length === 0) return [picture];
   const hex = svgHex(ctx, ctx.color(page, "background"));
   const list = stops.map((s) => `<stop offset="${s.at}" stop-color="${hex}" stop-opacity="${s.opacity}"/>`).join("");
-  return [
-    picture,
-    `<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${list}</linearGradient></defs>`,
-    `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#fade)"/>`,
-  ];
+  const gradient =
+    from === "left"
+      ? `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${list}</linearGradient>`
+      : `<radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${W / 2} ${H / 2}) scale(${round(0.4133 * W)} ${H / 2})">${list}</radialGradient>`;
+  return [picture, `<defs>${gradient}</defs>`, `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#fade)"/>`];
 }
 
 function trimmed(ctx: Ctx, svg: string): SignedImage {
@@ -287,7 +290,7 @@ export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
   const out: string[] = [background(ctx, page, W, H)];
   const inner = W - 2 * pad;
 
-  if (card.background) out.push(...backdrop(ctx, page, card.background, W, H));
+  if (card.background) out.push(...backdrop(ctx, page, card.background, { width: W, height: H, from: "left" }));
   if (card.cover) out.push(cover(ctx, page, card.cover, W, H));
   else if (card.rings) {
     const box = signed.rings.box;
