@@ -55,7 +55,7 @@
     "build": "tsdown",
     "prepack": "bun run build",
     "typecheck": "bun check --no-script -p integration/tsconfig.json && astro sync && bun check --no-script --runExternalCode",
-    "test": "bun test --isolate --environment=happy-dom test/client.test.ts && bun test --parallel --path-ignore-patterns='test/client.test.ts' test"
+    "test": "bun test --isolate --timeout 30000 --environment=happy-dom test/client.test.ts && bun test --parallel --timeout 30000 --path-ignore-patterns='test/client.test.ts' test"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "catalog:",

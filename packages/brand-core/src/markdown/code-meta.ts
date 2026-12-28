@@ -50,7 +50,8 @@ function tokenize(highlighter: HighlighterCore, code: string, lang: string | und
   const canonical = canonicalLang(lang);
   if (canonical && canonical !== "plaintext") {
     try {
-      return highlighter.codeToTokens(code, { lang: canonical, theme: "brand" }).tokens;
+      const tokenizeTimeLimit = typeof window === "undefined" ? 5000 : undefined;
+      return highlighter.codeToTokens(code, { lang: canonical, theme: "brand", tokenizeTimeLimit }).tokens;
     } catch {}
   }
   return code.split("\n").map((line) => [{ content: line }]);
