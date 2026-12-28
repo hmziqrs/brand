@@ -373,7 +373,7 @@ function bunfigContent(): string {
     string,
     unknown
   >;
-  const rules = {
+  const rules: Record<string, unknown> = {
     ...(isRecord(basePreset.rules) ? basePreset.rules : {}),
     ...(isRecord(typeAwarePreset.rules) ? typeAwarePreset.rules : {}),
   };

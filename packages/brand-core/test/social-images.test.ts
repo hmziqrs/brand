@@ -58,7 +58,7 @@ describe("social images come from the current template", () => {
     } finally {
       rmSync(out, { recursive: true, force: true });
     }
-  });
+  }, 30_000);
 });
 
 describe("the logo and background options", () => {

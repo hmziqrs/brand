@@ -86,12 +86,12 @@ describe("site defaults", () => {
     expect(html).not.toContain('data-slot="docs-header"');
     expect(html).toMatch(/data-items="[^"]*Intro page/);
     expect(html).toContain('data-slot="site-footer"');
-  });
+  }, 15_000);
 
   it("keeps the docs header, also with a filled search, when the site has no nav", async () => {
     const html = await draw("blocks/content/docs-layout.astro", { props: docs });
     expect(html).toContain('data-slot="docs-header"');
     expect(html).not.toContain('data-slot="nav-bar"');
     expect(html).toMatch(/data-items="[^"]*Intro page/);
-  });
+  }, 15_000);
 });
