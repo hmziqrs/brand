@@ -28,7 +28,7 @@ const copy = shellCopy();
 const localizedHref = (slug: string) => hrefForSlug(slug, locale);
 ---
 
-<Site title={page.title} description={page.visual} closing={false} twins={{ md: rawPage.md }}>
+<Site title={page.title} description={page.visual} closing={false} twins={locale === "en" ? { md: rawPage.md } : undefined}>
   <DocsSearch slot="nav-end" items={searchItems} slash={false} />
   <Container size="wide">
     <ReadingShell labels={{ menu: copy.menu, contents: copy.contents }}>

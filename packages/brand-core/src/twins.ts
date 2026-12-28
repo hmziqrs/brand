@@ -3,6 +3,7 @@ import type { TrailingSlash } from "./paths.ts";
 import {
   absoluteEntryUrl,
   bodyFor,
+  entryTitle,
   indexEntries,
   localizedEntryPath,
   stripFrontmatter,
@@ -78,11 +79,6 @@ function moreLinks(input: PageMarkdownInput): { title: string; href: string }[] 
     out.push({ title: item.title, href });
   }
   return out;
-}
-
-function entryTitle(entry: SiteEntry, locale: string | undefined): string {
-  const raw = locale ? entry.titles?.[locale]?.trim() : undefined;
-  return raw !== undefined && raw.length > 0 ? raw : entry.title;
 }
 
 export function pageMarkdown(input: PageMarkdownInput): string {

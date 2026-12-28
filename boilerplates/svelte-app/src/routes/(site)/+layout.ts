@@ -68,6 +68,7 @@ export const load: LayoutLoad = async ({ url, params }) => {
   let title: string = siteName;
   let description: string | undefined = site.description;
   let presentLocales: string[] | undefined;
+  let missingPost = false;
   const groupsOf = async () =>
     groupTranslations(
       (await blogEntries()).filter((entry) => !entry.metadata.draft),
@@ -86,6 +87,8 @@ export const load: LayoutLoad = async ({ url, params }) => {
     if (found) {
       title = titleFor(found.entry.metadata.title);
       description = found.entry.metadata.description;
+    } else {
+      missingPost = true;
     }
     const group = (await groupsOf()).find((candidate) => candidate.slug === params.slug);
     presentLocales = group ? Object.keys(group.byLocale) : undefined;
@@ -104,7 +107,7 @@ export const load: LayoutLoad = async ({ url, params }) => {
       groups.some((group) => (group.byLocale[candidate]?.metadata.tags ?? []).includes(label)),
     );
   }
-  const hasTwin = !bare.startsWith("/category/") && !bare.startsWith("/tags/");
+  const hasTwin = !missingPost && !bare.startsWith("/category/") && !bare.startsWith("/tags/");
   const head: SiteHeadProps = {
     title,
     description,

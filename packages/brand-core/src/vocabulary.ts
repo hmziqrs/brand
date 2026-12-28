@@ -118,4 +118,5 @@ export interface FamilyEntry {
   readonly material: string | null;
   readonly maker?: string;
   readonly square?: string;
+  readonly logo?: string;
 }

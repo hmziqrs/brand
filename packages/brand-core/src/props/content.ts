@@ -369,6 +369,12 @@ export type AskAiBarLabels = {
   geminiHint: string;
 };
 
+export type AskAiEventDetail = {
+  provider: string;
+  action: "open" | "copy";
+  url: string;
+};
+
 export type AskAiBarProps = {
   url: string;
   title?: string;
@@ -380,6 +386,7 @@ export type AskAiBarProps = {
   llmsUrl?: string;
   label?: string;
   labels?: Partial<AskAiBarLabels>;
+  onask?: (detail: AskAiEventDetail) => void;
 };
 
 export type PostArticleProps = {

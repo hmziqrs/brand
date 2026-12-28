@@ -31,7 +31,14 @@ export type LocalizedAlternates = {
 };
 
 export const AI_SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"] as const;
-export const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot"] as const;
+export const AI_TRAINING_BOTS = [
+  "GPTBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+  "Meta-ExternalAgent",
+] as const;
 
 export type RobotsAiPolicy = "allow" | "search-only" | "disallow";
 
@@ -76,41 +83,59 @@ function robotExtraLines(extra: string | readonly string[] | undefined): string[
 }
 
 function robotsGroupLines(group: RobotsGroup): string[] {
-  const lines = robotList(group.userAgent).map((agent) => `User-agent: ${agent}`);
+  const agents = robotList(group.userAgent);
+  if (agents.length === 0) return [];
+  const lines = agents.map((agent) => `User-agent: ${agent}`);
   lines.push(...robotList(group.allow).map((value) => `Allow: ${value}`));
   lines.push(...robotList(group.disallow).map((value) => `Disallow: ${value}`));
   return lines;
 }
 
-function aiPolicyGroups(policy: RobotsAiPolicy, allow: readonly string[], disallow: readonly string[]): RobotsGroup[] {
+function customUserAgents(groups: readonly RobotsGroup[] | undefined): Set<string> {
+  const seen = new Set<string>();
+  for (const group of groups ?? []) {
+    for (const agent of robotList(group.userAgent)) seen.add(agent.toLowerCase());
+  }
+  return seen;
+}
+
+function aiPolicyGroups(
+  policy: RobotsAiPolicy,
+  allow: readonly string[],
+  disallow: readonly string[],
+  overridden: ReadonlySet<string>,
+): RobotsGroup[] {
+  const search = AI_SEARCH_BOTS.filter((bot) => !overridden.has(bot.toLowerCase()));
+  const training = AI_TRAINING_BOTS.filter((bot) => !overridden.has(bot.toLowerCase()));
   const allowedRules = { allow, disallow };
-  if (policy === "allow") {
-    return [
-      { userAgent: AI_SEARCH_BOTS, ...allowedRules },
-      { userAgent: AI_TRAINING_BOTS, ...allowedRules },
-    ];
-  }
-  if (policy === "search-only") {
-    return [
-      { userAgent: AI_SEARCH_BOTS, ...allowedRules },
-      { userAgent: AI_TRAINING_BOTS, disallow: "/" },
-    ];
-  }
-  return [
-    { userAgent: AI_SEARCH_BOTS, disallow: "/" },
-    { userAgent: AI_TRAINING_BOTS, disallow: "/" },
-  ];
+  const raw: RobotsGroup[] =
+    policy === "allow"
+      ? [
+          { userAgent: search, ...allowedRules },
+          { userAgent: training, ...allowedRules },
+        ]
+      : policy === "search-only"
+        ? [
+            { userAgent: search, ...allowedRules },
+            { userAgent: training, disallow: "/" },
+          ]
+        : [
+            { userAgent: search, disallow: "/" },
+            { userAgent: training, disallow: "/" },
+          ];
+  return raw.filter((group) => group.userAgent.length > 0);
 }
 
 export function robotsText(input: RobotsTextInput): string {
   const lines = ["User-agent: *"];
   const rawAllow = robotList(input.allow);
-  const allow = rawAllow.length > 0 ? rawAllow : ["/"];
   const disallow = robotList(input.disallow);
+  const allow = rawAllow.length > 0 ? rawAllow : disallow.includes("/") ? [] : ["/"];
   lines.push(...allow.map((value) => `Allow: ${value}`));
   lines.push(...disallow.map((value) => `Disallow: ${value}`));
   lines.push(...robotExtraLines(input.extra));
-  const groups = [...(input.ai ? aiPolicyGroups(input.ai, allow, disallow) : []), ...(input.groups ?? [])];
+  const overridden = customUserAgents(input.groups);
+  const groups = [...(input.ai ? aiPolicyGroups(input.ai, allow, disallow, overridden) : []), ...(input.groups ?? [])];
   for (const group of groups) {
     const groupLines = robotsGroupLines(group);
     if (groupLines.length > 0) lines.push("", ...groupLines);
@@ -120,12 +145,16 @@ export function robotsText(input: RobotsTextInput): string {
   return `${lines.join("\n")}\n`;
 }
 
-function markdownTwinHref(href: string): string {
+function markdownTwinHref(href: string, basePath?: string): string {
   try {
     const url = new URL(href);
     const clean = url.pathname.replace(/\/+$/, "");
-    url.pathname =
-      clean === "" ? "/index.md" : /\.[a-z\d]+$/i.test(clean) ? clean.replace(/\.[a-z\d]+$/i, ".md") : `${clean}.md`;
+    const prefix = basePrefix(basePath);
+    if (clean === "" || (prefix !== "" && clean === prefix)) {
+      url.pathname = `${prefix}/index.md`;
+    } else {
+      url.pathname = /\.[a-z\d]+$/i.test(clean) ? clean.replace(/\.[a-z\d]+$/i, ".md") : `${clean}.md`;
+    }
     url.search = "";
     url.hash = "";
     return url.href;
@@ -292,14 +321,18 @@ export function sitemapIndex(
   ].join("\n");
 }
 
-function mdTwinAlternates(alternates: readonly LocaleAlternate[], mdTwin: SitemapEntry["mdTwin"]): string[] {
+function mdTwinAlternates(
+  alternates: readonly LocaleAlternate[],
+  mdTwin: SitemapEntry["mdTwin"],
+  basePath?: string,
+): string[] {
   if (!mdTwin) return [];
   const selected = Array.isArray(mdTwin)
     ? alternates.filter((alternate) => mdTwin.includes(alternate.locale))
     : alternates;
   return selected.map(
     (alternate) =>
-      `    <xhtml:link rel="alternate" type="text/markdown" hreflang="${alternate.hreflang}" href="${escapeXml(markdownTwinHref(alternate.href))}" />`,
+      `    <xhtml:link rel="alternate" type="text/markdown" hreflang="${alternate.hreflang}" href="${escapeXml(markdownTwinHref(alternate.href, basePath))}" />`,
   );
 }
 
@@ -326,7 +359,7 @@ export function localizedSitemap(
             `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}" />`,
         ),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(group.xDefault)}" />`,
-        ...mdTwinAlternates(group.alternates, entry.mdTwin),
+        ...mdTwinAlternates(group.alternates, entry.mdTwin, site.basePath),
       ];
       if (entry.lastmod) lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
       if (entry.changefreq) lines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);

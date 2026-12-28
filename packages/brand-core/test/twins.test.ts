@@ -124,8 +124,23 @@ describe("twinEntries", () => {
     ]);
   });
 
-  it("accepts a site index input with a base locale", () => {
+  it("accepts a site index input with a base locale and matches pageMarkdown canonicals", () => {
     const twins = twinEntries({ entries: [entry({ locales: ["ar", "en"] })], baseLocale: "ar" });
-    expect(twins.map((twin) => twin.path)).toEqual(["/blog/hello/", "/en/blog/hello/"]);
+    expect(twins.map((twin) => [twin.locale, twin.path, twin.md])).toEqual([
+      ["ar", "/blog/hello/", "/blog/hello.md"],
+      ["en", "/en/blog/hello/", "/en/blog/hello.md"],
+    ]);
+    const generated = twins.map(
+      (twin) =>
+        pageMarkdown({
+          site: { ...site, baseLocale: "ar" },
+          entry: { ...twin.entry, path: twin.path },
+          locale: twin.locale,
+        }).split("\n")[0],
+    );
+    expect(generated).toEqual([
+      "<!-- generated-from: https://blog.example/blog/hello/ -->",
+      "<!-- generated-from: https://blog.example/en/blog/hello/ -->",
+    ]);
   });
 });

@@ -119,3 +119,45 @@ describe("DocsLayout", () => {
     expect(html).toContain('data-pagefind-filter="locale:en"');
   }, 15_000);
 });
+
+describe("AskAiBar", () => {
+  it("defaults intent to summarize, uses honest Gemini hover titles, and resolves copy-md event URLs", async () => {
+    const html = await draw("blocks/content/ask-ai-bar.astro", {
+      url: "https://example.com/blog/example-post/",
+      title: "The example post",
+      markdownUrl: "/blog/example-post.md",
+      providers: ["chatgpt", "gemini"],
+    });
+    expect(html).toContain("summarize%20the%20key%20points%20clearly");
+    expect(html).not.toContain("what%20it%20offers");
+    expect(html).toContain('data-ask-ai-provider="gemini"');
+    expect(html).toContain('title="Ask Gemini"');
+    expect(html).not.toContain('title="Prompt copied. Paste it in Gemini."');
+    expect(html).toContain('data-ask-ai-copy-md="/blog/example-post.md"');
+    expect(html).toContain(
+      'data-ask-ai-copy-md="/blog/example-post.md" data-ask-ai-url="https://example.com/blog/example-post.md"',
+    );
+  }, 15_000);
+
+  it("punctuates sentence variant, omits dangling copy when providers is empty, marks compact as group, and dedupes providers", async () => {
+    const sentence = await draw("blocks/content/ask-ai-bar.astro", {
+      url: "https://example.com/blog/example-post/",
+      variant: "sentence",
+    });
+    expect(sentence).toContain(">Perplexity</a>.<span");
+    const empty = await draw("blocks/content/ask-ai-bar.astro", {
+      url: "https://example.com/blog/example-post/",
+      variant: "sentence",
+      providers: [],
+    });
+    expect(wordsOf(empty)).toBe("");
+    const compact = await draw("blocks/content/ask-ai-bar.astro", {
+      url: "https://example.com/blog/example-post/",
+      variant: "compact",
+      providers: ["chatgpt", "chatgpt", "claude"],
+    });
+    expect(compact).toContain('role="group"');
+    expect(compact.match(/data-ask-ai-provider="chatgpt"/g)).toHaveLength(1);
+    expect(compact.match(/data-ask-ai-provider="claude"/g)).toHaveLength(1);
+  }, 15_000);
+});

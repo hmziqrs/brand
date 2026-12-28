@@ -262,6 +262,10 @@ describe("sitemap twins, priority, and robots", () => {
     const searchOnly = robotsText({ ai: "search-only", sitemapUrl: "https://brand.example/sitemap.xml" });
     for (const bot of AI_SEARCH_BOTS) expect(searchOnly).toContain(`User-agent: ${bot}`);
     for (const bot of AI_TRAINING_BOTS) expect(searchOnly).toContain(`User-agent: ${bot}`);
+    expect(AI_TRAINING_BOTS).toContain("Google-Extended");
+    expect(AI_TRAINING_BOTS).toContain("Applebot-Extended");
+    expect(AI_TRAINING_BOTS).toContain("CCBot");
+    expect(AI_TRAINING_BOTS).toContain("Meta-ExternalAgent");
     expect(searchOnly).toBe(
       [
         "User-agent: *",
@@ -274,6 +278,10 @@ describe("sitemap twins, priority, and robots", () => {
         "",
         "User-agent: GPTBot",
         "User-agent: ClaudeBot",
+        "User-agent: Google-Extended",
+        "User-agent: Applebot-Extended",
+        "User-agent: CCBot",
+        "User-agent: Meta-ExternalAgent",
         "Disallow: /",
         "Sitemap: https://brand.example/sitemap.xml",
         "",
@@ -282,18 +290,39 @@ describe("sitemap twins, priority, and robots", () => {
 
     const allowAll = robotsText({ ai: "allow" });
     expect(allowAll).not.toContain("Disallow: /");
-    expect(allowAll).toContain("User-agent: GPTBot\nUser-agent: ClaudeBot\nAllow: /");
+    expect(allowAll).toContain(
+      "User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: Meta-ExternalAgent\nAllow: /",
+    );
 
     const disallowAll = robotsText({ ai: "disallow" });
     expect(disallowAll).toContain(
       "User-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nDisallow: /",
     );
-    expect(disallowAll).toContain("User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /");
+    expect(disallowAll).toContain(
+      "User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: Meta-ExternalAgent\nDisallow: /",
+    );
 
     const custom = robotsText({
       groups: [{ userAgent: "ExampleBot", allow: "/docs/", disallow: "/private/" }],
     });
     expect(custom).toBe("User-agent: *\nAllow: /\n\nUser-agent: ExampleBot\nAllow: /docs/\nDisallow: /private/\n");
+  });
+
+  it("lets custom groups override AI policy bots without duplicate User-agent blocks", () => {
+    const overridden = robotsText({
+      ai: "allow",
+      groups: [{ userAgent: "gptbot", disallow: "/" }],
+    });
+    expect(overridden.match(/User-agent: gptbot/gi)).toHaveLength(1);
+    expect(overridden).toContain("User-agent: gptbot\nDisallow: /");
+    expect(overridden).toContain("User-agent: ClaudeBot\nUser-agent: Google-Extended");
+
+    const allTrainingOverridden = robotsText({
+      ai: "search-only",
+      groups: [{ userAgent: AI_TRAINING_BOTS, allow: "/docs/" }],
+    });
+    expect(allTrainingOverridden).not.toContain("Disallow: /");
+    expect(allTrainingOverridden).toContain("User-agent: GPTBot\nUser-agent: ClaudeBot");
   });
 
   it("repeats root allow and disallow in allowed AI groups and places extra under User-agent: *", () => {
@@ -323,6 +352,10 @@ describe("sitemap twins, priority, and robots", () => {
         "",
         "User-agent: GPTBot",
         "User-agent: ClaudeBot",
+        "User-agent: Google-Extended",
+        "User-agent: Applebot-Extended",
+        "User-agent: CCBot",
+        "User-agent: Meta-ExternalAgent",
         "Allow: /docs/",
         "Allow: /blog/",
         "Disallow: /admin/",
@@ -353,9 +386,56 @@ describe("sitemap twins, priority, and robots", () => {
         "",
         "User-agent: GPTBot",
         "User-agent: ClaudeBot",
+        "User-agent: Google-Extended",
+        "User-agent: Applebot-Extended",
+        "User-agent: CCBot",
+        "User-agent: Meta-ExternalAgent",
         "Disallow: /",
         "",
       ].join("\n"),
     );
+  });
+
+  it("omits default Allow: / when disallow blocks root and skips empty userAgent groups", () => {
+    expect(robotsText({ disallow: "/" })).toBe("User-agent: *\nDisallow: /\n");
+    const blockedWithAi = robotsText({ disallow: "/", ai: "allow" });
+    expect(blockedWithAi).not.toContain("Allow: /");
+    expect(blockedWithAi).toContain("User-agent: *\nDisallow: /\n");
+    expect(blockedWithAi).toContain(
+      "User-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nDisallow: /",
+    );
+    expect(blockedWithAi).toContain("User-agent: Meta-ExternalAgent\nDisallow: /\n");
+
+    const skippedEmpty = robotsText({
+      groups: [
+        { userAgent: [], disallow: "/secret/" },
+        { userAgent: "   ", allow: "/docs/" },
+        { userAgent: "ExampleBot", disallow: "/private/" },
+      ],
+    });
+    expect(skippedEmpty).toBe("User-agent: *\nAllow: /\n\nUser-agent: ExampleBot\nDisallow: /private/\n");
+  });
+
+  it("maps root markdown twin alternates under basePath to /index.md", () => {
+    const slashed = localizedSitemap(
+      [
+        { path: "/", mdTwin: true },
+        { path: "/docs/", mdTwin: true },
+      ],
+      locales,
+      { url: "https://brand.example", baseLocale: "en", basePath: "/sub", trailingSlash: "always" },
+    );
+    expect(slashed).toContain('type="text/markdown" hreflang="en" href="https://brand.example/sub/index.md"');
+    expect(slashed).toContain('type="text/markdown" hreflang="ar" href="https://brand.example/sub/ar.md"');
+    expect(slashed).toContain('type="text/markdown" hreflang="en" href="https://brand.example/sub/docs.md"');
+    expect(slashed).not.toContain("https://brand.example/sub.md");
+
+    const bare = localizedSitemap([{ path: "/", mdTwin: true }], ["en"], {
+      url: "https://brand.example",
+      baseLocale: "en",
+      basePath: "/sub/",
+      trailingSlash: "never",
+    });
+    expect(bare).toContain('type="text/markdown" hreflang="en" href="https://brand.example/sub/index.md"');
   });
 });

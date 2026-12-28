@@ -134,8 +134,19 @@ describe("the hmziq preset", () => {
       "by freeoxide",
       "by freeoxide",
     ]);
+    expect(["supermotion", "scode"].map(maker)).toEqual(["by supernsh", "by supernsh"]);
     expect(maker("oxlabs")).toBe("studio");
     expect(maker("hmziq")).toBeUndefined();
+  });
+
+  it("includes textured logo data URLs and URLs for supernsh, supermotion, and scode", () => {
+    const byId = (id: string) => hmziqSites.find((entry) => entry.id === id);
+    expect(byId("supernsh")?.href).toBe("https://supernsh.dev");
+    expect(byId("supermotion")?.href).toBe("https://supermotion.fyi");
+    expect(byId("scode")?.href).toBe("https://scode.fyi");
+    for (const id of ["supernsh", "supermotion", "scode"]) {
+      expect(byId(id)?.logo?.startsWith("data:image/webp;base64,")).toBe(true);
+    }
   });
 
   it("maps marks to their initiative's metal", () => {

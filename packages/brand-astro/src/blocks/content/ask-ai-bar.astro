@@ -1,6 +1,14 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { aiProviders, askAiHref, askAiLabel, askAiOrder, askAiPrompt, resolveAskAiUrl } from "@hmziqrs/brand-core/ask-ai";
+import {
+  DEFAULT_ASK_AI_INTENT,
+  aiProviders,
+  askAiHref,
+  askAiLabel,
+  askAiOrder,
+  askAiPrompt,
+  resolveAskAiUrl,
+} from "@hmziqrs/brand-core/ask-ai";
 import { cn } from "#brand/brand-utils.ts";
 import type { AskAiBarProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
@@ -20,7 +28,7 @@ type Props = Root<"div", AskAiBarProps>;
 const {
   url,
   title,
-  intent = "site",
+  intent = DEFAULT_ASK_AI_INTENT,
   prompt,
   variant = "bar",
   providers = askAiOrder,
@@ -47,7 +55,8 @@ const trimmedMarkdown = markdownUrl?.trim();
 const resolvedMarkdownUrl = trimmedMarkdown !== undefined && trimmedMarkdown.length > 0 ? trimmedMarkdown : undefined;
 const targetUrl = resolveAskAiUrl({ url, markdownUrl: resolvedMarkdownUrl, llmsUrl });
 const resolvedPrompt = askAiPrompt({ url, title, intent, prompt, markdownUrl: resolvedMarkdownUrl, llmsUrl });
-const items = providers.map((id) => ({
+const uniqueProviders = [...new Set(providers)];
+const items = uniqueProviders.map((id) => ({
   id,
   name: askAiLabel(id),
   on: onLabel(askAiLabel(id)),
@@ -68,6 +77,18 @@ const inlineClass = cn(
   "rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors hover:text-foreground motion-reduce:transition-none",
   recipes.focusRing,
 );
+const statusBase = "sr-only data-[visible]:not-sr-only data-[visible]:text-xs data-[visible]:text-muted-foreground";
+const providerAttrs = (item: (typeof items)[number]) => ({
+  href: item.href,
+  target: "_blank",
+  rel: "noopener noreferrer",
+  title: item.on,
+  "data-ask-ai-provider": item.id,
+  "data-ask-ai-url": targetUrl,
+  "data-ask-ai-copy-open": item.prefillsQuery ? undefined : resolvedPrompt,
+  "data-hint": item.prefillsQuery ? undefined : geminiHint,
+  "data-label-failed": item.prefillsQuery ? undefined : copyFailedLabel,
+});
 ---
 
 {
@@ -76,19 +97,7 @@ const inlineClass = cn(
       <p class={recipes.type.label}>{label}</p>
       <div class="flex flex-wrap items-center gap-2">
         {items.map((item) => (
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={item.on}
-            title={item.prefillsQuery ? item.on : geminiHint}
-            data-ask-ai-provider={item.id}
-            data-ask-ai-url={targetUrl}
-            data-ask-ai-copy-open={item.prefillsQuery ? undefined : resolvedPrompt}
-            data-hint={item.prefillsQuery ? undefined : geminiHint}
-            data-label-failed={item.prefillsQuery ? undefined : copyFailedLabel}
-            class={actionClass}
-          >
+          <a {...providerAttrs(item)} aria-label={item.on} class={actionClass}>
             {item.name}
           </a>
         ))}
@@ -109,7 +118,7 @@ const inlineClass = cn(
             type="button"
             class={actionClass}
             data-ask-ai-copy-md={resolvedMarkdownUrl}
-            data-ask-ai-url={resolvedMarkdownUrl}
+            data-ask-ai-url={targetUrl}
             data-ask-ai-provider="markdown"
             data-label-default={copyMarkdownLabel}
             data-label-copied={copiedLabel}
@@ -124,24 +133,12 @@ const inlineClass = cn(
           </a>
         )}
       </div>
-      <span data-ask-ai-status="" aria-live="polite" class="sr-only"></span>
+      <span data-ask-ai-status="" aria-live="polite" class={statusBase}></span>
     </div>
   ) : variant === "compact" ? (
-    <div {...rest} data-slot="ask-ai-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
+    <div {...rest} data-slot="ask-ai-bar" data-variant={variant} role="group" aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
       {items.map((item) => (
-        <a
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={item.on}
-          title={item.prefillsQuery ? item.on : geminiHint}
-          data-ask-ai-provider={item.id}
-          data-ask-ai-url={targetUrl}
-          data-ask-ai-copy-open={item.prefillsQuery ? undefined : resolvedPrompt}
-          data-hint={item.prefillsQuery ? undefined : geminiHint}
-          data-label-failed={item.prefillsQuery ? undefined : copyFailedLabel}
-          class={actionClass}
-        >
+        <a {...providerAttrs(item)} aria-label={item.on} class={actionClass}>
           {item.name}
         </a>
       ))}
@@ -150,7 +147,7 @@ const inlineClass = cn(
           type="button"
           class={actionClass}
           data-ask-ai-copy-md={resolvedMarkdownUrl}
-          data-ask-ai-url={resolvedMarkdownUrl}
+          data-ask-ai-url={targetUrl}
           data-ask-ai-provider="markdown"
           data-label-default={copyMarkdownLabel}
           data-label-copied={copiedLabel}
@@ -164,33 +161,20 @@ const inlineClass = cn(
           {viewMarkdownLabel}
         </a>
       )}
-      <span data-ask-ai-status="" aria-live="polite" class="sr-only"></span>
+      <span data-ask-ai-status="" aria-live="polite" class={cn(statusBase, "data-[visible]:basis-full")}></span>
     </div>
   ) : (
-    <p {...rest} data-slot="ask-ai-bar" data-variant={variant} class={cn("text-sm text-muted-foreground", className)}>
-      {sentenceLabel}{" "}
-      {sentence.map((part) =>
-        part.item ? (
-          <a
-            href={part.item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={part.item.prefillsQuery ? part.item.on : geminiHint}
-            data-ask-ai-provider={part.item.id}
-            data-ask-ai-url={targetUrl}
-            data-ask-ai-copy-open={part.item.prefillsQuery ? undefined : resolvedPrompt}
-            data-hint={part.item.prefillsQuery ? undefined : geminiHint}
-            data-label-failed={part.item.prefillsQuery ? undefined : copyFailedLabel}
-            class={inlineClass}
-          >
-            {part.item.name}
-          </a>
-        ) : (
-          part.text
-        ),
-      )}
-      <span data-ask-ai-status="" aria-live="polite" class="sr-only"></span>
-    </p>
+    items.length > 0 && (
+      <p {...rest} data-slot="ask-ai-bar" data-variant={variant} class={cn("text-sm text-muted-foreground", className)}>
+        {sentenceLabel}{" "}{sentence.map((part) =>
+          part.item ? (
+            <a {...providerAttrs(part.item)} class={inlineClass}>{part.item.name}</a>
+          ) : (
+            part.text
+          ),
+        )}.<span data-ask-ai-status="" aria-live="polite" class={cn(statusBase, "data-[visible]:ms-2")}></span>
+      </p>
+    )
   )
 }
 
@@ -198,40 +182,40 @@ const inlineClass = cn(
   import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
 
-  const timers = new WeakMap<HTMLElement, number>();
-  const statusTimers = new WeakMap<Element, number>();
+  const buttonTimers = new WeakMap<HTMLElement, number>();
+  const statusTimers = new WeakMap<HTMLElement, number>();
   const controllers = new WeakMap<HTMLButtonElement, AbortController>();
 
-  function setStatus(el: Element, message: string) {
+  function announceStatus(el: Element, message: string, visible: boolean, duration: number) {
     const status = el.closest("[data-slot='ask-ai-bar']")?.querySelector<HTMLElement>("[data-ask-ai-status]");
-    if (status) status.textContent = message;
-  }
-
-  function clearStatusLater(el: Element) {
-    const previous = statusTimers.get(el);
+    if (!status) return;
+    const previous = statusTimers.get(status);
     if (previous !== undefined) window.clearTimeout(previous);
+    status.textContent = message;
+    if (visible && message.length > 0) status.dataset.visible = "";
+    else delete status.dataset.visible;
     const id = window.setTimeout(() => {
-      statusTimers.delete(el);
-      setStatus(el, "");
-    }, 2000);
-    statusTimers.set(el, id);
+      statusTimers.delete(status);
+      status.textContent = "";
+      delete status.dataset.visible;
+    }, duration);
+    statusTimers.set(status, id);
   }
 
   function flashLabel(button: HTMLButtonElement, message: string, ok: boolean) {
-    const previous = timers.get(button);
+    const previous = buttonTimers.get(button);
     if (previous !== undefined) window.clearTimeout(previous);
     const fallback = button.dataset.labelDefault ?? "";
     button.textContent = message;
     if (ok) button.dataset.copied = "";
     else delete button.dataset.copied;
-    setStatus(button, message);
+    announceStatus(button, message, false, 2000);
     const id = window.setTimeout(() => {
-      timers.delete(button);
+      buttonTimers.delete(button);
       button.textContent = fallback;
       delete button.dataset.copied;
-      setStatus(button, "");
     }, 2000);
-    timers.set(button, id);
+    buttonTimers.set(button, id);
   }
 
   function dispatchAsk(el: Element, provider: string, action: "open" | "copy", url: string) {
@@ -246,27 +230,37 @@ const inlineClass = cn(
     );
   }
 
+  function isModifiedClick(event: MouseEvent): boolean {
+    return event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  }
+
   function handleCopyPrompt(button: HTMLButtonElement) {
     const text = button.dataset.askAiCopyPrompt ?? "";
     const provider = button.dataset.askAiProvider ?? "prompt";
     const url = button.dataset.askAiUrl ?? "";
-    writeClipboard(text).then((ok) => {
+    void writeClipboard(text).then((ok) => {
       flashLabel(button, ok ? (button.dataset.labelCopied ?? "") : (button.dataset.labelFailed ?? ""), ok);
       if (ok) dispatchAsk(button, provider, "copy", url);
     });
+  }
+
+  function isHtmlResponse(response: Response): boolean {
+    const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+    return contentType.includes("text/html") || contentType.includes("application/xhtml+xml");
   }
 
   async function handleCopyMarkdown(button: HTMLButtonElement) {
     const mdUrl = button.dataset.askAiCopyMd ?? "";
     const provider = button.dataset.askAiProvider ?? "markdown";
     const url = button.dataset.askAiUrl ?? mdUrl;
+    const hadFocus = document.activeElement === button;
     controllers.get(button)?.abort();
     const controller = new AbortController();
     controllers.set(button, controller);
     button.disabled = true;
     try {
       const response = await fetch(mdUrl, { signal: controller.signal });
-      if (!response.ok) throw new Error("fetch failed");
+      if (!response.ok || isHtmlResponse(response)) throw new Error("fetch failed");
       const text = await response.text();
       if (text.trim().length === 0) throw new Error("empty markdown");
       if (controller.signal.aborted) return;
@@ -280,23 +274,32 @@ const inlineClass = cn(
       if (controllers.get(button) === controller) {
         controllers.delete(button);
         button.disabled = false;
+        if (hadFocus && button.isConnected && document.activeElement === document.body) button.focus();
       }
     }
   }
 
-  function handleProviderLink(link: HTMLAnchorElement) {
+  async function handleProviderLink(link: HTMLAnchorElement, event: MouseEvent) {
     const provider = link.dataset.askAiProvider ?? "";
     const url = link.dataset.askAiUrl ?? "";
-    if (link.hasAttribute("data-ask-ai-copy-open")) {
-      writeClipboard(link.dataset.askAiCopyOpen ?? "").then((ok) => {
-        const msg = ok ? link.dataset.hint : link.dataset.labelFailed;
-        if (msg) {
-          setStatus(link, msg);
-          clearStatusLater(link);
-        }
-      });
+    if (!link.hasAttribute("data-ask-ai-copy-open")) {
+      dispatchAsk(link, provider, "open", url);
+      return;
     }
+    const promptText = link.dataset.askAiCopyOpen ?? "";
+    if (isModifiedClick(event)) {
+      dispatchAsk(link, provider, "open", url);
+      const ok = await writeClipboard(promptText);
+      const msg = ok ? (link.dataset.hint ?? "") : (link.dataset.labelFailed ?? "");
+      if (msg) announceStatus(link, msg, true, 4000);
+      return;
+    }
+    event.preventDefault();
+    const ok = await writeClipboard(promptText);
+    const msg = ok ? (link.dataset.hint ?? "") : (link.dataset.labelFailed ?? "");
     dispatchAsk(link, provider, "open", url);
+    const opened = window.open(link.href, "_blank", "noopener,noreferrer");
+    if (msg) announceStatus(link, msg, true, opened === null ? 6000 : 4000);
   }
 
   document.addEventListener("click", (event) => {
@@ -313,6 +316,6 @@ const inlineClass = cn(
       return;
     }
     const link = target.closest<HTMLAnchorElement>("a[data-ask-ai-provider]");
-    if (link) handleProviderLink(link);
+    if (link) void handleProviderLink(link, event);
   });
 </script>

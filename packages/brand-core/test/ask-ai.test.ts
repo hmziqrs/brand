@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import {
+  DEFAULT_ASK_AI_INTENT,
   aiProviders,
   askAiHref,
   askAiLabel,
@@ -99,8 +100,9 @@ describe("askAiPrompt", () => {
 });
 
 describe("aiProviders and askAiHref", () => {
-  it("defaults askAiOrder to the quiet trio", () => {
+  it("defaults askAiOrder to the quiet trio and DEFAULT_ASK_AI_INTENT to summarize", () => {
     expect(askAiOrder).toEqual(["chatgpt", "claude", "perplexity"]);
+    expect(DEFAULT_ASK_AI_INTENT).toBe("summarize");
   });
 
   it("builds expected URLs for all 6 providers and marks only Gemini as non-prefilling", () => {

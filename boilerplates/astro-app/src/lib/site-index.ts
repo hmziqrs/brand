@@ -1,15 +1,19 @@
 import { getCollection, render } from "astro:content";
 import { groupTranslations, parseLocaleSuffix, toPostItem, type PostCoverInput } from "@hmziqrs/brand-core/content";
+import { joinBase, stripBase } from "@hmziqrs/brand-core/paths";
 import type { SiteEntry } from "@hmziqrs/brand-core/site-index";
+import { twinEntries, type TwinEntry } from "@hmziqrs/brand-core/twins";
 import type { PostItem } from "@hmziqrs/brand-core/vocabulary";
 import { parseMarkdown } from "@hmziqrs/brand-core/markdown/extract";
 import settings from "#root/project.inlang/settings.json";
 import site from "#src/site";
 
-export const locales: readonly string[] = (settings as { locales?: readonly string[] }).locales?.length
-  ? (settings as { locales: readonly string[] }).locales
-  : ["en"];
-export const baseLocale: string = locales[0] ?? "en";
+const settingsRecord = settings as { locales?: readonly string[]; baseLocale?: unknown };
+export const locales: readonly string[] = settingsRecord.locales?.length ? settingsRecord.locales : ["en"];
+export const baseLocale: string =
+  typeof settingsRecord.baseLocale === "string" && settingsRecord.baseLocale.length > 0
+    ? settingsRecord.baseLocale
+    : (locales[0] ?? "en");
 
 export const staticPagePaths = [
   "/",
@@ -115,10 +119,33 @@ const staticEntries: SiteEntry[] = staticPagePaths.map((path) => ({
 }));
 
 let cached: Promise<readonly SiteEntry[]> | undefined;
+let cachedTwins: Promise<readonly TwinEntry[]> | undefined;
+let cachedTwinMap: Promise<ReadonlyMap<string, TwinEntry>> | undefined;
 
 export function siteIndex(): Promise<readonly SiteEntry[]> {
   cached ??= buildSiteIndex();
   return cached;
+}
+
+export function siteTwins(): Promise<readonly TwinEntry[]> {
+  cachedTwins ??= siteIndex().then((entries) => twinEntries({ entries, baseLocale }));
+  return cachedTwins;
+}
+
+function normalizeTwinLookupPath(pathname: string, basePath?: string): string {
+  const bare = basePath ? stripBase(basePath, pathname) : pathname;
+  return bare.replace(/\/+$/, "") || "/";
+}
+
+export async function twinForPath(pathname: string, basePath?: string): Promise<TwinEntry | undefined> {
+  cachedTwinMap ??= siteTwins().then(
+    (twins) => new Map(twins.map((entry) => [normalizeTwinLookupPath(entry.path), entry])),
+  );
+  const found = (await cachedTwinMap).get(normalizeTwinLookupPath(pathname, basePath));
+  if (!found || !basePath) return found;
+  const md = joinBase(basePath, found.md);
+  const txt = joinBase(basePath, found.txt);
+  return { ...found, path: joinBase(basePath, found.path), md, txt, markdown: md, text: txt };
 }
 
 async function postEntries(): Promise<SiteEntry[]> {

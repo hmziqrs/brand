@@ -4,11 +4,9 @@ import DocsLayout from "#brand/blocks/content/docs-layout.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
 import { OG_SIZE, ogPathFor } from "@hmziqrs/brand-core/og";
-import { stripBase } from "@hmziqrs/brand-core/paths";
-import { twinEntries } from "@hmziqrs/brand-core/twins";
 import { site } from "#brand/site.ts";
 import { siteChrome } from "#src/lib/site-chrome";
-import { baseLocale, siteIndex } from "#src/lib/site-index";
+import { twinForPath } from "#src/lib/site-index";
 
 type Props = DocsLayoutProps;
 
@@ -16,13 +14,7 @@ const { page, meta } = Astro.props;
 const locals = Astro.locals as { locale?: string; originalPathname?: string; originalPath?: string };
 const path = locals.originalPathname ?? Astro.url.pathname;
 const image = { src: ogPathFor(path), ...OG_SIZE, alt: meta?.title ?? page.title };
-const normalizedPath = (site.basePath ? stripBase(site.basePath, path) : path).replace(/\/+$/, "") || "/";
-const matchedTwin =
-  meta?.twins === undefined
-    ? twinEntries({ entries: await siteIndex(), baseLocale }).find(
-        (entry) => (entry.path.replace(/\/+$/, "") || "/") === normalizedPath,
-      )
-    : undefined;
+const matchedTwin = meta?.twins === undefined ? await twinForPath(path, site.basePath) : undefined;
 const twins =
   meta?.twins !== undefined ? meta.twins : matchedTwin ? { md: matchedTwin.md, txt: matchedTwin.txt } : undefined;
 const { nav, footer } = await siteChrome({ locale: locals.locale ?? page.locale });

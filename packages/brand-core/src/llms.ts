@@ -2,6 +2,7 @@ import {
   absoluteEntryUrl,
   bodyFor,
   dateTime,
+  entryTitle,
   indexEntries,
   isDocsKind,
   isPostKind,
@@ -103,11 +104,6 @@ export function llmsText(input: LlmsInput): string {
     parts.push(sectionParts.join("\n\n"));
   }
   return `${parts.join("\n\n")}\n`;
-}
-
-function entryTitle(entry: SiteEntry, locale: string | undefined): string {
-  const raw = locale ? entry.titles?.[locale]?.trim() : undefined;
-  return raw !== undefined && raw.length > 0 ? raw : entry.title;
 }
 
 function entryLink(entry: SiteEntry, locale: string | undefined, baseLocale: string | undefined): LlmsLink {

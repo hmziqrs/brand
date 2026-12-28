@@ -252,7 +252,11 @@ export async function twinByParam(param: string, ext: ".md" | ".txt", locale?: s
 }
 
 export function twinContent(twin: TwinEntry, ext: ".md" | ".txt"): string {
-  const input = { site, entry: { ...twin.entry, path: twin.path }, locale: twin.locale };
+  const input = {
+    site: { ...site, baseLocale: BASE_LOCALE },
+    entry: { ...twin.entry, path: twin.path },
+    locale: twin.locale,
+  };
   return ext === ".md" ? pageMarkdown(input) : pageText(input);
 }
 

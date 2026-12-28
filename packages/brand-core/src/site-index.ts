@@ -149,6 +149,11 @@ export function coverSrc(cover: SiteCover | undefined): string | undefined {
   return src.trim() === "" ? undefined : src;
 }
 
+export function entryTitle(entry: SiteEntry, locale?: string): string {
+  const raw = locale ? entry.titles?.[locale]?.trim() : undefined;
+  return raw !== undefined && raw.length > 0 ? raw : entry.title;
+}
+
 export function bodyFor(entry: SiteEntry, locale?: string): string {
   const localized = locale ? entry.bodies?.[locale] : undefined;
   return stripFrontmatter(localized ?? entry.body ?? "");

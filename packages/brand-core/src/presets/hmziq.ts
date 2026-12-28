@@ -1,5 +1,6 @@
 import type { SitePreset } from "../site.ts";
 import type { FamilyEntry, Social } from "../vocabulary.ts";
+import { SCODE_LOGO, SUPERMOTION_LOGO, SUPERNSH_LOGO } from "./hmziq-logos.ts";
 
 export const initiativeMaterials = {
   freeoxide: "copper-sweep",
@@ -88,6 +89,27 @@ const roster = [
     note: "Libraries for Native Shell apps",
     material: initiativeMaterials.supernsh,
     maker: "by hmziq",
+    logo: SUPERNSH_LOGO,
+  },
+  {
+    id: "supermotion",
+    name: "supermotion",
+    symbol: "Sm",
+    href: "https://supermotion.fyi",
+    note: "Motion for Native Shell apps",
+    material: initiativeMaterials.supernsh,
+    maker: "by supernsh",
+    logo: SUPERMOTION_LOGO,
+  },
+  {
+    id: "scode",
+    name: "scode",
+    symbol: "Sc",
+    href: "https://scode.fyi",
+    note: "Code editing for Native Shell apps",
+    material: initiativeMaterials.supernsh,
+    maker: "by supernsh",
+    logo: SCODE_LOGO,
   },
   {
     id: "oxlabs",

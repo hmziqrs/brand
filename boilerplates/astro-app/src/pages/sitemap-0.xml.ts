@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { isDocsKind, isPostKind, type SiteEntry } from "@hmziqrs/brand-core/site-index";
+import type { SiteEntry } from "@hmziqrs/brand-core/site-index";
 import { localizedSitemap } from "@hmziqrs/brand-core/i18n/routing";
 import site from "#src/site";
 import { baseLocale, locales, siteIndex } from "#src/lib/site-index";
@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
       path: entry.path,
       locales: entry.locales,
       lastmod: lastmodOf(entry),
-      mdTwin: entry.path === "/" || isPostKind(entry.kind) || isDocsKind(entry.kind),
+      mdTwin: true,
     })),
     locales,
     { url: site.url, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash },

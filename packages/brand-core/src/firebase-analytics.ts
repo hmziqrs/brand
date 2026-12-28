@@ -630,8 +630,8 @@ function analyticsOwnPageViews(): void {
 function analyticsLoadFirebase(ctx: AnalyticsRuntimeContext): void {
   if (!analyticsAllowed(ctx) || ctx.firebase || ctx.loading) return;
   ctx.loading = Promise.all([
-    import(ctx.appUrl) as Promise<FirebaseAppModule>,
-    import(ctx.analyticsUrl) as Promise<FirebaseAnalyticsModule>,
+    import(/* @vite-ignore */ ctx.appUrl) as Promise<FirebaseAppModule>,
+    import(/* @vite-ignore */ ctx.analyticsUrl) as Promise<FirebaseAnalyticsModule>,
   ])
     .then(function (modules) {
       var appModule = modules[0];

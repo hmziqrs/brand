@@ -286,3 +286,123 @@ describe("DocsReference", () => {
     expect(contents("details")).toEqual([]);
   });
 });
+
+describe("AskAiBar", () => {
+  it("copies prompt before opening Gemini, surfaces visible status, and preserves modifier clicks", async () => {
+    const steps: string[] = [];
+    const writeText = mock((text: string) => {
+      steps.push(`copy:${text}`);
+      return Promise.resolve();
+    });
+    const open = spyOn(window, "open").mockImplementation((href) => {
+      steps.push(`open:${String(href)}`);
+      return null;
+    });
+    const previousClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const events: unknown[] = [];
+    const onAsk = (event: Event) => events.push((event as CustomEvent).detail);
+    document.addEventListener(BRAND_EVENTS.AskAiBar.event, onAsk);
+    try {
+      await mountPiece(renderer, "blocks/content/ask-ai-bar.astro", {
+        url: "https://example.com/docs/intro/",
+        title: "Intro",
+        markdownUrl: "/docs/intro.md",
+        providers: ["gemini"],
+      });
+      const gemini = find<HTMLAnchorElement>("a[data-ask-ai-provider='gemini']");
+      const status = find<HTMLElement>("[data-ask-ai-status]");
+
+      expect(click(gemini)).toBe(false);
+      await settle();
+      expect(steps[0]).toStartWith("copy:");
+      expect(steps[1]).toBe("open:https://gemini.google.com/app");
+      expect(status.textContent).toBe("Prompt copied. Paste it in Gemini.");
+      expect(status.hasAttribute("data-visible")).toBe(true);
+      expect(events).toEqual([{ provider: "gemini", action: "open", url: "https://example.com/docs/intro.md" }]);
+
+      open.mockClear();
+      expect(click(gemini, { metaKey: true })).toBe(true);
+      await settle();
+      expect(open).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener(BRAND_EVENTS.AskAiBar.event, onAsk);
+      open.mockRestore();
+      Object.defineProperty(navigator, "clipboard", { value: previousClipboard, configurable: true });
+    }
+  });
+
+  it("emits resolved markdown URL on copy-md and coordinates live-region status across buttons", async () => {
+    const writeText = mock(() => Promise.resolve());
+    const previousClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValue(new Response("# Intro\n", { status: 200 }));
+    const open = spyOn(window, "open").mockImplementation(() => null);
+    const events: unknown[] = [];
+    const onAsk = (event: Event) => events.push((event as CustomEvent).detail);
+    document.addEventListener(BRAND_EVENTS.AskAiBar.event, onAsk);
+    try {
+      await mountPiece(renderer, "blocks/content/ask-ai-bar.astro", {
+        url: "https://example.com/docs/intro/",
+        title: "Intro",
+        markdownUrl: "/docs/intro.md",
+        providers: ["gemini"],
+      });
+      const promptBtn = find<HTMLButtonElement>("[data-ask-ai-copy-prompt]");
+      const mdBtn = find<HTMLButtonElement>("[data-ask-ai-copy-md]");
+      const status = find<HTMLElement>("[data-ask-ai-status]");
+
+      click(mdBtn);
+      await settle();
+      expect(events).toEqual([{ provider: "markdown", action: "copy", url: "https://example.com/docs/intro.md" }]);
+      expect(status.hasAttribute("data-visible")).toBe(false);
+
+      click(promptBtn);
+      await settle();
+      click(find<HTMLAnchorElement>("a[data-ask-ai-provider='gemini']"));
+      await settle();
+      expect(status.textContent).toBe("Prompt copied. Paste it in Gemini.");
+      expect(status.hasAttribute("data-visible")).toBe(true);
+    } finally {
+      document.removeEventListener(BRAND_EVENTS.AskAiBar.event, onAsk);
+      fetchSpy.mockRestore();
+      open.mockRestore();
+      Object.defineProperty(navigator, "clipboard", { value: previousClipboard, configurable: true });
+    }
+  });
+
+  it("rejects HTML soft-404 responses on copy-md and restores focus to the button", async () => {
+    const writeText = mock(() => Promise.resolve());
+    const previousClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("<!doctype html><html><body>Not found</body></html>", {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8" },
+      }),
+    );
+    const events: unknown[] = [];
+    const onAsk = (event: Event) => events.push((event as CustomEvent).detail);
+    document.addEventListener(BRAND_EVENTS.AskAiBar.event, onAsk);
+    try {
+      await mountPiece(renderer, "blocks/content/ask-ai-bar.astro", {
+        url: "https://example.com/docs/missing/",
+        title: "Missing",
+        markdownUrl: "/docs/missing.md",
+      });
+      const mdBtn = find<HTMLButtonElement>("[data-ask-ai-copy-md]");
+      mdBtn.focus();
+      click(mdBtn);
+      await settle();
+      expect(writeText).not.toHaveBeenCalled();
+      expect(events).toEqual([]);
+      expect(mdBtn.textContent).toBe("Could not copy");
+      expect(mdBtn.disabled).toBe(false);
+      expect(document.activeElement).toBe(mdBtn);
+    } finally {
+      document.removeEventListener(BRAND_EVENTS.AskAiBar.event, onAsk);
+      fetchSpy.mockRestore();
+      Object.defineProperty(navigator, "clipboard", { value: previousClipboard, configurable: true });
+    }
+  });
+});

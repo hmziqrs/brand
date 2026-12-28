@@ -20,6 +20,8 @@ export type AskAiProviderInfo = {
 
 const encode = encodeURIComponent;
 
+export const DEFAULT_ASK_AI_INTENT: AskAiIntent = "summarize";
+
 export const askAiOrder: readonly AskAiProvider[] = ["chatgpt", "claude", "perplexity"];
 
 export const aiProviders: Readonly<Record<AskAiProvider, AskAiProviderInfo>> = {
@@ -93,7 +95,7 @@ export function askAiPrompt(input: AskAiInput): string {
   const custom = nonEmpty(input.prompt);
   if (custom) return custom;
   const subject = promptSubject(nonEmpty(input.title), nonEmpty(resolveAskAiUrl(input)));
-  const intent = input.intent ?? "summarize";
+  const intent = input.intent ?? DEFAULT_ASK_AI_INTENT;
   if (intent === "site") return `Read ${subject} and explain what it offers, who it is for, and where to start.`;
   if (intent === "compare") return `Read ${subject} and compare its approach, tradeoffs, and fit against alternatives.`;
   if (intent === "docs") return `Read ${subject} and help me answer questions or solve a task using these docs.`;

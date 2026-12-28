@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "c8c482c71895f77754390285aa420511b6cb122988a23bc120de3583e9422bbd",
+  "digest": "8fa50bdf1365e3b33858d98b0563731eb8c1c0173f2d1bb62420100f5ffbec22",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -300,7 +300,7 @@
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "ab85de205c768e554cdc1b4fb8c6f42273edb4cc7e092146ad11c9e67c72c89a"
+      "sha256": "4749c3ce187eff0c3c76ad6bc662bff1d844b37701e1c94a27c125274ccb7836"
     },
     {
       "path": "packages/brand-core/system.css",
@@ -463,6 +463,34 @@
       "height": 675
     },
     {
+      "path": "sites/supermotion/og-1200x630.png",
+      "sha256": "80378301d25ffa477edfbf29805851b6a605e98e74129faa2810a44fcd792e18",
+      "bytes": 26330,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "sites/supermotion/x-1200x675.png",
+      "sha256": "e42f2949d2c65f7007724fb24ffe2b7d91481979087e2aee6a9b348d79c94f7f",
+      "bytes": 26882,
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "path": "sites/scode/og-1200x630.png",
+      "sha256": "d49649c012c17541c95341ff6b346dd9bf56bb86392aac8e18f3c2eeec405d95",
+      "bytes": 27103,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "sites/scode/x-1200x675.png",
+      "sha256": "fc19e251064af5a6ad797f969781f966f0fbbe9cde6e1ec059698bce36f069e5",
+      "bytes": 27334,
+      "width": 1200,
+      "height": 675
+    },
+    {
       "path": "sites/oxlabs/og-1200x630.png",
       "sha256": "6385cbc3969a1ebff5e7d15587ca647156858025b324ca4b39fe3ce01c9dbb22",
       "bytes": 42565,
@@ -582,6 +610,20 @@
       "height": 400
     },
     {
+      "path": "avatars/supermotion-400x400.png",
+      "sha256": "14d6277a1f6365446a1bc228203669699b768abba6c9edba76ea6cc881ef62df",
+      "bytes": 5137,
+      "width": 400,
+      "height": 400
+    },
+    {
+      "path": "avatars/scode-400x400.png",
+      "sha256": "65b19f231b1d70c5c2158400236621678a0337e930a99094fe91ffedb6a947d4",
+      "bytes": 4782,
+      "width": 400,
+      "height": 400
+    },
+    {
       "path": "avatars/oxlabs-400x400.png",
       "sha256": "254929ec082d236be60e5d892d59f29c9b5e78fc1742015fb9e52b09f7d78a5d",
       "bytes": 5067,
@@ -611,8 +653,8 @@
     },
     {
       "path": "upload-list.md",
-      "sha256": "c38b406d05adf8358cb3e5fdbc9c2e1880cbf0fff65e045a87ca4d7ed10f13d6",
-      "bytes": 2959
+      "sha256": "ecba01b0b4fcbcb2e355e3eaef5df7d585037744f285f7e6c7ef491194f7534e",
+      "bytes": 3123
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",
