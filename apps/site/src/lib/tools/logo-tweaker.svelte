@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "#src/lib/tools/tools-site.ts";
+  import "#src/lib/brand-site.ts";
   import LogoTweaker from "#tweakers/logo-tweaker.svelte";
 </script>
 

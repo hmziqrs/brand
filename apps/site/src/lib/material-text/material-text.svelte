@@ -3,7 +3,7 @@
   import { materialTextDefaults, normalizeMaterialText, materialTextStyle, mountMaterialText } from "./material-text.ts";
   import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
   import "./material-text.css";
-  import { cn } from "$brand/brand-utils.js";
+  import { cn } from "@hmziqrs/brand-svelte/brand-utils";
   import type { MaterialTextLook } from "./material-text.ts";
   import type { HTMLAttributes } from "svelte/elements";
   type MaterialTextProps = { look?: Partial<MaterialTextLook>; paused?: boolean; time?: number };

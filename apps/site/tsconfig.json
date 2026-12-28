@@ -4,14 +4,24 @@
   "exclude": ["dist", "dist.next", "dist.old", "src/paraglide"],
   "compilerOptions": {
     "resolveJsonModule": true,
+    "allowArbitraryExtensions": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "$paraglide/*": ["./src/paraglide/*"],
-      "$brand/*": ["../../packages/brand-svelte/src/lib/*"],
-      "#tweakers/*": ["../../packages/brand-svelte/src/lib/tweakers/*"]
+      "#tweakers/*": ["../../packages/brand-svelte/dist/types/tweakers/*"]
     }
-  }
+  },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    },
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": ["src/**/*"]
+    }
+  ]
 }

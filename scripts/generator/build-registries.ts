@@ -1,5 +1,4 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { readJson, writeJson } from "../registry-lib.ts";
@@ -30,13 +29,15 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const svelteOut = join(out, "r/svelte");
-const cli = spawnSync("bunx", ["shadcn-svelte", "registry", "build", "-o", svelteOut], {
+const cli = Bun.spawnSync(["bunx", "shadcn-svelte", "registry", "build", "-o", svelteOut], {
   cwd: join(root, "packages/brand-svelte"),
-  stdio: "inherit",
+  stdin: "inherit",
+  stdout: "inherit",
+  stderr: "inherit",
 });
-if (cli.status !== 0) {
+if (cli.exitCode !== 0) {
   console.error("shadcn-svelte registry build failed");
-  process.exit(cli.status ?? 1);
+  process.exit(cli.exitCode);
 }
 mkdirSync(join(svelteOut, "styles/vega"), { recursive: true });
 cpSync(join(svelteOut, "index.json"), join(svelteOut, "styles/vega/index.json"));

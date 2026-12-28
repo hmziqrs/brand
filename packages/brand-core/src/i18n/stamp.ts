@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 type MessageSettings = { locales?: string[]; "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] } };
 
-export type MessageState = { inputs: string; output: string };
+export type MessageState = { inputs: string; output: string; inputsStat?: string; outputStat?: string };
 
 export const stampFile = (projectDir: string): string => join(projectDir, "cache", "brand-messages.json");
 
@@ -14,7 +14,17 @@ function hashFiles(base: string, files: readonly string[]): string {
   return hash.digest("hex");
 }
 
-export function messageState(projectDir: string, outdir: string): MessageState {
+function statFiles(base: string, files: readonly string[]): string | undefined {
+  const hash = createHash("sha256");
+  for (const file of files) {
+    const stats = statSync(file, { throwIfNoEntry: false });
+    if (!stats) return undefined;
+    hash.update(relative(base, file)).update("\0").update(`${stats.size}:${stats.mtimeMs}`).update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function collectFiles(projectDir: string, outdir: string): { base: string; inputs: string[]; output: string[] } {
   const base = dirname(projectDir);
   const settingsFile = join(projectDir, "settings.json");
   const settings = JSON.parse(readFileSync(settingsFile, "utf8")) as MessageSettings;
@@ -28,12 +38,18 @@ export function messageState(projectDir: string, outdir: string): MessageState {
         .filter((name) => name.endsWith(".js"))
         .toSorted()
     : [];
+  return { base, inputs: [settingsFile, ...messages], output: names.map((name) => join(compiled, name)) };
+}
+
+export function messageState(projectDir: string, outdir: string): MessageState {
+  const { base, inputs, output } = collectFiles(projectDir, outdir);
+  const inputsStat = statFiles(base, inputs);
+  const outputStat = statFiles(outdir, output);
   return {
-    inputs: hashFiles(base, [settingsFile, ...messages]),
-    output: hashFiles(
-      outdir,
-      names.map((name) => join(compiled, name)),
-    ),
+    inputs: hashFiles(base, inputs),
+    output: hashFiles(outdir, output),
+    ...(inputsStat !== undefined ? { inputsStat } : {}),
+    ...(outputStat !== undefined ? { outputStat } : {}),
   };
 }
 
@@ -50,8 +66,11 @@ const keyOf = (projectDir: string, outdir: string): string => relative(dirname(p
 export function messagesAreFresh(projectDir: string, outdir: string): boolean {
   const stamp = readStamps(projectDir)[keyOf(projectDir, outdir)];
   if (!stamp || !existsSync(join(outdir, "runtime.js"))) return false;
-  const now = messageState(projectDir, outdir);
-  return stamp.inputs === now.inputs && stamp.output === now.output;
+  const { base, inputs, output } = collectFiles(projectDir, outdir);
+  if (stamp.inputsStat !== undefined && stamp.outputStat !== undefined) {
+    if (statFiles(base, inputs) === stamp.inputsStat && statFiles(outdir, output) === stamp.outputStat) return true;
+  }
+  return stamp.inputs === hashFiles(base, inputs) && stamp.output === hashFiles(outdir, output);
 }
 
 export function stampMessages(projectDir: string, outdir: string): void {

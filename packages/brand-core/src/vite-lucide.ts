@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, extname, join } from "node:path";
 
 export type LucidePackage = "@lucide/astro" | "@lucide/svelte";
 
@@ -343,6 +343,29 @@ export function rewriteLucideImports(
   return last === 0 ? code : out + code.slice(last);
 }
 
+const NON_CODE_EXT = new Set([
+  ".css",
+  ".scss",
+  ".sass",
+  ".less",
+  ".json",
+  ".svg",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".gif",
+  ".ico",
+  ".avif",
+  ".woff",
+  ".woff2",
+  ".ttf",
+  ".otf",
+  ".eot",
+  ".wasm",
+  ".map",
+]);
+
 export function brandLucide({
   root = process.cwd(),
   extraRoots = [],
@@ -357,6 +380,7 @@ export function brandLucide({
   return {
     name: "hmziq:brand-lucide",
     transform(code, id) {
+      if (NON_CODE_EXT.has(extname(id.replace(/[?#].*$/, ""))) || !code.includes("@lucide/")) return null;
       let next = code;
       for (const pkg of packages) {
         if (id.includes(`/${pkg}/`) || id.includes(`\\${pkg.replace("/", "\\")}\\`)) continue;

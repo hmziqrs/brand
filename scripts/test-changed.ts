@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -7,18 +6,24 @@ const baseRef = sinceFlag === -1 ? "HEAD" : process.argv[sinceFlag + 1];
 if (!baseRef) throw new Error("--since needs a git ref");
 
 function changedPaths(ref: string): string[] {
-  const diff = spawnSync("git", ["diff", "--name-only", ref], { cwd: root, encoding: "utf8" });
-  const untracked = spawnSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" });
+  const diff = Bun.spawnSync(["git", "diff", "--name-only", ref], { cwd: root, stdout: "pipe", stderr: "pipe" });
+  const untracked = Bun.spawnSync(["git", "ls-files", "--others", "--exclude-standard"], {
+    cwd: root,
+    stdout: "pipe",
+    stderr: "pipe",
+  });
   return [
     ...new Set(
-      [...diff.stdout.split("\n"), ...untracked.stdout.split("\n")].map((line) => line.trim()).filter(Boolean),
+      [...diff.stdout.toString().split("\n"), ...untracked.stdout.toString().split("\n")]
+        .map((line) => line.trim())
+        .filter(Boolean),
     ),
   ];
 }
 
 function run(command: string[]): void {
-  const result = spawnSync(command[0] ?? "bun", command.slice(1), { cwd: root, stdio: "inherit" });
-  if (result.status !== 0) process.exit(result.status ?? 1);
+  const result = Bun.spawnSync(command, { cwd: root, stdin: "inherit", stdout: "inherit", stderr: "inherit" });
+  if (result.exitCode !== 0) process.exit(result.exitCode);
 }
 
 const files = changedPaths(baseRef);

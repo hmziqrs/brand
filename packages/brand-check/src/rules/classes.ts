@@ -13,6 +13,7 @@ const varMessage =
 export interface Tailwind {
   known: (candidate: string) => boolean;
   utility: (candidate: string) => boolean;
+  warm?: (candidates: readonly string[]) => void;
   defined: Set<string>;
   vars: Set<string>;
 }
@@ -65,6 +66,44 @@ export function harvest(file: string, source: string, into: Set<string>, vars: S
     for (const q of (m[1] ?? "").matchAll(/["'`]([\w-]+)["'`]/g)) if (q[1] !== undefined) into.add(q[1]);
 }
 
+function makeKnown(
+  design: Awaited<ReturnType<TailwindNode["__unstable__loadDesignSystem"]>>,
+): Pick<Tailwind, "known" | "warm"> {
+  const cache: Map<string, boolean> = new Map();
+  const known = (candidate: string): boolean => {
+    let ok = cache.get(candidate);
+    if (ok === undefined) {
+      try {
+        ok = design.candidatesToCss([candidate])[0] != null;
+      } catch {
+        ok = false;
+      }
+      cache.set(candidate, ok);
+    }
+    return ok;
+  };
+  const warm = (candidates: readonly string[]): void => {
+    const batch: string[] = [];
+    const seen: Set<string> = new Set();
+    for (const candidate of candidates) {
+      if (cache.has(candidate) || seen.has(candidate)) continue;
+      seen.add(candidate);
+      batch.push(candidate);
+    }
+    if (batch.length === 0) return;
+    try {
+      const results = design.candidatesToCss(batch);
+      for (let i = 0; i < batch.length; i++) {
+        const candidate = batch[i];
+        if (candidate !== undefined) cache.set(candidate, results[i] != null);
+      }
+    } catch {
+      for (const candidate of batch) known(candidate);
+    }
+  };
+  return { known, warm };
+}
+
 export async function loadTailwind(stylesheet: string | readonly string[], cwd: string): Promise<Tailwind> {
   const sheets = (typeof stylesheet === "string" ? [stylesheet] : [...stylesheet]).map((s) => resolve(cwd, s));
   const firstSheet = sheets[0];
@@ -72,31 +111,34 @@ export async function loadTailwind(stylesheet: string | readonly string[], cwd: 
   const node: TailwindNode = await import(pathToFileURL(resolveNode(firstSheet)).href);
   const css = sheets.map((s) => `@import ${JSON.stringify(s)};`).join("\n");
   const base = dirname(firstSheet);
-  const design = await node.__unstable__loadDesignSystem(css, { base });
-  const compiled = await node.compile(css, { base, onDependency: () => {} });
+  const [design, compiled, sheetSources] = await Promise.all([
+    node.__unstable__loadDesignSystem(css, { base }),
+    node.compile(css, { base, onDependency: () => {} }),
+    Promise.all(sheets.map((sheet) => readFile(sheet, "utf8"))),
+  ]);
   const defined: Set<string> = new Set();
   const vars: Set<string> = new Set();
   for (const [key] of design.theme.entries()) vars.add(key.slice(2));
   harvest("built.css", compiled.build([]), defined, vars);
-  for (const sheet of sheets) harvest(sheet, await readFile(sheet, "utf8"), defined, vars);
-  const memo = (test: (candidate: string) => boolean) => {
-    const cache: Map<string, boolean> = new Map();
-    return (candidate: string) => {
-      let ok = cache.get(candidate);
-      if (ok === undefined) {
-        try {
-          ok = test(candidate);
-        } catch {
-          ok = false;
-        }
-        cache.set(candidate, ok);
+  for (let i = 0; i < sheets.length; i++) {
+    const sheet = sheets[i];
+    if (sheet !== undefined) harvest(sheet, sheetSources[i] ?? "", defined, vars);
+  }
+  const { known, warm } = makeKnown(design);
+  const utilityCache: Map<string, boolean> = new Map();
+  const utility = (candidate: string): boolean => {
+    let ok = utilityCache.get(candidate);
+    if (ok === undefined) {
+      try {
+        ok = [...design.parseCandidate(candidate)].length > 0;
+      } catch {
+        ok = false;
       }
-      return ok;
-    };
+      utilityCache.set(candidate, ok);
+    }
+    return ok;
   };
-  const known = memo((candidate) => design.candidatesToCss([candidate])[0] != null);
-  const utility = memo((candidate) => [...design.parseCandidate(candidate)].length > 0);
-  return { known, utility, defined, vars };
+  return { known, utility, warm, defined, vars };
 }
 
 const notClasses = (source: string, at: number, length: number) =>
@@ -198,18 +240,37 @@ function reportToken(ctx: ClassContext, token: string, line: number, kind: Class
   ctx.found.push({ rule: "classes", file: ctx.file, line, message, snippet: token });
 }
 
-function scanClassList(ctx: ClassContext, list: ClassList) {
+type ParsedPart = {
+  kind: ClassList["kind"];
+  at: number;
+  tokens: RegExpMatchArray[];
+};
+
+function collectParsedParts(ctx: ClassContext, list: ClassList): ParsedPart[] {
   let parts = list.parts;
   if (list.kind === "attribute")
     parts = parts.flatMap((p) => (p.text.includes("{") ? attributeParts(p, ctx.text) : [p]));
   else if (list.kind !== "apply") parts = parts.filter((p) => !notClasses(ctx.text, p.at, p.text.length));
+  const out: ParsedPart[] = [];
   for (const part of parts) {
     const tokens = tokenMatches(part, ctx.text);
-    if (!tokens.length) continue;
-    if (list.kind === "literal" && !literalPasses(tokens, ctx.tailwind)) continue;
-    for (const m of tokens)
-      reportToken(ctx, m[0], lineAt(ctx.source, part.at + (m.index ?? 0)), list.kind, tokens.length);
+    if (tokens.length > 0) out.push({ kind: list.kind, at: part.at, tokens });
   }
+  return out;
+}
+
+function collectWarmTokens(ctx: ClassContext, parsed: readonly ParsedPart[]): string[] {
+  const out: string[] = [];
+  for (const entry of parsed) {
+    if (entry.kind === "literal") continue;
+    for (const m of entry.tokens) {
+      const token = m[0];
+      const u = utilityOf(token);
+      const base = u.split("/")[0] ?? u;
+      if (!ctx.ban?.has(base) && !ctx.custom(u)) out.push(token);
+    }
+  }
+  return out;
 }
 
 export function classes(
@@ -238,7 +299,13 @@ export function classes(
           (name) => name !== "" && !runtimeVar.test(name) && !declared.vars.has(name) && !tailwind.vars.has(name),
         ),
   };
-  for (const list of classLists(text)) scanClassList(ctx, list);
+  const parsed = classLists(text).flatMap((list) => collectParsedParts(ctx, list));
+  if (tailwind.warm !== undefined) tailwind.warm(collectWarmTokens(ctx, parsed));
+  for (const entry of parsed) {
+    if (entry.kind === "literal" && !literalPasses(entry.tokens, ctx.tailwind)) continue;
+    for (const m of entry.tokens)
+      reportToken(ctx, m[0], lineAt(ctx.source, entry.at + (m.index ?? 0)), entry.kind, entry.tokens.length);
+  }
   return ctx.found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0));
 }
 

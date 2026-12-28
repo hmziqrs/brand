@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { assertInstalled, freshSite, packageManifest, root, walk } from "./fresh-site-lib.ts";
+import { assertInstalled, freshSite, packageManifest, resolveCatalogVersion, root, walk } from "./fresh-site-lib.ts";
 
 const keep = process.argv.includes("--keep");
 const fresh = freshSite({ prefix: "brand-fresh-package-", name: "brand-fresh-package", keep });
@@ -168,45 +168,75 @@ writeTo(checkDir, "src/lint-bad.ts", "export const value: any = 1\n");
 writeTo(checkDir, "src/lint-clean.ts", "export function add(a: number): number {\n  return a + 1\n}\n");
 writeTo(checkDir, "src/comment-bad.ts", "// plain comment\nexport const value = 1\n");
 for (const runtime of ["node", "bun"]) {
+  const initDir = runtime === "node" ? checkDir : fixture("check-fixture-bun");
+  if (runtime === "bun") {
+    writeTo(
+      initDir,
+      "package.json",
+      JSON.stringify(
+        {
+          name: "brand-fresh-check-bun",
+          private: true,
+          type: "module",
+          dependencies: { "@hmziqrs/brand-check": fresh.tarballs["@hmziqrs/brand-check"] },
+        },
+        null,
+        2,
+      ),
+    );
+    writeTo(initDir, "src/clean.ts", `export const accent = "text-foreground"\n`);
+    writeTo(initDir, "src/lint-bad.ts", "export const value: any = 1\n");
+    writeTo(initDir, "src/lint-clean.ts", "export function add(a: number): number {\n  return a + 1\n}\n");
+    writeTo(initDir, "src/comment-bad.ts", "// plain comment\nexport const value = 1\n");
+    fresh.run("bun", ["install"], initDir);
+    assertInstalled(initDir, ["@hmziqrs/brand-check"], (message) => fresh.fail(message));
+  }
+  const initBin = join(initDir, "node_modules/@hmziqrs/brand-check/dist/bin/hmziq-brand.js");
   expect(
     `${runtime} hmziq-brand init --non-ui succeeds`,
-    fresh.exec(runtime, [bin, "init", "--non-ui"], checkDir),
+    fresh.exec(runtime, [initBin, "init", "--non-ui"], initDir),
     0,
     /created brand.config.ts|skipped brand.config.ts/,
   );
-  for (const path of ["brand.config.ts", "oxlint.config.ts", ".oxfmtrc.json"]) {
-    if (!existsSync(join(checkDir, path))) fresh.fail(`hmziq-brand init did not write ${path}`);
+  const expectedFiles =
+    runtime === "bun" ? ["brand.config.ts", "bunfig.toml"] : ["brand.config.ts", "oxlint.config.ts", ".oxfmtrc.json"];
+  for (const path of expectedFiles) {
+    if (!existsSync(join(initDir, path))) fresh.fail(`${runtime} hmziq-brand init did not write ${path}`);
   }
-  if (runtime === "bun" || existsSync(join(checkDir, "node_modules", "oxlint"))) {
+  const forbiddenFiles = runtime === "bun" ? ["oxlint.config.ts", ".oxfmtrc.json"] : [];
+  for (const path of forbiddenFiles) {
+    if (existsSync(join(initDir, path))) fresh.fail(`${runtime} hmziq-brand init unexpectedly wrote ${path}`);
+  }
+  if (runtime === "bun" || existsSync(join(initDir, "node_modules", "oxlint"))) {
     expect(
       `${runtime} hmziq-brand lint exits 1 on the shared preset`,
-      fresh.exec(runtime, [bin, "lint", "src/lint-bad.ts"], checkDir),
+      fresh.exec(runtime, [initBin, "lint", "src/lint-bad.ts"], initDir),
       1,
       /no-explicit-any/,
     );
     expect(
       `${runtime} hmziq-brand lint exits 0 on clean source`,
-      fresh.exec(runtime, [bin, "lint", "src/lint-clean.ts"], checkDir),
+      fresh.exec(runtime, [initBin, "lint", "src/lint-clean.ts"], initDir),
       0,
       /(^$|0 warnings and 0 errors|No problems)/,
     );
   } else {
     expect(
       `${runtime} hmziq-brand lint names the missing optional oxlint`,
-      fresh.exec(runtime, [bin, "lint", "src/lint-bad.ts"], checkDir),
+      fresh.exec(runtime, [initBin, "lint", "src/lint-bad.ts"], initDir),
       2,
       /oxlint is not installed/,
     );
   }
   expect(
     `${runtime} hmziq-brand check exits 1 on a new comment`,
-    fresh.exec(runtime, [bin, "check", "src/comment-bad.ts"], checkDir),
+    fresh.exec(runtime, [initBin, "check", "src/comment-bad.ts"], initDir),
     1,
     /comments/,
   );
   expect(
     `${runtime} hmziq-brand check exits 0 on clean source after init`,
-    fresh.exec(runtime, [bin, "check", "src/clean.ts"], checkDir),
+    fresh.exec(runtime, [initBin, "check", "src/clean.ts"], initDir),
     0,
     /Brand check passed/,
   );
@@ -227,8 +257,8 @@ writeTo(
         "@hmziqrs/brand-svelte": fresh.tarballs["@hmziqrs/brand-svelte"],
       },
       devDependencies: {
-        svelte: svelteKit.devDependencies?.svelte ?? "^5.0.0",
-        tailwindcss: svelteKit.devDependencies?.tailwindcss ?? "^4.1.0",
+        svelte: resolveCatalogVersion(svelteKit.devDependencies?.svelte, "svelte") ?? "^5.0.0",
+        tailwindcss: resolveCatalogVersion(svelteKit.devDependencies?.tailwindcss, "tailwindcss") ?? "^4.1.0",
       },
       overrides: { "@hmziqrs/brand-core": fresh.tarballs["@hmziqrs/brand-core"] },
     },
@@ -248,13 +278,13 @@ const kit = path(import.meta.resolve("@hmziqrs/brand-svelte/site"))
 const copyButton = path(import.meta.resolve("@hmziqrs/brand-svelte/components/copy-button.svelte"))
 const button = path(import.meta.resolve("@hmziqrs/brand-svelte/ui/button"))
 const css = path(import.meta.resolve("@hmziqrs/brand-svelte/styles/kit.css"))
-if (!kit.endsWith("/dist/site.js")) throw new Error("resolved " + kit + ", not the packed dist/site.js")
-if (!copyButton.endsWith("/dist/components/copy-button.svelte")) throw new Error("resolved " + copyButton + ", not the packed dist/components/copy-button.svelte")
-if (!button.endsWith("/dist/ui/button/index.js")) throw new Error("resolved " + button + ", not the packed dist/ui/button/index.js")
+if (!kit.endsWith("/dist/src/site.js")) throw new Error("resolved " + kit + ", not the packed dist/src/site.js")
+if (!copyButton.endsWith("/dist/src/components/copy-button.svelte")) throw new Error("resolved " + copyButton + ", not the packed dist/src/components/copy-button.svelte")
+if (!button.endsWith("/dist/src/ui/button/index.js")) throw new Error("resolved " + button + ", not the packed dist/src/ui/button/index.js")
 if (!readFileSync(kit, "utf8").includes("export")) throw new Error("the packed site entry exports nothing")
 if (statSync(css).size === 0 || !readFileSync(css, "utf8").includes("tailwindcss")) throw new Error("the packed kit stylesheet is empty")
 
-const packageRoot = dirname(dirname(kit))
+const packageRoot = dirname(dirname(dirname(kit)))
 const files = []
 function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

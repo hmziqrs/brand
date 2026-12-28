@@ -10,13 +10,15 @@ import type { LoadedConfig, ResolvedScope } from "../config.ts";
 import type { Finding, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
 import { ruleFixes } from "./fix.ts";
-import { prepareLint } from "./lint.ts";
+import { prepareBunLint, prepareLint } from "./lint.ts";
+import { resolveTool } from "./tools.ts";
+import type { ResolvedTool } from "./tools.ts";
 
 export const hookUsage = `Usage: hmziq-brand hook [options]
 
 Checks the files an edit tool just wrote against the brand rules of every scope that owns them,
-and runs oxlint on them with the same preset and flags as hmziq-brand lint
-(--type-aware when oxlint-tsgolint is installed).
+and runs bun lint under Bun (or oxlint when installed) on them with the same preset and flags as hmziq-brand lint
+(--type-aware is built into bun lint, or added when oxlint-tsgolint is installed).
 Without --file, reads Claude Code PostToolUse JSON from stdin.
 
 Options:
@@ -78,29 +80,50 @@ function findOxlint(start: string): string | null {
   }
 }
 
+type HookLinter = ResolvedTool | { kind: "bin"; bin: string; prefix: readonly string[] };
+
+function resolveHookLinter(first: string, cwd: string): HookLinter | null {
+  const local = findOxlint(dirname(first));
+  if (local !== null) return { kind: "bin", bin: local, prefix: [] };
+  // why: Bun's createRequire.resolve auto-installs oxlint from cache without native bindings when node_modules/oxlint is absent.
+  if (typeof process.versions.bun === "string" && !existsSync(join(cwd, "node_modules", "oxlint", "package.json"))) {
+    return { kind: "bun", bin: "lint", prefix: ["--no-script"] };
+  }
+  return resolveTool("oxlint", "oxlint", "lint", cwd);
+}
+
+function runHookLinter(tool: HookLinter, args: readonly string[], cwd: string): SpawnSyncReturns<string> {
+  if (tool.kind === "bun" || tool.kind === "package") {
+    return spawnSync(process.execPath, [tool.bin, ...tool.prefix, ...args], { cwd, encoding: "utf8" });
+  }
+  return spawnSync(tool.bin, args, {
+    cwd,
+    encoding: "utf8",
+    shell: process.platform === "win32" && tool.bin.endsWith(".cmd"),
+  });
+}
+
 async function oxlintBatch(files: readonly string[], cwd: string): Promise<string | null> {
   if (files.length === 0) return null;
   const first = files[0];
   if (first === undefined) return null;
-  const bin = findOxlint(dirname(first));
-  if (bin === null) return null;
-  const setup = await prepareLint([...files], cwd);
+  const tool = resolveHookLinter(first, cwd);
+  if (tool === null) return null;
+  const isBun = tool.kind === "bun";
+  const setup = isBun ? await prepareBunLint([...files], cwd) : await prepareLint([...files], cwd);
   const label = files.length === 1 ? first : `${files.length} files`;
-  if (typeof setup === "string") return `oxlint failed on ${label}:\n${setup}`;
+  const name = isBun ? "bun lint" : "oxlint";
+  if (typeof setup === "string") return `${name} failed on ${label}:\n${setup}`;
   let result: SpawnSyncReturns<string>;
   try {
-    result = spawnSync(bin, setup.args, {
-      cwd,
-      encoding: "utf8",
-      shell: process.platform === "win32" && bin.endsWith(".cmd"),
-    });
+    result = runHookLinter(tool, setup.args, cwd);
   } finally {
     setup.cleanup();
   }
   if (result.status === 0) return null;
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
   const reason = result.error?.message ?? output;
-  return `oxlint failed on ${label}${reason ? `:\n${reason}` : ""}`;
+  return `${name} failed on ${label}${reason ? `:\n${reason}` : ""}`;
 }
 
 function gitHas(dir: string, rev: string, cache: Map<string, boolean>): boolean {

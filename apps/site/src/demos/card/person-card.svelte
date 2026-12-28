@@ -1,6 +1,6 @@
 <script lang="ts">
 	import PersonCard from "@hmziqrs/brand-svelte/components/person-card.svelte";
-	import { siGithub, siX } from "simple-icons";
+	import { siGithub, siX } from "@hmziqrs/brand-core/brand-icons";
 </script>
 
 <div class="grid gap-4 sm:grid-cols-2">

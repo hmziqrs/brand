@@ -48,7 +48,36 @@ function coreSourceHash(): string {
   return hash.digest("hex");
 }
 
-export function staleCore(): { file: string } | { missing: true } | { hash: true } | null {
+function hasNewerFile(dir: string, threshold: number): boolean {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (hasNewerFile(path, threshold)) return true;
+      continue;
+    }
+    if (statSync(path).mtimeMs > threshold) return true;
+  }
+  return false;
+}
+
+function coreInputsNewerThan(threshold: number): boolean {
+  for (const input of coreInputs) {
+    const path = join(coreRoot, input);
+    const stats = statSync(path, { throwIfNoEntry: false });
+    if (stats === undefined) continue;
+    if (stats.isDirectory()) {
+      if (hasNewerFile(path, threshold)) return true;
+    } else if (stats.mtimeMs > threshold) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function staleCore(
+  options: { fast?: boolean } = {},
+): { file: string } | { missing: true } | { hash: true } | null {
   if (coreRoot.split(sep).includes("node_modules")) return null;
   const src = join(coreRoot, "src");
   const dist = join(coreRoot, "dist");
@@ -61,6 +90,7 @@ export function staleCore(): { file: string } | { missing: true } | { hash: true
   if (built === Infinity) return { missing: true };
   const stamp = join(dist, ".source-hash");
   if (existsSync(stamp)) {
+    if (options.fast && !coreInputsNewerThan(statSync(stamp).mtimeMs)) return null;
     const recorded = readFileSync(stamp, "utf8").trim();
     return recorded === coreSourceHash() ? null : { hash: true };
   }
@@ -72,7 +102,7 @@ export function staleCore(): { file: string } | { missing: true } | { hash: true
 }
 
 export function guardStaleCore({ command, logger }: { command: string; logger: AstroIntegrationLogger }) {
-  const stale = staleCore();
+  const stale = staleCore({ fast: command !== "build" });
   if (!stale) return;
   const what =
     "missing" in stale

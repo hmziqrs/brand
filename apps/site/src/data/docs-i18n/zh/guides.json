@@ -166,7 +166,7 @@
       "@hmziqrs/brand-astro": "Astro 组件、区块、经品牌定制的 Starwind UI 基础组件、字体样式表以及 brand() Astro 集成。",
       "@hmziqrs/brand-svelte": "SvelteKit 组件、区块以及基于 bits-ui 的 shadcn-svelte UI 基础组件。应用需直接安装可变字体包；仅内置 @fontsource/doto。",
       "@hmziqrs/brand-textures": "可选包，为 @hmziqrs/brand-core 提供预渲染的 480px 和 960px WebP 着色器海报纹理及清单文件。",
-      "@hmziqrs/brand-check": "CLI（hmziq-brand）、品牌规则引擎、内置组件注册表、共享 oxlint/oxfmt 预设以及严格的 tsconfig。"
+      "@hmziqrs/brand-check": "CLI（hmziq-brand）、品牌规则引擎、内置组件注册表、Bun lint/fmt 配置、可选的 Node oxlint/oxfmt 预设以及严格的 tsconfig。"
     },
     "installBullets": [
       "Astro：bun add @hmziqrs/brand-core @hmziqrs/brand-astro 以及 bun add -D @hmziqrs/brand-check",
@@ -189,7 +189,7 @@
     ],
     "adoptingBullets": [
       "与 @hmziqrs/brand-core 和 @hmziqrs/brand-check 一起，安装对应框架的套件包。",
-      "运行 bunx hmziq-brand init 生成 brand.config.ts、oxlint.config.ts、.oxfmtrc.json 和 AGENTS.md 规则，不会覆盖已有的 tsconfig.json。",
+      "运行 bunx hmziq-brand init 生成 brand.config.ts、bunfig.toml 中的 [fmt]/[lint]（Bun 下）或 oxlint.config.ts 与 .oxfmtrc.json（Node 下）以及 AGENTS.md 规则，不会覆盖已有的 tsconfig.json。",
       "在 brand.config.ts 中添加 since 或为 hmziq-brand check 传入 --since HEAD，使 comments 和 suppressions 仅报告新增行，方便旧文件逐步迁移。",
       "运行 bunx hmziq-brand doctor 校验配置、包版本、样式表、图标、站点地图、深色卡片配色、工具和运行环境。"
     ],

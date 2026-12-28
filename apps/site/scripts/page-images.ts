@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import type { BrandExtension } from "@hmziqrs/brand-astro/integration";
 import { color, readTheme, svgPaint } from "@hmziqrs/brand-core/color";
 import { ogCardFor, ogPathFor, renderOgPng, type OgCtx } from "@hmziqrs/brand-core/og";
-import { Resvg } from "@resvg/resvg-js";
 
 const require = createRequire(import.meta.url);
 const coreFile = (name: string) => require.resolve(`@hmziqrs/brand-core/${name}`);
@@ -28,6 +27,7 @@ export function pageImages(): BrandExtension {
     hooks: {
       "brand:build:done": async ({ site, dir, pages, logger }) => {
         if (!site) return;
+        const { Resvg } = require("@resvg/resvg-js") as typeof import("@resvg/resvg-js");
         const ctx: OgCtx = {
           Resvg,
           fontFiles: [400, 500, 600].map((weight) => coreFile(`assets/fonts/onest-latin-${weight}-normal.ttf`)),

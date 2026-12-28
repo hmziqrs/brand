@@ -1,4 +1,4 @@
-const pageModules = import.meta.glob("/src/pages/**/*.{astro,md,mdx,ts,js}");
+const pageModules = import.meta.glob(["/src/pages/**/*.{astro,md,mdx,js}", "!/src/pages/**/raw/**"]);
 
 const LINK_KEYS = new Set(["href", "url", "docsHref", "notesHref", "cv", "policy"]);
 

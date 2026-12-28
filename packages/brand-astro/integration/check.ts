@@ -35,6 +35,7 @@ interface CheckHtmlOptions {
   finished?: boolean;
   siteMaterial?: string | null;
   family?: readonly FamilyIcon[];
+  cache?: unknown;
 }
 
 interface FamilyIcon {
@@ -44,6 +45,7 @@ interface FamilyIcon {
 
 interface BrandCheck {
   checkHtml(dir: string, options?: CheckHtmlOptions): Promise<Finding[]>;
+  createScanCache?(): unknown;
   findConfig?(start: string): Promise<LoadedView | null>;
   resolveScopes?(loaded: LoadedView): ScopeView[];
   scopeExemption?(scope: ScopeView): (file: string, rule: string) => boolean;
@@ -106,14 +108,17 @@ async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegra
 }
 
 async function collect(brandCheck: BrandCheck, plan: Plan, out: string, facts: PageFacts): Promise<Levelled[]> {
+  const cache = brandCheck.createScanCache?.();
+  const shared = cache === undefined ? {} : { cache };
   if (plan.kind === "default") {
-    const findings = await brandCheck.checkHtml(out, { ...facts, cwd: plan.cwd });
+    const findings = await brandCheck.checkHtml(out, { ...facts, ...shared, cwd: plan.cwd });
     return findings.map((finding) => ({ ...finding, warning: laterFileRules.has(finding.rule) }));
   }
   const seen = new Map<string, Levelled>();
   for (const run of plan.runs) {
     for (const finding of await brandCheck.checkHtml(run.dir, {
       ...facts,
+      ...shared,
       rules: run.rules,
       exempt: run.exempt,
       cwd: plan.cwd,

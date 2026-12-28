@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import {
   existsSync,
   lstatSync,
@@ -22,6 +21,7 @@ export type Manifest = {
   version: string;
   private?: boolean;
   exports?: Record<string, unknown>;
+  workspaces?: string[] | { catalog?: Record<string, string> };
   devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
 };
@@ -30,9 +30,16 @@ export type RunResult = { status: number | null; stdout: string; stderr: string 
 export const packageManifest = (dir: string): Manifest =>
   JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as Manifest;
 
+export function resolveCatalogVersion(spec: string | undefined, pkgName: string): string | undefined {
+  if (spec === undefined || !spec.startsWith("catalog:")) return spec;
+  const repo = packageManifest(root);
+  const catalog = Array.isArray(repo.workspaces) ? undefined : repo.workspaces?.catalog;
+  return catalog?.[pkgName] ?? spec;
+}
+
 export function exec(command: string, args: string[], cwd: string): RunResult {
-  const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-  return { status: result.status, stdout: result.stdout ?? "", stderr: result.stderr ?? "" };
+  const result = Bun.spawnSync([command, ...args], { cwd, stdout: "pipe", stderr: "pipe" });
+  return { status: result.exitCode, stdout: result.stdout.toString(), stderr: result.stderr.toString() };
 }
 
 export interface FreshSite {
@@ -61,25 +68,45 @@ function exportTargets(value: unknown, out: string[]): string[] {
   return out;
 }
 
-function inspectTarball(
+export async function execAsync(command: string, args: string[], cwd: string): Promise<RunResult> {
+  const proc = Bun.spawn([command, ...args], { cwd, stdout: "pipe", stderr: "pipe" });
+  const [stdout, stderr, status] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  return { status, stdout, stderr };
+}
+
+async function runCheckedAsync(command: string, args: string[], cwd: string): Promise<string> {
+  const result = await execAsync(command, args, cwd);
+  if (result.status !== 0) {
+    throw new Error(`${command} ${args.join(" ")} failed in ${cwd}:\n${result.stdout}${result.stderr}`);
+  }
+  return result.stdout;
+}
+
+async function inspectTarballAsync(
   name: PackageName,
   tarball: string,
   scratch: string,
   source: Manifest,
-  fail: (message: string) => never,
-): void {
+): Promise<void> {
   const extracted = join(scratch, "unpacked", name);
   mkdirSync(extracted, { recursive: true });
-  const untar = spawnSync("tar", ["-xzf", tarball, "-C", extracted], { encoding: "utf8" });
-  if (untar.status !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr ?? ""}`);
+  const untar = await execAsync("tar", ["-xzf", tarball, "-C", extracted], scratch);
+  if (untar.status !== 0) throw new Error(`Could not extract ${tarball}:\n${untar.stderr}`);
   const packed = packageManifest(join(extracted, "package"));
   if (packed.version !== source.version)
-    fail(`${packed.name} packs ${packed.version} but its manifest says ${source.version}.`);
-  if (packed.private === true) fail(`${packed.name} still packs "private": true.`);
+    throw new Error(`${packed.name} packs ${packed.version} but its manifest says ${source.version}.`);
+  if (packed.private === true) throw new Error(`${packed.name} still packs "private": true.`);
   const serialized = JSON.stringify(packed);
   if (serialized.includes("workspace:"))
-    fail(`${packed.name} still packs a workspace: range:
+    throw new Error(`${packed.name} still packs a workspace: range:
 ${serialized.match(/"workspace:[^"]*"/g)?.join(", ")}`);
+  if (serialized.includes("catalog:"))
+    throw new Error(`${packed.name} still packs a catalog: range:
+${serialized.match(/"catalog:[^"]*"/g)?.join(", ")}`);
   const files = new Set(
     [...walk(join(extracted, "package"))].map((file) =>
       relative(join(extracted, "package"), file).split("\\").join("/"),
@@ -89,8 +116,30 @@ ${serialized.match(/"workspace:[^"]*"/g)?.join(", ")}`);
     const path = target.replace(/^\.\//, "");
     const star = path.indexOf("*");
     const present = star === -1 ? files.has(path) : [...files].some((file) => file.startsWith(path.slice(0, star)));
-    if (!present) fail(`${packed.name} exports ${target} but the tarball has no such file.`);
+    if (!present) throw new Error(`${packed.name} exports ${target} but the tarball has no such file.`);
   }
+}
+
+async function packSinglePackage(name: PackageName, dir: string): Promise<[string, string]> {
+  const source = join(root, "packages", name);
+  const stageDir = join(dir, ".stage", name);
+  mkdirSync(stageDir, { recursive: true });
+  if (name === "brand-svelte") await runCheckedAsync("bun", ["run", "publint"], source);
+  await runCheckedAsync("bun", ["pm", "pack", "--ignore-scripts", "--destination", stageDir], source);
+  const made = readdirSync(stageDir).find((file) => file.endsWith(".tgz"));
+  if (made === undefined) throw new Error(`bun pm pack wrote no tarball for ${name}`);
+  const tarball = join(stageDir, made);
+  const manifest = packageManifest(source);
+  await inspectTarballAsync(name, tarball, dir, manifest);
+  return [manifest.name, `file:${tarball}`];
+}
+
+export async function packPackagesAsync(dir: string): Promise<Record<string, string>> {
+  mkdirSync(dir, { recursive: true });
+  const entries = await Promise.all(packages.map((name) => packSinglePackage(name, dir)));
+  const tarballs = Object.fromEntries(entries);
+  writeFileSync(join(dir, "tarballs.json"), JSON.stringify(tarballs));
+  return tarballs;
 }
 
 export function readPackedTarballs(dir: string): Record<string, string> {
@@ -102,22 +151,33 @@ export function packPackages(
   run: (command: string, args: string[], cwd: string) => string,
   fail: (message: string) => never,
 ): Record<string, string> {
-  run("bun", [join(root, "scripts/ensure-built.ts")], root);
-  mkdirSync(dir, { recursive: true });
-  const tarballs: Record<string, string> = {};
-  for (const name of packages) {
-    const source = join(root, "packages", name);
-    if (name === "brand-svelte") run("bun", ["run", "publint"], source);
-    const before = new Set(readdirSync(dir));
-    run("bun", ["pm", "pack", "--ignore-scripts", "--destination", dir], source);
-    const made = readdirSync(dir).find((file) => !before.has(file) && file.endsWith(".tgz"));
-    if (made === undefined) return fail(`bun pm pack wrote no tarball for ${name}`);
-    const tarball = join(dir, made);
-    inspectTarball(name, tarball, dir, packageManifest(source), fail);
-    tarballs[packageManifest(source).name] = `file:${tarball}`;
+  if (process.env.BRAND_ALREADY_BUILT !== "1") {
+    run("bun", [join(root, "scripts/ensure-built.ts")], root);
   }
-  writeFileSync(join(dir, "tarballs.json"), JSON.stringify(tarballs));
-  return tarballs;
+  mkdirSync(dir, { recursive: true });
+  const result = Bun.spawnSync([process.execPath, fileURLToPath(import.meta.url), "--pack", dir], {
+    cwd: root,
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  if (result.exitCode !== 0) {
+    return fail(result.stderr.toString().trim() || result.stdout.toString().trim() || "packPackages failed");
+  }
+  return readPackedTarballs(dir);
+}
+
+if (import.meta.main && process.argv[2] === "--pack") {
+  const targetDir = process.argv[3];
+  if (targetDir === undefined) {
+    console.error("Missing destination directory for --pack");
+    process.exit(1);
+  }
+  try {
+    await packPackagesAsync(targetDir);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  }
 }
 
 export const FRESH_PACKS = BRAND_PACKS;
@@ -166,10 +226,14 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
   const packed = process.env.BRAND_TARBALLS;
   const tarballs = packed ? readPackedTarballs(packed) : packPackages(join(temp, "tarballs"), run, fail);
 
-  const astroKit = packageManifest(join(root, "packages/brand-astro"));
-  const pin = (dep: string): string => astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep] ?? "latest";
   const repo = packageManifest(root);
-  const rootPin = (dep: string): string => repo.devDependencies?.[dep] ?? pin(dep);
+  const astroKit = packageManifest(join(root, "packages/brand-astro"));
+  const pin = (dep: string): string =>
+    resolveCatalogVersion(astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep], dep) ?? "latest";
+  const rootPin = (dep: string): string => {
+    const version = repo.devDependencies?.[dep];
+    return version !== undefined ? (resolveCatalogVersion(version, dep) ?? version) : pin(dep);
+  };
   const write = (path: string, text: string) => {
     mkdirSync(dirname(join(app, path)), { recursive: true });
     writeFileSync(join(app, path), text);

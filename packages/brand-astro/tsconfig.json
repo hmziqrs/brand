@@ -10,5 +10,11 @@
     "paths": {
       "$paraglide/*": ["../../i18n/paraglide/*"]
     }
-  }
+  },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ]
 }

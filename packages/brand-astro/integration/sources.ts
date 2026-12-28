@@ -67,6 +67,7 @@ export function createSources({
 
 export function libraryFile(id: string) {
   let path = id.replace(/[?#].*$/, "");
+  if (path.startsWith("\0") || !LISTED.has(extname(path))) return null;
   try {
     if (existsSync(path)) path = realpathSync(path);
   } catch {}
@@ -78,6 +79,15 @@ export function libraryFile(id: string) {
   if (!LISTED.has(extname(path))) return null;
   if (path.startsWith(kitSrc + sep) || path.startsWith(coreSources + sep)) return path;
   return null;
+}
+
+const RESCAN_FILE = /\.(astro|[cm]?[jt]sx?|mdx?|svelte|vue|css)$/;
+const RESCAN_DEBOUNCE_MS = 50;
+
+function isSourceRequest(url: string | undefined): boolean {
+  const pathname = (url ?? "").replace(/[?#].*$/, "");
+  const ext = extname(pathname);
+  return ext === "" || ext === ".html" || ext === ".css";
 }
 
 export function sourcesPlugin({
@@ -93,6 +103,7 @@ export function sourcesPlugin({
     name: "hmziq:brand:sources",
     enforce: "pre",
     transform(_code: string, id: string) {
+      if (state.css === "all") return null;
       const path = libraryFile(id);
       if (!path) return null;
       state.loaded.add(path);
@@ -100,21 +111,29 @@ export function sourcesPlugin({
       return null;
     },
     configureServer(server) {
-      const rescan = (path: string) => {
-        if (!path.startsWith(srcDir) || !/\.(astro|[cm]?[jt]sx?|mdx?|svelte|vue|css)$/.test(path)) return;
-        try {
-          state.write();
-        } catch (error) {
-          server.config.logger.warn(
-            `[brand] could not rescan kit sources: ${error instanceof Error ? error.message : String(error)}`,
-          );
-        }
-      };
-      server.watcher.on("add", rescan);
-      server.watcher.on("change", rescan);
-      server.watcher.on("unlink", rescan);
-      server.middlewares.use((_req, _res, next) => {
-        if (!existsSync(state.file)) state.write();
+      if (state.css !== "all") {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const flush = () => {
+          timer = undefined;
+          try {
+            state.write();
+          } catch (error) {
+            server.config.logger.warn(
+              `[brand] could not rescan kit sources: ${error instanceof Error ? error.message : String(error)}`,
+            );
+          }
+        };
+        const rescan = (path: string) => {
+          if (!path.startsWith(srcDir) || !RESCAN_FILE.test(path)) return;
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(flush, RESCAN_DEBOUNCE_MS);
+        };
+        server.watcher.on("add", rescan);
+        server.watcher.on("change", rescan);
+        server.watcher.on("unlink", rescan);
+      }
+      server.middlewares.use((req, _res, next) => {
+        if (isSourceRequest(req.url) && !existsSync(state.file)) state.write();
         next();
       });
     },

@@ -1,16 +1,21 @@
 name: Setup Bun and install
-description: Node 24, Bun from package.json, package builds and Bun cache, frozen install.
+description: Optional Node 24, Bun from package.json, package builds and Bun cache, frozen install.
 
 inputs:
   save-cache:
     description: Save caches on miss (enable on a single job to avoid concurrent cache races)
     required: false
     default: "false"
+  with-node:
+    description: Install Node 24 alongside Bun (only for jobs that execute node)
+    required: false
+    default: "false"
 
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v6
+    - if: inputs.with-node == 'true'
+      uses: actions/setup-node@v6
       with:
         node-version: 24
         package-manager-cache: false
@@ -23,6 +28,8 @@ runs:
       run: |
         inputs=$(git rev-parse \
           HEAD:tsconfig.base.json \
+          HEAD:tsconfig.json \
+          HEAD:patches \
           HEAD:packages/brand-core/src \
           HEAD:packages/brand-core/package.json \
           HEAD:packages/brand-core/tsconfig.json \
@@ -38,6 +45,7 @@ runs:
           HEAD:skills \
           HEAD:packages/brand-astro/integration \
           HEAD:packages/brand-astro/package.json \
+          HEAD:packages/brand-astro/tsconfig.json \
           HEAD:packages/brand-astro/tsdown.config.ts \
           HEAD:packages/brand-svelte/src \
           HEAD:packages/brand-svelte/static \

@@ -51,7 +51,7 @@ async function resolveSourceFile(specifier: string): Promise<string | undefined>
   if (matched === undefined || target === undefined) return undefined;
   const mapped = target.replaceAll("*", matched.capture).replace(/^\.\//, "");
   const candidates = mapped.startsWith("dist/")
-    ? [mapped.replace(/^dist\//, "src/lib/").replace(/\.js$/, ".ts")]
+    ? [mapped.replace(/^dist\/(?:src\/)?/, "src/lib/").replace(/\.js$/, ".ts")]
     : [mapped];
   for (const candidate of candidates) {
     const path = `${dir}/${candidate}`;

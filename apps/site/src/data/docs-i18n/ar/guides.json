@@ -166,7 +166,7 @@
       "@hmziqrs/brand-astro": "مكونات وكتل Astro، وعناصر Starwind UI بتعديلات الهوية، وملفات أنماط الخطوط، وتكامل brand() لـ Astro.",
       "@hmziqrs/brand-svelte": "مكونات وكتل SvelteKit، وعناصر shadcn-svelte المبنية على bits-ui. تثبّت التطبيقات حزم الخطوط المتغيّرة مباشرة؛ وتُضمَّن فقط @fontsource/doto.",
       "@hmziqrs/brand-textures": "خامات مظلّلات ثابتة اختيارية مسبقة التصيير بصيغة WebP بعرض 480px و960px مع بيانها لحزمة @hmziqrs/brand-core.",
-      "@hmziqrs/brand-check": "أداة سطر الأوامر (hmziq-brand)، ومحرّك قواعد الهوية، وسجل المكونات المدمج، وإعدادات oxlint/oxfmt المشتركة، وtsconfig صارم."
+      "@hmziqrs/brand-check": "أداة سطر الأوامر (hmziq-brand)، ومحرّك قواعد الهوية، وسجل المكونات المدمج، وإعدادات lint/fmt لـ Bun، وإعدادات oxlint/oxfmt الاختيارية لـ Node، وtsconfig صارم."
     },
     "installBullets": [
       "Astro: bun add @hmziqrs/brand-core @hmziqrs/brand-astro ثم bun add -D @hmziqrs/brand-check",
@@ -189,7 +189,7 @@
     ],
     "adoptingBullets": [
       "ثبّت حزمة الإطار الخاص بك إلى جانب @hmziqrs/brand-core و@hmziqrs/brand-check.",
-      "شغّل bunx hmziq-brand init لإنشاء brand.config.ts وoxlint.config.ts و.oxfmtrc.json وقواعد AGENTS.md دون استبدال ملف tsconfig.json القائم.",
+      "شغّل bunx hmziq-brand init لإنشاء brand.config.ts و[fmt]/[lint] في bunfig.toml تحت Bun (أو oxlint.config.ts و.oxfmtrc.json تحت Node) وقواعد AGENTS.md دون استبدال ملف tsconfig.json القائم.",
       "أضف since في brand.config.ts أو مرّر --since HEAD إلى hmziq-brand check حتى تبلّغ comments وsuppressions عن الأسطر الجديدة فقط بينما ترحّل الملفات القائمة تدريجيًا.",
       "شغّل bunx hmziq-brand doctor للتحقق من الإعدادات وإصدارات الحزم وملف الأنماط والأيقونات وخريطة الموقع ولون البطاقة الداكنة والأدوات وبيئة التشغيل."
     ],

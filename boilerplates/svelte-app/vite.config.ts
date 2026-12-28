@@ -54,6 +54,7 @@ const markdown = mdsvex({
 });
 
 export default defineConfig({
+  resolve: { alias: { $brand: brand } },
   server: { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url))] } },
   build: {
     cssTarget: ["chrome120", "safari16.4", "firefox120"],
@@ -68,9 +69,6 @@ export default defineConfig({
     brandLucide({ packages: ["@lucide/svelte"] }),
     brandTextures(),
     sveltekit({
-      alias: {
-        $brand: brand,
-      },
       extensions: [".svelte", ".md"],
       preprocess: markdown,
       compilerOptions: {

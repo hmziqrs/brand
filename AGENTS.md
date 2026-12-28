@@ -1,6 +1,7 @@
 # AGENTS.md
 
 - Bun only: `bun install`, `bun add`, `bun run <script>`, `bun file.ts`, `bunx`. Never npm, npx, yarn, pnpm or node.
+- TypeScript 7.1 runs on Rust (`bun check` + `"typescript": "npm:tsrs@7.1.0"` via root `workspaces.catalog` and `overrides`); never install Microsoft's Go `typescript` or `@astrojs/check`. Centralize shared monorepo dependencies in root `workspaces.catalog` (`"catalog:"`, keeping `peerDependencies` explicit).
 - After every edit run `bun run lint` (`ensure-built.ts`, `sync-kits.ts`, `bun lint`, `lint-brand.ts`); before you finish run `bun run check` (`scripts/check-all.ts`, 29 parallel gates). `bun run test` runs all 7 test suites in parallel (`scripts/test-all.ts`). Fix what they report; never pass `--fix` or `--write` to a gate.
 - `bun lint` (`bunfig.toml`) limits: `complexity <= 15` (`8` strict), `max-depth <= 3`, `max-params <= 5` (`3` strict), `max-lines-per-function <= 100` (`50` strict), no `any`/`!`/`console` in `**/src/**`.
 - No other docs: read the code, its types and the check output.

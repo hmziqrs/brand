@@ -3,6 +3,18 @@
   "references": [
     {
       "path": "./packages/brand-core"
+    },
+    {
+      "path": "./packages/brand-check"
+    },
+    {
+      "path": "./packages/brand-astro/integration"
+    },
+    {
+      "path": "./scripts"
+    },
+    {
+      "path": "./apps/site/scripts"
     }
   ]
 }

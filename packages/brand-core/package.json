@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-core",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit and the Astro kit.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://brand.hmziq.rs",
@@ -577,7 +577,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "bun test --isolate --environment=happy-dom test/page.test.ts test/theme.test.ts test/rail.test.ts test/tab-strip.test.ts test/interactive.test.ts test/shader-mount.test.ts && bun test --isolate --path-ignore-patterns='test/{page,theme,rail,tab-strip,interactive,shader-mount}.test.ts' test",
+    "test": "bun test --parallel --environment=happy-dom test/page.test.ts test/theme.test.ts test/rail.test.ts test/tab-strip.test.ts test/interactive.test.ts test/shader-mount.test.ts && bun test --parallel --path-ignore-patterns='test/{page,theme,rail,tab-strip,interactive,shader-mount}.test.ts' test",
     "typecheck": "bun check --no-script -p tsconfig.json",
     "tokens": "bun scripts/generate-tokens.ts",
     "prepack": "bun ../../scripts/ensure-built.ts --force",
@@ -591,9 +591,9 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "unified": "^11.0.5",
-    "shiki": "4.4.3",
+    "shiki": "^4.6.1",
     "unist-util-visit": "^5.1.0",
-    "zod": "^4.6.7"
+    "zod": "catalog:"
   },
   "peerDependencies": {
     "three": "^0.184.0",
@@ -625,16 +625,16 @@
   },
   "devDependencies": {
     "@hmziqrs/brand-textures": "workspace:*",
-    "@inlang/paraglide-js": "3.5.1",
+    "@inlang/paraglide-js": "catalog:",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^26.6.5",
+    "@types/node": "catalog:",
     "@types/three": "^0.184.1",
     "@types/unist": "^3.0.3",
     "@webgpu/types": "^0.1.74",
-    "happy-dom": "^21.0.4",
+    "happy-dom": "catalog:",
     "rehype-stringify": "^10.0.1",
-    "tsdown": "0.23.11",
-    "uqr": "^0.1.3"
+    "tsdown": "catalog:",
+    "uqr": "catalog:"
   }
 }

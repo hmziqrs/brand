@@ -188,9 +188,9 @@ function checkTools(cwd: string): CheckResult {
   const oxfmt = resolveTool("oxfmt", "oxfmt", "fmt", cwd);
   const parts: string[] = [];
   const missing: string[] = [];
-  if (oxlint !== null) parts.push(`oxlint (${oxlint.kind})`);
+  if (oxlint !== null) parts.push(oxlint.kind === "bun" ? "bun lint" : `oxlint (${oxlint.kind})`);
   else missing.push("oxlint");
-  if (oxfmt !== null) parts.push(`oxfmt (${oxfmt.kind})`);
+  if (oxfmt !== null) parts.push(oxfmt.kind === "bun" ? "bun fmt" : `oxfmt (${oxfmt.kind})`);
   else missing.push("oxfmt");
   if (missing.length > 0) {
     return {

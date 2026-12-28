@@ -6,6 +6,31 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-29
+
+_Rust-native TypeScript 7.1 toolchain, @sveltejs/package 4 layout, Bun-native init, and faster dev/check pipeline._
+
+### Changed
+
+- Typechecking moved to `bun check` with VoidZero's `tsrs@7.1.0` via root `workspaces.catalog` and `overrides`, alongside `@astrojs/ts-content-mapper`, `@sveltejs/ts-content-mapper`, unified root `tsconfig.json` project references, `tsdown@0.23.13`, `@types/bun@1.5.0`, and `svelte-check@4.8.2`.
+- `@hmziqrs/brand-svelte` uses `@sveltejs/package@4.0.1` (`dist/src` and `dist/types` with `.d.svelte.ts` declarations), updates its `exports` map, checks `dist/src` in `brandSources()`, marks `@sveltejs/kit` as an optional peer dependency, and moves `$brand` to Vite's top-level `resolve.alias`.
+- `hmziq-brand init` writes `bunfig.toml` `[fmt]` and `[lint]` settings under Bun and keeps `oxlint.config.*` and `.oxfmtrc.json` on Node.
+- `shiki` is aligned to `^4.6.1`.
+- `scripts/markup/normalize.ts` uses `htmlparser2`.
+- Repo scripts and CI use `Bun.spawnSync`, run typechecks and tests in parallel, and keep Node opt-in in CI.
+- Optimized `apps/site` dev startup and `bun run check` pipeline (lazy demo globs and Shiki grammars, single `brand-svelte` module graph, DAG scheduling, parallel `brand-check` tests and `check:a11y` sharding, stat fast paths in `ensure-built.ts` and `stamp.ts`, and `simple-icons` removed from client optimization).
+- Updated `@astrojs/svelte` (`9.1.7`), `@astrojs/node` (`11.2.2`), `@astrojs/markdown-remark` (`7.4.0`), `@sveltejs/kit` (`3.7.0`), `@sveltejs/vite-plugin-svelte` (`7.4.0`), and `vite` (`8.4.6`).
+
+### Fixed
+
+- `hmziq-brand hook` fixes its Bun lint fallback.
+- The `classes` rule in `@hmziqrs/brand-check` scans files faster.
+
+### Removed
+
+- Removed deprecated `@astrojs/check`, Microsoft's Go `typescript` package, root `parse5`, the unused `"esbuild"` entry in `trustedDependencies`, and unused `shadcn-svelte` in `boilerplates/svelte-app`.
+- Generated Bun projects no longer include standalone `oxlint`, `oxfmt`, or `oxlint-tsgolint`.
+
 ## [0.6.4] - 2026-12-28
 
 _Opt-in Ask AI bar, AI crawler rules for robots.txt, and static Markdown twin fixes._
@@ -925,7 +950,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.4...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.5...HEAD
+[0.6.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.4...@hmziqrs/brand-core@0.6.5
 [0.6.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.3...@hmziqrs/brand-core@0.6.4
 [0.6.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.2...@hmziqrs/brand-core@0.6.3
 [0.6.2]: https://github.com/hmziqrs/brand/compare/c2fd4585...@hmziqrs/brand-core@0.6.2

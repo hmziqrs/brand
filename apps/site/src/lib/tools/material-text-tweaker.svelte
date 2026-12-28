@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "#src/lib/tools/tools-site.ts";
+  import "#src/lib/brand-site.ts";
   import { onMount } from "svelte";
   import Pause from "@lucide/svelte/icons/pause";
   import Play from "@lucide/svelte/icons/play";
@@ -8,14 +8,15 @@
   import { logoColors } from "@hmziqrs/brand-core/logo";
   import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
   import MaterialText from "#src/lib/material-text/material-text.svelte";
-  import TabStrip from "$brand/components/tab-strip.svelte";
-  import { Button } from "$brand/ui/button/index.js";
-  import { Input } from "$brand/ui/input/index.js";
-  import { Textarea } from "$brand/ui/textarea/index.js";
+  import TabStrip from "@hmziqrs/brand-svelte/components/tab-strip.svelte";
+  import { Button } from "@hmziqrs/brand-svelte/ui/button";
+  import { Input } from "@hmziqrs/brand-svelte/ui/input";
+  import { Textarea } from "@hmziqrs/brand-svelte/ui/textarea";
   import Tweaker, { Choice, ColorSetting, Group, Looks, Setting, Toggle, row } from "#tweakers/tweaker-parts.svelte";
-  import { onSaved, save } from "#tweakers/saved.ts";
+  import { onSaved, save } from "#tweakers/saved.js";
   const STORE = "brand-material-text-tweaks";
-  const id = $props.id();
+  const fallbackId = $props.id();
+  let { id = fallbackId }: { id?: string } = $props();
   let look = $state<MaterialTextLook>({ ...materialTextDefaults });
   let initialized = $state(false);
   let paused = $state(false);

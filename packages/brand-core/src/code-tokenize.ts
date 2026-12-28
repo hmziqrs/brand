@@ -1,6 +1,6 @@
 export type { CodeLanguage, Token } from "./data.ts";
 import type { CodeLanguage, Token } from "./data.ts";
-import { createHighlighterCoreSync } from "shiki/core";
+import { createHighlighterCoreSync, type HighlighterCore, type LanguageRegistration } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import astro from "shiki/langs/astro.mjs";
 import bash from "shiki/langs/bash.mjs";
@@ -15,16 +15,40 @@ import typescript from "shiki/langs/typescript.mjs";
 import yaml from "shiki/langs/yaml.mjs";
 import { brandCode } from "./code-theme.ts";
 
-const highlighter = createHighlighterCoreSync({
-  themes: [brandCode],
-  langs: [astro, bash, css, html, json, python, rust, svelte, toml, typescript, yaml],
-  engine: createJavaScriptRegexEngine(),
-});
+const grammars: Record<Exclude<CodeLanguage, "text">, LanguageRegistration[]> = {
+  astro,
+  bash,
+  css,
+  html,
+  json,
+  python,
+  rust,
+  svelte,
+  toml,
+  typescript,
+  yaml,
+};
+
+let highlighter: HighlighterCore | undefined;
+const loaded = new Set<string>();
+
+function ensureHighlighter(lang: Exclude<CodeLanguage, "text">): HighlighterCore {
+  highlighter ??= createHighlighterCoreSync({
+    themes: [brandCode],
+    langs: [],
+    engine: createJavaScriptRegexEngine(),
+  });
+  if (!loaded.has(lang)) {
+    highlighter.loadLanguageSync(grammars[lang]);
+    loaded.add(lang);
+  }
+  return highlighter;
+}
 
 export function tokenize(code: string, lang: CodeLanguage): Token[][] {
   if (lang === "text") return code.split("\n").map((line) => [{ content: line }]);
   const tokenizeTimeLimit = typeof window === "undefined" ? 5000 : undefined;
-  return highlighter.codeToTokens(code, { lang, theme: "brand", tokenizeTimeLimit }).tokens;
+  return ensureHighlighter(lang).codeToTokens(code, { lang, theme: "brand", tokenizeTimeLimit }).tokens;
 }
 
 export function loadCodeLanguage(_lang: CodeLanguage): Promise<boolean> {

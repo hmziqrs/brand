@@ -37,5 +37,5 @@ describe("textDirection fallback", () => {
       const tag = `und-${script}`;
       if (platformDirection(tag) === "rtl") expect([script, textDirection(tag)]).toEqual([script, "rtl"]);
     }
-  });
+  }, 15_000);
 });

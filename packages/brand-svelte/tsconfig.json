@@ -15,5 +15,11 @@
       "$paraglide/*": ["../../i18n/paraglide/*"]
     }
   },
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": ["src/**/*", "test/**/*"]
+    }
+  ],
   "include": ["src", "vite.config.ts"]
 }

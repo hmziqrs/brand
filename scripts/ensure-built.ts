@@ -1,7 +1,6 @@
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -21,11 +20,42 @@ type Target = {
   cleanStaged?: (dir: string) => void;
 };
 
+const SVELTE_ALIAS_FILE = /\.(?:svelte|js|ts)$/;
+const BRAND_ALIAS = /(["'])\$brand\/([^"']+)\1/g;
+
+function rewriteBrandAliasesIn(rootDir: string, dir = rootDir): void {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      rewriteBrandAliasesIn(rootDir, path);
+      continue;
+    }
+    if (!SVELTE_ALIAS_FILE.test(entry.name)) continue;
+    const text = readFileSync(path, "utf8");
+    if (!text.includes("$brand/")) continue;
+    const next = text.replace(BRAND_ALIAS, (_match, quote: string, subpath: string) => {
+      const rel = relative(dirname(path), join(rootDir, subpath)).split(sep).join("/");
+      return `${quote}${rel.startsWith(".") ? rel : `./${rel}`}${quote}`;
+    });
+    if (next !== text) writeFileSync(path, next);
+  }
+}
+
+function cleanSvelteStaged(dir: string): void {
+  stripTestFiles(dir);
+  // why: @sveltejs/package 4 rewrites only package.json #imports, not the $brand alias used for registry copies.
+  rewriteBrandAliasesIn(join(dir, "src"));
+  rewriteBrandAliasesIn(join(dir, "types"));
+}
+
+const TEST_FILE = /\.(test|spec)\./;
+
 function stripTestFiles(dir: string): void {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) stripTestFiles(path);
-    else if (/\.(test|spec)\./.test(entry.name)) rmSync(path, { force: true });
+    else if (TEST_FILE.test(entry.name)) rmSync(path, { force: true });
   }
 }
 
@@ -76,11 +106,12 @@ const targets: readonly Target[] = [
     dir: join(root, "packages/brand-svelte"),
     inputs: ["src", "static", "package.json", "tsconfig.json", "vite.config.ts"],
     steps: [["x", "svelte-package", "-o", stage]],
-    cleanStaged: stripTestFiles,
+    cleanStaged: cleanSvelteStaged,
   },
 ];
 
 const hashFile = (target: Target): string => join(target.dir, "dist", ".source-hash");
+const statFile = (target: Target): string => join(target.dir, "dist", ".source-stat");
 const lockFile = (target: Target): string => join(target.dir, "node_modules", ".build-lock");
 
 function* files(dir: string): Generator<string> {
@@ -88,25 +119,42 @@ function* files(dir: string): Generator<string> {
     if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) yield* files(path);
-    else yield path;
+    else if (!TEST_FILE.test(entry.name)) yield path;
   }
 }
 
-export function sourceHash(target: Target): string {
+function targetInputFiles(target: Target): (readonly [string, string])[] {
   const found = target.inputs.flatMap((input) => {
     const path = join(target.dir, input);
     const stats = statSync(path, { throwIfNoEntry: false });
     if (stats === undefined) return [];
     return stats.isDirectory() ? [...files(path)] : [path];
   });
-  const inputs = found
+  return found
     .map((file) => [relative(target.dir, file).split(sep).join("/"), file] as const)
     .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+function hashInputFiles(inputs: readonly (readonly [string, string])[]): string {
   const hash = createHash("sha256");
   for (const [name, file] of inputs) {
     hash.update(name).update("\0").update(readFileSync(file)).update("\0");
   }
   return hash.digest("hex");
+}
+
+function statInputFiles(inputs: readonly (readonly [string, string])[]): string | undefined {
+  const hash = createHash("sha256");
+  for (const [name, file] of inputs) {
+    const stats = statSync(file, { throwIfNoEntry: false });
+    if (stats === undefined) return undefined;
+    hash.update(name).update("\0").update(`${stats.size}:${stats.mtimeMs}`).update("\0");
+  }
+  return hash.digest("hex");
+}
+
+export function sourceHash(target: Target): string {
+  return hashInputFiles(targetInputFiles(target));
 }
 
 function alive(pid: number): boolean {
@@ -147,10 +195,18 @@ async function lock(target: Target): Promise<() => void> {
   }
 }
 
-function stamped(target: Target): { want: string; have: string; fresh: boolean } {
-  const want = sourceHash(target);
-  const have = existsSync(hashFile(target)) ? readFileSync(hashFile(target), "utf8").trim() : "";
-  return { want, have, fresh: have === want && existsSync(join(target.dir, "dist")) };
+type StampState = { want: string; have: string; fresh: boolean; stat?: string; statFresh: boolean };
+
+function stamped(target: Target, fast: boolean): StampState {
+  const distExists = existsSync(join(target.dir, "dist"));
+  const have = distExists && existsSync(hashFile(target)) ? readFileSync(hashFile(target), "utf8").trim() : "";
+  const inputs = targetInputFiles(target);
+  const stat = statInputFiles(inputs);
+  const haveStat = distExists && existsSync(statFile(target)) ? readFileSync(statFile(target), "utf8").trim() : "";
+  const statFresh = distExists && have.length > 0 && stat !== undefined && haveStat === stat;
+  if (fast && statFresh) return { want: have, have, fresh: true, stat, statFresh: true };
+  const want = hashInputFiles(inputs);
+  return { want, have, fresh: have === want && distExists, stat, statFresh };
 }
 
 function swap(target: Target): void {
@@ -194,8 +250,11 @@ function commitStage(target: Target, staged: string): number {
 }
 
 async function build(target: Target, force: boolean): Promise<number> {
-  const { want, have, fresh } = stamped(target);
-  if (fresh && !force) return 0;
+  const { want, have, fresh, stat, statFresh } = stamped(target, !force);
+  if (fresh && !force) {
+    if (!statFresh && stat !== undefined) writeFileSync(statFile(target), `${stat}\n`);
+    return 0;
+  }
   console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
   const staged = join(target.dir, stage);
   rmSync(staged, { recursive: true, force: true });
@@ -214,11 +273,18 @@ async function build(target: Target, force: boolean): Promise<number> {
   }
   target.cleanStaged?.(staged);
   writeFileSync(join(staged, ".source-hash"), `${want}\n`);
+  if (stat !== undefined) writeFileSync(join(staged, ".source-stat"), `${stat}\n`);
   return commitStage(target, staged);
 }
 
 async function buildTarget(target: Target, force: boolean): Promise<number> {
-  if (!force && stamped(target).fresh) return 0;
+  if (!force) {
+    const state = stamped(target, true);
+    if (state.fresh) {
+      if (!state.statFresh && state.stat !== undefined) writeFileSync(statFile(target), `${state.stat}\n`);
+      return 0;
+    }
+  }
   const release = await lock(target);
   try {
     return await build(target, force);
@@ -244,20 +310,29 @@ const generatedRegistries = [
 
 function ensureGenerated(): void {
   if (generatedDocs.some((path) => !existsSync(path))) {
-    const result = spawnSync(process.execPath, [join(root, "scripts/docs/build.ts")], { cwd: root, stdio: "inherit" });
-    if (result.status !== 0) process.exit(result.status ?? 1);
+    const result = Bun.spawnSync([process.execPath, join(root, "scripts/docs/build.ts")], {
+      cwd: root,
+      stdin: "inherit",
+      stdout: "inherit",
+      stderr: "inherit",
+    });
+    if (result.exitCode !== 0) process.exit(result.exitCode);
   }
   if (generatedRegistries.some((path) => !existsSync(path))) {
-    const result = spawnSync(process.execPath, [join(root, "scripts/generate-registries.ts")], {
+    const result = Bun.spawnSync([process.execPath, join(root, "scripts/generate-registries.ts")], {
       cwd: root,
-      stdio: "inherit",
+      stdin: "inherit",
+      stdout: "inherit",
+      stderr: "inherit",
     });
-    if (result.status !== 0) process.exit(result.status ?? 1);
+    if (result.exitCode !== 0) process.exit(result.exitCode);
   }
 }
 
 function checkStale(): never {
-  const stale = targets.map((target) => ({ target, state: stamped(target) })).filter(({ state }) => !state.fresh);
+  const stale = targets
+    .map((target) => ({ target, state: stamped(target, false) }))
+    .filter(({ state }) => !state.fresh);
   for (const { target, state } of stale) {
     console.error(
       `${target.name} dist is ${state.have ? "stale" : "missing or unstamped"}: run bun ${shown(fileURLToPath(import.meta.url))}`,
@@ -281,6 +356,7 @@ async function runBuilds(selected: readonly Target[], force: boolean): Promise<v
 if (import.meta.main) {
   const check = process.argv.includes("--check");
   const force = process.argv.includes("--force");
+  if (!check && !force && process.env.BRAND_ALREADY_BUILT === "1") process.exit(0);
   if (!check) ensureGenerated();
   if (check) checkStale();
   const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);

@@ -6,6 +6,7 @@ import { brandI18n, brandLucide } from "@hmziqrs/brand-core/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  resolve: { alias: { $brand: fileURLToPath(new URL("./src/lib", import.meta.url)) } },
   ssr: { noExternal: ["bits-ui", "svelte-sonner"] },
   plugins: [
     tailwindcss(),
@@ -26,8 +27,6 @@ export default defineConfig({
       },
 
       adapter: adapter(),
-
-      alias: { $brand: fileURLToPath(new URL("./src/lib", import.meta.url)) },
     }),
   ],
 });

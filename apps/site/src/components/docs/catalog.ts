@@ -159,8 +159,16 @@ export function componentPages(): DocsPage[] {
   return docsPages().filter((page) => page.kind === "component" && pageExists(page.kind, page.slug));
 }
 
+const registryByHref = new Map(registry.pages.map((entry) => [entry.href, entry]));
+const docsPagesBySlug = new Map(docsPages().map((page) => [page.slug, page]));
+let builtSlugsCache: Set<string> | undefined;
+let orderedCache: { group: string; page: (typeof DOCS_GROUPS)[number]["pages"][number] }[] | undefined;
+const sidebarMenuCache = new Map<string, DocsMenuGroup[]>();
+const searchItemsCache = new Map<string, DocsSearchItem[]>();
+
 export function builtComponentSlugs(): Set<string> {
-  return new Set(componentPages().map((page) => page.slug));
+  builtSlugsCache ??= new Set(componentPages().map((page) => page.slug));
+  return builtSlugsCache;
 }
 
 export function isBuiltDocsPage(page: { slug: string; href: string }): boolean {
@@ -172,18 +180,23 @@ export function foundationPages(): DocsPage[] {
 }
 
 export function sidebarMenu(locale: string = baseLocale): DocsMenuGroup[] {
-  return DOCS_GROUPS.flatMap((group) => {
+  const cached = sidebarMenuCache.get(locale);
+  if (cached) return cached;
+  const menu = DOCS_GROUPS.flatMap((group) => {
     const pages = group.pages
       .filter((page) => pageExists(page.kind, page.slug))
       .map((page) => ({ title: docsPageTitle(page.slug, page.title, locale), slug: page.slug }));
     return pages.length > 0 ? [{ group: docsGroupTitle(group.title, locale), pages }] : [];
   });
+  sidebarMenuCache.set(locale, menu);
+  return menu;
 }
 
 function orderedDocsPages(): { group: string; page: (typeof DOCS_GROUPS)[number]["pages"][number] }[] {
-  return DOCS_GROUPS.flatMap((group) =>
+  orderedCache ??= DOCS_GROUPS.flatMap((group) =>
     group.pages.filter((page) => pageExists(page.kind, page.slug)).map((page) => ({ group: group.title, page })),
   );
+  return orderedCache;
 }
 
 function docsSearchLede(full: DocsPage | undefined): string | undefined {
@@ -196,15 +209,21 @@ function docsSearchLede(full: DocsPage | undefined): string | undefined {
 }
 
 export function docsSearchItems(locale: string = baseLocale): DocsSearchItem[] {
-  const bySlug = new Map(docsPages().map((page) => [page.slug, localizeDocsPage(page, locale)]));
-  return orderedDocsPages().map(({ group, page }) => ({
-    title: docsPageTitle(page.slug, page.title, locale),
-    href: localizedDocsHref(page.href, locale),
-    slug: page.slug,
-    locale,
-    group: docsGroupTitle(group, locale),
-    lede: docsSearchLede(bySlug.get(page.slug)),
-  }));
+  const cached = searchItemsCache.get(locale);
+  if (cached) return cached;
+  const items = orderedDocsPages().map(({ group, page }) => {
+    const full = docsPagesBySlug.get(page.slug);
+    return {
+      title: docsPageTitle(page.slug, page.title, locale),
+      href: localizedDocsHref(page.href, locale),
+      slug: page.slug,
+      locale,
+      group: docsGroupTitle(group, locale),
+      lede: docsSearchLede(full ? localizeDocsPage(full, locale) : undefined),
+    };
+  });
+  searchItemsCache.set(locale, items);
+  return items;
 }
 
 export function docsNeighbors(
@@ -230,14 +249,14 @@ export function docsNeighbors(
 }
 
 export function hrefForSlug(slug: string, locale: string = baseLocale): string {
-  const href = docsPages().find((page) => page.slug === slug)?.href ?? "/docs/";
+  const href = docsPagesBySlug.get(slug)?.href ?? "/docs/";
   return localizedDocsHref(href, locale);
 }
 
 const IMPORT_ENTRY_PATTERN = /^(svelte|astro)\s+`([^`]+)`$/i;
 
 export function importFiles(page: DocsPage): CodeFile[] {
-  const line = registry.pages.find((entry) => entry.href === page.href)?.importLine;
+  const line = registryByHref.get(page.href)?.importLine;
   if (!line || !line.startsWith("Import:")) return [];
   return line
     .slice("Import:".length)

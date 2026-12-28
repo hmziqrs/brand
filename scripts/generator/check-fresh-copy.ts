@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -121,14 +120,8 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
       throw new Error(`generated copy is missing ${join(copyKind === "astro" ? "dist" : "build", file)}`);
   checkIcons(out);
   checkTrailingSlash(copy, copyKind);
-  const pkg = JSON.parse(readFileSync(join(copy, "package.json"), "utf8")) as {
-    dependencies?: Record<string, string>;
-    devDependencies?: Record<string, string>;
-  };
-  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  if (!("cf" in deps)) throw new Error("generated copy package.json has no cf dependency");
-  if ("@astrojs/node" in deps || "@sveltejs/adapter-bun" in deps)
-    throw new Error("generated copy still depends on a server adapter (@astrojs/node or @sveltejs/adapter-bun)");
+  checkPackage(copy);
+  checkBunfig(copy);
   for (const file of collectHtml(out)) {
     const html = readFileSync(file, "utf8");
     for (const tag of html.match(/<link\b[^>]*>/g) ?? [])
@@ -138,6 +131,31 @@ function checkGeneratedCopy(copy: string, copyKind: string): void {
   console.log(
     "== Generated copy has Workers config, headers, redirects and infra endpoints, with no example.com canonicals",
   );
+}
+
+function checkPackage(copy: string): void {
+  const pkg = JSON.parse(readFileSync(join(copy, "package.json"), "utf8")) as {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+    overrides?: Record<string, string>;
+  };
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  if (!("cf" in deps)) throw new Error("generated copy package.json has no cf dependency");
+  if ("@astrojs/node" in deps || "@sveltejs/adapter-bun" in deps)
+    throw new Error("generated copy still depends on a server adapter (@astrojs/node or @sveltejs/adapter-bun)");
+  const tsOverride = pkg.overrides?.typescript;
+  if (!tsOverride?.startsWith("npm:tsrs@"))
+    throw new Error(
+      `generated copy package.json overrides.typescript is ${tsOverride ?? "missing"}, expected npm:tsrs@`,
+    );
+}
+
+function checkBunfig(copy: string): void {
+  const bunfigPath = join(copy, "bunfig.toml");
+  if (!existsSync(bunfigPath)) throw new Error("generated copy is missing bunfig.toml");
+  const bunfig = readFileSync(bunfigPath, "utf8");
+  if (!/^\[fmt\]\s*$/m.test(bunfig)) throw new Error("generated copy bunfig.toml is missing [fmt]");
+  if (!/^\[lint\]\s*$/m.test(bunfig)) throw new Error("generated copy bunfig.toml is missing [lint]");
 }
 
 function checkTrailingSlash(copy: string, copyKind: string): void {
@@ -204,6 +222,11 @@ function checkLocales(out: string): void {
 }
 
 function run(command: string, argv: string[], cwd: string): void {
-  const result = spawnSync(command, argv, { cwd, stdio: "inherit" });
-  if (result.status !== 0) throw new Error(`\`${command} ${argv.join(" ")}\` failed in ${cwd}`);
+  const result = Bun.spawnSync([command, ...argv], {
+    cwd,
+    stdin: "inherit",
+    stdout: "inherit",
+    stderr: "inherit",
+  });
+  if (result.exitCode !== 0) throw new Error(`\`${command} ${argv.join(" ")}\` failed in ${cwd}`);
 }

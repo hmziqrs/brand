@@ -24,15 +24,17 @@
 
 The hmziq brand rules as a check: theme colors only, no movement on hover, no
 mono or tracked uppercase labels, spacing and type on the scale, nothing above a
-page's h1. It runs on source files and on built HTML. The same package ships the
-shared oxlint, oxfmt and TypeScript presets, so every repo, UI or not, needs
-only this one dev dependency for its quality gates.
+page's h1. It runs on source files and on built HTML. Bun 1.5 runs lint and
+format natively from `[lint]` and `[fmt]` in `bunfig.toml`, and the same
+package ships optional Node oxlint/oxfmt presets and a strict TypeScript preset.
 
 ```sh
-bun add -D @hmziqrs/brand-check oxlint oxfmt
-bun add -D oxlint-tsgolint   # optional: type-aware lint rules
+bun add -D @hmziqrs/brand-check
 bunx hmziq-brand init
 ```
+
+On Node, install `oxlint` and `oxfmt` too (plus `oxlint-tsgolint` for
+type-aware lint rules).
 
 The `hmziq-brand` command runs on Bun.
 
@@ -240,7 +242,7 @@ hmziq-brand i18n find "sign in"
 
 ### init
 
-Writes `brand.config.ts`, `oxlint.config.ts` and `.oxfmtrc.json`. It finds
+Writes `brand.config.ts` and `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node). It finds
 the Tailwind stylesheet for the `ui` scope, and never touches an existing
 `tsconfig.json`: it prints the `extends` line to add. It also writes three
 hmziq-brand rules to `AGENTS.md`: run `find` before building UI, use a family

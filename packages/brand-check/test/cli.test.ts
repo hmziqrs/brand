@@ -150,9 +150,49 @@ describe("init", () => {
     expect(config).toContain('enable: ["comments"]');
     expect(config).toContain('profile: "hmziq"');
     expect(config).not.toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments"');
+    const bunfig = read(dir, "bunfig.toml");
+    expect(bunfig).toContain("[fmt]");
+    expect(bunfig).toContain("printWidth = 120");
+    expect(bunfig).toContain("[lint]");
+    expect(bunfig).toContain('"typescript/no-explicit-any" = "error"');
+    expect(bunfig).toContain('"typescript/no-floating-promises" = "error"');
+    expect(existsSync(join(dir, "oxlint.config.ts"))).toBe(false);
+    expect(existsSync(join(dir, ".oxfmtrc.json"))).toBe(false);
+    expect(result.output).toContain("@hmziqrs/brand-check/tsconfig.strict.json");
+  });
+
+  test("node init scaffolds oxlint.config.ts and .oxfmtrc.json instead of bunfig.toml", () => {
+    const dir = fixture();
+    expect(runInit(["--non-ui"], dir, true, false)).toBe(0);
     expect(read(dir, "oxlint.config.ts")).toContain("@hmziqrs/brand-check/oxlint/type-aware");
     expect(JSON.parse(read(dir, ".oxfmtrc.json")).printWidth).toBe(120);
-    expect(result.output).toContain("@hmziqrs/brand-check/tsconfig.strict.json");
+    expect(existsSync(join(dir, "bunfig.toml"))).toBe(false);
+  });
+
+  test("bun init appends to an existing bunfig.toml without clobbering [install]", () => {
+    const dir = fixture();
+    write(dir, "bunfig.toml", "[install]\nexact = true\n");
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    const bunfig = read(dir, "bunfig.toml");
+    expect(bunfig).toContain("[install]\nexact = true");
+    expect(bunfig).toContain("[fmt]");
+    expect(bunfig).toContain("[lint]");
+  });
+
+  test("bun init skips bunfig.toml with [fmt] or [lint] unless --force replaces only those sections", () => {
+    const dir = fixture();
+    write(dir, "bunfig.toml", "[install]\nexact = true\n\n[fmt]\nprintWidth = 80\n");
+    const skipped = run(dir, ["init", "--non-ui"]);
+    expect(skipped.status).toBe(0);
+    expect(skipped.output).toContain("skipped bunfig.toml");
+    expect(read(dir, "bunfig.toml")).toContain("printWidth = 80");
+
+    expect(run(dir, ["init", "--non-ui", "--force"]).status).toBe(0);
+    const updated = read(dir, "bunfig.toml");
+    expect(updated).toContain("[install]\nexact = true");
+    expect(updated).toContain("printWidth = 120");
+    expect(updated).not.toContain("printWidth = 80");
+    expect(updated).toContain("[lint]");
   });
 
   test("UI init without Tailwind leaves the classes rule off", () => {
@@ -324,7 +364,7 @@ describe("init", () => {
   test("uses JavaScript configs without type stripping", () => {
     const dir = fixture(["brand-check"]);
     write(dir, "src/clean.ts", 'export const accent = "text-foreground";\n');
-    expect(runInit(["--non-ui"], dir, false)).toBe(0);
+    expect(runInit(["--non-ui"], dir, false, false)).toBe(0);
     expect(read(dir, "brand.config.mjs")).toContain("export default");
     expect(read(dir, "oxlint.config.mjs")).toContain("export default");
     expect(() => read(dir, "brand.config.ts")).toThrow();
@@ -415,7 +455,8 @@ describe("lint", () => {
     expect(bad.status).toBe(1);
     expect(bad.output).toContain("no-explicit-any");
     expect(run(dir, ["lint", "src/clean.ts"]).status).toBe(0);
-    rmSync(join(dir, "oxlint.config.ts"));
+    rmSync(join(dir, "bunfig.toml"), { force: true });
+    rmSync(join(dir, "oxlint.config.ts"), { force: true });
     write(dir, ".oxlintrc.json", '{\n  // consumer rules\n  "rules": { "no-debugger": "error" },\n}\n');
     write(dir, "src/debug.ts", "debugger;\n");
     const merged = run(dir, ["lint", "src/debug.ts"]);

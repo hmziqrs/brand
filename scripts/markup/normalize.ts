@@ -1,12 +1,17 @@
-import { parseFragment } from "parse5";
+import { parseDocument } from "htmlparser2";
 
-type Attr = { name: string; value: string };
-type Node = {
-  nodeName: string;
-  tagName?: string;
-  attrs?: Attr[];
-  childNodes?: Node[];
-  value?: string;
+type ParsedNode = {
+  type: string;
+  name?: string;
+  attribs?: Record<string, string>;
+  children?: readonly ParsedNode[];
+  data?: string;
+};
+
+const PARSE_OPTIONS = {
+  lowerCaseTags: true,
+  lowerCaseAttributeNames: true,
+  decodeEntities: true,
 };
 
 export type Lists = {
@@ -35,9 +40,9 @@ const STOCK_CONTROL: Record<string, string> = {
   "checkbox-wrapper": "checkbox",
 };
 
-function attributes(attrs: Attr[]): Map<string, string> {
+function attributes(attribs: Record<string, string>): Map<string, string> {
   const out = new Map<string, string>();
-  for (const { name, value } of attrs) {
+  for (const [name, value] of Object.entries(attribs)) {
     if (name.startsWith("data-astro-") || name.startsWith("data-svelte-")) continue;
     if (DROPPED_ATTRS.has(name) || GENERATED_ID.test(value)) continue;
     out.set(name, CLEARED_ATTRS.has(name) ? "" : value);
@@ -87,21 +92,21 @@ function collapse(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-function visitChildren(parent: Node, hidden: boolean, out: Lists): void {
+function visitChildren(children: readonly ParsedNode[], hidden: boolean, out: Lists): void {
   let run = "";
   const flush = () => {
     const text = collapse(run);
     if (text) out.text.push(text);
     run = "";
   };
-  for (const child of parent.childNodes ?? []) {
-    if (child.nodeName === "#text") {
-      if (!hidden) run += child.value ?? "";
+  for (const child of children) {
+    if (child.type === "text") {
+      if (!hidden) run += child.data ?? "";
       continue;
     }
-    if (child.nodeName === "#comment") continue;
+    if (child.type === "comment" || child.type === "directive") continue;
     flush();
-    visitElement(child, hidden, out);
+    if (child.type === "tag") visitElement(child, hidden, out);
   }
   flush();
 }
@@ -126,9 +131,9 @@ function isSkippedElement(tag: string, attrs: Map<string, string>): boolean {
   return attrs.has("data-prose-copy");
 }
 
-function visitElement(node: Node, hidden: boolean, out: Lists): void {
-  const tag = node.tagName ?? node.nodeName;
-  const attrs = attributes(node.attrs ?? []);
+function visitElement(node: ParsedNode, hidden: boolean, out: Lists): void {
+  const tag = node.name ?? "";
+  const attrs = attributes(node.attribs ?? {});
   if (isSkippedElement(tag, attrs)) return;
   const name = attrs.get("data-slot") ?? attrs.get("data-part");
   if (name !== undefined && STOCK_CLOSED.test(name)) return;
@@ -138,11 +143,11 @@ function visitElement(node: Node, hidden: boolean, out: Lists): void {
   if (role && !inert) out.roles.push(role);
   if (HEADING.test(tag) && !inert) out.headings.push(tag);
 
-  visitChildren(node, inert, out);
+  visitChildren(node.children ?? [], inert, out);
 }
 
 export function normalize(html: string): Lists {
   const out: Lists = { slots: [], roles: [], headings: [], text: [] };
-  visitChildren(parseFragment(html), false, out);
+  visitChildren(parseDocument(html, PARSE_OPTIONS).children, false, out);
   return out;
 }

@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
-import * as recipes from "@hmziqrs/brand-core/recipes";
+import { type } from "@hmziqrs/brand-core/recipes";
 import { site_promos_accent_host } from "$paraglide/messages/site_promos_accent_host.js";
 import { site_promos_accent_mode_label } from "$paraglide/messages/site_promos_accent_mode_label.js";
 import { site_promos_accent_product } from "$paraglide/messages/site_promos_accent_product.js";
@@ -99,7 +99,7 @@ const nutterJsonPreview = JSON.stringify(
   2,
 );
 
-const variantLabel = `mb-3 ${recipes.type.label}`;
+const variantLabel = `mb-3 ${type.label}`;
 ---
 
 <Site

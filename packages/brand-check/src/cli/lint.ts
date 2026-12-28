@@ -4,16 +4,16 @@ import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
 import { brandCheckRoot, hasPackage, missingTool, parseJsonc, resolveTool, runPrepared } from "./tools.ts";
 
-export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
+export const lintUsage = `Usage: hmziq-brand lint [paths...] [options]
 
-Runs oxlint with the @hmziqrs/brand-check preset.
-  --type-aware and the type-aware preset are added when oxlint-tsgolint is installed.
+Runs Bun 1.5 native bun lint (or oxlint when installed or on Node) with the @hmziqrs/brand-check preset.
+  --type-aware and the type-aware preset are always enabled under Bun, or added when oxlint-tsgolint is installed.
   --deny-warnings and --report-unused-disable-directives-severity=error are always passed.
   A local oxlint.config.* that already extends the preset is passed with -c as it is;
   any other local oxlint.config.* or .oxlintrc.json is layered on top of the preset.
-  Extra options and paths go to oxlint unchanged.
+  Extra options and paths go to bun lint or oxlint unchanged.
 
-Install oxlint (and optionally oxlint-tsgolint): bun add -D oxlint oxlint-tsgolint`;
+On Node, install oxlint (and optionally oxlint-tsgolint): bun add -D oxlint oxlint-tsgolint`;
 
 type Consumer = { kind: "json"; path: string; value: unknown } | { kind: "module"; path: string };
 type Preset = { url: string; config: unknown };
@@ -180,7 +180,7 @@ function flattenLintConfig(config: unknown, into: Record<string, unknown>, depth
   mergeLintObject(into, config);
 }
 
-async function prepareBunLint(argv: readonly string[], cwd: string): Promise<LintSetup | string> {
+export async function prepareBunLint(argv: readonly string[], cwd: string): Promise<LintSetup | string> {
   const args = baseArgs(cwd, argv, true);
   const none = (): void => undefined;
   if (hasOwnConfig(argv)) return { args: [...args, ...argv], cleanup: none };
@@ -224,7 +224,7 @@ export function runLint(argv: string[], cwd: string): Promise<number> {
 
 export const lint: Command = {
   name: "lint",
-  summary: "run oxlint with the shared preset",
+  summary: "run bun lint or oxlint with the shared preset",
   usage: lintUsage,
   run: runLint,
 };

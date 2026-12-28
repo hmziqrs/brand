@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveCatalogVersion } from "./fresh-site-lib.ts";
 import {
   buildGraph,
   buildItems,
@@ -55,10 +56,20 @@ const GROUP_LABEL: Record<string, string> = {
   app: "App block",
 };
 
+function resolveVersions(entries: Record<string, string> | undefined): Record<string, string | undefined> {
+  if (!entries) return {};
+  return Object.fromEntries(Object.entries(entries).map(([name, spec]) => [name, resolveCatalogVersion(spec, name)]));
+}
+
 function versionsFor(pkgPath: string): Record<string, string | undefined> {
   const pkg = readJson<PkgJson>(pkgPath);
   const core = readJson<PkgJson>(`${root}/packages/brand-core/package.json`);
-  return { ...pkg.devDependencies, ...pkg.dependencies, core: coreVersion, three: core.peerDependencies?.three };
+  return {
+    ...resolveVersions(pkg.devDependencies),
+    ...resolveVersions(pkg.dependencies),
+    core: coreVersion,
+    three: core.peerDependencies?.three,
+  };
 }
 
 function pieceSeedsFor(

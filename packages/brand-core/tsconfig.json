@@ -2,8 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2023", "DOM"],
-    "types": ["node", "@webgpu/types", "bun"],
-    "ignoreDeprecations": "6.0"
+    "types": ["node", "@webgpu/types", "bun"]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", ".social/*.ts"]
 }

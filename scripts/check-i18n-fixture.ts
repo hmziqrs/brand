@@ -2,7 +2,14 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { BRAND_PACKS } from "../packages/brand-core/src/i18n/packs.ts";
-import { exec, packPackages, packageManifest, readPackedTarballs, root } from "./fresh-site-lib.ts";
+import {
+  exec,
+  packPackages,
+  packageManifest,
+  readPackedTarballs,
+  resolveCatalogVersion,
+  root,
+} from "./fresh-site-lib.ts";
 
 const keep = process.argv.includes("--keep");
 const temp = mkdtempSync(join(tmpdir(), "brand-i18n-fixture-"));
@@ -31,7 +38,10 @@ const svelteApp = JSON.parse(readFileSync(join(root, "boilerplates/svelte-app/pa
   devDependencies?: Record<string, string>;
 };
 const pin = (name: string): string =>
-  repo.devDependencies?.[name] ?? svelteApp.devDependencies?.[name] ?? svelteApp.dependencies?.[name] ?? "latest";
+  resolveCatalogVersion(
+    repo.devDependencies?.[name] ?? svelteApp.devDependencies?.[name] ?? svelteApp.dependencies?.[name],
+    name,
+  ) ?? "latest";
 const schema = '"$schema": "https://inlang.com/schema/inlang-message-format"';
 
 write(
@@ -200,7 +210,7 @@ for (const [page, wants] of expectations) {
     if (!html.includes(needle)) missing.push(`${page}: no ${what} (${needle})`);
 }
 const sources = readFileSync(join(app, "src/brand-sources.css"), "utf8");
-if (!/@source "[^"]*@hmziqrs\/brand-svelte\/dist\/components\/copy-button\.svelte";/.test(sources))
+if (!/@source "[^"]*@hmziqrs\/brand-svelte\/dist\/src\/components\/copy-button\.svelte";/.test(sources))
   missing.push("src/brand-sources.css: brandSources() did not list copy-button.svelte from the packed kit");
 if (missing.length) fail(`The i18n fixture rendered the wrong text:\n${missing.join("\n")}`);
 console.log("i18n fixture builds and prerenders en and ar: brand messages, project override and lang/dir all render.");

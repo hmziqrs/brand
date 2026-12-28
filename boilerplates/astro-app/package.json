@@ -14,31 +14,31 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "typecheck": "astro check --minimumFailingSeverity hint"
+    "typecheck": "astro sync && bun check --no-script --runExternalCode"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.1",
-    "@astrojs/node": "^11.1.6",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
-    "@fontsource-variable/onest": "^5.3.1",
+    "@astrojs/markdown-remark": "catalog:",
+    "@astrojs/node": "^11.2.2",
+    "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/noto-sans-arabic": "catalog:",
+    "@fontsource-variable/onest": "catalog:",
     "@hmziqrs/brand-astro": "workspace:*",
     "@hmziqrs/brand-core": "workspace:*",
     "@hmziqrs/brand-textures": "workspace:*",
-    "@inlang/paraglide-js": "3.5.1",
-    "@inlang/plugin-message-format": "4.6.4",
-    "@lucide/astro": "^1.48.0",
-    "@tailwindcss/vite": "^4.3.0",
-    "astro": "^7.5.2",
-    "simple-icons": "16.32.0",
-    "tailwindcss": "^4.3.0",
-    "three": "^0.184.0",
-    "tw-animate-css": "^1.4.0"
+    "@inlang/paraglide-js": "catalog:",
+    "@inlang/plugin-message-format": "catalog:",
+    "@lucide/astro": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "astro": "catalog:",
+    "simple-icons": "catalog:",
+    "tailwindcss": "catalog:",
+    "three": "catalog:",
+    "tw-animate-css": "catalog:"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@resvg/resvg-js": "^2.6.2",
-    "pagefind": "^1.6.0",
-    "typescript": "~6.0.3"
+    "@astrojs/ts-content-mapper": "catalog:",
+    "@resvg/resvg-js": "catalog:",
+    "pagefind": "catalog:",
+    "typescript": "catalog:"
   }
 }

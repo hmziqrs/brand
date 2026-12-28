@@ -57,18 +57,26 @@ export const coreVersion: string = JSON.parse(readFileSync(join(core, "package.j
 const TEXTURE_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|png)$/;
 
 let textureList: string[] | undefined;
+let textureSet: Set<string> | undefined;
+
+function ensureTextures(): { list: string[]; set: Set<string> } {
+  if (!textureList || !textureSet) {
+    textureList = existsSync(texturesDir)
+      ? readdirSync(texturesDir)
+          .filter((name) => TEXTURE_NAME.test(name))
+          .toSorted()
+      : [];
+    textureSet = new Set(textureList);
+  }
+  return { list: textureList, set: textureSet };
+}
 
 export function textureFiles(): string[] {
-  textureList ??= existsSync(texturesDir)
-    ? readdirSync(texturesDir)
-        .filter((name) => TEXTURE_NAME.test(name))
-        .toSorted()
-    : [];
-  return [...textureList];
+  return [...ensureTextures().list];
 }
 
 export function isTextureFile(name: string): boolean {
-  return TEXTURE_NAME.test(name) && textureFiles().includes(name);
+  return TEXTURE_NAME.test(name) && ensureTextures().set.has(name);
 }
 
 export function texturesFor(list: readonly string[]): { files: string[]; unknown: string[] } {
@@ -354,6 +362,7 @@ export async function brandI18n(options: BrandI18nOptions = {}): Promise<BrandVi
     outdir: target,
     outputStructure: "message-modules",
   }) as BrandVitePlugin | BrandVitePlugin[];
+  let stamped = false;
   const plugin: BrandVitePlugin = {
     name: "hmziq:brand:i18n",
     enforce: "pre",
@@ -364,6 +373,8 @@ export async function brandI18n(options: BrandI18nOptions = {}): Promise<BrandVi
       for (const issue of issues) config.logger.warn(`brandI18n: ${issue}`);
     },
     generateBundle() {
+      if (stamped) return;
+      stamped = true;
       if (existsSync(join(projectDir, "settings.json"))) stampMessages(projectDir, resolve(root, outdir));
     },
   };

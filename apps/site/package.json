@@ -13,31 +13,32 @@
     "build": "bun ../../scripts/ensure-built.ts && astro build",
     "preview": "astro preview --port 4323",
     "test": "bun test --environment=happy-dom test",
-    "typecheck": "astro check --minimumFailingSeverity hint",
+    "typecheck": "astro sync && bun check --no-script --runExternalCode",
     "render:og": "bun scripts/render-og.ts"
   },
   "dependencies": {
-    "@astrojs/svelte": "9.1.0",
+    "@astrojs/svelte": "9.1.7",
     "@hmziqrs/brand-astro": "workspace:*",
     "@hmziqrs/brand-core": "workspace:*",
     "@hmziqrs/brand-roster": "workspace:*",
     "@hmziqrs/brand-svelte": "workspace:*",
-    "@inlang/paraglide-js": "3.5.1",
-    "@inlang/plugin-message-format": "4.6.4",
-    "@lucide/astro": "^1.48.0",
-    "@lucide/svelte": "^1.52.0",
-    "@resvg/resvg-js": "2.6.2",
-    "@tailwindcss/vite": "^4.3.0",
-    "astro": "^7.5.2",
-    "bits-ui": "^2.18.0",
-    "simple-icons": "16.32.0",
-    "svelte": "^5.62.0",
-    "tailwindcss": "^4.3.0",
-    "three": "^0.184.0"
+    "@inlang/paraglide-js": "catalog:",
+    "@inlang/plugin-message-format": "catalog:",
+    "@lucide/astro": "catalog:",
+    "@lucide/svelte": "catalog:",
+    "@resvg/resvg-js": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "astro": "catalog:",
+    "bits-ui": "catalog:",
+    "simple-icons": "catalog:",
+    "svelte": "catalog:",
+    "tailwindcss": "catalog:",
+    "three": "catalog:"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "pagefind": "^1.6.0",
-    "typescript": "~6.0.3"
+    "@astrojs/ts-content-mapper": "catalog:",
+    "@sveltejs/ts-content-mapper": "catalog:",
+    "pagefind": "catalog:",
+    "typescript": "catalog:"
   }
 }

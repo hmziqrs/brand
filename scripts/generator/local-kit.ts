@@ -1,4 +1,3 @@
-import { execFileSync, spawn } from "node:child_process";
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,11 +7,27 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 
 export type RegistryServer = { kill(): void; url: string };
 
+function runSync(argv: string[], cwd: string): void {
+  const result = Bun.spawnSync(argv, { cwd, stdout: "pipe", stderr: "pipe" });
+  if (result.exitCode !== 0) {
+    const detail = result.stderr.toString().trim() || result.stdout.toString().trim();
+    throw new Error(
+      detail
+        ? `\`${argv.join(" ")}\` exited ${result.exitCode}: ${detail}`
+        : `\`${argv.join(" ")}\` exited ${result.exitCode}`,
+    );
+  }
+}
+
 export function isCoreOnNpm(version: string): boolean {
   if (version === "0.0.0") return false;
   try {
-    execFileSync("bun", ["pm", "view", `@hmziqrs/brand-core@${version}`, "version"], { cwd: root, stdio: "pipe" });
-    return true;
+    const result = Bun.spawnSync(["bun", "pm", "view", `@hmziqrs/brand-core@${version}`, "version"], {
+      cwd: root,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    return result.exitCode === 0;
   } catch {
     return false;
   }
@@ -25,8 +40,8 @@ function packPackage(name: string): PackedCore {
   const cleanup = (): void => rmSync(outDir, { recursive: true, force: true });
   const pkgDir = join(root, "packages", name);
   try {
-    execFileSync("bun", [join(root, "scripts/ensure-built.ts")], { cwd: root, stdio: "pipe" });
-    execFileSync("bun", ["pm", "pack", "--ignore-scripts", "--destination", outDir], { cwd: pkgDir, stdio: "pipe" });
+    runSync(["bun", join(root, "scripts/ensure-built.ts")], root);
+    runSync(["bun", "pm", "pack", "--ignore-scripts", "--destination", outDir], pkgDir);
     const tgz = readdirSync(outDir).find((file) => file.endsWith(".tgz"));
     if (!tgz) throw new Error(`bun pm pack wrote no tarball in ${outDir}`);
     return { spec: `file:${join(outDir, tgz)}`, cleanup };
@@ -49,26 +64,46 @@ export function packCheck(): PackedCore {
 }
 
 export function buildRegistries(): void {
-  execFileSync("bun", [join(root, "scripts/generator/build-registries.ts")], { cwd: root, stdio: "pipe" });
+  runSync(["bun", join(root, "scripts/generator/build-registries.ts")], root);
+}
+
+async function readListeningPort(child: Bun.Subprocess<"ignore", "pipe", "inherit">): Promise<number> {
+  const reader = child.stdout.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  const waitPort = async (): Promise<number> => {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) throw new Error("the registry server exited early");
+      buffer += decoder.decode(value, { stream: true });
+      const match = buffer.match(/LISTENING (\d+)/);
+      if (match) return Number(match[1]);
+    }
+  };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error("the registry server did not start")), 15000);
+  });
+  const exited = child.exited.then(() => {
+    throw new Error("the registry server exited early");
+  });
+  try {
+    return await Promise.race([waitPort(), exited, timeout]);
+  } catch (error) {
+    child.kill();
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function serveRegistries(extraArgs: string[] = []): Promise<RegistryServer> {
-  const child = spawn("bun", [join(root, "scripts/generator/serve-registries.ts"), "--quiet", ...extraArgs], {
+  const child = Bun.spawn(["bun", join(root, "scripts/generator/serve-registries.ts"), "--quiet", ...extraArgs], {
     cwd: root,
-    stdio: ["ignore", "pipe", "inherit"],
+    stdin: "ignore",
+    stdout: "pipe",
+    stderr: "inherit",
   });
-  const port = await new Promise<number>((resolvePort, reject) => {
-    let buffer = "";
-    const timer = setTimeout(() => reject(new Error("the registry server did not start")), 15000);
-    child.stdout.on("data", (chunk) => {
-      buffer += chunk;
-      const match = buffer.match(/LISTENING (\d+)/);
-      if (match) {
-        clearTimeout(timer);
-        resolvePort(Number(match[1]));
-      }
-    });
-    child.on("exit", () => reject(new Error("the registry server exited early")));
-  });
+  const port = await readListeningPort(child);
   return { kill: () => child.kill(), url: `http://127.0.0.1:${port}` };
 }

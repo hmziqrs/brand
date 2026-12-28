@@ -24,7 +24,9 @@ const distArg = distFlag === -1 ? join(root, "apps/site/dist") : args[distFlag +
 if (!distArg) throw new Error("--dist needs a directory");
 const dist = resolve(distArg);
 const skipBuild = args.includes("--no-build") || distFlag !== -1;
+const shardArg = args.find((arg) => arg.startsWith("--shard="));
 const CONCURRENCY = Math.min(8, Math.max(4, cpus().length));
+const STATIC_SHARDS = Math.min(6, Math.max(2, cpus().length));
 const BROWSER_MODES: Mode[] = ["light", "dark"];
 const GATED = new Set(["critical", "serious"]);
 const IMPACT_ORDER = ["critical", "serious", "moderate", "minor", "ssr-warn", "waived", "unknown"];
@@ -198,10 +200,48 @@ async function auditStaticRoute(route: string, waivers: Set<string>): Promise<Ou
   }
 }
 
-async function auditAllStatic(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
+function parseShard(raw: string): { index: number; total: number } {
+  const match = /^--shard=(\d+)\/(\d+)$/.exec(raw);
+  const index = Number(match?.[1]);
+  const total = Number(match?.[2]);
+  if (!match || total < 1 || index < 0 || index >= total) throw new Error(`Invalid shard: ${raw}`);
+  return { index, total };
+}
+
+function selectShard(routes: string[], index: number, total: number): string[] {
+  return routes.filter((_, routeIndex) => routeIndex % total === index);
+}
+
+async function runStaticShard(index: number, total: number): Promise<Outcome[]> {
+  const cmd = [process.execPath, fileURLToPath(import.meta.url), "--no-build", `--shard=${index}/${total}`];
+  if (distFlag !== -1) cmd.push("--dist", dist);
+  if (changedOnly) cmd.push("--changed");
+  const proc = Bun.spawn(cmd, { cwd: root, stdout: "pipe", stderr: "pipe" });
+  const [stdout, stderr, code] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  if (code !== 0) throw new Error(`a11y shard ${index}/${total} failed (exit ${code}): ${stderr}`);
+  return JSON.parse(stdout) as Outcome[];
+}
+
+async function auditStaticLocal(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
   const outcomes: Outcome[] = [];
   for (const route of routes) outcomes.push(await auditStaticRoute(route, waivers));
   return outcomes;
+}
+
+async function auditAllStatic(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
+  const shardCount = Math.min(STATIC_SHARDS, routes.length);
+  if (shardCount <= 1) return auditStaticLocal(routes, waivers);
+  const shards = await Promise.all(Array.from({ length: shardCount }, (_, index) => runStaticShard(index, shardCount)));
+  const ordered: Outcome[] = [];
+  for (let i = 0; i < routes.length; i++) {
+    const outcome = shards[i % shardCount]?.[Math.floor(i / shardCount)];
+    if (outcome !== undefined) ordered.push(outcome);
+  }
+  return ordered;
 }
 
 async function hydrateIslands(page: Page): Promise<void> {
@@ -371,6 +411,11 @@ async function main(): Promise<void> {
 if (args[0] === SERVE) {
   const server = serveDist();
   console.log(`PORT=${server.port}`);
+} else if (shardArg !== undefined) {
+  const { index, total } = parseShard(shardArg);
+  const routes = selectShard(await collectRoutes(), index, total);
+  const waivers = await loadWaivers();
+  console.log(JSON.stringify(await auditStaticLocal(routes, waivers)));
 } else {
   await main();
 }

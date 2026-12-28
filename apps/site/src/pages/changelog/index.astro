@@ -1,5 +1,5 @@
 ---
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { changelogPage } from "@hmziqrs/brand-core/changelog";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
@@ -9,14 +9,24 @@ import Site from "#src/layouts/Site.astro";
 import { links } from "#src/lib/links.ts";
 import { root } from "#src/lib/repo-root.ts";
 
-const markdown = readFileSync(join(root, "CHANGELOG.md"), "utf8");
+const changelogPath = join(root, "CHANGELOG.md");
+let cachedChangelog: { key: string; data: ReturnType<typeof changelogPage> } | undefined;
+
+function loadChangelog() {
+  const { mtimeMs, size } = statSync(changelogPath);
+  const key = `${mtimeMs}:${size}`;
+  if (cachedChangelog?.key === key) return cachedChangelog.data;
+  const data = changelogPage(readFileSync(changelogPath, "utf8"));
+  cachedChangelog = { key, data };
+  return data;
+}
 ---
 
 <Site title="Changelog" description="Every release of the hmziq brand kit on npm, newest first: what was added, changed and fixed, and what a site has to change.">
   <PageHero title="What changed." />
   <Container size="wide" class="pb-24 md:pb-32">
     <ReleaseTimelinePage
-      {...changelogPage(markdown)}
+      {...loadChangelog()}
       bare
       anchors
       syncUrl

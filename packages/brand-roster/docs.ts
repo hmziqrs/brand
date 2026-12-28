@@ -235,7 +235,7 @@ export const KIT_INSTALL: Readonly<Record<KitKey, InstallKit>> = {
     commands: [
       "bun add @hmziqrs/brand-core @hmziqrs/brand-astro",
       "bun add tailwindcss @tailwindcss/vite",
-      "bun add -D @hmziqrs/brand-check oxlint oxfmt",
+      "bun add -D @hmziqrs/brand-check",
       "bunx hmziq-brand init",
     ],
     files: [
@@ -257,7 +257,7 @@ export const KIT_INSTALL: Readonly<Record<KitKey, InstallKit>> = {
     commands: [
       "bun add @hmziqrs/brand-svelte @hmziqrs/brand-core",
       "bun add tailwindcss",
-      "bun add -D @hmziqrs/brand-check oxlint oxfmt",
+      "bun add -D @hmziqrs/brand-check",
       "bunx hmziq-brand init",
     ],
     files: [
@@ -583,7 +583,7 @@ export const PACKAGES_OVERVIEW: readonly { name: string; role: string; exports: 
   },
   {
     name: "@hmziqrs/brand-check",
-    role: "CLI (hmziq-brand), brand rule engine, bundled component registry, shared oxlint/oxfmt presets and strict tsconfig.",
+    role: "CLI (hmziq-brand), brand rule engine, bundled component registry, Bun lint/fmt config, optional Node oxlint/oxfmt presets and strict tsconfig.",
     exports: "., ./oxlint, ./oxlint/type-aware, ./oxlint/server, ./oxfmt.json, ./tsconfig.strict.json.",
   },
 ];
@@ -1351,7 +1351,7 @@ function socialImagesMarkdown(): string {
 
 function upgradeMarkdown(): string {
   return [
-    "## Adopting in an existing app\n\n1. Install the kit package for your framework alongside `@hmziqrs/brand-core` and `@hmziqrs/brand-check`.\n2. Run `bunx hmziq-brand init` to scaffold `brand.config.ts`, `oxlint.config.ts`, `.oxfmtrc.json`, and the `AGENTS.md` rules without overwriting an existing `tsconfig.json`.\n3. Add `since` in `brand.config.ts` or pass `--since HEAD` to `hmziq-brand check` so `comments` and `suppressions` report only new lines while existing files are migrated incrementally.\n4. Run `bunx hmziq-brand doctor` to verify config, packages, stylesheet, tools, registry, and runtime.",
+    "## Adopting in an existing app\n\n1. Install the kit package for your framework alongside `@hmziqrs/brand-core` and `@hmziqrs/brand-check`.\n2. Run `bunx hmziq-brand init` to scaffold `brand.config.ts`, `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node), and the `AGENTS.md` rules without overwriting an existing `tsconfig.json`.\n3. Add `since` in `brand.config.ts` or pass `--since HEAD` to `hmziq-brand check` so `comments` and `suppressions` report only new lines while existing files are migrated incrementally.\n4. Run `bunx hmziq-brand doctor` to verify config, packages, stylesheet, tools, registry, and runtime.",
     "## Shader textures\n\nPre-rendered WebP shader poster textures live in the optional `@hmziqrs/brand-textures` package instead of inside `@hmziqrs/brand-core`. Install it when serving static shader posters or using `brandTextures()` from `@hmziqrs/brand-core/vite`:\n\n" +
       fence("bash", "bun add @hmziqrs/brand-textures"),
     "The `brandTextures()` Vite plugin serves `_brand/textures/` during dev, aliases `@hmziqrs/brand-core/shaders/posters` to the lazy URL map, and emits the selected textures into the client bundle.",

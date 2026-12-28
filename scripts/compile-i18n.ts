@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compile } from "@inlang/paraglide-js";
 import { messagesAreFresh, stampMessages } from "../packages/brand-core/src/i18n/stamp.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -25,12 +24,14 @@ export const I18N_PROJECTS: readonly I18nProject[] = [
 
 export async function compileI18n(options: { force?: boolean; only?: string[] } = {}): Promise<string[]> {
   const compiled: string[] = [];
+  let compile: typeof import("@inlang/paraglide-js").compile | undefined;
   for (const entry of I18N_PROJECTS) {
     if (options.only && !options.only.includes(entry.name)) continue;
     const projectDir = join(root, entry.project);
     if (!existsSync(join(projectDir, "settings.json"))) continue;
     const outdir = join(root, entry.outdir);
     if (!options.force && messagesAreFresh(projectDir, outdir)) continue;
+    compile ??= (await import("@inlang/paraglide-js")).compile;
     await compile({
       project: projectDir,
       outdir,

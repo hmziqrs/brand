@@ -73,7 +73,7 @@ function fakeTools(reports: object[][], failing: string[] = [], versions: Record
     run: (command, cwd) => {
       if (command[0] === "git") {
         const result = Bun.spawnSync([...command], { cwd, stdout: "pipe", stderr: "pipe" });
-        return { code: result.exitCode, stdout: result.stdout.toString() };
+        return { code: result.exitCode ?? 1, stdout: result.stdout.toString() };
       }
       const line = command[0] === process.execPath ? `hmziq-brand ${command.slice(2).join(" ")}` : command.join(" ");
       ran.push(line);

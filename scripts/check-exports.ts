@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -102,21 +101,21 @@ const fail = (message: string): never => {
 const packedDir = process.env.BRAND_TARBALLS;
 let tarball = packedDir ? readPackedTarballs(packedDir)["@hmziqrs/brand-core"]?.replace(/^file:/, "") : undefined;
 if (tarball === undefined) {
-  const pack = spawnSync("bun", ["pm", "pack", "--destination", scratch], {
+  const pack = Bun.spawnSync(["bun", "pm", "pack", "--destination", scratch], {
     cwd: coreDir,
-    encoding: "utf8",
-    maxBuffer: 64 * 1024 * 1024,
+    stdout: "pipe",
+    stderr: "pipe",
   });
-  if (pack.status !== 0)
-    fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout ?? ""}\n${pack.stderr ?? ""}`.trim());
+  if (pack.exitCode !== 0)
+    fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout.toString()}\n${pack.stderr.toString()}`.trim());
   const made = readdirSync(scratch).find((name) => name.endsWith(".tgz")) ?? fail("bun pm pack produced no tarball.");
   tarball = join(scratch, made);
 }
 
 const extracted = join(scratch, "unpacked");
 mkdirSync(extracted);
-const untar = spawnSync("tar", ["-xzf", tarball, "-C", extracted], { encoding: "utf8" });
-if (untar.status !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr ?? ""}`);
+const untar = Bun.spawnSync(["tar", "-xzf", tarball, "-C", extracted], { stdout: "pipe", stderr: "pipe" });
+if (untar.exitCode !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr.toString()}`);
 const packageDir = join(extracted, "package");
 const packed = new Set([...files(packageDir)].map((file) => relative(packageDir, file).split(sep).join("/")));
 const core = manifest("packages/brand-core");
@@ -183,10 +182,16 @@ writeFileSync(
   ].join("\n"),
 );
 for (const runtime of [process.execPath, "node"]) {
-  const loaded = spawnSync(runtime, [join(consumer, "import.mjs")], { cwd: consumer, encoding: "utf8" });
-  if (loaded.status !== 0) {
+  const loaded = Bun.spawnSync([runtime, join(consumer, "import.mjs")], {
+    cwd: consumer,
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  if (loaded.exitCode !== 0) {
     const label = runtime === "node" ? "Node" : "Bun";
-    fail(`${label} could not load the packed social helpers:\n${loaded.stdout ?? ""}\n${loaded.stderr ?? ""}`.trim());
+    fail(
+      `${label} could not load the packed social helpers:\n${loaded.stdout.toString()}\n${loaded.stderr.toString()}`.trim(),
+    );
   }
 }
 cleanup();

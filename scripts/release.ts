@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -15,12 +14,12 @@ const publishArgs = args.filter((arg) => arg !== "--dry-run" && arg !== "--skip-
 type Manifest = { name: string; version: string; private?: boolean };
 
 function run(command: string, argv: string[], cwd = root, quiet = false): { status: number; out: string } {
-  const result = spawnSync(command, argv, {
-    cwd,
-    encoding: "utf8",
-    stdio: quiet ? "pipe" : ["inherit", "inherit", "inherit"],
-  });
-  return { status: result.status ?? 1, out: `${result.stdout ?? ""}${result.stderr ?? ""}` };
+  if (quiet) {
+    const result = Bun.spawnSync([command, ...argv], { cwd, stdin: "ignore", stdout: "pipe", stderr: "pipe" });
+    return { status: result.exitCode ?? 1, out: `${result.stdout.toString()}${result.stderr.toString()}` };
+  }
+  const result = Bun.spawnSync([command, ...argv], { cwd, stdin: "inherit", stdout: "inherit", stderr: "inherit" });
+  return { status: result.exitCode ?? 1, out: "" };
 }
 
 function must(command: string, argv: string[], cwd = root): void {

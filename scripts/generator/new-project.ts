@@ -11,7 +11,6 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -35,15 +34,22 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
   'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--material copper-sweep] [--description "What it is."] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--textures <version-or-tarball>] [--check <version-or-tarball>] [--no-install] [--keep-failed]';
 
+type WorkspaceCatalogs = {
+  catalog?: Record<string, string>;
+  catalogs?: Record<string, Record<string, string>>;
+};
+
 type PkgJson = {
   name: string;
   description?: string;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   imports?: Record<string, string>;
+  overrides?: Record<string, string>;
   scripts?: Record<string, string>;
   packageManager?: string;
   trustedDependencies?: string[];
+  workspaces?: string[] | WorkspaceCatalogs;
   version: string;
 };
 
@@ -192,6 +198,7 @@ try {
   log(`Naming it ${name}`);
   const pkgPath = join(dest, "package.json");
   const pkg = readJson<PkgJson>(pkgPath);
+  const rootPkg = readJson<PkgJson>(join(root, "package.json"));
   pkg.name = slug;
   delete pkg.description;
   const core = vendorCore(coreSpec);
@@ -201,12 +208,15 @@ try {
     if (section?.["@hmziqrs/brand-core"]) section["@hmziqrs/brand-core"] = core;
     if (section?.["@hmziqrs/brand-textures"]) section["@hmziqrs/brand-textures"] = textures;
   }
+  resolveCatalogs(pkg, rootPkg);
   console.log(`   @hmziqrs/brand-core: ${core}`);
   console.log(`   @hmziqrs/brand-textures: ${textures}`);
   console.log(`   @hmziqrs/brand-check: ${check}`);
-  pkg.trustedDependencies = ["esbuild", "sharp"];
-  const { packageManager } = readJson<PkgJson>(join(root, "package.json"));
-  if (packageManager) pkg.packageManager = packageManager;
+  pkg.trustedDependencies = ["sharp"];
+  if (rootPkg.overrides?.typescript) {
+    pkg.overrides = { ...pkg.overrides, typescript: rootPkg.overrides.typescript };
+  }
+  if (rootPkg.packageManager) pkg.packageManager = rootPkg.packageManager;
   writeJson(pkgPath, pkg);
   writeReadme();
   writeAgeGate();
@@ -302,9 +312,9 @@ function renderIcons(): void {
   rmSync(join(dest, "icons"), { recursive: true, force: true });
   const rendered = mkdtempSync(join(tmpdir(), "brand-icons-"));
   try {
-    const result = spawnSync(
-      "bun",
+    const result = Bun.spawnSync(
       [
+        "bun",
         join(root, "scripts/assets/render-assets.ts"),
         "--name",
         name,
@@ -314,9 +324,9 @@ function renderIcons(): void {
         rendered,
         ...(material ? ["--material", material] : []),
       ],
-      { cwd: root, stdio: "pipe" },
+      { cwd: root, stdout: "pipe", stderr: "pipe" },
     );
-    if (result.status !== 0) throw new Error(`the icons did not render: ${result.stderr.toString().trim()}`);
+    if (result.exitCode !== 0) throw new Error(`the icons did not render: ${result.stderr.toString().trim()}`);
     mkdirSync(assetsFolder, { recursive: true });
     for (const file of ICON_FILES) {
       rmSync(join(assetsFolder, file), { force: true });
@@ -503,6 +513,7 @@ function ensureStatic(pkgPath: string): void {
     delete pkg.dependencies?.["@sveltejs/adapter-bun"];
     delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
     pkg.devDependencies = { ...pkg.devDependencies, "@sveltejs/adapter-static": "^4.0.1" };
+    setStaticSvelteBuild(pkg);
     const { baseLocale, locales } = projectLocales();
     const entries = JSON.stringify([
       "*",
@@ -548,6 +559,10 @@ function ensureStatic(pkgPath: string): void {
       ? "pagefind --site dist --output-path dist/pagefind"
       : "pagefind --site build --output-path build/pagefind";
   writeJson(pkgPath, pkg);
+}
+
+function setStaticSvelteBuild(pkg: PkgJson): void {
+  if (pkg.scripts?.build === "bun run --bun vite build") pkg.scripts.build = "vite build";
 }
 function writeComponents(registry: string): void {
   if (kind === "svelte") {
@@ -638,14 +653,7 @@ function validateRedirectRules(content: string, label: string): void {
 
 function addProjectTooling(pkgPath: string, brandCheckSpec: string): void {
   const pkg = readJson<PkgJson>(pkgPath);
-  const brandCheckPkg = readJson<PkgJson & { peerDependencies?: Record<string, string> }>(
-    join(root, "packages/brand-check/package.json"),
-  );
   pkg.devDependencies = { ...pkg.devDependencies, cf: "1.0.0", "@hmziqrs/brand-check": brandCheckSpec };
-  for (const tool of ["oxlint", "oxfmt", "oxlint-tsgolint"]) {
-    const version = brandCheckPkg.peerDependencies?.[tool];
-    if (version) pkg.devDependencies[tool] = version;
-  }
   const outDir = kind === "astro" ? "./dist" : "./build";
   pkg.scripts ??= {};
   pkg.scripts.deploy = `bun run build && cf deploy ${outDir}`;
@@ -653,11 +661,13 @@ function addProjectTooling(pkgPath: string, brandCheckSpec: string): void {
   pkg.scripts["deploy:dry"] = `bun run build && cf deploy ${outDir} --dry-run`;
   pkg.scripts.typecheck ??=
     kind === "astro"
-      ? "astro check --minimumFailingSeverity hint"
+      ? "astro sync && bun check --no-script --runExternalCode"
       : "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings";
-  pkg.scripts.lint = "hmziq-brand lint";
-  pkg.scripts.fmt = "hmziq-brand fmt";
-  pkg.scripts["brand:check"] = "hmziq-brand check";
+  pkg.scripts.lint =
+    "bun lint --no-script --type-aware --deny-warnings --report-unused-disable-directives-severity=error";
+  pkg.scripts.fmt = "bun fmt --no-script";
+  pkg.scripts["fmt:check"] = "bun fmt --no-script --check";
+  pkg.scripts["brand:check"] = "bunx --bun hmziq-brand check";
   writeJson(pkgPath, pkg);
 }
 
@@ -761,11 +771,11 @@ function writeEnvExample(target: string): void {
 
 function runBrandInit(target: string): void {
   if (!install) {
-    console.log(`   brand init skipped: run \`bunx hmziq-brand init\` in ${target} after install.`);
+    console.log(`   brand init skipped: run \`bunx --bun hmziq-brand init\` in ${target} after install.`);
     return;
   }
   log("Scaffolding brand tooling (hmziq-brand init)");
-  run("bunx", ["hmziq-brand", "init"], target);
+  run("bunx", ["--bun", "hmziq-brand", "init"], target);
 }
 
 function writeReadme(): void {
@@ -862,7 +872,28 @@ function writeJson(path: string, value: unknown): void {
   writeFileSync(path, JSON.stringify(value, null, "\t") + "\n");
 }
 
+function resolveCatalogEntry(dep: string, spec: string, workspaces?: WorkspaceCatalogs): string {
+  const catalogName = spec.slice("catalog:".length);
+  const catalog = catalogName ? workspaces?.catalogs?.[catalogName] : workspaces?.catalog;
+  const resolved = catalog?.[dep];
+  if (!resolved) {
+    const source = catalogName ? `workspaces.catalogs.${catalogName}` : "workspaces.catalog";
+    throw new Error(`Could not resolve "${spec}" for "${dep}" from root package.json (${source}).`);
+  }
+  return resolved;
+}
+
+function resolveCatalogs(pkg: PkgJson, rootPkg: PkgJson): void {
+  const workspaces = Array.isArray(rootPkg.workspaces) ? undefined : rootPkg.workspaces;
+  for (const section of [pkg.dependencies, pkg.devDependencies]) {
+    if (!section) continue;
+    for (const [dep, spec] of Object.entries(section)) {
+      if (spec.startsWith("catalog:")) section[dep] = resolveCatalogEntry(dep, spec, workspaces);
+    }
+  }
+}
+
 function run(command: string, argv: string[], cwd: string): void {
-  const result = spawnSync(command, argv, { cwd, stdio: "inherit" });
-  if (result.status !== 0) throw new Error(`\`${command} ${argv.join(" ")}\` exited with ${result.status}`);
+  const result = Bun.spawnSync([command, ...argv], { cwd, stdin: "inherit", stdout: "inherit", stderr: "inherit" });
+  if (result.exitCode !== 0) throw new Error(`\`${command} ${argv.join(" ")}\` exited with ${result.exitCode}`);
 }

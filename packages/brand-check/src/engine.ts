@@ -84,6 +84,21 @@ async function readFiles(files: readonly string[], cache: ScanCache): Promise<Ma
 }
 
 const tailwindCaches = new WeakMap<ScanCache, Map<string, Promise<Tailwind>>>();
+const harvestCaches = new WeakMap<ScanCache, Map<string, { defined: Set<string>; vars: Set<string> }>>();
+
+function harvestCached(file: string, source: string, cache: ScanCache): { defined: Set<string>; vars: Set<string> } {
+  let map = harvestCaches.get(cache);
+  if (map === undefined) {
+    map = new Map();
+    harvestCaches.set(cache, map);
+  }
+  const cached = map.get(file);
+  if (cached !== undefined) return cached;
+  const entry = { defined: new Set<string>(), vars: new Set<string>() };
+  harvest(file, source, entry.defined, entry.vars);
+  map.set(file, entry);
+  return entry;
+}
 
 function loadTailwindCached(stylesheet: string | readonly string[], cwd: string, cache: ScanCache): Promise<Tailwind> {
   let map = tailwindCaches.get(cache);
@@ -171,9 +186,11 @@ async function prepareClasses(
     readFiles(missing, ctx.cache),
   ]);
   const declared = { defined: new Set<string>(), vars: new Set<string>() };
-  for (const file of [...files, ...extraFiles]) {
+  for (const file of new Set([...files, ...extraFiles])) {
     const source = contents.get(file) ?? extraContents.get(file) ?? "";
-    harvest(file, source, declared.defined, declared.vars);
+    const entry = harvestCached(file, source, ctx.cache);
+    for (const name of entry.defined) declared.defined.add(name);
+    for (const name of entry.vars) declared.vars.add(name);
   }
   return { tailwind, declared, ban: new Set(ctx.options.ban) };
 }

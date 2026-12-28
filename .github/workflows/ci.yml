@@ -60,8 +60,10 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           save-cache: "true"
+          with-node: "true"
+      - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
       - run: bun run check:fmt
-      - run: bun run lint
+      - run: bun lint --no-script --type-aware --deny-warnings --report-unused-disable-directives-severity=error && bun scripts/lint-brand.ts
       - run: bun run check:i18n
       - run: bun run check:docs
       - run: bun run check:families
@@ -78,7 +80,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: bun run typecheck
+      - run: bun scripts/ensure-built.ts
+      - run: bun run --parallel typecheck:ts typecheck:kit typecheck:app typecheck:site
 
   kits:
     needs: plan
@@ -89,7 +92,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: bun run check:kit
+      - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
+      - run: bun run --parallel check:kit:svelte check:kit:app
       - run: bun run check:markup
 
   starters:
@@ -113,6 +117,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          with-node: "true"
       - run: bun run check:packed
 
   fresh-copy:

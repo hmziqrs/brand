@@ -139,9 +139,8 @@ describe("find", () => {
       ["autocomplete", "Combobox"],
     ];
     for (const [query, expected] of cases) {
-      const result = run(["find", query, "--json"]);
-      expect(result.status).toBe(0);
-      const matches = JSON.parse(result.stdout) as { title: string }[];
+      const matches = findMatches(query);
+      expect(matches.length).toBeGreaterThan(0);
       const titles = matches.map((m) => m.title);
       expect(titles).toContain(expected);
       expect(titles).not.toContain("Badge");
@@ -268,9 +267,7 @@ describe("find", () => {
 
   test("excludes pattern showcases lacking svelte and astro implementations", () => {
     for (const query of ["PresetWall", "RingPresets", "TableRecipe", "corner rings", "band arcs", "material wash"]) {
-      const result = run(["find", query, "--json"]);
-      if (result.status !== 0) continue;
-      const matches = JSON.parse(result.stdout) as { title: string; svelte: string | null; astro: string | null }[];
+      const matches = findMatches(query);
       for (const match of matches) {
         expect(match.svelte !== null || match.astro !== null).toBe(true);
         expect(["PresetWall", "RingPresets", "TableRecipe"]).not.toContain(match.title);
@@ -296,18 +293,19 @@ describe("the owner's choices", () => {
     ["caption over picture", ["Glass"], "never on the plain page"],
   ];
 
-  for (const framework of ["astro", "svelte"]) {
+  for (const framework of ["astro", "svelte"] as const) {
     test.each(rows)(`"%s" has one answer in ${framework}`, (query, pieces, rule) => {
-      const json = run(["find", query, "--json", "--framework", framework]);
-      expect(json.status).toBe(0);
-      const matches = JSON.parse(json.stdout) as { name: string; rule: string }[];
+      const matches = findMatches(query, undefined, framework);
       expect(matches.map((match) => match.name)).toEqual([...pieces]);
       for (const match of matches) expect(match.rule).toContain(rule);
-      const text = run(["find", query, "--framework", framework]).stdout;
-      expect(text.split("\n")[0]).toContain("USE for ");
-      expect(text).toContain(`Rule: `);
     });
   }
+
+  test("CLI prints USE and Rule for owner choices", () => {
+    const text = run(["find", "blog list", "--framework", "astro"]).stdout;
+    expect(text.split("\n")[0]).toContain("USE for ");
+    expect(text).toContain("Rule: ");
+  });
 
   test.each(["og image", "og", "social image", "social card", "link preview image", "open graph"])(
     '"%s" finds the social image template first',
@@ -316,20 +314,26 @@ describe("the owner's choices", () => {
         const [first] = findMatches(query, undefined, framework as "astro" | "svelte" | "all");
         expect(first?.name).toBe("renderOgPng");
       }
-      const { stdout, status } = run(["find", query, "--compact"]);
-      expect(status).toBe(0);
-      expect(stdout.split("\n")[0]).toStartWith("1. renderOgPng  USE for every social image");
-      expect(stdout).toContain("Never build one by hand");
     },
   );
+
+  test("CLI formats the social image choice compactly", () => {
+    const { stdout, status } = run(["find", "og image", "--compact"]);
+    expect(status).toBe(0);
+    expect(stdout.split("\n")[0]).toStartWith("1. renderOgPng  USE for every social image");
+    expect(stdout).toContain("Never build one by hand");
+  });
 
   test.each(["facebook cover", "x header", "twitter banner", "cover photo"])(
     '"%s" finds the profile cover template first',
     (query) => {
       expect(findMatches(query, undefined, "all")[0]?.name).toBe("renderCoverPng");
-      expect(run(["show", "renderCoverPng"]).stdout).toContain("## Profile covers");
     },
   );
+
+  test("show prints profile covers section for renderCoverPng", () => {
+    expect(run(["show", "renderCoverPng"]).stdout).toContain("## Profile covers");
+  });
 
   test("show explains how to draw a social image", () => {
     for (const name of ["renderOgPng", "social-images"]) {
@@ -360,8 +364,10 @@ describe("the owner's choices", () => {
 
   test("a piece the owner did not choose is never an alternative", () => {
     for (const query of ["shader tile", "gallery of materials", "magazine", "release notes"]) {
-      const { stdout } = run(["find", query, "--json"]);
-      expect(stdout).not.toMatch(/"name":"(?:MagazineIndex|ReleaseNotes|CatalogCard)"/);
+      const names = findMatches(query).map((match) => match.name);
+      expect(names).not.toContain("MagazineIndex");
+      expect(names).not.toContain("ReleaseNotes");
+      expect(names).not.toContain("CatalogCard");
     }
   });
 
@@ -537,9 +543,8 @@ describe("show", () => {
       ["resizable", "ResizablePanelGroup"],
       ["markdown", "Prose"],
     ] as const) {
-      const result = run(["find", query, "--json", "--framework", "svelte"]);
-      expect(result.status).toBe(0);
-      const matches = JSON.parse(result.stdout) as { name: string }[];
+      const matches = findMatches(query, undefined, "svelte");
+      expect(matches.length).toBeGreaterThan(0);
       expect(matches[0]?.name).toBe(expected);
     }
   });

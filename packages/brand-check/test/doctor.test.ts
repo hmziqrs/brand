@@ -57,6 +57,7 @@ describe("doctor", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("ok    config");
     expect(result.stdout).toContain("ok    stylesheet");
+    expect(result.stdout).toContain("ok    tools       bun lint, bun fmt");
     expect(result.stdout).toContain("ok    registry");
     expect(result.stdout).toContain("ok    runtime");
   });

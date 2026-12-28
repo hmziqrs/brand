@@ -190,7 +190,7 @@ function packageDir(name: string, root: string): string | null {
 function kitFolder(name: string, root: string): string | null {
   const pkg = packageDir(name, root);
   if (pkg === null) return null;
-  for (const candidate of [join(pkg, "src", "lib"), join(pkg, "src"), join(pkg, "dist")])
+  for (const candidate of [join(pkg, "src", "lib"), join(pkg, "src"), join(pkg, "dist", "src"), join(pkg, "dist")])
     if (existsSync(candidate)) return realpathSync(candidate);
   return null;
 }
@@ -277,6 +277,8 @@ export interface BrandSourcesOptions {
   aliases?: Readonly<Record<string, string>>;
 }
 
+const RESCAN_DEBOUNCE_MS = 50;
+
 export function brandSources(options: BrandSourcesOptions = {}): BrandVitePlugin {
   const root = resolve(options.root ?? process.cwd());
   const srcDir = resolve(root, options.srcDir ?? "./src");
@@ -285,9 +287,11 @@ export function brandSources(options: BrandSourcesOptions = {}): BrandVitePlugin
   const folders = aliases.map(([, folder]) => folder);
   const covered = new Set<string>();
   const warned = new Set<string>();
+  let scanned = false;
   let logger: { warn(message: string): void } = { warn: () => undefined };
   const warn = (message: string) => logger.warn(message);
   const write = () => {
+    scanned = true;
     const files = [...kitGraph(root, srcDir, aliases)].toSorted();
     covered.clear();
     for (const file of files) covered.add(file);
@@ -306,17 +310,22 @@ export function brandSources(options: BrandSourcesOptions = {}): BrandVitePlugin
       logger = config.logger;
     },
     buildStart() {
-      write();
+      if (!scanned) write();
       if (!importsSheet())
         warn(
           `brandSources: no stylesheet under ${relative(root, srcDir) || "."} imports ${basename(out)}; add @import "./${basename(out)}" to your Tailwind entry.`,
         );
     },
     configureServer(server) {
-      write();
+      if (!scanned) write();
+      let timer: ReturnType<typeof setTimeout> | undefined;
       const rescan = (path: string) => {
         if (!CODE.has(extname(path)) || !inside(resolve(path), srcDir)) return;
-        write();
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          timer = undefined;
+          write();
+        }, RESCAN_DEBOUNCE_MS);
       };
       server.watcher?.on("add", rescan);
       server.watcher?.on("change", rescan);

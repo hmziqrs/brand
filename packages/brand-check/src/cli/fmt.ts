@@ -4,16 +4,16 @@ import type { Command } from "./command.ts";
 import type { ChildSetup } from "./tools.ts";
 import { missingTool, parseJsonc, resolveTool, runChild, runPrepared, brandCheckRoot } from "./tools.ts";
 
-export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [oxfmt options]
+export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [options]
 
-Runs oxfmt with the shared @hmziqrs/brand-check config.
+Runs Bun 1.5 native bun fmt (or oxfmt when installed or on Node) with the shared @hmziqrs/brand-check config.
   --check lists files that would change.
   A local .oxfmtrc.json or .oxfmtrc.jsonc is merged on top of the shared config;
   its ignorePatterns are added to the shared ones (dist, .astro, .expo, .turbo, .wrangler).
   A local oxfmt.config.* wins over the shared config.
-  Extra options and paths go to oxfmt unchanged.
+  Extra options and paths go to bun fmt or oxfmt unchanged.
 
-Install oxfmt: bun add -D oxfmt`;
+On Node, install oxfmt: bun add -D oxfmt`;
 
 type Json = Record<string, unknown>;
 
@@ -95,7 +95,7 @@ function prepareFmt(argv: readonly string[], cwd: string, isBun = false): ChildS
 
 export const fmt: Command = {
   name: "fmt",
-  summary: "run oxfmt with the shared config",
+  summary: "run bun fmt or oxfmt with the shared config",
   usage: fmtUsage,
   run: runFmt,
 };

@@ -16,21 +16,24 @@ const base = `../../demos/${slug}/${name}`;
 const sources = import.meta.glob("../../demos/**/*.{astro,svelte}", {
   query: "?raw",
   import: "default",
-  eager: true,
-}) as Record<string, string>;
-const astroDemos = import.meta.glob("../../demos/**/*.astro", { eager: true }) as Record<
+}) as Record<string, () => Promise<string>>;
+const astroDemos = import.meta.glob("../../demos/**/*.astro") as Record<
   string,
-  { default: AstroComponentFactory }
+  () => Promise<{ default: AstroComponentFactory }>
 >;
-const islands = import.meta.glob("../../demos/*/islands.astro", { eager: true }) as Record<
+const islands = import.meta.glob("../../demos/*/islands.astro") as Record<
   string,
-  { default: AstroComponentFactory }
+  () => Promise<{ default: AstroComponentFactory }>
 >;
 
-const astroSource = sources[`${base}.astro`];
-const svelteSource = sources[`${base}.svelte`];
-const AstroDemo = astroDemos[`${base}.astro`]?.default;
-const Islands = islands[`../../demos/${slug}/islands.astro`]?.default;
+const [astroSource, svelteSource, astroDemoMod, islandsMod] = await Promise.all([
+  sources[`${base}.astro`]?.(),
+  sources[`${base}.svelte`]?.(),
+  astroDemos[`${base}.astro`]?.(),
+  islands[`../../demos/${slug}/islands.astro`]?.(),
+]);
+const AstroDemo = astroDemoMod?.default;
+const Islands = islandsMod?.default;
 const copy = previewCopy();
 const tabs = [
   { value: "preview", label: copy.preview },

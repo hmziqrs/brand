@@ -1,7 +1,6 @@
 <script lang="ts">
 	import {
 		Breadcrumb,
-		BreadcrumbEllipsis,
 		BreadcrumbItem,
 		BreadcrumbLink,
 		BreadcrumbList,

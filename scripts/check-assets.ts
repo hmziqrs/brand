@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -34,14 +33,13 @@ function bytesProblems(target: Target, dir: string, fix: string): string[] {
   const found: string[] = [];
   const tmp = mkdtempSync(join(tmpdir(), "check-assets-"));
   try {
-    const run = spawnSync(
-      process.execPath,
-      [join(root, "scripts/assets/render-assets.ts"), "--only", target.id, "--emit", tmp],
-      { encoding: "utf8" },
+    const run = Bun.spawnSync(
+      [process.execPath, join(root, "scripts/assets/render-assets.ts"), "--only", target.id, "--emit", tmp],
+      { stdout: "pipe", stderr: "pipe" },
     );
-    if (run.status !== 0) {
+    if (run.exitCode !== 0) {
       found.push(
-        `${target.id}: the byte-compare re-render failed — ${run.stderr.trim() || run.stdout.trim() || "no output"}`,
+        `${target.id}: the byte-compare re-render failed — ${run.stderr.toString().trim() || run.stdout.toString().trim() || "no output"}`,
       );
       return found;
     }

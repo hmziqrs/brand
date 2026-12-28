@@ -444,10 +444,13 @@ function walk(dir: string, files: string[]) {
   }
 }
 
-let previewData: { pieces: Piece[]; gallery: Map<string, string> } | undefined;
+let previewData: { key: string; pieces: Piece[]; gallery: Map<string, string> } | undefined;
 function previewSources() {
-  if (previewData) return previewData;
-  const pieces: Piece[] = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")).pieces;
+  const piecesPath = join(root, "packages/brand-roster/pieces.json");
+  const { mtimeMs, size } = statSync(piecesPath);
+  const key = `${mtimeMs}:${size}`;
+  if (previewData?.key === key) return previewData;
+  const pieces: Piece[] = JSON.parse(readFileSync(piecesPath, "utf8")).pieces;
   const gallery = new Map<string, string>();
   const kitDir = join(root, "boilerplates/astro-app/src/pages/kit");
   for (const name of readdirSync(kitDir)) {
@@ -455,7 +458,7 @@ function previewSources() {
     for (const m of readFileSync(join(kitDir, name), "utf8").matchAll(/\bid=\{?['"]piece-([\w-]+)['"]/g))
       gallery.set(m[1], name.replace(/\.astro$/, ""));
   }
-  previewData = { pieces, gallery };
+  previewData = { key, pieces, gallery };
   return previewData;
 }
 
@@ -689,8 +692,10 @@ function verdict(kind: TokenKind, token: string, utility: string, file: string):
   return off;
 }
 
+const DEV_CACHE_TTL_MS = 5000;
 let theme = readTheme();
 let memo: TypeUsage | undefined;
+let memoAt = 0;
 
 function seedRows(rows: Map<string, TokenRow>) {
   for (const kind of kinds)
@@ -782,10 +787,9 @@ function scanFile(path: string, file: string, scope: Scope, { rows, combos, file
 }
 
 export function typeUsage(): TypeUsage {
-  if (memo && !dev) return memo;
+  if (memo && (!dev || Date.now() - memoAt < DEV_CACHE_TTL_MS)) return memo;
   theme = readTheme();
   recipes = undefined;
-  previewData = undefined;
   const rows = new Map<string, TokenRow>();
   const combos = new Map<string, Combo>();
   const seen = new Set<string>();
@@ -811,5 +815,6 @@ export function typeUsage(): TypeUsage {
     combos: [...combos.values()].sort((a, b) => b.count - a.count || a.key.localeCompare(b.key)),
     totals: { files: filesWithUses.size, elements, off: sorted.filter((row) => row.status === "off").length },
   };
+  memoAt = Date.now();
   return memo;
 }

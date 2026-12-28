@@ -33,6 +33,7 @@ const shared = defineConfig({
       "@solana/spl-token",
       "@inlang/paraglide-js",
     ],
+    onlyBundle: ["@types/unist", "@types/hast", "@types/mdast"],
   },
   outDir: "dist",
 });

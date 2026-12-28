@@ -1,6 +1,8 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import basePreset from "../../oxlint.js";
+import typeAwarePreset from "../../oxlint/type-aware.js";
 import { brandCheckRoot } from "./tools.ts";
 import { parseArgs } from "node:util";
 import type { Command } from "./command.ts";
@@ -8,7 +10,8 @@ import { detectFramework, type Framework } from "./framework.ts";
 
 export const initUsage = `Usage: hmziq-brand init [options]
 
-Scaffolds brand.config.ts, oxlint.config.ts, .oxfmtrc.json and the hmziq-brand rules in AGENTS.md (find, families and show); an existing AGENTS.md gets only the rules it lacks appended.
+Scaffolds brand.config.ts, [fmt] and [lint] in bunfig.toml (under Bun), and the hmziq-brand rules in AGENTS.md (find, families and show); an existing AGENTS.md gets only the rules it lacks appended.
+On Node, or when an oxlint/oxfmt config already exists, writes oxlint.config.ts and .oxfmtrc.json instead of bunfig.toml.
 With project.inlang/settings.json, adds an i18n scope: messages, locale-links, intl and rtl, and literal-text as a warning.
 On Node without type stripping it writes brand.config.mjs and oxlint.config.mjs.
   --non-ui   skip the UI scope; keep only comments and suppressions
@@ -305,7 +308,163 @@ function writeBrand(cwd: string, name: string, content: string, force: boolean):
   write(cwd, name, content, true);
 }
 
-export function runInit(argv: string[], cwd: string, typescript: unknown = process.features.typescript): number {
+const oxlintConfigFiles = [
+  "oxlint.config.ts",
+  "oxlint.config.mts",
+  "oxlint.config.mjs",
+  "oxlint.config.cjs",
+  ".oxlintrc.json",
+  ".oxlintrc.jsonc",
+];
+const oxfmtConfigFiles = [
+  ".oxfmtrc.json",
+  ".oxfmtrc.jsonc",
+  "oxfmt.config.ts",
+  "oxfmt.config.mts",
+  "oxfmt.config.mjs",
+  "oxfmt.config.cjs",
+];
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const tomlKey = (key: string): string => (/^[A-Za-z0-9_-]+$/.test(key) ? key : JSON.stringify(key));
+
+function tomlValue(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(tomlValue).join(", ")}]`;
+  if (isRecord(value)) {
+    const entries = Object.entries(value).map(([key, item]) => `${tomlKey(key)} = ${tomlValue(item)}`);
+    return `{ ${entries.join(", ")} }`;
+  }
+  return JSON.stringify(value);
+}
+
+function formatFmtSection(oxfmt: Record<string, unknown>): string {
+  const lines = ["[fmt]"];
+  for (const [key, value] of Object.entries(oxfmt)) {
+    if (key === "ignorePatterns" && Array.isArray(value)) {
+      lines.push("ignorePatterns = [", ...value.map((item) => `  ${tomlValue(item)},`), "]");
+    } else {
+      lines.push(`${tomlKey(key)} = ${tomlValue(value)}`);
+    }
+  }
+  return lines.join("\n");
+}
+
+function formatLintOverrides(overrides: unknown): string[] {
+  if (!Array.isArray(overrides)) return [];
+  const blocks: string[] = [];
+  for (const entry of overrides) {
+    if (!isRecord(entry)) continue;
+    const lines = ["[[lint.overrides]]", `files = ${tomlValue(entry.files)}`];
+    if (isRecord(entry.rules)) {
+      lines.push("[lint.overrides.rules]");
+      for (const [key, value] of Object.entries(entry.rules)) {
+        lines.push(`${tomlKey(key)} = ${tomlValue(value)}`);
+      }
+    }
+    blocks.push(lines.join("\n"));
+  }
+  return blocks;
+}
+
+function bunfigContent(): string {
+  const oxfmt = JSON.parse(readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8")) as Record<
+    string,
+    unknown
+  >;
+  const rules = {
+    ...(isRecord(basePreset.rules) ? basePreset.rules : {}),
+    ...(isRecord(typeAwarePreset.rules) ? typeAwarePreset.rules : {}),
+  };
+  const categories = ["correctness", "suspicious", "pedantic", "perf", "style", "restriction", "nursery"];
+  const sections = [
+    formatFmtSection(oxfmt),
+    "[lint]\ntypeAware = true\ndenyWarnings = true",
+    ["[lint.categories]", ...categories.map((name) => `${name} = "off"`)].join("\n"),
+    ["[lint.rules]", ...Object.entries(rules).map(([key, value]) => `${tomlKey(key)} = ${tomlValue(value)}`)].join(
+      "\n",
+    ),
+    ...formatLintOverrides(basePreset.overrides),
+  ];
+  return `${sections.join("\n\n")}\n`;
+}
+
+const bunfigLintOrFmtHeader = /^\s*\[{1,2}(?:fmt|lint)(?:\.|\])/m;
+
+function stripBunfigLintAndFmt(text: string): string {
+  const sections: string[] = [];
+  let current: string[] = [];
+  let skip = false;
+  for (const line of text.split(/\r?\n/)) {
+    if (/^\s*\[{1,2}[^[\]]+\]{1,2}\s*$/.test(line)) {
+      if (current.length > 0 && !skip) sections.push(current.join("\n"));
+      current = [line];
+      skip = bunfigLintOrFmtHeader.test(line);
+      continue;
+    }
+    current.push(line);
+  }
+  if (current.length > 0 && !skip) sections.push(current.join("\n"));
+  return sections.join("\n").trimEnd();
+}
+
+function writeBunfig(cwd: string, force: boolean): void {
+  const file = join(cwd, "bunfig.toml");
+  const generated = bunfigContent();
+  if (!existsSync(file)) {
+    write(cwd, "bunfig.toml", generated, true);
+    return;
+  }
+  const text = readFileSync(file, "utf8");
+  if (bunfigLintOrFmtHeader.test(text)) {
+    if (!force) {
+      console.log("skipped bunfig.toml (already has [fmt] or [lint]; use --force to overwrite)");
+      return;
+    }
+    const kept = stripBunfigLintAndFmt(text);
+    writeFileSync(file, kept === "" ? generated : `${kept}\n\n${generated}`);
+    console.log("updated bunfig.toml (replaced [fmt] and [lint])");
+    return;
+  }
+  const trimmed = text.trimEnd();
+  writeFileSync(file, trimmed === "" ? generated : `${trimmed}\n\n${generated}`);
+  console.log("updated bunfig.toml (added [fmt] and [lint])");
+}
+
+function writeNodeLintAndFmt(
+  cwd: string,
+  typescript: unknown,
+  force: boolean,
+  existingOxlint: string | undefined,
+): void {
+  const oxlintName = typescript ? "oxlint.config.ts" : "oxlint.config.mjs";
+  if (existingOxlint !== undefined && (existingOxlint !== oxlintName || !force)) {
+    console.log(`skipped ${oxlintName} (${existingOxlint} exists; add "@hmziqrs/brand-check/oxlint" to its extends)`);
+  } else {
+    write(cwd, oxlintName, oxlintConfig, force);
+  }
+  write(cwd, ".oxfmtrc.json", readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8"), force);
+}
+
+function isBunProject(cwd: string): boolean {
+  if (typeof process.versions.bun === "string" || existsSync(join(cwd, "bunfig.toml"))) return true;
+  const manifest = join(cwd, "package.json");
+  if (!existsSync(manifest)) return false;
+  try {
+    const parsed = JSON.parse(readFileSync(manifest, "utf8")) as { packageManager?: unknown };
+    return typeof parsed.packageManager === "string" && parsed.packageManager.startsWith("bun@");
+  } catch {
+    return false;
+  }
+}
+
+export function runInit(
+  argv: string[],
+  cwd: string,
+  typescript: unknown = process.features.typescript,
+  isBun = isBunProject(cwd),
+): number {
   let options: Options;
   try {
     options = parseInit(argv);
@@ -320,21 +479,13 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
   const brandName = typescript ? "brand.config.ts" : "brand.config.mjs";
   const i18n = existsSync(join(cwd, "project.inlang", "settings.json"));
   writeBrand(cwd, brandName, brandConfig(options.nonUi, findStylesheet(cwd), typescript, i18n), options.force);
-  const existingOxlint = [
-    "oxlint.config.ts",
-    "oxlint.config.mts",
-    "oxlint.config.mjs",
-    "oxlint.config.cjs",
-    ".oxlintrc.json",
-    ".oxlintrc.jsonc",
-  ].find((name) => existsSync(join(cwd, name)));
-  const oxlintName = typescript ? "oxlint.config.ts" : "oxlint.config.mjs";
-  if (existingOxlint !== undefined && (existingOxlint !== oxlintName || !options.force)) {
-    console.log(`skipped ${oxlintName} (${existingOxlint} exists; add "@hmziqrs/brand-check/oxlint" to its extends)`);
+  const existingOxlint = oxlintConfigFiles.find((name) => existsSync(join(cwd, name)));
+  const existingOxfmt = oxfmtConfigFiles.find((name) => existsSync(join(cwd, name)));
+  if (isBun && existingOxlint === undefined && existingOxfmt === undefined) {
+    writeBunfig(cwd, options.force);
   } else {
-    write(cwd, oxlintName, oxlintConfig, options.force);
+    writeNodeLintAndFmt(cwd, typescript, options.force, existingOxlint);
   }
-  write(cwd, ".oxfmtrc.json", readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8"), options.force);
   writeAgents(cwd, options.nonUi);
   writeClaudeMd(cwd);
   writeSkills(cwd, options.nonUi, options.force);
@@ -347,7 +498,7 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
 
 export const init: Command = {
   name: "init",
-  summary: "scaffold brand, oxlint and oxfmt configs",
+  summary: "scaffold brand config and bunfig.toml (or oxlint/oxfmt on Node)",
   usage: initUsage,
   run: (argv, cwd) => Promise.resolve(runInit(argv, cwd)),
 };

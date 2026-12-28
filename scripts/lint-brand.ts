@@ -42,6 +42,12 @@ const classScopes = scopes.filter((candidate) => candidate.name.startsWith("clas
 const scanCache = createScanCache();
 let cachedRepoTracked: string[] | undefined;
 
+const readCached = (file: string): Promise<string> => {
+  const cached = scanCache.files.get(file);
+  if (cached !== undefined) return cached;
+  return Promise.resolve(readFileSync(file, "utf8"));
+};
+
 const scanPaths = async (
   target: ResolvedScope,
   paths: readonly string[],
@@ -191,7 +197,7 @@ const checks = {
   comments: {
     why: "comments or suppressions",
     paths: comments.paths,
-    scan: () => scanPaths(comments, tracked(comments.paths).map(at), ["comments", "suppressions"]),
+    scan: () => scanPaths(comments, comments.paths, ["comments", "suppressions"]),
     examples: ["comments-failing.ts", "comments-passing.ts"].map((file): Example => ({
       kind: "source",
       file,
@@ -211,40 +217,43 @@ const checks = {
   naming: {
     why: "kicker or eyebrow labels above a heading",
     paths: [],
-    scan: () =>
-      Promise.resolve(
-        tracked(["."]).flatMap((file) => {
-          if (!namingSource.test(file) || isStock(file)) return [];
-          return readFileSync(at(file), "utf8")
-            .split("\n")
-            .flatMap((text, i) =>
-              /\b(?:kicker|eyebrow)\b/i.test(text)
-                ? [`${file}:${i + 1}  ${text.trim()}  (remove it: the heading carries itself)`]
-                : [],
-            );
-        }),
-      ),
+    scan: async () => {
+      const files = tracked(["."]).filter((file) => namingSource.test(file) && !isStock(file));
+      const contents = await Promise.all(files.map((file) => readCached(at(file))));
+      return files.flatMap((file, index) =>
+        (contents[index] ?? "")
+          .split("\n")
+          .flatMap((text, i) =>
+            /\b(?:kicker|eyebrow)\b/i.test(text)
+              ? [`${file}:${i + 1}  ${text.trim()}  (remove it: the heading carries itself)`]
+              : [],
+          ),
+      );
+    },
     examples: [],
   },
   conventions: {
     why: "convention breaks",
     paths: [],
-    scan: () =>
-      Promise.resolve(
-        tracked(["."]).flatMap((file) => {
-          if (lockfiles.has(file.split("/").at(-1) ?? ""))
-            return [`${file}  bun only: bun.lock is the only lockfile; delete it`];
-          if (!source.test(file)) return [];
-          const lines = readFileSync(at(file), "utf8").split("\n");
-          return conventions
-            .filter((rule) => rule.applies(file))
-            .flatMap((rule) =>
-              lines.flatMap((text, i) =>
-                rule.pattern.test(text) ? [`${file}:${i + 1}  ${rule.name}: ${rule.fix}`] : [],
-              ),
-            );
-        }),
-      ),
+    scan: async () => {
+      const all = tracked(["."]);
+      const lockFindings = all
+        .filter((file) => lockfiles.has(file.split("/").at(-1) ?? ""))
+        .map((file) => `${file}  bun only: bun.lock is the only lockfile; delete it`);
+      const sourceFiles = all.filter((file) => source.test(file));
+      const contents = await Promise.all(sourceFiles.map((file) => readCached(at(file))));
+      const sourceFindings = sourceFiles.flatMap((file, index) => {
+        const lines = (contents[index] ?? "").split("\n");
+        return conventions
+          .filter((rule) => rule.applies(file))
+          .flatMap((rule) =>
+            lines.flatMap((text, i) =>
+              rule.pattern.test(text) ? [`${file}:${i + 1}  ${rule.name}: ${rule.fix}`] : [],
+            ),
+          );
+      });
+      return [...lockFindings, ...sourceFindings];
+    },
     examples: [],
   },
 } satisfies Record<string, Check>;
@@ -257,7 +266,7 @@ async function selfTest(example: Example): Promise<string[]> {
   const found =
     example.kind === "html"
       ? await checkHtml(path, { rules: example.rules })
-      : await checkSource([path], { rules: example.rules });
+      : await checkSource([path], { rules: example.rules, cache: scanCache });
   if (example.file.includes("-passing")) return found.map((f) => `${example.file} should pass: ${line(f)}`);
   return example.rules
     .filter((rule) => !found.some((f) => f.rule === rule))

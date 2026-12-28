@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/svelte";
+import type { Component } from "svelte";
 import { compile } from "svelte/compiler";
 import LatticeTweaker from "./lattice-tweaker.svelte";
 import LogoTweaker from "./logo-tweaker.svelte";
@@ -88,11 +89,13 @@ test("the logo tool keeps the good part of a saved visit", () => {
   expect(logo.weight).toBe(500);
 });
 
-test.each([
+const tweakerTabs: readonly [string, string, Component][] = [
   ["ring", "brand-ring-tweaks", RingTweaker],
   ["logo", "brand-logo-tweaks", LogoTweaker],
   ["lattice", "brand-lattice-tweaks", LatticeTweaker],
-] as const)("the %s tool takes every look back from another tab unchanged", async (_, key, Tool) => {
+];
+
+test.each(tweakerTabs)("the %s tool takes every look back from another tab unchanged", async (_, key, Tool) => {
   const { container } = render(Tool);
   const visits: { settings: string; newValue: string | null }[] = [];
   for (const look of container.querySelectorAll("ul button[aria-pressed]")) {

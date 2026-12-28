@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-svelte",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand kit for SvelteKit: the brand pieces and the site blocks, on shadcn-svelte.",
   "homepage": "https://brand.hmziq.rs",
@@ -27,15 +27,17 @@
     "prepack": "svelte-kit sync && bun ../../scripts/ensure-built.ts --force --only=brand-svelte && publint",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "test": "bun test --isolate --environment=happy-dom --preload ./test/preload.ts --conditions=browser --conditions=svelte src/lib"
+    "test": "bun test --parallel --environment=happy-dom --preload ./test/preload.ts --conditions=browser --conditions=svelte src/lib"
   },
   "files": [
     "dist",
     "!dist/.source-hash",
     "!dist/**/*.test.*",
     "!dist/**/*.spec.*",
-    "!dist/templates/**",
-    "!dist/tweakers/**",
+    "!dist/src/templates/**",
+    "!dist/src/tweakers/**",
+    "!dist/types/templates/**",
+    "!dist/types/tweakers/**",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -45,69 +47,70 @@
   "type": "module",
   "exports": {
     "./site": {
-      "types": "./dist/site.d.ts",
-      "svelte": "./dist/site.js",
-      "default": "./dist/site.js"
+      "types": "./dist/types/site.d.ts",
+      "svelte": "./dist/src/site.js",
+      "default": "./dist/src/site.js"
     },
     "./i18n": {
-      "types": "./dist/i18n.d.ts",
-      "svelte": "./dist/i18n.js",
-      "default": "./dist/i18n.js"
+      "types": "./dist/types/i18n.d.ts",
+      "svelte": "./dist/src/i18n.js",
+      "default": "./dist/src/i18n.js"
     },
     "./i18n/*": {
-      "types": "./dist/i18n/*.d.ts",
-      "svelte": "./dist/i18n/*.js",
-      "default": "./dist/i18n/*.js"
+      "types": "./dist/types/i18n/*.d.ts",
+      "svelte": "./dist/src/i18n/*.js",
+      "default": "./dist/src/i18n/*.js"
     },
     "./pages": {
-      "types": "./dist/pages.d.ts",
-      "svelte": "./dist/pages.js",
-      "default": "./dist/pages.js"
+      "types": "./dist/types/pages.d.ts",
+      "svelte": "./dist/src/pages.js",
+      "default": "./dist/src/pages.js"
     },
     "./brand-utils": {
-      "types": "./dist/brand-utils.d.ts",
-      "svelte": "./dist/brand-utils.js",
-      "default": "./dist/brand-utils.js"
+      "types": "./dist/types/brand-utils.d.ts",
+      "svelte": "./dist/src/brand-utils.js",
+      "default": "./dist/src/brand-utils.js"
     },
     "./components/*.svelte": {
-      "types": "./dist/components/*.svelte.d.ts",
-      "svelte": "./dist/components/*.svelte",
-      "default": "./dist/components/*.svelte"
+      "types": "./dist/types/components/*.d.svelte.ts",
+      "svelte": "./dist/src/components/*.svelte",
+      "default": "./dist/src/components/*.svelte"
     },
     "./components/*.js": {
-      "types": "./dist/components/*.d.ts",
-      "svelte": "./dist/components/*.js",
-      "default": "./dist/components/*.js"
+      "types": "./dist/types/components/*.d.ts",
+      "svelte": "./dist/src/components/*.js",
+      "default": "./dist/src/components/*.js"
     },
     "./blocks/*.svelte": {
-      "types": "./dist/blocks/*.svelte.d.ts",
-      "svelte": "./dist/blocks/*.svelte",
-      "default": "./dist/blocks/*.svelte"
+      "types": "./dist/types/blocks/*.d.svelte.ts",
+      "svelte": "./dist/src/blocks/*.svelte",
+      "default": "./dist/src/blocks/*.svelte"
     },
     "./blocks/*.js": {
-      "types": "./dist/blocks/*.d.ts",
-      "svelte": "./dist/blocks/*.js",
-      "default": "./dist/blocks/*.js"
+      "types": "./dist/types/blocks/*.d.ts",
+      "svelte": "./dist/src/blocks/*.js",
+      "default": "./dist/src/blocks/*.js"
     },
     "./ui/*": {
-      "types": "./dist/ui/*/index.d.ts",
-      "svelte": "./dist/ui/*/index.js",
-      "default": "./dist/ui/*/index.js"
+      "types": "./dist/types/ui/*/index.d.ts",
+      "svelte": "./dist/src/ui/*/index.js",
+      "default": "./dist/src/ui/*/index.js"
     },
     "./ui/*.svelte": {
-      "types": "./dist/ui/*.svelte.d.ts",
-      "svelte": "./dist/ui/*.svelte",
-      "default": "./dist/ui/*.svelte"
+      "types": "./dist/types/ui/*.d.svelte.ts",
+      "svelte": "./dist/src/ui/*.svelte",
+      "default": "./dist/src/ui/*.svelte"
     },
-    "./styles/kit.css": "./dist/styles/kit.css",
-    "./styles/sources.css": "./dist/styles/sources.css",
-    "./styles/variants.css": "./dist/styles/variants.css",
+    "./styles/kit.css": "./dist/src/styles/kit.css",
+    "./styles/sources.css": "./dist/src/styles/sources.css",
+    "./styles/variants.css": "./dist/src/styles/variants.css",
     "./package.json": "./package.json"
   },
   "peerDependencies": {
     "svelte": "^5.0.0",
     "tailwindcss": "^4.1.0",
     "@inlang/paraglide-js": "^2.23.0 || ^3.0.0",
+    "@sveltejs/kit": "^3.0.0",
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "^1.98.4",
     "buffer": "^6.0.3",
@@ -118,6 +121,9 @@
     "vaul-svelte": "1.0.0-next.7"
   },
   "peerDependenciesMeta": {
+    "@sveltejs/kit": {
+      "optional": true
+    },
     "@solana/spl-token": {
       "optional": true
     },
@@ -144,42 +150,43 @@
     }
   },
   "dependencies": {
-    "@fontsource/doto": "^5.3.0",
+    "@fontsource/doto": "catalog:",
     "@hmziqrs/brand-core": "workspace:^",
     "@internationalized/date": "^3.12.0",
-    "@lucide/svelte": "^1.52.0",
-    "bits-ui": "^2.18.0",
-    "cn": "^0.4.0",
-    "svelte-sonner": "^1.2.1",
-    "tailwind-variants": "^3.3.1",
-    "tw-animate-css": "^1.4.0"
+    "@lucide/svelte": "catalog:",
+    "bits-ui": "catalog:",
+    "cn": "catalog:",
+    "svelte-sonner": "catalog:",
+    "tailwind-variants": "catalog:",
+    "tw-animate-css": "catalog:"
   },
   "devDependencies": {
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/onest": "^5.3.1",
-    "@inlang/paraglide-js": "3.5.1",
+    "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/onest": "catalog:",
+    "@inlang/paraglide-js": "catalog:",
     "@lostgradient/bun-plugin-svelte": "^0.2.0",
-    "@solana/spl-token": "^0.4.15",
-    "@solana/web3.js": "^1.98.4",
+    "@solana/spl-token": "catalog:",
+    "@solana/web3.js": "catalog:",
     "@sveltejs/adapter-auto": "^8.0.0",
-    "@sveltejs/kit": "^3.5.3",
-    "@sveltejs/package": "^3.0.0",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "@tailwindcss/vite": "^4.3.0",
+    "@sveltejs/kit": "catalog:",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/ts-content-mapper": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@testing-library/svelte": "^5.4.2",
-    "@types/node": "^26.6.5",
-    "buffer": "^6.0.3",
+    "@types/node": "catalog:",
+    "buffer": "catalog:",
     "embla-carousel-svelte": "^8.6.0",
-    "happy-dom": "^21.0.4",
+    "happy-dom": "catalog:",
     "paneforge": "^1.0.2",
     "publint": "^0.3.21",
-    "svelte": "^5.62.0",
-    "svelte-check": "^4.7.5",
-    "tailwindcss": "^4.3.0",
-    "typescript": "~6.0.3",
-    "uqr": "^0.1.3",
+    "svelte": "catalog:",
+    "svelte-check": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "uqr": "catalog:",
     "vaul-svelte": "1.0.0-next.7",
-    "vite": "^8.0.16"
+    "vite": "catalog:"
   },
   "keywords": [
     "svelte",

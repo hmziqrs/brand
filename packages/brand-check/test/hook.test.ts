@@ -143,8 +143,9 @@ describe("hook", () => {
     );
     const out = hook(root, edited(file));
     expect(out.status).toBe(2);
-    expect(out.stderr).toContain("oxlint-disable-next-line");
-    expect(out.stderr).not.toContain("eslint-disable-next-line");
+    const brandSection = out.stderr.slice(out.stderr.indexOf("Brand check failed"));
+    expect(brandSection).toContain("oxlint-disable-next-line");
+    expect(brandSection).not.toContain("eslint-disable-next-line");
   });
 
   test("the config since overrides the HEAD default and --since overrides both", () => {
@@ -280,6 +281,16 @@ describe("hook", () => {
     const out = hook(root, edited(file));
     expect(out.stderr).toMatch(/ -c \S*oxlint-consumer\/oxlint\.config\.mjs /);
     expect(out.stderr).not.toContain(".hmziq-brand-oxlint-");
+  });
+
+  test("falls back to bun lint when oxlint is not installed", () => {
+    const root = repo("bun-lint-fallback");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    const file = write(root, "src/bad.ts", "export const value: any = 1;\n");
+    const out = hook(root, edited(file));
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain("bun lint failed");
+    expect(out.stderr).toContain("no-explicit-any");
   });
 
   test("hook --help exits 0", () => {

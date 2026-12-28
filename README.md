@@ -20,7 +20,7 @@
   <a href="https://svelte.dev"><img src="https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white" alt="Svelte 5" /></a>
   <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7-bc52ee?logo=astro&logoColor=white" alt="Astro 7" /></a>
   <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.1%2B-06b6d4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.1 or newer" /></a>
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white" alt="TypeScript 6.0" /></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-7.1-3178c6?logo=typescript&logoColor=white" alt="TypeScript 7.1" /></a>
   <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.5-f472b6?logo=bun&logoColor=white" alt="Bun 1.5" /></a>
 </p>
 
@@ -60,10 +60,10 @@ bun add -d @hmziqrs/brand-check
 bunx hmziq-brand init
 ```
 
-`init` writes `brand.config.ts`, `oxlint.config.ts` and `.oxfmtrc.json`. Add `--hook` for the Claude Code edit hook, or `--non-ui` to skip the UI rules. The [install guide](https://brand.hmziq.rs/docs/install/) covers the stylesheet setup.
+`init` writes `brand.config.ts` and `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node). Add `--hook` for the Claude Code edit hook, or `--non-ui` to skip the UI rules. The [install guide](https://brand.hmziq.rs/docs/install/) covers the stylesheet setup.
 
 > [!IMPORTANT]
-> In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`. With the isolated linker, `astro check` can't see the kit's own dependencies (`tailwind-variants`, `@starwind-ui/astro`), and component props such as `size` and `variant` go missing.
+> In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`. With the isolated linker, TypeScript 7.1 with `@astrojs/ts-content-mapper` (`astro sync && bun check --no-script --runExternalCode`) can't see the kit's own dependencies (`tailwind-variants`, `@starwind-ui/astro`), and component props such as `size` and `variant` go missing.
 
 ## Packages
 
