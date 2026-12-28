@@ -16,6 +16,7 @@ import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
 import PostHeader from "./post-header.astro";
 import PostList from "./post-list.astro";
+import AskAiBar from "./ask-ai-bar.astro";
 import ShareBar from "./share-bar.astro";
 import ReadingShell from "./reading-shell.astro";
 
@@ -32,6 +33,7 @@ const {
   topicHref,
   header = {},
   share = true,
+  askAi = false,
   cta,
   back,
   related = [],
@@ -54,6 +56,7 @@ const tagLink = tagHref ?? site.tagHref;
 const tags = post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) }));
 const picture = Boolean(post.cover || post.art);
 const shareProps = typeof share === "object" ? share : {};
+const askAiProps = typeof askAi === "object" ? askAi : {};
 const relatedSlot = Astro.slots.has("related");
 const rightRail = Astro.slots.has("aside");
 const asideHtml = rightRail ? await Astro.slots.render("aside") : "";
@@ -113,6 +116,7 @@ const railCols = endColumn
           <slot name="after" />
           <div class={recipes.measure}>
             {share && <ShareBar url={url} title={post.title} class="mt-16" {...shareProps} />}
+            {askAi && <AskAiBar url={url} title={post.title} intent="summarize" class={share ? "mt-8" : "mt-16"} {...askAiProps} />}
             {author && <Byline author={author} class="mt-12 border-t border-border pt-8" />}
             {back && <PagerLink href={back.href} kind="prev" label={back.label} class={cn(author ? "mt-8" : "mt-12")} />}
             {

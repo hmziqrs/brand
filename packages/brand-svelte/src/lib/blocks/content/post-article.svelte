@@ -13,6 +13,7 @@
 	import PostContents from "./post-contents.svelte";
 	import PostHeader from "./post-header.svelte";
 	import PostList from "./post-list.svelte";
+	import AskAiBar from "./ask-ai-bar.svelte";
 	import ShareBar from "./share-bar.svelte";
 	import CtaPanel from "./cta-panel.svelte";
 	import ReadingShell from "./reading-shell.svelte";
@@ -33,6 +34,7 @@
 		topicHref,
 		header = {},
 		share = true,
+		askAi = false,
 		cta,
 		back,
 		related = [],
@@ -70,6 +72,7 @@
 	const tags = $derived(post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) })));
 	const picture = $derived(Boolean(post.cover || post.art));
 	const shareProps = $derived(typeof share === "object" ? share : {});
+	const askAiProps = $derived(typeof askAi === "object" ? askAi : {});
 	const sideContents = $derived(contentsSide === "right" && items.length > 0);
 	const endColumn = $derived(sideContents || Boolean(aside));
 	const railCols = $derived(
@@ -130,6 +133,7 @@
 				{@render after?.()}
 				<div class={recipes.measure}>
 					{#if share}<ShareBar {url} title={post.title} class="mt-16" {...shareProps} />{/if}
+					{#if askAi}<AskAiBar {url} title={post.title} intent="summarize" class={share ? "mt-8" : "mt-16"} {...askAiProps} />{/if}
 					{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
 					{#if back}<PagerLink href={back.href} kind="prev" label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
 					{#if cta}

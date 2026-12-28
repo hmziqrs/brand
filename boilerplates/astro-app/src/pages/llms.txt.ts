@@ -7,7 +7,7 @@ export const prerender = true;
 
 export const GET: APIRoute = async () => {
   const entries = await siteIndex();
-  const sections: LlmsSection[] = [...llmsSectionsFromIndex(entries, { locale: baseLocale })];
+  const sections: LlmsSection[] = [...llmsSectionsFromIndex({ entries, baseLocale }, { locale: baseLocale })];
   const installSection: LlmsSection = { title: "Install", note: site.footer.command };
   const twinsAt = sections.findIndex((section) => section.title === "Markdown twins");
   if (twinsAt === -1) sections.push(installSection);

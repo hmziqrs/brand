@@ -176,7 +176,11 @@ export async function sitemapXml(): Promise<string> {
 }
 
 export function robotsTxt(): string {
-  return robotsText({ sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap-index.xml` });
+  return robotsText({
+    disallow: ["/api/"],
+    ai: "allow",
+    sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap-index.xml`,
+  });
 }
 
 async function feedFor(locale: string, atom: boolean): Promise<string> {

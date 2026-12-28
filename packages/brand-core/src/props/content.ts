@@ -1,4 +1,5 @@
 import type { AboutPageData } from "../about-page.ts";
+import type { AskAiIntent, AskAiProvider } from "../ask-ai.ts";
 import type { ChangeRelease, ChangeSpots } from "../changelog.ts";
 import type { ContactPageData } from "../contact-page.ts";
 import type {
@@ -352,6 +353,35 @@ export type PostArticleLabels = {
   tldr: string;
 };
 
+export type { AskAiIntent, AskAiProvider };
+
+export type AskAiVariant = "bar" | "compact" | "sentence";
+
+export type AskAiBarLabels = {
+  label: string;
+  on: (name: string) => string;
+  sentence: string;
+  copyPrompt: string;
+  copyMarkdown: string;
+  viewMarkdown: string;
+  copied: string;
+  copyFailed: string;
+  geminiHint: string;
+};
+
+export type AskAiBarProps = {
+  url: string;
+  title?: string;
+  intent?: AskAiIntent;
+  prompt?: string;
+  variant?: AskAiVariant;
+  providers?: readonly AskAiProvider[];
+  markdownUrl?: string;
+  llmsUrl?: string;
+  label?: string;
+  labels?: Partial<AskAiBarLabels>;
+};
+
 export type PostArticleProps = {
   post: PostItem;
   url: string;
@@ -362,6 +392,7 @@ export type PostArticleProps = {
   contents?: "inline" | "float";
   contentsSide?: "left" | "right";
   share?: boolean | Partial<Omit<ShareBarProps, "url" | "title">>;
+  askAi?: boolean | Partial<Omit<AskAiBarProps, "url" | "title">>;
   back?: Link;
   header?: { width?: "narrow" | "wide"; align?: "rail" | "start"; coverMode?: "frame" | "band" };
   newsletter?: boolean | NewsletterBandProps;

@@ -6,6 +6,23 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-28
+
+_Opt-in Ask AI bar, AI crawler rules for robots.txt, and static Markdown twin fixes._
+
+### Added
+
+- `@hmziqrs/brand-core/ask-ai` builds static prompt links for ChatGPT, Claude, Perplexity, Grok, Google AI Mode, and Gemini (with clipboard copy instead of an ignored query parameter), preferring absolute `.md` twin or `/llms.txt` URLs over the page URL.
+- `AskAiBar` in `@hmziqrs/brand-astro` and `@hmziqrs/brand-svelte` renders `bar`, `compact`, and `sentence` variants with an optional lazy `Copy Markdown` action and `brand:ask-ai` event. `PostArticle` accepts an opt-in `askAi` prop.
+- `robotsText` accepts `ai: "allow" | "search-only" | "disallow"` and custom `groups`, repeating root `allow` and `disallow` rules inside named AI groups per RFC 9309 and keeping `extra` lines under `User-agent: *`.
+- `SitemapEntry.mdTwin` accepts a locale array so `localizedSitemap` emits Markdown alternates only for locales that have twins.
+
+### Fixed
+
+- `apps/site` and both starters emit `<link rel="alternate" type="text/markdown">` on pages with `.md` twins, including `/ar` and `/zh` roots in `boilerplates/svelte-app`.
+- `apps/site` serves `/docs.md` and sets `mdTwin: ["en"]` on docs sitemap entries.
+- `llms.ts` and `twins.ts` localize titles and paths using `baseLocale`, ignoring empty localized titles, and `llmsSectionsFromIndex` accepts `baseLocale`.
+
 ## [0.6.3] - 2026-12-27
 
 _Facebook and X covers from one template._

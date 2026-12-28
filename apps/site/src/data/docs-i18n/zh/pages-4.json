@@ -253,6 +253,10 @@
       "share-bar": {
         "title": "ShareBar",
         "text": "带顶线的分享块，包含可复制链接栏和分享按钮，也可呈紧凑单行"
+      },
+      "ask-ai-bar": {
+        "title": "AskAiBar",
+        "text": "用于在 AI 对话应用中打开当前页面或其 Markdown 文件的链接，可选复制提示词和 Markdown"
       }
     }
   },

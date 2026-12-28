@@ -17,12 +17,13 @@ const blockPaths = CATEGORIES.flatMap((category) => [
   ...category.entries.flatMap((entry) => (entry.href ? [entry.href] : [])),
 ]);
 const toolPaths = tools.map((tool) => `/tools/${tool.slug}/`);
+const docsPathSet = new Set(docsPaths);
 const englishOnlyPaths = [...new Set([...staticPaths, ...blockPaths, ...toolPaths])];
 const localizedPaths = [...new Set([...LOCALIZED_SITE_PATHS, ...docsPaths])];
 
 export const GET: APIRoute = () => {
   const localizedXml = localizedSitemap(
-    localizedPaths.map((path) => ({ path })),
+    localizedPaths.map((path) => (docsPathSet.has(path) ? { path, mdTwin: ["en"] } : { path })),
     locales,
     { url: site.url, baseLocale: "en", basePath: site.basePath, trailingSlash: site.trailingSlash },
   );

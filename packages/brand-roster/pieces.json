@@ -1510,6 +1510,19 @@
       "docs": "/docs/components/post-meta/#share-bar"
     },
     {
+      "name": "AskAiBar",
+      "group": "content",
+      "job": "content/ask-ai",
+      "visual": "Links to open a page or its Markdown file in AI chat apps, with optional prompt and Markdown copy",
+      "astro": "ask-ai-bar",
+      "svelteFile": "blocks/content/ask-ai-bar.svelte",
+      "svelteItem": "ask-ai-bar",
+      "astroItem": "ask-ai-bar",
+      "props": "AskAiBarProps",
+      "role": "primitive",
+      "docs": "/docs/components/post-meta/#ask-ai-bar"
+    },
+    {
       "name": "PostList",
       "group": "content",
       "job": "content/post-index",

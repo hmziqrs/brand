@@ -143,6 +143,7 @@ export const KEYWORDS: Record<string, readonly string[]> = {
   PostCard: ["blog card", "article card", "post preview"],
   PullQuote: ["pull quote", "blockquote", "callout quote"],
   ShareBar: ["share buttons", "share bar", "social share"],
+  AskAiBar: ["ask ai", "open in chatgpt", "open in claude", "perplexity", "copy markdown", "llm"],
   Byline: ["author byline", "post author", "author info"],
   ErrorState: ["error state", "load error", "retry state", "something went wrong"],
   RollingNumber: ["animated number", "counter", "rolling number", "odometer"],

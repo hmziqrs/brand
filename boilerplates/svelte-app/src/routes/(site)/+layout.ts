@@ -104,10 +104,7 @@ export const load: LayoutLoad = async ({ url, params }) => {
       groups.some((group) => (group.byLocale[candidate]?.metadata.tags ?? []).includes(label)),
     );
   }
-  const localeRoot = locales.some(
-    (candidate) => candidate !== baseLocale && url.pathname.replace(/\/+$/, "") === `/${candidate}`,
-  );
-  const hasTwin = !localeRoot && !bare.startsWith("/category/") && !bare.startsWith("/tags/");
+  const hasTwin = !bare.startsWith("/category/") && !bare.startsWith("/tags/");
   const head: SiteHeadProps = {
     title,
     description,

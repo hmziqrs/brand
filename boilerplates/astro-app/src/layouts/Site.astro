@@ -7,10 +7,12 @@ import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro"
 import { site } from "#brand/site.ts";
 import { OG_SIZE, ogPathFor } from "@hmziqrs/brand-core/og";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
-import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
+import { applyTrailingSlash, stripBase } from "@hmziqrs/brand-core/paths";
+import { twinEntries } from "@hmziqrs/brand-core/twins";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { announcement } from "#src/lib/example";
 import { siteChrome } from "#src/lib/site-chrome";
+import { siteIndex } from "#src/lib/site-index";
 
 interface Props {
   head: SiteHeadProps;
@@ -30,10 +32,20 @@ const canonicalPathname = applyTrailingSlash(
 const canonical = new URL(canonicalPathname, site.url).href;
 const image = head.image ?? { src: ogPathFor(canonicalPathname), ...OG_SIZE, alt: head.title ?? site.name };
 const sitemapEnabled = site.sitemap !== false && head.sitemap !== false;
+const normalizedCanonical =
+  (site.basePath ? stripBase(site.basePath, canonicalPathname) : canonicalPathname).replace(/\/+$/, "") || "/";
+const matchedTwin =
+  head.twins === undefined
+    ? twinEntries({ entries: await siteIndex(), baseLocale }).find(
+        (entry) => (entry.path.replace(/\/+$/, "") || "/") === normalizedCanonical,
+      )
+    : undefined;
+const twins =
+  head.twins !== undefined ? head.twins : matchedTwin ? { md: matchedTwin.md, txt: matchedTwin.txt } : undefined;
 ---
 
 <SiteLayout
-  head={{ ...head, image, canonical, sitemap: sitemapEnabled }}
+  head={{ ...head, image, canonical, sitemap: sitemapEnabled, twins }}
   path={localizedPathname}
   rhythm="flush"
   nav={{ ...nav, announcement: { ...announcement, href: go(announcement.href) } }}

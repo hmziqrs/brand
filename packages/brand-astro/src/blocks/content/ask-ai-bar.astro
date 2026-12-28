@@ -1,0 +1,318 @@
+---
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { aiProviders, askAiHref, askAiLabel, askAiOrder, askAiPrompt, resolveAskAiUrl } from "@hmziqrs/brand-core/ask-ai";
+import { cn } from "#brand/brand-utils.ts";
+import type { AskAiBarProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import { brandkit_kit_ask_ai_label } from "$paraglide/messages/brandkit_kit_ask_ai_label.js";
+import { brandkit_kit_ask_ai_on } from "$paraglide/messages/brandkit_kit_ask_ai_on.js";
+import { brandkit_kit_ask_ai_sentence } from "$paraglide/messages/brandkit_kit_ask_ai_sentence.js";
+import { brandkit_kit_ask_ai_copy_prompt } from "$paraglide/messages/brandkit_kit_ask_ai_copy_prompt.js";
+import { brandkit_kit_ask_ai_copy_markdown } from "$paraglide/messages/brandkit_kit_ask_ai_copy_markdown.js";
+import { brandkit_kit_ask_ai_view_markdown } from "$paraglide/messages/brandkit_kit_ask_ai_view_markdown.js";
+import { brandkit_kit_ask_ai_copy_failed } from "$paraglide/messages/brandkit_kit_ask_ai_copy_failed.js";
+import { brandkit_kit_ask_ai_gemini_hint } from "$paraglide/messages/brandkit_kit_ask_ai_gemini_hint.js";
+import { brandkit_common_copied } from "$paraglide/messages/brandkit_common_copied.js";
+import { getLocale } from "$paraglide/runtime.js";
+
+type Props = Root<"div", AskAiBarProps>;
+
+const {
+  url,
+  title,
+  intent = "site",
+  prompt,
+  variant = "bar",
+  providers = askAiOrder,
+  markdownUrl,
+  llmsUrl,
+  label: labelProp,
+  labels,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const locale = getLocale();
+const label = labelProp ?? labels?.label ?? brandkit_kit_ask_ai_label();
+const onLabel = labels?.on ?? ((name: string) => brandkit_kit_ask_ai_on({ name }));
+const sentenceLabel = labels?.sentence ?? brandkit_kit_ask_ai_sentence();
+const copyPromptLabel = labels?.copyPrompt ?? brandkit_kit_ask_ai_copy_prompt();
+const copyMarkdownLabel = labels?.copyMarkdown ?? brandkit_kit_ask_ai_copy_markdown();
+const viewMarkdownLabel = labels?.viewMarkdown ?? brandkit_kit_ask_ai_view_markdown();
+const copiedLabel = labels?.copied ?? brandkit_common_copied();
+const copyFailedLabel = labels?.copyFailed ?? brandkit_kit_ask_ai_copy_failed();
+const geminiHint = labels?.geminiHint ?? brandkit_kit_ask_ai_gemini_hint();
+
+const trimmedMarkdown = markdownUrl?.trim();
+const resolvedMarkdownUrl = trimmedMarkdown !== undefined && trimmedMarkdown.length > 0 ? trimmedMarkdown : undefined;
+const targetUrl = resolveAskAiUrl({ url, markdownUrl: resolvedMarkdownUrl, llmsUrl });
+const resolvedPrompt = askAiPrompt({ url, title, intent, prompt, markdownUrl: resolvedMarkdownUrl, llmsUrl });
+const items = providers.map((id) => ({
+  id,
+  name: askAiLabel(id),
+  on: onLabel(askAiLabel(id)),
+  href: askAiHref(id, { url, title, intent, prompt: resolvedPrompt, markdownUrl: resolvedMarkdownUrl, llmsUrl }),
+  prefillsQuery: aiProviders[id].prefillsQuery,
+}));
+
+let index = 0;
+const sentence = new Intl.ListFormat(locale, { type: "disjunction", style: "long" })
+  .formatToParts(items.map((item) => item.name))
+  .map((part) => (part.type === "element" ? { item: items[index++], text: "" } : { item: undefined, text: part.value }));
+
+const actionClass = cn(
+  "inline-flex h-9 items-center gap-2 rounded-button border px-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45 hover:text-foreground disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none",
+  recipes.focusRing,
+);
+const inlineClass = cn(
+  "rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors hover:text-foreground motion-reduce:transition-none",
+  recipes.focusRing,
+);
+---
+
+{
+  variant === "bar" ? (
+    <div {...rest} data-slot="ask-ai-bar" data-variant={variant} class={cn("flex flex-col gap-3 border-t pt-6", className)}>
+      <p class={recipes.type.label}>{label}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        {items.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.on}
+            title={item.prefillsQuery ? item.on : geminiHint}
+            data-ask-ai-provider={item.id}
+            data-ask-ai-url={targetUrl}
+            data-ask-ai-copy-open={item.prefillsQuery ? undefined : resolvedPrompt}
+            data-hint={item.prefillsQuery ? undefined : geminiHint}
+            data-label-failed={item.prefillsQuery ? undefined : copyFailedLabel}
+            class={actionClass}
+          >
+            {item.name}
+          </a>
+        ))}
+        <button
+          type="button"
+          class={actionClass}
+          data-ask-ai-copy-prompt={resolvedPrompt}
+          data-ask-ai-url={targetUrl}
+          data-ask-ai-provider="prompt"
+          data-label-default={copyPromptLabel}
+          data-label-copied={copiedLabel}
+          data-label-failed={copyFailedLabel}
+        >
+          {copyPromptLabel}
+        </button>
+        {resolvedMarkdownUrl && (
+          <button
+            type="button"
+            class={actionClass}
+            data-ask-ai-copy-md={resolvedMarkdownUrl}
+            data-ask-ai-url={resolvedMarkdownUrl}
+            data-ask-ai-provider="markdown"
+            data-label-default={copyMarkdownLabel}
+            data-label-copied={copiedLabel}
+            data-label-failed={copyFailedLabel}
+          >
+            {copyMarkdownLabel}
+          </button>
+        )}
+        {resolvedMarkdownUrl && (
+          <a href={resolvedMarkdownUrl} target="_blank" rel="noopener noreferrer" class={actionClass}>
+            {viewMarkdownLabel}
+          </a>
+        )}
+      </div>
+      <span data-ask-ai-status="" aria-live="polite" class="sr-only"></span>
+    </div>
+  ) : variant === "compact" ? (
+    <div {...rest} data-slot="ask-ai-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
+      {items.map((item) => (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={item.on}
+          title={item.prefillsQuery ? item.on : geminiHint}
+          data-ask-ai-provider={item.id}
+          data-ask-ai-url={targetUrl}
+          data-ask-ai-copy-open={item.prefillsQuery ? undefined : resolvedPrompt}
+          data-hint={item.prefillsQuery ? undefined : geminiHint}
+          data-label-failed={item.prefillsQuery ? undefined : copyFailedLabel}
+          class={actionClass}
+        >
+          {item.name}
+        </a>
+      ))}
+      {resolvedMarkdownUrl && (
+        <button
+          type="button"
+          class={actionClass}
+          data-ask-ai-copy-md={resolvedMarkdownUrl}
+          data-ask-ai-url={resolvedMarkdownUrl}
+          data-ask-ai-provider="markdown"
+          data-label-default={copyMarkdownLabel}
+          data-label-copied={copiedLabel}
+          data-label-failed={copyFailedLabel}
+        >
+          {copyMarkdownLabel}
+        </button>
+      )}
+      {resolvedMarkdownUrl && (
+        <a href={resolvedMarkdownUrl} target="_blank" rel="noopener noreferrer" class={actionClass}>
+          {viewMarkdownLabel}
+        </a>
+      )}
+      <span data-ask-ai-status="" aria-live="polite" class="sr-only"></span>
+    </div>
+  ) : (
+    <p {...rest} data-slot="ask-ai-bar" data-variant={variant} class={cn("text-sm text-muted-foreground", className)}>
+      {sentenceLabel}{" "}
+      {sentence.map((part) =>
+        part.item ? (
+          <a
+            href={part.item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={part.item.prefillsQuery ? part.item.on : geminiHint}
+            data-ask-ai-provider={part.item.id}
+            data-ask-ai-url={targetUrl}
+            data-ask-ai-copy-open={part.item.prefillsQuery ? undefined : resolvedPrompt}
+            data-hint={part.item.prefillsQuery ? undefined : geminiHint}
+            data-label-failed={part.item.prefillsQuery ? undefined : copyFailedLabel}
+            class={inlineClass}
+          >
+            {part.item.name}
+          </a>
+        ) : (
+          part.text
+        ),
+      )}
+      <span data-ask-ai-status="" aria-live="polite" class="sr-only"></span>
+    </p>
+  )
+}
+
+<script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+
+  const timers = new WeakMap<HTMLElement, number>();
+  const statusTimers = new WeakMap<Element, number>();
+  const controllers = new WeakMap<HTMLButtonElement, AbortController>();
+
+  function setStatus(el: Element, message: string) {
+    const status = el.closest("[data-slot='ask-ai-bar']")?.querySelector<HTMLElement>("[data-ask-ai-status]");
+    if (status) status.textContent = message;
+  }
+
+  function clearStatusLater(el: Element) {
+    const previous = statusTimers.get(el);
+    if (previous !== undefined) window.clearTimeout(previous);
+    const id = window.setTimeout(() => {
+      statusTimers.delete(el);
+      setStatus(el, "");
+    }, 2000);
+    statusTimers.set(el, id);
+  }
+
+  function flashLabel(button: HTMLButtonElement, message: string, ok: boolean) {
+    const previous = timers.get(button);
+    if (previous !== undefined) window.clearTimeout(previous);
+    const fallback = button.dataset.labelDefault ?? "";
+    button.textContent = message;
+    if (ok) button.dataset.copied = "";
+    else delete button.dataset.copied;
+    setStatus(button, message);
+    const id = window.setTimeout(() => {
+      timers.delete(button);
+      button.textContent = fallback;
+      delete button.dataset.copied;
+      setStatus(button, "");
+    }, 2000);
+    timers.set(button, id);
+  }
+
+  function dispatchAsk(el: Element, provider: string, action: "open" | "copy", url: string) {
+    el.dispatchEvent(new CustomEvent(BRAND_EVENTS.AskAiBar.event, { bubbles: true, detail: { provider, action, url } }));
+  }
+
+  function writeClipboard(text: string): Promise<boolean> {
+    if (!navigator.clipboard?.writeText) return Promise.resolve(false);
+    return navigator.clipboard.writeText(text).then(
+      () => true,
+      () => false,
+    );
+  }
+
+  function handleCopyPrompt(button: HTMLButtonElement) {
+    const text = button.dataset.askAiCopyPrompt ?? "";
+    const provider = button.dataset.askAiProvider ?? "prompt";
+    const url = button.dataset.askAiUrl ?? "";
+    writeClipboard(text).then((ok) => {
+      flashLabel(button, ok ? (button.dataset.labelCopied ?? "") : (button.dataset.labelFailed ?? ""), ok);
+      if (ok) dispatchAsk(button, provider, "copy", url);
+    });
+  }
+
+  async function handleCopyMarkdown(button: HTMLButtonElement) {
+    const mdUrl = button.dataset.askAiCopyMd ?? "";
+    const provider = button.dataset.askAiProvider ?? "markdown";
+    const url = button.dataset.askAiUrl ?? mdUrl;
+    controllers.get(button)?.abort();
+    const controller = new AbortController();
+    controllers.set(button, controller);
+    button.disabled = true;
+    try {
+      const response = await fetch(mdUrl, { signal: controller.signal });
+      if (!response.ok) throw new Error("fetch failed");
+      const text = await response.text();
+      if (text.trim().length === 0) throw new Error("empty markdown");
+      if (controller.signal.aborted) return;
+      const ok = await writeClipboard(text);
+      if (controller.signal.aborted) return;
+      flashLabel(button, ok ? (button.dataset.labelCopied ?? "") : (button.dataset.labelFailed ?? ""), ok);
+      if (ok) dispatchAsk(button, provider, "copy", url);
+    } catch {
+      if (!controller.signal.aborted) flashLabel(button, button.dataset.labelFailed ?? "", false);
+    } finally {
+      if (controllers.get(button) === controller) {
+        controllers.delete(button);
+        button.disabled = false;
+      }
+    }
+  }
+
+  function handleProviderLink(link: HTMLAnchorElement) {
+    const provider = link.dataset.askAiProvider ?? "";
+    const url = link.dataset.askAiUrl ?? "";
+    if (link.hasAttribute("data-ask-ai-copy-open")) {
+      writeClipboard(link.dataset.askAiCopyOpen ?? "").then((ok) => {
+        const msg = ok ? link.dataset.hint : link.dataset.labelFailed;
+        if (msg) {
+          setStatus(link, msg);
+          clearStatusLater(link);
+        }
+      });
+    }
+    dispatchAsk(link, provider, "open", url);
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || isIslandOwned(target)) return;
+    const promptBtn = target.closest<HTMLButtonElement>("[data-ask-ai-copy-prompt]");
+    if (promptBtn) {
+      handleCopyPrompt(promptBtn);
+      return;
+    }
+    const mdBtn = target.closest<HTMLButtonElement>("[data-ask-ai-copy-md]");
+    if (mdBtn) {
+      void handleCopyMarkdown(mdBtn);
+      return;
+    }
+    const link = target.closest<HTMLAnchorElement>("a[data-ask-ai-provider]");
+    if (link) handleProviderLink(link);
+  });
+</script>

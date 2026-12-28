@@ -41,6 +41,19 @@ describe("pageMarkdown", () => {
     expect(out).not.toContain("Body text");
   });
 
+  it("localizes the generated-from canonical URL using site.baseLocale and stays idempotent", () => {
+    const ar = pageMarkdown({ site: { ...site, baseLocale: "en" }, entry: entry({}), locale: "ar" });
+    expect(ar.startsWith("<!-- generated-from: https://blog.example/ar/blog/hello/ -->")).toBe(true);
+    const alreadyLocalized = pageMarkdown({
+      site: { ...site, baseLocale: "en" },
+      entry: entry({ path: "/ar/blog/hello/" }),
+      locale: "ar",
+    });
+    expect(alreadyLocalized.startsWith("<!-- generated-from: https://blog.example/ar/blog/hello/ -->")).toBe(true);
+    const customBase = pageMarkdown({ site: { ...site, baseLocale: "ar" }, entry: entry({}), locale: "ar" });
+    expect(customBase.startsWith("<!-- generated-from: https://blog.example/blog/hello/ -->")).toBe(true);
+  });
+
   it("limits footer links to three index links", () => {
     const more = [1, 2, 3, 4].map((n) => entry({ slug: `p${n}`, title: `Post ${n}`, path: `/blog/p${n}/` }));
     const out = pageMarkdown({ site, entry: entry({}), more });

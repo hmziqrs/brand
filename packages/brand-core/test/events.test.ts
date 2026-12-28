@@ -3,6 +3,7 @@ import { describe, expect, it } from "bun:test";
 import { BRAND_EVENTS, type BrandEventPiece } from "../src/events";
 
 const twins: Record<BrandEventPiece, { files: string[]; markers?: string[] }> = {
+  AskAiBar: { files: ["brand-astro/src/blocks/content/ask-ai-bar.astro"] },
   Banner: { files: ["brand-astro/src/components/banner.astro"], markers: ["BANNER_EVENT"] },
   CatalogCard: { files: ["brand-astro/src/components/catalog-card.astro"] },
   CommandPalette: { files: ["brand-astro/src/components/command-palette.astro"] },

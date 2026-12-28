@@ -3,6 +3,11 @@ import { RAIL_CHANGE_EVENT } from "./rail.ts";
 import { TAB_STRIP_CHANGE_EVENT } from "./tab-strip.ts";
 
 export const BRAND_EVENTS = {
+  AskAiBar: {
+    callback: "onask",
+    event: "brand:ask-ai",
+    detail: "{ provider: string; action: 'open' | 'copy'; url: string }",
+  },
   Banner: { callback: "ondismiss", event: BANNER_EVENT, detail: "{ key?: string }" },
   CatalogCard: { callback: "onpick", event: "catalog-pick", detail: "{ id: string }" },
   CommandPalette: { callback: "onselect", event: "select", detail: "{ id?: string; action?: string }" },

@@ -5,6 +5,7 @@
 	import DocsLayout from '$brand/blocks/content/docs-layout.svelte';
 	import LocaleSwitcher from '$brand/components/locale-switcher.svelte';
 	import { OG_SIZE, ogPathFor } from '@hmziqrs/brand-core/og';
+	import { twinPath } from '@hmziqrs/brand-core/site-index';
 	import { brandkit_pages_head_title } from '$paraglide/messages/brandkit_pages_head_title.js';
 	import { brandkit_pages_nav_docs } from '$paraglide/messages/brandkit_pages_nav_docs.js';
 	import site from '#lib/site.js';
@@ -17,7 +18,11 @@
 	const title = $derived(
 		page.params.slug ? data.page.title : brandkit_pages_head_title({ page: brandkit_pages_nav_docs(), siteName: site.name })
 	);
-	const meta = $derived({ title, image: { src: ogPathFor(page.url.pathname), ...OG_SIZE, alt: title } });
+	const meta = $derived({
+		title,
+		image: { src: ogPathFor(page.url.pathname), ...OG_SIZE, alt: title },
+		twins: { md: twinPath(data.path, '.md'), txt: twinPath(data.path, '.txt') }
+	});
 
 	onMount(() => {
 		const handler = (event: Event) => {

@@ -5,6 +5,7 @@ import {
   indexEntries,
   isDocsKind,
   isPostKind,
+  localizedEntryPath,
   type SiteEntry,
   type SiteIndexInput,
 } from "./site-index.ts";
@@ -41,6 +42,7 @@ export interface LlmsInput {
 
 export interface LlmsSectionsOptions {
   locale?: string;
+  baseLocale?: string;
   install?: string | LlmsLink;
   links?: readonly LlmsLink[];
   twins?: boolean;
@@ -103,8 +105,17 @@ export function llmsText(input: LlmsInput): string {
   return `${parts.join("\n\n")}\n`;
 }
 
-function entryLink(entry: SiteEntry): LlmsLink {
-  return { title: entry.title, path: entry.path, description: entry.description };
+function entryTitle(entry: SiteEntry, locale: string | undefined): string {
+  const raw = locale ? entry.titles?.[locale]?.trim() : undefined;
+  return raw !== undefined && raw.length > 0 ? raw : entry.title;
+}
+
+function entryLink(entry: SiteEntry, locale: string | undefined, baseLocale: string | undefined): LlmsLink {
+  return {
+    title: entryTitle(entry, locale),
+    path: locale ? localizedEntryPath(entry, locale, baseLocale) : entry.path,
+    description: entry.description,
+  };
 }
 
 function byOrder(a: SiteEntry, b: SiteEntry, locale: string): number {
@@ -120,23 +131,27 @@ export function llmsSectionsFromIndex(
   index: SiteIndexInput | readonly SiteEntry[],
   options: LlmsSectionsOptions = {},
 ): LlmsSection[] {
-  const entries = indexEntries(index);
-  const locale = options.locale ?? BRAND_BASE_LOCALE;
+  const requestedLocale = options.locale;
+  const baseLocale = Array.isArray(index) ? undefined : (index as SiteIndexInput).baseLocale;
+  const allEntries = indexEntries(index);
+  const entries = requestedLocale ? allEntries.filter((entry) => entry.locales.includes(requestedLocale)) : allEntries;
+  const locale = requestedLocale ?? BRAND_BASE_LOCALE;
   const byLocaleOrder = (a: SiteEntry, b: SiteEntry): number => byOrder(a, b, locale);
+  const toLink = (entry: SiteEntry): LlmsLink => entryLink(entry, requestedLocale, options.baseLocale ?? baseLocale);
   const docs = entries.filter((entry) => isDocsKind(entry.kind)).sort(byLocaleOrder);
   const blog = entries
     .filter((entry) => isPostKind(entry.kind))
     .sort((a, b) => dateTime(b.date ?? b.updated) - dateTime(a.date ?? a.updated));
   const pages = entries.filter((entry) => !isDocsKind(entry.kind) && !isPostKind(entry.kind)).sort(byLocaleOrder);
 
-  const docsLinks = docs.map(entryLink);
+  const docsLinks = docs.map(toLink);
   if (options.install) docsLinks.unshift(normalizeInstall(options.install));
-  const pagesLinks = pages.map(entryLink);
+  const pagesLinks = pages.map(toLink);
   if (options.links) pagesLinks.push(...options.links);
 
   const sections: LlmsSection[] = [];
   if (docsLinks.length > 0) sections.push({ title: "Documentation", links: docsLinks });
-  if (blog.length > 0) sections.push({ title: "Blog", links: blog.map(entryLink) });
+  if (blog.length > 0) sections.push({ title: "Blog", links: blog.map(toLink) });
   if (pagesLinks.length > 0) sections.push({ title: "Pages", links: pagesLinks });
   if (options.twinsNote !== false && options.twins !== false) {
     sections.push({
@@ -153,13 +168,15 @@ export function llmsFullText(
   options: LlmsFullOptions = {},
 ): string {
   const list = indexEntries(entries);
-  const filtered = options.locale ? list.filter((entry) => entry.locales.includes(options.locale as string)) : list;
+  const requestedLocale = options.locale;
+  const filtered = requestedLocale ? list.filter((entry) => entry.locales.includes(requestedLocale)) : list;
   const limited = options.limit !== undefined ? filtered.slice(0, options.limit) : filtered;
   const name = typeof input === "string" ? input : (input.name ?? input.site?.name);
   const blocks = limited.map((entry) => {
-    const parts: string[] = [`# ${entry.title}`];
+    const title = entryTitle(entry, requestedLocale);
+    const parts: string[] = [`# ${title}`];
     if (entry.description) parts.push(entry.description);
-    const body = bodyFor(entry, options.locale);
+    const body = bodyFor(entry, requestedLocale);
     if (body) parts.push(body);
     return parts.join("\n\n");
   });

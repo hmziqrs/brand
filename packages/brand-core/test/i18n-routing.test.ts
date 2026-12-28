@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
+  AI_SEARCH_BOTS,
+  AI_TRAINING_BOTS,
   localeFromPath,
   localizedAlternates,
   localizedChrome,
@@ -207,6 +209,12 @@ describe("sitemap twins, priority, and robots", () => {
 
     const without = localizedSitemap([{ path: "/guide/" }], locales, site);
     expect(without).not.toContain("text/markdown");
+
+    const subset = localizedSitemap([{ path: "/guide/", mdTwin: ["en"] }], locales, site);
+    expect(subset).toContain(
+      '<xhtml:link rel="alternate" type="text/markdown" hreflang="en" href="https://brand.example/guide.md" />',
+    );
+    expect(subset).not.toContain('type="text/markdown" hreflang="ar"');
   });
 
   it("emits priority and changefreq only when supplied and never invents lastmod", () => {
@@ -247,6 +255,107 @@ describe("sitemap twins, priority, and robots", () => {
       }),
     ).toBe(
       "User-agent: *\nAllow: /docs/\nDisallow: /admin/\nDisallow: /drafts/\nHost: brand.example\nSitemap: https://brand.example/sitemap-index.xml\n",
+    );
+  });
+
+  it("emits AI crawler policy groups and custom groups only when requested", () => {
+    const searchOnly = robotsText({ ai: "search-only", sitemapUrl: "https://brand.example/sitemap.xml" });
+    for (const bot of AI_SEARCH_BOTS) expect(searchOnly).toContain(`User-agent: ${bot}`);
+    for (const bot of AI_TRAINING_BOTS) expect(searchOnly).toContain(`User-agent: ${bot}`);
+    expect(searchOnly).toBe(
+      [
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "User-agent: OAI-SearchBot",
+        "User-agent: Claude-SearchBot",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: GPTBot",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "Sitemap: https://brand.example/sitemap.xml",
+        "",
+      ].join("\n"),
+    );
+
+    const allowAll = robotsText({ ai: "allow" });
+    expect(allowAll).not.toContain("Disallow: /");
+    expect(allowAll).toContain("User-agent: GPTBot\nUser-agent: ClaudeBot\nAllow: /");
+
+    const disallowAll = robotsText({ ai: "disallow" });
+    expect(disallowAll).toContain(
+      "User-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nDisallow: /",
+    );
+    expect(disallowAll).toContain("User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /");
+
+    const custom = robotsText({
+      groups: [{ userAgent: "ExampleBot", allow: "/docs/", disallow: "/private/" }],
+    });
+    expect(custom).toBe("User-agent: *\nAllow: /\n\nUser-agent: ExampleBot\nAllow: /docs/\nDisallow: /private/\n");
+  });
+
+  it("repeats root allow and disallow in allowed AI groups and places extra under User-agent: *", () => {
+    const allowAll = robotsText({
+      ai: "allow",
+      allow: ["/docs/", "/blog/"],
+      disallow: ["/admin/", "/drafts/"],
+      extra: "Crawl-delay: 5",
+      sitemapUrl: "https://brand.example/sitemap.xml",
+    });
+    expect(allowAll).toBe(
+      [
+        "User-agent: *",
+        "Allow: /docs/",
+        "Allow: /blog/",
+        "Disallow: /admin/",
+        "Disallow: /drafts/",
+        "Crawl-delay: 5",
+        "",
+        "User-agent: OAI-SearchBot",
+        "User-agent: Claude-SearchBot",
+        "User-agent: PerplexityBot",
+        "Allow: /docs/",
+        "Allow: /blog/",
+        "Disallow: /admin/",
+        "Disallow: /drafts/",
+        "",
+        "User-agent: GPTBot",
+        "User-agent: ClaudeBot",
+        "Allow: /docs/",
+        "Allow: /blog/",
+        "Disallow: /admin/",
+        "Disallow: /drafts/",
+        "Sitemap: https://brand.example/sitemap.xml",
+        "",
+      ].join("\n"),
+    );
+
+    const searchOnly = robotsText({
+      ai: "search-only",
+      allow: "/docs/",
+      disallow: "/admin/",
+      extra: "Host: brand.example",
+    });
+    expect(searchOnly).toBe(
+      [
+        "User-agent: *",
+        "Allow: /docs/",
+        "Disallow: /admin/",
+        "Host: brand.example",
+        "",
+        "User-agent: OAI-SearchBot",
+        "User-agent: Claude-SearchBot",
+        "User-agent: PerplexityBot",
+        "Allow: /docs/",
+        "Disallow: /admin/",
+        "",
+        "User-agent: GPTBot",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "",
+      ].join("\n"),
     );
   });
 });

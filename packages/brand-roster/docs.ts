@@ -874,7 +874,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       ]),
       ref("component", "prose", "Prose", ["Prose", "RichBlocks", "DocsBlocks", "PullQuote", "Bullets", "Checks"]),
       ref("component", "timeline", "Timeline", ["Timeline", "ReleaseTimeline"]),
-      ref("component", "post-meta", "Post meta", ["PostMeta", "Byline", "ShareBar"]),
+      ref("component", "post-meta", "Post meta", ["PostMeta", "Byline", "ShareBar", "AskAiBar"]),
       ref("component", "comments", "Comments", ["CommentList", "CommentComposer", "CommentThread"]),
       ref("component", "notification-list", "Notification list", ["NotificationList"]),
       ref("component", "chat", "Chat", [

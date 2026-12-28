@@ -1087,6 +1087,15 @@
         "title": "Faster builds"
       }
     },
+    "AskAiBar": {
+      "props": {
+        "url": "https://example.com/docs/components/post-meta/",
+        "title": "Post meta",
+        "intent": "docs",
+        "markdownUrl": "/docs/components/post-meta.md",
+        "variant": "bar"
+      }
+    },
     "PostList": {
       "props": {
         "posts": [

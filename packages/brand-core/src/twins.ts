@@ -4,6 +4,7 @@ import {
   absoluteEntryUrl,
   bodyFor,
   indexEntries,
+  localizedEntryPath,
   stripFrontmatter,
   twinPath,
   type SiteEntry,
@@ -14,6 +15,7 @@ export interface TwinSiteLike {
   name: string;
   url?: string;
   origin?: string;
+  baseLocale?: string;
   basePath?: string;
   trailingSlash?: TrailingSlash;
   description?: string;
@@ -52,11 +54,10 @@ function siteUrlOf(site: TwinSiteLike): string | undefined {
   return site.url ?? site.origin;
 }
 
-function canonicalFor(site: TwinSiteLike, entry: SiteEntry): string {
+function canonicalFor(site: TwinSiteLike, entry: SiteEntry, locale?: string): string {
+  const path = locale ? localizedEntryPath(entry, locale, site.baseLocale) : entry.path;
   const url = siteUrlOf(site);
-  return url
-    ? absoluteEntryUrl({ url, basePath: site.basePath, trailingSlash: site.trailingSlash }, entry.path)
-    : entry.path;
+  return url ? absoluteEntryUrl({ url, basePath: site.basePath, trailingSlash: site.trailingSlash }, path) : path;
 }
 
 function moreLinks(input: PageMarkdownInput): { title: string; href: string }[] {
@@ -79,10 +80,15 @@ function moreLinks(input: PageMarkdownInput): { title: string; href: string }[] 
   return out;
 }
 
+function entryTitle(entry: SiteEntry, locale: string | undefined): string {
+  const raw = locale ? entry.titles?.[locale]?.trim() : undefined;
+  return raw !== undefined && raw.length > 0 ? raw : entry.title;
+}
+
 export function pageMarkdown(input: PageMarkdownInput): string {
   const { site, entry, locale } = input;
-  const canonical = canonicalFor(site, entry);
-  const title = (locale ? entry.titles?.[locale] : undefined) ?? entry.title;
+  const canonical = canonicalFor(site, entry, locale);
+  const title = entryTitle(entry, locale);
   const parts: string[] = [`<!-- generated-from: ${canonical} -->`];
   if (title) parts.push(`# ${title}`);
   if (entry.description) parts.push(entry.description);

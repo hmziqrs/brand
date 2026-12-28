@@ -30,13 +30,24 @@ export type LocalizedAlternates = {
   alternates: LocaleAlternate[];
 };
 
+export const AI_SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"] as const;
+export const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot"] as const;
+
+export type RobotsAiPolicy = "allow" | "search-only" | "disallow";
+
+export type RobotsGroup = {
+  userAgent: string | readonly string[];
+  allow?: string | readonly string[];
+  disallow?: string | readonly string[];
+};
+
 export type SitemapEntry = {
   path: string;
   lastmod?: string;
   locales?: readonly string[];
   priority?: number;
   changefreq?: string;
-  mdTwin?: boolean;
+  mdTwin?: boolean | readonly string[];
 };
 
 export type RobotsTextInput = {
@@ -44,6 +55,8 @@ export type RobotsTextInput = {
   sitemap?: string;
   disallow?: string | readonly string[];
   allow?: string | readonly string[];
+  ai?: RobotsAiPolicy;
+  groups?: readonly RobotsGroup[];
   extra?: string | readonly string[];
 };
 
@@ -62,13 +75,46 @@ function robotExtraLines(extra: string | readonly string[] | undefined): string[
   return extras.flatMap((item) => item.split(/\r?\n/)).filter((line) => line.trim() !== "");
 }
 
+function robotsGroupLines(group: RobotsGroup): string[] {
+  const lines = robotList(group.userAgent).map((agent) => `User-agent: ${agent}`);
+  lines.push(...robotList(group.allow).map((value) => `Allow: ${value}`));
+  lines.push(...robotList(group.disallow).map((value) => `Disallow: ${value}`));
+  return lines;
+}
+
+function aiPolicyGroups(policy: RobotsAiPolicy, allow: readonly string[], disallow: readonly string[]): RobotsGroup[] {
+  const allowedRules = { allow, disallow };
+  if (policy === "allow") {
+    return [
+      { userAgent: AI_SEARCH_BOTS, ...allowedRules },
+      { userAgent: AI_TRAINING_BOTS, ...allowedRules },
+    ];
+  }
+  if (policy === "search-only") {
+    return [
+      { userAgent: AI_SEARCH_BOTS, ...allowedRules },
+      { userAgent: AI_TRAINING_BOTS, disallow: "/" },
+    ];
+  }
+  return [
+    { userAgent: AI_SEARCH_BOTS, disallow: "/" },
+    { userAgent: AI_TRAINING_BOTS, disallow: "/" },
+  ];
+}
+
 export function robotsText(input: RobotsTextInput): string {
   const lines = ["User-agent: *"];
-  const allow = robotList(input.allow);
-  if (allow.length > 0) lines.push(...allow.map((value) => `Allow: ${value}`));
-  else lines.push("Allow: /");
-  lines.push(...robotList(input.disallow).map((value) => `Disallow: ${value}`));
+  const rawAllow = robotList(input.allow);
+  const allow = rawAllow.length > 0 ? rawAllow : ["/"];
+  const disallow = robotList(input.disallow);
+  lines.push(...allow.map((value) => `Allow: ${value}`));
+  lines.push(...disallow.map((value) => `Disallow: ${value}`));
   lines.push(...robotExtraLines(input.extra));
+  const groups = [...(input.ai ? aiPolicyGroups(input.ai, allow, disallow) : []), ...(input.groups ?? [])];
+  for (const group of groups) {
+    const groupLines = robotsGroupLines(group);
+    if (groupLines.length > 0) lines.push("", ...groupLines);
+  }
   const sitemapUrl = input.sitemapUrl ?? input.sitemap;
   if (sitemapUrl) lines.push(`Sitemap: ${sitemapUrl}`);
   return `${lines.join("\n")}\n`;
@@ -246,6 +292,17 @@ export function sitemapIndex(
   ].join("\n");
 }
 
+function mdTwinAlternates(alternates: readonly LocaleAlternate[], mdTwin: SitemapEntry["mdTwin"]): string[] {
+  if (!mdTwin) return [];
+  const selected = Array.isArray(mdTwin)
+    ? alternates.filter((alternate) => mdTwin.includes(alternate.locale))
+    : alternates;
+  return selected.map(
+    (alternate) =>
+      `    <xhtml:link rel="alternate" type="text/markdown" hreflang="${alternate.hreflang}" href="${escapeXml(markdownTwinHref(alternate.href))}" />`,
+  );
+}
+
 export function localizedSitemap(
   entries: readonly SitemapEntry[],
   locales: readonly string[],
@@ -269,12 +326,7 @@ export function localizedSitemap(
             `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}" />`,
         ),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(group.xDefault)}" />`,
-        ...(entry.mdTwin
-          ? group.alternates.map(
-              (alternate) =>
-                `    <xhtml:link rel="alternate" type="text/markdown" hreflang="${alternate.hreflang}" href="${escapeXml(markdownTwinHref(alternate.href))}" />`,
-            )
-          : []),
+        ...mdTwinAlternates(group.alternates, entry.mdTwin),
       ];
       if (entry.lastmod) lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
       if (entry.changefreq) lines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);

@@ -22,6 +22,7 @@ import PostHeader from "#brand/blocks/content/post-header.astro";
 import PostList from "#brand/blocks/content/post-list.astro";
 import PostMeta from "#brand/blocks/content/post-meta.astro";
 import PullQuote from "#brand/blocks/content/pull-quote.astro";
+import AskAiBar from "#brand/blocks/content/ask-ai-bar.astro";
 import ShareBar from "#brand/blocks/content/share-bar.astro";
 import DocsTitle from "#brand/blocks/content/docs-title.astro";
 import DocsPager from "#brand/blocks/content/docs-pager.astro";
@@ -74,6 +75,7 @@ const toc = [
   { id: "piece-timeline", label: "Timeline" },
   { id: "piece-post-contents", label: "PostContents" },
   { id: "piece-share-bar", label: "ShareBar" },
+  { id: "piece-ask-ai-bar", label: "AskAiBar" },
 ];
 
 const lead = blogPosts[7];
@@ -313,6 +315,24 @@ const galleryChannels: ReleaseChannel[] = [
         <div class="flex flex-col gap-3">
           <p class={type.small}>Sentence</p>
           <ShareBar url="https://example.com/blog/example-post" title="The example post" variant="sentence" />
+        </div>
+      </div>
+    </section>
+
+    <section id="piece-ask-ai-bar" class="flex flex-col gap-8 border-t pt-8">
+      <h2 class="text-lg font-medium">AskAiBar</h2>
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-3">
+          <p class={type.small}>Bar, the default</p>
+          <AskAiBar url="https://example.com/blog/example-post" title="The example post" markdownUrl="/blog/example-post.md" class="max-w-[46rem]" />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class={type.small}>Compact</p>
+          <AskAiBar url="https://example.com/blog/example-post" title="The example post" variant="compact" markdownUrl="/blog/example-post.md" />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class={type.small}>Sentence</p>
+          <AskAiBar url="https://example.com/blog/example-post" title="The example post" variant="sentence" />
         </div>
       </div>
     </section>

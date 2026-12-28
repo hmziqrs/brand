@@ -72,20 +72,67 @@ describe("llmsSectionsFromIndex", () => {
     expect(sections[0]?.links?.[0]?.title).toBe("Get started");
     expect(sections[2]?.links?.at(-1)?.title).toBe("Home");
   });
+
+  it("filters entries and localizes titles and paths when a locale is requested", () => {
+    const localized = [
+      entry({
+        slug: "hello",
+        kind: "docs",
+        title: "Hello",
+        titles: { ar: "مرحبا" },
+        path: "/docs/hello/",
+        locales: ["en", "ar"],
+      }),
+      entry({
+        slug: "en-only",
+        kind: "docs",
+        title: "English only",
+        path: "/docs/en-only/",
+        locales: ["en"],
+      }),
+    ];
+    const sections = llmsSectionsFromIndex({ entries: localized, baseLocale: "en" }, { locale: "ar", twins: false });
+    expect(sections[0]?.links).toEqual([{ title: "مرحبا", path: "/ar/docs/hello/", description: "First post" }]);
+  });
+
+  it("honours a non-en baseLocale passed via options and ignores empty or whitespace localized titles", () => {
+    const localized = [
+      entry({
+        slug: "guide",
+        kind: "docs",
+        title: "Guide",
+        titles: { en: "   ", ar: "" },
+        path: "/docs/guide/",
+        locales: ["fr", "en", "ar"],
+      }),
+    ];
+    const frSections = llmsSectionsFromIndex(localized, { locale: "fr", baseLocale: "fr", twins: false });
+    expect(frSections[0]?.links).toEqual([{ title: "Guide", path: "/docs/guide/", description: "First post" }]);
+    const enSections = llmsSectionsFromIndex(localized, { locale: "en", baseLocale: "fr", twins: false });
+    expect(enSections[0]?.links).toEqual([{ title: "Guide", path: "/en/docs/guide/", description: "First post" }]);
+    const arFull = llmsFullText("Notes", localized, { locale: "ar" });
+    expect(arFull).toContain("# Guide");
+  });
 });
 
 describe("llmsFullText", () => {
-  it("concatenates localized bodies frontmatter-free with separators", () => {
+  it("concatenates localized titles and bodies frontmatter-free with separators", () => {
     const out = llmsFullText(
       { name: "Notes" },
       [
-        entry({ body: "---\ntitle: Hello\n---\nEnglish body", bodies: { ar: "Arabic body" } }),
+        entry({
+          title: "Hello",
+          titles: { ar: "مرحبا" },
+          body: "---\ntitle: Hello\n---\nEnglish body",
+          bodies: { ar: "Arabic body" },
+        }),
         entry({ slug: "second", title: "Second", path: "/blog/second/", body: "Second body" }),
       ],
       { locale: "ar" },
     );
     expect(out).toContain("# Notes");
-    expect(out).toContain("# Hello");
+    expect(out).toContain("# مرحبا");
+    expect(out).not.toContain("# Hello");
     expect(out).toContain("Arabic body");
     expect(out).not.toContain("title: Hello");
     expect(out).toContain("\n\n---\n\n");
