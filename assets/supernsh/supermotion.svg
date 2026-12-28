@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 170 600 660" role="img" aria-label="SuperMotion" shape-rendering="geometricPrecision">
+  <polygon fill="#7258fa" points="608,192 398,522 524,522 377,812 416,584 218,584"/>
+  <polygon fill="#9a86ff" fill-opacity="0.84" points="608,192 340,536 218,584"/>
+  <polygon fill="#9a86ff" fill-opacity="0.23" points="608,192 398,522 340,536"/>
+  <polygon fill="#9a86ff" points="398,522 524,522 462,556 340,536"/>
+  <polygon fill="#7258fa" points="218,584 340,536 462,556 416,584"/>
+  <polygon fill="#9a86ff" fill-opacity="0.48" points="416,584 462,556 377,812"/>
+  <polygon fill="#7258fa" points="524,522 377,812 462,556"/>
+  <polygon fill="#dcdaea" points="623,188 584,416 782,416 392,808 602,478 476,478"/>
+  <polygon fill="#ffffff" points="623,188 538,444 476,478"/>
+  <polygon fill="#ffffff" fill-opacity="0.5" points="623,188 584,416 538,444"/>
+  <polygon fill="#ffffff" points="584,416 782,416 660,464 538,444"/>
+  <polygon fill="#dcdaea" points="476,478 538,444 660,464 602,478"/>
+  <polygon fill="#ffffff" fill-opacity="0.68" points="602,478 660,464 392,808"/>
+  <polygon fill="#ffffff" fill-opacity="0.17" points="782,416 392,808 660,464"/>
+</svg>

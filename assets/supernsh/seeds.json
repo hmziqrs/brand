@@ -1,0 +1,54 @@
+{
+  "seeds": {
+    "supernsh": 45,
+    "supermotion": 203,
+    "supercode": 362
+  },
+  "seedUniform": "time",
+  "uniforms": {
+    "scale": 850,
+    "base": [0.51, 0.39, 1],
+    "hot": [1, 0.69, 0.38],
+    "pointer": [0, 0, 0]
+  },
+  "alpha": false,
+  "profile": {
+    "res": [1024, 1024]
+  },
+  "og": {
+    "res": [1200, 1024],
+    "crop": {
+      "left": 0,
+      "top": 197,
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "layout": {
+    "fade": [
+      [0, "#000a"],
+      [0.52, "#0007"],
+      [1, "#0000"]
+    ],
+    "avatarOpacity": 0.55,
+    "avatarRadius": [440, 440],
+    "coverRadius": [505, 166],
+    "marks": {
+      "supernsh": {
+        "width": 920,
+        "height": 920,
+        "mask": "M0 -220L190.5 -110V110L0 220L-190.5 110V-110Z"
+      },
+      "supermotion": {
+        "width": 760,
+        "height": 836,
+        "mask": "M92.16 -238.93L104.96 -242.04L71.68 -65.16L240.64 -65.16L-92.16 238.93L-104.96 242.04L-71.68 65.16L-240.64 65.16Z"
+      },
+      "supercode": {
+        "width": 824,
+        "height": 824,
+        "mask": "M-250.88 25.6L51.2 -209.92L53.2 -174.08L250.88 -25.6L-51.2 209.92L-53.2 174.08Z"
+      }
+    }
+  }
+}

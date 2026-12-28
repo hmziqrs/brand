@@ -42,6 +42,7 @@
     "check:shader-posters": "bun scripts/generate-shader-posters.ts --check",
     "ensure-built": "bun scripts/ensure-built.ts",
     "check:contrast": "bun scripts/check-contrast.ts",
+    "render:supernsh": "bun scripts/assets/render-supernsh.ts",
     "render-assets": "bun scripts/assets/render-assets.ts",
     "og-maker": "bun scripts/assets/og-maker.ts",
     "check:assets": "bun scripts/check-assets.ts",
