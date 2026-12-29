@@ -6,6 +6,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `brand-migrate` skill: repos with TLA+ specs check them with [everystate](https://github.com/mattzcarey/everystate) instead of `tla2tools.jar`, so they no longer need Java.
+
 ## [0.7.0] - 2026-12-29
 
 _Runtime and build optimizations, async OG rendering, hardened Cloudflare headers, sub-agent skills, and leaner starter dependencies._

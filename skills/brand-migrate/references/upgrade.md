@@ -27,6 +27,7 @@ After upgrading, check which improvements the site predates and apply them from 
 | **`_headers` CSP & caching**     | 2-year HSTS, Pagefind WASM + `blob:` CSP, `! Cache-Control` detaches, `stale-if-error`, immutable assets placed last            | `references/deploy-and-ci.md` §2          |
 | **Parallel CI & Node `>=24`**    | Parallel jobs, single-job cache save, `tsbuildinfo`/`site-dist` cache, PR artifact reuse, `cache-sweep.yml`, Node 24 deploy     | `references/deploy-and-ci.md` §1, §3      |
 | **Vite security**                | Ensure `vite >= 8.4.5` (`bun update vite`) to avoid Vite 8.3.0–8.3.6 dev-server RCE (GHSA-p4f5-76q4-ffq7)                       | `bun update vite`                         |
+| **TLA+ specs (if any)**          | Replace `tla2tools.jar` and Java with `everystate`                                                                              | `references/toolchain-and-perf.md` §5     |
 
 ## 3. Testing an Unpublished Kit Locally
 

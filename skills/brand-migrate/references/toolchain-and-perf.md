@@ -79,5 +79,16 @@ Author-level UI perf rules (`brand-icons`, `ShaderMaterial`, `Scene`, `CodeBlock
 Delete during migration or modernization:
 
 - **Packages:** `daisyui`, `@astrojs/tailwind`, `@astrojs/check`, Go `typescript`, standalone `oxlint`/`oxlint-tsgolint`/`oxfmt`, `turbo`, `parse5` (use `htmlparser2`), unused `shadcn-svelte` starter deps, `"esbuild"` from `trustedDependencies`, and unused `simple-icons` / `@inlang/plugin-message-format` (bundled in `@hmziqrs/brand-core/dist/inlang-plugin.js`).
-- **Files:** `tailwind.config.*`, `oxlint.config.*`, `.oxfmtrc.json`, `turbo.json`, `.turbo/`, `.nvmrc`, `package-lock.json`/`yarn.lock`/`pnpm-lock.yaml`, old `public/favicon*`/`site.webmanifest` (once rendered family icons live in `icons.dir`), and static hand-made `og.png`.
+- **Files:** `tla2tools.jar` and its Java setup (see §5), `tailwind.config.*`, `oxlint.config.*`, `.oxfmtrc.json`, `turbo.json`, `.turbo/`, `.nvmrc`, `package-lock.json`/`yarn.lock`/`pnpm-lock.yaml`, old `public/favicon*`/`site.webmanifest` (once rendered family icons live in `icons.dir`), and static hand-made `og.png`.
 - Never edit `node_modules/@hmziqrs/*`; fix kit gaps upstream in `hmziqrs/brand`.
+
+## 5. Model Checking (TLA+)
+
+For repos with `.tla` specs. Check them with [everystate](https://github.com/mattzcarey/everystate), a Rust model checker that reads TLC `.cfg` files and needs no Java. Do not add TLA+ to a repo that has no specs.
+
+- **Bun repos:** `bun add -D --exact everystate`, then `"tla": "bunx --bun everystate test <spec-dir>"`. It exits `0` when every check passes and `1` when one fails.
+- **Rust-only repos:** download the pinned release binary for the platform, verify its SHA-256 before running it, and cache it under `target/everystate-<version>`.
+- **Skipped specs:** a directory run checks only modules with a matching `.cfg`. Fail the script when a `.tla` file has none, unless another spec imports it.
+- **Large models:** states stay in memory. Bound the run with `everystate -Xmx4g -workers auto <spec>.tla`.
+- **CI:** run the specs in the test job on every push. They need no separate job, nightly schedule, or `setup-java`.
+- **Replacing TLC:** run both checkers once and compare the verdict and distinct-state count of every spec before deleting the Java setup.
