@@ -125,14 +125,19 @@ async function packSinglePackage(name: PackageName, dir: string): Promise<[strin
   const source = join(root, "packages", name);
   const stageDir = join(dir, ".stage", name);
   mkdirSync(stageDir, { recursive: true });
-  if (name === "brand-svelte") await runCheckedAsync("bun", ["run", "publint"], source);
-  await runCheckedAsync("bun", ["pm", "pack", "--ignore-scripts", "--destination", stageDir], source);
-  const made = readdirSync(stageDir).find((file) => file.endsWith(".tgz"));
-  if (made === undefined) throw new Error(`bun pm pack wrote no tarball for ${name}`);
-  const tarball = join(stageDir, made);
-  const manifest = packageManifest(source);
-  await inspectTarballAsync(name, tarball, dir, manifest);
-  return [manifest.name, `file:${tarball}`];
+  const packAndInspect = async (): Promise<string> => {
+    await runCheckedAsync("bun", ["pm", "pack", "--ignore-scripts", "--destination", stageDir], source);
+    const made = readdirSync(stageDir).find((file) => file.endsWith(".tgz"));
+    if (made === undefined) throw new Error(`bun pm pack wrote no tarball for ${name}`);
+    const tarball = join(stageDir, made);
+    await inspectTarballAsync(name, tarball, dir, packageManifest(source));
+    return tarball;
+  };
+  const [, tarball] = await Promise.all([
+    name === "brand-svelte" ? runCheckedAsync("bun", ["run", "publint"], source) : Promise.resolve(""),
+    packAndInspect(),
+  ]);
+  return [packageManifest(source).name, `file:${tarball}`];
 }
 
 export async function packPackagesAsync(dir: string): Promise<Record<string, string>> {
@@ -250,10 +255,18 @@ export function installFreshBase(
 }
 
 export function cloneOrCopyDir(source: string, dest: string): void {
-  const args = process.platform === "darwin" ? ["-Rc", source, dest] : ["-a", "--reflink=auto", source, dest];
-  const result = Bun.spawnSync(["cp", ...args], { stdout: "ignore", stderr: "ignore" });
-  if (result.exitCode === 0) return;
-  rmSync(dest, { recursive: true, force: true });
+  const attempts =
+    process.platform === "darwin"
+      ? [["-Rc", source, dest]]
+      : [
+          ["-a", "--reflink=always", source, dest],
+          ["-al", source, dest],
+        ];
+  for (const args of attempts) {
+    const result = Bun.spawnSync(["cp", ...args], { stdout: "ignore", stderr: "ignore" });
+    if (result.exitCode === 0) return;
+    rmSync(dest, { recursive: true, force: true });
+  }
   cpSync(source, dest, { recursive: true, verbatimSymlinks: true });
 }
 

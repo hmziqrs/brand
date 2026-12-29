@@ -35,12 +35,56 @@ export function isCoreOnNpm(version: string): boolean {
 
 export type PackedCore = { spec: string; cleanup(): void };
 
+async function runAsync(argv: string[], cwd: string): Promise<void> {
+  const proc = Bun.spawn(argv, { cwd, stdout: "pipe", stderr: "pipe" });
+  const [stdout, stderr, code] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  if (code !== 0) {
+    const detail = stderr.trim() || stdout.trim();
+    throw new Error(
+      detail ? `\`${argv.join(" ")}\` exited ${code}: ${detail}` : `\`${argv.join(" ")}\` exited ${code}`,
+    );
+  }
+}
+
+async function packPackageAsync(name: string): Promise<PackedCore> {
+  const outDir = mkdtempSync(join(tmpdir(), `${name}-pack-`));
+  const cleanup = (): void => rmSync(outDir, { recursive: true, force: true });
+  const pkgDir = join(root, "packages", name);
+  try {
+    await runAsync(["bun", "pm", "pack", "--ignore-scripts", "--destination", outDir], pkgDir);
+    const tgz = readdirSync(outDir).find((file) => file.endsWith(".tgz"));
+    if (!tgz) throw new Error(`bun pm pack wrote no tarball in ${outDir}`);
+    return { spec: `file:${join(outDir, tgz)}`, cleanup };
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
+}
+
+export async function packLocalKit(): Promise<{ core: PackedCore; textures: PackedCore; check: PackedCore }> {
+  if (process.env.BRAND_ALREADY_BUILT !== "1") {
+    await runAsync(["bun", join(root, "scripts/ensure-built.ts")], root);
+  }
+  const [core, textures, check] = await Promise.all([
+    packPackageAsync("brand-core"),
+    packPackageAsync("brand-textures"),
+    packPackageAsync("brand-check"),
+  ]);
+  return { core, textures, check };
+}
+
 function packPackage(name: string): PackedCore {
   const outDir = mkdtempSync(join(tmpdir(), `${name}-pack-`));
   const cleanup = (): void => rmSync(outDir, { recursive: true, force: true });
   const pkgDir = join(root, "packages", name);
   try {
-    runSync(["bun", join(root, "scripts/ensure-built.ts")], root);
+    if (process.env.BRAND_ALREADY_BUILT !== "1") {
+      runSync(["bun", join(root, "scripts/ensure-built.ts")], root);
+    }
     runSync(["bun", "pm", "pack", "--ignore-scripts", "--destination", outDir], pkgDir);
     const tgz = readdirSync(outDir).find((file) => file.endsWith(".tgz"));
     if (!tgz) throw new Error(`bun pm pack wrote no tarball in ${outDir}`);

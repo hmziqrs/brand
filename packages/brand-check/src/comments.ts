@@ -312,8 +312,14 @@ class CommentTokenizer {
   }
 }
 
+const lastComments = new Map<string, { source: string; comments: Comment[] }>();
+
 export function tokenizeComments(file: string, source: string): Comment[] {
-  return new CommentTokenizer(source, file).run();
+  const cached = lastComments.get(file);
+  if (cached?.source === source) return cached.comments;
+  const comments = new CommentTokenizer(source, file).run();
+  lastComments.set(file, { source, comments });
+  return comments;
 }
 export function normalizeComment(text: string): string {
   return text

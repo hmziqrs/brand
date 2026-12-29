@@ -1,4 +1,4 @@
-import { mountStage, type SceneBuilder, type SceneHandle, type SceneOptions } from "./stage.ts";
+import type { SceneBuilder, SceneHandle, SceneOptions } from "./stage.ts";
 
 export const sceneLoaders = {
   lattice: () => import("./lattice.ts").then((m) => m.lattice),
@@ -19,7 +19,7 @@ export async function mountScene(
   kind: SceneKind,
   options?: SceneOptions,
 ): Promise<SceneHandle | null> {
-  const build = await sceneLoaders[kind]();
+  const [build, { mountStage }] = await Promise.all([sceneLoaders[kind](), import("./stage.ts")]);
   return mountStage(host, build, options);
 }
 

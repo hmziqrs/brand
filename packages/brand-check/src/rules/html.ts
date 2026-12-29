@@ -46,10 +46,21 @@ function descendInto(child: Node, inMain: boolean): boolean {
   return hiddenFromReaders(child);
 }
 
+function markH1Ancestors(root: Node, target: Node): Set<Node> {
+  const ancestors = new Set<Node>();
+  for (let node: Node | null | undefined = target; node; node = node.parent) {
+    ancestors.add(node);
+    if (node === root) break;
+  }
+  return ancestors;
+}
+
 function aboveH1(file: string, source: string, root: Node): Finding[] {
   const mainNode = find(root, (n) => n.name === "main");
   const scope = mainNode ?? find(root, (n) => n.name === "body") ?? root;
-  if (!find(scope, (n) => n.name === "h1")) return [];
+  const h1 = find(scope, (n) => n.name === "h1");
+  if (!h1) return [];
+  const h1Path = markH1Ancestors(scope, h1);
   const inMain = mainNode !== undefined;
   const groups: Map<Node | string, Group> = new Map();
   let done = false;
@@ -61,12 +72,12 @@ function aboveH1(file: string, source: string, root: Node): Finding[] {
         continue;
       }
       if (child.type !== "tag" && child.type !== "script" && child.type !== "style") continue;
-      if (child.name === "h1") {
+      if (child === h1 || child.name === "h1") {
         done = true;
         return;
       }
       if (descendInto(child, inMain)) {
-        if (find(child, (n) => n.name === "h1")) visit(child);
+        if (h1Path.has(child)) visit(child);
         continue;
       }
       visit(child);

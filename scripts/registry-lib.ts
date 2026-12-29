@@ -42,9 +42,9 @@ export const abs = (root: string, relPath: string): string => join(root, ...relP
 
 export function walkFiles(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out;
-  for (const name of readdirSync(dir).sort()) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) walkFiles(path, out);
+  for (const entry of readdirSync(dir, { withFileTypes: true }).toSorted((a, b) => a.name.localeCompare(b.name))) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(path, out);
     else out.push(path);
   }
   return out;
@@ -120,7 +120,12 @@ export function blankTemplateLiterals(source: string): string {
 export const KIT_PREFIXES = ["#brand/", "$brand/"] as const;
 const kitPrefix = (spec: string): string | undefined => KIT_PREFIXES.find((p) => spec.startsWith(p));
 
-export function resolveImport(spec: string, fromFile: string, srcRoot: string): string | null {
+export function resolveImport(
+  spec: string,
+  fromFile: string,
+  srcRoot: string,
+  knownFiles?: ReadonlySet<string>,
+): string | null {
   let base: string;
   const prefix = kitPrefix(spec);
   if (prefix) base = join(srcRoot, spec.slice(prefix.length));
@@ -138,16 +143,26 @@ export function resolveImport(spec: string, fromFile: string, srcRoot: string): 
     join(base, "index.ts"),
     join(base, "index.js"),
   ];
-  for (const t of tries) if (existsSync(t) && statSync(t).isFile()) return t;
+  if (knownFiles) {
+    for (const t of tries) if (knownFiles.has(t)) return t;
+    return null;
+  }
+  for (const t of tries) if (statSync(t, { throwIfNoEntry: false })?.isFile()) return t;
   return null;
 }
 
-function addImports(file: string, entry: GraphEntry, srcRoot: string, importPattern: RegExp) {
+function addImports(
+  file: string,
+  entry: GraphEntry,
+  srcRoot: string,
+  importPattern: RegExp,
+  knownFiles: ReadonlySet<string>,
+) {
   const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
   for (const match of source.matchAll(importPattern)) {
     const spec = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5];
     if (!spec) continue;
-    const resolved = resolveImport(spec, file, srcRoot);
+    const resolved = resolveImport(spec, file, srcRoot, knownFiles);
     if (resolved && resolved !== file) {
       entry.kitImports.add(resolved);
       if (spec.startsWith(".")) entry.relativeImports.add(resolved);
@@ -160,7 +175,9 @@ export function buildGraph(
   { codeExtensions, exclude = () => false }: { codeExtensions: string[]; exclude?: (file: string) => unknown },
 ): Graph {
   const graph: Graph = new Map();
-  for (const file of walkFiles(srcRoot)) {
+  const allFiles = walkFiles(srcRoot);
+  const knownFiles = new Set(allFiles);
+  for (const file of allFiles) {
     if (!codeExtensions.some((e) => file.endsWith(e))) continue;
     if (exclude(file)) continue;
     graph.set(file, { kitImports: new Set(), relativeImports: new Set(), externals: new Set() });
@@ -168,7 +185,7 @@ export function buildGraph(
 
   const importPattern =
     /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
-  for (const [file, entry] of graph) addImports(file, entry, srcRoot, importPattern);
+  for (const [file, entry] of graph) addImports(file, entry, srcRoot, importPattern, knownFiles);
   return graph;
 }
 
@@ -264,8 +281,8 @@ export function claimFiles(
       if (!node) return;
       for (const next of node.kitImports) if (claim(seed.name, next)) queue.push(next);
     };
-    while (queue.length) {
-      const file = queue.shift();
+    for (let cursor = 0; cursor < queue.length; cursor++) {
+      const file = queue[cursor];
       if (file) enqueue(file);
     }
   }

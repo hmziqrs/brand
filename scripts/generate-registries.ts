@@ -100,12 +100,19 @@ function pieceSeedsFor(
 
 function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed & { dir: string })[] {
   const stockRoot = `${kitSrc}/${stockDir}`;
-  const shipped = (files: string[]): string[] => files.filter((file) => !isTestFile(file));
-  return walkFiles(stockRoot)
-    .map((file) => rel(stockRoot, file).split("/")[0])
-    .filter((dir, index, all): dir is string => dir !== undefined && all.indexOf(dir) === index)
-    .sort()
-    .map((dir) => ({ name: `${prefix}${dir}`, dir, files: shipped(walkFiles(`${stockRoot}/${dir}`)) }));
+  const byDir = new Map<string, string[]>();
+  for (const file of walkFiles(stockRoot)) {
+    if (isTestFile(file)) continue;
+    const dir = rel(stockRoot, file).split("/")[0];
+    if (dir === undefined) continue;
+    let list = byDir.get(dir);
+    if (!list) {
+      list = [];
+      byDir.set(dir, list);
+    }
+    list.push(file);
+  }
+  return [...byDir.keys()].sort().map((dir) => ({ name: `${prefix}${dir}`, dir, files: byDir.get(dir) ?? [] }));
 }
 
 const isTestFile = (file: string): boolean => /\.(test|spec)\.[jt]s$/.test(file);
@@ -150,8 +157,8 @@ function shareLocalHelpers(items: Item[], config: BuildConfig, graph: Graph): It
     const files = new Set(item.files);
     const seen = new Set(item.files.map((file) => abs(config.srcRoot, file)));
     const queue = [...seen];
-    while (queue.length) {
-      const file = queue.shift();
+    for (let cursor = 0; cursor < queue.length; cursor++) {
+      const file = queue[cursor];
       const node = file ? graph.get(file) : undefined;
       if (!node) continue;
       for (const next of node.relativeImports) {

@@ -59,7 +59,7 @@
   "scripts": {
     "prepare": "bun scripts/ensure-built.ts",
     "dev": "bun scripts/ensure-built.ts && bun run --filter brand-site dev",
-    "build": "bun scripts/ensure-built.ts && bun run --filter svelte-app build && bun run --filter astro-app build",
+    "build": "bun scripts/ensure-built.ts && bun run --parallel --filter svelte-app --filter astro-app build",
     "typecheck": "bun scripts/ensure-built.ts && bun run --parallel typecheck:ts typecheck:kit typecheck:app typecheck:site",
     "typecheck:ts": "bun check --no-script -b",
     "typecheck:kit": "bun run --filter @hmziqrs/brand-astro typecheck",

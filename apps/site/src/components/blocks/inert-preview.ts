@@ -1,14 +1,35 @@
-const pageModules = import.meta.glob(["/src/pages/**/*.{astro,md,mdx,js}", "!/src/pages/**/raw/**"]);
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const pagesRoot =
+  [
+    fileURLToPath(new URL("../../pages", import.meta.url)),
+    join(process.cwd(), "src/pages"),
+    join(process.cwd(), "apps/site/src/pages"),
+  ].find((dir) => existsSync(dir)) ?? join(process.cwd(), "src/pages");
+const PAGE_EXT = /\.(astro|md|mdx|js)$/;
+
+function walkPages(dir: string, rel = ""): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const nextRel = `${rel}/${entry.name}`;
+    if (entry.isDirectory()) {
+      if (entry.name === "raw") continue;
+      out.push(...walkPages(join(dir, entry.name), nextRel));
+    } else if (PAGE_EXT.test(entry.name)) {
+      out.push(nextRel);
+    }
+  }
+  return out;
+}
 
 const LINK_KEYS = new Set(["href", "url", "docsHref", "notesHref", "cv", "policy"]);
 
 const escapeRegex = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const routePattern = (file: string): RegExp => {
-  const route = file
-    .replace(/^\/src\/pages/, "")
-    .replace(/\.(astro|md|mdx|ts|js)$/, "")
-    .replace(/\/index$/, "");
+  const route = file.replace(/\.(astro|md|mdx|ts|js)$/, "").replace(/\/index$/, "");
   const source = route
     .split(/(\[\.\.\.\w+\]|\[\w+\])/)
     .map((part) => (part.startsWith("[...") ? ".*" : part.startsWith("[") ? "[^/]+" : escapeRegex(part)))
@@ -16,7 +37,7 @@ const routePattern = (file: string): RegExp => {
   return new RegExp(`^${source}/?$`);
 };
 
-const routes = Object.keys(pageModules).map(routePattern);
+const routes = walkPages(pagesRoot).map(routePattern);
 
 const isRealRoute = (href: string): boolean => {
   const path = href.split(/[?#]/)[0] ?? href;

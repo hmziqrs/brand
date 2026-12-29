@@ -83,17 +83,17 @@ export function staleCore(
   const dist = join(coreRoot, "dist");
   if (!existsSync(src)) return null;
   if (!existsSync(dist)) return { missing: true };
-  let built = Infinity;
-  walk(dist, (path, mtime) => {
-    if (extname(path) === ".js") built = Math.min(built, mtime);
-  });
-  if (built === Infinity) return { missing: true };
   const stamp = join(dist, ".source-hash");
   if (existsSync(stamp)) {
     if (options.fast && !coreInputsNewerThan(statSync(stamp).mtimeMs)) return null;
     const recorded = readFileSync(stamp, "utf8").trim();
     return recorded === coreSourceHash() ? null : { hash: true };
   }
+  let built = Infinity;
+  walk(dist, (path, mtime) => {
+    if (extname(path) === ".js") built = Math.min(built, mtime);
+  });
+  if (built === Infinity) return { missing: true };
   let newest: { file: string; mtime: number } | null = null;
   walk(src, (path, mtime) => {
     if (extname(path) === ".ts" && mtime > built && (!newest || mtime > newest.mtime)) newest = { file: path, mtime };
@@ -102,6 +102,7 @@ export function staleCore(
 }
 
 export function guardStaleCore({ command, logger }: { command: string; logger: AstroIntegrationLogger }) {
+  if (process.env.BRAND_ALREADY_BUILT === "1") return;
   const stale = staleCore({ fast: command !== "build" });
   if (!stale) return;
   const what =

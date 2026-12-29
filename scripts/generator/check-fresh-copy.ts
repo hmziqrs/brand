@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { packCheck, packCore, packTextures, serveRegistries, type PackedCore } from "./local-kit.ts";
+import { packLocalKit, serveRegistries, type PackedCore } from "./local-kit.ts";
 import { checkHtml } from "../../packages/brand-check/src/engine.ts";
 import { REGISTRY_BASE } from "../registry-lib.ts";
 import { textDirection } from "../../packages/brand-core/src/i18n/locale.ts";
@@ -25,13 +25,25 @@ if (kind !== "svelte" && kind !== "astro") {
 }
 const keep = parsed.values.keep;
 
-console.log("== Building the registries");
-run("bun", [join(root, "scripts/generator/build-registries.ts")], root);
-
+console.log(`== Building the ${kind} registry and packing local kit`);
 const forcedCore = parsed.values.core;
-const packed: PackedCore | undefined = forcedCore ? undefined : packCore();
-const packedTextures: PackedCore | undefined = forcedCore ? undefined : packTextures();
-const packedCheck: PackedCore | undefined = forcedCore ? undefined : packCheck();
+const registryProc = Bun.spawn(["bun", join(root, "scripts/generator/build-registries.ts"), "--only", kind], {
+  cwd: root,
+  stdin: "inherit",
+  stdout: "inherit",
+  stderr: "inherit",
+});
+const packedKitPromise = forcedCore ? Promise.resolve(undefined) : packLocalKit();
+const [registryCode, packedKit] = await Promise.all([registryProc.exited, packedKitPromise]);
+if (registryCode !== 0) {
+  packedKit?.core.cleanup();
+  packedKit?.textures.cleanup();
+  packedKit?.check.cleanup();
+  throw new Error(`\`build-registries.ts --only ${kind}\` failed with exit ${registryCode}`);
+}
+const packed: PackedCore | undefined = packedKit?.core;
+const packedTextures: PackedCore | undefined = packedKit?.textures;
+const packedCheck: PackedCore | undefined = packedKit?.check;
 const coreSpec = forcedCore ?? packed?.spec ?? "";
 const texturesSpec = packedTextures?.spec;
 const checkSpec = packedCheck?.spec;
@@ -72,16 +84,19 @@ try {
   );
   console.log("== Building the copy (bun run build)");
   run("bun", ["run", "build"], dest);
-  if (kind === "astro") {
-    console.log("== Type-checking the copy (bun run typecheck)");
-    run("bun", ["run", "typecheck"], dest);
-  } else {
-    console.log("== Type-checking the copy (bun run check)");
-    run("bun", ["run", "check"], dest);
-  }
-  checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
+  const typecheckCmd = kind === "astro" ? ["run", "typecheck"] : ["run", "check"];
+  console.log(`== Type-checking the copy (bun ${typecheckCmd.join(" ")}) and verifying output`);
+  const outDir = join(dest, kind === "astro" ? "dist" : "build");
+  const typecheckProc = Bun.spawn(["bun", ...typecheckCmd], {
+    cwd: dest,
+    stdin: "inherit",
+    stdout: "inherit",
+    stderr: "inherit",
+  });
+  checkLocales(outDir);
   checkGeneratedCopy(dest, kind);
-  await checkLinkSlashes(join(dest, kind === "astro" ? "dist" : "build"));
+  const [, typecheckCode] = await Promise.all([checkLinkSlashes(outDir), typecheckProc.exited]);
+  if (typecheckCode !== 0) throw new Error(`\`bun ${typecheckCmd.join(" ")}\` failed in ${dest}`);
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
   console.log(
     `(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`,

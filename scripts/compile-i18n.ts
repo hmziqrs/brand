@@ -23,26 +23,29 @@ export const I18N_PROJECTS: readonly I18nProject[] = [
 ];
 
 export async function compileI18n(options: { force?: boolean; only?: string[] } = {}): Promise<string[]> {
-  const compiled: string[] = [];
-  let compile: typeof import("@inlang/paraglide-js").compile | undefined;
-  for (const entry of I18N_PROJECTS) {
-    if (options.only && !options.only.includes(entry.name)) continue;
+  const stale = I18N_PROJECTS.filter((entry) => {
+    if (options.only && !options.only.includes(entry.name)) return false;
     const projectDir = join(root, entry.project);
-    if (!existsSync(join(projectDir, "settings.json"))) continue;
-    const outdir = join(root, entry.outdir);
-    if (!options.force && messagesAreFresh(projectDir, outdir)) continue;
-    compile ??= (await import("@inlang/paraglide-js")).compile;
-    await compile({
-      project: projectDir,
-      outdir,
-      strategy: ["url", "baseLocale"],
-      outputStructure: "message-modules",
-      emitTsDeclarations: true,
-    });
-    stampMessages(projectDir, outdir);
-    compiled.push(relative(root, outdir));
-  }
-  return compiled;
+    if (!existsSync(join(projectDir, "settings.json"))) return false;
+    return Boolean(options.force) || !messagesAreFresh(projectDir, join(root, entry.outdir));
+  });
+  if (stale.length === 0) return [];
+  const { compile } = await import("@inlang/paraglide-js");
+  return Promise.all(
+    stale.map(async (entry) => {
+      const projectDir = join(root, entry.project);
+      const outdir = join(root, entry.outdir);
+      await compile({
+        project: projectDir,
+        outdir,
+        strategy: ["url", "baseLocale"],
+        outputStructure: "message-modules",
+        emitTsDeclarations: true,
+      });
+      stampMessages(projectDir, outdir);
+      return relative(root, outdir);
+    }),
+  );
 }
 
 if (import.meta.main) {

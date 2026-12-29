@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "8fa50bdf1365e3b33858d98b0563731eb8c1c0173f2d1bb62420100f5ffbec22",
+  "digest": "a8f6df2360459ac63ffb4814e1c1575b97b1f2884e849616ea03c7587daf355f",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -264,7 +264,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "0aa4f4001a7452a651fb99f179f0b908a785c3b64d20b467e741d21ad0af92c1"
+      "sha256": "b0683abfcd4efe7d59e58b225e2e406e49e618353ef7e374a45928a6ef75f415"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",

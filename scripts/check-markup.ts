@@ -150,7 +150,14 @@ function withFunctions(sources: Record<string, string>): Record<string, unknown>
   return Object.fromEntries(Object.entries(sources).map(([name, key]) => [name, markupFunction(key)]));
 }
 
+function sameLines(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return false;
+  return true;
+}
+
 function lineDiff(svelte: string[], astro: string[]): string[] {
+  if (sameLines(svelte, astro)) return [];
   const n = svelte.length;
   const m = astro.length;
   const stride = m + 1;

@@ -1,5 +1,5 @@
 import { BLOCK_GROUPS } from "../packages/brand-roster/docs.ts";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { twinMessageProblems } from "./parity-messages.ts";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,9 +23,9 @@ const problems: string[] = [];
 
 function* walk(dir: string): Generator<string> {
   if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) yield* walk(path);
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* walk(path);
     else yield path;
   }
 }

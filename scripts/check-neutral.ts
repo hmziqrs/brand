@@ -36,12 +36,18 @@ function sanitize(line: string): string {
     .replace(/\bhmziq:[\w:-]+/g, " ");
 }
 
+const ALL_PATTERNS: readonly RegExp[] = [...PATTERNS, SYMBOL];
+const ANY_PATTERN =
+  /hmziq|hamza|freeoxide|claude-multi|oxlabs|supernsh|rustslop|gpui-|torii\.tools|nutter\.tools|vibekit|(?<=["'`>])Hq(?=["'`<])/i;
+
 export function scanText(text: string): Hit[] {
+  if (!ANY_PATTERN.test(text)) return [];
   const hits: Hit[] = [];
   const lines = text.split("\n");
   for (const [i, raw] of lines.entries()) {
+    if (!ANY_PATTERN.test(raw)) continue;
     const line = sanitize(raw);
-    for (const pattern of [...PATTERNS, SYMBOL]) {
+    for (const pattern of ALL_PATTERNS) {
       for (const match of line.matchAll(pattern)) {
         const at = match.index ?? 0;
         const snippet = line.length <= 160 ? line.trim() : `…${line.slice(Math.max(0, at - 70), at + 70).trim()}…`;

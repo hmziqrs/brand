@@ -53,6 +53,7 @@ export function cssRegions(file: string, text: string) {
 }
 
 function blankPrint(text: string) {
+  if (!text.includes("@media")) return text;
   let out = text;
   for (const m of text.matchAll(/@media\s+print\s*\{/g)) {
     let depth = 1;

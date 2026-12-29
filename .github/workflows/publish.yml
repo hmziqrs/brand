@@ -25,7 +25,6 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           save-cache: "true"
-          with-node: "true"
       - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
       - name: Run lint checks in parallel
         run: |
@@ -72,7 +71,25 @@ jobs:
       - run: bun scripts/ensure-built.ts
       - run: bun run --parallel typecheck:ts typecheck:kit typecheck:app typecheck:site
 
-  tests:
+  test-svelte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun run --filter @hmziqrs/brand-svelte test
+
+  test-astro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun run --filter @hmziqrs/brand-astro test
+
+  test-rest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -81,7 +98,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           with-node: "true"
-      - run: bun run test
+      - run: bun run --parallel --filter @hmziqrs/brand-core --filter @hmziqrs/brand-roster --filter @hmziqrs/brand-check --filter brand-site test && bun run --filter @hmziqrs/brand-check test:dist
 
   kits:
     runs-on: ubuntu-latest
@@ -130,7 +147,7 @@ jobs:
       - run: bun run check:a11y --no-build
 
   publish:
-    needs: [lint, types, tests, kits, packed, a11y]
+    needs: [lint, types, test-svelte, test-astro, test-rest, kits, packed, a11y]
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -152,6 +169,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
+          no-cache: true
 
       - uses: actions/setup-node@v6
         with:
@@ -166,10 +184,8 @@ jobs:
         with:
           path: ~/.bun/install/cache
           key: ${{ steps.bun-key.outputs.bun }}
-          restore-keys: |
-            bun-install-${{ runner.os }}-${{ runner.arch }}-
 
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Git identity
         run: |
@@ -191,4 +207,4 @@ jobs:
         if: ${{ !inputs.dry_run && github.ref == 'refs/heads/master' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run ci.yml --ref master
+        run: gh workflow run ci.yml --ref master -f pages_only=true

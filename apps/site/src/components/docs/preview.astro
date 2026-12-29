@@ -1,10 +1,10 @@
 ---
-import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import CodeBlock from "#brand/components/code-block.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
 import Tag from "#brand/components/tag.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import { previewCopy } from "./catalog.ts";
+import { astroDemos, demoIslands, demoSources } from "./demo-loaders.ts";
 
 interface Props {
   slug: string;
@@ -13,24 +13,12 @@ interface Props {
 
 const { slug, name } = Astro.props;
 const base = `../../demos/${slug}/${name}`;
-const sources = import.meta.glob("../../demos/**/*.{astro,svelte}", {
-  query: "?raw",
-  import: "default",
-}) as Record<string, () => Promise<string>>;
-const astroDemos = import.meta.glob("../../demos/**/*.astro") as Record<
-  string,
-  () => Promise<{ default: AstroComponentFactory }>
->;
-const islands = import.meta.glob("../../demos/*/islands.astro") as Record<
-  string,
-  () => Promise<{ default: AstroComponentFactory }>
->;
 
 const [astroSource, svelteSource, astroDemoMod, islandsMod] = await Promise.all([
-  sources[`${base}.astro`]?.(),
-  sources[`${base}.svelte`]?.(),
+  demoSources[`${base}.astro`]?.(),
+  demoSources[`${base}.svelte`]?.(),
   astroDemos[`${base}.astro`]?.(),
-  islands[`../../demos/${slug}/islands.astro`]?.(),
+  demoIslands[`../../demos/${slug}/islands.astro`]?.(),
 ]);
 const AstroDemo = astroDemoMod?.default;
 const Islands = islandsMod?.default;
@@ -84,7 +72,13 @@ const width = [
         )}
         {Islands && svelteSource !== undefined && (
           <div data-kit="svelte" hidden={AstroDemo !== undefined} inert={AstroDemo !== undefined}>
-            <Islands demo={name} ssr={AstroDemo === undefined} />
+            {AstroDemo !== undefined ? (
+              <template data-svelte-island>
+                <Islands demo={name} ssr={false} />
+              </template>
+            ) : (
+              <Islands demo={name} ssr={true} />
+            )}
           </div>
         )}
       </div>
@@ -140,6 +134,10 @@ const width = [
         const inactive = kit.dataset.kit !== value;
         kit.hidden = inactive;
         kit.inert = inactive;
+        if (!inactive && value === "svelte") {
+          const tpl = kit.querySelector<HTMLTemplateElement>("template[data-svelte-island]");
+          if (tpl) tpl.replaceWith(tpl.content.cloneNode(true));
+        }
       }
     };
     const pageDirection = () => (document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr");

@@ -12,7 +12,7 @@ on:
       keep_bun:
         description: "Keep newest N bun-install caches"
         type: string
-        default: "2"
+        default: "1"
       keep_dist:
         description: "Keep newest N dist caches"
         type: string
@@ -36,7 +36,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       DAYS: ${{ inputs.days || '1' }}
-      KEEP_BUN: ${{ inputs.keep_bun || '2' }}
+      KEEP_BUN: ${{ inputs.keep_bun || '1' }}
       KEEP_DIST: ${{ inputs.keep_dist || '3' }}
       KEEP_SITE_DIST: ${{ inputs.keep_site_dist || '2' }}
     steps:
@@ -57,6 +57,7 @@ jobs:
               def overflow($prefix; $keep):
                 sort_by(.lastAccessedAt) | reverse | map(select(.key | startswith($prefix))) | .[$keep:];
               (overflow("bun-install-"; $keep_bun)
+                + overflow("bun-++"; 0)
                 + overflow("dist-"; $keep_dist)
                 + overflow("site-dist-"; $keep_site_dist)
                 + map(select(stale)))

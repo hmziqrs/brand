@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "37 2 * * *"
   workflow_dispatch:
+    inputs:
+      pages_only:
+        description: "Only wait for npm and deploy GitHub Pages registries"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,23 +27,43 @@ jobs:
     outputs:
       heavy: ${{ steps.plan.outputs.heavy }}
       verified-run: ${{ steps.plan.outputs.verified-run }}
+      tree: ${{ steps.plan.outputs.tree }}
+      pages-only: ${{ steps.plan.outputs.pages-only }}
+      registries-run: ${{ steps.plan.outputs.registries-run }}
     steps:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           TREE: ${{ github.event.head_commit.tree_id }}
+          PAGES_ONLY: ${{ inputs.pages_only && 'true' || 'false' }}
         run: |
+          api="repos/$GITHUB_REPOSITORY"
+          tree="$TREE"
+          if [ -z "$tree" ]; then
+            tree=$(gh api "$api/commits/$GITHUB_SHA" --jq .commit.tree.sha)
+          fi
           heavy=true
           verified=""
-          api="repos/$GITHUB_REPOSITORY"
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          registries_run=""
+          if [ "$PAGES_ONLY" = true ]; then
+            heavy=false
+            runs=$(gh api --paginate "$api/actions/artifacts?name=registries-$tree&per_page=100" --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.repository_id == .head_repository_id) | .id')
+            for run in $runs; do
+              passed=$(gh api "$api/actions/runs/$run" --jq '.conclusion == "success" and (.path == ".github/workflows/ci.yml")')
+              if [ "$passed" = true ]; then
+                registries_run=$run
+                verified=$run
+                break
+              fi
+            done
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             files=$(gh api --paginate "$api/pulls/$PR/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
             if [ -n "$files" ]; then
               grep -qvE '^(apps/|[^/]+\.md$)' <<<"$files" || heavy=false
             fi
           elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/master ]; then
-            runs=$(gh api --paginate "$api/actions/artifacts?name=site-$TREE&per_page=100" --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.repository_id == .head_repository_id) | .id')
+            runs=$(gh api --paginate "$api/actions/artifacts?name=site-$tree&per_page=100" --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.repository_id == .head_repository_id) | .id')
             for run in $runs; do
               passed=$(gh api "$api/actions/runs/$run" --jq '.event == "pull_request" and .conclusion == "success" and (.path == ".github/workflows/ci.yml")')
               if [ "$passed" = true ]; then
@@ -50,8 +75,56 @@ jobs:
           fi
           echo "heavy=$heavy" | tee -a "$GITHUB_OUTPUT"
           echo "verified-run=$verified" | tee -a "$GITHUB_OUTPUT"
+          echo "tree=$tree" | tee -a "$GITHUB_OUTPUT"
+          echo "pages-only=$PAGES_ONLY" | tee -a "$GITHUB_OUTPUT"
+          echo "registries-run=$registries_run" | tee -a "$GITHUB_OUTPUT"
+
+  wait-npm:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.release.outputs.ready }}
+    steps:
+      - id: release
+        name: Wait for released packages on npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY"
+          manifest=$(gh api -H "Accept: application/vnd.github.raw+json" "$api/contents/packages/brand-core/package.json?ref=$GITHUB_SHA")
+          version=$(jq -er .version <<<"$manifest")
+          tag="@hmziqrs/brand-core@$version"
+          refs=$(gh api "$api/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if ! grep -qxF "refs/tags/$tag" <<<"$refs"; then
+            echo "::notice::$tag is not released; keeping the published registries"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # why: npm can take several minutes to serve a version it has accepted.
+          pids=()
+          for name in brand-core brand-textures brand-check brand-astro brand-svelte; do
+            (
+              status=""
+              for _ in $(seq 40); do
+                status=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2f$name/$version")
+                [ "$status" = 200 ] && exit 0
+                sleep 15
+              done
+              echo "::error::npm answers HTTP $status for @hmziqrs/$name@$version, so the registries were not updated"
+              exit 1
+            ) &
+            pids+=($!)
+          done
+          failed=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || failed=1
+          done
+          [ "$failed" -eq 0 ] || exit 1
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
   lint:
+    needs: plan
+    if: needs.plan.outputs.pages-only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -60,7 +133,6 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           save-cache: "true"
-          with-node: "true"
       - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
       - name: Run lint checks in parallel
         run: |
@@ -96,7 +168,31 @@ jobs:
           done
           exit "$failed"
 
-  tests:
+  test-svelte:
+    needs: plan
+    if: needs.plan.outputs.pages-only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun run --filter @hmziqrs/brand-svelte test
+
+  test-astro:
+    needs: plan
+    if: needs.plan.outputs.pages-only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun run --filter @hmziqrs/brand-astro test
+
+  test-rest:
+    needs: plan
+    if: needs.plan.outputs.pages-only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -105,9 +201,11 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           with-node: "true"
-      - run: bun run test
+      - run: bun run --parallel --filter @hmziqrs/brand-core --filter @hmziqrs/brand-roster --filter @hmziqrs/brand-check --filter brand-site test && bun run --filter @hmziqrs/brand-check test:dist
 
   types:
+    needs: plan
+    if: needs.plan.outputs.pages-only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -172,7 +270,7 @@ jobs:
 
   build:
     needs: plan
-    if: needs.plan.outputs.verified-run == ''
+    if: needs.plan.outputs.verified-run == '' && needs.plan.outputs.pages-only != 'true'
     runs-on: ubuntu-latest
     env:
       CF_SEND_TELEMETRY: "false"
@@ -253,18 +351,25 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: site-${{ steps.key.outputs.tree }}
-          path: |
-            apps/site-deploy/.cloudflare/output
-            dist/registries
+          path: apps/site-deploy/.cloudflare/output
           include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+          compression-level: 1
+      - if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: registries-${{ steps.key.outputs.tree }}
+          path: dist/registries
           if-no-files-found: error
           overwrite: true
           retention-days: 1
           compression-level: 1
 
   deploy-verified:
-    needs: [plan, lint, types, tests]
-    if: needs.plan.outputs.verified-run != ''
+    needs: [plan, lint, types, test-svelte, test-astro, test-rest]
+    if: needs.plan.outputs.verified-run != '' && needs.plan.outputs.pages-only != 'true'
     runs-on: ubuntu-latest
     environment: cloudflare
     concurrency:
@@ -275,14 +380,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/deploy
         with:
-          artifact: site-${{ github.event.head_commit.tree_id }}
+          artifact: site-${{ needs.plan.outputs.tree }}
           run-id: ${{ needs.plan.outputs.verified-run }}
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
-    needs: [plan, lint, types, tests, kits, starters, packed, fresh-copy, build]
-    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && needs.plan.outputs.verified-run == ''
+    needs: [plan, lint, types, test-svelte, test-astro, test-rest, kits, starters, packed, fresh-copy, build]
+    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && needs.plan.outputs.verified-run == '' && needs.plan.outputs.pages-only != 'true'
     runs-on: ubuntu-latest
     environment: cloudflare
     concurrency:
@@ -299,65 +404,38 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   pages-bundle:
-    needs: [plan, lint, types, tests, kits, starters, packed, fresh-copy, build]
-    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && !failure() && !cancelled()
+    needs: [plan, wait-npm, lint, types, test-svelte, test-astro, test-rest, kits, starters, packed, fresh-copy, build]
+    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && !failure() && !cancelled() && needs.wait-npm.outputs.ready == 'true'
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.name.outputs.artifact }}
-      ready: ${{ steps.release.outputs.ready }}
+      ready: ${{ steps.ready.outputs.ready }}
     steps:
-      - id: release
-        name: Find the released version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          api="repos/$GITHUB_REPOSITORY"
-          manifest=$(gh api -H "Accept: application/vnd.github.raw+json" "$api/contents/packages/brand-core/package.json?ref=$GITHUB_SHA")
-          version=$(jq -er .version <<<"$manifest")
-          tag="@hmziqrs/brand-core@$version"
-          refs=$(gh api "$api/git/matching-refs/tags/$tag" --jq '.[].ref')
-          if ! grep -qxF "refs/tags/$tag" <<<"$refs"; then
-            echo "::notice::$tag is not released; keeping the published registries"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # why: npm can take several minutes to serve a version it has accepted.
-          pids=()
-          for name in brand-core brand-textures brand-check brand-astro brand-svelte; do
-            (
-              status=""
-              for _ in $(seq 40); do
-                status=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2f$name/$version")
-                [ "$status" = 200 ] && exit 0
-                sleep 15
-              done
-              echo "::error::npm answers HTTP $status for @hmziqrs/$name@$version, so the registries were not updated"
-              exit 1
-            ) &
-            pids+=($!)
-          done
-          failed=0
-          for pid in "${pids[@]}"; do
-            wait "$pid" || failed=1
-          done
-          [ "$failed" -eq 0 ] || exit 1
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-      - if: steps.release.outputs.ready == 'true'
+      - if: needs.plan.outputs.registries-run != '' || needs.build.result == 'success'
         uses: actions/download-artifact@v8
         with:
-          name: site-${{ needs.build.outputs.tree || github.event.head_commit.tree_id }}
-          run-id: ${{ needs.plan.outputs.verified-run || github.run_id }}
+          name: registries-${{ needs.build.outputs.tree || needs.plan.outputs.tree }}
+          run-id: ${{ needs.plan.outputs.registries-run || github.run_id }}
           github-token: ${{ github.token }}
-      - if: steps.release.outputs.ready == 'true'
-        name: Stage the registries from the build artifact
+          path: dist/registries
+      - if: needs.plan.outputs.registries-run == '' && needs.build.result != 'success'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: needs.plan.outputs.registries-run == '' && needs.build.result != 'success'
+        uses: ./.github/actions/setup
+      - if: needs.plan.outputs.registries-run == '' && needs.build.result != 'success'
+        run: bun run registry:build
+      - name: Stage the registries
         run: |
           mkdir -p pages
           cp -R dist/registries/r pages/r
           cp dist/registries/theme.css pages/theme.css
       - id: name
         run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      - if: steps.release.outputs.ready == 'true'
-        uses: actions/upload-pages-artifact@v5
+      - id: ready
+        run: echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ steps.name.outputs.artifact }}
           path: pages

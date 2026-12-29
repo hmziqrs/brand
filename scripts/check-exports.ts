@@ -99,24 +99,27 @@ const fail = (message: string): never => {
 };
 
 const packedDir = process.env.BRAND_TARBALLS;
-let tarball = packedDir ? readPackedTarballs(packedDir)["@hmziqrs/brand-core"]?.replace(/^file:/, "") : undefined;
-if (tarball === undefined) {
-  const pack = Bun.spawnSync(["bun", "pm", "pack", "--destination", scratch], {
-    cwd: coreDir,
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  if (pack.exitCode !== 0)
-    fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout.toString()}\n${pack.stderr.toString()}`.trim());
-  const made = readdirSync(scratch).find((name) => name.endsWith(".tgz")) ?? fail("bun pm pack produced no tarball.");
-  tarball = join(scratch, made);
+const preExtracted = packedDir ? join(packedDir, "unpacked", "brand-core", "package") : undefined;
+let packageDir = preExtracted && existsSync(preExtracted) ? preExtracted : "";
+if (!packageDir) {
+  let tarball = packedDir ? readPackedTarballs(packedDir)["@hmziqrs/brand-core"]?.replace(/^file:/, "") : undefined;
+  if (tarball === undefined) {
+    const pack = Bun.spawnSync(["bun", "pm", "pack", "--destination", scratch], {
+      cwd: coreDir,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    if (pack.exitCode !== 0)
+      fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout.toString()}\n${pack.stderr.toString()}`.trim());
+    const made = readdirSync(scratch).find((name) => name.endsWith(".tgz")) ?? fail("bun pm pack produced no tarball.");
+    tarball = join(scratch, made);
+  }
+  const extracted = join(scratch, "unpacked");
+  mkdirSync(extracted);
+  const untar = Bun.spawnSync(["tar", "-xzf", tarball, "-C", extracted], { stdout: "pipe", stderr: "pipe" });
+  if (untar.exitCode !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr.toString()}`);
+  packageDir = join(extracted, "package");
 }
-
-const extracted = join(scratch, "unpacked");
-mkdirSync(extracted);
-const untar = Bun.spawnSync(["tar", "-xzf", tarball, "-C", extracted], { stdout: "pipe", stderr: "pipe" });
-if (untar.exitCode !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr.toString()}`);
-const packageDir = join(extracted, "package");
 const packed = new Set([...files(packageDir)].map((file) => relative(packageDir, file).split(sep).join("/")));
 const core = manifest("packages/brand-core");
 const missing: string[] = [];

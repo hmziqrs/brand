@@ -311,7 +311,7 @@ const seen = new Set()
 const resolveFrom = (file, raw) => {
   const specifier = raw.replace(/[?#].*$/, "")
   if (!specifier || /^[./]/.test(specifier) || /^(?:#|\\$|node:|data:|virtual:|https?:)/.test(specifier)) return
-  const key = file + "\\0" + specifier
+  const key = specifier
   if (seen.has(key)) return
   seen.add(key)
   try {

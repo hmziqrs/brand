@@ -64,8 +64,6 @@ runs:
       with:
         path: ~/.bun/install/cache
         key: ${{ steps.key.outputs.bun }}
-        restore-keys: |
-          bun-install-${{ runner.os }}-${{ runner.arch }}-
     - id: dist
       uses: actions/cache/restore@v6
       with:
@@ -79,6 +77,8 @@ runs:
           packages/brand-roster/cli-registry-*.json
         key: ${{ steps.key.outputs.dist }}
     - shell: bash
+      env:
+        BRAND_ALREADY_BUILT: ${{ steps.dist.outputs.cache-hit == 'true' && '1' || '' }}
       run: bun install --frozen-lockfile
     - if: inputs.save-cache == 'true' && steps.bun-cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6

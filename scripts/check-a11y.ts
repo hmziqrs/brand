@@ -1,7 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import axe, { type AxeResults, type ElementContext, type RunOptions } from "axe-core";
 import { Window as HappyWindow } from "happy-dom";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -52,6 +51,7 @@ const STATIC_RUN_OPTIONS: RunOptions = {
 };
 
 const SITE_HASH_FILE = join(root, "apps/site/node_modules/.a11y-dist-hash");
+const STATIC_CACHE_FILE = join(root, "apps/site/node_modules/.a11y-static-cache.json");
 const SITE_INPUTS = [
   "apps/site",
   "packages/brand-core/dist",
@@ -246,20 +246,34 @@ function toFindings(route: string, mode: Mode, violations: AxeViolation[], waive
   );
 }
 
-async function auditStaticRoute(route: string, waivers: Set<string>): Promise<Outcome> {
-  const html = await Bun.file(join(dist, route, "index.html")).text();
-  const win = new HappyWindow({
-    url: `http://127.0.0.1${route}`,
-    settings: {
-      disableJavaScriptFileLoading: true,
-      disableCSSFileLoading: true,
-      disableJavaScriptEvaluation: true,
-      disableIframePageLoading: true,
-      handleDisabledFileLoadingAsSuccess: true,
-    },
-  });
+function staticCacheKey(hash: string): string {
+  return `${hash}:${axe.version}:${JSON.stringify(STATIC_RUN_OPTIONS)}`;
+}
+
+type StaticCache = { key: string; routes: number; outcomes: Outcome[] };
+
+function readStaticCache(key: string): StaticCache | undefined {
+  if (distFlag !== -1 || changedOnly || !existsSync(STATIC_CACHE_FILE)) return undefined;
   try {
+    const parsed = JSON.parse(readFileSync(STATIC_CACHE_FILE, "utf8")) as StaticCache;
+    return parsed.key === key ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function writeStaticCache(key: string, routes: number, outcomes: Outcome[]): void {
+  if (distFlag !== -1 || changedOnly) return;
+  mkdirSync(dirname(STATIC_CACHE_FILE), { recursive: true });
+  writeFileSync(STATIC_CACHE_FILE, JSON.stringify({ key, routes, outcomes }));
+}
+
+async function auditStaticRoute(win: HappyWindow, route: string, waivers: Set<string>): Promise<Outcome> {
+  const html = await Bun.file(join(dist, route, "index.html")).text();
+  try {
+    win.document.open();
     win.document.write(html);
+    win.document.close();
     // why: happy-dom does not apply UA display:none to [hidden] without stylesheets, causing axe to audit hidden inputs.
     for (const el of win.document.querySelectorAll("[hidden]")) el.remove();
     const results: AxeResults = await axe.run(
@@ -269,8 +283,6 @@ async function auditStaticRoute(route: string, waivers: Set<string>): Promise<Ou
     return { findings: toFindings(route, "static", results.violations, waivers), errors: [] };
   } catch (error) {
     return { findings: [], errors: [`${route}: ${String(error).split("\n")[0]}`] };
-  } finally {
-    await win.happyDOM.close();
   }
 }
 
@@ -301,8 +313,22 @@ async function runStaticShard(index: number, total: number): Promise<Outcome[]> 
 }
 
 async function auditStaticLocal(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
+  const win = new HappyWindow({
+    url: "http://127.0.0.1/",
+    settings: {
+      disableJavaScriptFileLoading: true,
+      disableCSSFileLoading: true,
+      disableJavaScriptEvaluation: true,
+      disableIframePageLoading: true,
+      handleDisabledFileLoadingAsSuccess: true,
+    },
+  });
   const outcomes: Outcome[] = [];
-  for (const route of routes) outcomes.push(await auditStaticRoute(route, waivers));
+  try {
+    for (const route of routes) outcomes.push(await auditStaticRoute(win, route, waivers));
+  } finally {
+    await win.happyDOM.close();
+  }
   return outcomes;
 }
 
@@ -345,6 +371,7 @@ function selectSvelteKit(page: Page): Promise<boolean> {
 }
 
 async function auditMode(page: Page, label: string, waivers: Set<string>): Promise<Finding[]> {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
   const findings: Finding[] = [];
   for (const mode of BROWSER_MODES) {
     await applyMode(page, mode);
@@ -423,7 +450,8 @@ function startServer(): Server {
   return { base: `http://127.0.0.1:${server.port}`, stop: () => void server.stop(true) };
 }
 
-function launchBrowser(): Promise<Browser> {
+async function launchBrowser(): Promise<Browser> {
+  const { chromium } = await import("playwright");
   return chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 }
 
@@ -457,16 +485,17 @@ async function runBrowser(routes: string[], waivers: Set<string>): Promise<Outco
   }
 }
 
-async function main(): Promise<void> {
-  if (!skipBuild) await build();
-  const routes = await collectRoutes();
-  if (routes.length === 0) {
-    console.log("check:a11y: 0 matching changed routes");
-    return;
-  }
+function modeLabel(isCached: boolean): string {
+  if (browserMode) return `browser (${BROWSER_MODES.length} modes)`;
+  return isCached ? "static (cached)" : "static (non-browser)";
+}
+
+async function runAuditOutcomes(routes: string[]): Promise<Outcome[]> {
   const waivers = await loadWaivers();
-  const modes: Mode[] = browserMode ? BROWSER_MODES : ["static"];
-  const outcomes = browserMode ? await runBrowser(routes, waivers) : await auditAllStatic(routes, waivers);
+  return browserMode ? runBrowser(routes, waivers) : auditAllStatic(routes, waivers);
+}
+
+function summarizeOutcomes(outcomes: Outcome[], modes: Mode[], label: string, pageCount: number): boolean {
   const findings = outcomes.flatMap((outcome) => outcome.findings);
   const errors = outcomes.flatMap((outcome) => outcome.errors);
   const gatedCount = report(findings, modes);
@@ -475,11 +504,32 @@ async function main(): Promise<void> {
     console.error(`FAIL audit did not complete for ${errors.length} page(s):`);
     for (const error of errors) console.error(`    ${error}`);
   }
-  const label = browserMode ? `browser (${modes.length} modes)` : "static (non-browser)";
   console.log(
-    `check:a11y [${label}]: ${routes.length} pages, ${gatedCount} serious/critical, ${warnCount} moderate/minor/waived, ${errors.length} page(s) not audited`,
+    `check:a11y [${label}]: ${pageCount} pages, ${gatedCount} serious/critical, ${warnCount} moderate/minor/waived, ${errors.length} page(s) not audited`,
   );
-  if (gatedCount > 0 || errors.length > 0) process.exit(1);
+  return gatedCount === 0 && errors.length === 0;
+}
+
+function maybeReadStaticCache(): { key: string; cached: StaticCache | undefined } {
+  if (browserMode || distFlag !== -1 || changedOnly) return { key: "", cached: undefined };
+  const key = staticCacheKey(siteInputHash());
+  return { key, cached: readStaticCache(key) };
+}
+
+async function main(): Promise<void> {
+  if (!skipBuild) await build();
+  const { key: cacheKey, cached: cachedStatic } = maybeReadStaticCache();
+  const routes = cachedStatic ? [] : await collectRoutes();
+  if (!cachedStatic && routes.length === 0) {
+    console.log("check:a11y: 0 matching changed routes");
+    return;
+  }
+  const modes: Mode[] = browserMode ? BROWSER_MODES : ["static"];
+  const outcomes = cachedStatic ? cachedStatic.outcomes : await runAuditOutcomes(routes);
+  const pageCount = cachedStatic ? cachedStatic.routes : routes.length;
+  const ok = summarizeOutcomes(outcomes, modes, modeLabel(cachedStatic !== undefined), pageCount);
+  if (ok && cacheKey && !cachedStatic) writeStaticCache(cacheKey, routes.length, outcomes);
+  if (!ok) process.exit(1);
 }
 
 if (args[0] === SERVE) {

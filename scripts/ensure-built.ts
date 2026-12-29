@@ -23,15 +23,19 @@ type Target = {
 const SVELTE_ALIAS_FILE = /\.(?:svelte|js|ts)$/;
 const BRAND_ALIAS = /(["'])\$brand\/([^"']+)\1/g;
 
-function rewriteBrandAliasesIn(rootDir: string, dir = rootDir): void {
+function cleanSvelteDir(rootDir: string, rewrite: boolean, dir = rootDir): void {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
-      rewriteBrandAliasesIn(rootDir, path);
+      cleanSvelteDir(rootDir, rewrite, path);
       continue;
     }
-    if (!SVELTE_ALIAS_FILE.test(entry.name)) continue;
+    if (TEST_FILE.test(entry.name)) {
+      rmSync(path, { force: true });
+      continue;
+    }
+    if (!rewrite || !SVELTE_ALIAS_FILE.test(entry.name)) continue;
     const text = readFileSync(path, "utf8");
     if (!text.includes("$brand/")) continue;
     const next = text.replace(BRAND_ALIAS, (_match, quote: string, subpath: string) => {
@@ -43,21 +47,18 @@ function rewriteBrandAliasesIn(rootDir: string, dir = rootDir): void {
 }
 
 function cleanSvelteStaged(dir: string): void {
-  stripTestFiles(dir);
   // why: @sveltejs/package 4 rewrites only package.json #imports, not the $brand alias used for registry copies.
-  rewriteBrandAliasesIn(join(dir, "src"));
-  rewriteBrandAliasesIn(join(dir, "types"));
-}
-
-const TEST_FILE = /\.(test|spec)\./;
-
-function stripTestFiles(dir: string): void {
+  cleanSvelteDir(join(dir, "src"), true);
+  cleanSvelteDir(join(dir, "types"), true);
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "src" || entry.name === "types") continue;
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) stripTestFiles(path);
+    if (entry.isDirectory()) cleanSvelteDir(path, false);
     else if (TEST_FILE.test(entry.name)) rmSync(path, { force: true });
   }
 }
+
+const TEST_FILE = /\.(test|spec)\./;
 
 const targets: readonly Target[] = [
   {
@@ -224,8 +225,17 @@ function swap(target: Target): void {
   rmSync(previous, { recursive: true, force: true });
 }
 
+function resolveBinCommand(target: Target, step: readonly string[]): string[] {
+  if (step[0] !== "x" || !step[1]) return ["bun", ...step];
+  const local = join(target.dir, "node_modules/.bin", step[1]);
+  if (existsSync(local)) return [local, ...step.slice(2)];
+  const rootBin = join(root, "node_modules/.bin", step[1]);
+  if (existsSync(rootBin)) return [rootBin, ...step.slice(2)];
+  return ["bun", ...step];
+}
+
 async function runStep(target: Target, step: readonly string[]): Promise<number> {
-  const proc = Bun.spawn(["bun", ...step], { cwd: target.dir, stdout: "pipe", stderr: "pipe" });
+  const proc = Bun.spawn(resolveBinCommand(target, step), { cwd: target.dir, stdout: "pipe", stderr: "pipe" });
   const [stdout, stderr, code] = await Promise.all([
     new Response(proc.stdout).text(),
     new Response(proc.stderr).text(),
@@ -249,8 +259,8 @@ function commitStage(target: Target, staged: string): number {
   return 0;
 }
 
-async function build(target: Target, force: boolean): Promise<number> {
-  const { want, have, fresh, stat, statFresh } = stamped(target, !force);
+async function build(target: Target, force: boolean, initial?: StampState): Promise<number> {
+  const { want, have, fresh, stat, statFresh } = initial ?? stamped(target, !force);
   if (fresh && !force) {
     if (!statFresh && stat !== undefined) writeFileSync(statFile(target), `${stat}\n`);
     return 0;
@@ -266,7 +276,9 @@ async function build(target: Target, force: boolean): Promise<number> {
       return code;
     }
   }
-  if (sourceHash(target) !== want) {
+  const changedMidBuild =
+    !force && stat !== undefined && statInputFiles(targetInputFiles(target)) !== stat && sourceHash(target) !== want;
+  if (changedMidBuild) {
     rmSync(staged, { recursive: true, force: true });
     console.log(`${target.name} source changed during the build; kept the previous dist so the next run rebuilds.`);
     return 0;
@@ -278,16 +290,17 @@ async function build(target: Target, force: boolean): Promise<number> {
 }
 
 async function buildTarget(target: Target, force: boolean): Promise<number> {
+  let initial: StampState | undefined;
   if (!force) {
-    const state = stamped(target, true);
-    if (state.fresh) {
-      if (!state.statFresh && state.stat !== undefined) writeFileSync(statFile(target), `${state.stat}\n`);
+    initial = stamped(target, true);
+    if (initial.fresh) {
+      if (!initial.statFresh && initial.stat !== undefined) writeFileSync(statFile(target), `${initial.stat}\n`);
       return 0;
     }
   }
   const release = await lock(target);
   try {
-    return await build(target, force);
+    return await build(target, force, initial);
   } finally {
     release();
   }
@@ -308,25 +321,20 @@ const generatedRegistries = [
   join(root, "packages/brand-astro/registry.json"),
 ];
 
-function ensureGenerated(): void {
-  if (generatedDocs.some((path) => !existsSync(path))) {
-    const result = Bun.spawnSync([process.execPath, join(root, "scripts/docs/build.ts")], {
-      cwd: root,
-      stdin: "inherit",
-      stdout: "inherit",
-      stderr: "inherit",
-    });
-    if (result.exitCode !== 0) process.exit(result.exitCode);
-  }
-  if (generatedRegistries.some((path) => !existsSync(path))) {
-    const result = Bun.spawnSync([process.execPath, join(root, "scripts/generate-registries.ts")], {
-      cwd: root,
-      stdin: "inherit",
-      stdout: "inherit",
-      stderr: "inherit",
-    });
-    if (result.exitCode !== 0) process.exit(result.exitCode);
-  }
+async function ensureGenerated(): Promise<void> {
+  const jobs: string[] = [];
+  if (generatedDocs.some((path) => !existsSync(path))) jobs.push(join(root, "scripts/docs/build.ts"));
+  if (generatedRegistries.some((path) => !existsSync(path))) jobs.push(join(root, "scripts/generate-registries.ts"));
+  if (jobs.length === 0) return;
+  const codes = await Promise.all(
+    jobs.map(
+      (script) =>
+        Bun.spawn([process.execPath, script], { cwd: root, stdin: "inherit", stdout: "inherit", stderr: "inherit" })
+          .exited,
+    ),
+  );
+  const failed = codes.find((code) => code !== 0);
+  if (failed !== undefined) process.exit(failed);
 }
 
 function checkStale(): never {
@@ -334,9 +342,8 @@ function checkStale(): never {
     .map((target) => ({ target, state: stamped(target, false) }))
     .filter(({ state }) => !state.fresh);
   for (const { target, state } of stale) {
-    console.error(
-      `${target.name} dist is ${state.have ? "stale" : "missing or unstamped"}: run bun ${shown(fileURLToPath(import.meta.url))}`,
-    );
+    const stateLabel = state.have ? "stale" : "missing or unstamped";
+    console.error(`${target.name} dist is ${stateLabel}: run bun ${shown(fileURLToPath(import.meta.url))}`);
   }
   process.exit(stale.length === 0 ? 0 : 1);
 }
@@ -357,7 +364,7 @@ if (import.meta.main) {
   const check = process.argv.includes("--check");
   const force = process.argv.includes("--force");
   if (!check && !force && process.env.BRAND_ALREADY_BUILT === "1") process.exit(0);
-  if (!check) ensureGenerated();
+  if (!check) await ensureGenerated();
   if (check) checkStale();
   const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
   const selected = only === undefined ? targets : targets.filter((target) => target.name.endsWith(`/${only}`));

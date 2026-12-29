@@ -58,11 +58,10 @@ export function canonicalOf(page: Page): URL | undefined {
   return href !== undefined && URL.canParse(href) ? new URL(href) : undefined;
 }
 
+const SVG_SLOTS = new Set(["svg"]);
+
 export function titleOf(page: Page): string {
-  const title = find(
-    page.root,
-    (n) => n.name === "title" && !insideSlot(n, new Set(["svg"])) && n.parent?.name !== "svg",
-  );
+  const title = find(page.root, (n) => n.name === "title" && !insideSlot(n, SVG_SLOTS) && n.parent?.name !== "svg");
   return title === undefined ? "" : squash(textOf(title));
 }
 

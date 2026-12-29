@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { cpus } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { BrandExtension } from "@hmziqrs/brand-astro/integration";
@@ -39,21 +40,36 @@ export function pageImages(): BrandExtension {
         ).dark;
         const out = fileURLToPath(dir);
         const started = performance.now();
+        const madeDirs = new Map<string, Promise<string | undefined>>();
         let drawn = 0;
-        for (const { pathname } of pages) {
-          const path = `/${pathname}`;
-          const image = ogPathFor(path);
-          const file = join(out, image);
-          const page = join(out, pathname, "index.html");
-          if (existsSync(file) || !existsSync(page)) continue;
-          const html = await readFile(page, "utf8");
-          if (!html.includes(`${site.url}${image}"`)) continue;
-          const title = plain(/<title>([^<]*)<\/title>/.exec(html)?.[1]);
-          const description = plain(/<meta name="description" content="([^"]*)"/.exec(html)?.[1]);
-          await mkdir(dirname(file), { recursive: true });
-          await writeFile(file, renderOgPng(ctx, theme, site, ogCardFor({ title, description, path }, site)));
-          drawn += 1;
-        }
+        let next = 0;
+        const workers = Math.min(Math.max(1, Math.min(4, cpus().length)), pages.length);
+        await Promise.all(
+          Array.from({ length: workers }, async () => {
+            while (next < pages.length) {
+              const entry = pages[next++];
+              if (!entry) break;
+              const path = `/${entry.pathname}`;
+              const image = ogPathFor(path);
+              const file = join(out, image);
+              const page = join(out, entry.pathname, "index.html");
+              if (existsSync(file) || !existsSync(page)) continue;
+              const html = await readFile(page, "utf8");
+              if (!html.includes(`${site.url}${image}"`)) continue;
+              const title = plain(/<title>([^<]*)<\/title>/.exec(html)?.[1]);
+              const description = plain(/<meta name="description" content="([^"]*)"/.exec(html)?.[1]);
+              const parent = dirname(file);
+              let pending = madeDirs.get(parent);
+              if (!pending) {
+                pending = mkdir(parent, { recursive: true });
+                madeDirs.set(parent, pending);
+              }
+              await pending;
+              await writeFile(file, renderOgPng(ctx, theme, site, ogCardFor({ title, description, path }, site)));
+              drawn += 1;
+            }
+          }),
+        );
         logger.info(`Drew ${drawn} social images in ${Math.round(performance.now() - started)} ms.`);
       },
     },

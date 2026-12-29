@@ -19,11 +19,17 @@ export function find(node: Node, test: (n: Node) => boolean): Node | undefined {
   return undefined;
 }
 
+function collectAll(node: Node, test: (n: Node) => boolean, out: Node[]): void {
+  for (const child of node.children ?? []) {
+    if (child.type !== "text" && child.name !== undefined && test(child)) out.push(child);
+    collectAll(child, test, out);
+  }
+}
+
 export function findAll(node: Node, test: (n: Node) => boolean): Node[] {
-  return (node.children ?? []).flatMap((child) => [
-    ...(child.type !== "text" && child.name !== undefined && test(child) ? [child] : []),
-    ...findAll(child, test),
-  ]);
+  const out: Node[] = [];
+  collectAll(node, test, out);
+  return out;
 }
 
 export function textOf(node: Node): string {
