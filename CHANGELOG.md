@@ -6,6 +6,19 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-29
+
+_Faster CI, publish, and local checks with lazy block previews and shared caching._
+
+### Changed
+
+- `ci.yml` moves `bun run test` into a parallel `tests` job, runs lint checks in parallel, builds registries alongside the site, runs `check:a11y --no-build` and `bundle` in parallel, and updates `pages-bundle` to reuse `dist/registries` from the build artifact while polling npm packages concurrently.
+- `publish.yml` splits `bun run check` into parallel `lint`, `types`, `tests`, `kits`, `packed`, and `a11y` jobs before publishing, and restores the Bun install cache in `publish`.
+- `ci.yml` and `publish.yml` share a content-addressed `apps/site/dist` cache key via `.github/actions/site-dist-key`, and `cache-sweep.yml` caps stored `bun-install-*`, `dist-*`, and `site-dist-*` caches.
+- `scripts/check-all.ts` caps CI concurrency to 2-3 workers; `scripts/check-a11y.ts` caches `apps/site/dist` locally by input hash.
+- `apps/site` skips SSR for hidden Svelte demo tabs (`client:only="svelte"`) and switches `kit-astro.ts` and `kit-svelte.ts` to lazy dynamic imports.
+- `check:packed` shares one Astro fixture install across `check-fresh-package`, `check-third-party`, and `check-neutral`, copies `check-fixture`'s install instead of reinstalling, and uses copy-on-write directory clones when available.
+
 ## [0.6.5] - 2026-12-29
 
 _Rust-native TypeScript 7.1 toolchain, @sveltejs/package 4 layout, Bun-native init, and faster dev/check pipeline._
@@ -950,7 +963,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.5...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.6...HEAD
+[0.6.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.5...@hmziqrs/brand-core@0.6.6
 [0.6.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.4...@hmziqrs/brand-core@0.6.5
 [0.6.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.3...@hmziqrs/brand-core@0.6.4
 [0.6.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.2...@hmziqrs/brand-core@0.6.3

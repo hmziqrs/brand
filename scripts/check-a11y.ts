@@ -2,8 +2,10 @@ import AxeBuilder from "@axe-core/playwright";
 import axe, { type AxeResults, type ElementContext, type RunOptions } from "axe-core";
 import { Window as HappyWindow } from "happy-dom";
 import { chromium, type Browser, type Page } from "playwright";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lightWaivers } from "../packages/brand-core/src/color.ts";
 
@@ -49,13 +51,85 @@ const STATIC_RUN_OPTIONS: RunOptions = {
   },
 };
 
+const SITE_HASH_FILE = join(root, "apps/site/node_modules/.a11y-dist-hash");
+const SITE_INPUTS = [
+  "apps/site",
+  "packages/brand-core/dist",
+  "packages/brand-core/palette.css",
+  "packages/brand-core/system.css",
+  "packages/brand-core/messages",
+  "packages/brand-core/assets",
+  "packages/brand-astro/src",
+  "packages/brand-astro/dist",
+  "packages/brand-svelte/dist",
+  "packages/brand-roster",
+  "i18n",
+  "bun.lock",
+  "package.json",
+];
+const SKIP_DIRS = new Set(["dist", "dist.next", "dist.old", "node_modules", ".astro", "test", "cache"]);
+const SKIP_SUFFIXES = [".test.ts", ".test.js", ".spec.ts", ".spec.js", ".tsbuildinfo"];
+
+function* walkInputs(dir: string): Generator<string> {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || SKIP_DIRS.has(entry.name)) continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const rel = relative(root, path).split(sep).join("/");
+      if (rel === "apps/site/src/paraglide" || rel === "i18n/paraglide") continue;
+      yield* walkInputs(path);
+    } else if (!SKIP_SUFFIXES.some((suffix) => entry.name.endsWith(suffix))) {
+      yield path;
+    }
+  }
+}
+
+function siteInputHash(): string {
+  const files = SITE_INPUTS.flatMap((input) => {
+    const path = join(root, input);
+    const stats = statSync(path, { throwIfNoEntry: false });
+    if (stats === undefined) return [];
+    return stats.isDirectory() ? [...walkInputs(path)] : [path];
+  })
+    .map((file) => [relative(root, file).split(sep).join("/"), file] as const)
+    .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const hash = createHash("sha256");
+  for (const [name, file] of files) {
+    hash.update(name).update("\0").update(readFileSync(file)).update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function hasCachedSiteDist(): boolean {
+  return existsSync(join(dist, "index.html")) && existsSync(join(dist, "docs"));
+}
+
 async function build(): Promise<void> {
+  if (process.env.BRAND_ALREADY_BUILT !== "1") {
+    const ensure = Bun.spawn(["bun", join(root, "scripts/ensure-built.ts")], {
+      cwd: root,
+      stdout: "inherit",
+      stderr: "inherit",
+    });
+    if ((await ensure.exited) !== 0) throw new Error("ensure-built failed");
+  }
+  const hash = siteInputHash();
+  const cached = existsSync(SITE_HASH_FILE) ? readFileSync(SITE_HASH_FILE, "utf8").trim() : "";
+  if (cached === hash && hasCachedSiteDist()) {
+    console.log("check:a11y: reusing cached apps/site/dist");
+    return;
+  }
   const proc = Bun.spawn(["bun", "run", "--filter", "brand-site", "build"], {
     cwd: root,
+    env: { ...process.env, BRAND_ALREADY_BUILT: "1" },
     stdout: "inherit",
     stderr: "inherit",
   });
   if ((await proc.exited) !== 0) throw new Error("apps/site build failed");
+  if (siteInputHash() === hash) {
+    mkdirSync(dirname(SITE_HASH_FILE), { recursive: true });
+    writeFileSync(SITE_HASH_FILE, `${hash}\n`);
+  }
 }
 
 function changedFiles(): string[] {

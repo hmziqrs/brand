@@ -682,9 +682,9 @@ const islandsAstroSource = (): string =>
   [
     "---",
     'import Islands from "./islands.svelte";',
-    "const { demo } = Astro.props;",
+    "const { demo, ssr = true } = Astro.props;",
     "---",
-    "<Islands demo={demo} client:visible />",
+    '{ssr ? <Islands demo={demo} client:visible /> : <Islands demo={demo} client:only="svelte" />}',
     "",
   ].join("\n");
 
@@ -748,22 +748,18 @@ const piecesSchemaText = (): string => {
 const blockRegistryOutputs = (registry: ReturnType<typeof registryData>): { path: string; text: string }[] => {
   const blockNames = new Set(BLOCK_GROUPS.flatMap((group) => group.pieces));
   const byName = new Map(registry.pieces.map((piece) => [piece.name, piece] as const));
-  const astroImports: string[] = [];
   const astroEntries: string[] = [];
-  const svelteImports: string[] = [];
   const svelteEntries: string[] = [];
   for (const name of [...blockNames].sort()) {
     const piece = byName.get(name);
     if (piece?.astro?.file) {
-      astroImports.push(`import ${name} from "@hmziqrs/brand-astro/${piece.astro.file}";`);
-      astroEntries.push(`  ${name},`);
+      astroEntries.push(`  ${name}: () => import("@hmziqrs/brand-astro/${piece.astro.file}"),`);
     }
     if (
       piece?.svelte?.file &&
       (piece.svelte.file.startsWith("components/") || piece.svelte.file.startsWith("blocks/"))
     ) {
-      svelteImports.push(`import ${name} from "@hmziqrs/brand-svelte/${piece.svelte.file}";`);
-      svelteEntries.push(`  ${name},`);
+      svelteEntries.push(`  ${name}: () => import("@hmziqrs/brand-svelte/${piece.svelte.file}"),`);
     }
   }
   const blocksDir = join(root, "apps/site/src/components/blocks");
@@ -771,9 +767,7 @@ const blockRegistryOutputs = (registry: ReturnType<typeof registryData>): { path
     {
       path: join(blocksDir, "kit-astro.ts"),
       text: [
-        ...astroImports,
-        "",
-        "export const astroBlocks: Record<string, unknown> = {",
+        "export const astroBlocks: Record<string, () => Promise<{ default: unknown }>> = {",
         ...astroEntries,
         "};",
         "",
@@ -782,9 +776,7 @@ const blockRegistryOutputs = (registry: ReturnType<typeof registryData>): { path
     {
       path: join(blocksDir, "kit-svelte.ts"),
       text: [
-        ...svelteImports,
-        "",
-        "export const svelteBlocks: Record<string, unknown> = {",
+        "export const svelteBlocks: Record<string, () => Promise<{ default: unknown }>> = {",
         ...svelteEntries,
         "};",
         "",

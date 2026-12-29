@@ -8,7 +8,19 @@ on:
       days:
         description: "Delete caches unused for this many days"
         type: string
+        default: "1"
+      keep_bun:
+        description: "Keep newest N bun-install caches"
+        type: string
+        default: "2"
+      keep_dist:
+        description: "Keep newest N dist caches"
+        type: string
         default: "3"
+      keep_site_dist:
+        description: "Keep newest N site-dist caches"
+        type: string
+        default: "2"
 
 permissions:
   actions: write
@@ -23,16 +35,36 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      DAYS: ${{ inputs.days || '3' }}
+      DAYS: ${{ inputs.days || '1' }}
+      KEEP_BUN: ${{ inputs.keep_bun || '2' }}
+      KEEP_DIST: ${{ inputs.keep_dist || '3' }}
+      KEEP_SITE_DIST: ${{ inputs.keep_site_dist || '2' }}
     steps:
       - run: |
-          if [[ ! "$DAYS" =~ ^[0-9]+$ ]]; then
-            echo "Invalid days value: $DAYS" >&2
-            exit 1
-          fi
-          gh cache list --limit 1000 --json id,key,lastAccessedAt |
-            jq -r --argjson days "$DAYS" '.[] | select((.lastAccessedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < (now - $days * 86400)) | [.id, .key] | @tsv' |
-            while IFS=$'\t' read -r id key; do
-              echo "Deleting $key"
+          for value in "$DAYS" "$KEEP_BUN" "$KEEP_DIST" "$KEEP_SITE_DIST"; do
+            if [[ ! "$value" =~ ^[0-9]+$ ]]; then
+              echo "Invalid numeric input: $value" >&2
+              exit 1
+            fi
+          done
+          gh cache list --limit 1000 --json id,key,lastAccessedAt,sizeInBytes |
+            jq -r \
+              --argjson days "$DAYS" \
+              --argjson keep_bun "$KEEP_BUN" \
+              --argjson keep_dist "$KEEP_DIST" \
+              --argjson keep_site_dist "$KEEP_SITE_DIST" '
+              def stale: (.lastAccessedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < (now - $days * 86400);
+              def overflow($prefix; $keep):
+                sort_by(.lastAccessedAt) | reverse | map(select(.key | startswith($prefix))) | .[$keep:];
+              (overflow("bun-install-"; $keep_bun)
+                + overflow("dist-"; $keep_dist)
+                + overflow("site-dist-"; $keep_site_dist)
+                + map(select(stale)))
+              | unique_by(.id)
+              | .[]
+              | [.id, .key, .sizeInBytes]
+              | @tsv' |
+            while IFS=$'\t' read -r id key size; do
+              echo "Deleting $key ($size bytes)"
               gh cache delete "$id" || true
             done

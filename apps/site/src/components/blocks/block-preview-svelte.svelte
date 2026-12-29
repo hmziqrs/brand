@@ -8,7 +8,7 @@
 		slots,
 	}: { name: string; props: Record<string, unknown>; slots: Record<string, string> } = $props();
 
-	const Piece = $derived(svelteBlocks[name] as Component<Record<string, unknown>> | undefined);
+	const loader = $derived(svelteBlocks[name]);
 	const snippets = $derived(
 		Object.fromEntries(
 			Object.entries(slots).map(([slot, html]) => [
@@ -19,6 +19,9 @@
 	);
 </script>
 
-{#if Piece}
-	<Piece {...props} {...snippets} />
+{#if loader}
+	{#await loader() then mod}
+		{@const Piece = mod.default as Component<Record<string, unknown>>}
+		<Piece {...props} {...snippets} />
+	{/await}
 {/if}

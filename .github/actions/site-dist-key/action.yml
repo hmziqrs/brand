@@ -1,0 +1,30 @@
+name: Compute site dist cache key
+description: Computes a content-addressed cache key for apps/site/dist from git tree hashes.
+
+outputs:
+  key:
+    description: Cache key for apps/site/dist
+    value: ${{ steps.key.outputs.key }}
+
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      run: |
+        inputs=$(git rev-parse \
+          HEAD:apps/site \
+          HEAD:packages/brand-core/src \
+          HEAD:packages/brand-core/palette.css \
+          HEAD:packages/brand-core/system.css \
+          HEAD:packages/brand-core/messages \
+          HEAD:packages/brand-astro/src \
+          HEAD:packages/brand-astro/integration \
+          HEAD:packages/brand-svelte/src \
+          HEAD:packages/brand-roster \
+          HEAD:i18n \
+          HEAD:assets/fonts \
+          HEAD:assets/social/source \
+          HEAD:bun.lock \
+          HEAD:package.json)
+        echo "key=site-dist-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"

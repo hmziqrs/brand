@@ -1,6 +1,14 @@
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { assertInstalled, freshSite, packageManifest, resolveCatalogVersion, root, walk } from "./fresh-site-lib.ts";
+import {
+  assertInstalled,
+  cloneOrCopyDir,
+  freshSite,
+  packageManifest,
+  resolveCatalogVersion,
+  root,
+  walk,
+} from "./fresh-site-lib.ts";
 
 const keep = process.argv.includes("--keep");
 const fresh = freshSite({ prefix: "brand-fresh-package-", name: "brand-fresh-package", keep });
@@ -188,7 +196,7 @@ for (const runtime of ["node", "bun"]) {
     writeTo(initDir, "src/lint-bad.ts", "export const value: any = 1\n");
     writeTo(initDir, "src/lint-clean.ts", "export function add(a: number): number {\n  return a + 1\n}\n");
     writeTo(initDir, "src/comment-bad.ts", "// plain comment\nexport const value = 1\n");
-    fresh.run("bun", ["install"], initDir);
+    cloneOrCopyDir(join(checkDir, "node_modules"), join(initDir, "node_modules"));
     assertInstalled(initDir, ["@hmziqrs/brand-check"], (message) => fresh.fail(message));
   }
   const initBin = join(initDir, "node_modules/@hmziqrs/brand-check/dist/bin/hmziq-brand.js");

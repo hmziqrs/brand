@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { exec, packPackages, root } from "./fresh-site-lib.ts";
+import { exec, installFreshBase, packPackages, root } from "./fresh-site-lib.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "brand-packed-"));
 const fail = (message: string): never => {
@@ -16,15 +16,18 @@ const run = (command: string, args: string[], cwd: string): string => {
 };
 
 const checks = ["check-fresh-package", "check-third-party", "check-neutral", "check-exports", "check-i18n-fixture"];
-packPackages(dir, run, fail);
+const tarballs = packPackages(dir, run, fail);
 console.log(`Packed once in ${(performance.now() / 1000).toFixed(1)}s.`);
+const installStarted = performance.now();
+const freshNodeModules = installFreshBase(dir, tarballs, run);
+console.log(`Installed shared fresh fixture once in ${((performance.now() - installStarted) / 1000).toFixed(1)}s.`);
 
 const results = await Promise.all(
   checks.map(async (name) => {
     const started = performance.now();
     const proc = Bun.spawn(["bun", join(root, "scripts", `${name}.ts`)], {
       cwd: root,
-      env: { ...process.env, BRAND_TARBALLS: dir },
+      env: { ...process.env, BRAND_TARBALLS: dir, BRAND_FRESH_NODE_MODULES: freshNodeModules },
       stdout: "pipe",
       stderr: "pipe",
     });

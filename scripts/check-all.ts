@@ -1,8 +1,9 @@
+import { cpus } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const CONCURRENCY = 6;
+const CONCURRENCY = process.env.CI === "true" ? Math.max(2, Math.min(3, cpus().length)) : 6;
 
 type Task = {
   name: string;

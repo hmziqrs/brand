@@ -8,12 +8,129 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 concurrency:
   group: publish
   cancel-in-progress: false
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          save-cache: "true"
+          with-node: "true"
+      - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
+      - name: Run lint checks in parallel
+        run: |
+          set -u
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          names=()
+          pids=()
+          launch() {
+            local name="$1"
+            shift
+            names+=("$name")
+            ( "$@" >"$tmp/$name.log" 2>&1 ) &
+            pids+=($!)
+          }
+          launch check-fmt bun run check:fmt
+          launch bun-lint bun lint --no-script --type-aware --deny-warnings --report-unused-disable-directives-severity=error
+          launch lint-brand bun scripts/lint-brand.ts
+          launch check-i18n bun run check:i18n
+          launch check-docs bun run check:docs
+          launch check-families bun run check:families
+          launch check-parity bun run check:parity
+          launch check-registries bun run check:registries
+          launch check-contrast bun run check:contrast
+          launch check-assets bun run check:assets
+          launch check-shader-posters bun run check:shader-posters
+          failed=0
+          for i in "${!pids[@]}"; do
+            if ! wait "${pids[$i]}"; then
+              echo "::error::${names[$i]} failed"
+              failed=1
+            fi
+            cat "$tmp/${names[$i]}.log"
+          done
+          exit "$failed"
+
+  types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun scripts/ensure-built.ts
+      - run: bun run --parallel typecheck:ts typecheck:kit typecheck:app typecheck:site
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          with-node: "true"
+      - run: bun run test
+
+  kits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
+      - run: bun run --parallel check:kit:svelte check:kit:app
+      - run: bun run check:markup
+
+  packed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          with-node: "true"
+      - run: bun run check:packed
+
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - id: site-key
+        uses: ./.github/actions/site-dist-key
+      - id: site-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: apps/site/dist
+          key: ${{ steps.site-key.outputs.key }}
+      - if: steps.site-cache.outputs.cache-hit != 'true'
+        name: Build the site
+        run: bun run --cwd apps/site-deploy build:site
+      - if: steps.site-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: apps/site/dist
+          key: ${{ steps.site-key.outputs.key }}
+      - run: bun run check:a11y --no-build
+
   publish:
+    needs: [lint, types, tests, kits, packed, a11y]
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -42,10 +159,17 @@ jobs:
           # why: npm trusted publishing needs npm 11.5.1 or newer, which Node 24 ships.
           registry-url: "https://registry.npmjs.org"
 
-      - run: bun install --frozen-lockfile
+      - id: bun-key
+        run: echo "bun=bun-install-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum bun.lock | cut -c1-40)" >> "$GITHUB_OUTPUT"
 
-      - name: Check
-        run: bun run check
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ steps.bun-key.outputs.bun }}
+          restore-keys: |
+            bun-install-${{ runner.os }}-${{ runner.arch }}-
+
+      - run: bun install --frozen-lockfile
 
       - name: Git identity
         run: |

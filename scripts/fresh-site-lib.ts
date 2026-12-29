@@ -1,4 +1,5 @@
 import {
+  cpSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -201,6 +202,61 @@ export function freshInlangSettings(packs: readonly string[] = FRESH_PACKS): str
   )}\n`;
 }
 
+function freshSiteManifest(name: string, tarballs: Record<string, string>): Record<string, unknown> {
+  const repo = packageManifest(root);
+  const astroKit = packageManifest(join(root, "packages/brand-astro"));
+  const pin = (dep: string): string =>
+    resolveCatalogVersion(astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep], dep) ?? "latest";
+  const rootPin = (dep: string): string => {
+    const version = repo.devDependencies?.[dep];
+    return version !== undefined ? (resolveCatalogVersion(version, dep) ?? version) : pin(dep);
+  };
+  return {
+    name,
+    private: true,
+    type: "module",
+    scripts: { build: "astro build" },
+    imports: { "#brand/*": "@hmziqrs/brand-astro/*" },
+    dependencies: {
+      "@hmziqrs/brand-astro": tarballs["@hmziqrs/brand-astro"],
+      "@hmziqrs/brand-check": tarballs["@hmziqrs/brand-check"],
+      "@hmziqrs/brand-core": tarballs["@hmziqrs/brand-core"],
+      astro: pin("astro"),
+      tailwindcss: pin("tailwindcss"),
+      "@tailwindcss/vite": pin("@tailwindcss/vite"),
+      "@inlang/paraglide-js": rootPin("@inlang/paraglide-js"),
+      "@inlang/plugin-message-format": rootPin("@inlang/plugin-message-format"),
+    },
+    overrides: {
+      "@hmziqrs/brand-core": tarballs["@hmziqrs/brand-core"],
+      "@hmziqrs/brand-check": tarballs["@hmziqrs/brand-check"],
+    },
+  };
+}
+
+export function installFreshBase(
+  dir: string,
+  tarballs: Record<string, string>,
+  run: (command: string, args: string[], cwd: string) => string,
+): string {
+  const baseDir = join(dir, "fresh-base");
+  mkdirSync(baseDir, { recursive: true });
+  writeFileSync(
+    join(baseDir, "package.json"),
+    JSON.stringify(freshSiteManifest("brand-fresh-base", tarballs), null, 2),
+  );
+  run("bun", ["install"], baseDir);
+  return join(baseDir, "node_modules");
+}
+
+export function cloneOrCopyDir(source: string, dest: string): void {
+  const args = process.platform === "darwin" ? ["-Rc", source, dest] : ["-a", "--reflink=auto", source, dest];
+  const result = Bun.spawnSync(["cp", ...args], { stdout: "ignore", stderr: "ignore" });
+  if (result.exitCode === 0) return;
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(source, dest, { recursive: true, verbatimSymlinks: true });
+}
+
 export function freshSite(options: { prefix: string; name: string; keep: boolean }): FreshSite {
   const { keep } = options;
   let temp = "";
@@ -226,52 +282,22 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
   const packed = process.env.BRAND_TARBALLS;
   const tarballs = packed ? readPackedTarballs(packed) : packPackages(join(temp, "tarballs"), run, fail);
 
-  const repo = packageManifest(root);
-  const astroKit = packageManifest(join(root, "packages/brand-astro"));
-  const pin = (dep: string): string =>
-    resolveCatalogVersion(astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep], dep) ?? "latest";
-  const rootPin = (dep: string): string => {
-    const version = repo.devDependencies?.[dep];
-    return version !== undefined ? (resolveCatalogVersion(version, dep) ?? version) : pin(dep);
-  };
   const write = (path: string, text: string) => {
     mkdirSync(dirname(join(app, path)), { recursive: true });
     writeFileSync(join(app, path), text);
   };
-  write(
-    "package.json",
-    JSON.stringify(
-      {
-        name: options.name,
-        private: true,
-        type: "module",
-        scripts: { build: "astro build" },
-        imports: { "#brand/*": "@hmziqrs/brand-astro/*" },
-        dependencies: {
-          "@hmziqrs/brand-astro": tarballs["@hmziqrs/brand-astro"],
-          "@hmziqrs/brand-check": tarballs["@hmziqrs/brand-check"],
-          "@hmziqrs/brand-core": tarballs["@hmziqrs/brand-core"],
-          astro: pin("astro"),
-          tailwindcss: pin("tailwindcss"),
-          "@tailwindcss/vite": pin("@tailwindcss/vite"),
-          "@inlang/paraglide-js": rootPin("@inlang/paraglide-js"),
-          "@inlang/plugin-message-format": rootPin("@inlang/plugin-message-format"),
-        },
-        overrides: {
-          "@hmziqrs/brand-core": tarballs["@hmziqrs/brand-core"],
-          "@hmziqrs/brand-check": tarballs["@hmziqrs/brand-check"],
-        },
-      },
-      null,
-      2,
-    ),
-  );
+  write("package.json", JSON.stringify(freshSiteManifest(options.name, tarballs), null, 2));
   write("src/styles/global.css", `@import "tailwindcss";\n@import "#brand/styles/index.css";\n`);
   write("project.inlang/settings.json", freshInlangSettings());
   write("messages/en.json", `{ "$schema": "https://inlang.com/schema/inlang-message-format" }\n`);
 
   console.log(`Fresh package site at ${temp}`);
-  run("bun", ["install"], app);
+  const sharedNodeModules = process.env.BRAND_FRESH_NODE_MODULES;
+  if (sharedNodeModules && existsSync(sharedNodeModules)) {
+    cloneOrCopyDir(sharedNodeModules, join(app, "node_modules"));
+  } else {
+    run("bun", ["install"], app);
+  }
 
   return {
     temp,

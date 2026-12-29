@@ -22,7 +22,8 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const Piece = astroBlocks[entry.name] as Renderer | undefined;
+const loader = astroBlocks[entry.name];
+const Piece = loader ? ((await loader()).default as Renderer | undefined) : undefined;
 const previews = [{ label: undefined, caption: "", fixture: entry.fixture }, ...entry.variants].map(({ label, caption, fixture }) => ({
   label,
   caption,

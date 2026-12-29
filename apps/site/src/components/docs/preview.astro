@@ -84,7 +84,7 @@ const width = [
         )}
         {Islands && svelteSource !== undefined && (
           <div data-kit="svelte" hidden={AstroDemo !== undefined} inert={AstroDemo !== undefined}>
-            <Islands demo={name} />
+            <Islands demo={name} ssr={AstroDemo === undefined} />
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 ---
 import Islands from "./islands.svelte";
-const { demo } = Astro.props;
+const { demo, ssr = true } = Astro.props;
 ---
-<Islands demo={demo} client:visible />
+{ssr ? <Islands demo={demo} client:visible /> : <Islands demo={demo} client:only="svelte" />}

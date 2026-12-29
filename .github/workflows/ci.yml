@@ -62,16 +62,50 @@ jobs:
           save-cache: "true"
           with-node: "true"
       - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
-      - run: bun run check:fmt
-      - run: bun lint --no-script --type-aware --deny-warnings --report-unused-disable-directives-severity=error && bun scripts/lint-brand.ts
-      - run: bun run check:i18n
-      - run: bun run check:docs
-      - run: bun run check:families
+      - name: Run lint checks in parallel
+        run: |
+          set -u
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          names=()
+          pids=()
+          launch() {
+            local name="$1"
+            shift
+            names+=("$name")
+            ( "$@" >"$tmp/$name.log" 2>&1 ) &
+            pids+=($!)
+          }
+          launch check-fmt bun run check:fmt
+          launch bun-lint bun lint --no-script --type-aware --deny-warnings --report-unused-disable-directives-severity=error
+          launch lint-brand bun scripts/lint-brand.ts
+          launch check-i18n bun run check:i18n
+          launch check-docs bun run check:docs
+          launch check-families bun run check:families
+          launch check-parity bun run check:parity
+          launch check-registries bun run check:registries
+          launch check-contrast bun run check:contrast
+          launch check-assets bun run check:assets
+          failed=0
+          for i in "${!pids[@]}"; do
+            if ! wait "${pids[$i]}"; then
+              echo "::error::${names[$i]} failed"
+              failed=1
+            fi
+            cat "$tmp/${names[$i]}.log"
+          done
+          exit "$failed"
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          with-node: "true"
       - run: bun run test
-      - run: bun run check:parity
-      - run: bun run check:registries
-      - run: bun run check:contrast
-      - run: bun run check:assets
 
   types:
     runs-on: ubuntu-latest
@@ -151,11 +185,70 @@ jobs:
       - uses: ./.github/actions/setup
       - id: key
         run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
-      - name: Build the site
-        run: bun run --cwd apps/site-deploy build:site
-      - run: bun run check:a11y --no-build
-      - run: bun run --cwd apps/site-deploy bundle
-      - run: bun run registry:build
+      - id: site-key
+        uses: ./.github/actions/site-dist-key
+      - id: site-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: apps/site/dist
+          key: ${{ steps.site-key.outputs.key }}
+      - name: Build site and registries
+        run: |
+          set -u
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          pids=()
+          names=()
+          launch() {
+            local name="$1"
+            shift
+            names+=("$name")
+            ( "$@" >"$tmp/$name.log" 2>&1 ) &
+            pids+=($!)
+          }
+          if [ "${{ steps.site-cache.outputs.cache-hit }}" != "true" ]; then
+            launch build-site bun run --cwd apps/site-deploy build:site
+          fi
+          launch registry-build bun run registry:build
+          failed=0
+          for i in "${!pids[@]}"; do
+            if ! wait "${pids[$i]}"; then
+              echo "::error::${names[$i]} failed"
+              failed=1
+            fi
+            cat "$tmp/${names[$i]}.log"
+          done
+          exit "$failed"
+      - if: steps.site-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: apps/site/dist
+          key: ${{ steps.site-key.outputs.key }}
+      - name: Run a11y and bundle in parallel
+        run: |
+          set -u
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          pids=()
+          names=()
+          launch() {
+            local name="$1"
+            shift
+            names+=("$name")
+            ( "$@" >"$tmp/$name.log" 2>&1 ) &
+            pids+=($!)
+          }
+          launch check-a11y bun run check:a11y --no-build
+          launch bundle bun run --cwd apps/site-deploy bundle
+          failed=0
+          for i in "${!pids[@]}"; do
+            if ! wait "${pids[$i]}"; then
+              echo "::error::${names[$i]} failed"
+              failed=1
+            fi
+            cat "$tmp/${names[$i]}.log"
+          done
+          exit "$failed"
       - if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v7
         with:
@@ -170,7 +263,7 @@ jobs:
           compression-level: 1
 
   deploy-verified:
-    needs: [plan, lint, types]
+    needs: [plan, lint, types, tests]
     if: needs.plan.outputs.verified-run != ''
     runs-on: ubuntu-latest
     environment: cloudflare
@@ -188,7 +281,7 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
-    needs: [plan, lint, types, kits, starters, packed, fresh-copy, build]
+    needs: [plan, lint, types, tests, kits, starters, packed, fresh-copy, build]
     if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && needs.plan.outputs.verified-run == ''
     runs-on: ubuntu-latest
     environment: cloudflare
@@ -206,7 +299,7 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   pages-bundle:
-    needs: [plan, lint, types, kits, starters, packed, fresh-copy, build]
+    needs: [plan, lint, types, tests, kits, starters, packed, fresh-copy, build]
     if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     outputs:
@@ -229,31 +322,35 @@ jobs:
             exit 0
           fi
           # why: npm can take several minutes to serve a version it has accepted.
+          pids=()
           for name in brand-core brand-textures brand-check brand-astro brand-svelte; do
-            status=""
-            for _ in $(seq 40); do
-              status=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2f$name/$version")
-              [ "$status" = 200 ] && break
-              sleep 15
-            done
-            if [ "$status" != 200 ]; then
+            (
+              status=""
+              for _ in $(seq 40); do
+                status=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2f$name/$version")
+                [ "$status" = 200 ] && exit 0
+                sleep 15
+              done
               echo "::error::npm answers HTTP $status for @hmziqrs/$name@$version, so the registries were not updated"
               exit 1
-            fi
+            ) &
+            pids+=($!)
           done
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          failed=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || failed=1
+          done
+          [ "$failed" -eq 0 ] || exit 1
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - if: steps.release.outputs.ready == 'true'
-        uses: actions/checkout@v7
+        uses: actions/download-artifact@v8
         with:
-          persist-credentials: false
-          ref: refs/tags/${{ steps.release.outputs.tag }}
+          name: site-${{ needs.build.outputs.tree || github.event.head_commit.tree_id }}
+          run-id: ${{ needs.plan.outputs.verified-run || github.run_id }}
+          github-token: ${{ github.token }}
       - if: steps.release.outputs.ready == 'true'
-        uses: ./.github/actions/setup
-      - if: steps.release.outputs.ready == 'true'
-        name: Build the registries from the release
+        name: Stage the registries from the build artifact
         run: |
-          bun run registry:build
           mkdir -p pages
           cp -R dist/registries/r pages/r
           cp dist/registries/theme.css pages/theme.css
