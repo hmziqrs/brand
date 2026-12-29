@@ -36,6 +36,7 @@ runs:
         name: ${{ inputs.artifact }}
         run-id: ${{ inputs.run-id }}
         github-token: ${{ github.token }}
+        path: apps/site-deploy/.cloudflare/output
     - if: steps.tip.outputs.current == 'true'
       shell: bash
       run: bun install --frozen-lockfile --ignore-scripts --filter brand-site-deploy
