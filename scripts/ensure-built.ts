@@ -115,7 +115,10 @@ const targets: readonly Target[] = [
     inputs: ["src/lib", "static", "package.json", "tsconfig.json", "svelte.config.js", "vite.config.ts"],
     dtsInputs: ["../brand-core/dist"],
     toolPkg: "@sveltejs/package",
-    steps: [["x", "svelte-package", "-o", stage]],
+    steps: [
+      ["x", "svelte-kit", "sync"],
+      ["x", "svelte-package", "-o", stage],
+    ],
     cleanStaged: cleanSvelteStaged,
   },
 ];
