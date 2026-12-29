@@ -54,6 +54,7 @@ runs:
           HEAD:packages/brand-svelte/vite.config.ts \
           HEAD:assets/fonts \
           HEAD:assets/social/source \
+          HEAD:i18n \
           HEAD:scripts/ensure-built.ts \
           HEAD:bun.lock \
           HEAD:package.json)
@@ -73,8 +74,17 @@ runs:
           packages/brand-core/.social
           packages/brand-check/dist
           packages/brand-astro/dist
+          packages/brand-astro/registry.json
           packages/brand-svelte/dist
+          packages/brand-svelte/registry.json
+          packages/brand-roster/registry.json
           packages/brand-roster/cli-registry-*.json
+          apps/site/src/data/props.json
+          apps/site/src/data/llms.txt
+          i18n/paraglide
+          apps/site/src/paraglide
+          boilerplates/astro-app/src/paraglide
+          boilerplates/svelte-app/src/lib/paraglide
         key: ${{ steps.key.outputs.dist }}
     - shell: bash
       env:
@@ -94,6 +104,15 @@ runs:
           packages/brand-core/.social
           packages/brand-check/dist
           packages/brand-astro/dist
+          packages/brand-astro/registry.json
           packages/brand-svelte/dist
+          packages/brand-svelte/registry.json
+          packages/brand-roster/registry.json
           packages/brand-roster/cli-registry-*.json
+          apps/site/src/data/props.json
+          apps/site/src/data/llms.txt
+          i18n/paraglide
+          apps/site/src/paraglide
+          boilerplates/astro-app/src/paraglide
+          boilerplates/svelte-app/src/lib/paraglide
         key: ${{ steps.key.outputs.dist }}
