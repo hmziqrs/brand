@@ -242,9 +242,9 @@ jobs:
       - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts --only=svelte
       - run: |
           set -eu
-          (cd packages/brand-svelte && ../../node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings) &
+          (cd packages/brand-svelte && ./node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings) &
           p1=$!
-          (cd boilerplates/svelte-app && ../../node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings) &
+          (cd boilerplates/svelte-app && ./node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings) &
           p2=$!
           failed=0
           wait "$p1" || failed=1

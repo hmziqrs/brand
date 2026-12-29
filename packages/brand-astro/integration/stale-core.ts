@@ -46,8 +46,23 @@ function coreInputList(): (readonly [string, string])[] {
     .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
-function coreSourceStat(inputs: readonly (readonly [string, string])[]): string | undefined {
+function coreToolSalt(): string {
+  for (const base of [coreRoot, join(coreRoot, "../..")]) {
+    const manifest = join(base, "node_modules", "tsdown", "package.json");
+    if (!existsSync(manifest)) continue;
+    try {
+      const version = (JSON.parse(readFileSync(manifest, "utf8")) as { version?: string }).version ?? "";
+      return `tsdown@${version}`;
+    } catch {
+      return "tsdown@";
+    }
+  }
+  return "tsdown@";
+}
+
+function coreSourceStat(inputs: readonly (readonly [string, string])[], salt: string): string | undefined {
   const hash = createHash("sha256");
+  if (salt) hash.update(salt).update("\0");
   for (const [name, file] of inputs) {
     const stats = statSync(file, { throwIfNoEntry: false });
     if (stats === undefined) return undefined;
@@ -56,8 +71,9 @@ function coreSourceStat(inputs: readonly (readonly [string, string])[]): string 
   return hash.digest("hex");
 }
 
-function coreSourceHash(inputs: readonly (readonly [string, string])[]): string {
+function coreSourceHash(inputs: readonly (readonly [string, string])[], salt: string): string {
   const hash = createHash("sha256");
+  if (salt) hash.update(salt).update("\0");
   for (const [name, file] of inputs) hash.update(name).update("\0").update(readFileSync(file)).update("\0");
   return hash.digest("hex");
 }
@@ -102,13 +118,14 @@ export function staleCore(
     if (options.fast && !coreInputsNewerThan(statSync(stamp).mtimeMs)) return null;
     const statStamp = join(dist, ".source-stat");
     const inputs = coreInputList();
+    const salt = coreToolSalt();
     if (existsSync(statStamp)) {
       const recordedStat = readFileSync(statStamp, "utf8").trim();
-      const currentStat = coreSourceStat(inputs);
+      const currentStat = coreSourceStat(inputs, salt);
       if (currentStat !== undefined && recordedStat === currentStat) return null;
     }
     const recorded = readFileSync(stamp, "utf8").trim();
-    return recorded === coreSourceHash(inputs) ? null : { hash: true };
+    return recorded === coreSourceHash(inputs, salt) ? null : { hash: true };
   }
   let built = Infinity;
   walk(dist, (path, mtime) => {
