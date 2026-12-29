@@ -43,6 +43,15 @@ const covers: { name: string; file: string }[] =
 
 const defaults = { ...coverLook, pad: signed.pad };
 
+const coverBytes = new Map<string, Buffer>();
+const readCover = (file: string): Buffer => {
+  const hit = coverBytes.get(file);
+  if (hit) return hit;
+  const bytes = readFileSync(file);
+  coverBytes.set(file, bytes);
+  return bytes;
+};
+
 function card(q: URLSearchParams): Buffer {
   const look: Record<string, number> = {};
   for (const key of Object.keys(coverLook)) {
@@ -51,7 +60,7 @@ function card(q: URLSearchParams): Buffer {
   }
   const chosen = covers.find((c) => c.name === q.get("cover")) ?? covers[0];
   const cover = chosen
-    ? { data: readFileSync(chosen.file), mime: types[extname(chosen.file).toLowerCase()] ?? "image/png", look }
+    ? { data: readCover(chosen.file), mime: types[extname(chosen.file).toLowerCase()] ?? "image/png", look }
     : undefined;
   const pad = q.has("pad") ? Number(q.get("pad")) : undefined;
   return signedCard(ctx, page, {

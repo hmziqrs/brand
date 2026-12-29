@@ -56,8 +56,12 @@ const markdown = mdsvex({
 export default defineConfig({
   resolve: { alias: { $brand: brand } },
   server: { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url))] } },
+  optimizeDeps: {
+    exclude: ["simple-icons"],
+  },
   build: {
     cssTarget: ["chrome120", "safari16.4", "firefox120"],
+    assetsInlineLimit: (filePath) => (filePath.endsWith(".woff2") || filePath.endsWith(".woff") ? false : undefined),
   },
   ssr: {
     external: ["@resvg/resvg-js"],

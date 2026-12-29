@@ -122,18 +122,22 @@ export async function packFiles(ctx: FullCtx, site: PackSite): Promise<Record<st
     return fullBleed(ctx, page, symbol ?? "", { size, content }, texture);
   };
 
-  const faviconPngs = await Promise.all(settings.faviconPngSizes.map((s) => png(ctx, renderTileSvg(s), s)));
-  const androidEntries = await Promise.all(
-    settings.androidSizes.map(async (s) => [`icon-${s}.png`, await png(ctx, renderTileSvg(s), s)] as const),
-  );
+  const [faviconPngs, androidEntries, appleTouchPng, maskablePng] = await Promise.all([
+    Promise.all(settings.faviconPngSizes.map((s) => png(ctx, renderTileSvg(s), s))),
+    Promise.all(
+      settings.androidSizes.map(async (s) => [`icon-${s}.png`, await png(ctx, renderTileSvg(s), s)] as const),
+    ),
+    renderFullBleed(settings.appleTouch),
+    renderFullBleed(settings.maskable),
+  ]);
   const files: Record<string, Buffer | string> = {
     "favicon.svg": renderTileSvg(settings.faviconViewBox),
     ...(skipLight ? {} : { "favicon-light.svg": renderTileSvg(settings.faviconViewBox, swappedPage(page), null) }),
     ...Object.fromEntries(settings.faviconPngSizes.map((s, i) => [`favicon-${s}.png`, faviconPngs[i]])),
     "favicon.ico": await ctx.pngToIco(faviconPngs),
-    "apple-touch-icon.png": await renderFullBleed(settings.appleTouch),
+    "apple-touch-icon.png": appleTouchPng,
     ...Object.fromEntries(androidEntries),
-    "maskable-512.png": await renderFullBleed(settings.maskable),
+    "maskable-512.png": maskablePng,
     "site.webmanifest": `${JSON.stringify(
       {
         name: site.name,

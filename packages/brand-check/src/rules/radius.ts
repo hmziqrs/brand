@@ -1,5 +1,6 @@
 import { blankComments, classLists, splitToken, utilityOf } from "../classes.ts";
 import { lineAt } from "../files.ts";
+import { readTagEnd, voidTags } from "../markup.ts";
 import { regions } from "./i18n.ts";
 import type { Finding } from "../types.ts";
 
@@ -97,23 +98,6 @@ function expectedToken(outer: string, inset: number): { token: string; px: numbe
   return undefined;
 }
 
-const voidTags = new Set([
-  "area",
-  "base",
-  "br",
-  "col",
-  "embed",
-  "hr",
-  "img",
-  "input",
-  "link",
-  "meta",
-  "param",
-  "source",
-  "track",
-  "wbr",
-]);
-
 type OpenTag = { name: string; radius?: RadiusHit; inset?: number };
 type Tag = { start: number; end: number; closing: boolean; name: string; selfClosing: boolean; raw: string };
 
@@ -134,23 +118,6 @@ function tagHead(src: string, at: number): { closing: boolean; name: string; att
   return { closing, name: src.slice(start, end), attrStart: end };
 }
 
-function findTagEnd(src: string, from: number): number {
-  let quote = "";
-  let braces = 0;
-  for (let i = from; i < src.length; i++) {
-    const c = src[i] ?? "";
-    if (quote) {
-      if (c === quote) quote = "";
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") quote = c;
-    else if (c === "{") braces++;
-    else if (c === "}") braces = Math.max(0, braces - 1);
-    else if (c === ">" && braces === 0) return i;
-  }
-  return -1;
-}
-
 function nextTag(src: string, from: number): Tag | undefined {
   let i = from;
   while (i < src.length) {
@@ -166,10 +133,10 @@ function nextTag(src: string, from: number): Tag | undefined {
       i = at + 1;
       continue;
     }
-    const end = findTagEnd(src, head.attrStart);
-    if (end < 0) return undefined;
-    const raw = src.slice(at, end + 1);
-    return { start: at, end: end + 1, closing: head.closing, name: head.name, selfClosing: /\/\s*>$/.test(raw), raw };
+    const end = readTagEnd(src, head.attrStart);
+    if (end >= src.length && src[end - 1] !== ">") return undefined;
+    const raw = src.slice(at, end);
+    return { start: at, end, closing: head.closing, name: head.name, selfClosing: /\/\s*>$/.test(raw), raw };
   }
   return undefined;
 }
@@ -216,7 +183,7 @@ function pushTag(stack: OpenTag[], tag: Tag, radius: RadiusHit | undefined, inse
 }
 
 export function radiusNesting(file: string, source: string): Finding[] {
-  if (!/\.(?:svelte|astro|html)$/.test(file)) return [];
+  if (!/\.(?:svelte|astro|html)$/.test(file) || !source.includes("rounded-")) return [];
   const clean = blankComments(file, source);
   const markup = regions(file, clean).markup;
   const found: Finding[] = [];

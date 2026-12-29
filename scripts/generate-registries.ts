@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveCatalogVersion } from "./fresh-site-lib.ts";
@@ -12,7 +12,6 @@ import {
   REGISTRY_BASE,
   serializeJson,
   walkFiles,
-  writeJson,
   abs,
   rel,
   type BuildConfig,
@@ -234,8 +233,13 @@ function labelItems(_items: { name: string }[], pieceSeeds: PieceSeed[], stockSe
 }
 
 function emit(path: string, registry: unknown): void {
-  if (!checkOnly) writeJson(path, registry);
-  else if (readFileSync(path, "utf8") !== serializeJson(registry)) stale.push(rel(root, path));
+  const next = serializeJson(registry);
+  const same = existsSync(path) && readFileSync(path, "utf8") === next;
+  if (!checkOnly) {
+    if (!same) writeFileSync(path, next);
+  } else if (!same) {
+    stale.push(rel(root, path));
+  }
 }
 
 function generateSvelte(): number {

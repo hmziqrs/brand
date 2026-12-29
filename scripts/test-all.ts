@@ -19,9 +19,9 @@ function formatMs(ms: number): string {
   return `${(ms / 1000).toFixed(1)}s`;
 }
 
-async function runTask(task: Task): Promise<TaskResult> {
+async function runTask(task: Task, env?: Record<string, string | undefined>): Promise<TaskResult> {
   const started = performance.now();
-  const proc = Bun.spawn([...task.command], { cwd: root, stdout: "pipe", stderr: "pipe" });
+  const proc = Bun.spawn([...task.command], { cwd: root, env: env ?? process.env, stdout: "pipe", stderr: "pipe" });
   const [stdout, stderr, code] = await Promise.all([
     new Response(proc.stdout).text(),
     new Response(proc.stderr).text(),
@@ -56,9 +56,10 @@ const built = await runTask({ name: "ensure-built", command: ["bun", "scripts/en
 reportTask(built);
 if (built.code !== 0) process.exit(built.code);
 
+const childEnv = { ...process.env, BRAND_ALREADY_BUILT: "1" };
 const results = await Promise.all(
   tasks.map(async (task) => {
-    const result = await runTask(task);
+    const result = await runTask(task, childEnv);
     reportTask(result);
     return result;
   }),

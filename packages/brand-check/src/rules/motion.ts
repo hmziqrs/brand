@@ -47,7 +47,7 @@ function scanClassToken(file: string, line: number, token: string): Finding[] {
 }
 
 function utilities(file: string, source: string): Finding[] {
-  if (/\.tsx?$/.test(file) && !file.endsWith(".tsx")) return [];
+  if ((/\.tsx?$/.test(file) && !file.endsWith(".tsx")) || !source.includes(":")) return [];
   const found: Finding[] = [];
   for (const list of classLists(source)) {
     for (const part of list.parts) {
@@ -97,6 +97,7 @@ function scanCssBlock(file: string, source: string, text: string, offset: number
 
 function css(file: string, source: string): Finding[] {
   if (/\.tsx?$/.test(file)) return [];
+  if (!file.endsWith(".css") && !source.includes("<style") && !source.includes("<STYLE")) return [];
   const regions: [number, number][] = file.endsWith(".css")
     ? [[0, source.length]]
     : [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m): [number, number] => [
@@ -107,6 +108,7 @@ function css(file: string, source: string): Finding[] {
 }
 
 function animations(file: string, source: string): Finding[] {
+  if (!source.includes("zoom-") && !source.includes("slide-")) return [];
   const found: Finding[] = [];
   source.split("\n").forEach((line, i) => {
     for (const token of line.split(/[\s"'`{}(),]+/)) {

@@ -7,7 +7,7 @@ export default defineConfig({
     domains: ["brand.hmziq.rs"],
     workersDev: false,
     assets: {
-      htmlHandling: "auto-trailing-slash",
+      htmlHandling: "force-trailing-slash",
       notFoundHandling: "404-page",
     },
   },

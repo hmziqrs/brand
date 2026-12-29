@@ -11,7 +11,7 @@ import { coreRoot } from "./paths.ts";
 import type { AstroConfig, AstroIntegrationLogger } from "astro";
 import type { ConfigUpdate } from "./types.ts";
 
-export const corePlugins = (): RehypePlugins => [headingAnchor, callout, fileTree, flow, codeMeta, table];
+export const corePlugins = (): RehypePlugins => [headingAnchor, callout, fileTree, flow, table, codeMeta];
 
 export function kitVersion(): string {
   const { version } = JSON.parse(readFileSync(join(coreRoot, "package.json"), "utf8")) as { version: string };

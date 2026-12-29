@@ -42,6 +42,7 @@ type Ctx = {
   base: string;
   locales: string[];
   sources: Source[];
+  mergedByLocale: Map<string, Catalog>;
   english: Catalog;
   brandKeys: Set<string>;
   allow: Set<string>;
@@ -119,16 +120,23 @@ function patternsOf(settings: SettingsLike): string[] {
 const usesBrandPlugin = (settings: SettingsLike): boolean =>
   (settings.modules ?? []).some((entry) => BRAND_PLUGIN.test(entry));
 
+const messageLocalesCache = new Map<string, string[]>();
+
 export function messageLocales(locale: string): string[] {
+  const hit = messageLocalesCache.get(locale);
+  if (hit !== undefined) return hit;
+  let result: string[];
   try {
     const { language, script } = new Intl.Locale(locale).maximize();
     const shared = [language, `${language}-${script}`].filter(
       (tag) => new Intl.Locale(tag).maximize().script === script,
     );
-    return [...new Set([...shared, locale])];
+    result = [...new Set([...shared, locale])];
   } catch {
-    return [locale];
+    result = [locale];
   }
+  messageLocalesCache.set(locale, result);
+  return result;
 }
 
 type MessageFile = { pattern: string; file: string; locale: string };
@@ -162,9 +170,16 @@ function brandEnglish(base: string, patterns: readonly string[]): Catalog {
   return out;
 }
 
-function merged(sources: readonly Source[], locale: string): Catalog {
-  const out: Catalog = {};
-  for (const source of sources) if (source.locale === locale) Object.assign(out, source.data);
+function mergedByLocale(sources: readonly Source[]): Map<string, Catalog> {
+  const out = new Map<string, Catalog>();
+  for (const source of sources) {
+    let cat = out.get(source.locale);
+    if (cat === undefined) {
+      cat = {};
+      out.set(source.locale, cat);
+    }
+    Object.assign(cat, source.data);
+  }
   return out;
 }
 
@@ -253,12 +268,19 @@ function checkParity(ctx: Ctx): void {
   }
 }
 
+const categoriesCache = new Map<string, string[]>();
+
 function categoriesOf(locale: string): string[] {
+  const hit = categoriesCache.get(locale);
+  if (hit !== undefined) return hit;
+  let result: string[];
   try {
-    return [...new Intl.PluralRules(locale).resolvedOptions().pluralCategories];
+    result = [...new Intl.PluralRules(locale).resolvedOptions().pluralCategories];
   } catch {
-    return ["other"];
+    result = ["other"];
   }
+  categoriesCache.set(locale, result);
+  return result;
 }
 
 function missingForms(variant: Variant, need: readonly string[]): string[] {
@@ -288,7 +310,7 @@ function checkPlurals(ctx: Ctx): void {
 
 function checkCoverage(ctx: Ctx, strict: boolean): void {
   for (const locale of ctx.locales) {
-    const have = merged(ctx.sources, locale);
+    const have = ctx.mergedByLocale.get(locale) ?? {};
     const missing = [...ctx.brandKeys].filter((key) => have[key] === undefined);
     if (!missing.length) continue;
     const isBase = locale === ctx.base;
@@ -444,13 +466,19 @@ function checkOutput(ctx: Ctx, base: string): void {
 
 const NON_LATIN_LETTER = /(?!\p{sc=Latin})\p{L}/u;
 
+const scriptPatternCache = new Map<string, RegExp | undefined>();
+
 export function scriptPattern(locale: string): RegExp | undefined {
+  if (scriptPatternCache.has(locale)) return scriptPatternCache.get(locale);
+  let pattern: RegExp | undefined;
   try {
     const script = new Intl.Locale(locale).maximize().script;
-    return script && !script.startsWith("Lat") ? NON_LATIN_LETTER : undefined;
+    pattern = script && !script.startsWith("Lat") ? NON_LATIN_LETTER : undefined;
   } catch {
-    return undefined;
+    pattern = undefined;
   }
+  scriptPatternCache.set(locale, pattern);
+  return pattern;
 }
 
 const letters = /\p{L}/u;
@@ -465,13 +493,14 @@ function untranslated(
   const clean = strip(text);
   if (!letters.test(clean) || allow.has(clean) || /^(?:https?:|mailto:|[\w.+-]+@[\w.-]+$)/.test(clean))
     return undefined;
-  if (clean === strip(english) && letters.test(strip(english))) return "is the same as English";
+  const cleanEnglish = strip(english);
+  if (clean === cleanEnglish && letters.test(cleanEnglish)) return "is the same as English";
   if (script && !script.test(clean)) return "is written only in Latin letters";
   return undefined;
 }
 
 function checkTranslated(ctx: Ctx): void {
-  const base = merged(ctx.sources, ctx.base);
+  const base = ctx.mergedByLocale.get(ctx.base) ?? {};
   for (const source of ctx.sources) {
     if (source.locale === ctx.base) continue;
     const script = scriptPattern(source.locale);
@@ -510,7 +539,7 @@ function isSplitTitleHalf(key: string, english: Record<string, unknown>): boolea
 function checkGlossary(ctx: Ctx): void {
   for (const locale of ctx.locales) {
     if (locale === BRAND_BASE) continue;
-    const have = merged(ctx.sources, locale);
+    const have = ctx.mergedByLocale.get(locale) ?? {};
     const byTerm = new Map<string, Map<string, string[]>>();
     for (const [key, english] of Object.entries(ctx.english)) {
       const translated = have[key];
@@ -533,12 +562,19 @@ function checkGlossary(ctx: Ctx): void {
   }
 }
 
+const arabicScriptCache = new Map<string, boolean>();
+
 function writesArabicScript(locale: string): boolean {
+  const hit = arabicScriptCache.get(locale);
+  if (hit !== undefined) return hit;
+  let result = false;
   try {
-    return /^Ara[bn]$/.test(new Intl.Locale(locale).maximize().script ?? "");
+    result = /^Ara[bn]$/.test(new Intl.Locale(locale).maximize().script ?? "");
   } catch {
-    return false;
+    result = false;
   }
+  arabicScriptCache.set(locale, result);
+  return result;
 }
 
 function checkPunctuation(ctx: Ctx): void {
@@ -634,10 +670,12 @@ export async function checkI18n(options: I18nOptions = {}): Promise<I18nFinding[
   const patterns = patternsOf(settings);
   const locales = settings.locales ?? [];
   const english = brandEnglish(base, patterns);
+  const sources = loadSources(base, settings);
   const ctx: Ctx = {
     base: settings.baseLocale ?? locales[0] ?? BRAND_BASE,
     locales,
-    sources: loadSources(base, settings),
+    sources,
+    mergedByLocale: mergedByLocale(sources),
     english,
     brandKeys: new Set(Object.keys(english)),
     allow: new Set([...DEFAULT_ALLOW, ...endonyms(locales), ...(options.allow ?? [])]),

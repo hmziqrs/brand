@@ -98,8 +98,22 @@ function excerptOf(text: string): string {
   return `${(at > 0 ? cut.slice(0, at) : cut).trimEnd()}\u2026`;
 }
 
+const processorCache = new Map<string, ReturnType<typeof createMarkdownProcessor>>();
+
+function processorFor(options: BrandMarkdownOptions) {
+  if (options.langs?.length) return createMarkdownProcessor(options);
+  const key = `${options.locale ?? ""}\0${options.copyLabel ?? ""}\0${options.headingLabel ?? ""}`;
+  let processor = processorCache.get(key);
+  if (!processor) {
+    if (processorCache.size >= 32) processorCache.clear();
+    processor = createMarkdownProcessor(options).freeze();
+    processorCache.set(key, processor);
+  }
+  return processor;
+}
+
 export async function parseMarkdown(source: string, options: BrandMarkdownOptions = {}): Promise<ParsedMarkdown> {
-  const processor = createMarkdownProcessor(options);
+  const processor = processorFor(options);
   const body = stripFrontmatter(source);
   const hast = await processor.run(processor.parse(body));
   const text = plainText(hast);

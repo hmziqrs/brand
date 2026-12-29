@@ -6,7 +6,26 @@ type TwinPiece = { name: string; svelteFile: string; astroFile?: string; astro: 
 const MESSAGE_IMPORT = /from\s*["']\$paraglide\/messages\/(brandkit_[a-z0-9_]+)\.js["']/g;
 const KIT_IMPORT = /from\s*["']((?:\.{1,2}|\$brand|#brand)\/[^"']+\.(?:svelte|astro|ts|js))["']/g;
 
-type Kit = { alias: string; dir: string; stop: Set<string>; home?: string };
+type ParsedFile = { messages: readonly string[]; imports: readonly string[] };
+type Kit = {
+  alias: string;
+  dir: string;
+  stop: ReadonlySet<string>;
+  home?: string;
+  fileCache?: Map<string, string | null>;
+  parsedCache?: Map<string, ParsedFile | null>;
+  targetCache?: Map<string, string | null>;
+};
+
+export type TwinMessageContext = {
+  svelteDir: string;
+  astroDir: string;
+  allSvelte: ReadonlySet<string>;
+  allAstro: ReadonlySet<string>;
+  fileCache: Map<string, string | null>;
+  parsedCache: Map<string, ParsedFile | null>;
+  targetCache: Map<string, string | null>;
+};
 
 const STOCK = /\/(?:ui|starwind)\/[^/]+\//;
 
@@ -15,26 +34,64 @@ function stock(path: string, kit: Kit): boolean {
   return folder !== undefined && !(kit.home ?? "").includes(folder);
 }
 
+function readCached(path: string, fileCache?: Map<string, string | null>): string | null {
+  if (fileCache?.has(path)) return fileCache.get(path) ?? null;
+  const content = existsSync(path) ? readFileSync(path, "utf8") : null;
+  fileCache?.set(path, content);
+  return content;
+}
+
+function parseFile(path: string, kit: Kit): ParsedFile | null {
+  if (kit.parsedCache?.has(path)) return kit.parsedCache.get(path) ?? null;
+  const source = readCached(path, kit.fileCache);
+  if (source === null) {
+    kit.parsedCache?.set(path, null);
+    return null;
+  }
+  const messages: string[] = [];
+  if (source.includes("$paraglide/messages/")) {
+    for (const match of source.matchAll(MESSAGE_IMPORT)) if (match[1]) messages.push(match[1]);
+  }
+  const imports: string[] = [];
+  if (source.includes("from")) {
+    for (const match of source.matchAll(KIT_IMPORT)) if (match[1]) imports.push(match[1]);
+  }
+  const parsed: ParsedFile = { messages, imports };
+  kit.parsedCache?.set(path, parsed);
+  return parsed;
+}
+
 function target(spec: string, from: string, kit: Kit): string | null {
-  const path = spec.startsWith(kit.alias + "/")
+  const key = `${kit.alias}\0${from}\0${spec}`;
+  if (kit.targetCache?.has(key)) return kit.targetCache.get(key) ?? null;
+  const path = spec.startsWith(`${kit.alias}/`)
     ? join(kit.dir, spec.slice(kit.alias.length + 1))
     : spec.startsWith(".")
       ? resolve(dirname(from), spec)
       : null;
-  if (path === null) return null;
-  if (existsSync(path)) return path;
-  const ts = path.replace(/\.js$/, ".ts");
-  return existsSync(ts) ? ts : null;
+  let found: string | null = null;
+  if (path !== null) {
+    if (existsSync(path)) found = path;
+    else {
+      const ts = path.replace(/\.js$/, ".ts");
+      if (existsSync(ts)) found = ts;
+    }
+  }
+  kit.targetCache?.set(key, found);
+  return found;
 }
 
 function collect(path: string, seen: Set<string>, keys: Set<string>, kit: Kit): void {
-  if (seen.has(path) || !existsSync(path)) return;
+  if (seen.has(path)) return;
   seen.add(path);
-  const source = readFileSync(path, "utf8");
-  for (const match of source.matchAll(MESSAGE_IMPORT)) if (match[1]) keys.add(match[1]);
-  for (const match of source.matchAll(KIT_IMPORT)) {
-    const next = target(match[1] ?? "", path, kit);
-    if (next !== null && !kit.stop.has(next) && !stock(next, kit)) collect(next, seen, keys, kit);
+  const parsed = parseFile(path, kit);
+  if (parsed === null) return;
+  for (const key of parsed.messages) keys.add(key);
+  for (const spec of parsed.imports) {
+    const next = target(spec, path, kit);
+    if (next !== null && next !== kit.home && !kit.stop.has(next) && !stock(next, kit)) {
+      collect(next, seen, keys, kit);
+    }
   }
 }
 
@@ -44,30 +101,58 @@ export function messageKeys(path: string, kit: Kit = { alias: "", dir: dirname(p
   return keys;
 }
 
+export function createTwinMessageContext(
+  root: string,
+  roster: readonly TwinPiece[],
+  fileCache: Map<string, string | null> = new Map(),
+): TwinMessageContext {
+  const svelteDir = join(root, "packages/brand-svelte/src/lib");
+  const astroDir = join(root, "packages/brand-astro/src");
+  const allSvelte = new Set<string>();
+  const allAstro = new Set<string>();
+  for (const p of roster) {
+    allSvelte.add(join(svelteDir, p.svelteFile));
+    allAstro.add(join(astroDir, p.astroFile ?? p.svelteFile.replace(/\.svelte$/, ".astro")));
+  }
+  return {
+    svelteDir,
+    astroDir,
+    allSvelte,
+    allAstro,
+    fileCache,
+    parsedCache: new Map(),
+    targetCache: new Map(),
+  };
+}
+
 export function twinMessageProblems(
   piece: TwinPiece,
   root: string,
   notYet: string,
   roster: readonly TwinPiece[] = [],
+  context?: TwinMessageContext,
 ): string[] {
   if (piece.svelteFile === notYet || piece.astro === notYet || piece.pattern === true) return [];
-  const svelteDir = join(root, "packages/brand-svelte/src/lib");
-  const astroDir = join(root, "packages/brand-astro/src");
-  const astroPath = (p: TwinPiece) => join(astroDir, p.astroFile ?? p.svelteFile.replace(/\.svelte$/, ".astro"));
-  const svelteFile = join(svelteDir, piece.svelteFile);
-  const astroFile = astroPath(piece);
-  const others = roster.filter((p) => p.name !== piece.name && p.svelteFile !== piece.svelteFile);
+  const ctx = context ?? createTwinMessageContext(root, roster);
+  const svelteFile = join(ctx.svelteDir, piece.svelteFile);
+  const astroFile = join(ctx.astroDir, piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"));
   const svelte = messageKeys(svelteFile, {
     alias: "$brand",
-    dir: svelteDir,
+    dir: ctx.svelteDir,
     home: svelteFile,
-    stop: new Set(others.map((p) => join(svelteDir, p.svelteFile)).filter((p) => p !== svelteFile)),
+    stop: ctx.allSvelte,
+    fileCache: ctx.fileCache,
+    parsedCache: ctx.parsedCache,
+    targetCache: ctx.targetCache,
   });
   const astro = messageKeys(astroFile, {
     alias: "#brand",
-    dir: astroDir,
+    dir: ctx.astroDir,
     home: astroFile,
-    stop: new Set(others.map(astroPath).filter((p) => p !== astroFile)),
+    stop: ctx.allAstro,
+    fileCache: ctx.fileCache,
+    parsedCache: ctx.parsedCache,
+    targetCache: ctx.targetCache,
   });
   const onlySvelte = [...svelte].filter((key) => !astro.has(key));
   const onlyAstro = [...astro].filter((key) => !svelte.has(key));

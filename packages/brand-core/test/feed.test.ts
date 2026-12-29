@@ -50,11 +50,12 @@ describe("site-index helpers", () => {
     expect(stripFrontmatter("---\nunterminated")).toBe("---\nunterminated");
   });
 
-  it("absolutizes href and src against the page", () => {
-    const html = `<p><a href="/about">a</a><img src="cover.png"><a href="https://x.test/y">x</a><a href="#frag">f</a><a href="mailto:a@b.test">m</a></p>`;
+  it("absolutizes href, src, and srcset against the page", () => {
+    const html = `<p><a href="/about">a</a><img src="cover.png" srcset="/a.webp 480w, img/b.webp 960w"><a href="https://x.test/y">x</a><a href="#frag">f</a><a href="mailto:a@b.test">m</a></p>`;
     const out = absolutizeHtml(html, "https://blog.example", "/blog/hello/");
     expect(out).toContain(`href="https://blog.example/about"`);
     expect(out).toContain(`src="https://blog.example/blog/hello/cover.png"`);
+    expect(out).toContain(`srcset="https://blog.example/a.webp 480w, https://blog.example/blog/hello/img/b.webp 960w"`);
     expect(out).toContain(`href="https://x.test/y"`);
     expect(out).toContain(`href="#frag"`);
     expect(out).toContain(`href="mailto:a@b.test"`);
@@ -87,10 +88,11 @@ describe("feedItems", () => {
     expect(items.map((item) => item.title)).toEqual(["New"]);
   });
 
-  it("resolves the localized body, dedups tags with the topic, and filters by locale", () => {
+  it("resolves localized title and body, dedups tags with the topic, and filters by locale", () => {
     const items = feedItems(
       [
         entry({
+          titles: { ar: "مرحبا" },
           bodies: { ar: "Arabic body" },
           tags: ["rust", "Engineering"],
           topic: "Engineering",
@@ -100,6 +102,7 @@ describe("feedItems", () => {
       { locale: "ar" },
     );
     expect(items).toHaveLength(1);
+    expect(items[0]?.title).toBe("مرحبا");
     expect(items[0]?.content).toBe("Arabic body");
     expect(items[0]?.categories).toEqual(["rust", "Engineering"]);
   });
@@ -165,10 +168,15 @@ describe("rssFeed", () => {
     expect(xml).toContain("<lastBuildDate>Tue, 03 Feb 2026 04:05:06 GMT</lastBuildDate>");
     expect(xml).toContain("<pubDate>Thu, 02 Jan 2025 03:04:05 GMT</pubDate>");
   });
+  it("maps channel author to managingEditor instead of invalid channel author", () => {
+    const xml = rssFeed({ ...channel, author: { name: "hmziq", email: "hi@blog.example" } }, []);
+    expect(xml).toContain("<managingEditor>hi@blog.example (hmziq)</managingEditor>");
+    expect(xml).not.toContain("<author>");
+  });
 });
 
 describe("atomFeed", () => {
-  it("uses the link as the entry id and emits ISO dates, categories, and author", () => {
+  it("uses the link as the entry id and emits RFC 4287 xml:lang, link types, ISO dates, categories, and author", () => {
     const xml = atomFeed(channel, [
       {
         title: "One",
@@ -180,6 +188,10 @@ describe("atomFeed", () => {
         author: { name: "hmziq" },
       },
     ]);
+    expect(xml).toContain('<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">');
+    expect(xml).not.toContain("<language>");
+    expect(xml).toContain('<link rel="self" type="application/atom+xml" href="https://blog.example/rss.xml" />');
+    expect(xml).toContain('<link rel="alternate" type="text/html" href="https://blog.example/" />');
     expect(xml).toContain("<id>https://blog.example/blog/one/</id>");
     expect(xml).toContain("<published>2026-01-02T00:00:00.000Z</published>");
     expect(xml).toContain("<updated>2026-01-03T00:00:00.000Z</updated>");

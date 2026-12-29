@@ -55,8 +55,18 @@ const STATIC_CACHE_FILE = join(root, "apps/site/node_modules/.a11y-static-cache.
 const SITE_INPUTS = [
   "apps/site",
   "packages/brand-core/dist",
+  "packages/brand-core/theme.css",
   "packages/brand-core/palette.css",
   "packages/brand-core/system.css",
+  "packages/brand-core/prose.css",
+  "packages/brand-core/glass.css",
+  "packages/brand-core/materials.css",
+  "packages/brand-core/logo.css",
+  "packages/brand-core/book.css",
+  "packages/brand-core/rings.css",
+  "packages/brand-core/footer-veil.css",
+  "packages/brand-core/resolve-title.css",
+  "packages/brand-core/sources.css",
   "packages/brand-core/messages",
   "packages/brand-core/assets",
   "packages/brand-astro/src",
@@ -104,7 +114,7 @@ function hasCachedSiteDist(): boolean {
   return existsSync(join(dist, "index.html")) && existsSync(join(dist, "docs"));
 }
 
-async function build(): Promise<void> {
+async function build(): Promise<string> {
   if (process.env.BRAND_ALREADY_BUILT !== "1") {
     const ensure = Bun.spawn(["bun", join(root, "scripts/ensure-built.ts")], {
       cwd: root,
@@ -117,7 +127,7 @@ async function build(): Promise<void> {
   const cached = existsSync(SITE_HASH_FILE) ? readFileSync(SITE_HASH_FILE, "utf8").trim() : "";
   if (cached === hash && hasCachedSiteDist()) {
     console.log("check:a11y: reusing cached apps/site/dist");
-    return;
+    return hash;
   }
   const proc = Bun.spawn(["bun", "run", "--filter", "brand-site", "build"], {
     cwd: root,
@@ -126,10 +136,12 @@ async function build(): Promise<void> {
     stderr: "inherit",
   });
   if ((await proc.exited) !== 0) throw new Error("apps/site build failed");
-  if (siteInputHash() === hash) {
+  const afterHash = siteInputHash();
+  if (afterHash === hash) {
     mkdirSync(dirname(SITE_HASH_FILE), { recursive: true });
     writeFileSync(SITE_HASH_FILE, `${hash}\n`);
   }
+  return afterHash;
 }
 
 function changedFiles(): string[] {
@@ -246,26 +258,54 @@ function toFindings(route: string, mode: Mode, violations: AxeViolation[], waive
   );
 }
 
+const STATIC_SCHEMA = `${axe.version}:${JSON.stringify(STATIC_RUN_OPTIONS)}`;
+
 function staticCacheKey(hash: string): string {
-  return `${hash}:${axe.version}:${JSON.stringify(STATIC_RUN_OPTIONS)}`;
+  return `${hash}:${STATIC_SCHEMA}`;
 }
 
-type StaticCache = { key: string; routes: number; outcomes: Outcome[] };
+type RouteCacheEntry = { htmlHash: string; outcome: Outcome };
+type StaticCache = {
+  key: string;
+  schema?: string;
+  routes: number;
+  outcomes: Outcome[];
+  byRoute?: Record<string, RouteCacheEntry>;
+};
 
-function readStaticCache(key: string): StaticCache | undefined {
-  if (distFlag !== -1 || changedOnly || !existsSync(STATIC_CACHE_FILE)) return undefined;
+function readRawStaticCache(): StaticCache | undefined {
+  if (distFlag !== -1 || changedOnly || process.env.BRAND_NO_CACHE === "1" || !existsSync(STATIC_CACHE_FILE))
+    return undefined;
   try {
-    const parsed = JSON.parse(readFileSync(STATIC_CACHE_FILE, "utf8")) as StaticCache;
-    return parsed.key === key ? parsed : undefined;
+    return JSON.parse(readFileSync(STATIC_CACHE_FILE, "utf8")) as StaticCache;
   } catch {
     return undefined;
   }
 }
 
-function writeStaticCache(key: string, routes: number, outcomes: Outcome[]): void {
-  if (distFlag !== -1 || changedOnly) return;
+function readStaticCache(key: string): StaticCache | undefined {
+  const parsed = readRawStaticCache();
+  return parsed?.key === key ? parsed : undefined;
+}
+
+function readRouteCache(): Record<string, RouteCacheEntry> {
+  const parsed = readRawStaticCache();
+  return parsed?.schema === STATIC_SCHEMA && parsed.byRoute ? parsed.byRoute : {};
+}
+
+function writeStaticCache(
+  key: string,
+  routes: number,
+  outcomes: Outcome[],
+  byRoute?: Record<string, RouteCacheEntry>,
+): void {
+  if (distFlag !== -1 || changedOnly || process.env.BRAND_NO_CACHE === "1") return;
   mkdirSync(dirname(STATIC_CACHE_FILE), { recursive: true });
-  writeFileSync(STATIC_CACHE_FILE, JSON.stringify({ key, routes, outcomes }));
+  writeFileSync(STATIC_CACHE_FILE, JSON.stringify({ key, schema: STATIC_SCHEMA, routes, outcomes, byRoute }));
+}
+
+function hashHtml(html: string): string {
+  return createHash("sha256").update(html).digest("hex");
 }
 
 async function auditStaticRoute(win: HappyWindow, route: string, waivers: Set<string>): Promise<Outcome> {
@@ -298,11 +338,14 @@ function selectShard(routes: string[], index: number, total: number): string[] {
   return routes.filter((_, routeIndex) => routeIndex % total === index);
 }
 
-async function runStaticShard(index: number, total: number): Promise<Outcome[]> {
+const routesEnv = process.env.A11Y_ROUTES;
+
+async function runStaticShard(index: number, total: number, subset?: string[]): Promise<Outcome[]> {
   const cmd = [process.execPath, fileURLToPath(import.meta.url), "--no-build", `--shard=${index}/${total}`];
   if (distFlag !== -1) cmd.push("--dist", dist);
   if (changedOnly) cmd.push("--changed");
-  const proc = Bun.spawn(cmd, { cwd: root, stdout: "pipe", stderr: "pipe" });
+  const env = subset ? { ...process.env, A11Y_ROUTES: JSON.stringify(subset) } : process.env;
+  const proc = Bun.spawn(cmd, { cwd: root, env, stdout: "pipe", stderr: "pipe" });
   const [stdout, stderr, code] = await Promise.all([
     new Response(proc.stdout).text(),
     new Response(proc.stderr).text(),
@@ -332,16 +375,57 @@ async function auditStaticLocal(routes: string[], waivers: Set<string>): Promise
   return outcomes;
 }
 
-async function auditAllStatic(routes: string[], waivers: Set<string>): Promise<Outcome[]> {
-  const shardCount = Math.min(STATIC_SHARDS, routes.length);
-  if (shardCount <= 1) return auditStaticLocal(routes, waivers);
-  const shards = await Promise.all(Array.from({ length: shardCount }, (_, index) => runStaticShard(index, shardCount)));
-  const ordered: Outcome[] = [];
-  for (let i = 0; i < routes.length; i++) {
+async function runPendingStatic(pendingRoutes: string[], waivers: Set<string>): Promise<Outcome[]> {
+  const shardCount = Math.min(STATIC_SHARDS, pendingRoutes.length);
+  if (shardCount <= 1 || pendingRoutes.length <= 4) return auditStaticLocal(pendingRoutes, waivers);
+  const shards = await Promise.all(
+    Array.from({ length: shardCount }, (_, index) => runStaticShard(index, shardCount, pendingRoutes)),
+  );
+  const fresh: Outcome[] = [];
+  for (let i = 0; i < pendingRoutes.length; i++) {
     const outcome = shards[i % shardCount]?.[Math.floor(i / shardCount)];
-    if (outcome !== undefined) ordered.push(outcome);
+    if (outcome !== undefined) fresh.push(outcome);
   }
-  return ordered;
+  return fresh;
+}
+
+async function auditAllStatic(
+  routes: string[],
+  waivers: Set<string>,
+): Promise<{ outcomes: Outcome[]; byRoute: Record<string, RouteCacheEntry> }> {
+  const prevByRoute = readRouteCache();
+  const routeHashes = await Promise.all(
+    routes.map(async (route) => ({
+      route,
+      htmlHash: hashHtml(await Bun.file(join(dist, route, "index.html")).text()),
+    })),
+  );
+  const outcomes: (Outcome | undefined)[] = new Array(routes.length);
+  const pending: { route: string; index: number }[] = [];
+  for (let i = 0; i < routeHashes.length; i++) {
+    const entry = routeHashes[i];
+    if (!entry) continue;
+    const hit = prevByRoute[entry.route];
+    if (hit && hit.htmlHash === entry.htmlHash) outcomes[i] = hit.outcome;
+    else pending.push({ route: entry.route, index: i });
+  }
+  if (pending.length > 0) {
+    const fresh = await runPendingStatic(
+      pending.map((item) => item.route),
+      waivers,
+    );
+    for (let i = 0; i < pending.length; i++) {
+      const target = pending[i];
+      if (target) outcomes[target.index] = fresh[i];
+    }
+  }
+  const byRoute: Record<string, RouteCacheEntry> = {};
+  for (let i = 0; i < routeHashes.length; i++) {
+    const entry = routeHashes[i];
+    const outcome = outcomes[i];
+    if (entry && outcome) byRoute[entry.route] = { htmlHash: entry.htmlHash, outcome };
+  }
+  return { outcomes: outcomes.filter((item): item is Outcome => item !== undefined), byRoute };
 }
 
 async function hydrateIslands(page: Page): Promise<void> {
@@ -382,10 +466,8 @@ async function auditMode(page: Page, label: string, waivers: Set<string>): Promi
   return findings;
 }
 
-async function auditRoute(browser: Browser, base: string, route: string, waivers: Set<string>): Promise<Outcome> {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+async function auditRouteOnPage(page: Page, base: string, route: string, waivers: Set<string>): Promise<Outcome> {
   try {
-    const page = await context.newPage();
     const response = await page.goto(base + route, { waitUntil: "load", timeout: 60000 });
     if (!response?.ok()) return { findings: [], errors: [`${route}: HTTP ${response?.status() ?? "no response"}`] };
     await page.addStyleTag({
@@ -400,8 +482,6 @@ async function auditRoute(browser: Browser, base: string, route: string, waivers
     return { findings, errors: [] };
   } catch (error) {
     return { findings: [], errors: [`${route}: ${String(error).split("\n")[0]}`] };
-  } finally {
-    await context.close();
   }
 }
 
@@ -465,8 +545,14 @@ async function auditAllBrowser(
   let next = 0;
   await Promise.all(
     Array.from({ length: Math.min(CONCURRENCY, routes.length) }, async () => {
-      for (let route = routes[next++]; route; route = routes[next++]) {
-        outcomes.push(await auditRoute(browser, base, route, waivers));
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      try {
+        const page = await context.newPage();
+        for (let route = routes[next++]; route; route = routes[next++]) {
+          outcomes.push(await auditRouteOnPage(page, base, route, waivers));
+        }
+      } finally {
+        await context.close();
       }
     }),
   );
@@ -490,9 +576,11 @@ function modeLabel(isCached: boolean): string {
   return isCached ? "static (cached)" : "static (non-browser)";
 }
 
-async function runAuditOutcomes(routes: string[]): Promise<Outcome[]> {
-  const waivers = await loadWaivers();
-  return browserMode ? runBrowser(routes, waivers) : auditAllStatic(routes, waivers);
+async function runAuditOutcomes(
+  routes: string[],
+): Promise<{ outcomes: Outcome[]; byRoute?: Record<string, RouteCacheEntry> }> {
+  if (browserMode) return { outcomes: await runBrowser(routes, await loadWaivers()) };
+  return auditAllStatic(routes, new Set<string>());
 }
 
 function summarizeOutcomes(outcomes: Outcome[], modes: Mode[], label: string, pageCount: number): boolean {
@@ -510,25 +598,27 @@ function summarizeOutcomes(outcomes: Outcome[], modes: Mode[], label: string, pa
   return gatedCount === 0 && errors.length === 0;
 }
 
-function maybeReadStaticCache(): { key: string; cached: StaticCache | undefined } {
+function maybeReadStaticCache(knownHash?: string): { key: string; cached: StaticCache | undefined } {
   if (browserMode || distFlag !== -1 || changedOnly) return { key: "", cached: undefined };
-  const key = staticCacheKey(siteInputHash());
+  const key = staticCacheKey(knownHash ?? siteInputHash());
   return { key, cached: readStaticCache(key) };
 }
 
 async function main(): Promise<void> {
-  if (!skipBuild) await build();
-  const { key: cacheKey, cached: cachedStatic } = maybeReadStaticCache();
+  const builtHash = skipBuild ? undefined : await build();
+  const { key: cacheKey, cached: cachedStatic } = maybeReadStaticCache(builtHash);
   const routes = cachedStatic ? [] : await collectRoutes();
   if (!cachedStatic && routes.length === 0) {
     console.log("check:a11y: 0 matching changed routes");
     return;
   }
   const modes: Mode[] = browserMode ? BROWSER_MODES : ["static"];
-  const outcomes = cachedStatic ? cachedStatic.outcomes : await runAuditOutcomes(routes);
+  const ran = cachedStatic
+    ? { outcomes: cachedStatic.outcomes, byRoute: cachedStatic.byRoute }
+    : await runAuditOutcomes(routes);
   const pageCount = cachedStatic ? cachedStatic.routes : routes.length;
-  const ok = summarizeOutcomes(outcomes, modes, modeLabel(cachedStatic !== undefined), pageCount);
-  if (ok && cacheKey && !cachedStatic) writeStaticCache(cacheKey, routes.length, outcomes);
+  const ok = summarizeOutcomes(ran.outcomes, modes, modeLabel(cachedStatic !== undefined), pageCount);
+  if (ok && cacheKey && !cachedStatic) writeStaticCache(cacheKey, routes.length, ran.outcomes, ran.byRoute);
   if (!ok) process.exit(1);
 }
 
@@ -537,9 +627,9 @@ if (args[0] === SERVE) {
   console.log(`PORT=${server.port}`);
 } else if (shardArg !== undefined) {
   const { index, total } = parseShard(shardArg);
-  const routes = selectShard(await collectRoutes(), index, total);
-  const waivers = await loadWaivers();
-  console.log(JSON.stringify(await auditStaticLocal(routes, waivers)));
+  const allRoutes = routesEnv ? (JSON.parse(routesEnv) as string[]) : await collectRoutes();
+  const routes = selectShard(allRoutes, index, total);
+  console.log(JSON.stringify(await auditStaticLocal(routes, new Set<string>())));
 } else {
   await main();
 }

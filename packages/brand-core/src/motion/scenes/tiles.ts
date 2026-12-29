@@ -29,22 +29,52 @@ export const tiles: SceneBuilder = ({ scene, random }) => {
   square.position.set(...at(pick), 0);
   field.add(lines, square);
 
+  const coords = cells.map((c) => {
+    const [x, y] = at(c);
+    return { x, y, phase: c.col * 0.38 + c.row * 0.3 };
+  });
   const h = SIDE / 2;
-  const corners: readonly (readonly [number, number, number, number])[] = [
-    [-h, -h, h, -h],
-    [h, -h, h, h],
-    [h, h, -h, h],
-    [-h, h, -h, -h],
-  ];
   return {
     size: [9, 3.4],
     fov: 14,
     update(t) {
-      cells.forEach((c, i) => {
-        const [x, y] = at(c);
-        const z = wave(t, c);
-        corners.forEach(([x1, y1, x2, y2], k) => positions.set([x + x1, y + y1, z, x + x2, y + y2, z], i * 24 + k * 6));
-      });
+      const baseT = t * 0.55;
+      for (let i = 0; i < coords.length; i++) {
+        const c = coords[i];
+        if (!c) continue;
+        const x = c.x;
+        const y = c.y;
+        const z = 0.22 * Math.sin(baseT + c.phase);
+        const x0 = x - h;
+        const x1 = x + h;
+        const y0 = y - h;
+        const y1 = y + h;
+        const o = i * 24;
+        positions[o] = x0;
+        positions[o + 1] = y0;
+        positions[o + 2] = z;
+        positions[o + 3] = x1;
+        positions[o + 4] = y0;
+        positions[o + 5] = z;
+        positions[o + 6] = x1;
+        positions[o + 7] = y0;
+        positions[o + 8] = z;
+        positions[o + 9] = x1;
+        positions[o + 10] = y1;
+        positions[o + 11] = z;
+        positions[o + 12] = x1;
+        positions[o + 13] = y1;
+        positions[o + 14] = z;
+        positions[o + 15] = x0;
+        positions[o + 16] = y1;
+        positions[o + 17] = z;
+        positions[o + 18] = x0;
+        positions[o + 19] = y1;
+        positions[o + 20] = z;
+        positions[o + 21] = x0;
+        positions[o + 22] = y0;
+        positions[o + 23] = z;
+      }
       moveSegments(outlines, positions);
       square.position.z = wave(t, pick);
       field.rotation.y = 0.12 * Math.sin(t * 0.05);

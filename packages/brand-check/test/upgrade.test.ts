@@ -172,6 +172,29 @@ describe("upgrade", () => {
       expect(existsSync(join(dir, missing))).toBe(false);
   });
 
+  test("runs SvelteKit's check script when no typecheck script is defined", async () => {
+    const svelteManifest = manifest.replace('"check-types": "astro check"', '"check": "svelte-check"');
+    const dir = site({ "package.json": svelteManifest });
+    const { tools, ran } = fakeTools([[], []]);
+    expect(await runUpgrade([], dir, tools)).toBe(0);
+    expect(ran).toContain("bun run check");
+  });
+
+  test("refreshes nested skill reference files without removing user notes", async () => {
+    const dir = site({
+      ".agents/skills/brand-migrate/SKILL.md": "old-migrate",
+      ".agents/skills/brand-migrate/notes.md": "mine",
+      [`${checkRoot}/dist/skills/brand-migrate/references/subagents.md`]: "new-subagents",
+    });
+    const { tools } = fakeTools([[], []]);
+    expect(await runUpgrade([], dir, tools)).toBe(0);
+    expect(readFileSync(join(dir, ".agents/skills/brand-migrate/SKILL.md"), "utf8")).toBe("new");
+    expect(readFileSync(join(dir, ".agents/skills/brand-migrate/references/subagents.md"), "utf8")).toBe(
+      "new-subagents",
+    );
+    expect(readFileSync(join(dir, ".agents/skills/brand-migrate/notes.md"), "utf8")).toBe("mine");
+  });
+
   test("leaves a skill alone when it links out of the repository", async () => {
     const outside = join(root, "shared-skills");
     mkdirSync(outside);

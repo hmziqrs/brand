@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
-	import { siGithub } from 'simple-icons';
+	import { siGithub } from '@hmziqrs/brand-core/brand-icons';
 	import { Button } from '$brand/ui/button/index.js';
 	import Section from '$brand/blocks/site/section.svelte';
 	import HeroShell from '$brand/blocks/site/hero-shell.svelte';

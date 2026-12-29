@@ -42,7 +42,6 @@
   "dependencies": {
     "@fontsource-variable/noto-sans-arabic": "catalog:",
     "@inlang/paraglide-js": "catalog:",
-    "@inlang/plugin-message-format": "catalog:",
     "@tanstack/table-core": "^8.21.3",
     "zod": "catalog:"
   },

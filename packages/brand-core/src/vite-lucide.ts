@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, extname, join } from "node:path";
 
 export type LucidePackage = "@lucide/astro" | "@lucide/svelte";
@@ -6,6 +7,7 @@ export type LucidePackage = "@lucide/astro" | "@lucide/svelte";
 type PackageSpec = {
   name: LucidePackage;
   dir: readonly string[];
+  subpath: string;
   files: readonly (readonly string[])[];
 };
 
@@ -13,27 +15,25 @@ const PACKAGES: Record<LucidePackage, PackageSpec> = {
   "@lucide/astro": {
     name: "@lucide/astro",
     dir: ["node_modules", "@lucide", "astro", "src"],
+    subpath: "src",
     files: [
       ["icons", "index.ts"],
       ["aliases", "aliases.ts"],
-      ["aliases", "prefixed.ts"],
-      ["aliases", "suffixed.ts"],
     ],
   },
   "@lucide/svelte": {
     name: "@lucide/svelte",
     dir: ["node_modules", "@lucide", "svelte", "dist"],
+    subpath: "dist",
     files: [
       ["icons", "index.js"],
       ["aliases", "aliases.js"],
-      ["aliases", "prefixed.js"],
-      ["aliases", "suffixed.js"],
     ],
   },
 };
 
 const EXPORT_RE =
-  /export\s*\{[^}]*\bdefault\s+as\s+([A-Za-z0-9_$]+)\s*\}\s*from\s*["'](?:\.\.?\/(?:icons\/)?)([a-z0-9-]+)(?:\.svelte)?["']/g;
+  /export\s*\{[^}]*\bdefault\s+as\s+([A-Za-z0-9_$]+)\s*\}\s*from\s*["'](?:\.\.?\/(?:icons\/)?)([a-z0-9-]+)(?:\.(?:svelte|js|ts))?["']/g;
 const SPECIFIER_RE = /^([A-Za-z_$][A-Za-z0-9_$]*)(?:\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*))?$/;
 const IDENT_RE = /[A-Za-z0-9_$]/;
 const REGEX_AFTER_PUNCT = new Set("(,=:[!&|?{};+-*%<>~^");
@@ -53,7 +53,19 @@ const REGEX_AFTER_KEYWORDS = new Set([
   "do",
 ]);
 
-const cache = new Map<string, Map<string, string>>();
+const cache = new Map<string, { mtimeMs: number; icons: Map<string, string> }>();
+const missingCache = new Set<string>();
+
+function resolveViaRequire(spec: PackageSpec, start: string): string | null {
+  try {
+    const req = createRequire(join(start, "package.json"));
+    const pkgJson = req.resolve(`${spec.name}/package.json`);
+    const candidate = join(dirname(pkgJson), spec.subpath);
+    const first = spec.files[0];
+    if (first && existsSync(join(candidate, ...first))) return candidate;
+  } catch {}
+  return null;
+}
 
 function findPackageDir(spec: PackageSpec, roots: readonly string[]): string | null {
   for (const start of roots) {
@@ -66,20 +78,14 @@ function findPackageDir(spec: PackageSpec, roots: readonly string[]): string | n
       if (parent === dir) break;
       dir = parent;
     }
+    const resolved = resolveViaRequire(spec, start);
+    if (resolved) return resolved;
   }
   return null;
 }
 
-export function loadLucideIcons(pkg: LucidePackage, roots: string | readonly string[]): Map<string, string> {
-  const spec = PACKAGES[pkg];
-  const list = typeof roots === "string" ? [roots] : roots;
-  const dir = findPackageDir(spec, list);
-  if (!dir) return new Map();
-  const key = `${pkg}:${dir}`;
-  const cached = cache.get(key);
-  if (cached) return cached;
-
-  const icons = new Map<string, string>();
+function parseLucideDir(spec: PackageSpec, dir: string): Map<string, string> {
+  const base = new Map<string, string>();
   for (const parts of spec.files) {
     const file = join(dir, ...parts);
     if (!existsSync(file)) continue;
@@ -87,10 +93,37 @@ export function loadLucideIcons(pkg: LucidePackage, roots: string | readonly str
     for (const match of text.matchAll(EXPORT_RE)) {
       const name = match[1];
       const slug = match[2];
-      if (name && slug) icons.set(name, slug);
+      if (name && slug) base.set(name, slug);
     }
   }
-  cache.set(key, icons);
+  const icons = new Map(base);
+  for (const [name, slug] of base) {
+    const prefixed = `Lucide${name}`;
+    if (!icons.has(prefixed)) icons.set(prefixed, slug);
+    const suffixed = `${name}Icon`;
+    if (!icons.has(suffixed)) icons.set(suffixed, slug);
+  }
+  return icons;
+}
+
+export function loadLucideIcons(pkg: LucidePackage, roots: string | readonly string[]): Map<string, string> {
+  const spec = PACKAGES[pkg];
+  const list = typeof roots === "string" ? [roots] : roots;
+  const missKey = `${pkg}:${list.join("\0")}`;
+  if (missingCache.has(missKey)) return new Map();
+  const dir = findPackageDir(spec, list);
+  if (!dir) {
+    missingCache.add(missKey);
+    return new Map();
+  }
+  const pkgJsonPath = join(dirname(dir), "package.json");
+  const mtimeMs = statSync(pkgJsonPath, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+  const key = `${pkg}:${dir}`;
+  const cached = cache.get(key);
+  if (cached && cached.mtimeMs === mtimeMs) return cached.icons;
+
+  const icons = parseLucideDir(spec, dir);
+  cache.set(key, { mtimeMs, icons });
   return icons;
 }
 
@@ -204,16 +237,21 @@ function skipTemplate(code: string, start: number): number {
 function readBraceBlock(code: string, start: number): { body: string; end: number } | null {
   if (code[start] !== "{") return null;
   let i = start + 1;
-  let body = "";
+  let segStart = i;
+  let parts: string[] | null = null;
   while (i < code.length) {
     const ch = code[i];
-    if (ch === "}") return { body, end: i + 1 };
+    if (ch === "}") {
+      const body = parts === null ? code.slice(segStart, i) : [...parts, code.slice(segStart, i)].join("");
+      return { body, end: i + 1 };
+    }
     if (ch === "/" && (code[i + 1] === "/" || code[i + 1] === "*")) {
+      parts ??= [];
+      parts.push(code.slice(segStart, i), " ");
       i = skipWsAndComments(code, i);
-      body += " ";
+      segStart = i;
       continue;
     }
-    body += ch;
     i++;
   }
   return null;
@@ -318,11 +356,13 @@ export function rewriteLucideImports(
   icons: ReadonlyMap<string, string>,
   pkg: LucidePackage = "@lucide/astro",
 ): string {
-  if (!icons.size || !code.includes(pkg)) return code;
-  let out = "";
+  if (!icons.size) return code;
+  const lastPkg = code.lastIndexOf(pkg);
+  if (lastPkg === -1) return code;
+  const chunks: string[] = [];
   let last = 0;
   let i = 0;
-  while (i < code.length) {
+  while (i < lastPkg) {
     const skipped = skipNonCode(code, i);
     if (skipped !== i) {
       i = skipped;
@@ -332,7 +372,7 @@ export function rewriteLucideImports(
     if (ch === "i" || ch === "e") {
       const matched = tryMatchStatement(code, i, pkg, icons);
       if (matched) {
-        out += code.slice(last, i) + matched.replacement;
+        chunks.push(code.slice(last, i), matched.replacement);
         last = matched.end;
         i = matched.end;
         continue;
@@ -340,7 +380,9 @@ export function rewriteLucideImports(
     }
     i++;
   }
-  return last === 0 ? code : out + code.slice(last);
+  if (last === 0) return code;
+  chunks.push(code.slice(last));
+  return chunks.join("");
 }
 
 const NON_CODE_EXT = new Set([
@@ -366,6 +408,13 @@ const NON_CODE_EXT = new Set([
   ".map",
 ]);
 
+function cleanModuleExt(id: string): string {
+  const q = id.indexOf("?");
+  const h = id.indexOf("#");
+  const cut = q === -1 ? h : h === -1 ? q : Math.min(q, h);
+  return extname(cut === -1 ? id : id.slice(0, cut));
+}
+
 export function brandLucide({
   root = process.cwd(),
   extraRoots = [],
@@ -374,13 +423,23 @@ export function brandLucide({
   root?: string;
   extraRoots?: readonly string[];
   packages?: readonly LucidePackage[];
-} = {}): { name: string; transform(code: string, id: string): { code: string; map: null } | null } {
-  const roots = [root, ...extraRoots];
+} = {}): {
+  name: string;
+  configResolved(config: { root: string }): void;
+  transform(code: string, id: string): { code: string; map: null } | null;
+} {
+  let roots: string[] = [root, ...extraRoots];
   const loaded = new Map<LucidePackage, Map<string, string>>();
   return {
     name: "hmziq:brand-lucide",
+    configResolved(config) {
+      if (config.root && !roots.includes(config.root)) {
+        roots = [config.root, ...roots];
+        loaded.clear();
+      }
+    },
     transform(code, id) {
-      if (NON_CODE_EXT.has(extname(id.replace(/[?#].*$/, ""))) || !code.includes("@lucide/")) return null;
+      if (!code.includes("@lucide/") || NON_CODE_EXT.has(cleanModuleExt(id))) return null;
       let next = code;
       for (const pkg of packages) {
         if (id.includes(`/${pkg}/`) || id.includes(`\\${pkg.replace("/", "\\")}\\`)) continue;

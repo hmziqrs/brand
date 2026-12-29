@@ -51,71 +51,74 @@ export function walkFiles(dir: string, out: string[] = []): string[] {
 }
 
 export function stripBlockComments(source: string): string {
-  return source.replace(/\/\*[\s\S]*?\*\//g, "");
+  return source.includes("/*") ? source.replace(/\/\*[\s\S]*?\*\//g, "") : source;
+}
+
+function scanStringEnd(source: string, start: number, quote: string): number {
+  let j = start + 1;
+  while (j < source.length && source[j] !== quote) j += source[j] === "\\" ? 2 : 1;
+  return Math.min(j + 1, source.length);
+}
+
+function scanInterpolationEnd(source: string, start: number): number {
+  let depth = 0;
+  let j = start;
+  while (j < source.length) {
+    const c = source[j];
+    if (c === '"' || c === "'" || c === "`") {
+      j += 1;
+      while (j < source.length && source[j] !== c) j += source[j] === "\\" ? 2 : 1;
+    } else if (c === "{") depth += 1;
+    else if (c === "}" && --depth === 0) return j;
+    j += 1;
+  }
+  return source.length;
+}
+
+function scanTemplateLiteral(source: string, start: number, parts: string[]): number {
+  parts.push(" ");
+  let i = start + 1;
+  while (i < source.length && source[i] !== "`") {
+    if (source[i] === "\\") i += 2;
+    else if (source[i] === "$" && source[i + 1] === "{") {
+      const end = scanInterpolationEnd(source, i);
+      parts.push(blankTemplateLiterals(source.slice(i, end + 1)));
+      i = end + 1;
+    } else i += 1;
+  }
+  parts.push(" ");
+  return i + 1;
 }
 
 export function blankTemplateLiterals(source: string): string {
-  let out = "";
+  if (!source.includes("`")) return source;
+  const parts: string[] = [];
   let i = 0;
-  const keepVerbatim = (close: string): void => {
-    const at = source.indexOf(close, i);
-    const stop = at === -1 ? source.length : at + close.length;
-    out += source.slice(i, stop);
-    i = stop;
-  };
-  const keepString = (quote: string): void => {
-    let j = i + 1;
-    while (j < source.length && source[j] !== quote) j += source[j] === "\\" ? 2 : 1;
-    const stop = Math.min(j + 1, source.length);
-    out += source.slice(i, stop);
-    i = stop;
-  };
-  const interpolationEnd = (): number => {
-    let depth = 0;
-    let j = i;
-    while (j < source.length) {
-      const c = source[j];
-      if (c === '"' || c === "'" || c === "`") {
-        j += 1;
-        while (j < source.length && source[j] !== c) j += source[j] === "\\" ? 2 : 1;
-      } else if (c === "{") depth += 1;
-      else if (c === "}" && --depth === 0) return j;
-      j += 1;
-    }
-    return source.length;
-  };
+  let chunkStart = 0;
   while (i < source.length) {
     const c = source[i];
     if (c === "/" && source[i + 1] === "/") {
       const at = source.indexOf("\n", i);
-      const stop = at === -1 ? source.length : at;
-      out += source.slice(i, stop);
-      i = stop;
-    } else if (c === "<" && source[i + 1] === "!") keepVerbatim("-->");
-    else if (c === '"' || c === "'") keepString(c);
-    else if (c === "`") {
-      out += " ";
-      i += 1;
-      const consume = (): void => {
-        while (i < source.length && source[i] !== "`") {
-          if (source[i] === "\\") i += 2;
-          else if (source[i] === "$" && source[i + 1] === "{") {
-            const end = interpolationEnd();
-            out += blankTemplateLiterals(source.slice(i, end + 1));
-            i = end + 1;
-          } else i += 1;
-        }
-      };
-      consume();
-      out += " ";
-      i += 1;
+      i = at === -1 ? source.length : at;
+    } else if (c === "<" && source[i + 1] === "!") {
+      const at = source.indexOf("-->", i);
+      i = at === -1 ? source.length : at + 3;
+    } else if (c === '"' || c === "'") {
+      i = scanStringEnd(source, i, c);
+    } else if (c === "`") {
+      if (i > chunkStart) parts.push(source.slice(chunkStart, i));
+      i = scanTemplateLiteral(source, i, parts);
+      chunkStart = i;
     } else {
-      out += c;
       i += 1;
     }
   }
-  return out;
+  if (source.length > chunkStart) parts.push(source.slice(chunkStart));
+  return parts.join("");
 }
+
+export const IMPORT_PATTERN =
+  /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
 
 export const KIT_PREFIXES = ["#brand/", "$brand/"] as const;
 const kitPrefix = (spec: string): string | undefined => KIT_PREFIXES.find((p) => spec.startsWith(p));
@@ -183,9 +186,7 @@ export function buildGraph(
     graph.set(file, { kitImports: new Set(), relativeImports: new Set(), externals: new Set() });
   }
 
-  const importPattern =
-    /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
-  for (const [file, entry] of graph) addImports(file, entry, srcRoot, importPattern, knownFiles);
+  for (const [file, entry] of graph) addImports(file, entry, srcRoot, IMPORT_PATTERN, knownFiles);
   return graph;
 }
 

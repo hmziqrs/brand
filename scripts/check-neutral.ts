@@ -77,6 +77,8 @@ const TEXT = new Set([
   ".map",
 ]);
 
+const neutralSet = new Set(neutral);
+
 function exempt(rel: string): boolean {
   const name = basename(rel);
   return (
@@ -85,7 +87,7 @@ function exempt(rel: string): boolean {
     /(^|\/)src\/(lib\/)?paraglide\//.test(rel) ||
     rel.startsWith("packages/brand-core/src/presets/") ||
     rel === "packages/brand-core/src/credit.ts" ||
-    neutral.includes(rel) ||
+    neutralSet.has(rel) ||
     /^stor(y|ies)/i.test(name) ||
     /(^|\/)(test|tests|__tests__)\//.test(rel) ||
     /\.(test|spec)\./.test(name)
@@ -173,7 +175,7 @@ if (sourceOnly) process.exit(sourceHits ? 1 : 0);
 const fresh = freshSite({ prefix: "brand-neutral-", name: "brand-neutral", keep });
 
 fresh.write(
-  "astro.config.mjs",
+  "astro.config.ts",
   `import { defineConfig } from "astro/config"
 import brand from "@hmziqrs/brand-astro/integration"
 
@@ -185,7 +187,6 @@ export default defineConfig({
 );
 const siteModule = (credit: boolean) => `import { defineSite } from "@hmziqrs/brand-core/site"
 
-// A stealth site: no author, socials, family or maker.
 export default defineSite({
   id: "acme",
   name: "Acme",

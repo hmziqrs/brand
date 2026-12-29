@@ -1,13 +1,9 @@
 import type { SitePreset } from "../site.ts";
 import type { FamilyEntry, Social } from "../vocabulary.ts";
 import { SCODE_LOGO, SUPERMOTION_LOGO, SUPERNSH_LOGO } from "./hmziq-logos.ts";
+import { hmziqSymbolMaterials as allSymbolMaterials, initiativeMaterials } from "./hmziq-materials.ts";
 
-export const initiativeMaterials = {
-  freeoxide: "copper-sweep",
-  supernsh: "brushed-alloy",
-  rustslop: "oxide-bloom",
-  oxlabs: "carbon-twill",
-} as const;
+export { initiativeMaterials };
 
 const roster = [
   {
@@ -150,9 +146,7 @@ export const hmziq: SitePreset = {
 };
 
 export function hmziqMaterial(symbol: string): string | null {
-  const site = hmziqSites.find((entry) => entry.symbol === symbol);
-  if (site) return site.material;
-  return hmziqSymbolMaterials[symbol] ?? null;
+  return allSymbolMaterials[symbol] ?? null;
 }
 
 export default hmziq;

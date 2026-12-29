@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,22 +69,28 @@ type PublicCopy = { id: string; from: string; to: string; files: string[] };
 
 const sha256 = (bytes: Buffer): string => createHash("sha256").update(bytes).digest("hex");
 
-const baseInputs: string[] = [
-  "packages/brand-core/theme.css",
+const sharedBaseInputs: string[] = [
   "packages/brand-core/system.css",
   "packages/brand-core/palette.css",
-  "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
   "packages/brand-core/src/presets/hmziq.ts",
   "packages/brand-core/src/logo.ts",
+  "packages/brand-core/src/icon-pack.ts",
+  "scripts/assets/assets-lib.ts",
+  "scripts/assets/render-assets.ts",
+];
+const socialExtraInputs: string[] = [
+  "packages/brand-core/theme.css",
+  "packages/brand-core/rings.css",
+  "packages/brand-core/src/motion/rings.ts",
+  "packages/brand-core/src/motion/ring-shapes.ts",
+];
+const logosExtraInputs: string[] = [
   "packages/brand-textures/shader-textures/copper-sweep-480.webp",
   "packages/brand-textures/shader-textures/brushed-alloy-480.webp",
   "packages/brand-textures/shader-textures/oxide-bloom-480.webp",
   "packages/brand-textures/shader-textures/carbon-twill-480.webp",
-  "scripts/assets/assets-lib.ts",
-  "scripts/assets/render-assets.ts",
 ];
-const baseInputDirs: string[] = ["packages/brand-core/src/motion", "assets/fonts"];
 const staticFontExts = /\.(ttf|otf)$/;
 
 export const targets: Target[] = [
@@ -151,18 +157,20 @@ export const rendererVersions: Record<string, string> = (() => {
   return {
     "@resvg/resvg-js": at("@resvg/resvg-js"),
     "opentype.js": at("opentype.js"),
-    "png-to-ico": at("png-to-ico"),
-    pngjs: at("pngjs"),
+    "ico-encoder": "brand-core/buildIco",
     sharp: at("sharp"),
     libvips: sharp.versions.vips ?? "unknown",
   };
 })();
 
 function* walk(dir: string): Generator<string> {
-  for (const name of readdirSync(dir).sort()) {
-    if (name.startsWith(".")) continue;
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) yield* walk(path);
+  const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
+    a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+  );
+  for (const entry of entries) {
+    if (entry.name.startsWith(".")) continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* walk(path);
     else yield path;
   }
 }
@@ -177,12 +185,13 @@ export function targetInputs(target: Target): Input[] {
     const path = relative(root, abs);
     files.set(path, sha256(readFileSync(abs)));
   };
-  for (const path of baseInputs) add(join(root, path));
-  for (const dir of baseInputDirs) {
-    for (const path of walk(join(root, dir))) {
-      if (dir === "assets/fonts" && !staticFontExts.test(path)) continue;
-      add(path);
-    }
+  const extra = target.id === "logos" ? logosExtraInputs : socialExtraInputs;
+  for (const path of [...sharedBaseInputs, ...extra]) add(join(root, path));
+  const wantedFonts = new Set(target.settings.fonts);
+  for (const path of walk(join(root, "assets/fonts"))) {
+    if (!staticFontExts.test(path)) continue;
+    const name = relative(join(root, "assets/fonts"), path);
+    if (wantedFonts.has(name)) add(path);
   }
   for (const path of walk(join(root, target.source))) add(path);
   return [...files].map(([path, hash]) => ({ path, sha256: hash })).sort((a, b) => (a.path < b.path ? -1 : 1));

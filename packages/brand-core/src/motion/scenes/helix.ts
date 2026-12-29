@@ -39,20 +39,34 @@ export const helix: SceneBuilder = ({ scene, random }) => {
     fov: 14,
     update(t) {
       const phase = start + t * 0.45;
+      const inv = 1 / (POINTS - 1);
+      const turnScale = Math.PI * 2 * TURNS;
       for (const e of edges) {
+        const pts = e.points;
+        const shift = phase + e.shift;
         for (let i = 0; i < POINTS; i++) {
-          const u = i / (POINTS - 1);
-          const a = u * Math.PI * 2 * TURNS + phase + e.shift;
-          e.points.set([(u - 0.5) * LENGTH, Math.sin(a) * RADIUS, Math.cos(a) * RADIUS], i * 3);
+          const u = i * inv;
+          const a = u * turnScale + shift;
+          const o = i * 3;
+          pts[o] = (u - 0.5) * LENGTH;
+          pts[o + 1] = Math.sin(a) * RADIUS;
+          pts[o + 2] = Math.cos(a) * RADIUS;
         }
-        movePoints(e.geometry, e.points);
+        movePoints(e.geometry, pts);
       }
       const [edgeA, edgeB] = edges;
       if (edgeA && edgeB) {
+        const ptsA = edgeA.points;
+        const ptsB = edgeB.points;
         for (let r = 0; r < rungCount; r++) {
           const i = r * RUNG_EVERY * 3;
-          rungPositions.set(edgeA.points.subarray(i, i + 3), r * 6);
-          rungPositions.set(edgeB.points.subarray(i, i + 3), r * 6 + 3);
+          const o = r * 6;
+          rungPositions[o] = ptsA[i] ?? 0;
+          rungPositions[o + 1] = ptsA[i + 1] ?? 0;
+          rungPositions[o + 2] = ptsA[i + 2] ?? 0;
+          rungPositions[o + 3] = ptsB[i] ?? 0;
+          rungPositions[o + 4] = ptsB[i + 1] ?? 0;
+          rungPositions[o + 5] = ptsB[i + 2] ?? 0;
         }
       }
       moveSegments(rungGeometry, rungPositions);

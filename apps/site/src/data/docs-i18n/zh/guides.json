@@ -82,7 +82,13 @@
     ]
   },
   "install": {
-    "afterBuild": "首次构建完成后，运行 {cmd}，在源码与构建产物页面上执行品牌规则检查。"
+    "afterBuild": "首次构建完成后，运行 {cmd}，在源码与构建产物页面上执行品牌规则检查。",
+    "toolchainHeading": "工具链",
+    "toolchainBullets": [
+      "TypeScript 7.1 通过 \"typescript\": \"npm:tsrs@7.1.0\" 与 bun check 在 Rust 上运行（Astro 使用 @astrojs/ts-content-mapper 运行 astro sync && bun check --no-script --runExternalCode，SvelteKit 使用 @sveltejs/ts-content-mapper 运行 svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings）。",
+      "在使用 Astro 与 tsrs 的 Bun 工作区中，请在 bunfig.toml 的 [install] 下设置 linker = \"hoisted\"，确保组件属性可从传递依赖正常解析。",
+      "在 Bun 1.5+ 下，hmziq-brand init 会在 bunfig.toml 中写入 [fmt] 和 [lint]，并将内置代理技能安装到 .agents/skills/ 和 .claude/skills/。"
+    ]
   },
   "setup": {
     "steps": {
@@ -162,11 +168,11 @@
       "exports": "导出"
     },
     "roles": {
-      "@hmziqrs/brand-core": "与框架无关的设计令牌、样式表（theme.css、system.css、palette.css、prose.css、glass.css、materials.css）、色彩与对比度计算、标志与圆环图形、41 个内置品牌图标、按需加载的浏览器端 Shiki 分词器、Markdown 插件、i18n 辅助函数和 Vite 插件。",
-      "@hmziqrs/brand-astro": "Astro 组件、区块、经品牌定制的 Starwind UI 基础组件、字体样式表以及 brand() Astro 集成。",
+      "@hmziqrs/brand-core": "与框架无关的设计令牌、样式表（theme.css、system.css、palette.css、prose.css、glass.css、materials.css）、色彩与对比度计算、标志与圆环图形、41 个内置品牌图标、按需加载的浏览器端 Shiki 分词器、OG/封面渲染器、Ask AI 链接、robots/站点地图/llms/Markdown 副本辅助函数、Markdown 插件、i18n 辅助函数和 Vite 插件。",
+      "@hmziqrs/brand-astro": "Astro 组件、区块、经品牌定制的 Starwind UI 基础组件、字体样式表以及 brand() Astro 集成（自动串联按文件 Tailwind 扫描源、Lucide 图标重写、着色器纹理、Pagefind 和 HTML 检查）。",
       "@hmziqrs/brand-svelte": "SvelteKit 组件、区块以及基于 bits-ui 的 shadcn-svelte UI 基础组件。应用需直接安装可变字体包；仅内置 @fontsource/doto。",
       "@hmziqrs/brand-textures": "可选包，为 @hmziqrs/brand-core 提供预渲染的 480px 和 960px WebP 着色器海报纹理及清单文件。",
-      "@hmziqrs/brand-check": "CLI（hmziq-brand）、品牌规则引擎、内置组件注册表、Bun lint/fmt 配置、可选的 Node oxlint/oxfmt 预设以及严格的 tsconfig。"
+      "@hmziqrs/brand-check": "CLI（hmziq-brand）、品牌规则引擎、内置组件注册表、代理技能（brand-ui、brand-migrate、brand-translate、brand-i18n-audit）、Bun lint/fmt 配置、可选的 Node oxlint/oxfmt 预设以及严格的 tsconfig。"
     },
     "installBullets": [
       "Astro：bun add @hmziqrs/brand-core @hmziqrs/brand-astro 以及 bun add -D @hmziqrs/brand-check",
@@ -178,20 +184,27 @@
     "sections": {
       "moving-to-a-new-version": "升级到新版本",
       "adopting-in-an-existing-app": "在现有应用中引入",
+      "toolchain-and-performance": "工具链与性能",
       "shader-textures": "着色器纹理",
       "direct-imports": "直接导入"
     },
     "movingBullets": [
       "在干净的 git 工作区下，从站点目录运行该命令。它使用 Bun，且不会提交或推送代码。",
-      "它会将所有 @hmziqrs/brand-* 包更新至最新版本，清理构建缓存，并刷新已复制的品牌技能文件。",
+      "它会将所有 @hmziqrs/brand-* 包更新至最新版本，清理构建缓存，并刷新已复制的品牌技能及其 references/ 文件。",
       "它会依次运行类型检查、构建、check 和 doctor，然后列出新版本拒绝而旧版本允许的问题。",
       "加上 --dry-run 可仅打印步骤而不做任何修改，也支持在有未提交改动的工作区运行。"
     ],
     "adoptingBullets": [
       "与 @hmziqrs/brand-core 和 @hmziqrs/brand-check 一起，安装对应框架的套件包。",
-      "运行 bunx hmziq-brand init 生成 brand.config.ts、bunfig.toml 中的 [fmt]/[lint]（Bun 下）或 oxlint.config.ts 与 .oxfmtrc.json（Node 下）以及 AGENTS.md 规则，不会覆盖已有的 tsconfig.json。",
+      "运行 bunx hmziq-brand init 生成 brand.config.ts、bunfig.toml 中的 [fmt]/[lint]（Bun 下）或 oxlint.config.ts 与 .oxfmtrc.json（Node 下）、AGENTS.md 规则以及内置代理技能，不会覆盖已有的 tsconfig.json。",
       "在 brand.config.ts 中添加 since 或为 hmziq-brand check 传入 --since HEAD，使 comments 和 suppressions 仅报告新增行，方便旧文件逐步迁移。",
       "运行 bunx hmziq-brand doctor 校验配置、包版本、样式表、图标、站点地图、深色卡片配色、工具和运行环境。"
+    ],
+    "toolchainBullets": [
+      "迁移到 tsrs@7.1.0（\"typescript\": \"npm:tsrs@7.1.0\" 加根目录 overrides）、bun check 以及 bunfig.toml 中的 [fmt]/[lint]，在 Bun 项目中移除 @astrojs/check、Go 版 typescript 以及独立的 oxlint/oxfmt 包。",
+      "在使用 Astro 与 tsrs 的 Bun 工作区中，请在 bunfig.toml 的 [install] 下设置 linker = \"hoisted\"。",
+      "在 SvelteKit 的 vite.config.ts 中添加 brandLucide({ packages: [\"@lucide/svelte\"] })，如安装了 simple-icons 则将其从 vite.optimizeDeps 排除，在 assetsInlineLimit 中排除 .woff/.woff2，并将静态 og.png 改为由 renderOgPng 生成。",
+      "更新 _headers：启用 2 年 HSTS、Pagefind WASM（'wasm-unsafe-eval' 与 worker-src 'self'）、客户端绘制预览所需的 img-src blob:、Firebase/Google Analytics 域名、! Cache-Control / ! Content-Type 覆写指令、stale-if-error，并将 /_brand/textures/*、/pagefind/* 与 /_astro/*（或 /_app/immutable/*）的 immutable 缓存块放在末尾。"
     ],
     "shaderIntro": "预渲染的 WebP 着色器海报纹理位于可选包 @hmziqrs/brand-textures 中，不再内置于 @hmziqrs/brand-core。当需要静态着色器海报或使用 @hmziqrs/brand-core/vite 中的 brandTextures() 时，请安装它。",
     "shaderPlugin": "brandTextures() Vite 插件在开发期间提供 _brand/textures/，将 @hmziqrs/brand-core/shaders/posters 别名为按需加载的 URL 映射表，并将选中的纹理输出到客户端产物中。",
@@ -203,12 +216,20 @@
       "llms-full-txt": "llms-full.txt",
       "registry-json": "registry.json",
       "command-line": "命令行",
+      "skills-and-sub-agents": "技能与子代理",
       "guardrails": "护栏检查"
     },
     "llmsTxt": "/llms.txt 先列出安装步骤，再列出每个组件族和文档页面及其 Markdown 版本的链接。每个文档页面也可在其路径后加上 .md 访问，例如 /docs/components/rail.md。",
     "llmsFullTxt": "/llms-full.txt 将所有文档页面的 Markdown 合并为单个文件（最多 480,000 个字符），并将原样 ## Snippets 代码块替换为指向各页面 .md 文件的链接。",
     "registryJson": "/registry.json 保存组件族、部件、用途、反模式以及精简的页面元数据（slug、title、href、importLine），不嵌入页面 Markdown。",
     "commandLine": "find、show 和 families 离线读取 @hmziqrs/brand-check 内置的注册表。doctor、check、review、lint、fmt、contrast、i18n、hook、upgrade 和 init 则作用于你的项目。查询与检查命令均支持 --json。",
+    "skillsIntro": "hmziq-brand init 会将四项代理技能复制到 .agents/skills/ 和 .claude/skills/，hmziq-brand upgrade 会同步更新它们及其 references/ 文件：",
+    "skillBullets": [
+      "brand-ui：通过 find/show/families 发现组件、设计令牌、运行时性能规则（references/design-and-layout.md、references/performance-patterns.md）以及按文件范围验证。",
+      "brand-migrate：端到端站点搭建、迁移、升级、Bun 1.5 / tsrs / Vite 性能调优、Cloudflare Workers 部署、并行 GitHub Actions CI、截图验证，以及 6 角色子代理协同手册（references/subagents.md）。",
+      "brand-translate：无冲突的 Inlang/Paraglide 多语言翻译，按页面并行派发子代理并使用 @hmziqrs/brand-core/dist/inlang-plugin.js。",
+      "brand-i18n-audit：按语言并行对构建后的路由执行 RTL 与 SEO 结构及视觉审计。"
+    ],
     "columns": {
       "check": "检查项",
       "stops": "拦截内容",
@@ -393,7 +414,8 @@
     "options": [
       "站点配置中的 og.logo 是一段 SVG 字符串。它在同一角落取代字母方块，背后不加底块。logoSize 是它的高度（px），默认 60。",
       "SVG 徽标会裁剪到实际绘制范围。请把其中的文字转为路径。位图请在条目上以 { data, mime } 传入 logo，不会裁剪。",
-      "条目上的 background 为 { data, mime, fade }，铺满整张卡片。fade 是从左到右的 { at, opacity } 列表，[] 表示关闭。"
+      "条目上的 background 为 { data, mime, fade }，铺满整张卡片。fade 是从左到右的 { at, opacity } 列表，[] 表示关闭。",
+      "若需异步批量渲染与更小的 PNG（约缩小 60%），可使用 renderOgPngAsync / renderCoverPngAsync 配合 @resvg/resvg-js 的 renderAsync 及可选 encodePng（如 Sharp 的 removeAlpha().png()）。"
     ],
     "covers": [
       "renderCoverPng 绘制社交账号主页的封面：站点名称居中，下方可加背景图。文件需手动上传。",

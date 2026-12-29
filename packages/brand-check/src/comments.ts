@@ -1,5 +1,6 @@
 import { extname } from "node:path";
 import { lineAt } from "./files.ts";
+import { voidTags } from "./markup.ts";
 import type { Comment } from "./types.ts";
 
 const keywords = new Set([
@@ -18,25 +19,15 @@ const keywords = new Set([
   "await",
   "instanceof",
 ]);
-const voidTags = new Set([
-  "area",
-  "base",
-  "br",
-  "col",
-  "embed",
-  "hr",
-  "img",
-  "input",
-  "link",
-  "meta",
-  "source",
-  "track",
-  "wbr",
-]);
-
-const isWord = (c: string | undefined) => c !== undefined && (/[\w$]/.test(c) || c.charCodeAt(0) > 127);
+const isWordCode = (c: number): boolean =>
+  (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c === 95 || c === 36 || c > 127;
+const isWord = (c: string | undefined) => c !== undefined && isWordCode(c.charCodeAt(0));
 const isSpace = (c: string | undefined) => c === " " || c === "\t" || c === "\n" || c === "\r";
-const opensTag = (c: string | undefined) => c !== undefined && /[A-Za-z>]/.test(c);
+const opensTag = (c: string | undefined) => {
+  if (c === undefined) return false;
+  const code = c.charCodeAt(0);
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code === 62;
+};
 const isName = (c: string | undefined) => isWord(c) || c === "." || c === ":" || c === "-";
 const blockEnd = /\{\s*\/(?![/*])/y;
 const nesting = (c: string) => (c === "{" ? 1 : c === "}" ? -1 : 0);
@@ -46,7 +37,7 @@ class CommentTokenizer {
   private i = 0;
   private found: Comment[] = [];
   private readonly n: number;
-  private readonly lower: string;
+  private lowerCache: string | undefined;
   private readonly ext: string;
 
   private readonly source: string;
@@ -54,8 +45,12 @@ class CommentTokenizer {
   constructor(source: string, file: string) {
     this.source = source;
     this.n = source.length;
-    this.lower = source.toLowerCase();
     this.ext = extname(file).slice(1).toLowerCase();
+  }
+
+  private get lower(): string {
+    this.lowerCache ??= this.source.toLowerCase();
+    return this.lowerCache;
   }
 
   private push(kind: Comment["kind"], start: number) {
@@ -312,12 +307,23 @@ class CommentTokenizer {
   }
 }
 
+const EMPTY_COMMENTS: Comment[] = [];
+const MAX_COMMENT_CACHE = 64;
 const lastComments = new Map<string, { source: string; comments: Comment[] }>();
 
+function mayHaveComments(source: string): boolean {
+  return source.includes("//") || source.includes("/*") || source.includes("<!--") || source.startsWith("#!");
+}
+
 export function tokenizeComments(file: string, source: string): Comment[] {
+  if (!mayHaveComments(source)) return EMPTY_COMMENTS;
   const cached = lastComments.get(file);
   if (cached?.source === source) return cached.comments;
   const comments = new CommentTokenizer(source, file).run();
+  if (lastComments.size >= MAX_COMMENT_CACHE) {
+    const oldest = lastComments.keys().next();
+    if (!oldest.done) lastComments.delete(oldest.value);
+  }
   lastComments.set(file, { source, comments });
   return comments;
 }

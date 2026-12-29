@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import * as THREE_LineMaterial from "three/examples/jsm/lines/LineMaterial.js";
-import type { InterleavedBufferAttribute, Material, Mesh, Object3D } from "three";
+import type { BufferGeometry, InterleavedBufferAttribute, Material, Mesh, Object3D } from "three";
 import type { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
+import { onThemeChange, reducedMotion } from "../canvas.ts";
 import { hash, rng } from "../rings.ts";
 
 export type Role = "ink" | "muted" | "accent" | "paper";
@@ -87,12 +88,25 @@ export function moveSegments(geometry: LineSegmentsGeometry, positions: ArrayLik
 }
 
 let probe: CanvasRenderingContext2D | null = null;
+const RGBA_RE = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/i;
 
 function toRgba(value: string): [number, number, number, number] | null {
+  if (!value) return null;
+  const match = RGBA_RE.exec(value.trim());
+  if (match) {
+    const rawA = match[4];
+    const alpha =
+      rawA === undefined
+        ? 255
+        : rawA.endsWith("%")
+          ? Math.round((parseFloat(rawA) / 100) * 255)
+          : Math.round(Number(rawA) * 255);
+    return [Math.round(Number(match[1])), Math.round(Number(match[2])), Math.round(Number(match[3])), alpha];
+  }
   probe ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", {
     willReadFrequently: true,
   });
-  if (!probe || !value) return null;
+  if (!probe) return null;
   probe.clearRect(0, 0, 1, 1);
   probe.fillStyle = "transparent";
   probe.fillStyle = value;
@@ -172,7 +186,12 @@ function fitStage(
 }
 
 function freeStage(scene: THREE.Scene, built: ReturnType<SceneBuilder>) {
-  scene.traverse((o) => (o as Mesh).geometry?.dispose());
+  const geometries = new Set<BufferGeometry>();
+  scene.traverse((o) => {
+    const geometry = (o as Mesh).geometry;
+    if (geometry) geometries.add(geometry);
+  });
+  for (const g of geometries) g.dispose();
   for (const m of materialsOf(scene)) m.dispose();
   built.dispose?.();
 }
@@ -207,7 +226,7 @@ export function mountStage(
   const canvas = renderer.domElement;
 
   let scene = new THREE.Scene();
-  const moving = !(still ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const moving = !(still ?? reducedMotion());
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 400);
   let built = build({ scene, host, camera, seed, random: rng(hash(seed)), settings, moving });
   const palette = freshPalette();
@@ -258,11 +277,10 @@ export function mountStage(
     sync();
   });
   visibility.observe(host);
-  const theme = new MutationObserver(() => {
+  const offTheme = onThemeChange(() => {
     paint();
     draw();
   });
-  theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
   document.addEventListener("visibilitychange", sync);
 
   return {
@@ -295,7 +313,7 @@ export function mountStage(
       cancelAnimationFrame(frame);
       resize.disconnect();
       visibility.disconnect();
-      theme.disconnect();
+      offTheme();
       document.removeEventListener("visibilitychange", sync);
       free();
       renderer.dispose();

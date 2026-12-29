@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 type Fixture = { props?: Record<string, unknown>; skip?: string; visual?: false; expect?: string[] };
 type Theme = "dark" | "light";
 type Box = { x: number; y: number; width: number; height: number };
-type Shot = { image: PNG; boxes: Record<string, Box> };
+type Shot = { raw: Buffer; boxes: Record<string, Box> };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare/visual");
@@ -92,65 +92,64 @@ function visualUrl(base: string, name: string): string {
 }
 
 const fontsReady = (page: Page): Promise<void> => page.evaluate(() => document.fonts.ready.then(() => undefined));
+const settleFrame = (page: Page): Promise<void> =>
+  page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => done()));
+      }),
+  );
 
-async function capture(browser: Browser, url: string, width: number): Promise<Record<Theme, Shot | null>> {
+async function captureOnPage(page: Page, url: string, width: number): Promise<Record<Theme, Shot | null>> {
   const shots: Record<Theme, Shot | null> = { light: null, dark: null };
-  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
-  try {
-    const page: Page = await context.newPage();
-    const response = await page.goto(url, { waitUntil: "load", timeout: 90000 });
-    if (!response?.ok()) return shots;
-    const found = await page.waitForSelector("[data-visual]", { timeout: 90000 }).then(
-      () => true,
-      () => false,
-    );
-    if (!found) return shots;
-    await page.addStyleTag({ content: "astro-dev-toolbar, vite-error-overlay { display: none !important; }" });
-    await page.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => undefined);
-    await page.waitForTimeout(300);
+  await page.setViewportSize({ width, height: 900 });
+  const response = await page.goto(url, { waitUntil: "load", timeout: 90000 });
+  if (!response?.ok()) return shots;
+  const found = await page.waitForSelector("[data-visual]", { timeout: 90000 }).then(
+    () => true,
+    () => false,
+  );
+  if (!found) return shots;
+  await page.addStyleTag({ content: "astro-dev-toolbar, vite-error-overlay { display: none !important; }" });
+  await page.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => undefined);
+  await fontsReady(page);
+  await settleFrame(page);
+  for (const theme of themes) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.evaluate((mode: Theme) => {
+      const runtime = (window as Window & { __brandTheme?: unknown }).__brandTheme;
+      if (runtime) {
+        document.dispatchEvent(new CustomEvent("brand:theme-set", { detail: { mode } }));
+        return;
+      }
+      const html = document.documentElement;
+      html.classList.toggle("dark", mode === "dark");
+      html.classList.remove("light");
+      html.style.colorScheme = mode;
+    }, theme);
     await fontsReady(page);
-    for (const theme of themes) {
-      await page.emulateMedia({ colorScheme: theme });
-      await page.evaluate((mode: Theme) => {
-        const runtime = (window as Window & { __brandTheme?: unknown }).__brandTheme;
-        if (runtime) {
-          document.dispatchEvent(new CustomEvent("brand:theme-set", { detail: { mode } }));
-          return;
-        }
-        const html = document.documentElement;
-        html.classList.toggle("dark", mode === "dark");
-        html.classList.remove("light");
-        html.style.colorScheme = mode;
-      }, theme);
-      await page.waitForTimeout(150);
-      await fontsReady(page);
-      const boxes = await page.evaluate(() => {
-        const host = document.querySelector("[data-visual]");
-        const out: Record<string, { x: number; y: number; width: number; height: number }> = {};
-        if (!host) return out;
-        const origin = host.getBoundingClientRect();
-        const walk = (el: Element, path: string): void => {
-          const r = el.getBoundingClientRect();
-          out[path] = { x: r.x - origin.x, y: r.y - origin.y, width: r.width, height: r.height };
-          Array.from(el.children).forEach((child, i) => walk(child, `${path}/${child.tagName.toLowerCase()}[${i}]`));
-        };
-        walk(host, "root");
-        return out;
-      });
-      const image = await page
-        .locator("[data-visual]")
-        .first()
-        .screenshot({ animations: "disabled" })
-        .then(
-          (buffer) => PNG.sync.read(buffer),
-          () => null,
-        );
-      shots[theme] = image ? { image, boxes } : null;
-    }
-    return shots;
-  } finally {
-    await context.close();
+    await settleFrame(page);
+    const boxes = await page.evaluate(() => {
+      const host = document.querySelector("[data-visual]");
+      const out: Record<string, { x: number; y: number; width: number; height: number }> = {};
+      if (!host) return out;
+      const origin = host.getBoundingClientRect();
+      const walk = (el: Element, path: string): void => {
+        const r = el.getBoundingClientRect();
+        out[path] = { x: r.x - origin.x, y: r.y - origin.y, width: r.width, height: r.height };
+        Array.from(el.children).forEach((child, i) => walk(child, `${path}/${child.tagName.toLowerCase()}[${i}]`));
+      };
+      walk(host, "root");
+      return out;
+    });
+    const raw = await page
+      .locator("[data-visual]")
+      .first()
+      .screenshot({ animations: "disabled" })
+      .catch(() => null);
+    shots[theme] = raw ? { raw, boxes } : null;
   }
+  return shots;
 }
 
 const SHIFT_PX = 1;
@@ -214,19 +213,29 @@ let drifted = false;
 
 function compareTheme(
   at: { name: string; dir: string; theme: Theme; width: number },
-  svelte: PNG | null,
-  astro: PNG | null,
+  svelteRaw: Buffer | null,
+  astroRaw: Buffer | null,
   cells: string[],
   lines: string[],
 ): boolean {
   const { name, dir, theme, width } = at;
   const label = `${name} ${theme} ${width}`;
-  const missing = [!svelte && "svelte", !astro && "astro"].filter(Boolean);
-  if (!svelte || !astro) {
+  const missing = [!svelteRaw && "svelte", !astroRaw && "astro"].filter(Boolean);
+  if (!svelteRaw || !astroRaw) {
     cells.push(`${theme}-${width} missing ${missing.join(",")}`);
     lines.push(`drift ${label} missing ${missing.join(",")}`);
     return true;
   }
+  const stem = join(dir, `${theme}-${width}`);
+  if (Buffer.compare(svelteRaw, astroRaw) === 0) {
+    writeFileSync(`${stem}-svelte.png`, svelteRaw);
+    writeFileSync(`${stem}-astro.png`, astroRaw);
+    cells.push(`${theme}-${width} ratio=0.0000`);
+    lines.push(`ok ${label} ratio=0.0000 identical`);
+    return false;
+  }
+  const svelte = PNG.sync.read(svelteRaw);
+  const astro = PNG.sync.read(astroRaw);
   const W = Math.max(svelte.width, astro.width);
   const H = Math.max(svelte.height, astro.height);
   const a = pad(svelte, W, H);
@@ -234,7 +243,6 @@ function compareTheme(
   const diff = new PNG({ width: W, height: H });
   const count = pixelmatch(a.data, b.data, diff.data, W, H, { threshold: THRESHOLD });
   const ratio = count / (W * H);
-  const stem = join(dir, `${theme}-${width}`);
   writeFileSync(`${stem}-svelte.png`, PNG.sync.write(a));
   writeFileSync(`${stem}-astro.png`, PNG.sync.write(b));
   writeFileSync(`${stem}-diff.png`, PNG.sync.write(diff));
@@ -247,7 +255,7 @@ function compareTheme(
   return status === "drift";
 }
 
-async function check(name: string): Promise<void> {
+async function check(name: string, sveltePage: Page, astroPage: Page): Promise<void> {
   const dir = join(OUT, kebab(name).replace("#", "-"));
   mkdirSync(dir, { recursive: true });
   const cells: string[] = [];
@@ -255,8 +263,8 @@ async function check(name: string): Promise<void> {
   let pieceDrift = false;
   for (const width of widths) {
     const [svelteShots, astroShots] = await Promise.all([
-      capture(browser, visualUrl(SVELTE, name), width).catch(() => ({ light: null, dark: null })),
-      capture(browser, visualUrl(ASTRO, name), width).catch(() => ({ light: null, dark: null })),
+      captureOnPage(sveltePage, visualUrl(SVELTE, name), width).catch(() => ({ light: null, dark: null })),
+      captureOnPage(astroPage, visualUrl(ASTRO, name), width).catch(() => ({ light: null, dark: null })),
     ]);
     if (
       reportShifts(
@@ -275,8 +283,8 @@ async function check(name: string): Promise<void> {
       if (
         compareTheme(
           { name, dir, theme, width },
-          svelteShots[theme]?.image ?? null,
-          astroShots[theme]?.image ?? null,
+          svelteShots[theme]?.raw ?? null,
+          astroShots[theme]?.raw ?? null,
           cells,
           lines,
         )
@@ -293,7 +301,14 @@ try {
   const queue = [...subjects];
   await Promise.all(
     Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
-      for (let name = queue.shift(); name; name = queue.shift()) await check(name);
+      const svelteCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+      const astroCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+      try {
+        const [sveltePage, astroPage] = await Promise.all([svelteCtx.newPage(), astroCtx.newPage()]);
+        for (let name = queue.shift(); name; name = queue.shift()) await check(name, sveltePage, astroPage);
+      } finally {
+        await Promise.all([svelteCtx.close(), astroCtx.close()]);
+      }
     }),
   );
 } finally {

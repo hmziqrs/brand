@@ -32,21 +32,35 @@ try {
   const { experimental_AstroContainer } = await server.ssrLoadModule("astro/container");
   const jobs: Job[] = JSON.parse(readFileSync(process.env.MARKUP_JOBS ?? "", "utf8"));
   const container = await experimental_AstroContainer.create();
-  const out: Record<string, Result> = {};
-  for (const job of jobs) {
-    try {
-      const mod = await server.ssrLoadModule(job.file);
-      const Component = mod.default;
-      const functions = Object.fromEntries(
-        Object.entries(job.functions ?? {}).map(([key, name]) => [key, markupFunction(name)]),
-      );
-      out[job.name] = await container.renderToString(Component, {
-        props: { ...job.props, ...functions },
-        slots: job.slots ?? {},
-      });
-    } catch (error) {
-      out[job.name] = { error: error instanceof Error ? error.message : String(error) };
+  const modCache = new Map<string, Promise<{ default: unknown }>>();
+  const loadMod = (file: string): Promise<{ default: unknown }> => {
+    let cached = modCache.get(file);
+    if (!cached) {
+      cached = server.ssrLoadModule(file) as Promise<{ default: unknown }>;
+      modCache.set(file, cached);
     }
+    return cached;
+  };
+  const out: Record<string, Result> = {};
+  const BATCH = 16;
+  for (let i = 0; i < jobs.length; i += BATCH) {
+    await Promise.all(
+      jobs.slice(i, i + BATCH).map(async (job) => {
+        try {
+          const mod = await loadMod(job.file);
+          const Component = mod.default;
+          const functions = Object.fromEntries(
+            Object.entries(job.functions ?? {}).map(([key, name]) => [key, markupFunction(name)]),
+          );
+          out[job.name] = await container.renderToString(Component, {
+            props: { ...job.props, ...functions },
+            slots: job.slots ?? {},
+          });
+        } catch (error) {
+          out[job.name] = { error: error instanceof Error ? error.message : String(error) };
+        }
+      }),
+    );
   }
   writeFileSync(process.env.MARKUP_OUT ?? "", JSON.stringify(out));
 } finally {

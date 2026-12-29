@@ -60,14 +60,25 @@ export const thread: SceneBuilder = ({ scene, random }) => {
             k.z + Math.cos(t * k.speed * 0.7 + k.phase) * k.reach,
           ),
         );
-        for (let i = 0; i < SAMPLES; i++) th.points.set(th.curve.getPoint(i / (SAMPLES - 1), p).toArray(), i * 3);
+        for (let i = 0; i < SAMPLES; i++) {
+          th.curve.getPoint(i / (SAMPLES - 1), p);
+          const o = i * 3;
+          th.points[o] = p.x;
+          th.points[o + 1] = p.y;
+          th.points[o + 2] = p.z;
+        }
         movePoints(th.geometry, th.points);
       }
       const along = 0.5 + TAIL / 2 + DRIFT * Math.sin(start + t * 0.09);
       const middle = threads[1]?.curve;
       if (!middle) return;
-      for (let i = 0; i < TAIL_SAMPLES; i++)
-        tail.set(middle.getPoint(along - TAIL + (TAIL * i) / (TAIL_SAMPLES - 1), p).toArray(), i * 3);
+      for (let i = 0; i < TAIL_SAMPLES; i++) {
+        middle.getPoint(along - TAIL + (TAIL * i) / (TAIL_SAMPLES - 1), p);
+        const o = i * 3;
+        tail[o] = p.x;
+        tail[o + 1] = p.y;
+        tail[o + 2] = p.z;
+      }
       movePoints(tailGeometry, tail);
       dot.position.copy(middle.getPoint(along, p));
     },

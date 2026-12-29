@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export type Driver = { slot?: string; use?: string };
@@ -88,7 +89,13 @@ type RawPieceDetail = {
   example?: { svelte?: string; astro?: string };
 };
 
+let cachedDataDir: string | undefined;
+
 function resolveDataFile(name: string): string {
+  if (cachedDataDir !== undefined) {
+    const direct = join(cachedDataDir, name);
+    if (existsSync(direct)) return direct;
+  }
   const candidates = [
     fileURLToPath(new URL(`./${name}`, import.meta.url)),
     fileURLToPath(new URL(`../${name}`, import.meta.url)),
@@ -96,7 +103,10 @@ function resolveDataFile(name: string): string {
     fileURLToPath(new URL(`../../../brand-roster/${name}`, import.meta.url)),
   ];
   for (const candidate of candidates) {
-    if (existsSync(candidate)) return candidate;
+    if (existsSync(candidate)) {
+      cachedDataDir = dirname(candidate);
+      return candidate;
+    }
   }
   throw new Error(
     `Missing bundled CLI registry file ${name}. Run \`bun scripts/docs/build.ts\` or \`bun run ensure-built\`.`,
@@ -130,6 +140,74 @@ let cachedIndex: RegistryIndex | undefined;
 let cachedPieceDetails: Readonly<Record<string, CliPieceDetail>> | undefined;
 let cachedPages: Page[] | undefined;
 let cachedTypes: Readonly<Record<string, string>> | undefined;
+let pieceByLower: Map<string, Piece> | undefined;
+let pageUseByLower: Map<string, PageUse> | undefined;
+let choiceByUse: Map<string, Choice> | undefined;
+let choiceByAvoid: Map<string, Choice> | undefined;
+let familyByLower: Map<string, Family> | undefined;
+let pageByDocs: Map<string, Page> | undefined;
+let pageBySlug: Map<string, Page> | undefined;
+let cachedSuggestableNames: { candidate: string; lower: string }[] | undefined;
+
+function indexChoice(
+  choice: Choice,
+  byPageUse: Map<string, PageUse>,
+  byUse: Map<string, Choice>,
+  byAvoid: Map<string, Choice>,
+): void {
+  for (const use of choice.use) {
+    if (use.page !== undefined) {
+      const lowerAs = use.as.toLowerCase();
+      if (!byPageUse.has(lowerAs)) byPageUse.set(lowerAs, use);
+      if (!byUse.has(use.page)) byUse.set(use.page, choice);
+      if (!byUse.has(use.as)) byUse.set(use.as, choice);
+    } else if (!byUse.has(use.piece)) {
+      byUse.set(use.piece, choice);
+    }
+  }
+  for (const avoided of choice.avoid) {
+    if (!byAvoid.has(avoided)) byAvoid.set(avoided, choice);
+  }
+}
+
+function ensureIndexMaps(): void {
+  if (pieceByLower !== undefined) return;
+  const index = registryIndex();
+  pieceByLower = new Map();
+  for (const piece of index.pieces) {
+    const key = piece.name.toLowerCase();
+    if (!pieceByLower.has(key)) pieceByLower.set(key, piece);
+  }
+  pageUseByLower = new Map();
+  choiceByUse = new Map();
+  choiceByAvoid = new Map();
+  for (const choice of index.choices) indexChoice(choice, pageUseByLower, choiceByUse, choiceByAvoid);
+}
+
+function ensureFamilyMap(): Map<string, Family> {
+  if (familyByLower === undefined) {
+    familyByLower = new Map();
+    for (const family of registryFamilies()) {
+      const key = family.family.toLowerCase();
+      if (!familyByLower.has(key)) familyByLower.set(key, family);
+    }
+  }
+  return familyByLower;
+}
+
+function ensurePageMaps(): { byDocs: Map<string, Page>; bySlug: Map<string, Page> } {
+  if (pageByDocs === undefined || pageBySlug === undefined) {
+    pageByDocs = new Map();
+    pageBySlug = new Map();
+    for (const page of registryPages()) {
+      const docsKey = pathOnly(page.href);
+      if (!pageByDocs.has(docsKey)) pageByDocs.set(docsKey, page);
+      const slugKey = page.slug.toLowerCase();
+      if (!pageBySlug.has(slugKey)) pageBySlug.set(slugKey, page);
+    }
+  }
+  return { byDocs: pageByDocs, bySlug: pageBySlug };
+}
 
 export function registryFamilies(): Family[] {
   if (cachedFamilies !== undefined) return cachedFamilies;
@@ -208,8 +286,8 @@ export function docsUrl(path: string): string {
 }
 
 export function pieceNamed(name: string): Piece | undefined {
-  const wanted = name.toLowerCase();
-  return registryIndex().pieces.find((piece) => piece.name.toLowerCase() === wanted);
+  ensureIndexMaps();
+  return pieceByLower?.get(name.toLowerCase());
 }
 
 export function isUseNamed(use: ChoiceUse, name: string): boolean {
@@ -217,18 +295,18 @@ export function isUseNamed(use: ChoiceUse, name: string): boolean {
 }
 
 export function pageUseNamed(name: string): PageUse | undefined {
-  const wanted = name.toLowerCase();
-  return registryIndex()
-    .choices.flatMap((choice) => choice.use)
-    .find((use): use is PageUse => use.page !== undefined && use.as.toLowerCase() === wanted);
+  ensureIndexMaps();
+  return pageUseByLower?.get(name.toLowerCase());
 }
 
 export function choiceUsing(name: string): Choice | undefined {
-  return registryIndex().choices.find((choice) => choice.use.some((use) => isUseNamed(use, name)));
+  ensureIndexMaps();
+  return choiceByUse?.get(name);
 }
 
 export function choiceAvoiding(name: string): Choice | undefined {
-  return registryIndex().choices.find((choice) => choice.avoid.includes(name));
+  ensureIndexMaps();
+  return choiceByAvoid?.get(name);
 }
 
 export const usageOf = (use: ChoiceUse): string => (use.page === undefined ? (use.as ?? use.piece) : use.as);
@@ -245,18 +323,15 @@ export function primitiveOf(family: Family): Piece | undefined {
 }
 
 export function familyById(id: string): Family | undefined {
-  const wanted = id.toLowerCase();
-  return registryFamilies().find((family) => family.family.toLowerCase() === wanted);
+  return ensureFamilyMap().get(id.toLowerCase());
 }
 
 export function pageForDocs(docs: string): Page | undefined {
-  const key = pathOnly(docs);
-  return registryPages().find((page) => pathOnly(page.href) === key);
+  return ensurePageMaps().byDocs.get(pathOnly(docs));
 }
 
 export function pageForSlug(slug: string): Page | undefined {
-  const wanted = slug.toLowerCase();
-  return registryPages().find((page) => page.slug.toLowerCase() === wanted);
+  return ensurePageMaps().bySlug.get(slug.toLowerCase());
 }
 
 export function pathOnly(path: string): string {
@@ -284,22 +359,28 @@ function isSuggestablePiece(piece: Piece): boolean {
   return Boolean(piece.docs) || Boolean(piece.svelte?.import) || Boolean(piece.astro?.import);
 }
 
-export function closestNames(name: string, count = 3): string[] {
+function suggestableNames(): readonly { candidate: string; lower: string }[] {
+  if (cachedSuggestableNames !== undefined) return cachedSuggestableNames;
   const index = registryIndex();
-  const wanted = name.toLowerCase();
   const seen = new Set<string>();
-  const names = [
-    ...index.pieces.filter(isSuggestablePiece).map((piece) => piece.name),
-    ...registryFamilies().map((family) => family.family),
-    ...index.pageSlugs,
-  ].filter((candidate) => {
-    const key = candidate.toLowerCase();
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-  return names
-    .map((candidate) => ({ candidate, distance: editDistance(wanted, candidate.toLowerCase()) }))
+  const out: { candidate: string; lower: string }[] = [];
+  const add = (candidate: string) => {
+    const lower = candidate.toLowerCase();
+    if (seen.has(lower)) return;
+    seen.add(lower);
+    out.push({ candidate, lower });
+  };
+  for (const piece of index.pieces) if (isSuggestablePiece(piece)) add(piece.name);
+  for (const family of registryFamilies()) add(family.family);
+  for (const slug of index.pageSlugs) add(slug);
+  cachedSuggestableNames = out;
+  return cachedSuggestableNames;
+}
+
+export function closestNames(name: string, count = 3): string[] {
+  const wanted = name.toLowerCase();
+  return suggestableNames()
+    .map(({ candidate, lower }) => ({ candidate, distance: editDistance(wanted, lower) }))
     .sort((a, b) => a.distance - b.distance || a.candidate.localeCompare(b.candidate))
     .slice(0, count)
     .map((entry) => entry.candidate);

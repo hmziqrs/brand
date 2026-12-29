@@ -1,4 +1,5 @@
 ---
+import Bullets from "#brand/blocks/site/bullets.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import CopyRow from "#brand/components/copy-row.astro";
 import TabStrip from "#brand/components/tab-strip.astro";
@@ -17,10 +18,20 @@ const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const pack = docsGuidePack(locale)?.install;
 const afterTemplate = pack?.afterBuild ?? "After the first build, run {cmd} to run the brand rules on the source and on the built pages.";
 const [beforeCmd, afterCmd = ""] = afterTemplate.split("{cmd}");
+const toolchainHeading = pack?.toolchainHeading ?? "Toolchain";
+const toolchainBullets = pack?.toolchainBullets ?? [
+  'TypeScript 7.1 runs on Rust via "typescript": "npm:tsrs@7.1.0" and bun check (astro sync && bun check --no-script --runExternalCode for Astro with @astrojs/ts-content-mapper, svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings for SvelteKit with @sveltejs/ts-content-mapper).',
+  'In a Bun workspace using Astro and tsrs, set linker = "hoisted" under [install] in bunfig.toml so component props from transitive kit dependencies resolve.',
+  "Under Bun 1.5+, hmziq-brand init writes [fmt] and [lint] in bunfig.toml and installs the bundled agent skills into .agents/skills/ and .claude/skills/.",
+];
 
 const astro = KIT_INSTALL.astro;
 const svelte = KIT_INSTALL.svelte;
-const sections = [...astro.files, ...svelte.files].map((file) => ({ id: file.path, label: file.path }));
+const sections = [
+  ...astro.files.map((file) => ({ id: `astro-${file.path}`, label: `${astro.label}: ${file.path}` })),
+  ...svelte.files.map((file) => ({ id: `svelte-${file.path}`, label: `${svelte.label}: ${file.path}` })),
+  { id: "toolchain", label: toolchainHeading },
+];
 const copy = guideCopy();
 ---
 
@@ -42,7 +53,7 @@ const copy = guideCopy();
       {
         astro.files.map((file) => (
           <section class="flex min-w-0 flex-col gap-4">
-            <SectionHead as="h2" id={file.path} title={file.path} size="md" />
+            <SectionHead as="h2" id={`astro-${file.path}`} title={file.path} size="md" />
             <CodeBlock lang={file.lang} code={file.code} />
           </section>
         ))
@@ -55,13 +66,17 @@ const copy = guideCopy();
       {
         svelte.files.map((file) => (
           <section class="flex min-w-0 flex-col gap-4">
-            <SectionHead as="h2" id={file.path} title={file.path} size="md" />
+            <SectionHead as="h2" id={`svelte-${file.path}`} title={file.path} size="md" />
             <CodeBlock lang={file.lang} code={file.code} />
           </section>
         ))
       }
     </div>
   </TabStrip>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="toolchain" title={toolchainHeading} size="md" />
+    <Bullets items={toolchainBullets} />
+  </section>
   <Prose>
     <p>{beforeCmd}<code>{CHECK_COMMAND}</code>{afterCmd}</p>
   </Prose>

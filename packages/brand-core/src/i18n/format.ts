@@ -1,8 +1,26 @@
 const numberingSystems = new Map<string, string>([["ar", "latn"]]);
+const pinnedCache = new Map<string, string>();
+const numberFormatCache = new Map<string, Intl.NumberFormat>();
+const dateFormatCache = new Map<string, Intl.DateTimeFormat>();
+const relFormatCache = new Map<string, Intl.RelativeTimeFormat>();
+const listFormatCache = new Map<string, Intl.ListFormat>();
+const collatorCache = new Map<string, Intl.Collator>();
+const CACHE_LIMIT = 64;
+
+function cached<V>(cache: Map<string, V>, key: string, create: () => V): V {
+  let value = cache.get(key);
+  if (value === undefined) {
+    if (cache.size >= CACHE_LIMIT) cache.clear();
+    value = create();
+    cache.set(key, value);
+  }
+  return value;
+}
 
 export function setNumberingSystem(locale: string, system: string | undefined): void {
   if (system) numberingSystems.set(locale.toLowerCase(), system);
   else numberingSystems.delete(locale.toLowerCase());
+  pinnedCache.clear();
 }
 
 export function setNumberingSystems(systems: Readonly<Record<string, string | undefined>>): void {
@@ -12,22 +30,41 @@ export function setNumberingSystems(systems: Readonly<Record<string, string | un
 export function numberingSystemFor(locale: string): string | undefined {
   const tag = locale.toLowerCase();
   if (numberingSystems.has(tag)) return numberingSystems.get(tag);
-  const language = tag.split(/[-_]/)[0] ?? tag;
+  const sep = tag.search(/[-_]/);
+  const language = sep === -1 ? tag : tag.slice(0, sep);
   return numberingSystems.get(language);
 }
 
 function pinned(locale: string): string {
+  const hit = pinnedCache.get(locale);
+  if (hit !== undefined) return hit;
   const system = numberingSystemFor(locale);
-  if (!system) return locale;
-  try {
-    return new Intl.Locale(locale, { numberingSystem: system }).toString();
-  } catch {
-    return locale;
+  let result = locale;
+  if (system) {
+    try {
+      result = new Intl.Locale(locale, { numberingSystem: system }).toString();
+    } catch {
+      result = locale;
+    }
   }
+  if (pinnedCache.size >= CACHE_LIMIT) pinnedCache.clear();
+  pinnedCache.set(locale, result);
+  return result;
+}
+
+function optionsKey(options: object | undefined): string {
+  if (!options) return "";
+  return JSON.stringify(options);
 }
 
 export function formatNumber(value: number, locale: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(pinned(locale), options).format(value);
+  const tag = pinned(locale);
+  const formatter = cached(
+    numberFormatCache,
+    `${tag}\0${optionsKey(options)}`,
+    () => new Intl.NumberFormat(tag, options),
+  );
+  return formatter.format(value);
 }
 
 export function formatInteger(value: number, locale: string, minimumIntegerDigits?: number): string {
@@ -111,10 +148,15 @@ function dateArgs(
   return { date, options: calendar ? { ...settings, timeZone: "UTC" } : settings };
 }
 
+function dateFormatter(locale: string, settings: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const tag = pinned(locale);
+  return cached(dateFormatCache, `${tag}\0${optionsKey(settings)}`, () => new Intl.DateTimeFormat(tag, settings));
+}
+
 export function formatDate(value: DateInput, locale: string, options?: Intl.DateTimeFormatOptions): string {
   const { date, options: settings } = dateArgs(value, options);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(pinned(locale), settings).format(date);
+  return dateFormatter(locale, settings).format(date);
 }
 
 export function formatDateParts(
@@ -124,7 +166,7 @@ export function formatDateParts(
 ): Intl.DateTimeFormatPart[] {
   const { date, options: settings } = dateArgs(value, options);
   if (Number.isNaN(date.getTime())) return [];
-  return new Intl.DateTimeFormat(pinned(locale), settings).formatToParts(date);
+  return dateFormatter(locale, settings).formatToParts(date);
 }
 
 const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -142,7 +184,8 @@ export function formatRelativeTime(value: DateInput, locale: string, now: DateIn
   const base = toDate(now);
   if (Number.isNaN(date.getTime()) || Number.isNaN(base.getTime())) return "";
   let delta = (date.getTime() - base.getTime()) / 1000;
-  const format = new Intl.RelativeTimeFormat(pinned(locale), { numeric: "auto" });
+  const tag = pinned(locale);
+  const format = cached(relFormatCache, tag, () => new Intl.RelativeTimeFormat(tag, { numeric: "auto" }));
   for (const [unit, size] of RELATIVE_STEPS) {
     if (Math.abs(delta) < size) return format.format(Math.round(delta), unit);
     delta /= size;
@@ -165,11 +208,19 @@ export function formatList(
   locale: string,
   type: "conjunction" | "disjunction" | "unit" = "conjunction",
 ): string {
-  return new Intl.ListFormat(locale, { type, style: "long" }).format(items);
+  const formatter = cached(
+    listFormatCache,
+    `${locale}\0${type}`,
+    () => new Intl.ListFormat(locale, { type, style: "long" }),
+  );
+  return formatter.format(items);
 }
 
 export function compareText(locale: string, options?: Intl.CollatorOptions): (a: string, b: string) => number {
-  const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true, ...options });
+  const merged = options
+    ? { sensitivity: "base" as const, numeric: true, ...options }
+    : { sensitivity: "base" as const, numeric: true };
+  const collator = cached(collatorCache, `${locale}\0${optionsKey(options)}`, () => new Intl.Collator(locale, merged));
   return (a, b) => collator.compare(a, b);
 }
 
@@ -178,9 +229,12 @@ export function sortByText<T>(items: readonly T[], locale: string, key: (item: T
   return items.toSorted((a, b) => compare(key(a), key(b)));
 }
 
+const HAS_ARABIC = /[\u0600-\u06FF]/;
 const ARABIC_MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+const NON_ASCII = /[^\x20-\x7e]/;
 
 export function foldArabic(text: string): string {
+  if (!HAS_ARABIC.test(text)) return text;
   return text
     .replace(ARABIC_MARKS, "")
     .replace(/[\u0622\u0623\u0625\u0671\u0672\u0673]/g, "\u0627")
@@ -193,7 +247,9 @@ export function foldArabic(text: string): string {
 }
 
 export function foldForSearch(text: string, locale?: string): string {
+  if (!NON_ASCII.test(text) && !locale) return text.toLowerCase().replace(/\s+/g, " ").trim();
   const lower = locale ? text.toLocaleLowerCase(locale) : text.toLowerCase();
+  if (!NON_ASCII.test(lower)) return lower.replace(/\s+/g, " ").trim();
   return foldArabic(lower.normalize("NFKD").replace(/[\u0300-\u036f]/g, ""))
     .normalize("NFC")
     .replace(/\s+/g, " ")

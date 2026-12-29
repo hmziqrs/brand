@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import picomatch from "picomatch";
 import { blankComments } from "../classes.ts";
 import { lineAt } from "../files.ts";
+import { inside } from "../markup.ts";
 import type { Finding } from "../types.ts";
 
 export type KitMap = { prefixes: [string, string][]; dirs: string[]; keys: Set<string> };
@@ -15,15 +16,30 @@ const importDirective = /@import\s+["']([^"']+)["']/g;
 const EXTENSIONS = [".svelte", ".ts", ".js", ".astro", ".tsx"];
 
 const lastTwo = (file: string): string => file.split(/[\\/]/).slice(-2).join("/");
-const inside = (file: string, folder: string): boolean => file === folder || file.startsWith(folder + sep);
+
+function entryKind(
+  entry: { isDirectory(): boolean; isFile(): boolean; isSymbolicLink(): boolean },
+  path: string,
+): "dir" | "file" | null {
+  if (entry.isDirectory()) return "dir";
+  if (entry.isFile()) return "file";
+  if (!entry.isSymbolicLink()) return null;
+  try {
+    return statSync(path).isDirectory() ? "dir" : "file";
+  } catch {
+    return null;
+  }
+}
 
 function primitivesIn(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out;
-  for (const name of readdirSync(dir)) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const name = entry.name;
     if (name.startsWith(".") || name === "node_modules") continue;
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) primitivesIn(path, out);
-    else if (primitive.test(name) && !skipped.test(name)) out.push(path);
+    const kind = entryKind(entry, path);
+    if (kind === "dir") primitivesIn(path, out);
+    else if (kind === "file" && primitive.test(name) && !skipped.test(name)) out.push(path);
   }
   return out;
 }
@@ -72,7 +88,7 @@ export function kitMap(entries: readonly string[], cwd: string): KitMap {
 }
 
 export function kitShadow(file: string, map: KitMap): Finding[] {
-  if (map.keys.size === 0 || map.dirs.some((dir) => inside(file, dir))) return [];
+  if (map.keys.size === 0 || map.dirs.some((dir) => inside(dir, file))) return [];
   const name = basename(file);
   if (name.startsWith("index.")) return [];
   const key = lastTwo(file);
@@ -88,7 +104,8 @@ export function kitShadow(file: string, map: KitMap): Finding[] {
   ];
 }
 
-function resolveFile(base: string): string | null {
+function resolveFile(base: string, cache?: Map<string, string | null>): string | null {
+  if (cache?.has(base)) return cache.get(base) ?? null;
   const stem = base.replace(/\.m?js$/, "");
   const bases = stem === base ? [base] : [base, stem];
   const candidates = [
@@ -96,18 +113,21 @@ function resolveFile(base: string): string | null {
     ...bases.flatMap((target) => EXTENSIONS.map((ext) => target + ext)),
     ...EXTENSIONS.map((ext) => join(base, `index${ext}`)),
   ];
-  return candidates.find((file) => existsSync(file) && statSync(file).isFile()) ?? null;
+  const found = candidates.find((file) => existsSync(file) && statSync(file).isFile()) ?? null;
+  cache?.set(base, found);
+  return found;
 }
 
-function resolveImport(spec: string, from: string, map: KitMap): string | null {
+function resolveImport(spec: string, from: string, map: KitMap, cache?: Map<string, string | null>): string | null {
   const clean = spec.replace(/[?#].*$/, "");
-  if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean));
+  if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean), cache);
   for (const [prefix, dir] of map.prefixes)
-    if (clean === prefix || clean.startsWith(`${prefix}/`)) return resolveFile(join(dir, clean.slice(prefix.length)));
+    if (clean === prefix || clean.startsWith(`${prefix}/`))
+      return resolveFile(join(dir, clean.slice(prefix.length)), cache);
   return null;
 }
 
-const inKit = (file: string, map: KitMap): boolean => map.dirs.some((dir) => inside(file, dir));
+const inKit = (file: string, map: KitMap): boolean => map.dirs.some((dir) => inside(dir, file));
 
 function coverage(sheets: readonly string[]): (file: string) => boolean {
   const tests: ((file: string) => boolean)[] = [];
@@ -118,7 +138,7 @@ function coverage(sheets: readonly string[]): (file: string) => boolean {
     const text = readFileSync(sheet, "utf8");
     for (const match of text.matchAll(sourceDirective)) {
       const path = resolve(dirname(sheet), match[1] ?? "");
-      if (existsSync(path) && statSync(path).isDirectory()) tests.push((file) => inside(file, path));
+      if (existsSync(path) && statSync(path).isDirectory()) tests.push((file) => inside(path, file));
       else tests.push(picomatch(path));
     }
     for (const match of text.matchAll(importDirective))
@@ -133,6 +153,7 @@ type Origin = { file: string; line: number; spec: string };
 function kitOrigins(files: readonly string[], contents: ReadonlyMap<string, string>, map: KitMap): Map<string, Origin> {
   const origin = new Map<string, Origin>();
   const queue: string[] = [];
+  const resolveCache = new Map<string, string | null>();
   const reach = (target: string, at: Origin) => {
     if (origin.has(target)) return;
     origin.set(target, at);
@@ -143,15 +164,16 @@ function kitOrigins(files: readonly string[], contents: ReadonlyMap<string, stri
     const text = blankComments(file, contents.get(file) ?? "");
     for (const match of text.matchAll(importSpec)) {
       const spec = match[1] ?? "";
-      const target = resolveImport(spec, file, map);
+      const target = resolveImport(spec, file, map, resolveCache);
       if (target !== null && inKit(target, map)) reach(target, { file, line: lineAt(text, match.index ?? 0), spec });
     }
   }
   for (const next of queue) {
     const at = origin.get(next) as Origin;
-    const text = blankComments(next, readFileSync(next, "utf8"));
+    const raw = contents.get(next) ?? readFileSync(next, "utf8");
+    const text = blankComments(next, raw);
     for (const match of text.matchAll(importSpec)) {
-      const target = resolveImport(match[1] ?? "", next, map);
+      const target = resolveImport(match[1] ?? "", next, map, resolveCache);
       if (target !== null && inKit(target, map)) reach(target, at);
     }
   }

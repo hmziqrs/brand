@@ -73,8 +73,23 @@ export async function collectWithCache(
 
 type Walk = { accept: (file: string) => boolean; out: string[]; root: string; ignores: ReadonlySet<string> };
 
-function gitTopOf(dir: string, cache?: ScanCache): string | null {
+function cachedAncestorTop(dir: string, cache: ScanCache): string | null | undefined {
+  for (const [knownDir, top] of cache.gitTop) {
+    if (top !== null && (dir === top || dir.startsWith(`${top}${sep}`))) return top;
+    if (top === null && dir === knownDir) return null;
+  }
+  return undefined;
+}
+
+export function gitTopOf(dir: string, cache?: ScanCache): string | null {
   if (cache !== undefined && cache.gitTop.has(dir)) return cache.gitTop.get(dir) ?? null;
+  if (cache !== undefined) {
+    const hit = cachedAncestorTop(dir, cache);
+    if (hit !== undefined) {
+      cache.gitTop.set(dir, hit);
+      return hit;
+    }
+  }
   let top: string | null = null;
   try {
     top = git(dir, ["rev-parse", "--show-toplevel"]).trim();
@@ -108,18 +123,39 @@ async function discover(root: string, state: Walk, cache?: ScanCache): Promise<v
     return;
   }
   for (const file of names) {
-    if (existsSync(file) && !ignored(file, state) && state.accept(file)) state.out.push(file);
+    if (state.accept(file) && !ignored(file, state) && existsSync(file)) state.out.push(file);
   }
 }
 
+function lowerBound(all: readonly string[], target: string): number {
+  let low = 0;
+  let high = all.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if ((all[mid] ?? "") < target) low = mid + 1;
+    else high = mid;
+  }
+  return low;
+}
+
+function sliceUnder(all: readonly string[], root: string): string[] {
+  const prefix = root.endsWith(sep) ? root : `${root}${sep}`;
+  const out: string[] = [];
+  for (let i = lowerBound(all, root); i < all.length; i++) {
+    const file = all[i] ?? "";
+    if (file === root || file.startsWith(prefix)) out.push(file);
+    else if (file > prefix) break;
+  }
+  return out;
+}
+
 function gitNames(root: string, cache?: ScanCache): string[] | null {
-  if (cache) {
+  if (cache !== undefined) {
     const top = gitTopOf(root, cache);
     if (top === null) return null;
     const all = repoFilesOf(top, cache);
     if (all === null) return null;
-    const prefix = root.endsWith(sep) ? root : `${root}${sep}`;
-    const under = all.filter((file) => file === root || file.startsWith(prefix));
+    const under = sliceUnder(all, root);
     return under.length > 0 ? under : null;
   }
   if (ignoredRoot(root)) return null;
@@ -173,6 +209,7 @@ async function walk(dir: string, state: Walk): Promise<void> {
 export function exemption(exempt: Exemption | undefined, cwd: string): (file: string, rule: Rule) => boolean {
   if (exempt === undefined) return () => false;
   if (typeof exempt === "function") return exempt;
+  if (exempt.length === 0) return () => false;
   const tests = exempt.map((glob) => {
     const negated = glob.startsWith("!");
     return { negated, match: picomatch(negated ? glob.slice(1) : glob, { dot: true }) };
@@ -255,19 +292,22 @@ function readBinField(dir: string, pkgPath: string): readonly string[] {
 
 export const isBin = (file: string): boolean => binTargets(dirname(file)).includes(file);
 
-let cachedLineSource = "";
-let cachedLineOffsets: number[] = [];
+const lineOffsetsCache = new Map<string, number[]>();
 
 function offsetsFor(source: string): number[] {
-  if (source === cachedLineSource) return cachedLineOffsets;
+  const cached = lineOffsetsCache.get(source);
+  if (cached !== undefined) return cached;
   const offsets: number[] = [];
   let at = source.indexOf("\n");
   while (at !== -1) {
     offsets.push(at);
     at = source.indexOf("\n", at + 1);
   }
-  cachedLineSource = source;
-  cachedLineOffsets = offsets;
+  if (lineOffsetsCache.size >= 16) {
+    const oldest = lineOffsetsCache.keys().next();
+    if (oldest.done !== true) lineOffsetsCache.delete(oldest.value);
+  }
+  lineOffsetsCache.set(source, offsets);
   return offsets;
 }
 

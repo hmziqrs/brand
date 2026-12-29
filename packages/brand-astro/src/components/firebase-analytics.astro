@@ -1,6 +1,5 @@
 ---
 import {
-  firebaseAnalyticsCode,
   firebaseAnalyticsEnabled,
   resolveFirebaseConfig,
   type FirebaseAnalyticsCodeOptions,
@@ -16,6 +15,28 @@ const env = import.meta.env as FirebaseAnalyticsEnv & { PROD?: boolean; PUBLIC_A
 const resolved = resolveFirebaseConfig(configProp ?? site.firebase, env);
 const active = resolved !== null && (enabled ?? firebaseAnalyticsEnabled(env.PROD === true, env.PUBLIC_ANALYTICS));
 const analyticsOptions: FirebaseAnalyticsCodeOptions & { consent?: boolean } = { version, performance, consent };
+const payload =
+  active && resolved
+    ? JSON.stringify({ config: resolved, options: analyticsOptions }).replace(/</g, "\\u003c")
+    : undefined;
 ---
 
-{active && resolved && <script is:inline type="module" data-slot="firebase-analytics" {...rest} set:html={firebaseAnalyticsCode(resolved, analyticsOptions)} />}
+{payload && <script is:inline type="application/json" data-slot="firebase-analytics" {...rest} set:html={payload} />}
+{
+  payload && (
+    <script>
+      import { initFirebaseAnalytics, type FirebaseAnalyticsCodeOptions, type FirebaseAnalyticsConfig } from "@hmziqrs/brand-core/firebase-analytics";
+
+      const node = document.querySelector<HTMLScriptElement>('script[data-slot="firebase-analytics"][type="application/json"]');
+      if (node?.textContent) {
+        try {
+          const parsed = JSON.parse(node.textContent) as {
+            config?: FirebaseAnalyticsConfig;
+            options?: FirebaseAnalyticsCodeOptions & { consent?: boolean };
+          };
+          if (parsed.config) initFirebaseAnalytics(parsed.config, parsed.options);
+        } catch {}
+      }
+    </script>
+  )
+}

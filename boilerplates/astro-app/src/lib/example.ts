@@ -1,5 +1,5 @@
 import { latest } from "./release";
-import { siGithub, siX } from "simple-icons";
+import { siGithub, siX } from "@hmziqrs/brand-core/brand-icons";
 import { Braces, Database, Gauge, PenLine, Rocket, Tent } from "@lucide/astro";
 import type { FaqPageData } from "@hmziqrs/brand-core/faq-search";
 import type { Tone } from "@hmziqrs/brand-core/tones";

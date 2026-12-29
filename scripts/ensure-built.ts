@@ -16,6 +16,8 @@ type Target = {
   name: string;
   dir: string;
   inputs: readonly string[];
+  dtsInputs?: readonly string[];
+  toolPkg?: string;
   steps: readonly (readonly string[])[];
   cleanStaged?: (dir: string) => void;
 };
@@ -75,6 +77,7 @@ const targets: readonly Target[] = [
       "../../assets/social/source",
     ],
     steps: [["scripts/sync-assets.ts"], ["x", "tsdown", "--out-dir", stage]],
+    toolPkg: "tsdown",
   },
   {
     name: "@hmziqrs/brand-check",
@@ -94,18 +97,24 @@ const targets: readonly Target[] = [
       "../brand-roster/cli-registry-types.json",
       "../../skills",
     ],
+    dtsInputs: ["../brand-core/dist"],
+    toolPkg: "tsdown",
     steps: [["x", "tsdown", "--out-dir", stage]],
   },
   {
     name: "@hmziqrs/brand-astro",
     dir: join(root, "packages/brand-astro"),
     inputs: ["integration", "package.json", "../../tsconfig.base.json", "tsdown.config.ts"],
+    dtsInputs: ["../brand-core/dist"],
+    toolPkg: "tsdown",
     steps: [["x", "tsdown", "--out-dir", stage]],
   },
   {
     name: "@hmziqrs/brand-svelte",
     dir: join(root, "packages/brand-svelte"),
-    inputs: ["src", "static", "package.json", "tsconfig.json", "vite.config.ts"],
+    inputs: ["src/lib", "static", "package.json", "tsconfig.json", "svelte.config.js", "vite.config.ts"],
+    dtsInputs: ["../brand-core/dist"],
+    toolPkg: "@sveltejs/package",
     steps: [["x", "svelte-package", "-o", stage]],
     cleanStaged: cleanSvelteStaged,
   },
@@ -124,6 +133,35 @@ function* files(dir: string): Generator<string> {
   }
 }
 
+function* dtsFiles(dir: string): Generator<string> {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* dtsFiles(path);
+    else if (entry.name.endsWith(".d.ts")) yield path;
+  }
+}
+
+const toolVersionCache = new Map<string, string>();
+
+function toolVersionOf(pkgName: string, dir: string): string {
+  const key = `${dir}\0${pkgName}`;
+  const cached = toolVersionCache.get(key);
+  if (cached !== undefined) return cached;
+  let version = "";
+  for (const base of [dir, root]) {
+    const manifest = join(base, "node_modules", pkgName, "package.json");
+    if (existsSync(manifest)) {
+      try {
+        version = (JSON.parse(readFileSync(manifest, "utf8")) as { version?: string }).version ?? "";
+        break;
+      } catch {}
+    }
+  }
+  toolVersionCache.set(key, version);
+  return version;
+}
+
 function targetInputFiles(target: Target): (readonly [string, string])[] {
   const found = target.inputs.flatMap((input) => {
     const path = join(target.dir, input);
@@ -131,21 +169,27 @@ function targetInputFiles(target: Target): (readonly [string, string])[] {
     if (stats === undefined) return [];
     return stats.isDirectory() ? [...files(path)] : [path];
   });
+  for (const dtsDir of target.dtsInputs ?? []) {
+    const path = join(target.dir, dtsDir);
+    if (existsSync(path)) found.push(...dtsFiles(path));
+  }
   return found
     .map((file) => [relative(target.dir, file).split(sep).join("/"), file] as const)
     .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
-function hashInputFiles(inputs: readonly (readonly [string, string])[]): string {
+function hashInputFiles(inputs: readonly (readonly [string, string])[], extra = ""): string {
   const hash = createHash("sha256");
+  if (extra) hash.update(extra).update("\0");
   for (const [name, file] of inputs) {
     hash.update(name).update("\0").update(readFileSync(file)).update("\0");
   }
   return hash.digest("hex");
 }
 
-function statInputFiles(inputs: readonly (readonly [string, string])[]): string | undefined {
+function statInputFiles(inputs: readonly (readonly [string, string])[], extra = ""): string | undefined {
   const hash = createHash("sha256");
+  if (extra) hash.update(extra).update("\0");
   for (const [name, file] of inputs) {
     const stats = statSync(file, { throwIfNoEntry: false });
     if (stats === undefined) return undefined;
@@ -154,8 +198,12 @@ function statInputFiles(inputs: readonly (readonly [string, string])[]): string 
   return hash.digest("hex");
 }
 
+function targetToolSalt(target: Target): string {
+  return target.toolPkg ? `${target.toolPkg}@${toolVersionOf(target.toolPkg, target.dir)}` : "";
+}
+
 export function sourceHash(target: Target): string {
-  return hashInputFiles(targetInputFiles(target));
+  return hashInputFiles(targetInputFiles(target), targetToolSalt(target));
 }
 
 function alive(pid: number): boolean {
@@ -202,11 +250,12 @@ function stamped(target: Target, fast: boolean): StampState {
   const distExists = existsSync(join(target.dir, "dist"));
   const have = distExists && existsSync(hashFile(target)) ? readFileSync(hashFile(target), "utf8").trim() : "";
   const inputs = targetInputFiles(target);
-  const stat = statInputFiles(inputs);
+  const salt = targetToolSalt(target);
+  const stat = statInputFiles(inputs, salt);
   const haveStat = distExists && existsSync(statFile(target)) ? readFileSync(statFile(target), "utf8").trim() : "";
   const statFresh = distExists && have.length > 0 && stat !== undefined && haveStat === stat;
   if (fast && statFresh) return { want: have, have, fresh: true, stat, statFresh: true };
-  const want = hashInputFiles(inputs);
+  const want = hashInputFiles(inputs, salt);
   return { want, have, fresh: have === want && distExists, stat, statFresh };
 }
 
@@ -259,15 +308,7 @@ function commitStage(target: Target, staged: string): number {
   return 0;
 }
 
-async function build(target: Target, force: boolean, initial?: StampState): Promise<number> {
-  const { want, have, fresh, stat, statFresh } = initial ?? stamped(target, !force);
-  if (fresh && !force) {
-    if (!statFresh && stat !== undefined) writeFileSync(statFile(target), `${stat}\n`);
-    return 0;
-  }
-  console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
-  const staged = join(target.dir, stage);
-  rmSync(staged, { recursive: true, force: true });
+async function runBuildSteps(target: Target, staged: string): Promise<number> {
   for (const step of target.steps) {
     const code = await runStep(target, step);
     if (code !== 0) {
@@ -276,12 +317,33 @@ async function build(target: Target, force: boolean, initial?: StampState): Prom
       return code;
     }
   }
-  const changedMidBuild =
-    !force && stat !== undefined && statInputFiles(targetInputFiles(target)) !== stat && sourceHash(target) !== want;
-  if (changedMidBuild) {
-    rmSync(staged, { recursive: true, force: true });
-    console.log(`${target.name} source changed during the build; kept the previous dist so the next run rebuilds.`);
+  return 0;
+}
+
+function sourceChangedMidBuild(target: Target, force: boolean, want: string, stat?: string): boolean {
+  if (force || stat === undefined) return false;
+  return statInputFiles(targetInputFiles(target), targetToolSalt(target)) !== stat && sourceHash(target) !== want;
+}
+
+async function build(target: Target, force: boolean, attempt = 0): Promise<number> {
+  const { want, have, fresh, stat, statFresh } = stamped(target, !force);
+  if (fresh && !force) {
+    if (!statFresh && stat !== undefined) writeFileSync(statFile(target), `${stat}\n`);
     return 0;
+  }
+  console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
+  const staged = join(target.dir, stage);
+  rmSync(staged, { recursive: true, force: true });
+  const failed = await runBuildSteps(target, staged);
+  if (failed !== 0) return failed;
+  if (sourceChangedMidBuild(target, force, want, stat)) {
+    rmSync(staged, { recursive: true, force: true });
+    if (attempt < 1) {
+      console.log(`${target.name} source changed during the build; retrying once.`);
+      return build(target, force, attempt + 1);
+    }
+    console.error(`${target.name} source kept changing during the build; aborting instead of keeping a stale dist.`);
+    return 1;
   }
   target.cleanStaged?.(staged);
   writeFileSync(join(staged, ".source-hash"), `${want}\n`);
@@ -290,9 +352,8 @@ async function build(target: Target, force: boolean, initial?: StampState): Prom
 }
 
 async function buildTarget(target: Target, force: boolean): Promise<number> {
-  let initial: StampState | undefined;
   if (!force) {
-    initial = stamped(target, true);
+    const initial = stamped(target, true);
     if (initial.fresh) {
       if (!initial.statFresh && initial.stat !== undefined) writeFileSync(statFile(target), `${initial.stat}\n`);
       return 0;
@@ -300,7 +361,7 @@ async function buildTarget(target: Target, force: boolean): Promise<number> {
   }
   const release = await lock(target);
   try {
-    return await build(target, force, initial);
+    return await build(target, force);
   } finally {
     release();
   }
@@ -321,20 +382,81 @@ const generatedRegistries = [
   join(root, "packages/brand-astro/registry.json"),
 ];
 
+const buildCacheDir = join(root, "node_modules/.cache/brand-build");
+const docsInputs = [
+  "packages/brand-roster/pieces.json",
+  "packages/brand-roster/families.json",
+  "packages/brand-roster/docs.ts",
+  "packages/brand-roster/keywords.ts",
+  "packages/brand-core/src/props.ts",
+  "packages/brand-core/src/props",
+  "apps/site/src/demos",
+  "scripts/docs",
+] as const;
+const registryInputs = [
+  "packages/brand-roster/pieces.json",
+  "packages/brand-roster/families.json",
+  "packages/brand-astro/src",
+  "packages/brand-svelte/src/lib",
+  "scripts/generate-registries.ts",
+  "scripts/registry-lib.ts",
+] as const;
+
+function repoStatHash(inputs: readonly string[]): string | undefined {
+  const found = inputs.flatMap((input) => {
+    const path = join(root, input);
+    const stats = statSync(path, { throwIfNoEntry: false });
+    if (stats === undefined) return [];
+    return stats.isDirectory() ? [...files(path)] : [path];
+  });
+  const sorted = found
+    .map((file) => [relative(root, file).split(sep).join("/"), file] as const)
+    .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return statInputFiles(sorted);
+}
+
+function generatedStale(
+  outputs: readonly string[],
+  inputs: readonly string[],
+  stampName: string,
+): {
+  stale: boolean;
+  stampPath: string;
+  stat?: string;
+} {
+  const stampPath = join(buildCacheDir, stampName);
+  const stat = repoStatHash(inputs);
+  if (outputs.some((path) => !existsSync(path))) return { stale: true, stampPath, stat };
+  const recorded = existsSync(stampPath) ? readFileSync(stampPath, "utf8").trim() : "";
+  if (recorded && stat !== undefined && recorded === stat) return { stale: false, stampPath, stat };
+  if (!recorded && stat !== undefined) {
+    mkdirSync(buildCacheDir, { recursive: true });
+    writeFileSync(stampPath, `${stat}\n`);
+    return { stale: false, stampPath, stat };
+  }
+  return { stale: true, stampPath, stat };
+}
+
 async function ensureGenerated(): Promise<void> {
-  const jobs: string[] = [];
-  if (generatedDocs.some((path) => !existsSync(path))) jobs.push(join(root, "scripts/docs/build.ts"));
-  if (generatedRegistries.some((path) => !existsSync(path))) jobs.push(join(root, "scripts/generate-registries.ts"));
+  const docsState = generatedStale(generatedDocs, docsInputs, "docs.stat");
+  const regState = generatedStale(generatedRegistries, registryInputs, "registries.stat");
+  const jobs: { script: string; stampPath: string; stat?: string }[] = [];
+  if (docsState.stale) jobs.push({ script: join(root, "scripts/docs/build.ts"), ...docsState });
+  if (regState.stale) jobs.push({ script: join(root, "scripts/generate-registries.ts"), ...regState });
   if (jobs.length === 0) return;
   const codes = await Promise.all(
     jobs.map(
-      (script) =>
+      ({ script }) =>
         Bun.spawn([process.execPath, script], { cwd: root, stdin: "inherit", stdout: "inherit", stderr: "inherit" })
           .exited,
     ),
   );
   const failed = codes.find((code) => code !== 0);
   if (failed !== undefined) process.exit(failed);
+  mkdirSync(buildCacheDir, { recursive: true });
+  for (const job of jobs) {
+    if (job.stat !== undefined) writeFileSync(job.stampPath, `${job.stat}\n`);
+  }
 }
 
 function checkStale(): never {
@@ -348,16 +470,34 @@ function checkStale(): never {
   process.exit(stale.length === 0 ? 0 : 1);
 }
 
-async function runBuilds(selected: readonly Target[], force: boolean): Promise<void> {
+async function runBuilds(selected: readonly Target[], force: boolean): Promise<string[]> {
   const core = selected.find((target) => target.name === "@hmziqrs/brand-core");
-  const rest = selected.filter((target) => target.name !== "@hmziqrs/brand-core");
+  const svelte = selected.find((target) => target.name === "@hmziqrs/brand-svelte");
+  const parallel = selected.filter(
+    (target) => target.name !== "@hmziqrs/brand-core" && target.name !== "@hmziqrs/brand-svelte",
+  );
   if (core !== undefined) {
     const status = await buildTarget(core, force);
     if (status !== 0) process.exit(status);
   }
-  const statuses = await Promise.all(rest.map((target) => buildTarget(target, force)));
-  const failed = statuses.find((status) => status !== 0);
+  const { compileI18n } = await import("./compile-i18n.ts");
+  const compileAll = selected.length === targets.length;
+  const kitI18nPromise =
+    svelte !== undefined || compileAll ? compileI18n({ force, only: ["kit"] }) : Promise.resolve([]);
+  const sveltePromise =
+    svelte !== undefined ? kitI18nPromise.then(() => buildTarget(svelte, force)) : Promise.resolve(0);
+  const restI18nPromise = compileAll
+    ? compileI18n({ force, only: ["svelte-app", "astro-app", "site"] })
+    : Promise.resolve([]);
+  const [statuses, svelteStatus, kitCompiled, restCompiled] = await Promise.all([
+    Promise.all(parallel.map((target) => buildTarget(target, force))),
+    sveltePromise,
+    kitI18nPromise,
+    restI18nPromise,
+  ]);
+  const failed = [...statuses, svelteStatus].find((status) => status !== 0);
   if (failed !== undefined) process.exit(failed);
+  return [...kitCompiled, ...restCompiled];
 }
 
 if (import.meta.main) {
@@ -372,9 +512,7 @@ if (import.meta.main) {
     console.error(`No build target named ${only}.`);
     process.exit(1);
   }
-  await runBuilds(selected, force);
-  const { compileI18n } = await import("./compile-i18n.ts");
-  const compiled = await compileI18n({ force });
+  const compiled = await runBuilds(selected, force);
   if (compiled.length) console.log(`Compiled messages: ${compiled.join(", ")}`);
   process.exit(0);
 }

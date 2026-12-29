@@ -22,16 +22,17 @@ interface Props {
   closing?: boolean;
   noindex?: boolean;
   twins?: { md?: string; txt?: string };
+  structuredData?: object | readonly object[];
 }
 
-const { title, description, closing = true, noindex = false, twins } = Astro.props;
+const { title, description, closing = true, noindex = false, twins, structuredData } = Astro.props;
 const path = Astro.url.pathname;
 const chrome = siteChrome(Astro.locals as { locale?: string; originalPathname?: string }, path);
 const englishOnlyBodies = new Set(["/privacy/", "/terms/", "/changelog/"]);
 const englishBody = chrome.locale !== "en" && englishOnlyBodies.has(chrome.basePath);
 ---
 
-<SiteLayout head={{ title, description, noindex, image: ogImage(chrome.basePath), twins }} path={path} rhythm="flush" mainClassName="pt-16">
+<SiteLayout head={{ title, description, noindex, image: ogImage(chrome.basePath), twins, structuredData }} path={path} rhythm="flush" mainClassName="pt-16">
   {
     hasLocalizedSitePath(chrome.basePath) && (
       <LocalizedHead

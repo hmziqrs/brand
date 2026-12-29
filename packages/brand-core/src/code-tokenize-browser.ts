@@ -24,6 +24,8 @@ let highlighterPromise: Promise<HighlighterCore> | undefined;
 let highlighterInstance: HighlighterCore | undefined;
 const loadedLangs = new Set<string>();
 const pendingLangs = new Map<string, Promise<boolean>>();
+const browserTokenCache = new Map<string, Token[][]>();
+const MAX_BROWSER_CACHE = 256;
 
 async function initHighlighter(): Promise<HighlighterCore> {
   const [{ createHighlighterCore }, { createJavaScriptRegexEngine }, { brandCode }] = await Promise.all([
@@ -69,7 +71,16 @@ export function tokenize(code: string, lang: CodeLanguage): Token[][] {
   if (lang === "text" || !highlighterInstance || !loadedLangs.has(lang)) {
     return code.split("\n").map((line) => [{ content: line }]);
   }
-  return highlighterInstance.codeToTokens(code, { lang, theme: "brand" }).tokens;
+  const key = `${lang}\0${code}`;
+  const cached = browserTokenCache.get(key);
+  if (cached) return cached;
+  const tokens = highlighterInstance.codeToTokens(code, { lang, theme: "brand" }).tokens;
+  if (browserTokenCache.size >= MAX_BROWSER_CACHE) {
+    const oldest = browserTokenCache.keys().next();
+    if (!oldest.done) browserTokenCache.delete(oldest.value);
+  }
+  browserTokenCache.set(key, tokens);
+  return tokens;
 }
 
 export function loadCodeLanguage(lang: CodeLanguage): Promise<boolean> {

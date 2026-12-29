@@ -1,4 +1,4 @@
-import { readBuild } from "../build-files.ts";
+import { readBuild, type BuildFiles } from "../build-files.ts";
 import type { FamilyIcon, Finding, HtmlRule, Rule } from "../types.ts";
 import { flatMark, lookRules, repeatingRules } from "./look.ts";
 import { materialUse } from "./material.ts";
@@ -12,13 +12,14 @@ type SiteRun = {
   exempt: (file: string, rule: Rule) => boolean;
   siteMaterial?: string | null | undefined;
   family?: readonly FamilyIcon[] | undefined;
+  build?: BuildFiles | undefined;
 };
 
 const depth = (page: Page): number => page.path.split("/").filter((segment) => segment !== "").length;
 
 export function checkSite(dir: string, pages: readonly Page[], run: SiteRun): Finding[] {
   const sorted = [...pages].sort((a, b) => depth(a) - depth(b) || a.path.localeCompare(b.path));
-  const site = siteOf(sorted, readBuild(dir));
+  const site = siteOf(sorted, run.build ?? readBuild(dir));
   const siteRules: Partial<Record<HtmlRule, () => Finding[]>> = {
     "site-chrome": () => siteChrome(sorted),
     "flat-mark": () => sorted.flatMap((page) => flatMark(page, run.family)),

@@ -43,14 +43,19 @@ function sanitizeSvgBody(body: string): string {
   return body.replace(SCRIPT_RE, "").replace(FOREIGN_RE, "").replace(EVENT_ATTR_RE, "").replace(JS_HREF_RE, "").trim();
 }
 
+let lastRawSvg: string | undefined;
+let lastParsedSvg: IconArtwork | null = null;
+
 export function parseSvgArtwork(raw: string): IconArtwork | null {
+  if (raw === lastRawSvg) return lastParsedSvg;
+  lastRawSvg = raw;
   const match = raw.match(SVG_TAG_RE);
-  if (!match) return null;
+  if (!match) return (lastParsedSvg = null);
   const attrs = match[1] ?? "";
   const viewBox = parseViewBoxAttr(attrs) ?? parseDimensionAttrs(attrs);
-  if (!viewBox) return null;
+  if (!viewBox) return (lastParsedSvg = null);
   const body = sanitizeSvgBody(match[2] ?? "");
-  return body ? { viewBox, body } : null;
+  return (lastParsedSvg = body ? { viewBox, body } : null);
 }
 
 export function cornerRadius(shape: IconShape, size: number): number {

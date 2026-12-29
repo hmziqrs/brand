@@ -9,6 +9,10 @@ export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: 
   let tx = 0;
   let ty = 0;
   let raf = 0;
+  let rect: DOMRect | undefined;
+  const invalidate = () => {
+    rect = undefined;
+  };
   const step = () => {
     x += (tx - x) * 0.16;
     y += (ty - y) * 0.16;
@@ -17,7 +21,7 @@ export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: 
   };
   const move = (e: PointerEvent) => {
     if (e.pointerType === "touch") return;
-    const r = el.getBoundingClientRect();
+    const r = rect ?? (rect = el.getBoundingClientRect());
     tx = e.clientX - r.left;
     ty = e.clientY - r.top;
     if (!on || still) {
@@ -33,13 +37,20 @@ export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: 
     cancelAnimationFrame(raf);
     raf = 0;
     on = false;
+    rect = undefined;
     onFrame(x, y, on);
   };
-  area.addEventListener("pointermove", move);
-  area.addEventListener("pointerleave", leave);
+  area.addEventListener("pointerenter", invalidate, { passive: true });
+  area.addEventListener("pointermove", move, { passive: true });
+  area.addEventListener("pointerleave", leave, { passive: true });
+  window.addEventListener("scroll", invalidate, { passive: true });
+  window.addEventListener("resize", invalidate, { passive: true });
   return () => {
+    area.removeEventListener("pointerenter", invalidate);
     area.removeEventListener("pointermove", move);
     area.removeEventListener("pointerleave", leave);
+    window.removeEventListener("scroll", invalidate);
+    window.removeEventListener("resize", invalidate);
     cancelAnimationFrame(raf);
   };
 }

@@ -30,42 +30,65 @@ export const patterns: readonly [RegExp, string][] = [
 
 const cssMessage = "a color typed in by hand in CSS; use a theme variable (var(--primary), var(--muted-foreground) …)";
 const colorFunction = /(?<![\w-])(?:rgba?|hsla?|hwb|oklch|oklab|lab|lch|color)\((?!\s*from\s+var\()/i;
-const namedColor = new RegExp(`(?<![\\w-])(?:${named})(?![\\w-])`, "i");
+const NAMED_COLORS = new Set(named.split("|"));
+const wordToken = /(?<![\w-])([a-zA-Z]+)(?![\w-])/g;
 const colorProperty =
   /^(?:--[\w-]+|color|background(?:-color|-image)?|border(?:-[a-z-]+)?|outline(?:-color)?|fill|stroke|stop-color|flood-color|lighting-color|box-shadow|text-shadow|text-decoration(?:-color)?|caret-color|accent-color|column-rule(?:-color)?|scrollbar-color|filter|-webkit-text-fill-color|-webkit-text-stroke(?:-color)?)$/i;
 const declaration = /(?<![\w-])(--[\w-]+|-?[a-z][a-z-]*)\s*:\s*([^;{}]+)(?=[;}]|$)/g;
 const style = /<style\b[^>]*>([\s\S]*?)<\/style>/g;
 const styleAttribute = /\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 
+function hasNamedColor(value: string): boolean {
+  wordToken.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = wordToken.exec(value)) !== null) {
+    if (NAMED_COLORS.has((m[1] ?? "").toLowerCase())) return true;
+  }
+  return false;
+}
+
 export function cssRegions(file: string, text: string) {
   if (file.endsWith(".css")) return [{ at: 0, body: text }];
   if (/\.tsx?$/.test(file)) return [];
-  return [
-    ...[...text.matchAll(style)].map((m) => {
+  const hasStyleTag = text.includes("<style");
+  const hasStyleAttr = text.includes("style=");
+  if (!hasStyleTag && !hasStyleAttr) return [];
+  const out: { at: number; body: string }[] = [];
+  if (hasStyleTag) {
+    for (const m of text.matchAll(style)) {
       const body = m[1] ?? "";
-      return { at: (m.index ?? 0) + m[0].indexOf(body), body };
-    }),
-    ...[...text.matchAll(styleAttribute)].map((m) => {
+      out.push({ at: (m.index ?? 0) + m[0].indexOf(body), body });
+    }
+  }
+  if (hasStyleAttr) {
+    for (const m of text.matchAll(styleAttribute)) {
       const body = m[1] ?? m[2] ?? "";
-      return { at: (m.index ?? 0) + m[0].length - 1 - body.length, body };
-    }),
-  ];
+      out.push({ at: (m.index ?? 0) + m[0].length - 1 - body.length, body });
+    }
+  }
+  return out;
 }
 
 function blankPrint(text: string) {
   if (!text.includes("@media")) return text;
-  let out = text;
+  const parts: string[] = [];
+  let cursor = 0;
   for (const m of text.matchAll(/@media\s+print\s*\{/g)) {
+    const start = m.index ?? 0;
+    if (start < cursor) continue;
     let depth = 1;
-    let i = (m.index ?? 0) + m[0].length;
+    let i = start + m[0].length;
     while (i < text.length && depth) {
       if (text[i] === "{") depth++;
       else if (text[i] === "}") depth--;
       i++;
     }
-    out = out.slice(0, m.index) + text.slice(m.index, i).replace(/[^\n]/g, " ") + out.slice(i);
+    parts.push(text.slice(cursor, start), text.slice(start, i).replace(/[^\n]/g, " "));
+    cursor = i;
   }
-  return out;
+  if (cursor === 0) return text;
+  parts.push(text.slice(cursor));
+  return parts.join("");
 }
 
 export function colors(file: string, source: string): Finding[] {
@@ -84,7 +107,7 @@ export function colors(file: string, source: string): Finding[] {
       const rawVal = m[2] ?? "";
       if (!colorProperty.test(prop)) continue;
       const value = rawVal.replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, "");
-      if (!colorFunction.test(value) && !namedColor.test(value)) continue;
+      if (!colorFunction.test(value) && !hasNamedColor(value)) continue;
       const line = lineAt(source, at + (m.index ?? 0));
       if (seenLines.has(line)) continue;
       seenLines.add(line);

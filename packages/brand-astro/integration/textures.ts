@@ -16,12 +16,27 @@ import type { AstroIntegrationLogger } from "astro";
 const MARKUP = new Set([".html", ".css", ".svg", ".xml", ".json", ".webmanifest", ".txt"]);
 const SCRIPT = new Set([".js", ".mjs"]);
 
+function isDirectoryEntry(
+  entry: { isDirectory(): boolean; isFile(): boolean; isSymbolicLink(): boolean },
+  path: string,
+): "dir" | "file" | null {
+  if (entry.isDirectory()) return "dir";
+  if (entry.isFile()) return "file";
+  if (!entry.isSymbolicLink()) return null;
+  try {
+    return statSync(path).isDirectory() ? "dir" : "file";
+  } catch {
+    return null;
+  }
+}
+
 function walk(dir: string, visit: (file: string) => void) {
   if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) walk(path, visit);
-    else visit(path);
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    const kind = isDirectoryEntry(entry, path);
+    if (kind === "dir") walk(path, visit);
+    else if (kind === "file") visit(path);
   }
 }
 
@@ -76,6 +91,13 @@ function pickTextures(
   return { files: new Set([...(listed?.files ?? []), ...scan.used]), reason: "" };
 }
 
+function needsCopy(from: string, to: string): boolean {
+  if (!existsSync(to)) return true;
+  const src = statSync(from);
+  const dst = statSync(to);
+  return src.size !== dst.size || src.mtimeMs > dst.mtimeMs;
+}
+
 export function copyTextures({
   dir,
   mode,
@@ -96,8 +118,9 @@ export function copyTextures({
   if (!files.size) return { copied: [], reason };
   mkdirSync(target, { recursive: true });
   for (const name of files) {
+    const from = join(texturesDir, name);
     const to = join(target, name);
-    if (!existsSync(to)) copyFileSync(join(texturesDir, name), to);
+    if (needsCopy(from, to)) copyFileSync(from, to);
   }
   return { copied: [...files].toSorted(), reason };
 }

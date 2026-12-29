@@ -40,21 +40,21 @@ The `hmziq-brand` command runs on Bun.
 
 ## Commands
 
-| Command                    | What it does                                            |
-| -------------------------- | ------------------------------------------------------- |
-| `check [paths...]`         | Runs the brand rules on source files and built pages    |
-| `lint [paths...]`          | Runs oxlint with the shared preset                      |
-| `fmt [--check] [paths...]` | Runs oxfmt with the shared config                       |
-| `hook`                     | Checks the file an editing agent just wrote             |
-| `contrast`                 | Measures a palette's contrast pairs in light and dark   |
-| `i18n`                     | Audits Paraglide message packs, or searches with `find` |
-| `find <need>`              | Finds the primitive and driver for a UI need            |
-| `show <Name> [...]`        | Prints compact docs, props, or full markdown            |
-| `families`                 | Lists the component families and their drivers          |
-| `init`                     | Writes the config files and AGENTS.md rules for a repo  |
-| `doctor`                   | Checks packages, icons, sitemap, theme and tools        |
-| `review`                   | Screenshots the built site next to reference sites      |
-| `upgrade`                  | Moves the brand packages to the latest version          |
+| Command                    | What it does                                                 |
+| -------------------------- | ------------------------------------------------------------ |
+| `check [paths...]`         | Runs the brand rules on source files and built pages         |
+| `lint [paths...]`          | Runs `bun lint` (or `oxlint` on Node) with the shared preset |
+| `fmt [--check] [paths...]` | Runs `bun fmt` (or `oxfmt` on Node) with the shared config   |
+| `hook`                     | Checks the file an editing agent just wrote                  |
+| `contrast`                 | Measures a palette's contrast pairs in light and dark        |
+| `i18n`                     | Audits Paraglide message packs, or searches with `find`      |
+| `find <need>`              | Finds the primitive and driver for a UI need                 |
+| `show <Name> [...]`        | Prints compact docs, props, or full markdown                 |
+| `families`                 | Lists the component families and their drivers               |
+| `init`                     | Writes config files, `AGENTS.md` rules, and bundled skills   |
+| `doctor`                   | Checks packages, icons, sitemap, theme and tools             |
+| `review`                   | Screenshots the built site next to reference sites           |
+| `upgrade`                  | Moves the brand packages to the latest version               |
 
 `hmziq-brand <command> --help` lists a command's options. Exit 1 means a
 finding is an error; exit 2 is a usage or config error.
@@ -153,49 +153,53 @@ commits or pushes.
 
 It records what `check` already reports, writes the version into every
 `package.json`, runs `bun install`, and deletes the Astro, Vite, SvelteKit and
-Paraglide caches that git does not track. It refreshes the brand skills that are
-already in `.agents/skills` and `.claude/skills`, in the site's folder and the
-folders above it up to the top of the git repository. Then it runs the type check
-and build scripts, `check` and `doctor`. The findings it lists are the ones the
-old version did not report. When every package is already on the latest version,
-it only refreshes the skills. `--dry-run` prints the steps.
+Paraglide caches that git does not track. It refreshes the brand skills (and
+their `references/` files) that are already in `.agents/skills` and
+`.claude/skills`, in the site's folder and the folders above it up to the top of
+the git repository. Then it runs the type check and build scripts, `check` and
+`doctor`. The findings it lists are the ones the old version did not report.
+When every package is already on the latest version, it only refreshes the
+skills. `--dry-run` prints the steps.
 
 A site older than this command can run it with
 `bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade`.
 
 ### lint
 
-Runs oxlint with `@hmziqrs/brand-check/oxlint`. When `oxlint-tsgolint` is
-installed it also adds `@hmziqrs/brand-check/oxlint/type-aware` and
-`--type-aware`. It always passes `--deny-warnings` and
-`--report-unused-disable-directives-severity=error`.
+Runs Bun 1.5 native `bun lint` (or `oxlint` when installed locally or on Node)
+with `@hmziqrs/brand-check/oxlint`. Under Bun, `--type-aware` and
+`@hmziqrs/brand-check/oxlint/type-aware` are always enabled; on Node they are
+added when `oxlint-tsgolint` is installed. It always passes `--deny-warnings`
+and `--report-unused-disable-directives-severity=error`.
 
 A local `oxlint.config.*` that already extends those presets (directly or
-through another config) is passed to oxlint with `-c` as it is. Any other
-local `oxlint.config.*` or `.oxlintrc.json` is layered on top of the presets
-it leaves out, so a preset is never extended twice. `-c` on the command line
-skips all of this. Other options and paths go to oxlint unchanged.
+through another config) is passed with `-c` as it is. Any other local
+`oxlint.config.*` or `.oxlintrc.json` is layered on top of the presets it leaves
+out, so a preset is never extended twice. `-c` on the command line skips all of
+this. Other options and paths go to `bun lint` or `oxlint` unchanged.
 
 ### fmt
 
-Runs oxfmt with the shared config. A local `.oxfmtrc.json` or
-`.oxfmtrc.jsonc` is merged on top of it: its keys win, and its
-`ignorePatterns` are added to the shared ones, so a file that only sets
-`ignorePatterns` keeps the shared style. The shared config ignores
-`**/dist/**`, `**/.astro/**`, `**/.expo/**`, `**/.turbo/**` and
-`**/.wrangler/**`. A local `oxfmt.config.*`, or `-c`, replaces the shared
-config. `--check` lists the files that would change.
+Runs Bun 1.5 native `bun fmt` (or `oxfmt` when installed locally or on Node)
+with the shared config. A local `.oxfmtrc.json` or `.oxfmtrc.jsonc` is merged on
+top of it: its keys win, and its `ignorePatterns` are added to the shared ones,
+so a file that only sets `ignorePatterns` keeps the shared style. The shared
+config ignores `**/dist/**`, `**/dist.next/**`, `**/dist.old/**`, `**/.astro/**`,
+`**/.svelte-kit/**`, `**/.expo/**`, `**/.turbo/**` and `**/.wrangler/**`. A
+local `oxfmt.config.*`, or `-c`, replaces the shared config. `--check` lists the
+files that would change.
 
 ### hook
 
 Checks the files an edit tool just wrote against every scope that owns them,
-and runs oxlint on them with the same presets and flags as `lint`, including
-`--type-aware` when `oxlint-tsgolint` is installed. It reads Claude Code `PostToolUse` JSON from stdin,
-or takes `--file <path>` (repeatable) from any other agent. When a scope enables
-`comments` or `suppressions`, it reports only what is new since `HEAD` (or the
-scope's `since` revision), so editing an old file is not blocked by existing code. It
-exits 2 with the findings on stderr, and 0 when the file is clean or outside
-every scope. `init --hook` writes the Claude Code settings:
+and runs `bun lint` under Bun (or `oxlint` when installed) on them with the same
+presets and flags as `lint`, including `--type-aware`. It reads Claude Code
+`PostToolUse` JSON from stdin, or takes `--file <path>` (repeatable) from any
+other agent. When a scope enables `comments` or `suppressions`, it reports only
+what is new since `HEAD` (or the scope's `since` revision), so editing an old
+file is not blocked by existing code. It exits 2 with the findings on stderr,
+and 0 when the file is clean or outside every scope. `init --hook` writes the
+Claude Code settings:
 
 ```json
 {
@@ -242,20 +246,23 @@ hmziq-brand i18n find "sign in"
 
 ### init
 
-Writes `brand.config.ts` and `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node). It finds
-the Tailwind stylesheet for the `ui` scope, and never touches an existing
-`tsconfig.json`: it prints the `extends` line to add. It also writes three
-hmziq-brand rules to `AGENTS.md`: run `find` before building UI, use a family
-recipe instead of a preset component, and give each new shared component a
-family or job and a docs entry. An existing `AGENTS.md` is never rewritten:
-`init` appends only the rules it lacks, keeps its line endings, and a second
-run changes nothing.
+Writes `brand.config.ts` and `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or
+`oxlint.config.ts` and `.oxfmtrc.json` under Node). It finds the Tailwind
+stylesheet for the `ui` scope, and never touches an existing `tsconfig.json`: it
+prints the `extends` line to add. It copies the bundled agent skills
+(`brand-ui`, `brand-migrate`, `brand-translate`, `brand-i18n-audit` and their
+`references/` files) into `.agents/skills/` and `.claude/skills/` (`--non-ui`
+keeps only `brand-migrate`). It also writes three hmziq-brand rules to
+`AGENTS.md`: run `find` before building UI, use a family recipe instead of a
+preset component, and give each new shared component a family or job and a docs
+entry. An existing `AGENTS.md` is never rewritten: `init` appends only the rules
+it lacks, keeps its line endings, and a second run changes nothing.
 
-| Option     |                                                                                 |
-| ---------- | ------------------------------------------------------------------------------- |
-| `--non-ui` | Skip the UI scope; keep only `comments` and `suppressions`                      |
-| `--hook`   | Also write `.claude/settings.json` with the `hook` command                      |
-| `--force`  | Overwrite files that exist (AGENTS.md is always appended to, never overwritten) |
+| Option     |                                                                                        |
+| ---------- | -------------------------------------------------------------------------------------- |
+| `--non-ui` | Skip the UI scope and UI-only skills; keep `comments`, `suppressions`, `brand-migrate` |
+| `--hook`   | Also write `.claude/settings.json` with the `hook` command                             |
+| `--force`  | Overwrite files that exist (AGENTS.md is always appended to, never overwritten)        |
 
 ## Find a component
 
@@ -432,7 +439,7 @@ goes after the framework's own base:
 { "extends": ["astro/tsconfigs/strict", "@hmziqrs/brand-check/tsconfig.strict.json"] }
 ```
 
-Versioned with `@hmziqrs/brand-core`, `@hmziqrs/brand-astro` and
+Versioned with `@hmziqrs/brand-core`, `@hmziqrs/brand-textures`, `@hmziqrs/brand-astro` and
 `@hmziqrs/brand-svelte` as one fixed group.
 
 Free for personal projects with a visible credit. Commercial use, or no credit, needs a paid license. See [LICENSE](./LICENSE).

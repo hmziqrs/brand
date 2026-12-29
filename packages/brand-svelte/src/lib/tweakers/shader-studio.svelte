@@ -109,15 +109,17 @@
 	let message = $state("");
 	let messageError = $state(false);
 	let frame = $state<HTMLDivElement>();
-	const edited = $derived(JSON.stringify(recipe) !== JSON.stringify(baseline));
-	const paletteName = $derived(Object.keys(shaderPalettes).find((name) => JSON.stringify(shaderPalettes[name]) === JSON.stringify(recipe.palette)) ?? "custom");
+	const paletteByKey = new Map(Object.entries(shaderPalettes).map(([name, colors]) => [colors.join(","), name]));
+	const lookByName = new Map(shaderLooks.map((look) => [look.name, look]));
+	const edited = $derived(recipe !== baseline && JSON.stringify(recipe) !== JSON.stringify(baseline));
+	const paletteName = $derived(paletteByKey.get(recipe.palette.join(",")) ?? "custom");
 	const filteredLooks = $derived(shaderLooks.filter((look, index) => {
 		const collection = index < 12 ? "original" : index < 32 ? "previous" : "new";
 		const mono = look.palette.every((color) => color.slice(1, 3) === color.slice(3, 5) && color.slice(3, 5) === color.slice(5, 7));
 		return (filter === "all" || filter === collection || filter === "mono" && mono) && look.name.toLowerCase().includes(search.toLowerCase());
 	}));
 	const items = $derived(filteredLooks.map((look) => ({ name: look.name, active: look.id === recipe.id, pick: () => applyLook(look) })));
-	const posterOf = (name: string) => shaderPosters[shaderLooks.find((look) => look.name === name)?.id ?? shaderLooks[0].id];
+	const posterOf = (name: string) => shaderPosters[lookByName.get(name)?.id ?? shaderLooks[0].id];
 	const locked = $derived(
 		status === "ready" ? undefined : status === "loading" ? "Starting the live preview." : "These controls need the live preview, which isn't running. You can still browse the looks.",
 	);
@@ -148,7 +150,10 @@
 		} catch {
 			notify(brandkit_kit_shader_looks_restore_failed(), true);
 		}
-		return () => motion.removeEventListener("change", motionChanged);
+		return () => {
+			clearTimeout(persistTimer);
+			motion.removeEventListener("change", motionChanged);
+		};
 	});
 
 	function notify(text: string, error = false) {
@@ -156,9 +161,22 @@
 		messageError = error;
 	}
 
-	function persist() {
+	let persistTimer: ReturnType<typeof setTimeout> | undefined;
+
+	function flushPersist() {
+		clearTimeout(persistTimer);
+		persistTimer = undefined;
 		try { localStorage.setItem(STORE, JSON.stringify({ ...recipe, time })); }
 		catch { notify(brandkit_kit_shader_storage_unavailable(), true); }
+	}
+
+	function persist(immediate = false) {
+		if (immediate) {
+			flushPersist();
+			return;
+		}
+		clearTimeout(persistTimer);
+		persistTimer = setTimeout(flushPersist, 200);
 	}
 
 	function update(patch: Partial<ShaderRecipe>) {

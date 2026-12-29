@@ -110,23 +110,33 @@ function checkPreset({ loaded }: SiteContext, roster: readonly FamilySite[]): Ch
   };
 }
 
-function materialsInBuild(dist: string, { family = [] }: SiteIcons): string[] {
+function materialsInBuild(dist: string, { family = [] }: SiteIcons, stopOnFirst = false): string[] {
   const textured = new Set(family.filter(({ material }) => Boolean(material)).map(({ symbol }) => symbol));
-  const used = readdirSync(dist, { recursive: true, encoding: "utf8" })
-    .filter((name) => name.endsWith(".html"))
-    .flatMap((name) => {
-      const { root } = pageOf(dist, name, readFileSync(join(dist, name), "utf8"));
-      const marks = findAll(root, (n) => hasSlot(n, "mark") && textured.has(symbolOf(n))).map(symbolOf);
-      return find(root, (n) => hasSlot(n, "shader-material")) === undefined ? marks : [...marks, "shader material"];
-    });
-  return [...new Set(used)];
+  const used = new Set<string>();
+  const htmlFiles = readdirSync(dist, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".html"));
+  for (const name of htmlFiles) {
+    const html = readFileSync(join(dist, name), "utf8");
+    const hasShader = html.includes("shader-material");
+    const hasMark = textured.size > 0 && (html.includes('data-slot="mark"') || html.includes("data-slot='mark'"));
+    if (!hasShader && !hasMark) continue;
+    const { root } = pageOf(dist, name, html);
+    if (hasMark) {
+      for (const node of findAll(root, (n) => hasSlot(n, "mark") && textured.has(symbolOf(n)))) {
+        used.add(symbolOf(node));
+      }
+    }
+    if (hasShader && find(root, (n) => hasSlot(n, "shader-material")) !== undefined) used.add("shader material");
+    if (stopOnFirst && used.size > 0) break;
+  }
+  return [...used];
 }
 
 function checkTextures({ cwd, dist, icons }: SiteContext): CheckResult | undefined {
-  const used = dist === undefined ? [] : materialsInBuild(dist, icons);
+  if (dist === undefined) return undefined;
+  const installed = hasPackage("@hmziqrs/brand-textures", cwd);
+  const used = materialsInBuild(dist, icons, installed);
   if (used.length === 0) return undefined;
-  if (hasPackage("@hmziqrs/brand-textures", cwd))
-    return { id: "textures", status: "ok", detail: "@hmziqrs/brand-textures installed" };
+  if (installed) return { id: "textures", status: "ok", detail: "@hmziqrs/brand-textures installed" };
   return {
     id: "textures",
     status: "fail",
@@ -225,9 +235,10 @@ function builtCss(dist: string): string {
 const darkSelector = /^(?::root|html)?\.dark$|^\[data-theme=["']?dark["']?\]$/;
 
 export function darkTokens(css: string): Map<string, string> {
+  const clean = css.includes("/*") ? css.replace(/\/\*[\s\S]*?\*\//g, "") : css;
   const light = new Map<string, string>();
   const dark = new Map<string, string>();
-  for (const [, selectors = "", body = ""] of css.matchAll(/([^{};]*)\{([^{}]*)\}/g)) {
+  for (const [, selectors = "", body = ""] of clean.matchAll(/([^{};]*)\{([^{}]*)\}/g)) {
     const list = selectors.split(",").map((selector) => selector.trim());
     const isDark = list.some((selector) => darkSelector.test(selector));
     if (!isDark && !list.includes(":root")) continue;
@@ -261,28 +272,38 @@ function checkDarkCard({ dist }: SiteContext): CheckResult | undefined {
 function onBuild(
   context: SiteContext,
   check: (context: SiteContext) => CheckResult | undefined,
+  getStale: () => string | undefined,
 ): CheckResult | undefined {
   const result = check(context);
   if (result?.status !== "fail" || context.dist === undefined) return result;
   const withoutBuild = check({ ...context, dist: undefined });
   if (withoutBuild?.status === "fail") return withoutBuild;
-  const stale = staleReason(context.cwd, context.dist);
+  const stale = getStale();
   if (stale === undefined) return result;
   return { id: result.id, status: "fail", detail: stale, fix: "rebuild first, then run doctor again" };
 }
 
 export async function siteChecks(cwd: string, config: LoadedConfig | null): Promise<CheckResult[]> {
   if (!usesHmziqProfile(config)) return [];
-  const loaded = await loadSite(cwd);
+  const [loaded, roster] = await Promise.all([loadSite(cwd), loadRoster(cwd)]);
   const failure = loaded !== undefined && "status" in loaded ? loaded : undefined;
   const site = loaded !== undefined && "site" in loaded ? loaded : undefined;
-  const roster = await loadRoster(cwd);
   const icons = iconsOf(site?.site, roster);
-  const context: SiteContext = { cwd, dist: buildDirOf(cwd, config), loaded: site, icons };
+  const dist = buildDirOf(cwd, config);
+  const context: SiteContext = { cwd, dist, loaded: site, icons };
+  let staleComputed = false;
+  let staleValue: string | undefined;
+  const getStale = (): string | undefined => {
+    if (!staleComputed) {
+      staleComputed = true;
+      staleValue = dist === undefined ? undefined : staleReason(cwd, dist);
+    }
+    return staleValue;
+  };
   const checks = [
     failure ?? checkPreset(context, roster),
     ...[checkTextures, checkFavicon, checkManifest, checkSitemap, checkDarkCard].map((check) =>
-      onBuild(context, check),
+      onBuild(context, check, getStale),
     ),
   ];
   return checks.filter((check) => check !== undefined);
@@ -299,6 +320,6 @@ function iconsOf(site: SiteConfig | undefined, roster: readonly FamilySite[]): S
 }
 
 export async function siteIconsOf(cwd: string): Promise<SiteIcons> {
-  const loaded = await loadSite(cwd);
-  return iconsOf(loaded !== undefined && "site" in loaded ? loaded.site : undefined, await loadRoster(cwd));
+  const [loaded, roster] = await Promise.all([loadSite(cwd), loadRoster(cwd)]);
+  return iconsOf(loaded !== undefined && "site" in loaded ? loaded.site : undefined, roster);
 }

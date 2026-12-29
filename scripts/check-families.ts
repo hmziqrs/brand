@@ -140,10 +140,23 @@ function collectKitExports(dir: string, out: Set<string>): void {
   }
 }
 
+let cachedFamiliesDoc: { families: Family[]; choices: Choice[] } | undefined;
+
+function readFamiliesDoc(): { families: Family[]; choices: Choice[] } {
+  cachedFamiliesDoc ??= JSON.parse(readFileSync(join(root, "packages/brand-roster/families.json"), "utf8")) as {
+    families: Family[];
+    choices: Choice[];
+  };
+  return cachedFamiliesDoc;
+}
+
 export function loadRoster(): Roster {
-  const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8")) as unknown;
-  const families = (read("packages/brand-roster/families.json") as { families: Family[] }).families;
-  const pieces = (read("packages/brand-roster/pieces.json") as { pieces: Piece[] }).pieces;
+  const families = readFamiliesDoc().families;
+  const pieces = (
+    JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")) as {
+      pieces: Piece[];
+    }
+  ).pieces;
   const exported = new Set<string>();
   for (const dir of [
     "packages/brand-svelte/src/lib/components",
@@ -157,8 +170,7 @@ export function loadRoster(): Roster {
 }
 
 export function loadChoices(): Choice[] {
-  const path = join(root, "packages/brand-roster/families.json");
-  return (JSON.parse(readFileSync(path, "utf8")) as { choices: Choice[] }).choices;
+  return readFamiliesDoc().choices;
 }
 
 function keywordKeyProblem(
@@ -242,17 +254,20 @@ const withoutExtension = (path: string): string => path.replace(/\.\w+$/, "");
 
 export function starterProblems(files: ReadonlyMap<string, string>, choices: Choice[], pieces: Piece[]): string[] {
   const avoided = new Set(choices.flatMap((choice) => choice.avoid));
-  const rejected = pieces.filter((piece) => avoided.has(piece.name));
+  const rejected = pieces
+    .filter((piece) => avoided.has(piece.name))
+    .map((piece) => ({
+      piece,
+      stem: piece.svelteFile !== undefined ? withoutExtension(piece.svelteFile) : undefined,
+      nameRe: new RegExp(`\\b${piece.name}\\b`),
+    }));
   return [...files].flatMap(([file, source]) =>
-    [...source.matchAll(brandImport)].flatMap(([, clause = "", path = ""]) =>
-      rejected
-        .filter(
-          (piece) =>
-            (piece.svelteFile !== undefined && withoutExtension(piece.svelteFile) === withoutExtension(path)) ||
-            new RegExp(`\\b${piece.name}\\b`).test(clause),
-        )
-        .map((piece) => `${file} uses ${piece.name}, which packages/brand-roster/families.json says not to use`),
-    ),
+    [...source.matchAll(brandImport)].flatMap(([, clause = "", path = ""]) => {
+      const barePath = withoutExtension(path);
+      return rejected
+        .filter((entry) => entry.stem === barePath || entry.nameRe.test(clause))
+        .map(({ piece }) => `${file} uses ${piece.name}, which packages/brand-roster/families.json says not to use`);
+    }),
   );
 }
 
@@ -268,11 +283,12 @@ export function loadStarterFiles(): Map<string, string> {
 
 if (import.meta.main) {
   const roster = loadRoster();
+  const choices = loadChoices();
   const problems = [
     ...familyProblems(roster),
     ...keywordProblems(KEYWORDS, roster),
-    ...choiceProblems(loadChoices(), roster.pieces),
-    ...starterProblems(loadStarterFiles(), loadChoices(), roster.pieces),
+    ...choiceProblems(choices, roster.pieces),
+    ...starterProblems(loadStarterFiles(), choices, roster.pieces),
   ];
   if (problems.length > 0) {
     console.error("check:families: " + problems.length + " problem(s) in packages/brand-roster and the starters");

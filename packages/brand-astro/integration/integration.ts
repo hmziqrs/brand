@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brandTextures } from "@hmziqrs/brand-core/vite";
@@ -120,7 +120,8 @@ function buildSourceAliases(sources: SourcesState, codegenDir: string, fonts: Re
   const override = fontStylesheet(fonts);
   if (override !== null) {
     const file = join(codegenDir, "fonts.css");
-    writeFileSync(file, override ? `${override}\n` : "");
+    const content = override ? `${override}\n` : "";
+    if (!existsSync(file) || readFileSync(file, "utf8") !== content) writeFileSync(file, content);
     alias.push({ find: "#brand/styles/fonts.css", replacement: file });
   }
   return alias;

@@ -467,6 +467,13 @@ function writeTrailingSlash(): void {
   if (existsSync(content)) rewriteAll(content, [[/(\]\(\/[^)\s#?.]*[^)\s#?./])(?=[)#?])/g, "$1/"]]);
 }
 
+function pruneDemoDeps(pkg: PkgJson, deps: readonly string[]): void {
+  for (const dep of deps) {
+    delete pkg.dependencies?.[dep];
+    delete pkg.devDependencies?.[dep];
+  }
+}
+
 function ensureStatic(pkgPath: string): void {
   log("Making it static");
   writeTrailingSlash();
@@ -475,7 +482,7 @@ function ensureStatic(pkgPath: string): void {
     for (const path of paths) rmSync(join(dest, path), { recursive: true, force: true });
   };
   if (kind === "astro") {
-    delete pkg.dependencies?.["@astrojs/node"];
+    pruneDemoDeps(pkg, ["@astrojs/node", "simple-icons", "three"]);
     const { baseLocale, locales } = projectLocales();
     const fallback = Object.fromEntries(
       locales.filter((locale) => locale !== baseLocale).map((locale) => [locale, baseLocale]),
@@ -497,6 +504,8 @@ function ensureStatic(pkgPath: string): void {
       [/\boutput:\s*"server"/, 'output: "static"'],
       [/\btrailingSlash:\s*["'][^"']*["']/, `trailingSlash: "${TRAILING_SLASH}"`],
       [/^(\s*)site:\s*["'][^"']*["'],/m, `$1site: ${JSON.stringify(siteUrl)},`],
+      [/,\s*css:\s*"all"/, ""],
+      [/^\s*optimizeDeps:\s*\{\s*exclude:\s*\["simple-icons"\],?\s*\},?\n/m, ""],
     ]);
     const config = readFileSync(configPath, "utf8");
     const insertions: [RegExp, string][] = [];
@@ -510,8 +519,7 @@ function ensureStatic(pkgPath: string): void {
     rewriteIf(configPath, insertions);
     remove("src/pages/app", "src/pages/kit", "src/actions", "src/components/app", "src/components/kit", "src/lib/app");
   } else {
-    delete pkg.dependencies?.["@sveltejs/adapter-bun"];
-    delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
+    pruneDemoDeps(pkg, ["@sveltejs/adapter-bun", "simple-icons", "@tanstack/table-core", "zod"]);
     pkg.devDependencies = { ...pkg.devDependencies, "@sveltejs/adapter-static": "^4.0.1" };
     setStaticSvelteBuild(pkg);
     const { baseLocale, locales } = projectLocales();
@@ -520,7 +528,10 @@ function ensureStatic(pkgPath: string): void {
       ...locales.filter((locale) => locale !== baseLocale).map((locale) => `/${locale}`),
     ]);
     const vitePath = join(dest, "vite.config.ts");
-    rewriteIf(vitePath, [[/from ['"]@sveltejs\/adapter-bun['"];/, 'from "@sveltejs/adapter-static";']]);
+    rewriteIf(vitePath, [
+      [/from ['"]@sveltejs\/adapter-bun['"];/, 'from "@sveltejs/adapter-static";'],
+      [/^\s*optimizeDeps:\s*\{\s*exclude:\s*\["simple-icons"\],?\s*\},?\n/m, ""],
+    ]);
     const viteConfig = readFileSync(vitePath, "utf8");
     const fixes: [RegExp, string][] = [];
     if (!/fallback:\s*["']404\.html["']/.test(viteConfig))
@@ -602,7 +613,13 @@ function writeComponents(registry: string): void {
 
 function writeAgeGate(): void {
   const oneDayInSeconds = 24 * 60 * 60;
-  const ownPackages = ["@hmziqrs/brand-core", "@hmziqrs/brand-check"];
+  const ownPackages = [
+    "@hmziqrs/brand-core",
+    "@hmziqrs/brand-textures",
+    "@hmziqrs/brand-check",
+    "@hmziqrs/brand-astro",
+    "@hmziqrs/brand-svelte",
+  ];
   writeFileSync(
     join(dest, "bunfig.toml"),
     [
@@ -668,6 +685,11 @@ function addProjectTooling(pkgPath: string, brandCheckSpec: string): void {
   pkg.scripts.fmt = "bun fmt --no-script";
   pkg.scripts["fmt:check"] = "bun fmt --no-script --check";
   pkg.scripts["brand:check"] = "bunx --bun hmziq-brand check";
+  pkg.scripts["brand:check:source"] = "bunx --bun hmziq-brand check --no-html";
+  pkg.scripts["i18n:check"] = `bunx --bun hmziq-brand i18n --project project.inlang --outdir ${
+    kind === "astro" ? "src/paraglide" : "src/lib/paraglide"
+  } --strict`;
+  pkg.scripts.doctor = "bunx --bun hmziq-brand doctor";
   writeJson(pkgPath, pkg);
 }
 
@@ -707,34 +729,48 @@ function headersText(headerKind: string): string {
     "  Cache-Control: public, max-age=0, must-revalidate",
     "",
   ];
-  const block = (route: string, cache: string, extra?: string): void => {
-    lines.push(route, "  ! Cache-Control", `  Cache-Control: ${cache}`, ...(extra ? [extra] : []), "");
+  const block = (route: string, cache: string, ...extra: string[]): void => {
+    lines.push(route, "  ! Cache-Control", `  Cache-Control: ${cache}`, ...extra, "");
   };
-  const mediaCache = "public, max-age=86400, stale-while-revalidate=604800";
-  block(headerKind === "astro" ? "/_astro/*" : "/_app/immutable/*", "public, max-age=31536000, immutable");
-  block("/og.png", mediaCache);
-  block("/og/*", mediaCache);
-  block("/covers/*", mediaCache);
-  block("/*.woff2", mediaCache);
-  if (headerKind === "svelte") {
-    block("/version.json", "public, max-age=0, must-revalidate");
-    block("/fonts/*", mediaCache);
-  }
+  const mediaCache = "public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800";
+  const feedCache = "public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400";
+  const immutableCache = "public, max-age=31536000, immutable";
+  if (headerKind === "svelte") block("/version.json", "public, max-age=0, must-revalidate");
+  for (const route of [
+    "/og.png",
+    "/og/*",
+    "/covers/*",
+    "/fonts/*",
+    "/favicon*",
+    "/icon-*.png",
+    "/apple-touch-icon.png",
+    "/maskable-512.png",
+  ])
+    block(route, mediaCache);
   for (const route of [
     "/site.webmanifest",
     "/robots.txt",
-    "/sitemap-index.xml",
-    "/sitemap-0.xml",
+    "/sitemap*.xml",
     "/feed.xml",
     "/feed.atom",
     "/:locale/feed.xml",
     "/:locale/feed.atom",
-    "/llms.txt",
-    "/llms-full.txt",
+    "/llms*.txt",
   ])
-    block(route, "public, max-age=3600");
-  block("/*.md", "public, max-age=3600", "  Content-Type: text/markdown");
-  block("/*.txt", "public, max-age=3600", "  Content-Type: text/plain");
+    block(route, feedCache);
+  block("/*.md", feedCache, "  ! Content-Type", "  Content-Type: text/markdown; charset=utf-8");
+  block("/*.txt", feedCache, "  ! Content-Type", "  Content-Type: text/plain; charset=utf-8");
+  block("/pagefind/pagefind.js", "public, max-age=3600, stale-while-revalidate=86400");
+  block("/pagefind/pagefind-entry.json", "public, max-age=0, must-revalidate");
+  block("/pagefind/wasm.*.pagefind", "public, max-age=3600, stale-while-revalidate=86400");
+  for (const route of [
+    "/pagefind/fragment/*",
+    "/pagefind/index/*",
+    "/pagefind/*.pf_meta",
+    "/_brand/textures/*",
+    headerKind === "astro" ? "/_astro/*" : "/_app/immutable/*",
+  ])
+    block(route, immutableCache);
   return `${lines.join("\n")}\n`;
 }
 function writeHeaders(target: string, headerKind: string): void {

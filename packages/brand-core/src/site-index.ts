@@ -103,26 +103,46 @@ export function cdata(text: string): string {
   return `<![CDATA[${escapeCdata(text)}]]>`;
 }
 
-function resolveReference(value: string, origin: string, pagePath?: string): string {
+function resolveReference(value: string, base: string): string {
   const trimmed = value.trim();
   if (trimmed === "" || trimmed.startsWith("#") || trimmed.startsWith("?")) return value;
   if (SCHEME.test(trimmed)) return value;
-  const root = origin.replace(/\/+$/, "");
-  if (root === "") return value;
-  const originRoot = `${root}/`;
   try {
-    const base = pagePath ? new URL(pagePath, originRoot).href : originRoot;
     return new URL(trimmed, base).href;
   } catch {
     return value;
   }
 }
 
+function resolveSrcset(value: string, base: string): string {
+  return value
+    .split(",")
+    .map((candidate) => {
+      const match = /^(\s*)(\S+)([\s\S]*)$/.exec(candidate);
+      if (!match) return candidate;
+      const [, lead = "", url = "", rest = ""] = match;
+      return `${lead}${resolveReference(url, base)}${rest}`;
+    })
+    .join(",");
+}
+
+const HTML_URL_ATTR = /(?<![-\w])(href|src|srcset)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'`>]+))/gi;
+
 export function absolutizeHtml(html: string, origin: string, pagePath?: string): string {
-  const pattern = /(?<![-\w])(href|src)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'`>]+))/gi;
-  let out = "";
+  const root = origin.replace(/\/+$/, "");
+  if (root === "") return html;
+  const originRoot = `${root}/`;
+  let base = originRoot;
+  if (pagePath) {
+    try {
+      base = new URL(pagePath, originRoot).href;
+    } catch {
+      base = originRoot;
+    }
+  }
+  const chunks: string[] = [];
   let last = 0;
-  for (const match of html.matchAll(pattern)) {
+  for (const match of html.matchAll(HTML_URL_ATTR)) {
     const whole = match[0];
     const attr = match[1] ?? "";
     const eq = match[2] ?? "";
@@ -130,17 +150,20 @@ export function absolutizeHtml(html: string, origin: string, pagePath?: string):
     const sq = match[4];
     const bare = match[5];
     const value = dq ?? sq ?? bare ?? "";
-    const resolved = resolveReference(value, origin, pagePath);
+    const resolved = attr.toLowerCase() === "srcset" ? resolveSrcset(value, base) : resolveReference(value, base);
+    if (resolved === value) continue;
     const quoted =
       dq !== undefined
         ? `${attr}${eq}"${resolved}"`
         : sq !== undefined
           ? `${attr}${eq}'${resolved}'`
           : `${attr}${eq}${resolved}`;
-    out += html.slice(last, match.index) + quoted;
+    chunks.push(html.slice(last, match.index), quoted);
     last = match.index + whole.length;
   }
-  return out + html.slice(last);
+  if (last === 0) return html;
+  chunks.push(html.slice(last));
+  return chunks.join("");
 }
 
 export function coverSrc(cover: SiteCover | undefined): string | undefined {

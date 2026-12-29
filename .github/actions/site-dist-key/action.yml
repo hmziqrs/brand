@@ -13,18 +13,42 @@ runs:
       shell: bash
       run: |
         inputs=$(git rev-parse \
-          HEAD:apps/site \
+          HEAD:apps/site/src \
+          HEAD:apps/site/public \
+          HEAD:apps/site/icons \
+          HEAD:apps/site/messages \
+          HEAD:apps/site/project.inlang \
+          HEAD:apps/site/astro.config.ts \
+          HEAD:apps/site/package.json \
+          HEAD:apps/site/scripts/page-images.ts \
           HEAD:packages/brand-core/src \
+          HEAD:packages/brand-core/book.css \
+          HEAD:packages/brand-core/footer-veil.css \
+          HEAD:packages/brand-core/glass.css \
+          HEAD:packages/brand-core/logo.css \
+          HEAD:packages/brand-core/materials.css \
           HEAD:packages/brand-core/palette.css \
+          HEAD:packages/brand-core/prose.css \
+          HEAD:packages/brand-core/resolve-title.css \
+          HEAD:packages/brand-core/rings.css \
+          HEAD:packages/brand-core/sources.css \
           HEAD:packages/brand-core/system.css \
+          HEAD:packages/brand-core/theme.css \
+          HEAD:packages/brand-core/shader-posters-lazy.js \
           HEAD:packages/brand-core/messages \
+          HEAD:packages/brand-core/package.json \
+          HEAD:packages/brand-textures \
           HEAD:packages/brand-astro/src \
           HEAD:packages/brand-astro/integration \
-          HEAD:packages/brand-svelte/src \
+          HEAD:packages/brand-astro/package.json \
+          HEAD:packages/brand-svelte/src/lib \
+          HEAD:packages/brand-svelte/package.json \
           HEAD:packages/brand-roster \
           HEAD:i18n \
           HEAD:assets/fonts \
           HEAD:assets/social/source \
+          HEAD:CHANGELOG.md \
+          HEAD:tsconfig.base.json \
           HEAD:bun.lock \
           HEAD:package.json)
         echo "key=site-dist-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"

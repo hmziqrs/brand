@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import {
   ConfigError,
@@ -13,9 +13,10 @@ import {
 import type { LoadedConfig, ResolvedScope } from "../config.ts";
 import { checkHtml, checkSource } from "../engine.ts";
 import { createScanCache, MissingRootError } from "../files.ts";
+import { inside as under } from "../markup.ts";
 import { allRules, htmlRules, optInRules, sourceRules, warningRules } from "../rules.ts";
 import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceRule } from "../types.ts";
-import type { Command } from "./command.ts";
+import { dedupeFindings, type Command, type LevelledFinding as Levelled } from "./command.ts";
 import { siteIconsOf } from "./doctor-site.ts";
 import { ruleFixes } from "./fix.ts";
 import { holdsHtml, pagesDir } from "./tools.ts";
@@ -101,7 +102,6 @@ type GroupPlan = {
 };
 type Plan = ExitPlan | GroupPlan;
 type Collected = { label: string; findings: readonly Finding[]; warn: ReadonlySet<Rule> };
-type Levelled = Finding & { level: "warning" | "error" };
 
 const stop = (code: number, text: string, stream: "out" | "err" = "err"): ExitPlan => ({
   kind: "exit",
@@ -226,9 +226,6 @@ function scopeRules(
   }
   return { srcRules: srcRules.filter((rule) => rule !== "classes"), pageRules, skippedClasses: true };
 }
-
-const under = (parent: string, child: string): boolean =>
-  child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
 
 function overlap(path: string, target: string): string | undefined {
   if (under(path, target)) return target;
@@ -484,66 +481,84 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   }
 }
 
-async function pageOptions(rules: readonly HtmlRule[], cwd: string, cache: ScanCache): Promise<HtmlOptions> {
+type IconsCache = Map<string, Promise<Pick<HtmlOptions, "siteMaterial" | "family">>>;
+
+function cachedSiteIconsOf(cwd: string, iconsCache: IconsCache): Promise<Pick<HtmlOptions, "siteMaterial" | "family">> {
+  const cached = iconsCache.get(cwd);
+  if (cached !== undefined) return cached;
+  const promise = siteIconsOf(cwd);
+  iconsCache.set(cwd, promise);
+  return promise;
+}
+
+async function pageOptions(
+  rules: readonly HtmlRule[],
+  cwd: string,
+  cache: ScanCache,
+  iconsCache: IconsCache,
+): Promise<HtmlOptions> {
   const usesIcons = rules.some((rule) => rule === "material-use" || rule === "flat-mark");
-  return { rules, cwd, cache, finished: true, ...(usesIcons ? await siteIconsOf(cwd) : {}) };
+  return { rules, cwd, cache, finished: true, ...(usesIcons ? await cachedSiteIconsOf(cwd, iconsCache) : {}) };
 }
 
-async function runDefault(plan: DefaultPlan, cache: ScanCache): Promise<Collected[]> {
-  const findings: Finding[] = [];
-  if (plan.paths.length > 0 && plan.srcRules.length > 0) {
-    findings.push(
-      ...(await checkSource(plan.paths, {
-        rules: plan.srcRules,
-        cwd: plan.dir,
-        stylesheet: plan.stylesheet.length > 0 ? plan.stylesheet : undefined,
-        since: plan.since,
-        cache,
-      })),
-    );
-  }
-  if (plan.htmlDir !== undefined && plan.pageRules.length > 0) {
-    findings.push(...(await checkHtml(plan.htmlDir, await pageOptions(plan.pageRules, plan.dir, cache))));
-  }
-  return [{ label: "", findings, warn: plan.warn }];
+async function runDefault(plan: DefaultPlan, cache: ScanCache, iconsCache: IconsCache): Promise<Collected[]> {
+  const [srcFindings, htmlFindings] = await Promise.all([
+    plan.paths.length > 0 && plan.srcRules.length > 0
+      ? checkSource(plan.paths, {
+          rules: plan.srcRules,
+          cwd: plan.dir,
+          stylesheet: plan.stylesheet.length > 0 ? plan.stylesheet : undefined,
+          since: plan.since,
+          cache,
+        })
+      : Promise.resolve<Finding[]>([]),
+    plan.htmlDir !== undefined && plan.pageRules.length > 0
+      ? pageOptions(plan.pageRules, plan.dir, cache, iconsCache).then((opts) => checkHtml(plan.htmlDir as string, opts))
+      : Promise.resolve<Finding[]>([]),
+  ]);
+  return [{ label: "", findings: [...srcFindings, ...htmlFindings], warn: plan.warn }];
 }
 
-async function runScope(run: ScopeRun, cache: ScanCache): Promise<Finding[]> {
+async function runScope(run: ScopeRun, cache: ScanCache, iconsCache: IconsCache): Promise<Finding[]> {
   const exempt = scopeExemption(run.scope);
-  const findings: Finding[] = [];
-  if (run.paths.length > 0 && run.srcRules.length > 0) {
-    findings.push(
-      ...(await checkSource(run.paths, {
-        rules: run.srcRules,
-        exempt,
-        cwd: run.scope.dir,
-        stylesheet: run.stylesheet.length > 0 ? run.stylesheet : undefined,
-        defines: run.scope.defines.length > 0 ? run.scope.defines : undefined,
-        ban: run.scope.ban.length > 0 ? run.scope.ban : undefined,
-        kit: run.scope.kit.length > 0 ? run.scope.kit : undefined,
-        since: run.since,
-        cache,
-      })),
-    );
-  }
-  if (run.htmlDir !== undefined && run.pageRules.length > 0) {
-    findings.push(
-      ...(await checkHtml(run.htmlDir, { ...(await pageOptions(run.pageRules, run.scope.dir, cache)), exempt })),
-    );
-  }
-  return findings;
+  const [srcFindings, htmlFindings] = await Promise.all([
+    run.paths.length > 0 && run.srcRules.length > 0
+      ? checkSource(run.paths, {
+          rules: run.srcRules,
+          exempt,
+          cwd: run.scope.dir,
+          stylesheet: run.stylesheet.length > 0 ? run.stylesheet : undefined,
+          defines: run.scope.defines.length > 0 ? run.scope.defines : undefined,
+          ban: run.scope.ban.length > 0 ? run.scope.ban : undefined,
+          kit: run.scope.kit.length > 0 ? run.scope.kit : undefined,
+          since: run.since,
+          cache,
+        })
+      : Promise.resolve<Finding[]>([]),
+    run.htmlDir !== undefined && run.pageRules.length > 0
+      ? pageOptions(run.pageRules, run.scope.dir, cache, iconsCache).then((opts) =>
+          checkHtml(run.htmlDir as string, { ...opts, exempt }),
+        )
+      : Promise.resolve<Finding[]>([]),
+  ]);
+  return [...srcFindings, ...htmlFindings];
 }
 
-function runGroup(plan: RunPlan, cache: ScanCache): Promise<Collected[]> {
-  if (plan.kind === "default") return runDefault(plan, cache);
+function runGroup(plan: RunPlan, cache: ScanCache, iconsCache: IconsCache): Promise<Collected[]> {
+  if (plan.kind === "default") return runDefault(plan, cache, iconsCache);
   return Promise.all(
-    plan.scopes.map(async (run) => ({ label: run.scope.name, findings: await runScope(run, cache), warn: run.warn })),
+    plan.scopes.map(async (run) => ({
+      label: run.scope.name,
+      findings: await runScope(run, cache, iconsCache),
+      warn: run.warn,
+    })),
   );
 }
 
 function runPlan(plan: GroupPlan): Promise<Collected[]> {
   const cache = createScanCache();
-  return Promise.all(plan.groups.map((group) => runGroup(group, cache))).then((groups) => groups.flat());
+  const iconsCache: IconsCache = new Map();
+  return Promise.all(plan.groups.map((group) => runGroup(group, cache, iconsCache))).then((groups) => groups.flat());
 }
 
 const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -599,16 +614,6 @@ function coalesceLiteralText(findings: readonly Levelled[]): Levelled[] {
     out.push(copy);
   }
   return out;
-}
-
-function dedupe(findings: readonly Levelled[]): Levelled[] {
-  const seen = new Map<string, Levelled>();
-  for (const finding of findings) {
-    const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
-    const previous = seen.get(key);
-    if (previous === undefined || (previous.level === "warning" && finding.level === "error")) seen.set(key, finding);
-  }
-  return [...seen.values()];
 }
 
 function selectVisible(allLevelled: readonly Levelled[], plan: GroupPlan) {
@@ -676,7 +681,7 @@ function printTextReport(
 }
 
 function printReport(collected: readonly Collected[], plan: GroupPlan): number {
-  const allLevelled = dedupe(
+  const allLevelled = dedupeFindings(
     collected.flatMap((group) =>
       group.findings.map((finding) => ({ ...finding, level: group.warn.has(finding.rule) ? "warning" : "error" })),
     ),

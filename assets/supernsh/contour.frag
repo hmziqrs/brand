@@ -1,6 +1,7 @@
 #extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 res;
+uniform float yOffset;
 uniform float time;
 uniform vec3 base;
 uniform vec3 hot;
@@ -20,9 +21,14 @@ float fbm(vec2 p) {
 }
 
 void main() {
-  vec2 p = gl_FragCoord.xy / scale;
-  vec2 m = pointer.xy * res / scale;
-  float near = pointer.z * exp(-dot(p - m, p - m) * 9.0);
+  float invScale = 1.0 / scale;
+  vec2 p = (gl_FragCoord.xy + vec2(0.0, yOffset)) * invScale;
+  float near = 0.0;
+  if (pointer.z > 0.0) {
+    vec2 m = pointer.xy * res * invScale;
+    vec2 d = p - m;
+    near = pointer.z * exp(-dot(d, d) * 9.0);
+  }
   float level = (fbm(p * 1.6 + vec2(time * 0.04, -time * 0.025)) + near * 0.22) * 17.0;
   float dist = abs(fract(level)-0.5)/max(length(vec2(dFdx(level),dFdy(level))),0.00001);
   float major = step(mod(floor(level), 4.0), 0.5);

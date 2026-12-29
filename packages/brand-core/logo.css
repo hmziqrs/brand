@@ -109,17 +109,17 @@
 }
 
 [data-look][data-paused],
-[data-look][data-paused] *,
-[data-look][data-paused] *::before,
-[data-look][data-paused] *::after {
+[data-look][data-paused] :is([data-part="square"], [data-part="name"], [data-part="name"] > span),
+[data-look][data-paused] [data-part="square"]::before,
+[data-look][data-paused] :is([data-part="square"], [data-part="sheen"])::after {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-look],
-  [data-look] *,
-  [data-look] *::before,
-  [data-look] *::after {
+  [data-look] :is([data-part="square"], [data-part="name"], [data-part="name"] > span),
+  [data-look] [data-part="square"]::before,
+  [data-look] :is([data-part="square"], [data-part="sheen"])::after {
     animation: none;
   }
 }

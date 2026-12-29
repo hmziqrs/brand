@@ -18,40 +18,62 @@ const RTL_SCRIPTS = new Set([
 
 export type TextDirection = "ltr" | "rtl";
 
+const CACHE_LIMIT = 128;
+const maximizedCache = new Map<string, { language: string; script?: string } | null>();
+const directionCache = new Map<string, TextDirection>();
+const displayNamesCache = new Map<string, Intl.DisplayNames | null>();
+const languageNameCache = new Map<string, string>();
+
 function normalizeTag(locale: string): string {
   return locale.replaceAll("_", "-");
 }
 
 function maximized(locale: string): { language: string; script?: string } | undefined {
+  const normalized = normalizeTag(locale);
+  const hit = maximizedCache.get(normalized);
+  if (hit !== undefined) return hit ?? undefined;
+  let value: { language: string; script?: string } | null = null;
   try {
-    return new Intl.Locale(normalizeTag(locale)).maximize();
+    const m = new Intl.Locale(normalized).maximize();
+    value = { language: m.language, script: m.script };
   } catch {
-    return undefined;
+    value = null;
   }
+  if (maximizedCache.size >= CACHE_LIMIT) maximizedCache.clear();
+  maximizedCache.set(normalized, value);
+  return value ?? undefined;
 }
 
 export function localeLanguage(locale: string): string {
-  try {
-    return new Intl.Locale(normalizeTag(locale)).language;
-  } catch {
-    return locale.split(/[-_]/)[0]?.toLowerCase() ?? locale;
-  }
+  const full = maximized(locale);
+  if (full) return full.language;
+  const sep = locale.search(/[-_]/);
+  return (sep === -1 ? locale : locale.slice(0, sep)).toLowerCase();
 }
 
 export function textDirection(locale: string): TextDirection {
+  const hit = directionCache.get(locale);
+  if (hit !== undefined) return hit;
+  let dir: TextDirection = "ltr";
   try {
-    const tag = new Intl.Locale(normalizeTag(locale));
-    const script = tag.maximize().script;
-    if (script && RTL_SCRIPTS.has(script)) return "rtl";
-    const info =
-      (
-        tag as Intl.Locale & { getTextInfo?: () => { direction?: string }; textInfo?: { direction?: string } }
-      ).getTextInfo?.() ?? (tag as Intl.Locale & { textInfo?: { direction?: string } }).textInfo;
-    if (info?.direction === "rtl" || info?.direction === "ltr") return info.direction;
-    return "ltr";
+    const normalized = normalizeTag(locale);
+    const full = maximized(normalized);
+    if (full?.script && RTL_SCRIPTS.has(full.script)) {
+      dir = "rtl";
+    } else {
+      const tag = new Intl.Locale(normalized);
+      const info =
+        (
+          tag as Intl.Locale & { getTextInfo?: () => { direction?: string }; textInfo?: { direction?: string } }
+        ).getTextInfo?.() ?? (tag as Intl.Locale & { textInfo?: { direction?: string } }).textInfo;
+      if (info?.direction === "rtl" || info?.direction === "ltr") dir = info.direction;
+    }
   } catch {
-    return "ltr";
+    dir = "ltr";
   }
+  if (directionCache.size >= CACHE_LIMIT) directionCache.clear();
+  directionCache.set(locale, dir);
+  return dir;
 }
 
 export function messageLocales(locale: string): string[] {
@@ -65,12 +87,31 @@ export function messageLocales(locale: string): string[] {
 }
 
 export function languageName(locale: string, displayLocale: string = locale): string {
-  try {
-    const names = new Intl.DisplayNames([normalizeTag(displayLocale)], { type: "language", fallback: "code" });
-    return names.of(normalizeTag(locale)) ?? locale;
-  } catch {
-    return locale;
+  const key = `${locale}\0${displayLocale}`;
+  const hit = languageNameCache.get(key);
+  if (hit !== undefined) return hit;
+  const normalizedDisplay = normalizeTag(displayLocale);
+  let names = displayNamesCache.get(normalizedDisplay);
+  if (names === undefined) {
+    try {
+      names = new Intl.DisplayNames([normalizedDisplay], { type: "language", fallback: "code" });
+    } catch {
+      names = null;
+    }
+    if (displayNamesCache.size >= CACHE_LIMIT) displayNamesCache.clear();
+    displayNamesCache.set(normalizedDisplay, names);
   }
+  let result = locale;
+  if (names) {
+    try {
+      result = names.of(normalizeTag(locale)) ?? locale;
+    } catch {
+      result = locale;
+    }
+  }
+  if (languageNameCache.size >= CACHE_LIMIT) languageNameCache.clear();
+  languageNameCache.set(key, result);
+  return result;
 }
 
 export function endonym(locale: string): string {

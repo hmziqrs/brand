@@ -179,27 +179,52 @@ export function specifiersOf(text: string, ext = ".ts"): string[] {
   return importsOf(text, ext).map((ref) => ref.spec);
 }
 
-function walk(dir: string, visit: (file: string) => void) {
-  if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) {
-    if (name.startsWith(".") && name !== ".") continue;
-    const path = join(dir, name);
-    const stat = statSync(path);
-    if (stat.isDirectory()) {
-      if (!SKIP_DIRS.has(name)) walk(path, visit);
-    } else if (CODE.has(extname(name))) visit(path);
+function entryKind(
+  entry: { isDirectory(): boolean; isFile(): boolean; isSymbolicLink(): boolean },
+  path: string,
+): "dir" | "file" | null {
+  if (entry.isDirectory()) return "dir";
+  if (entry.isFile()) return "file";
+  if (!entry.isSymbolicLink()) return null;
+  try {
+    return statSync(path).isDirectory() ? "dir" : "file";
+  } catch {
+    return null;
   }
 }
 
-function resolveFile(base: string): string | null {
+function walk(dir: string, visit: (file: string) => void) {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const name = entry.name;
+    if (name.startsWith(".") && name !== ".") continue;
+    const path = join(dir, name);
+    const kind = entryKind(entry, path);
+    if (kind === "dir") {
+      if (!SKIP_DIRS.has(name)) walk(path, visit);
+    } else if (kind === "file" && CODE.has(extname(name))) {
+      visit(path);
+    }
+  }
+}
+
+function resolveFile(base: string, cache?: Map<string, string | null>): string | null {
+  if (cache?.has(base)) return cache.get(base) ?? null;
+  let found: string | null = null;
   const candidates = [
     base,
     ...RESOLVE_EXT.map((ext) => base + ext),
     ...RESOLVE_EXT.map((ext) => join(base, `index${ext}`)),
   ];
-  for (const file of candidates) if (existsSync(file) && statSync(file).isFile()) return file;
-  if (/\.m?js$/.test(base)) return resolveFile(base.replace(/\.m?js$/, ""));
-  return null;
+  for (const file of candidates) {
+    if (existsSync(file) && statSync(file).isFile()) {
+      found = file;
+      break;
+    }
+  }
+  if (found === null && /\.m?js$/.test(base)) found = resolveFile(base.replace(/\.m?js$/, ""), cache);
+  cache?.set(base, found);
+  return found;
 }
 
 let coreExports: Record<string, ExportTarget> | null = null;
@@ -223,7 +248,7 @@ function patternTarget(exportsMap: Record<string, ExportTarget>, key: string): E
   return undefined;
 }
 
-export function coreFile(sub: string): string | null {
+export function coreFile(sub: string, cache?: Map<string, string | null>): string | null {
   const exportsMap = (coreExports ??= readJson(join(coreRoot, "package.json")).exports ?? {});
   const key = `./${sub}`;
   const target: ExportTarget | undefined = exportsMap[key] ?? patternTarget(exportsMap, key);
@@ -231,10 +256,10 @@ export function coreFile(sub: string): string | null {
   const path = typeof target === "string" ? target : (target.default ?? target.import);
   if (typeof path !== "string") return null;
   if (path.startsWith("./dist/")) {
-    const srcFile = resolveFile(join(coreRoot, path.replace(/^\.\/dist\//, "src/").replace(/\.js$/, "")));
-    return srcFile ?? resolveFile(join(coreRoot, path));
+    const srcFile = resolveFile(join(coreRoot, path.replace(/^\.\/dist\//, "src/").replace(/\.js$/, "")), cache);
+    return srcFile ?? resolveFile(join(coreRoot, path), cache);
   }
-  return resolveFile(join(coreRoot, path));
+  return resolveFile(join(coreRoot, path), cache);
 }
 
 function siteBrandTarget(root: string): string {
@@ -309,18 +334,19 @@ function resolveSpecifier(
   from: string,
   brandTarget: string,
   aliases: readonly BrandAlias[] = [],
+  cache?: Map<string, string | null>,
 ): string | null {
   const clean = spec.replace(/\?.*$/, "");
   const inKit = from.startsWith(kitRoot + sep);
   if (clean.startsWith("#brand/"))
-    return resolveFile(join(inKit ? kitSrc : brandTarget, clean.slice("#brand/".length)));
+    return resolveFile(join(inKit ? kitSrc : brandTarget, clean.slice("#brand/".length)), cache);
   const alias = !inKit ? matchAlias(clean, aliases) : undefined;
-  if (alias) return resolveFile(join(alias.folder, clean.slice(alias.find.length).replace(/^\//, "")));
-  if (clean === "@hmziqrs/brand-astro") return resolveFile(join(kitSrc, "index.ts"));
+  if (alias) return resolveFile(join(alias.folder, clean.slice(alias.find.length).replace(/^\//, "")), cache);
+  if (clean === "@hmziqrs/brand-astro") return resolveFile(join(kitSrc, "index.ts"), cache);
   if (clean.startsWith("@hmziqrs/brand-astro/"))
-    return resolveFile(join(kitSrc, clean.slice("@hmziqrs/brand-astro/".length)));
-  if (clean.startsWith("@hmziqrs/brand-core/")) return coreFile(clean.slice("@hmziqrs/brand-core/".length));
-  if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean));
+    return resolveFile(join(kitSrc, clean.slice("@hmziqrs/brand-astro/".length)), cache);
+  if (clean.startsWith("@hmziqrs/brand-core/")) return coreFile(clean.slice("@hmziqrs/brand-core/".length), cache);
+  if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean), cache);
   return null;
 }
 
@@ -373,38 +399,48 @@ const isLibrarySpec = (spec: string, aliases: readonly BrandAlias[]) =>
 const isLocalTarget = (spec: string, target: string) =>
   spec.startsWith(".") && !target.split(sep).includes("node_modules");
 
+const fileImportsCache = new Map<string, { mtimeMs: number; size: number; imports: ImportRef[] }>();
+
+function cachedImportsOf(file: string): ImportRef[] {
+  const stat = statSync(file);
+  const hit = fileImportsCache.get(file);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.imports;
+  const imports = importsOf(readFileSync(file, "utf8"), extname(file));
+  fileImportsCache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, imports });
+  return imports;
+}
+
+type GraphContext = {
+  brandTarget: string;
+  aliases: readonly BrandAlias[];
+  add: (target: string) => void;
+  resolveCache: Map<string, string | null>;
+};
+
 function addImports(
   file: string,
-  brandTarget: string,
-  aliases: readonly BrandAlias[],
-  add: (target: string) => void,
+  ctx: GraphContext,
   { siteOnly = false, extraTracked }: { siteOnly?: boolean; extraTracked?: Set<string> } = {},
 ) {
   const followLocal = extraTracked?.has(file) ?? false;
-  for (const ref of importsOf(readFileSync(file, "utf8"), extname(file))) {
-    if (siteOnly && !isLibrarySpec(ref.spec, aliases)) continue;
-    const target = resolveSpecifier(ref.spec, file, brandTarget, aliases);
+  for (const ref of cachedImportsOf(file)) {
+    if (siteOnly && !isLibrarySpec(ref.spec, ctx.aliases)) continue;
+    const target = resolveSpecifier(ref.spec, file, ctx.brandTarget, ctx.aliases, ctx.resolveCache);
     if (!target) continue;
     if (inLibrary(target)) {
-      for (const entry of barrelFiles(ref, target, file) ?? [target]) add(entry);
+      for (const entry of barrelFiles(ref, target, file) ?? [target]) ctx.add(entry);
     } else if (followLocal && isLocalTarget(ref.spec, target)) {
       extraTracked?.add(target);
-      add(target);
+      ctx.add(target);
     }
   }
 }
 
-function drainQueue(
-  queue: string[],
-  brandTarget: string,
-  aliases: readonly BrandAlias[],
-  add: (target: string) => void,
-  extraTracked: Set<string>,
-) {
+function drainQueue(queue: string[], ctx: GraphContext, extraTracked: Set<string>) {
   while (queue.length) {
     const file = queue.pop() as string;
     if (!CODE.has(extname(file)) || !existsSync(file)) continue;
-    addImports(file, brandTarget, aliases, add, { extraTracked });
+    addImports(file, ctx, { extraTracked });
   }
 }
 
@@ -441,11 +477,12 @@ export function brandGraph({
     files.add(file);
     queue.push(file);
   };
+  const ctx: GraphContext = { brandTarget, aliases, add, resolveCache: new Map() };
 
   let siteFiles = 0;
   walk(srcDir, (file) => {
     siteFiles++;
-    addImports(file, brandTarget, aliases, add, { siteOnly: true });
+    addImports(file, ctx, { siteOnly: true });
   });
   addCoreClassModules(add);
   const extraSet = new Set(extra.map((file) => resolve(root, file)));
@@ -453,7 +490,7 @@ export function brandGraph({
   for (const file of extraSet) add(file);
   for (const file of roots) queue.push(file);
 
-  drainQueue(queue, brandTarget, aliases, add, extraTracked);
+  drainQueue(queue, ctx, extraTracked);
   for (const file of files) if (!SOURCE.has(extname(file)) && !extraSet.has(file)) files.delete(file);
   return { files, siteFiles };
 }

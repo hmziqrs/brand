@@ -1,31 +1,16 @@
 import { lineAt } from "../files.ts";
+import { readTagEnd } from "../markup.ts";
 import type { Finding } from "../types.ts";
 
 export const message = "text above the page's h1; a page opens with its h1";
 
 const markupFile = /\.(?:svelte|astro)$/;
 const banned = `${["eye", "brow"].join("")}|${["kick", "er"].join("")}`;
+const preHeadingAny = new RegExp(banned, "i");
 const preHeadingTag = new RegExp(`<(?:${banned})\\b[^>]*>`, "gi");
 const preHeadingPropName = new RegExp(`\\b(?:${banned})\\s*=`, "i");
 const componentTagStart = /<[A-Z][\w.]*\b/g;
 const h1Tag = /<h1\b/i;
-
-function readTagEnd(src: string, from: number): number {
-  let quote = "";
-  let braces = 0;
-  for (let i = from; i < src.length; i++) {
-    const c = src[i] ?? "";
-    if (quote !== "") {
-      if (c === quote) quote = "";
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") quote = c;
-    else if (c === "{") braces++;
-    else if (c === "}") braces = Math.max(0, braces - 1);
-    else if (c === ">" && braces === 0) return i + 1;
-  }
-  return src.length;
-}
 
 function stripNonMarkup(source: string): string {
   return source
@@ -36,7 +21,7 @@ function stripNonMarkup(source: string): string {
 }
 
 export function aboveH1Source(file: string, source: string): Finding[] {
-  if (!markupFile.test(file)) return [];
+  if (!markupFile.test(file) || !preHeadingAny.test(source)) return [];
   const cleaned = stripNonMarkup(source);
   const h1 = h1Tag.exec(cleaned);
   const scope = h1 ? cleaned.slice(0, h1.index) : cleaned;

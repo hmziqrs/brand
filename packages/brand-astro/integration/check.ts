@@ -114,15 +114,23 @@ async function collect(brandCheck: BrandCheck, plan: Plan, out: string, facts: P
     const findings = await brandCheck.checkHtml(out, { ...facts, ...shared, cwd: plan.cwd });
     return findings.map((finding) => ({ ...finding, warning: laterFileRules.has(finding.rule) }));
   }
+  const results = await Promise.all(
+    plan.runs.map((run) =>
+      brandCheck.checkHtml(run.dir, {
+        ...facts,
+        ...shared,
+        rules: run.rules,
+        exempt: run.exempt,
+        cwd: plan.cwd,
+      }),
+    ),
+  );
   const seen = new Map<string, Levelled>();
-  for (const run of plan.runs) {
-    for (const finding of await brandCheck.checkHtml(run.dir, {
-      ...facts,
-      ...shared,
-      rules: run.rules,
-      exempt: run.exempt,
-      cwd: plan.cwd,
-    })) {
+  for (let i = 0; i < plan.runs.length; i++) {
+    const run = plan.runs[i];
+    const findings = results[i];
+    if (!run || !findings) continue;
+    for (const finding of findings) {
       const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}:${finding.slot ?? ""}`;
       const warning = run.warn.has(finding.rule) || laterFileRules.has(finding.rule);
       const previous = seen.get(key);

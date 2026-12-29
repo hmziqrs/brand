@@ -10,15 +10,20 @@ export type Layout = {
 
 export type SocialArt = {
   name: string;
-  font: string;
+  font?: string;
   logo: string;
   texture: Omit<ContourPaint, "width">;
   layout: Layout;
 };
 
+let loadedFont = false;
+
 export async function renderSocialArt({ name, font, logo, texture, layout }: SocialArt) {
-  const face = await new FontFace("Onest", "url(data:font/woff2;base64," + font + ")", { weight: "100 900" }).load();
-  document.fonts.add(face);
+  if (!loadedFont && font) {
+    const face = await new FontFace("Onest", "url(data:font/woff2;base64," + font + ")", { weight: "100 900" }).load();
+    document.fonts.add(face);
+    loadedFont = true;
+  }
   async function image(url: string) {
     const img = new Image();
     img.src = url;
@@ -64,8 +69,10 @@ export async function renderSocialArt({ name, font, logo, texture, layout }: Soc
     g.fillStyle = "#7258fa";
     g.fillRect(left + m.width + size * 0.08, baseline - sq, sq, sq);
   }
-  async function paint(w: number, h: number, profile: boolean) {
-    const bg = await image(window.paintContour({ ...texture, width: w }));
+  function paint(w: number, h: number, profile: boolean) {
+    const fullHeight = texture.height;
+    const yOffset = (fullHeight - h) / 2;
+    const bgCanvas = window.paintContourCanvas({ ...texture, width: w, height: h, fullHeight, yOffset });
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -74,15 +81,15 @@ export async function renderSocialArt({ name, font, logo, texture, layout }: Soc
     g.fillStyle = "#000";
     g.fillRect(0, 0, w, h);
     g.globalAlpha = profile ? layout.avatarOpacity : 1;
-    g.drawImage(bg, 0, (h - bg.height) / 2);
+    g.drawImage(bgCanvas, 0, 0);
     g.globalAlpha = 1;
     if (profile) avatar(g, w / 2, h / 2);
     else cover(g, w, h);
     return canvas.toDataURL();
   }
   return {
-    "avatar.png": await paint(1024, 1024, true),
-    "twitter-cover.png": await paint(1500, 500, false),
-    "facebook-cover.png": await paint(1640, 720, false),
+    "avatar.png": paint(1024, 1024, true),
+    "twitter-cover.png": paint(1500, 500, false),
+    "facebook-cover.png": paint(1640, 720, false),
   };
 }

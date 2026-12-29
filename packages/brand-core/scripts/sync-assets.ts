@@ -1,13 +1,4 @@
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,11 +19,7 @@ for (const existing of readdirSync(fontsOut)) {
 for (const name of wantedFonts) {
   const from = join(fontsSrc, name);
   const to = join(fontsOut, name);
-  if (existsSync(to)) {
-    const a = statSync(from);
-    const b = statSync(to);
-    if (a.size === b.size && a.mtimeMs <= b.mtimeMs) continue;
-  }
+  if (existsSync(to) && readFileSync(from).equals(readFileSync(to))) continue;
   copyFileSync(from, to);
 }
 

@@ -1,4 +1,7 @@
+import { brandCnTables } from "./brand-cn-tables.ts";
 import { typeSizes } from "./recipes.ts";
+
+export { brandCnTables };
 
 export type BrandCnTokens = { text?: readonly string[]; radius?: readonly string[]; shadow?: readonly string[] };
 

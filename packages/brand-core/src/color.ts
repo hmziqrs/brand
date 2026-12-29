@@ -44,20 +44,30 @@ function labToRgb([l, a, b]: Lab): Rgb {
   ];
 }
 
+const parseColorCache = new Map<string, Color | null>();
+const styleRulesCache = new Map<string, Rule[]>();
+const readThemeCache = new Map<string, Theme>();
+
 export function parseColor(value: string): Color | null {
   const v = value.trim();
+  const cached = parseColorCache.get(v);
+  if (cached !== undefined) return cached;
+  let result: Color | null = null;
   const ok = v.match(oklch);
   if (ok) {
     const l = Number(ok[1]) / (ok[2] ? 100 : 1);
     const alpha = ok[5] === undefined ? 1 : Number(ok[5]) / (ok[6] ? 100 : 1);
-    return { rgb: labToRgb(oklchToLab(l, Number(ok[3]), Number(ok[4]))), alpha };
+    result = { rgb: labToRgb(oklchToLab(l, Number(ok[3]), Number(ok[4]))), alpha };
+  } else {
+    const hex = v.match(/^#([0-9a-f]{6})$/i);
+    if (hex?.[1]) {
+      const n = parseInt(hex[1], 16);
+      result = { rgb: [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255], alpha: 1 };
+    }
   }
-  const hex = v.match(/^#([0-9a-f]{6})$/i);
-  if (hex?.[1]) {
-    const n = parseInt(hex[1], 16);
-    return { rgb: [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255], alpha: 1 };
-  }
-  return null;
+  if (parseColorCache.size >= 256) parseColorCache.clear();
+  parseColorCache.set(v, result);
+  return result;
 }
 
 export function over(top: Color, bottom: Rgb): Rgb {
@@ -124,6 +134,8 @@ function stripBlocks(content: string): string {
 }
 
 function styleRules(css: string): Rule[] {
+  const hit = styleRulesCache.get(css);
+  if (hit) return hit;
   const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const rules: Rule[] = [];
   let i = 0;
@@ -149,10 +161,14 @@ function styleRules(css: string): Rule[] {
     else if (head && !head.startsWith("@"))
       rules.push({ selectors: head.split(",").map((s) => s.trim()), body: stripBlocks(content) });
   }
+  if (styleRulesCache.size >= 16) styleRulesCache.clear();
+  styleRulesCache.set(css, rules);
   return rules;
 }
 
 export function readTheme(css: string): Theme {
+  const hit = readThemeCache.get(css);
+  if (hit) return hit;
   const light: Tokens = {};
   const dark: Tokens = {};
   const glass: Tokens = {};
@@ -174,7 +190,10 @@ export function readTheme(css: string): Theme {
     }
     if (targets.size) applyDecls(body, [...targets]);
   }
-  return { light, dark, glass, bands };
+  const theme: Theme = { light, dark, glass, bands };
+  if (readThemeCache.size >= 16) readThemeCache.clear();
+  readThemeCache.set(css, theme);
+  return theme;
 }
 
 export function inBand(theme: Theme, mode: Mode, band: Band): Tokens {

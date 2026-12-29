@@ -1,12 +1,11 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "1035ccdcd34d77bd5d05af6700dc446f0ee7e86d767620f29d4be0eea075fe99",
+  "digest": "41b8bbe0cbe3e94dacae43e6a86663ca905cf90edbf68a7d2dea9d84786b5391",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
-    "png-to-ico": "3.0.2",
-    "pngjs": "7.0.0",
+    "ico-encoder": "brand-core/buildIco",
     "sharp": "0.35.6",
     "libvips": "8.18.8"
   },
@@ -56,32 +55,20 @@
   },
   "inputs": [
     {
-      "path": "assets/fonts/jetbrains-mono-latin-400-normal.ttf",
-      "sha256": "473c93ad62d89abd8431c8f5d744c83fe2e3f87d05b2f80c06355f240058d813"
-    },
-    {
-      "path": "assets/fonts/onest-latin-400-normal.ttf",
-      "sha256": "a04475f4d20e438b98a17210b3a6f22a5a7379381ac5ce0c8684252e094ba2bb"
-    },
-    {
-      "path": "assets/fonts/onest-latin-500-normal.ttf",
-      "sha256": "8d694ac8c138ca0a9a8e21d7d4826887e6533ab8f80da12bfbf8ae6ad177c48e"
-    },
-    {
       "path": "assets/fonts/onest-latin-600-normal.ttf",
       "sha256": "b8fbaa56e4804151b2deadc3b09980c1302855c7e58a0979c761f5cf81038f33"
     },
     {
       "path": "assets/logos/source/logos.ts",
-      "sha256": "be0ff05397fa2569dafcd64aa18ecb88f2ef38725c9f91382d5171c92c98ee4d"
+      "sha256": "5a530285ea1af7d4bf9334a73886dc7a5ea09ee7c7966cbb9c7fda5251aba186"
     },
     {
       "path": "assets/logos/source/pack.ts",
-      "sha256": "e02c3ef9cea01a94a712fb32accea6aae85f53129520fbe637dd1804c4d1ce7a"
+      "sha256": "5bcab772cd29a44f40828f4459093af317b96083254554fa8f88f21a9056a3f1"
     },
     {
       "path": "assets/logos/source/parts.ts",
-      "sha256": "1947cc6fec087d52041304dc9b9c11790f5db37c9ba9c013c4e862855ff7ad4c"
+      "sha256": "98847de9e6c40bf1b1a16bc75a4172be0e41bd38f219ac718936d2dc141f8af6"
     },
     {
       "path": "assets/logos/source/settings.ts",
@@ -89,147 +76,27 @@
     },
     {
       "path": "packages/brand-core/palette.css",
-      "sha256": "c1f0e813fc9322c8f8c22c245920b477544c5677b0c92bb0033400f14ec0e25c"
-    },
-    {
-      "path": "packages/brand-core/rings.css",
-      "sha256": "92bbfe8fa2ca8ee2aa4e22d55c24cf8b40dd7ee2e787ab01dc43c8aed9d72c92"
+      "sha256": "162ad43cce466c44c53f16fb0a17e4e5f3ab21a017b8d91f02809bc6f34e85c0"
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "032a299729d53cd3d5e24e754f8acc565016484f604a8d1107c744edf77e9390"
+      "sha256": "c7736b9a165c1dfa083363f2c565413bd9378fdade43551342fe4cb3d855417c"
+    },
+    {
+      "path": "packages/brand-core/src/icon-pack.ts",
+      "sha256": "06c490a57721351e78bbcac95f040e4a2ff2abd68b02a38ec42d24a3d7871be7"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
       "sha256": "8b712165e9bab39162ad19dcbf42be35e0b796e4b0191dc91f2c18b75cd3c752"
     },
     {
-      "path": "packages/brand-core/src/motion/book.ts",
-      "sha256": "da0cf2b5de7e51c5a05f4e2872e425674c95a844a9c382f6df2fc768a43ec965"
-    },
-    {
-      "path": "packages/brand-core/src/motion/canvas.ts",
-      "sha256": "cdd4d7fac62c89654b0e848c6731564df9da13027cbe7b0b4debb176ddba6de2"
-    },
-    {
-      "path": "packages/brand-core/src/motion/contour-field.ts",
-      "sha256": "01ed1471772c45247792ab24ad0bdf960fefb198d9b5f2abf94e1ef0e513fa5f"
-    },
-    {
-      "path": "packages/brand-core/src/motion/diagonal-hatch.ts",
-      "sha256": "25db5ceffc617990bc635d63651e97084b3f7eeade41b2cf3341dd7806e0d2e9"
-    },
-    {
-      "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "d931b50125b15768fbb342bf991c16c6da459b7c8b8cf690107227e8bf5b63c6"
-    },
-    {
-      "path": "packages/brand-core/src/motion/dot-field.ts",
-      "sha256": "4a8806b2c7944734b86395fe254f23c4d0b796ec774c96a9dbbd9010919eb5fa"
-    },
-    {
-      "path": "packages/brand-core/src/motion/dot-name.ts",
-      "sha256": "454ea9fc748a94ed193429fc0904e90f09fc8581c05ae9f40caa8769a262a48b"
-    },
-    {
-      "path": "packages/brand-core/src/motion/flow-wires.ts",
-      "sha256": "6f55c39907bdb97a45ab36d9307d9f79ef18a5c47531e629a8fa9a5828ce0870"
-    },
-    {
-      "path": "packages/brand-core/src/motion/heat-field.ts",
-      "sha256": "5e504d1ee14bbaad07756668355d03e5171b183c4fe5aafcb45e089570be2c76"
-    },
-    {
-      "path": "packages/brand-core/src/motion/line-art-kinds.ts",
-      "sha256": "f7369075bf4167a77aeb23b05cef2562c42b4f1deb2dcc65b096397626da8a57"
-    },
-    {
-      "path": "packages/brand-core/src/motion/line-art.ts",
-      "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/release-loop.ts",
-      "sha256": "1ce23ae4a583bbb1ba885bf2b928feac04a74712403aadcb4adf2cc2b72572e2"
-    },
-    {
-      "path": "packages/brand-core/src/motion/resolve-title.ts",
-      "sha256": "c1685114fe2bf80c9c2ff7df0e6a1f904bef73745eee03c3a5829f5921bd5ba1"
-    },
-    {
-      "path": "packages/brand-core/src/motion/ring-field.ts",
-      "sha256": "792e12089493343f3543316c8472399da44937f97c3f4c7b9e72f71d9f8a4a59"
-    },
-    {
-      "path": "packages/brand-core/src/motion/ring-shapes.ts",
-      "sha256": "edd952b183d5e8f3f2253faebb31608d178b927ee38692937eb1795fadc60f1c"
-    },
-    {
-      "path": "packages/brand-core/src/motion/rings.ts",
-      "sha256": "de2938359f1df459951450bdfaa8a9c03fb19bc16b531b6e0e0ba39d4336e873"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/blocks.ts",
-      "sha256": "31f1d9f29933168625b39266e637e1890c931016fcb36998615d77bb1865cac5"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/coins.ts",
-      "sha256": "34a30112ede5e4c619b801a8186787612e3eaf2f7d166c2093ea50d5a53476dd"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/emblem.ts",
-      "sha256": "6751de5a7b7a930fcfe3730037d0048144db1dfef7f5a87c58e88c02e61af28d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/helix.ts",
-      "sha256": "7aa57d6150d92ad02d6ae52a9778f775f1bc25cf1a6bc2356d338e0b48133331"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "b0683abfcd4efe7d59e58b225e2e406e49e618353ef7e374a45928a6ef75f415"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/lattice.ts",
-      "sha256": "02fe3c600e402a32527bac1e05edb073a8fa96c71a6b5ec0b1d1aec3c406c299"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/layers.ts",
-      "sha256": "bb2677475a9f5d2883a9a7f8ef049553530a250c6feed09ee2e0d4f813fd0ee6"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/network.ts",
-      "sha256": "6e18e6dda0e4a78f60c6161bbb504a3486b394f4ed6be5d9cc015a1120e202cc"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/stage.ts",
-      "sha256": "ea51c36cf458dfc653c8beeb26d463ac8c34bd87a494316e0dc06d94d2fbefc3"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/support.ts",
-      "sha256": "58dea43cf9d12222a49e9b3ba14935a3ffb6f536d494dc2e69d7a8d3fbf9cb4d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/thread.ts",
-      "sha256": "a53b5bf031b9bb61f5076d11ddacfbf724445cd099785bcca31b5c6397f7e8f3"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/tiles.ts",
-      "sha256": "7cc219d6825e2363d1ef2fc2b73339300f274a2f73154bcc86725d79a34ae58d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/wash-glow.ts",
-      "sha256": "4ec0ba4b27c4577966ecf6102fa02f75dd5ea85567f19df8c88736d06a59a87b"
-    },
-    {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "4749c3ce187eff0c3c76ad6bc662bff1d844b37701e1c94a27c125274ccb7836"
+      "sha256": "0de72fa91ec804380bbc3fdc789b7bb18eda6ce36066cf3c069234df16dd513a"
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "1b33cbedc5ffec16942ec11f0f590b084ab36c72fb01f7824770835e0e6ae689"
-    },
-    {
-      "path": "packages/brand-core/theme.css",
-      "sha256": "19f473c00e7b7e2cb7385bc99a02db494a6a4a3f83b94e6bf72aed59b1cbe77d"
+      "sha256": "71fc828a02c736c1bec5a53bbde5012de3572268d944ac85cde24877ecfd3694"
     },
     {
       "path": "packages/brand-textures/shader-textures/brushed-alloy-480.webp",
@@ -249,120 +116,120 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "e49aed90f150f3c2eb12a41f704b03f8e85a4ce9e475a3a7222b37ff9adcb87a"
+      "sha256": "d4ae567d8f1c264de7417356f9d71add6c286021a177f83efa219ea081b5a64d"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "904678e156044dcff03d1f5895ba0f36dbcd1512a1b4d0e137f9bf7e85da468c"
+      "sha256": "ec2895a5c6a3c8f788d812a06220196f57c8f891f7b978d3f91980af23199385"
     }
   ],
   "files": [
     {
       "path": "hmziq/tile.svg",
-      "sha256": "b89d0daaade9ec621cc33e48d29e68b1621388bbe5c572ef630f6f37173b7da3",
-      "bytes": 1270,
+      "sha256": "c4e154b4ed49154507a3ec4af109ce28645f873514fab86408de3b2efaaee5c5",
+      "bytes": 1014,
       "width": 512,
       "height": 512
     },
     {
       "path": "hmziq/wordmark.svg",
-      "sha256": "c306e76e7456cc5a3783c3c657c99a996d4bff9d9d36ba8b7af374e99e13c108",
-      "bytes": 2541,
+      "sha256": "dd1b3c8ab66f519910e4206db94084613db2da7f22271ca81da5b02d2558135b",
+      "bytes": 1954,
       "width": 304,
       "height": 93
     },
     {
       "path": "hmziq/lockup.svg",
-      "sha256": "beccbe6a7881aeb18e07fd8164f6697e30dc0fcda271c15cb266081017f8969c",
-      "bytes": 3672,
+      "sha256": "29327a8cdf86f1f8f85325faaea51d511722f33a601a440af10f052539fc56da",
+      "bytes": 2806,
       "width": 468,
       "height": 120
     },
     {
       "path": "hmziq/lockup-light.svg",
-      "sha256": "07edaf57de502dc3bd88ba6cff0d1e13739968d98455b7a8cb484e2764339968",
-      "bytes": 3672,
+      "sha256": "b97489b0afa4cc8bb9a79142a56bcf9a4eafc168ef269b0891f1d322fac3aab9",
+      "bytes": 2806,
       "width": 468,
       "height": 120
     },
     {
       "path": "hmziq/mark-1024.png",
-      "sha256": "c223c9e26ee7ad1aa815cbcf823e27e9722c5ceff5751bff6effa322fc073392",
-      "bytes": 6584,
+      "sha256": "baf51456c1cf210854bb49d5dd8cd065f1051079cc7ea99f910d2903f0b93270",
+      "bytes": 6671,
       "width": 1024,
       "height": 1024
     },
     {
       "path": "hmziq/wordmark-1024.png",
-      "sha256": "64f05b0ed30857a51e04da71de8ade3f2dd18e3e45c7941ccc63aa380dcf266a",
+      "sha256": "59234d1ae42e6343fad0a3f604f39475ed482207ac037b8f8a6d3d7eca9f85c9",
       "bytes": 4791,
       "width": 1024,
       "height": 314
     },
     {
       "path": "hmziq/favicon.svg",
-      "sha256": "4349068969f765fe5d773f1b9d60bbb84d9c76948e9563fd299a93c1b1f520cb",
-      "bytes": 1103,
+      "sha256": "8fb26e92373ee20da2a9a66d5a1bc2c5525302f7aa56b0d44485dabbe1c63191",
+      "bytes": 873,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/favicon-light.svg",
-      "sha256": "6d014cc515ee7b3bffae9f09f90a4f9cb83eda470123eb66c9528454e8d3ee5d",
-      "bytes": 1103,
+      "sha256": "16ad9a130fcfd8cac3549978e71dfbd1a75342fe364de83da97ac9ae1fc81e90",
+      "bytes": 873,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/favicon-16.png",
-      "sha256": "323212b1cef257adae5c21cbfe9c654ddacaef075f1a10e086a66cbc9f0ee41b",
+      "sha256": "fb4ea0dc491f40f850b9f38c95d9fcc133b54c315a5ca8d40a87a0b9b67a9ad1",
       "bytes": 275,
       "width": 16,
       "height": 16
     },
     {
       "path": "hmziq/favicon-32.png",
-      "sha256": "48903ccc66c619ba7e287bb55a24c056c2a57ff90c6182891512192fac3fe378",
-      "bytes": 363,
+      "sha256": "2b1b2e06a5ebe1b0d77d438453ecc2d56ff9a79ce87665c9c1f6e431a8e25ef5",
+      "bytes": 359,
       "width": 32,
       "height": 32
     },
     {
       "path": "hmziq/favicon-48.png",
-      "sha256": "ff3a2f24f5d16ad84de07fb433d56e6e7c6c4078e743a32c322e40c465634538",
-      "bytes": 434,
+      "sha256": "2937d4a87d21dec0da1b9a6ac463cc4d65af1f27b7d8367abc21196f510a46dc",
+      "bytes": 433,
       "width": 48,
       "height": 48
     },
     {
       "path": "hmziq/favicon.ico",
-      "sha256": "fd5742193282e4a033a8d53bfed969d8e4c7deefe4147c08ae534f4ff630b72c",
-      "bytes": 15086
+      "sha256": "2a761ad09a4c47d85f6e473c9694cd957ff63e90b67c30f32fe5d9fb2e09da18",
+      "bytes": 1121
     },
     {
       "path": "hmziq/apple-touch-icon.png",
-      "sha256": "405abd4baf831fb8a846a8b21df87179f4614546d5bbdb1310b4f7a4c3af002c",
+      "sha256": "a2d907d2730819fb52d4a5db62504372f6c870b43ad2cdcae4cc215209343f37",
       "bytes": 584,
       "width": 180,
       "height": 180
     },
     {
       "path": "hmziq/icon-192.png",
-      "sha256": "4ca57bb54cfdc08391978d4ed4d91cf8dff02cbe58180d026651c44fe35c582d",
-      "bytes": 1058,
+      "sha256": "a9a760a751f2737479f27b4bb2c17ab4999b1dafee25861aa35d35031896a921",
+      "bytes": 1073,
       "width": 192,
       "height": 192
     },
     {
       "path": "hmziq/icon-512.png",
-      "sha256": "0f3b541705989a627b7dc3cb53b10f884b9cc73dbae7f762444746e36d7ae31e",
-      "bytes": 3004,
+      "sha256": "876a21a406d3065317151bcb3b638e82891198fc05d1324bf60baedac81988c2",
+      "bytes": 2909,
       "width": 512,
       "height": 512
     },
     {
       "path": "hmziq/maskable-512.png",
-      "sha256": "436650a2f5ee464b78d5df9dc87aac96421241dd07e4b8c23734d5e9aaf6ece0",
+      "sha256": "26c33d7a9300cfde3e3a628531d3cf4a3ad66b7d3c1d34fcc77af9dd357676fa",
       "bytes": 1352,
       "width": 512,
       "height": 512

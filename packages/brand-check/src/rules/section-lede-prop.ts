@@ -1,7 +1,7 @@
 import { blankComments } from "../classes.ts";
 import { lineAt } from "../files.ts";
+import { readTagEnd } from "../markup.ts";
 import type { Finding } from "../types.ts";
-import { readTagEnd } from "./controls.ts";
 
 export const sectionLedePropMessage =
   "lede on a section heading; delete the prop, or move a fact readers need into the section body";
@@ -16,7 +16,7 @@ function importedFrom(source: string, name: string): string | undefined {
 }
 
 export function sectionLedeProp(file: string, source: string): Finding[] {
-  if (!/\.(?:svelte|astro)$/.test(file)) return [];
+  if (!/\.(?:svelte|astro)$/.test(file) || !source.includes("<Section") || !source.includes("lede")) return [];
   const clean = blankComments(file, source);
   const found: Finding[] = [];
   for (const match of clean.matchAll(sectionTag)) {

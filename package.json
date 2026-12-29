@@ -127,7 +127,6 @@
     "opentype.js": "2.0.0",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.66.1",
-    "png-to-ico": "3.0.2",
     "pngjs": "^7.0.0",
     "sharp": "^0.35.6",
     "typescript": "catalog:"

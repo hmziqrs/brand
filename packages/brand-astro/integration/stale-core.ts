@@ -15,12 +15,13 @@ const coreInputs = [
   "../../assets/social/source",
 ] as const;
 
+const TEST_FILE = /\.(test|spec)\./;
+
 function walk(dir: string, visit: (path: string, mtime: number) => void) {
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    const stat = statSync(path);
-    if (stat.isDirectory()) walk(path, visit);
-    else visit(path, stat.mtimeMs);
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) walk(path, visit);
+    else visit(path, statSync(path).mtimeMs);
   }
 }
 
@@ -29,20 +30,33 @@ function* hashFiles(dir: string): Generator<string> {
     if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) yield* hashFiles(path);
-    else yield path;
+    else if (!TEST_FILE.test(entry.name)) yield path;
   }
 }
 
-function coreSourceHash(): string {
+function coreInputList(): (readonly [string, string])[] {
   const found = coreInputs.flatMap((input) => {
     const path = join(coreRoot, input);
     const stats = statSync(path, { throwIfNoEntry: false });
     if (stats === undefined) return [];
     return stats.isDirectory() ? [...hashFiles(path)] : [path];
   });
-  const inputs = found
+  return found
     .map((file) => [relative(coreRoot, file).split(sep).join("/"), file] as const)
     .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+function coreSourceStat(inputs: readonly (readonly [string, string])[]): string | undefined {
+  const hash = createHash("sha256");
+  for (const [name, file] of inputs) {
+    const stats = statSync(file, { throwIfNoEntry: false });
+    if (stats === undefined) return undefined;
+    hash.update(name).update("\0").update(`${stats.size}:${stats.mtimeMs}`).update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function coreSourceHash(inputs: readonly (readonly [string, string])[]): string {
   const hash = createHash("sha256");
   for (const [name, file] of inputs) hash.update(name).update("\0").update(readFileSync(file)).update("\0");
   return hash.digest("hex");
@@ -86,8 +100,15 @@ export function staleCore(
   const stamp = join(dist, ".source-hash");
   if (existsSync(stamp)) {
     if (options.fast && !coreInputsNewerThan(statSync(stamp).mtimeMs)) return null;
+    const statStamp = join(dist, ".source-stat");
+    const inputs = coreInputList();
+    if (existsSync(statStamp)) {
+      const recordedStat = readFileSync(statStamp, "utf8").trim();
+      const currentStat = coreSourceStat(inputs);
+      if (currentStat !== undefined && recordedStat === currentStat) return null;
+    }
     const recorded = readFileSync(stamp, "utf8").trim();
-    return recorded === coreSourceHash() ? null : { hash: true };
+    return recorded === coreSourceHash(inputs) ? null : { hash: true };
   }
   let built = Infinity;
   walk(dist, (path, mtime) => {

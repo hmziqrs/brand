@@ -42,7 +42,7 @@ const cacheDirs = [".astro", "node_modules/.astro", "node_modules/.vite", ".svel
 const skillTargets = [".agents/skills", ".claude/skills"];
 const skillStep = `refresh the brand skills in ${skillTargets.join(" and ")}`;
 const bundledSkills = "node_modules/@hmziqrs/brand-check/dist/skills";
-const typeScripts = ["typecheck", "check-types", "check:types", "types"];
+const typeScripts = ["typecheck", "check-types", "check:types", "types", "check"];
 
 const systemTools: UpgradeTools = {
   run: ([command = "", ...args], cwd, output) => {

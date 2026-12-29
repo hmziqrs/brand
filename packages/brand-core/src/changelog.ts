@@ -82,9 +82,14 @@ export const changeCount = (release: ChangeRelease): number =>
 export const kindCount = (releases: readonly ChangeRelease[], kind: string): number =>
   releases.reduce((n, r) => n + r.groups.filter(([k]) => k === kind).reduce((m, [, items]) => m + items.length, 0), 0);
 
+const KIND_ORDER_SET = new Set(KIND_ORDER);
+
 export function kindsOf(releases: readonly ChangeRelease[]): string[] {
-  const seen = new Set(releases.flatMap((r) => r.groups.map(([k]) => k)));
-  return [...KIND_ORDER.filter((k) => seen.has(k)), ...[...seen].filter((k) => !KIND_ORDER.includes(k))];
+  const seen = new Set<string>();
+  for (const r of releases) {
+    for (const [k] of r.groups) seen.add(k);
+  }
+  return [...KIND_ORDER.filter((k) => seen.has(k)), ...[...seen].filter((k) => !KIND_ORDER_SET.has(k))];
 }
 
 export const itemMatches = (item: ChangeItem, query: string): boolean => matchesSearch(itemWords(item), query);
@@ -111,7 +116,9 @@ export function narrowReleases<R extends ChangeRelease>(releases: readonly R[], 
         .filter(([k]) => kind === ALL_KINDS || kind === BREAKING_KIND || k === kind)
         .map(([k, items]): ChangeGroup => [
           k,
-          items.filter((i) => (kind !== BREAKING_KIND || isBreaking(i)) && itemMatches(i, q)),
+          items.filter(
+            (i) => (kind !== BREAKING_KIND || isBreaking(i)) && (q === "" || foldForSearch(itemWords(i)).includes(q)),
+          ),
         ])
         .filter(([, items]) => items.length),
     }))

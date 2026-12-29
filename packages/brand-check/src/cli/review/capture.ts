@@ -16,10 +16,11 @@ const STICKY_HEADER_ALLOWANCE = 80;
 
 const settle = `(async () => {
   const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+  const frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   await Promise.race([document.fonts.ready, pause(3000)]);
   const images = [...document.images].filter((image) => !image.complete);
   await Promise.race([Promise.all(images.map((image) => image.decode().catch(() => undefined))), pause(3000)]);
-  await pause(250);
+  await frame();
   return true;
 })()`;
 
@@ -46,7 +47,7 @@ const measure = `(() => {
 })()`;
 
 const scrollTo = (top: number): string =>
-  `(async () => { window.scrollTo({ top: ${top}, behavior: "instant" }); await new Promise((done) => setTimeout(done, 200)); return window.scrollY; })()`;
+  `(async () => { window.scrollTo({ top: ${top}, behavior: "instant" }); await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))); return window.scrollY; })()`;
 
 type Measured = { height: number; overflow: number; culprit: string };
 

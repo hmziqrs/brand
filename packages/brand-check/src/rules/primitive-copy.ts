@@ -81,7 +81,7 @@ const vendorDir = /(?:^|\/)(?:ui|starwind)\//;
 const vendoredBadge = /(["'])[^"'\n]*\/(?:ui|starwind)\/badge(?:[/.][^"'\n]*)?\1/g;
 
 function badgeImports(file: string, source: string): Finding[] {
-  if (vendorDir.test(file)) return [];
+  if (vendorDir.test(file) || !source.includes("/badge")) return [];
   return [...source.matchAll(vendoredBadge)].map((match) => ({
     rule: "primitive-copy" as const,
     file,
@@ -101,7 +101,8 @@ const tabsEngineHomes = [
 ];
 
 function tabsEngineImports(file: string, source: string): Finding[] {
-  if (vendorDir.test(file) || tabsEngineHomes.some((home) => file === home || file.endsWith(`/${home}`))) return [];
+  if (vendorDir.test(file) || !source.includes("/tabs")) return [];
+  if (tabsEngineHomes.some((home) => file === home || file.endsWith(`/${home}`))) return [];
   return [...source.matchAll(tabsEngine)].map((match) => ({
     rule: "primitive-copy" as const,
     file,
@@ -117,6 +118,12 @@ export function primitiveCopy(file: string, source: string): Finding[] {
 }
 
 function copies(file: string, source: string, text: string): Finding[] {
+  if (
+    !text.includes("aria-pressed:border-foreground") &&
+    !text.includes("-mb-px") &&
+    !text.includes("aria-[current]:border-primary")
+  )
+    return [];
   const active = signatures.filter((signature) => !owns(file, signature.own));
   if (active.length === 0) return [];
   return classLists(text)

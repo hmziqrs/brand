@@ -27,13 +27,19 @@ function envDefine(vite: ViteRunner, mode: string, envDir: string | false): Reco
   );
 }
 
+const viteCache = new Map<string, ViteRunner | null>();
+
 export function viteFor(root: string): ViteRunner | null {
+  if (viteCache.has(root)) return viteCache.get(root) ?? null;
   for (const base of [join(root, "package.json"), join(kitRoot, "package.json")]) {
     try {
       const astroPkg = createRequire(base).resolve("astro/package.json");
-      return createRequire(astroPkg)("vite") as ViteRunner;
+      const vite = createRequire(astroPkg)("vite") as ViteRunner;
+      viteCache.set(root, vite);
+      return vite;
     } catch {}
   }
+  viteCache.set(root, null);
   return null;
 }
 

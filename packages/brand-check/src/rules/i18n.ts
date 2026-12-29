@@ -23,9 +23,10 @@ function blankRange(text: string, start: number, end: number): string {
   return text.slice(0, start) + blank(text.slice(start, end)) + text.slice(end);
 }
 
-export function regions(file: string, source: string): Regions {
-  if (!markupFile.test(file))
-    return { markup: "", scripts: [{ start: 0, end: source.length, text: source, module: true, client: false }] };
+const MAX_REGIONS_CACHE = 64;
+const regionsCache = new Map<string, { source: string; value: Regions }>();
+
+function parseRegions(file: string, source: string): Regions {
   let markup = source;
   const scripts: Script[] = [];
   if (file.endsWith(".astro")) {
@@ -53,6 +54,20 @@ export function regions(file: string, source: string): Regions {
   for (const match of source.matchAll(styleTag))
     markup = blankRange(markup, match.index ?? 0, (match.index ?? 0) + match[0].length);
   return { markup, scripts };
+}
+
+export function regions(file: string, source: string): Regions {
+  if (!markupFile.test(file))
+    return { markup: "", scripts: [{ start: 0, end: source.length, text: source, module: true, client: false }] };
+  const cached = regionsCache.get(file);
+  if (cached?.source === source) return cached.value;
+  const value = parseRegions(file, source);
+  if (regionsCache.size >= MAX_REGIONS_CACHE) {
+    const oldest = regionsCache.keys().next();
+    if (!oldest.done) regionsCache.delete(oldest.value);
+  }
+  regionsCache.set(file, { source, value });
+  return value;
 }
 
 const ALLOWED = new Set(
@@ -321,6 +336,7 @@ const brandSlotTag =
 const ltrDirAttr = /\bdir=["']ltr["']/;
 
 function brandDirFindings(file: string, clean: string): Finding[] {
+  if (!clean.includes("data-slot")) return [];
   const { markup } = regions(file, clean);
   if (!markup) return [];
   const found: Finding[] = [];
@@ -372,6 +388,13 @@ const intlChecks: [RegExp, string][] = [
 
 export function intl(file: string, source: string): Finding[] {
   if (!scriptFile.test(file)) return [];
+  if (
+    !source.includes("en-US") &&
+    !source.includes("toLocale") &&
+    !source.includes("Intl.") &&
+    !source.includes("localeCompare")
+  )
+    return [];
   const clean = blankComments(file, source);
   const found: Finding[] = [];
   for (const script of regions(file, clean).scripts)
@@ -468,6 +491,7 @@ function scriptMessages(script: Script, push: MessagePush): void {
 
 export function messages(file: string, source: string): Finding[] {
   if (!scriptFile.test(file)) return [];
+  if (!source.includes("paraglide") && !source.includes("/messages/_index")) return [];
   const clean = blankComments(file, source);
   const found: Finding[] = [];
   const push: MessagePush = (at, snippet, why) =>
@@ -488,6 +512,7 @@ const linkChecks: [RegExp, string][] = [
 
 export function localeLinks(file: string, source: string): Finding[] {
   if (!scriptFile.test(file) || /(^|\/)i18n\/routing\.ts$/.test(file)) return [];
+  if (!source.includes("href") && !source.includes("locale") && !source.includes("lang")) return [];
   const clean = blankComments(file, source);
   const found: Finding[] = [];
   for (const [pattern, why] of linkChecks)

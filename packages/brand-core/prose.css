@@ -162,25 +162,10 @@
     ) {
     color: inherit;
     text-decoration: none;
-  }
 
-  [data-slot="prose"]
-    :is(h2, h3, h4)
-    a:where(
-      :not(
-        [data-slot="prose"]
-          [data-slot]:not(
-            [data-slot="prose"],
-            [data-slot="code-block"],
-            [data-slot="data-table"],
-            [data-slot^="table"],
-            [data-slot^="alert"]
-          )
-          *,
-        [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-      )
-    ):hover {
-    color: var(--primary);
+    &:hover {
+      color: var(--primary);
+    }
   }
 
   [data-slot="prose"]
@@ -258,32 +243,17 @@
     ) {
     position: relative;
     padding-inline-start: 1.25rem;
-  }
 
-  [data-slot="prose"]
-    ul
-    > li:where(
-      :not(
-        [data-slot="prose"]
-          [data-slot]:not(
-            [data-slot="prose"],
-            [data-slot="code-block"],
-            [data-slot="data-table"],
-            [data-slot^="table"],
-            [data-slot^="alert"]
-          )
-          *,
-        [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-      )
-    )::before {
-    content: "";
-    position: absolute;
-    top: 0.62em;
-    inset-inline-start: 0;
-    width: 0.5rem;
-    height: 0.5rem;
-    border: 1.75px solid var(--primary);
-    border-radius: 9999px;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.62em;
+      inset-inline-start: 0;
+      width: 0.5rem;
+      height: 0.5rem;
+      border: 1.75px solid var(--primary);
+      border-radius: 9999px;
+    }
   }
 
   [data-slot="prose"]
@@ -322,26 +292,11 @@
       )
     ) {
     padding-inline-start: 0.25rem;
-  }
 
-  [data-slot="prose"]
-    ol
-    > li:where(
-      :not(
-        [data-slot="prose"]
-          [data-slot]:not(
-            [data-slot="prose"],
-            [data-slot="code-block"],
-            [data-slot="data-table"],
-            [data-slot^="table"],
-            [data-slot^="alert"]
-          )
-          *,
-        [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-      )
-    )::marker {
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
+    &::marker {
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
   }
 
   [data-slot="prose"]
@@ -384,44 +339,20 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color 150ms;
-  }
 
-  [data-slot="prose"]
-    a:where(
-      :not(
-        [data-slot="prose"]
-          [data-slot]:not(
-            [data-slot="prose"],
-            [data-slot="code-block"],
-            [data-slot="data-table"],
-            [data-slot^="table"],
-            [data-slot^="alert"]
-          )
-          *,
-        [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-      )
-    ):hover {
-    text-decoration-color: var(--brand-ink);
-  }
+    &:hover {
+      text-decoration-color: var(--brand-ink);
+    }
 
-  [data-slot="prose"]
-    a:where(
-      :not(
-        [data-slot="prose"]
-          [data-slot]:not(
-            [data-slot="prose"],
-            [data-slot="code-block"],
-            [data-slot="data-table"],
-            [data-slot^="table"],
-            [data-slot^="alert"]
-          )
-          *,
-        [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-      )
-    ):focus-visible {
-    outline: none;
-    border-radius: var(--radius-control);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    &:focus-visible {
+      outline: none;
+      border-radius: var(--radius-control);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   [data-slot="prose"]
@@ -526,31 +457,17 @@
     font-weight: var(--font-weight-medium);
     font-style: normal;
     color: var(--foreground);
-  }
 
-  [data-slot="prose"]
-    blockquote:not([data-slot]):where(
-      :not(
-        [data-slot="prose"]
-          [data-slot]:not(
-            [data-slot="prose"],
-            [data-slot="code-block"],
-            [data-slot="data-table"],
-            [data-slot^="table"],
-            [data-slot^="alert"]
-          )
-          *,
-        [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-      )
-    )::before {
-    content: "";
-    position: absolute;
-    top: 0.45em;
-    inset-inline-start: 0;
-    width: 0.5rem;
-    height: 0.5rem;
-    border: 1.75px solid var(--primary);
-    border-radius: 9999px;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.45em;
+      inset-inline-start: 0;
+      width: 0.5rem;
+      height: 0.5rem;
+      border: 1.75px solid var(--primary);
+      border-radius: 9999px;
+    }
   }
 
   [data-slot="prose"]
@@ -740,24 +657,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     [data-slot="prose"] .heading-anchor {
-      transition: none;
-    }
-
-    [data-slot="prose"]
-      a:where(
-        :not(
-          [data-slot="prose"]
-            [data-slot]:not(
-              [data-slot="prose"],
-              [data-slot="code-block"],
-              [data-slot="data-table"],
-              [data-slot^="table"],
-              [data-slot^="alert"]
-            )
-            *,
-          [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
-        )
-      ) {
       transition: none;
     }
   }

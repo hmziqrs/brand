@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { createReadStream, existsSync, readdirSync, readFileSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, resolve } from "node:path";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { REQUIRED_PACKS } from "./i18n/packs.ts";
 import { stampMessages } from "./i18n/stamp.ts";
 import { familyMaterialIn } from "./presets/family.ts";
-import { shaderLooks } from "./shaders/catalog.ts";
+import { shaderLookIds } from "./shaders/look-ids.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
 import { brandSources, type BrandSourcesOptions } from "./vite-sources.ts";
 export { brandSources, type BrandSourcesOptions };
@@ -80,11 +80,11 @@ export function isTextureFile(name: string): boolean {
 }
 
 export function texturesFor(list: readonly string[]): { files: string[]; unknown: string[] } {
-  const all = textureFiles();
+  const { list: all, set: allSet } = ensureTextures();
   const files = new Set<string>();
   const unknown: string[] = [];
   for (const entry of list) {
-    if (all.includes(entry)) {
+    if (allSet.has(entry)) {
       files.add(entry);
       continue;
     }
@@ -101,21 +101,29 @@ export const TEXTURES_MISSING =
 const PRESET_MATERIAL = /\b(?:material|preset)\s*[:=]\s*\{?\s*["'`]([a-z0-9-]+)["'`]/g;
 
 export function materialInSource(code: string): string | undefined {
-  for (const [, name] of code.matchAll(PRESET_MATERIAL)) if (shaderLooks.some((look) => look.id === name)) return name;
+  for (const [, name] of code.matchAll(PRESET_MATERIAL)) if (name && shaderLookIds.has(name)) return name;
   return familyMaterialIn(code);
 }
 
+const folderRegexCache = new Map<string, RegExp>();
+
 function textureNamesIn(text: string, folder: string): string[] {
-  const names = text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g"));
-  return [...names].flatMap((match) => match[1] ?? []);
+  let pattern = folderRegexCache.get(folder);
+  if (!pattern) {
+    pattern = new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g");
+    folderRegexCache.set(folder, pattern);
+  }
+  pattern.lastIndex = 0;
+  const out: string[] = [];
+  for (const match of text.matchAll(pattern)) {
+    if (match[1]) out.push(match[1]);
+  }
+  return out;
 }
 
-export function missingTextures(
-  markup: string,
-  path: string = TEXTURES_PATH,
-  installed: readonly string[] = textureFiles(),
-): string[] {
-  return [...new Set(textureNamesIn(markup, texturesFolder(path)))].filter((name) => !installed.includes(name));
+export function missingTextures(markup: string, path: string = TEXTURES_PATH, installed?: readonly string[]): string[] {
+  const installedSet = installed === undefined ? ensureTextures().set : new Set(installed);
+  return [...new Set(textureNamesIn(markup, texturesFolder(path)))].filter((name) => !installedSet.has(name));
 }
 
 export function texturesInText(
@@ -126,9 +134,9 @@ export function texturesInText(
   const found = new Set<string>();
   const folder = texturesFolder(path);
   if (!text.includes(folder.slice(0, -1))) return found;
-  const files = textureFiles();
+  const { list: files, set: fileSet } = ensureTextures();
   if (kind === "markup") {
-    for (const name of textureNamesIn(text, folder)) if (files.includes(name)) found.add(name);
+    for (const name of textureNamesIn(text, folder)) if (fileSet.has(name)) found.add(name);
     return found;
   }
   for (const name of files) if (text.includes(name)) found.add(name);
@@ -389,6 +397,72 @@ export interface BrandTexturesOptions {
 
 const contentType = (name: string): string => (name.endsWith(".png") ? "image/png" : "image/webp");
 
+function sendTextureFile(req: IncomingMessage, res: ServerResponse, name: string): void {
+  const fullPath = join(texturesDir, name);
+  let etag: string;
+  let size: number;
+  try {
+    const stat = statSync(fullPath);
+    size = stat.size;
+    etag = `W/"${size}-${Math.trunc(stat.mtimeMs)}"`;
+  } catch {
+    res.statusCode = 404;
+    res.end("Not found");
+    return;
+  }
+  res.setHeader("ETag", etag);
+  res.setHeader("Cache-Control", "no-cache");
+  if (req.headers?.["if-none-match"] === etag) {
+    res.statusCode = 304;
+    res.end();
+    return;
+  }
+  res.setHeader("Content-Type", contentType(name));
+  res.setHeader("Content-Length", String(size));
+  const stream = createReadStream(fullPath);
+  stream.on("error", () => {
+    if (!res.headersSent) {
+      res.statusCode = 404;
+      res.end("Not found");
+    } else {
+      res.destroy();
+    }
+  });
+  stream.pipe(res);
+}
+
+function serveTextureRequest(
+  req: IncomingMessage,
+  res: ServerResponse,
+  next: Next,
+  ctx: { server: DevServer; texturesPath: string; warnMissing: (warn: (message: string) => void) => void },
+): void {
+  const pathname = (req.url ?? "").replace(/[?#].*$/, "");
+  const at = pathname.lastIndexOf(`/${ctx.texturesPath}`);
+  if (at === -1) {
+    next();
+    return;
+  }
+  const prefix = pathname.slice(0, at + 1);
+  if (prefix !== "/" && prefix !== (ctx.server.config.base || "/").replace(/\/?$/, "/")) {
+    next();
+    return;
+  }
+  let name: string;
+  try {
+    name = decodeURIComponent(pathname.slice(at + 1 + ctx.texturesPath.length));
+  } catch {
+    name = "";
+  }
+  if (!isTextureFile(name)) {
+    ctx.warnMissing((message) => ctx.server.config.logger.warn(message));
+    res.statusCode = 404;
+    res.end("Not found");
+    return;
+  }
+  sendTextureFile(req, res, name);
+}
+
 export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlugin {
   const emit = options.emit ?? "all";
   const texturesPath = texturesFolder(options.path);
@@ -416,43 +490,9 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
       return id === POSTERS ? lazy : null;
     },
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const pathname = (req.url ?? "").replace(/[?#].*$/, "");
-        const at = pathname.lastIndexOf(`/${texturesPath}`);
-        if (at === -1) {
-          next();
-          return;
-        }
-        const prefix = pathname.slice(0, at + 1);
-        if (prefix !== "/" && prefix !== (server.config.base || "/").replace(/\/?$/, "/")) {
-          next();
-          return;
-        }
-        let name: string;
-        try {
-          name = decodeURIComponent(pathname.slice(at + 1 + texturesPath.length));
-        } catch {
-          name = "";
-        }
-        if (!isTextureFile(name)) {
-          warnMissing((message) => server.config.logger.warn(message));
-          res.statusCode = 404;
-          res.end("Not found");
-          return;
-        }
-        res.setHeader("Content-Type", contentType(name));
-        res.setHeader("Cache-Control", "no-cache");
-        const stream = createReadStream(join(texturesDir, name));
-        stream.on("error", () => {
-          if (!res.headersSent) {
-            res.statusCode = 404;
-            res.end("Not found");
-          } else {
-            res.destroy();
-          }
-        });
-        stream.pipe(res);
-      });
+      server.middlewares.use((req, res, next) =>
+        serveTextureRequest(req, res, next, { server, texturesPath, warnMissing }),
+      );
     },
     transform(code, id) {
       if (emit === false || texturesDir || warned) return null;

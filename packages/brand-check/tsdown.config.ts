@@ -12,9 +12,9 @@ const REGISTRY_FILES = [
 
 const SHEBANG = "#!/usr/bin/env node\n";
 
-export default defineConfig((options): UserConfig[] => {
+export default defineConfig((options): UserConfig => {
   const outDir = typeof options.outDir === "string" ? options.outDir : "dist";
-  const shared: UserConfig = {
+  return {
     format: "esm",
     platform: "node",
     target: "node22",
@@ -25,33 +25,25 @@ export default defineConfig((options): UserConfig[] => {
     },
     outDir,
     clean: false,
-  };
-
-  return [
-    {
-      ...shared,
-      entry: { index: "index.ts" },
-      dts: true,
+    entry: {
+      index: "index.ts",
+      "bin/hmziq-brand": "bin/brand.ts",
     },
-    {
-      ...shared,
-      entry: { "bin/hmziq-brand": "bin/brand.ts" },
-      dts: false,
-      copy: [
-        { from: "../../skills", to: outDir },
-        ...REGISTRY_FILES.map((file) => ({
-          from: `../brand-roster/${file}`,
-          to: outDir,
-        })),
-      ],
-      hooks: {
-        "build:done": () => {
-          const binPath = join(outDir, "bin/hmziq-brand.js");
-          const binSource = readFileSync(binPath, "utf8");
-          if (!binSource.startsWith("#!")) writeFileSync(binPath, `${SHEBANG}${binSource}`);
-          chmodSync(binPath, 0o755);
-        },
+    dts: true,
+    copy: [
+      { from: "../../skills", to: outDir },
+      ...REGISTRY_FILES.map((file) => ({
+        from: `../brand-roster/${file}`,
+        to: outDir,
+      })),
+    ],
+    hooks: {
+      "build:done": () => {
+        const binPath = join(outDir, "bin/hmziq-brand.js");
+        const binSource = readFileSync(binPath, "utf8");
+        if (!binSource.startsWith("#!")) writeFileSync(binPath, `${SHEBANG}${binSource}`);
+        chmodSync(binPath, 0o755);
       },
     },
-  ];
+  };
 });

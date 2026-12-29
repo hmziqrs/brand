@@ -1,11 +1,11 @@
 import { BLOCK_GROUPS } from "../packages/brand-roster/docs.ts";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { twinMessageProblems } from "./parity-messages.ts";
+import { createTwinMessageContext, twinMessageProblems, type TwinMessageContext } from "./parity-messages.ts";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isNonEmpty, isRecord, loadRoster, NOT_YET, type Piece } from "./parity-roster.ts";
 import { checkRootSurface } from "./parity-roots.ts";
-import { blankTemplateLiterals, stripBlockComments } from "./registry-lib.ts";
+import { blankTemplateLiterals, IMPORT_PATTERN, stripBlockComments, walkFiles } from "./registry-lib.ts";
 
 type Kits = {
   demos: Set<string>;
@@ -14,25 +14,35 @@ type Kits = {
   astroGallery: Set<string>;
   svelteRegistry: Set<string>;
   astroRegistry: Set<string>;
-  propsSource: string;
+  exportedProps: Set<string>;
+  messages: TwinMessageContext;
 };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const at = (rel: string): string => join(root, rel);
 const problems: string[] = [];
+const fileCache = new Map<string, string | null>();
 
-function* walk(dir: string): Generator<string> {
-  if (!existsSync(dir)) return;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) yield* walk(path);
-    else yield path;
+function readCached(path: string): string {
+  if (fileCache.has(path)) return fileCache.get(path) ?? "";
+  const content = existsSync(path) ? readFileSync(path, "utf8") : null;
+  fileCache.set(path, content);
+  return content ?? "";
+}
+
+function collectExportedProps(files: readonly string[]): Set<string> {
+  const out = new Set<string>();
+  for (const file of files) {
+    for (const m of readFileSync(file, "utf8").matchAll(/\bexport type ([A-Za-z_]\w*)\b/g)) {
+      if (m[1] !== undefined) out.add(m[1]);
+    }
   }
+  return out;
 }
 
 function collectAstroAnchors(): Set<string> {
   const anchors = new Set<string>();
-  for (const file of walk(at("boilerplates/astro-app/src/pages/kit"))) {
+  for (const file of walkFiles(at("boilerplates/astro-app/src/pages/kit"))) {
     if (!file.endsWith(".astro")) continue;
     for (const m of readFileSync(file, "utf8").matchAll(/\bid=\{?['"]piece-([\w-]+)['"]/g)) {
       if (m[1] !== undefined) anchors.add(m[1]);
@@ -60,7 +70,7 @@ function checkTwinProps(piece: Piece, props: string): void {
     ["Astro", at(join("packages/brand-astro/src", piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro")))],
   ];
   for (const [kit, path] of twins) {
-    const src = existsSync(path) ? readFileSync(path, "utf8") : "";
+    const src = readCached(path);
     if (!new RegExp(`\\b${props}\\b`).test(src) || !src.includes("@hmziqrs/brand-core/props"))
       problems.push(`${piece.name}: ${kit} twin does not use ${props} from @hmziqrs/brand-core/props`);
   }
@@ -69,7 +79,7 @@ function checkTwinProps(piece: Piece, props: string): void {
 const isStock = (piece: Piece): boolean =>
   piece.svelteFile.startsWith("ui/") && (piece.astroFile ?? "").startsWith("starwind/");
 
-function checkProps(piece: Piece, propsSource: string): void {
+function checkProps(piece: Piece, exportedProps: ReadonlySet<string>): void {
   const both = piece.svelteItem !== NOT_YET && piece.astroItem !== NOT_YET;
   if (piece.props === undefined) {
     if (both && !isStock(piece))
@@ -79,7 +89,7 @@ function checkProps(piece: Piece, propsSource: string): void {
     return;
   }
   if (!both) problems.push(`${piece.name}: a props contract needs both twins`);
-  if (!new RegExp(`export type ${piece.props}\\b`).test(propsSource))
+  if (!exportedProps.has(piece.props))
     problems.push(`${piece.name}: ${piece.props} is not exported from packages/brand-core/src/props.ts or src/props/`);
   checkTwinProps(piece, piece.props);
 }
@@ -176,19 +186,16 @@ function checkDocsAnchor(piece: Piece, kits: Kits): void {
 }
 
 function checkPiece(piece: Piece, roster: readonly Piece[], kits: Kits): void {
-  checkRootSurface(piece, root, problems);
-  problems.push(...twinMessageProblems(piece, root, NOT_YET, roster));
+  checkRootSurface(piece, root, problems, fileCache);
+  problems.push(...twinMessageProblems(piece, root, NOT_YET, roster, kits.messages));
   checkPieceRules(piece);
   checkPattern(piece);
-  checkProps(piece, kits.propsSource);
+  checkProps(piece, kits.exportedProps);
   checkDocsAnchor(piece, kits);
   if (piece.svelteFile === NOT_YET && piece.pending !== "svelte") return;
   checkSvelteKit(piece, kits);
   checkAstroKit(piece, kits);
 }
-
-const IMPORT_RE =
-  /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
 
 const APP_IMPORT_DIRS = new Set(["apps/site/src", "boilerplates/astro-app/src", "boilerplates/svelte-app/src"]);
 const PARENT_IMPORT_EXEMPT = new Set(["apps/site/src/components/docs/catalog.ts"]);
@@ -227,7 +234,7 @@ function fileImportFlags(file: string, where: string, dir: string): ImportFlags 
 }
 
 function scanImportSpecs(raw: string, target: { where: string; dir: string }, flags: ImportFlags): void {
-  for (const m of blankTemplateLiterals(stripBlockComments(raw)).matchAll(IMPORT_RE)) {
+  for (const m of blankTemplateLiterals(stripBlockComments(raw)).matchAll(IMPORT_PATTERN)) {
     const spec = m.slice(1).find((v) => typeof v === "string" && v !== "");
     if (spec === undefined) continue;
     if (flags.parent && checkParentRelative(spec, target.where)) continue;
@@ -239,7 +246,7 @@ function checkFileImports(file: string, dir: string): void {
   const where = file.slice(root.length);
   const flags = fileImportFlags(file, where, dir);
   if (!flags.brand && !flags.parent) return;
-  const raw = readFileSync(file, "utf8");
+  const raw = readCached(file);
   const mightMatch = (flags.brand && raw.includes("brand")) || (flags.parent && raw.includes(".."));
   if (!mightMatch) return;
   scanImportSpecs(raw, { where, dir }, flags);
@@ -248,7 +255,7 @@ function checkFileImports(file: string, dir: string): void {
 function checkImports(): void {
   const importFiles = /\.(astro|svelte|ts|tsx|js|mjs|mts|css|md|mdx)$/;
   for (const dir of ["packages/brand-astro/src", ...APP_IMPORT_DIRS]) {
-    for (const file of walk(at(dir)))
+    for (const file of walkFiles(at(dir)))
       if (importFiles.test(file) && !file.includes("/node_modules/")) checkFileImports(file, dir);
   }
 }
@@ -267,9 +274,8 @@ for (const dir of [
   "boilerplates/astro-app/src/lib/app",
   "boilerplates/astro-app/src/actions",
   "boilerplates/astro-app/src/pages/kit/app.astro",
-]) {
+])
   if (existsSync(at(dir))) problems.push(`${dir}: the Astro kit has no app layer; app UI is Svelte-only`);
-}
 
 const propsDir = at("packages/brand-core/src/props");
 const propsFiles = [
@@ -281,7 +287,7 @@ const propsFiles = [
     : []),
 ];
 const demosDir = at("apps/site/src/demos");
-const demoFiles = [...walk(demosDir)].map((file) => relative(demosDir, file));
+const demoFiles = walkFiles(demosDir).map((file) => relative(demosDir, file));
 const kits: Kits = {
   demos: new Set(demoFiles),
   demoFolders: new Set(demoFiles.map((file) => dirname(file))),
@@ -289,7 +295,8 @@ const kits: Kits = {
   astroGallery: collectAstroAnchors(),
   svelteRegistry: collectRegistry("packages/brand-svelte/registry.json"),
   astroRegistry: collectRegistry("packages/brand-astro/registry.json"),
-  propsSource: propsFiles.map((f) => readFileSync(f, "utf8")).join("\n"),
+  exportedProps: collectExportedProps(propsFiles),
+  messages: createTwinMessageContext(root, roster, fileCache),
 };
 
 const seen = new Set<string>();
@@ -310,17 +317,15 @@ if (problems.length > 0) {
 }
 const byGroup = new Map<string, number>();
 for (const p of roster) byGroup.set(p.group, (byGroup.get(p.group) ?? 0) + 1);
-const pending = {
-  svelte: roster.filter((p) => p.pending === "svelte").length,
-  astro: roster.filter((p) => p.pending === "astro").length,
-};
+const pendingSvelte = roster.filter((p) => p.pending === "svelte").length;
+const pendingAstro = roster.filter((p) => p.pending === "astro").length;
 console.log(
   `Every piece is in step: ${roster.length} pieces (${[...byGroup].map(([g, n]) => `${n} ${g}`).join(", ")}), ${roster.filter((p) => p.docs !== undefined).length} docs anchors.`,
 );
-if (pending.svelte > 0 || pending.astro > 0)
+if (pendingSvelte > 0 || pendingAstro > 0)
   console.log(
-    `Pending: ${pending.svelte} Astro-only (Svelte side skipped), ${pending.astro} Svelte-only (Astro side skipped).`,
+    `Pending: ${pendingSvelte} Astro-only (Svelte side skipped), ${pendingAstro} Svelte-only (Astro side skipped).`,
   );
 console.log(
-  `Roster: ${roster.length} pieces: ${roster.filter((p) => p.svelteItem !== NOT_YET && p.astroItem !== NOT_YET).length} shared, ${pending.astro} pending astro, ${pending.svelte} pending svelte, ${roster.filter((p) => p.decision !== undefined).length} decided, ${roster.filter((p) => p.pattern === true).length} patterns, ${roster.filter((p) => p.props !== undefined).length} with props.`,
+  `Roster: ${roster.length} pieces: ${roster.filter((p) => p.svelteItem !== NOT_YET && p.astroItem !== NOT_YET).length} shared, ${pendingAstro} pending astro, ${pendingSvelte} pending svelte, ${roster.filter((p) => p.decision !== undefined).length} decided, ${roster.filter((p) => p.pattern === true).length} patterns, ${roster.filter((p) => p.props !== undefined).length} with props.`,
 );

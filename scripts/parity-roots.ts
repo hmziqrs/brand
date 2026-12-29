@@ -45,8 +45,14 @@ function exempt(piece: Piece, kit: Kit): boolean {
   return entry !== undefined && (entry.kit === "both" || entry.kit === kit);
 }
 
-function twinProblems(piece: Piece, label: string, path: string, root: string): string[] {
-  const src = readFileSync(path, "utf8");
+function readText(path: string, cache?: Map<string, string | null>): string | null {
+  if (cache?.has(path)) return cache.get(path) ?? null;
+  const text = existsSync(path) ? readFileSync(path, "utf8") : null;
+  cache?.set(path, text);
+  return text;
+}
+
+function twinProblems(piece: Piece, label: string, path: string, root: string, src: string): string[] {
   const where = path.slice(root.length);
   const found: string[] = [];
   if (!REST_SPREAD.test(src)) found.push(`${piece.name}: ${label} twin does not spread rest onto its root (${where})`);
@@ -54,10 +60,17 @@ function twinProblems(piece: Piece, label: string, path: string, root: string): 
   return found;
 }
 
-export function checkRootSurface(piece: Piece, root: string, problems: string[]): void {
+export function checkRootSurface(
+  piece: Piece,
+  root: string,
+  problems: string[],
+  fileCache?: Map<string, string | null>,
+): void {
   if (piece.svelteItem === NOT_YET || piece.astroItem === NOT_YET) return;
   for (const [kit, label, path] of twinPaths(piece, root)) {
-    if (path === null || !existsSync(path) || exempt(piece, kit)) continue;
-    problems.push(...twinProblems(piece, label, path, root));
+    if (path === null || exempt(piece, kit)) continue;
+    const src = readText(path, fileCache);
+    if (src === null) continue;
+    problems.push(...twinProblems(piece, label, path, root, src));
   }
 }

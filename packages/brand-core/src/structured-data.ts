@@ -537,7 +537,16 @@ export function postJsonLd(entry: SiteEntry, site: SiteLike, options: PostJsonLd
   return [posting, breadcrumbList(crumbs)];
 }
 
-export function docsJsonLd(site: SiteLike, crumbs: readonly BreadcrumbInput[]): JsonLd {
+export interface DocsJsonLdOptions {
+  locale?: string;
+  description?: string;
+}
+
+export function docsJsonLd(
+  site: SiteLike,
+  crumbs: readonly BreadcrumbInput[],
+  options: DocsJsonLdOptions = {},
+): JsonLd {
   if (crumbs.length === 0) throw new Error("docsJsonLd requires at least one breadcrumb");
   const absoluteCrumbs = crumbs.map((crumb) => ({
     name: crumb.name,
@@ -548,11 +557,24 @@ export function docsJsonLd(site: SiteLike, crumbs: readonly BreadcrumbInput[]): 
   return collectionPage({
     name: last.name,
     url: last.url,
-    inLanguage: siteLanguage(site),
+    description: options.description,
+    inLanguage: siteLanguage(site, options.locale),
     isPartOf: { url: siteRootUrl(site), name: site.name, type: "WebSite" },
     breadcrumb: absoluteCrumbs,
   });
 }
+
+export function jsonLdGraph(nodes: readonly JsonLd[]): JsonLd {
+  const graph = nodes.map((node) => {
+    const copy: JsonLd = {};
+    for (const [key, value] of Object.entries(node)) {
+      if (key !== "@context") copy[key] = value;
+    }
+    return copy;
+  });
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data)
     .replace(/</g, "\\u003c")

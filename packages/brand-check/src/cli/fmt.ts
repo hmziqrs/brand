@@ -9,7 +9,7 @@ export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [options]
 Runs Bun 1.5 native bun fmt (or oxfmt when installed or on Node) with the shared @hmziqrs/brand-check config.
   --check lists files that would change.
   A local .oxfmtrc.json or .oxfmtrc.jsonc is merged on top of the shared config;
-  its ignorePatterns are added to the shared ones (dist, .astro, .expo, .turbo, .wrangler).
+  its ignorePatterns are added to the shared ones (dist, dist.next, dist.old, .astro, .svelte-kit, .expo, .turbo, .wrangler).
   A local oxfmt.config.* wins over the shared config.
   Extra options and paths go to bun fmt or oxfmt unchanged.
 

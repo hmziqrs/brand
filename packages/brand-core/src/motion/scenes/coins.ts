@@ -23,8 +23,8 @@ function logoGeometry(d: string, size: number) {
   return geometry;
 }
 
-function logo(d: string, size: number, z: number, back: boolean, material: MeshBasicMaterial) {
-  const mesh = new THREE.Mesh(logoGeometry(d, size), material);
+function logoMesh(geo: BufferGeometry, z: number, back: boolean, material: MeshBasicMaterial) {
+  const mesh = new THREE.Mesh(geo, material);
   mesh.position.z = z;
   if (back) mesh.rotation.y = Math.PI;
   return mesh;
@@ -58,56 +58,81 @@ function segments(positions: number[], material: ReturnType<typeof line>) {
   return lines;
 }
 
-function coin(icon: string, radius: number, hero: boolean) {
-  const group = new THREE.Group();
-  const pivot = new THREE.Group();
-  group.add(pivot);
-  const thick = radius * (hero ? 0.16 : 0.14);
-  const half = thick / 2;
-  const body: BufferGeometry = new THREE.CylinderGeometry(radius, radius, thick, SEGMENTS, 1).rotateX(Math.PI / 2);
-  const face = flat(hero ? "accent" : "paper");
-  const side = flat(hero ? "accent" : "paper", hero ? 0.72 : 1);
-  pivot.add(new THREE.Mesh(body, [side, face, face]));
+type CoinCache = {
+  logos: Map<string, BufferGeometry>;
+  bodies: Map<string, BufferGeometry>;
+};
 
-  const glyph = flat(hero ? "paper" : "ink", hero ? 1 : 0.8);
-  glyph.side = THREE.DoubleSide;
-  const size = radius * 1.05;
-  const faces = [logo(icon, size, half + 0.002, false, glyph), logo(icon, size, -half - 0.002, true, glyph)];
-  pivot.add(...faces);
-
-  const rim = radius * 1.003;
-  if (hero) {
-    const ridges: number[] = [];
-    for (let i = 0; i < 96; i++) {
-      const a = (i / 96) * Math.PI * 2;
-      ridges.push(Math.cos(a) * rim, Math.sin(a) * rim, -half, Math.cos(a) * rim, Math.sin(a) * rim, half);
+function createCoinFactory(cache: CoinCache) {
+  const getLogo = (d: string, size: number): BufferGeometry => {
+    const key = `${size.toFixed(4)}|${d}`;
+    let geo = cache.logos.get(key);
+    if (!geo) {
+      geo = logoGeometry(d, size);
+      cache.logos.set(key, geo);
     }
-    pivot.add(segments(ridges, line("paper", 1)));
-    pivot.add(segments(ring(radius * 0.86, [half + 0.003, -half - 0.003]), line("paper", 1)));
-  } else {
-    pivot.add(segments(ring(rim, [half, -half]), line("ink", 1.25, 0.55)));
-    pivot.add(segments(ring(radius * 0.84, [half + 0.003, -half - 0.003]), line("ink", 1, FAINT)));
-  }
-  const handle = {
-    group,
-    pivot,
-    thick,
-    hero,
-    icon,
-    flip: undefined as { start: number; to: string; swapped: boolean } | undefined,
-    setIcon(d: string) {
-      handle.icon = d;
-      for (const f of faces) {
-        f.geometry.dispose();
-        f.geometry = logoGeometry(d, size);
-      }
-    },
+    return geo;
   };
-  return handle;
+  const getBody = (radius: number, thick: number): BufferGeometry => {
+    const key = `${radius.toFixed(4)}:${thick.toFixed(4)}`;
+    let geo = cache.bodies.get(key);
+    if (!geo) {
+      geo = new THREE.CylinderGeometry(radius, radius, thick, SEGMENTS, 1).rotateX(Math.PI / 2);
+      cache.bodies.set(key, geo);
+    }
+    return geo;
+  };
+  return (icon: string, radius: number, hero: boolean) => {
+    const group = new THREE.Group();
+    const pivot = new THREE.Group();
+    group.add(pivot);
+    const thick = radius * (hero ? 0.16 : 0.14);
+    const half = thick / 2;
+    const body = getBody(radius, thick);
+    const face = flat(hero ? "accent" : "paper");
+    const side = flat(hero ? "accent" : "paper", hero ? 0.72 : 1);
+    pivot.add(new THREE.Mesh(body, [side, face, face]));
+
+    const glyph = flat(hero ? "paper" : "ink", hero ? 1 : 0.8);
+    glyph.side = THREE.DoubleSide;
+    const size = radius * 1.05;
+    const glyphGeo = getLogo(icon, size);
+    const faces = [logoMesh(glyphGeo, half + 0.002, false, glyph), logoMesh(glyphGeo, -half - 0.002, true, glyph)];
+    pivot.add(...faces);
+
+    const rim = radius * 1.003;
+    if (hero) {
+      const ridges: number[] = [];
+      for (let i = 0; i < 96; i++) {
+        const a = (i / 96) * Math.PI * 2;
+        ridges.push(Math.cos(a) * rim, Math.sin(a) * rim, -half, Math.cos(a) * rim, Math.sin(a) * rim, half);
+      }
+      pivot.add(segments(ridges, line("paper", 1)));
+      pivot.add(segments(ring(radius * 0.86, [half + 0.003, -half - 0.003]), line("paper", 1)));
+    } else {
+      pivot.add(segments(ring(rim, [half, -half]), line("ink", 1.25, 0.55)));
+      pivot.add(segments(ring(radius * 0.84, [half + 0.003, -half - 0.003]), line("ink", 1, FAINT)));
+    }
+    const handle = {
+      group,
+      pivot,
+      thick,
+      hero,
+      icon,
+      flip: undefined as { start: number; to: string; swapped: boolean } | undefined,
+      setIcon(d: string) {
+        handle.icon = d;
+        const geo = getLogo(d, size);
+        for (const f of faces) f.geometry = geo;
+      },
+    };
+    return handle;
+  };
 }
 
-type CoinHandle = ReturnType<typeof coin>;
-type Ctx = { root: THREE.Group; hero: string; others: string[]; random: () => number; make: typeof coin };
+type CoinMaker = ReturnType<typeof createCoinFactory>;
+type CoinHandle = ReturnType<CoinMaker>;
+type Ctx = { root: THREE.Group; hero: string; others: string[]; random: () => number; make: CoinMaker };
 
 const layouts: Record<CoinLayout, (c: Ctx) => Built> = {
   orbit({ make, root, hero, others, random }) {
@@ -286,9 +311,11 @@ export const coins: SceneBuilder = ({ scene, random, settings }) => {
   const layout = coinLayouts.includes(settings?.layout as CoinLayout) ? (settings?.layout as CoinLayout) : "orbit";
   const root = new THREE.Group();
   scene.add(root);
+  const cache: CoinCache = { logos: new Map(), bodies: new Map() };
+  const buildCoin = createCoinFactory(cache);
   const made: CoinHandle[] = [];
-  const make: typeof coin = (...args) => {
-    const handle = coin(...args);
+  const make: CoinMaker = (...args) => {
+    const handle = buildCoin(...args);
     made.push(handle);
     return handle;
   };
@@ -300,6 +327,12 @@ export const coins: SceneBuilder = ({ scene, random, settings }) => {
   const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
   return {
     ...built,
+    dispose() {
+      for (const g of cache.logos.values()) g.dispose();
+      for (const g of cache.bodies.values()) g.dispose();
+      cache.logos.clear();
+      cache.bodies.clear();
+    },
     update(t, dt) {
       now = t;
       built.update(t, dt);

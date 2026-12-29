@@ -1,4 +1,5 @@
 ---
+import Bullets from "#brand/blocks/site/bullets.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CodeBlock from "#brand/components/code-block.astro";
@@ -20,7 +21,17 @@ const sections = [
   { id: "llms-full-txt", label: pack?.sections["llms-full-txt"] ?? "llms-full.txt" },
   { id: "registry-json", label: pack?.sections["registry-json"] ?? "registry.json" },
   { id: "command-line", label: pack?.sections["command-line"] ?? "Command line" },
+  { id: "skills-and-sub-agents", label: pack?.sections["skills-and-sub-agents"] ?? "Skills and sub-agents" },
   { id: "guardrails", label: pack?.sections.guardrails ?? "Guardrails" },
+];
+const skillsIntro =
+  pack?.skillsIntro ??
+  "hmziq-brand init copies four agent skills into .agents/skills/ and .claude/skills/, and hmziq-brand upgrade keeps them and their references/ files current:";
+const skillBullets = pack?.skillBullets ?? [
+  "brand-ui: component discovery via find/show/families, design tokens, runtime performance rules (references/design-and-layout.md, references/performance-patterns.md), and scoped verification.",
+  "brand-migrate: end-to-end site setup, migration, upgrades, Bun 1.5 / tsrs / Vite performance tuning, Cloudflare Workers deploy, parallel GitHub Actions CI, screenshot proof, and a 6-role sub-agent playbook (references/subagents.md).",
+  "brand-translate: collision-free Inlang/Paraglide localization with one sub-agent per page and @hmziqrs/brand-core/dist/inlang-plugin.js.",
+  "brand-i18n-audit: parallel per-locale structural and visual RTL/SEO audit across built routes.",
 ];
 const columns = [
   pack?.columns.check ?? "Check",
@@ -88,7 +99,14 @@ const columns = [
     <CodeBlock lang="bash" code={AGENT_COMMANDS.join("\n")} />
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="guardrails" title={sections[4].label} size="md" />
+    <SectionHead as="h2" id="skills-and-sub-agents" title={sections[4].label} size="md" />
+    <Prose>
+      <p>{skillsIntro}</p>
+    </Prose>
+    <Bullets items={skillBullets} />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="guardrails" title={sections[5].label} size="md" />
     <DataTable
       class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all [&_td:first-child]:text-start [&_td:first-child]:[direction:ltr] [&_th:first-child]:text-start [&_th:first-child]:[direction:ltr]"
       columns={columns}

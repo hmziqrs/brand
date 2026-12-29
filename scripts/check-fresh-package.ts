@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import {
   assertInstalled,
@@ -14,7 +14,7 @@ const keep = process.argv.includes("--keep");
 const fresh = freshSite({ prefix: "brand-fresh-package-", name: "brand-fresh-package", keep });
 
 fresh.write(
-  "astro.config.mjs",
+  "astro.config.ts",
   `import { defineConfig } from "astro/config"
 import brand from "@hmziqrs/brand-astro/integration"
 
@@ -88,23 +88,17 @@ if (textures.length) {
 }
 console.log("Fresh package site builds with zero textures and a TypeScript brand config.");
 
-rmSync(join(fresh.app, "brand.config.ts"));
-fresh.write(
-  "brand.config.mjs",
-  `export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] }
-`,
-);
 fresh.run("node", ["node_modules/astro/bin/astro.mjs", "build"]);
-console.log("Fresh package site builds under Node with an mjs brand config.");
+console.log("Fresh package site builds under Node with a TypeScript brand config.");
 
 fresh.write(
-  "integration-check.mjs",
+  "integration-check.ts",
   `const integration = await import("@hmziqrs/brand-astro/integration")
 if (typeof integration.default !== "function") throw new Error("the packed integration has no default export")
 console.log("The packed @hmziqrs/brand-astro/integration loads in Node.")
 `,
 );
-fresh.run("node", ["integration-check.mjs"]);
+fresh.run("node", ["integration-check.ts"]);
 
 const fixture = (name: string): string => {
   const dir = join(fresh.temp, name);
@@ -276,7 +270,7 @@ writeTo(
 );
 writeTo(
   svelteDir,
-  "resolve.mjs",
+  "resolve.ts",
   `import { readFileSync, readdirSync, statSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
@@ -340,7 +334,7 @@ console.log("Resolved " + seen.size + " bare imports across " + files.length + "
 fresh.run("bun", ["install"], svelteDir);
 assertInstalled(svelteDir, ["@hmziqrs/brand-svelte", "@hmziqrs/brand-core"], (message) => fresh.fail(message));
 for (const runtime of ["node", "bun"]) {
-  const resolved = fresh.run(runtime, ["--conditions=svelte", "--conditions=style", "resolve.mjs"], svelteDir).trim();
+  const resolved = fresh.run(runtime, ["--conditions=svelte", "--conditions=style", "resolve.ts"], svelteDir).trim();
   console.log(`${runtime}: ${resolved}`);
 }
 

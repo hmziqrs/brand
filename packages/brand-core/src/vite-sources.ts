@@ -154,24 +154,48 @@ function importsOf(text: string, ext: string): Ref[] {
   return found;
 }
 
-function resolveFile(base: string): string | null {
+function resolveFile(base: string, cache?: Map<string, string | null>): string | null {
+  if (cache?.has(base)) return cache.get(base) ?? null;
+  let found: string | null = null;
   const candidates = [
     base,
     ...RESOLVE_EXT.map((ext) => base + ext),
     ...RESOLVE_EXT.map((ext) => join(base, `index${ext}`)),
   ];
-  for (const file of candidates) if (existsSync(file) && statSync(file).isFile()) return file;
-  if (/\.m?js$/.test(base)) return resolveFile(base.replace(/\.m?js$/, ""));
-  return null;
+  for (const file of candidates) {
+    if (existsSync(file) && statSync(file).isFile()) {
+      found = file;
+      break;
+    }
+  }
+  if (found === null && /\.m?js$/.test(base)) found = resolveFile(base.replace(/\.m?js$/, ""), cache);
+  cache?.set(base, found);
+  return found;
+}
+
+function entryKind(
+  entry: { isDirectory(): boolean; isFile(): boolean; isSymbolicLink(): boolean },
+  path: string,
+): "dir" | "file" | null {
+  if (entry.isDirectory()) return "dir";
+  if (entry.isFile()) return "file";
+  if (!entry.isSymbolicLink()) return null;
+  try {
+    return statSync(path).isDirectory() ? "dir" : "file";
+  } catch {
+    return null;
+  }
 }
 
 function listFiles(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out;
-  for (const name of readdirSync(dir)) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const name = entry.name;
     if (name.startsWith(".") || SKIP_DIRS.has(name)) continue;
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) listFiles(path, out);
-    else if (CODE.has(extname(name))) out.push(path);
+    const kind = entryKind(entry, path);
+    if (kind === "dir") listFiles(path, out);
+    else if (kind === "file" && CODE.has(extname(name))) out.push(path);
   }
   return out;
 }
@@ -208,12 +232,17 @@ export function kitAliases(root: string, extra: Readonly<Record<string, string>>
   return pairs.toSorted((a, b) => b[0].length - a[0].length);
 }
 
-function resolveSpec(spec: string, from: string, aliases: readonly [string, string][]): string | null {
+function resolveSpec(
+  spec: string,
+  from: string,
+  aliases: readonly [string, string][],
+  cache?: Map<string, string | null>,
+): string | null {
   const clean = spec.replace(/[?#].*$/, "");
-  if (clean.startsWith(".") || clean.startsWith("/")) return resolveFile(resolve(dirname(from), clean));
+  if (clean.startsWith(".") || clean.startsWith("/")) return resolveFile(resolve(dirname(from), clean), cache);
   for (const [prefix, folder] of aliases) {
     if (clean === prefix || clean.startsWith(`${prefix}/`))
-      return resolveFile(join(folder, clean.slice(prefix.length)));
+      return resolveFile(join(folder, clean.slice(prefix.length)), cache);
   }
   return null;
 }
@@ -227,6 +256,37 @@ const sourcePath = (path: string) => {
 const GLOB_CALL = /import\.meta\.glob\(([\s\S]*?)\)/g;
 const GLOB_LITERAL = /["'`]([^"'`]+)["'`]/g;
 
+type CachedFileScan = { mtimeMs: number; size: number; imports: Ref[]; globLiterals: string[]; text?: string };
+const fileScanCache = new Map<string, CachedFileScan>();
+
+function extractGlobLiterals(text: string): string[] {
+  if (!text.includes("import.meta.glob(")) return [];
+  const literals: string[] = [];
+  for (const call of text.matchAll(GLOB_CALL)) {
+    for (const literal of (call[1] ?? "").matchAll(GLOB_LITERAL)) {
+      if (literal[1]) literals.push(literal[1]);
+    }
+  }
+  return literals;
+}
+
+function scanFileCached(file: string): CachedFileScan {
+  const stat = statSync(file);
+  const hit = fileScanCache.get(file);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit;
+  const text = readFileSync(file, "utf8");
+  const ext = extname(file);
+  const entry: CachedFileScan = {
+    mtimeMs: stat.mtimeMs,
+    size: stat.size,
+    imports: importsOf(text, ext),
+    globLiterals: extractGlobLiterals(text),
+    ...(ext === ".css" ? { text } : {}),
+  };
+  fileScanCache.set(file, entry);
+  return entry;
+}
+
 function patternFolder(pattern: string, file: string, root: string, aliases: readonly [string, string][]): string[] {
   if (pattern.startsWith("!")) return [];
   const cut = pattern.search(/[*{[]/);
@@ -238,36 +298,56 @@ function patternFolder(pattern: string, file: string, root: string, aliases: rea
   return alias ? [join(alias[1], folder.slice(alias[0].length))] : [];
 }
 
-function globFolders(text: string, file: string, root: string, aliases: readonly [string, string][]): string[] {
-  return [...text.matchAll(GLOB_CALL)].flatMap((call) =>
-    [...(call[1] ?? "").matchAll(GLOB_LITERAL)].flatMap((literal) =>
-      patternFolder(literal[1] ?? "", file, root, aliases),
-    ),
-  );
+function globFoldersFromLiterals(
+  literals: readonly string[],
+  file: string,
+  root: string,
+  aliases: readonly [string, string][],
+): string[] {
+  return literals.flatMap((literal) => patternFolder(literal, file, root, aliases));
 }
 
-export function kitGraph(root: string, srcDir: string, aliases: readonly [string, string][]): Set<string> {
+function scanKitGraph(
+  root: string,
+  srcDir: string,
+  aliases: readonly [string, string][],
+  outBase?: string,
+): { files: Set<string>; hasSheetImport: boolean } {
   const folders = aliases.map(([, folder]) => folder);
   const isKit = (file: string | null): file is string =>
     file !== null && folders.some((folder) => inside(file, folder));
   const seen = new Set<string>();
   const queue: string[] = [];
+  const resolveCache = new Map<string, string | null>();
   const visit = (file: string | null) => {
     if (!isKit(file) || seen.has(file)) return;
     seen.add(file);
     queue.push(file);
   };
   const scanFile = (file: string) => {
-    const text = readFileSync(file, "utf8");
-    for (const ref of importsOf(text, extname(file))) visit(resolveSpec(ref.spec, file, aliases));
-    for (const folder of globFolders(text, file, root, aliases)) for (const entry of listFiles(folder)) visit(entry);
+    const parsed = scanFileCached(file);
+    for (const ref of parsed.imports) visit(resolveSpec(ref.spec, file, aliases, resolveCache));
+    if (parsed.globLiterals.length > 0) {
+      for (const folder of globFoldersFromLiterals(parsed.globLiterals, file, root, aliases)) {
+        for (const entry of listFiles(folder)) visit(entry);
+      }
+    }
+    return parsed;
   };
-  for (const file of listFiles(srcDir)) scanFile(file);
+  let hasSheetImport = false;
+  for (const file of listFiles(srcDir)) {
+    const parsed = scanFile(file);
+    if (!hasSheetImport && outBase && parsed.text?.includes(outBase)) hasSheetImport = true;
+  }
   while (queue.length) {
     const file = queue.pop() as string;
     if (KIT.has(extname(file))) scanFile(file);
   }
-  return seen;
+  return { files: seen, hasSheetImport };
+}
+
+export function kitGraph(root: string, srcDir: string, aliases: readonly [string, string][]): Set<string> {
+  return scanKitGraph(root, srcDir, aliases).files;
 }
 
 export interface BrandSourcesOptions {
@@ -283,16 +363,20 @@ export function brandSources(options: BrandSourcesOptions = {}): BrandVitePlugin
   const root = resolve(options.root ?? process.cwd());
   const srcDir = resolve(root, options.srcDir ?? "./src");
   const out = resolve(root, options.path ?? "./src/brand-sources.css");
+  const outBase = basename(out);
   const aliases = kitAliases(root, options.aliases ?? {});
   const folders = aliases.map(([, folder]) => folder);
   const covered = new Set<string>();
   const warned = new Set<string>();
   let scanned = false;
+  let lastHasSheetImport = false;
   let logger: { warn(message: string): void } = { warn: () => undefined };
   const warn = (message: string) => logger.warn(message);
   const write = () => {
     scanned = true;
-    const files = [...kitGraph(root, srcDir, aliases)].toSorted();
+    const result = scanKitGraph(root, srcDir, aliases, outBase);
+    lastHasSheetImport = result.hasSheetImport;
+    const files = [...result.files].toSorted();
     covered.clear();
     for (const file of files) covered.add(file);
     const dir = dirname(out);
@@ -301,8 +385,6 @@ export function brandSources(options: BrandSourcesOptions = {}): BrandVitePlugin
     mkdirSync(dir, { recursive: true });
     writeFileSync(out, text);
   };
-  const importsSheet = () =>
-    listFiles(srcDir).some((file) => file.endsWith(".css") && readFileSync(file, "utf8").includes(basename(out)));
   return {
     name: "hmziq:brand:sources",
     enforce: "pre",
@@ -311,9 +393,9 @@ export function brandSources(options: BrandSourcesOptions = {}): BrandVitePlugin
     },
     buildStart() {
       if (!scanned) write();
-      if (!importsSheet())
+      if (!lastHasSheetImport)
         warn(
-          `brandSources: no stylesheet under ${relative(root, srcDir) || "."} imports ${basename(out)}; add @import "./${basename(out)}" to your Tailwind entry.`,
+          `brandSources: no stylesheet under ${relative(root, srcDir) || "."} imports ${outBase}; add @import "./${outBase}" to your Tailwind entry.`,
         );
     },
     configureServer(server) {

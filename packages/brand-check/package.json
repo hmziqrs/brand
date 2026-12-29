@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-check",
-  "version": "0.6.6",
+  "version": "0.7.0",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
   "homepage": "https://brand.hmziq.rs",
@@ -44,6 +44,8 @@
   "files": [
     "dist",
     "!dist/**/*.map",
+    "!dist/.source-hash",
+    "!dist/.source-stat",
     "oxlint.js",
     "oxlint.d.ts",
     "oxlint",
@@ -90,6 +92,6 @@
     }
   },
   "engines": {
-    "node": ">=22.18"
+    "node": ">=24"
   }
 }

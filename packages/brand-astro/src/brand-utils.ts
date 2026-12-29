@@ -1,16 +1,24 @@
-import { brandCnConfig, mergeStyle, styleText, type BrandCnTokens } from "@hmziqrs/brand-core/brand-utils";
-import { createCn } from "cn/config";
+import {
+  brandCnConfig,
+  brandCnTables,
+  mergeStyle,
+  styleText,
+  type BrandCnTokens,
+} from "@hmziqrs/brand-core/brand-utils";
+import { createCn as createConfigCn } from "cn/config";
+import { createCn } from "cn/engine";
 
 export { mergeStyle, styleText, type BrandCnTokens };
 
 type BrandCn = ReturnType<typeof createCn>;
 
-let brandCn: BrandCn = createCn(brandCnConfig({}));
+const defaultBrandCn: BrandCn = createCn(brandCnTables);
 
-export const cn: BrandCn = (...inputs) => brandCn(...inputs);
+export let cn: BrandCn = defaultBrandCn;
 
 export function setBrandCn(tokens: BrandCnTokens): void {
-  brandCn = createCn(brandCnConfig(tokens));
+  const custom = (tokens.text?.length ?? 0) + (tokens.radius?.length ?? 0) + (tokens.shadow?.length ?? 0) > 0;
+  cn = custom ? createConfigCn(brandCnConfig(tokens)) : defaultBrandCn;
 }
 
 export type AstroPiece = (_props: Record<string, unknown>) => unknown;

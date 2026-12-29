@@ -1,4 +1,4 @@
-import { background, type Ctx, measure, png, wordmark } from "./parts.ts";
+import { background, type Ctx, measure, png, pngAsync, wordmark } from "./parts.ts";
 import { backdrop, type FadeStop, type SignedBackground } from "./signed.ts";
 
 export const siteCovers = {
@@ -38,4 +38,9 @@ export function siteCoverSvg(ctx: Ctx, page: Record<string, string>, cover: Site
 export function siteCover(ctx: Ctx, page: Record<string, string>, cover: SiteCover): Buffer {
   const { width, height } = siteCovers[cover.platform];
   return png(ctx, width, height, siteCoverSvg(ctx, page, cover));
+}
+
+export function siteCoverAsync(ctx: Ctx, page: Record<string, string>, cover: SiteCover): Promise<Buffer> {
+  const { width, height } = siteCovers[cover.platform];
+  return pngAsync(ctx, width, height, siteCoverSvg(ctx, page, cover));
 }

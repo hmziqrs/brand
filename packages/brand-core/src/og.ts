@@ -1,8 +1,11 @@
-import type { Ctx } from "../.social/parts.ts";
-import { signedCard, signedSite } from "../.social/signed.ts";
-import { siteCover, siteCovers } from "../.social/site-cover.ts";
+import type { Ctx, RenderedLike } from "../.social/parts.ts";
+import { signedCard, signedCardAsync, signedCardSvg, signedSite, type SignedCard } from "../.social/signed.ts";
+import { siteCover, siteCoverAsync, siteCovers, siteCoverSvg } from "../.social/site-cover.ts";
 import { coverSrc, type SiteEntry } from "./site-index.ts";
 import type { SiteLike } from "./structured-data.ts";
+
+export type { RenderedLike };
+export { signedCardSvg, siteCoverSvg };
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -157,14 +160,9 @@ export function isSignedSiteLike(site: OgSiteLike | SignedSiteLike): site is Sig
   return "host" in site && "symbol" in site;
 }
 
-export function renderOgPng(
-  ctx: OgCtx,
-  themeDark: Record<string, string>,
-  site: OgSiteLike | SignedSiteLike,
-  card: OgCardInput,
-): Buffer {
+function toSignedCard(site: OgSiteLike | SignedSiteLike, card: OgCardInput): SignedCard {
   const signed = isSignedSiteLike(site) ? site : signedSiteFor(site);
-  return signedCard(ctx, themeDark, {
+  return {
     width: card.width ?? OG_WIDTH,
     height: card.height ?? OG_HEIGHT,
     site: signed,
@@ -177,7 +175,35 @@ export function renderOgPng(
     logo: card.logo,
     logoSize: card.logoSize,
     background: card.background,
-  });
+  };
+}
+
+export function ogCardSvg(
+  ctx: OgCtx,
+  themeDark: Record<string, string>,
+  site: OgSiteLike | SignedSiteLike,
+  card: OgCardInput,
+  options?: { omitBackdrop?: boolean },
+): string {
+  return signedCardSvg(ctx, themeDark, toSignedCard(site, card), options);
+}
+
+export function renderOgPng(
+  ctx: OgCtx,
+  themeDark: Record<string, string>,
+  site: OgSiteLike | SignedSiteLike,
+  card: OgCardInput,
+): Buffer {
+  return signedCard(ctx, themeDark, toSignedCard(site, card));
+}
+
+export function renderOgPngAsync(
+  ctx: OgCtx,
+  themeDark: Record<string, string>,
+  site: OgSiteLike | SignedSiteLike,
+  card: OgCardInput,
+): Promise<Buffer> {
+  return signedCardAsync(ctx, themeDark, toSignedCard(site, card));
 }
 
 export interface CoverOptions {
@@ -192,4 +218,13 @@ export function renderCoverPng(
   { platform, background }: CoverOptions,
 ): Buffer {
   return siteCover(ctx, themeDark, { name: site.wordmark ?? site.name, platform, background });
+}
+
+export function renderCoverPngAsync(
+  ctx: OgCtx,
+  themeDark: Record<string, string>,
+  site: Pick<OgSiteLike, "name" | "wordmark">,
+  { platform, background }: CoverOptions,
+): Promise<Buffer> {
+  return siteCoverAsync(ctx, themeDark, { name: site.wordmark ?? site.name, platform, background });
 }

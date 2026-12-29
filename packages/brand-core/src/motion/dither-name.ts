@@ -4,6 +4,8 @@ type DitherState = {
   host: HTMLElement;
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
+  off: HTMLCanvasElement;
+  offCtx: CanvasRenderingContext2D | null;
   name: string;
   block: number;
   onHeight?: (height: number) => void;
@@ -20,12 +22,10 @@ type DitherState = {
 };
 
 function layoutDither(state: DitherState) {
-  const { host, canvas, ctx, name, block, onHeight } = state;
+  const { host, canvas, ctx, off, offCtx: o, name, block, onHeight } = state;
+  if (!o) return;
   state.w = Math.max(1, Math.round(host.getBoundingClientRect().width));
   state.size = ditherBlock(state.w, block);
-  const off = document.createElement("canvas");
-  const o = off.getContext("2d", { willReadFrequently: true });
-  if (!o) return;
   const family = sansFamily(host);
   o.font = `600 100px ${family}`;
   const m = o.measureText(name);
@@ -54,45 +54,67 @@ function layoutDither(state: DitherState) {
   o.fillStyle = "rgb(0,255,0)";
   o.fillRect(x0 + (m.width / 100) * s + s * 0.07, base - q, q, q);
   const data = o.getImageData(0, 0, state.cols, state.rows).data;
-  state.cover = new Float32Array(state.cols * state.rows);
-  state.mark = new Float32Array(state.cols * state.rows);
-  for (let i = 0; i < state.cols * state.rows; i++) {
+  const count = state.cols * state.rows;
+  if (state.cover.length !== count) {
+    state.cover = new Float32Array(count);
+    state.mark = new Float32Array(count);
+  }
+  for (let i = 0; i < count; i++) {
     state.cover[i] = (data[i * 4] ?? 0) / 255;
     state.mark[i] = (data[i * 4 + 1] ?? 0) / 255;
   }
   drawDither(state);
 }
 
-const numAt = (arr: ArrayLike<number>, i: number): number => arr[i] ?? 0;
+function pointerBoost(pointer: DitherState["pointer"], px: number, py: number): number {
+  if (!pointer) return 0;
+  const dx = px - pointer.x;
+  const dy = py - pointer.y;
+  const d2 = dx * dx + dy * dy;
+  return d2 < 22500 ? (1 - Math.sqrt(d2) / 150) * pointer.k : 0;
+}
 
 function drawDither(state: DitherState) {
   const { ctx, size, cols, rows, cover, mark, colors, t, pointer, w, h } = state;
   ctx.clearRect(0, 0, w, h);
   const gap = size >= 5 ? 1 : 0;
+  const box = size - gap;
+  const tx = t * 0.18;
+  const ty = -t * 0.05;
+  let lastFill = "";
+  let lastAlpha = -1;
+  const setStyle = (fill: string, alpha: number) => {
+    if (fill !== lastFill) {
+      lastFill = fill;
+      ctx.fillStyle = fill;
+    }
+    if (alpha !== lastAlpha) {
+      lastAlpha = alpha;
+      ctx.globalAlpha = alpha;
+    }
+  };
   for (let y = 0; y < rows; y++) {
+    const py = y * size;
+    const rowOff = y * cols;
+    const by = (y & 3) << 2;
+    const ny = y * 0.09 + ty;
     for (let x = 0; x < cols; x++) {
-      const i = y * cols + x;
-      const c = numAt(cover, i);
-      const q = numAt(mark, i);
-      const th = numAt(bayer, (y % 4) * 4 + (x % 4));
-      const ox = fbm(x * 0.045 + t * 0.18, y * 0.09 - t * 0.05);
-      let boost = 0;
-      if (pointer) {
-        const d = Math.hypot(x * size - pointer.x, y * size - pointer.y);
-        boost = Math.max(0, 1 - d / 150) * pointer.k;
-      }
+      const i = rowOff + x;
+      const q = mark[i] ?? 0;
       if (q > 0.05) {
-        ctx.globalAlpha = 0.95;
-        ctx.fillStyle = colors.fresh;
-        ctx.fillRect(x * size, y * size, size - gap, size - gap);
+        setStyle(colors.fresh, 0.95);
+        ctx.fillRect(x * size, py, box, box);
         continue;
       }
-      if (c > 0.02 && !(c < 0.5 && th > c)) {
-        const light = th * 0.75 + (ox - boost * 0.45) * 0.25 < 0.22;
-        ctx.globalAlpha = light ? 0.34 : 0.94;
-        ctx.fillStyle = light ? colors.light : colors.fresh;
-        ctx.fillRect(x * size, y * size, size - gap, size - gap);
-      }
+      const c = cover[i] ?? 0;
+      if (c <= 0.02) continue;
+      const th = bayer[by | (x & 3)] ?? 0;
+      if (c < 0.5 && th > c) continue;
+      const ox = fbm(x * 0.045 + tx, ny);
+      const boost = pointerBoost(pointer, x * size, py);
+      const light = th * 0.75 + (ox - boost * 0.45) * 0.25 < 0.22;
+      setStyle(light ? colors.light : colors.fresh, light ? 0.34 : 0.94);
+      ctx.fillRect(x * size, py, box, box);
     }
   }
   ctx.globalAlpha = 1;
@@ -107,7 +129,7 @@ export type DitherNameOptions = {
   onHeight?: (height: number) => void;
 };
 
-const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+const bayer = new Float32Array([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16));
 
 function hash(x: number, y: number) {
   let h = (x * 374761393 + y * 668265263) | 0;
@@ -142,10 +164,13 @@ function initialDitherState(
   options: Pick<DitherNameOptions, "name" | "block" | "onHeight">,
 ): DitherState {
   const block = options.block ?? 6;
+  const off = document.createElement("canvas");
   return {
     host,
     canvas,
     ctx,
+    off,
+    offCtx: off.getContext("2d", { willReadFrequently: true }),
     name: options.name,
     block,
     onHeight: options.onHeight,
@@ -162,6 +187,24 @@ function initialDitherState(
   };
 }
 
+function readDitherColors(host: HTMLElement, fresh: string, light: string) {
+  const cs = getComputedStyle(host);
+  return { fresh: cs.getPropertyValue(fresh).trim(), light: cs.getPropertyValue(light).trim() };
+}
+
+function nextDitherPointer(
+  e: PointerEvent,
+  r: DOMRect,
+  current: { x: number; y: number; k: number } | null,
+): { next: { x: number; y: number; k: number } | null; changed: boolean } {
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  if (x < -60 || y < -60 || x > r.width + 60 || y > r.height + 60) {
+    return { next: null, changed: current !== null };
+  }
+  return { next: { x, y, k: current?.k ?? 0 }, changed: true };
+}
+
 export function mountDitherName(
   host: HTMLElement,
   canvas: HTMLCanvasElement,
@@ -175,29 +218,25 @@ export function mountDitherName(
     onHeight,
   }: DitherNameOptions,
 ) {
-  const raw = canvas.getContext("2d");
-  if (!raw) return () => {};
-  const ctx = raw;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return () => {};
   const family = sansFamily(host);
-  const font = (s: number) => `600 ${s}px ${family}`;
   const reduced = reducedMotion();
   const moving = animate && !reduced;
   const touchy = hover && !reduced;
-
-  let colors = { fresh: "", light: "" };
-  let t = 0;
-  let raf = 0;
-  let visible = false;
-  let last = 0;
+  let colors = readDitherColors(host, fresh, light);
+  let t = 0,
+    raf = 0,
+    visible = false,
+    last = 0;
   let pointer: { x: number; y: number; k: number } | null = null;
-
-  function read() {
-    const cs = getComputedStyle(host);
-    colors = { fresh: cs.getPropertyValue(fresh).trim(), light: cs.getPropertyValue(light).trim() };
-  }
-
+  let rect: DOMRect | undefined;
   const state = initialDitherState(host, canvas, ctx, { name, block, onHeight });
+  const invalidateRect = () => {
+    rect = undefined;
+  };
   const layout = () => {
+    rect = undefined;
     Object.assign(state, { colors, t, pointer });
     layoutDither(state);
   };
@@ -205,8 +244,7 @@ export function mountDitherName(
     Object.assign(state, { colors, t, pointer });
     drawDither(state);
   };
-
-  function frame(now: number) {
+  const frame = (now: number) => {
     raf = 0;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
@@ -215,58 +253,49 @@ export function mountDitherName(
     draw();
     if (visible && !document.hidden && (moving || (pointer !== null && pointer.k < 1)))
       raf = requestAnimationFrame(frame);
-  }
-
-  function kick() {
-    if (!raf && visible) {
+  };
+  const kick = () => {
+    if (!raf && visible && !document.hidden) {
       last = 0;
       raf = requestAnimationFrame(frame);
     }
-  }
-
-  function onMove(e: PointerEvent) {
+  };
+  const onVisibility = () => {
+    if (!document.hidden && visible && moving) kick();
+  };
+  const onMove = (e: PointerEvent) => {
     if (!visible || document.hidden) return;
-    const r = canvas.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    if (x < -60 || y < -60 || x > r.width + 60 || y > r.height + 60) {
-      if (pointer) {
-        pointer = null;
-        kick();
-      }
-      return;
-    }
-    pointer = { x, y, k: pointer?.k ?? 0 };
-    kick();
-  }
-
-  read();
+    const r = rect ?? (rect = canvas.getBoundingClientRect());
+    const hit = nextDitherPointer(e, r, pointer);
+    pointer = hit.next;
+    if (hit.changed) kick();
+  };
   let alive = true;
-  const ready = document.fonts?.load ? document.fonts.load(font(100)) : Promise.resolve();
-  ready
+  (document.fonts?.load ? document.fonts.load(`600 100px ${family}`) : Promise.resolve())
     .catch(() => {})
-    .finally(() => {
-      if (alive) layout();
-    });
-  const ro = new ResizeObserver(() => layout());
+    .finally(() => alive && layout());
+  const ro = new ResizeObserver(layout);
   ro.observe(host);
   const io = new IntersectionObserver((entries) => {
     visible = entries.some((e) => e.isIntersecting);
     if (visible && moving) kick();
   });
   io.observe(host);
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("scroll", invalidateRect, { passive: true });
   const off = onThemeChange(() => {
-    read();
+    colors = readDitherColors(host, fresh, light);
     draw();
   });
   if (touchy) window.addEventListener("pointermove", onMove, { passive: true });
-
   return () => {
     alive = false;
     cancelAnimationFrame(raf);
     ro.disconnect();
     io.disconnect();
     off();
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("scroll", invalidateRect);
     window.removeEventListener("pointermove", onMove);
   };
 }

@@ -4,22 +4,41 @@ export function isRendered(el: Element): boolean {
   return el.getClientRects().length > 0;
 }
 
+function activeFromElements(elements: readonly HTMLElement[], line: number): string | undefined {
+  let id: string | undefined;
+  let first: string | undefined;
+  for (const el of elements) {
+    if (!el.isConnected || !isRendered(el)) continue;
+    first ??= el.id;
+    if (el.getBoundingClientRect().top <= line) id = el.id;
+  }
+  return id ?? first;
+}
+
 export function activeHeading(ids: readonly string[], line = window.innerHeight * 0.3): string | undefined {
-  const heads = ids
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => Boolean(el && isRendered(el)));
-  let id = heads[0]?.id;
-  for (const h of heads) if (h.getBoundingClientRect().top <= line) id = h.id;
-  return id;
+  const heads: HTMLElement[] = [];
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el) heads.push(el);
+  }
+  return activeFromElements(heads, line);
 }
 
 export function scrollSpy(ids: string[], onChange: (id: string) => void): () => void {
-  const present = ids.filter((id) => document.getElementById(id));
+  const heads: HTMLElement[] = [];
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el) heads.push(el);
+  }
   let frame = 0;
+  let lastId: string | undefined;
   const update = () => {
     frame = 0;
-    const id = activeHeading(present);
-    if (id) onChange(id);
+    const id = activeFromElements(heads, window.innerHeight * 0.3);
+    if (id && id !== lastId) {
+      lastId = id;
+      onChange(id);
+    }
   };
   const onScroll = () => {
     if (!frame) frame = requestAnimationFrame(update);

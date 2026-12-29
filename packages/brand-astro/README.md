@@ -30,7 +30,7 @@ Discover pieces and props with `bunx hmziq-brand find "<need>" --compact` and `b
 
 ## Modes
 
-- **Package mode:** depend on `@hmziqrs/brand-astro`, map `"#brand/*": "@hmziqrs/brand-astro/*"` in `package.json` `imports`, and register `brand({ site: "./src/site.ts" })` from `@hmziqrs/brand-astro/integration`.
+- **Package mode:** depend on `@hmziqrs/brand-astro`, map `"#brand/*": "@hmziqrs/brand-astro/*"` in `package.json` `imports`, and register `brand({ site: "./src/site.ts" })` from `@hmziqrs/brand-astro/integration`. `brand()` automatically wires per-file Tailwind `sources.css`, Lucide icon import rewriting for both `@lucide/astro` and `@lucide/svelte` (`brandLucide`), shader texture serving/copying, Pagefind indexing (`search: true`), and built-HTML brand checks.
 - **Copy mode:** copy `/r/astro/` into `src/components/brand` and map `#brand/*` there. The shadcn CLI installs `registry:file` items verbatim in `.astro` files; `scripts/codemods/brand-imports.ts` restores `#brand/<path>.<ext>` in `.ts` files. (Starwind's CLI `--registry` rejects shadcn-shaped items.)
 
 ## Layout and exports

@@ -31,14 +31,20 @@ function candidates(base: string): string[] {
   return out;
 }
 
+const aliasCache = new Map<string, string | undefined>();
+const tsTranspiler = new Bun.Transpiler({ loader: "ts" });
+
 function resolveAlias(spec: string): string | undefined {
+  if (aliasCache.has(spec)) return aliasCache.get(spec);
   for (const [pattern, dir] of ALIASES) {
     if (!pattern.test(spec)) continue;
     const base = resolve(dir, spec.replace(pattern, ""));
     const hit = candidates(base).find(isFile);
     if (!hit) throw new Error(`alias ${spec} -> no file for ${base}`);
+    aliasCache.set(spec, hit);
     return hit;
   }
+  aliasCache.set(spec, undefined);
   return undefined;
 }
 
@@ -56,7 +62,7 @@ Bun.plugin({
     build.onLoad({ filter: /\.svelte\.(ts|js)$/ }, async ({ path }) => {
       let source = await Bun.file(path).text();
       source = source.replace(/from\s+["']\$app\/[^"']+["']/g, `from "${appStub}"`);
-      if (path.endsWith(".ts")) source = new Bun.Transpiler({ loader: "ts" }).transformSync(source);
+      if (path.endsWith(".ts")) source = tsTranspiler.transformSync(source);
       const { js } = compileModule(source, { generate: "server", filename: path });
       return { contents: js.code, loader: "js" };
     });

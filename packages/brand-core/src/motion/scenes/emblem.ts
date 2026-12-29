@@ -139,8 +139,9 @@ function globe() {
     ring.position.y = lat;
     group.add(ring);
   }
+  const meridian = new THREE.TorusGeometry(0.744, 0.012, 8, 96);
   for (let i = 0; i < 6; i++) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.744, 0.012, 8, 96), band);
+    const ring = new THREE.Mesh(meridian, band);
     ring.rotation.y = (i / 6) * Math.PI;
     group.add(ring);
   }
@@ -153,8 +154,9 @@ function globe() {
     [4.6, 0.1],
     [5.5, 0.55],
   ];
+  const cityGeo = new THREE.SphereGeometry(0.045, 16, 12);
   for (const [lon = 0, lat = 0] of cities) {
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), accent);
+    const dot = new THREE.Mesh(cityGeo, accent);
     dot.position.set(Math.cos(lat) * Math.cos(lon) * 0.75, Math.sin(lat) * 0.75, Math.cos(lat) * Math.sin(lon) * 0.75);
     group.add(dot);
   }
@@ -201,18 +203,21 @@ function hourglass() {
   glass.add(body);
   const sandMaterial = lit("accent", 1, 0.45);
   const glow = glowing(sandMaterial, 0.45);
+  const capGeo = new THREE.CylinderGeometry(0.6, 0.6, 0.14, 48);
+  const trimGeo = new THREE.TorusGeometry(0.6, 0.022, 10, 64);
   for (const y of [-1, 1]) {
-    const cap = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.14, 48), frame));
+    const cap = shadow(new THREE.Mesh(capGeo, frame));
     cap.position.y = y * (BULB + 0.07);
     glass.add(cap);
-    const trim = glow(new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.022, 10, 64), sandMaterial));
+    const trim = glow(new THREE.Mesh(trimGeo, sandMaterial));
     trim.rotation.x = Math.PI / 2;
     trim.position.y = y * (BULB + 0.07);
     glass.add(trim);
   }
+  const postGeo = new THREE.CylinderGeometry(0.035, 0.035, BULB * 2, 12);
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2;
-    const post = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, BULB * 2, 12), frame));
+    const post = shadow(new THREE.Mesh(postGeo, frame));
     post.position.set(Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5);
     glass.add(post);
   }
@@ -315,21 +320,30 @@ export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
   const pointer = new THREE.Vector2();
   const tilt = { x: 0, y: 0 };
   let inside = false;
+  let box: DOMRect | undefined;
+  const invalidateBox = () => {
+    box = undefined;
+  };
   const move = (event: PointerEvent) => {
-    const box = host.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    const margin = box.width;
-    pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
+    const rect = box ?? (box = host.getBoundingClientRect());
+    if (!rect.width || !rect.height) return;
+    const margin = rect.width;
+    pointer.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1,
+    );
     inside =
-      event.clientX > box.left - margin &&
-      event.clientX < box.right + margin &&
-      event.clientY > box.top - margin &&
-      event.clientY < box.bottom + margin;
+      event.clientX > rect.left - margin &&
+      event.clientX < rect.right + margin &&
+      event.clientY > rect.top - margin &&
+      event.clientY < rect.bottom + margin;
   };
   const away = () => {
     inside = false;
   };
   window.addEventListener("pointermove", move, { passive: true });
+  window.addEventListener("scroll", invalidateBox, { passive: true });
+  window.addEventListener("resize", invalidateBox, { passive: true });
   document.addEventListener("pointerleave", away);
 
   const root = new THREE.Group();
@@ -364,6 +378,8 @@ export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
     shadows: true,
     dispose() {
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", invalidateBox);
+      window.removeEventListener("resize", invalidateBox);
       document.removeEventListener("pointerleave", away);
     },
     update(t, dt) {

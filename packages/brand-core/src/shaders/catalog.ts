@@ -208,62 +208,100 @@ export const carbonLooks: ShaderRecipe[] = [
   ...carbon("carbon-flat-light", "Flat carbon, light", 0.22, { flat: 1, over: 1, under: 0.55 }),
 ];
 
+const HEX_RGB_CACHE = new Map<string, readonly [number, number, number]>();
+
+function parseHexRgb(hex: string | undefined): readonly [number, number, number] {
+  if (hex === undefined) return [0, 0, 0];
+  let rgb = HEX_RGB_CACHE.get(hex);
+  if (!rgb) {
+    rgb = [
+      parseInt(hex.slice(1, 3), 16) / 255,
+      parseInt(hex.slice(3, 5), 16) / 255,
+      parseInt(hex.slice(5, 7), 16) / 255,
+    ];
+    if (HEX_RGB_CACHE.size >= 256) HEX_RGB_CACHE.clear();
+    HEX_RGB_CACHE.set(hex, rgb);
+  }
+  return rgb;
+}
+
+function writeLayerUniforms(out: Float32Array, offset: number, l: ShaderLayer): void {
+  out[offset] = l.mode;
+  out[offset + 1] = l.scale;
+  out[offset + 2] = l.warp;
+  out[offset + 3] = l.detail;
+  out[offset + 4] = l.angle;
+  out[offset + 5] = l.seed;
+  out[offset + 6] = l.density;
+  out[offset + 7] = l.speed;
+  out[offset + 8] = l.contrast;
+  out[offset + 9] = l.balance;
+  out[offset + 10] = l.grain;
+  out[offset + 11] = 0;
+}
+
+function writeWeaveUniforms(out: Float32Array, weave: ShaderWeave | undefined): void {
+  const w = weave ?? weaveDefaults;
+  out[56] = w.flat;
+  out[57] = w.over;
+  out[58] = w.under;
+  out[59] = w.sheenWidth;
+  out[60] = w.bundle;
+  out[61] = w.filaments;
+  out[62] = w.filamentStrength;
+  out[63] = w.resin;
+}
+
+export type ShaderUniformTarget = { width: number; height: number; output?: number; compare?: number };
+
+export function writeShaderUniforms(
+  out: Float32Array,
+  recipe: ShaderRecipe,
+  target: ShaderUniformTarget,
+): Float32Array {
+  const c0 = parseHexRgb(recipe.palette[0]);
+  const c1 = parseHexRgb(recipe.palette[1]);
+  const c2 = parseHexRgb(recipe.palette[2]);
+  out[0] = target.width;
+  out[1] = target.height;
+  out[2] = recipe.time;
+  out[3] = target.output ?? 0;
+  out[4] = recipe.mix;
+  out[5] = recipe.blend;
+  out[6] = recipe.exposure;
+  out[7] = recipe.saturation;
+  out[8] = recipe.relief;
+  out[9] = recipe.lightAngle;
+  out[10] = recipe.vignette;
+  out[11] = recipe.roughness;
+  out[12] = c0[0];
+  out[13] = c0[1];
+  out[14] = c0[2];
+  out[15] = 1;
+  out[16] = c1[0];
+  out[17] = c1[1];
+  out[18] = c1[2];
+  out[19] = 1;
+  out[20] = c2[0];
+  out[21] = c2[1];
+  out[22] = c2[2];
+  out[23] = 1;
+  out[24] = recipe.offsetX;
+  out[25] = recipe.offsetY;
+  out[26] = recipe.zoom;
+  out[27] = target.compare ?? -1;
+  out[28] = recipe.grain;
+  out[29] = recipe.lightIntensity;
+  out[30] = 0;
+  out[31] = 0;
+  writeLayerUniforms(out, 32, recipe.a);
+  writeLayerUniforms(out, 44, recipe.b);
+  writeWeaveUniforms(out, recipe.weave);
+  return out;
+}
+
 export function shaderUniforms(recipe: ShaderRecipe, width: number, height: number, output = 0, compare = -1) {
-  const rgb = (hex: string | undefined) =>
-    hex !== undefined ? [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) : [0, 0, 0];
-  const layer = (l: ShaderLayer) => [
-    l.mode,
-    l.scale,
-    l.warp,
-    l.detail,
-    l.angle,
-    l.seed,
-    l.density,
-    l.speed,
-    l.contrast,
-    l.balance,
-    l.grain,
-    0,
-  ];
-  const w = { ...weaveDefaults, ...recipe.weave };
-  return new Float32Array([
-    width,
-    height,
-    recipe.time,
-    output,
-    recipe.mix,
-    recipe.blend,
-    recipe.exposure,
-    recipe.saturation,
-    recipe.relief,
-    recipe.lightAngle,
-    recipe.vignette,
-    recipe.roughness,
-    ...rgb(recipe.palette[0]),
-    1,
-    ...rgb(recipe.palette[1]),
-    1,
-    ...rgb(recipe.palette[2]),
-    1,
-    recipe.offsetX,
-    recipe.offsetY,
-    recipe.zoom,
-    compare,
-    recipe.grain,
-    recipe.lightIntensity,
-    0,
-    0,
-    ...layer(recipe.a),
-    ...layer(recipe.b),
-    w.flat,
-    w.over,
-    w.under,
-    w.sheenWidth,
-    w.bundle,
-    w.filaments,
-    w.filamentStrength,
-    w.resin,
-  ]);
+  return writeShaderUniforms(new Float32Array(64), recipe, { width, height, output, compare });
 }
 
 export function shaderRecipeDocument(recipe: ShaderRecipe, width = 2048, height = 1280, output = 0) {

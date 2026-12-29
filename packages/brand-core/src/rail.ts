@@ -146,11 +146,14 @@ export function railUnfoldCurrent(
 
 export function syncRailItems(root: HTMLElement): HTMLAnchorElement[] {
   const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
-  for (const link of links) {
+  const entries = links.map((link) => {
     const found = link.closest<HTMLElement>("[data-rail-item]");
     const item = found && root.contains(found) ? found : link;
     const target = document.getElementById(railLinkId(link));
     const hidden = target !== null && !isRendered(target);
+    return { link, item, hidden };
+  });
+  for (const { item, hidden } of entries) {
     if (item.hidden !== hidden) item.hidden = hidden;
   }
   return links.filter((link) => isVisibleWithin(link, root));
@@ -173,6 +176,32 @@ function setGroupOpen(root: HTMLElement, toggle: HTMLElement, open: boolean): vo
   if (list) list.hidden = !open;
 }
 
+function handleRailClick(event: Event, root: HTMLElement, storageKey: string | undefined, place: () => void): void {
+  if (!(event.target instanceof Element)) return;
+  const group = event.target.closest<HTMLElement>("[data-rail-group-toggle]");
+  if (group && root.contains(group)) {
+    const open = group.getAttribute("aria-expanded") !== "true";
+    setGroupOpen(root, group, open);
+    if (storageKey) {
+      const store = railStore();
+      const folded = railSetFolded(readRailFolded(store, storageKey), group.dataset.railGroupToggle ?? "", !open);
+      writeRailFolded(store, storageKey, folded);
+    }
+    place();
+    return;
+  }
+  const toggle = event.target.closest<HTMLElement>("[data-rail-toggle]");
+  if (!toggle || !root.contains(toggle)) return;
+  const open = toggle.getAttribute("aria-expanded") !== "true";
+  toggle.setAttribute("aria-expanded", String(open));
+  const label = open ? toggle.dataset.collapseLabel : toggle.dataset.expandLabel;
+  if (label !== undefined && toggle.hasAttribute("aria-label")) toggle.setAttribute("aria-label", label);
+  const controls = toggle.getAttribute("aria-controls");
+  const list = controls ? document.getElementById(controls) : null;
+  if (list) list.hidden = !open;
+  place();
+}
+
 export function bindRail(root: HTMLElement): () => void {
   const marker = root.querySelector<HTMLElement>("[data-rail-marker]");
   const driver = root.dataset.railDriver as RailDriver | undefined;
@@ -180,9 +209,10 @@ export function bindRail(root: HTMLElement): () => void {
   const groupToggles = [...root.querySelectorAll<HTMLElement>("[data-rail-group-toggle]")];
   let frame = 0;
   let resize: ResizeObserver | undefined;
-  const layouts: (() => void)[] = [];
+  let layoutObserver: (() => void) | undefined;
   let dirObserver: MutationObserver | undefined;
   let stop: (() => void) | undefined;
+  let syncing = false;
 
   const place = () => {
     if (marker) placeRailMarker(root, marker);
@@ -200,7 +230,6 @@ export function bindRail(root: HTMLElement): () => void {
     place();
     resize = new ResizeObserver(place);
     resize.observe(root);
-    layouts.push(watchRailLayout(place));
     dirObserver = new MutationObserver(place);
     dirObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
     frame = requestAnimationFrame(() => {
@@ -209,31 +238,7 @@ export function bindRail(root: HTMLElement): () => void {
     });
   }
 
-  const onClick = (event: Event) => {
-    if (!(event.target instanceof Element)) return;
-    const group = event.target.closest<HTMLElement>("[data-rail-group-toggle]");
-    if (group && root.contains(group)) {
-      const open = group.getAttribute("aria-expanded") !== "true";
-      setGroupOpen(root, group, open);
-      if (storageKey) {
-        const store = railStore();
-        const folded = railSetFolded(readRailFolded(store, storageKey), group.dataset.railGroupToggle ?? "", !open);
-        writeRailFolded(store, storageKey, folded);
-      }
-      place();
-      return;
-    }
-    const toggle = event.target.closest<HTMLElement>("[data-rail-toggle]");
-    if (!toggle || !root.contains(toggle)) return;
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    const label = open ? toggle.dataset.collapseLabel : toggle.dataset.expandLabel;
-    if (label !== undefined && toggle.hasAttribute("aria-label")) toggle.setAttribute("aria-label", label);
-    const controls = toggle.getAttribute("aria-controls");
-    const list = controls ? document.getElementById(controls) : null;
-    if (list) list.hidden = !open;
-    place();
-  };
+  const onClick = (event: Event) => handleRailClick(event, root, storageKey, place);
   root.addEventListener("click", onClick);
 
   if (driver === "route") {
@@ -242,10 +247,14 @@ export function bindRail(root: HTMLElement): () => void {
 
   const mark = (id: string) => {
     const anchors = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
-    const active = anchors.find((link) => railLinkId(link) === id);
+    let active: HTMLAnchorElement | undefined;
     for (const link of anchors) {
-      if (railLinkId(link) === id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (railLinkId(link) === id) {
+        active = link;
+        if (link.getAttribute("aria-current") !== "location") link.setAttribute("aria-current", "location");
+      } else if (link.hasAttribute("aria-current")) {
+        link.removeAttribute("aria-current");
+      }
     }
     place();
     const name = active?.querySelector<HTMLElement>("[data-rail-label]") ?? active;
@@ -255,21 +264,24 @@ export function bindRail(root: HTMLElement): () => void {
 
   const bind = () => {
     stop?.();
-    stop = railSpy(
-      syncRailItems(root).map((link) => railLinkId(link)),
-      mark,
-      { initial: true },
-    );
+    syncing = true;
+    const visibleIds = syncRailItems(root).map((link) => railLinkId(link));
+    syncing = false;
+    stop = railSpy(visibleIds, mark, { initial: true });
   };
 
-  if (driver === "scrollspy") {
-    layouts.push(watchRailLayout(bind));
-    bind();
+  if (driver === "scrollspy" || marker) {
+    layoutObserver = watchRailLayout(() => {
+      if (syncing) return;
+      if (driver === "scrollspy") bind();
+      else place();
+    });
   }
+  if (driver === "scrollspy") bind();
 
   return () => {
     resize?.disconnect();
-    for (const dispose of layouts) dispose();
+    layoutObserver?.();
     dirObserver?.disconnect();
     stop?.();
     root.removeEventListener("click", onClick);

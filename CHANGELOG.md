@@ -6,6 +6,32 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
+_Runtime and build optimizations, async OG rendering, hardened Cloudflare headers, sub-agent skills, and leaner starter dependencies._
+
+### Added
+
+- `renderOgPngAsync` and `renderCoverPngAsync` in `@hmziqrs/brand-core/og` with optional `encodePng` callback (for opaque Sharp PNG compression) alongside disk-cached OG generation.
+- `jsonLdGraph`, `docsJsonLd` (`locale` and `description` options) in `@hmziqrs/brand-core/structured-data`, `isStaticAssetPath` in `@hmziqrs/brand-core/i18n/routing`, and precompiled `brandCnTables` (`@hmziqrs/brand-core/brand-cn-tables`).
+- `packages/brand-check/test/skills.test.ts` validating bundled skills in CI against `skill-creator` frontmatter, line-limit, reference-link, and path hygiene rules.
+
+### Changed
+
+- **Runtime & build performance:** Shared WebGPU device/pipeline pool with 4-byte time uniform updates in shader rendering, lazy Shiki language loaders (`lang-loaders.ts`) and shared Shiki caching (`shiki-shared.ts`), `DocsSearch` Pagefind prewarm and parallel hit loading, `contain: layout style` isolation on code blocks and file trees, 48x48 WebP family marks, Astro `brand()` rewriting `@lucide/svelte` alongside `@lucide/astro`, faster `brand-check` HTML/git scanning (`engine-html.ts`, `git-batch.ts`), and `engines.node >= 24` across published kits.
+- **SEO, i18n, & Cloudflare deploy:** `SiteHead` emits normalized `og:locale` and `og:locale:alternate` automatically and omits canonical links on `noindex` pages without explicit canonicals; `createI18nMiddleware` / `createI18nHandle` default `skip` to `isStaticAssetPath`; docs layouts emit Pagefind `group`/`locale` metadata spans; `_headers` adds 2-year HSTS, Pagefind WASM (`'wasm-unsafe-eval'` + `worker-src 'self'`), `img-src blob:`, `! Cache-Control`/`! Content-Type` detaches, `stale-if-error`, and immutable asset caching; `site-deploy` prunes unused Pagefind UI files, prefers `_redirects` HTTP 301s, and injects Early Hints.
+- **Bundled skills & CLI:** Reorganized and deduplicated all four bundled agent skills (`brand-migrate`, `brand-ui`, `brand-translate`, `brand-i18n-audit`) with focused `references/` guides and harness-agnostic sub-agent playbooks; updated `hmziq-brand init` to sync full skill directory trees and skip UI-only skills under `--non-ui`; updated `hmziq-brand upgrade` to run SvelteKit's `check` script when `typecheck` is absent.
+- **Docs, starters, & generator:** Updated docs guides (`install`, `upgrade`, `agents`, `packages`), Markdown twins, Arabic/Chinese guide packs, package READMEs, and starter configs (`prefetch`, `devToolbar: false`, non-inlined `.woff`/`.woff2` `assetsInlineLimit`); updated `scripts/generator/new-project.ts` to exclude all five `@hmziqrs/brand-*` packages from `minimumReleaseAge`, add `brand:check:source`/`i18n:check`/`doctor` scripts, and prune dead demo dependencies (`simple-icons`, `three`, `@tanstack/table-core`, `zod`) from generated consumer sites.
+
+### Fixed
+
+- SvelteKit `<head>` deduplication (removed hardcoded favicon from `src/app.html` and guarded `LocalizedHead` canonical emission when custom `head` is passed).
+- Switched starter landing and example icons (`siGithub`, `siX`) from `simple-icons` to `@hmziqrs/brand-core/brand-icons`.
+
+### Removed
+
+- Removed unused `png-to-ico` from root `devDependencies`, unused `simple-icons` from `apps/site`, and redundant `@inlang/plugin-message-format` from `apps/site` and both starters (already bundled in `@hmziqrs/brand-core/dist/inlang-plugin.js`).
+
 ## [0.6.6] - 2026-12-29
 
 _Faster CI, publish, and local checks with lazy block previews and shared caching._
@@ -963,7 +989,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.6...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.7.0...HEAD
+[0.7.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.6...@hmziqrs/brand-core@0.7.0
 [0.6.6]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.5...@hmziqrs/brand-core@0.6.6
 [0.6.5]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.4...@hmziqrs/brand-core@0.6.5
 [0.6.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.6.3...@hmziqrs/brand-core@0.6.4

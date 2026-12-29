@@ -64,13 +64,33 @@ export function readStamps(projectDir: string): Record<string, MessageState> {
 const keyOf = (projectDir: string, outdir: string): string => relative(dirname(projectDir), outdir);
 
 export function messagesAreFresh(projectDir: string, outdir: string): boolean {
-  const stamp = readStamps(projectDir)[keyOf(projectDir, outdir)];
+  const key = keyOf(projectDir, outdir);
+  const stamps = readStamps(projectDir);
+  const stamp = stamps[key];
   if (!stamp || !existsSync(join(outdir, "runtime.js"))) return false;
   const { base, inputs, output } = collectFiles(projectDir, outdir);
-  if (stamp.inputsStat !== undefined && stamp.outputStat !== undefined) {
-    if (statFiles(base, inputs) === stamp.inputsStat && statFiles(outdir, output) === stamp.outputStat) return true;
+  const currentInputsStat = statFiles(base, inputs);
+  const currentOutputStat = statFiles(outdir, output);
+  if (
+    stamp.inputsStat !== undefined &&
+    stamp.outputStat !== undefined &&
+    currentInputsStat === stamp.inputsStat &&
+    currentOutputStat === stamp.outputStat
+  ) {
+    return true;
   }
-  return stamp.inputs === hashFiles(base, inputs) && stamp.output === hashFiles(outdir, output);
+  const fresh = stamp.inputs === hashFiles(base, inputs) && stamp.output === hashFiles(outdir, output);
+  if (fresh && currentInputsStat !== undefined && currentOutputStat !== undefined) {
+    try {
+      const updated: Record<string, MessageState> = {
+        ...stamps,
+        [key]: { ...stamp, inputsStat: currentInputsStat, outputStat: currentOutputStat },
+      };
+      mkdirSync(dirname(stampFile(projectDir)), { recursive: true });
+      writeFileSync(stampFile(projectDir), `${JSON.stringify(updated, null, 2)}\n`);
+    } catch {}
+  }
+  return fresh;
 }
 
 export function stampMessages(projectDir: string, outdir: string): void {

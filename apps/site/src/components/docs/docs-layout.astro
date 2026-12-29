@@ -1,5 +1,6 @@
 ---
 import type { DocsPage } from "@hmziqrs/brand-roster/docs";
+import { docsJsonLd } from "@hmziqrs/brand-core/structured-data";
 import Container from "#brand/blocks/site/container.astro";
 import DocsPager from "#brand/blocks/content/docs-pager.astro";
 import DocsSearch from "#brand/blocks/content/docs-search.astro";
@@ -7,9 +8,11 @@ import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
 import DocsTitle from "#brand/blocks/content/docs-title.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
 import ReadingShell from "#brand/blocks/content/reading-shell.astro";
-import { getLocale } from "$paraglide/runtime.js";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import Site from "#src/layouts/Site.astro";
-import { localizeDocsPage } from "#src/lib/docs-i18n.ts";
+import { docsGroupTitle, localizeDocsPage } from "#src/lib/docs-i18n.ts";
+import site from "#src/site.ts";
 import { docsNeighbors, docsSearchItems, hrefForSlug, shellCopy, sidebarMenu } from "./catalog.ts";
 
 interface Props {
@@ -21,14 +24,35 @@ interface Props {
 const { page: rawPage, sections, englishBody = false } = Astro.props;
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const page = localizeDocsPage(rawPage, locale);
+const groupTitle = docsGroupTitle(page.group, locale);
 const items = sections ?? page.sections.map((section) => ({ id: section.id, label: section.title }));
 const searchItems = docsSearchItems(locale);
 const neighbors = docsNeighbors(page.slug, locale);
 const copy = shellCopy();
 const localizedHref = (slug: string) => hrefForSlug(slug, locale);
+const docsRootHref = localizedHref("index");
+const homeHref = localizedPath("/", locale, { locales, baseLocale });
+const crumbs =
+  page.slug === "index"
+    ? [
+        { name: site.name, url: homeHref },
+        { name: page.title, url: Astro.url.pathname },
+      ]
+    : [
+        { name: site.name, url: homeHref },
+        { name: groupTitle, url: docsRootHref },
+        { name: page.title, url: Astro.url.pathname },
+      ];
+const structuredData = docsJsonLd(site, crumbs, { description: page.visual, locale });
 ---
 
-<Site title={page.title} description={page.visual} closing={false} twins={locale === "en" ? { md: rawPage.md } : undefined}>
+<Site
+  title={page.title}
+  description={page.visual}
+  closing={false}
+  twins={locale === "en" ? { md: rawPage.md } : undefined}
+  structuredData={structuredData}
+>
   <DocsSearch slot="nav-end" items={searchItems} slash={false} />
   <Container size="wide">
     <ReadingShell labels={{ menu: copy.menu, contents: copy.contents }}>
@@ -43,6 +67,8 @@ const localizedHref = (slug: string) => hrefForSlug(slug, locale);
         dir={englishBody ? "ltr" : undefined}
         class="mt-8 flex min-w-0 flex-col gap-16"
       >
+        {groupTitle && <span class="sr-only" data-pagefind-ignore data-pagefind-meta="group">{groupTitle}</span>}
+        <span class="sr-only" data-pagefind-ignore data-pagefind-meta="locale" data-pagefind-filter={`locale:${locale}`}>{locale}</span>
         <slot />
       </div>
       <DocsPager prev={neighbors.prev} next={neighbors.next} class="mt-16" />

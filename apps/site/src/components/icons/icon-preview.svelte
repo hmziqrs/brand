@@ -30,7 +30,11 @@
 
   const effectiveSurface = $derived(surfaceOverride ?? config.surface);
   const textureSrc = $derived(
-    isMaterialSurface(effectiveSurface) ? shaderPosters[effectiveSurface]?.src : undefined,
+    isMaterialSurface(effectiveSurface)
+      ? size <= 128
+        ? (shaderPosters[effectiveSurface]?.small ?? shaderPosters[effectiveSurface]?.src)
+        : shaderPosters[effectiveSurface]?.src
+      : undefined,
   );
   const svgMarkup = $derived(
     buildIconSvg(config, {

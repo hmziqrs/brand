@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { SiteHeadProps } from "@hmziqrs/brand-core/props";
 	import type { SiteHeadImage } from "@hmziqrs/brand-core/data";
-	import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziqrs/brand-core/head";
+	import { feedList, headTags, imageType, ogLocaleTag, themeColors, type HeadImage } from "@hmziqrs/brand-core/head";
 	import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 	import systemCss from "@hmziqrs/brand-core/system.css?raw";
 	import { brandSite } from "$brand/site.js";
@@ -27,10 +27,22 @@
 
 	const themeCss = $derived(`${palette ?? paletteCss}\n${systemCss}`);
 	const config = brandSite();
-	const feedLocale = brandLocale();
-	const localizedFeeds = Object.fromEntries(
-		Object.entries(config.feeds).map(([kind, href]) => [kind, typeof href === "string" && href.startsWith("/") ? localizedPath(href, feedLocale, { locales, baseLocale }) : href]),
-	) as typeof config.feeds;
+	const currentLocale = $derived(brandLocale());
+	const localizedFeeds = $derived(
+		Object.fromEntries(
+			Object.entries(config.feeds).map(([kind, href]) => [
+				kind,
+				typeof href === "string" && href.startsWith("/")
+					? localizedPath(href, currentLocale, {
+							locales,
+							baseLocale,
+							basePath: config.basePath,
+							trailingSlash: config.trailingSlash,
+						})
+					: href,
+			]),
+		) as typeof config.feeds,
+	);
 	const authorX = config.author?.socials?.find((s) => s.platform === "x");
 	const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
 	const xHandle = config.handle("x");
@@ -59,11 +71,26 @@
 
 	const located = $derived(pathname !== undefined || canonical !== undefined || url !== undefined);
 	const pageTitle = $derived(title ?? config.name);
-	const ogLocale = $derived(brandLocale() === "en" ? config.locale : brandLocale());
+	const ogLocale = $derived(currentLocale === baseLocale ? ogLocaleTag(config.locale, currentLocale) : ogLocaleTag(currentLocale));
+	const alternateLocales = $derived(
+		locales.length > 1
+			? locales
+					.filter((l) => l !== currentLocale)
+					.map((l) => (l === baseLocale ? ogLocaleTag(config.locale, l) : ogLocaleTag(l)))
+					.filter((v): v is string => Boolean(v))
+			: undefined,
+	);
 	const entry = $derived(siteAlias ? config.family.sites.find((f) => f.id === siteAlias) : undefined);
 	const head = $derived(
 		headTags(
-			{ ...page, title: pageTitle, canonical: canonical ?? url ?? (located ? undefined : false), image: headImage(image, pageTitle), xImage: headImage(xImage, pageTitle) },
+			{
+				...page,
+				title: pageTitle,
+				alternateLocales: page.alternateLocales ?? alternateLocales,
+				canonical: canonical ?? url ?? (located ? undefined : false),
+				image: headImage(image, pageTitle),
+				xImage: headImage(xImage, pageTitle),
+			},
 			{
 				name: entry?.name ?? config.name,
 				description: config.description,

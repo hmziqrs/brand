@@ -1,24 +1,23 @@
 import { readFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
 import {
   changedSince,
   collectWithCache,
   commentExtensions,
   createScanCache,
   exemption,
+  gitTopOf,
   isBin,
   sourceAt,
   sourceExtensions,
 } from "./files.ts";
+import { prefetchSourcesAt } from "./git-batch.ts";
 import { aboveH1Source } from "./rules/above-h1.ts";
 import { classes, greySurface, harvest, loadTailwind, type Tailwind } from "./rules/classes.ts";
 import { colors } from "./rules/colors.ts";
 import { comments } from "./rules/comments.ts";
 import { controls } from "./rules/controls.ts";
 import { intl, literalText, localeLinks, messages, rtl } from "./rules/i18n.ts";
-import { kitMap, kitShadow, sourcesFindings } from "./rules/kit.ts";
-import { checkPage } from "./rules/html.ts";
-import { checkSite } from "./rules/site.ts";
+import { kitMap, kitShadow, sourcesFindings, type KitMap } from "./rules/kit.ts";
 import { labels } from "./rules/labels.ts";
 import { motion } from "./rules/motion.ts";
 import { wrapper } from "./rules/wrapper.ts";
@@ -27,10 +26,9 @@ import { radiusNesting } from "./rules/radius.ts";
 import { scanScale } from "./rules/scale.ts";
 import { sectionLedeProp } from "./rules/section-lede-prop.ts";
 import { splitHeading } from "./rules/split-heading.ts";
-import { finishedBuildRules, htmlRules, optInRules, sourceRules, warningRules } from "./rules.ts";
-import { pageOf } from "./rules/page.ts";
+import { optInRules, sourceRules } from "./rules.ts";
 import { suppressions } from "./rules/suppressions.ts";
-import type { Finding, HtmlOptions, HtmlRule, Rule, ScanCache, SourceOptions } from "./types.ts";
+import type { Finding, HtmlOptions, Rule, ScanCache, SourceOptions } from "./types.ts";
 
 const scanners = {
   colors,
@@ -59,7 +57,6 @@ type ScaleKey = "scale" | "scale-names";
 const isScanner = (rule: Rule): rule is ScannerKey => Object.hasOwn(scanners, rule);
 const isGate = (rule: Rule): rule is GateKey => Object.hasOwn(gates, rule);
 const isScaleRule = (rule: Rule): rule is ScaleKey => rule === "scale" || rule === "scale-names";
-const isHtmlRule = (rule: Rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule);
 
 type RunCtx = { roots: readonly string[]; options: SourceOptions; cwd: string; cache: ScanCache };
 type ClassCtx = {
@@ -67,6 +64,8 @@ type ClassCtx = {
   declared: { defined: Set<string>; vars: Set<string> };
   ban?: ReadonlySet<string>;
 };
+
+const READ_BATCH = 64;
 
 function readFileCached(file: string, cache: ScanCache): Promise<string> {
   const existing = cache.files.get(file);
@@ -77,14 +76,34 @@ function readFileCached(file: string, cache: ScanCache): Promise<string> {
 }
 
 async function readFiles(files: readonly string[], cache: ScanCache): Promise<Map<string, string>> {
-  const entries = await Promise.all(
-    files.map(async (file): Promise<[string, string]> => [file, await readFileCached(file, cache)]),
-  );
-  return new Map(entries);
+  const map = new Map<string, string>();
+  for (let i = 0; i < files.length; i += READ_BATCH) {
+    const slice = files.slice(i, i + READ_BATCH);
+    const entries = await Promise.all(
+      slice.map(async (file): Promise<[string, string]> => [file, await readFileCached(file, cache)]),
+    );
+    for (const [file, content] of entries) map.set(file, content);
+  }
+  return map;
 }
 
 const tailwindCaches = new WeakMap<ScanCache, Map<string, Promise<Tailwind>>>();
 const harvestCaches = new WeakMap<ScanCache, Map<string, { defined: Set<string>; vars: Set<string> }>>();
+const kitCaches = new WeakMap<ScanCache, Map<string, KitMap>>();
+
+function kitMapCached(entries: readonly string[], cwd: string, cache: ScanCache): KitMap {
+  let map = kitCaches.get(cache);
+  if (map === undefined) {
+    map = new Map();
+    kitCaches.set(cache, map);
+  }
+  const key = `${cwd}\0${entries.join("\0")}`;
+  const cached = map.get(key);
+  if (cached !== undefined) return cached;
+  const built = kitMap(entries, cwd);
+  map.set(key, built);
+  return built;
+}
 
 function harvestCached(file: string, source: string, cache: ScanCache): { defined: Set<string>; vars: Set<string> } {
   let map = harvestCaches.get(cache);
@@ -140,6 +159,9 @@ async function checkGates(ctx: RunCtx, rules: readonly GateKey[]): Promise<Findi
   const accept = (file: string): boolean => commentExtensions.test(file);
   const collected = (await collectWithCache(ctx.roots, accept, { cwd: ctx.cwd, cache: ctx.cache })).filter(accept);
   const files = changed === null ? collected : collected.filter((file) => changed.has(file));
+  if (since !== undefined && files.length > 1) {
+    prefetchSourcesAt(since, files, gitTopOf(ctx.cwd, ctx.cache), ctx.cache);
+  }
   const contents = await readFiles(files, ctx.cache);
   const state = { rules, since, cache: ctx.cache, exempt };
   return files.flatMap((file) => gateFindingsForFile(file, contents.get(file) ?? "", state));
@@ -228,7 +250,7 @@ function kitFindings(
 ): Finding[] {
   const { ctx, exempt, requested } = state;
   if (ctx.options.kit === undefined || ctx.options.kit.length === 0) return [];
-  const kit = kitMap(ctx.options.kit, ctx.cwd);
+  const kit = kitMapCached(ctx.options.kit, ctx.cwd, ctx.cache);
   const out: Finding[] = [];
   if (requested.includes("kit-shadow"))
     out.push(...files.filter((file) => !exempt(file, "kit-shadow")).flatMap((file) => kitShadow(file, kit)));
@@ -262,21 +284,8 @@ async function checkBrand(ctx: RunCtx, requested: readonly Rule[]): Promise<Find
 }
 
 export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise<Finding[]> {
-  const cwd = options.cwd ?? process.cwd();
-  const cache = options.cache ?? createScanCache();
-  const requested = (options.rules ?? htmlRules.filter((rule) => !warningRules.includes(rule))).filter(isHtmlRule);
-  const rules = requested.filter((rule) => options.finished === true || !finishedBuildRules.includes(rule));
-  const exempt = exemption(options.exempt, cwd);
-  const files = await collectWithCache([dir], (file) => file.endsWith(".html"), { cwd, cache, built: true });
-  const contents = await readFiles(files, cache);
-  const target = resolve(cwd, dir);
-  const root = target.endsWith(".html") ? dirname(target) : target;
-  const pages = files.map((file) => pageOf(root, file, contents.get(file) ?? ""));
-  const found = pages.flatMap((page) => checkPage(page, new Set(rules.filter((rule) => !exempt(page.file, rule)))));
-  return [
-    ...found,
-    ...checkSite(root, pages, { rules, exempt, siteMaterial: options.siteMaterial, family: options.family }),
-  ];
+  const { runCheckHtml } = await import("./engine-html.ts");
+  return runCheckHtml(dir, options, readFiles);
 }
 
 export { isLabel } from "./rules/labels.ts";

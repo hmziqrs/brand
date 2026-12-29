@@ -120,14 +120,15 @@ if (!packageDir) {
   if (untar.exitCode !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr.toString()}`);
   packageDir = join(extracted, "package");
 }
-const packed = new Set([...files(packageDir)].map((file) => relative(packageDir, file).split(sep).join("/")));
+const packedList = [...files(packageDir)].map((file) => relative(packageDir, file).split(sep).join("/"));
+const packed = new Set(packedList);
 const core = manifest("packages/brand-core");
 const missing: string[] = [];
 const need = (path: string): void => {
   if (!packed.has(path)) missing.push(path);
 };
 const needPrefix = (prefix: string): void => {
-  if (![...packed].some((path) => path.startsWith(prefix))) missing.push(`${prefix}*`);
+  if (!packedList.some((path) => path.startsWith(prefix))) missing.push(`${prefix}*`);
 };
 
 needPrefix("dist/");
@@ -147,7 +148,7 @@ for (const target of Object.values(core.exports ?? {})) {
 }
 
 const runtimeOnlyPeers = /(?:from\s+|import\s*\(?\s*)["'](?:@solana\/[^"']+|buffer)["']/;
-const leaks = [...packed].filter(
+const leaks = packedList.filter(
   (path) => path.endsWith(".d.ts") && runtimeOnlyPeers.test(readFileSync(join(packageDir, path), "utf8")),
 );
 if (leaks.length)
@@ -163,8 +164,9 @@ if (missing.length)
 const consumer = join(scratch, "consumer");
 mkdirSync(join(consumer, "node_modules", "@hmziqrs"), { recursive: true });
 symlinkSync(packageDir, join(consumer, "node_modules", "@hmziqrs", "brand-core"), "dir");
+writeFileSync(join(consumer, "package.json"), JSON.stringify({ type: "module" }));
 writeFileSync(
-  join(consumer, "import.mjs"),
+  join(consumer, "import.ts"),
   [
     'import { statSync } from "node:fs"',
     'import { createRequire } from "node:module"',
@@ -184,17 +186,25 @@ writeFileSync(
     "console.log(`loaded ${helpers.length} social helpers, the tokens, the email shell and the fonts`)",
   ].join("\n"),
 );
-for (const runtime of [process.execPath, "node"]) {
-  const loaded = Bun.spawnSync([runtime, join(consumer, "import.mjs")], {
-    cwd: consumer,
-    stdout: "pipe",
-    stderr: "pipe",
-  });
+const runs = await Promise.all(
+  [process.execPath, "node"].map(async (runtime) => {
+    const proc = Bun.spawn([runtime, join(consumer, "import.ts")], {
+      cwd: consumer,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const [stdout, stderr, exitCode] = await Promise.all([
+      new Response(proc.stdout).text(),
+      new Response(proc.stderr).text(),
+      proc.exited,
+    ]);
+    return { runtime, stdout, stderr, exitCode };
+  }),
+);
+for (const loaded of runs) {
   if (loaded.exitCode !== 0) {
-    const label = runtime === "node" ? "Node" : "Bun";
-    fail(
-      `${label} could not load the packed social helpers:\n${loaded.stdout.toString()}\n${loaded.stderr.toString()}`.trim(),
-    );
+    const label = loaded.runtime === "node" ? "Node" : "Bun";
+    fail(`${label} could not load the packed social helpers:\n${loaded.stdout}\n${loaded.stderr}`.trim());
   }
 }
 cleanup();

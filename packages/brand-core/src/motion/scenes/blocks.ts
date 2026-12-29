@@ -19,21 +19,44 @@ const easeBack = (p: number) => 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2;
 const easeIn = (p: number) => p ** 3;
 const clamp = (p: number) => Math.min(1, Math.max(0, p));
 
-export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) => {
+function createBlockPointer(host: HTMLElement) {
   const pointer = new THREE.Vector2();
-  const tilt = { x: 0, y: 0 };
   let inside = false;
+  let hostRect: DOMRect | undefined;
+  const invalidateBox = () => {
+    hostRect = undefined;
+  };
   const move = (event: PointerEvent) => {
-    const box = host.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
+    const rect = hostRect ?? (hostRect = host.getBoundingClientRect());
+    if (!rect.width || !rect.height) return;
+    pointer.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1,
+    );
     inside = Math.abs(pointer.x) <= 1 && Math.abs(pointer.y) <= 1;
   };
   const away = () => {
     inside = false;
   };
   window.addEventListener("pointermove", move, { passive: true });
+  window.addEventListener("scroll", invalidateBox, { passive: true });
+  window.addEventListener("resize", invalidateBox, { passive: true });
   document.addEventListener("pointerleave", away);
+  return {
+    pointer,
+    inside: () => inside,
+    dispose() {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", invalidateBox);
+      window.removeEventListener("resize", invalidateBox);
+      document.removeEventListener("pointerleave", away);
+    },
+  };
+}
+
+export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) => {
+  const ptr = createBlockPointer(host);
+  const tilt = { x: 0, y: 0 };
   const ray = new THREE.Raycaster();
   const root = new THREE.Group();
   root.rotation.set(0.5, -0.66, 0);
@@ -82,7 +105,8 @@ export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) =>
     return { mesh, rest, i, column: `${cell.r}:${cell.c}`, lift: 0 };
   });
   const meshes = pieces.map((piece) => piece.mesh);
-
+  const meshColumns = new WeakMap<THREE.Object3D, string>(pieces.map((piece) => [piece.mesh, piece.column]));
+  const visibleMeshes: THREE.Mesh[] = [];
   const build = pieces.length * STAGGER + DROP;
   const lap = build + HOLD + pieces.length * STAGGER * 0.4 + RISE + 0.4;
 
@@ -90,25 +114,23 @@ export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) =>
     size: [8, 7.4],
     fov: 30,
     shadows: true,
-    dispose() {
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", away);
-    },
+    dispose: ptr.dispose,
     update(t, dt) {
+      const inside = ptr.inside();
       const k = dt ? 1 - Math.exp(-dt * 6) : 1;
-      tilt.x += ((inside ? pointer.y * -0.14 : 0) - tilt.x) * k;
-      tilt.y += ((inside ? pointer.x * 0.4 : 0) - tilt.y) * k;
+      tilt.x += ((inside ? ptr.pointer.y * -0.14 : 0) - tilt.x) * k;
+      tilt.y += ((inside ? ptr.pointer.x * 0.4 : 0) - tilt.y) * k;
       root.rotation.set(0.5 + tilt.x, -0.66 + 0.25 * Math.sin(t * 0.1) + tilt.y, 0);
       if (!moving) return;
-      root.updateMatrixWorld();
-      ray.setFromCamera(pointer, camera);
-      const hit = inside
-        ? ray.intersectObjects(
-            meshes.filter((m) => m.visible),
-            false,
-          )[0]
-        : undefined;
-      const hot = pieces.find((piece) => piece.mesh === hit?.object)?.column;
+      let hot: string | undefined;
+      if (inside) {
+        root.updateMatrixWorld();
+        visibleMeshes.length = 0;
+        for (const m of meshes) if (m.visible) visibleMeshes.push(m);
+        ray.setFromCamera(ptr.pointer, camera);
+        const hit = ray.intersectObjects(visibleMeshes, false)[0];
+        hot = hit ? meshColumns.get(hit.object) : undefined;
+      }
       const at = (t + build) % lap;
       for (const piece of pieces) {
         const { mesh, rest, i } = piece;

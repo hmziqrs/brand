@@ -143,7 +143,7 @@ const uid = pageId(Astro.locals, "docs-search");
 <script>
   import { claimHotkey, isComposing, isEditableTarget, isModifiedClick } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
-  import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+  import { foldForSearch } from "@hmziqrs/brand-core/i18n/format";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
   interface SearchItem {
@@ -153,6 +153,10 @@ const uid = pageId(Astro.locals, "docs-search");
     locale: string;
     group: string | null;
     lede?: string;
+  }
+  interface PreparedSearchItem {
+    item: SearchItem;
+    folded: string;
   }
   interface SearchResult {
     titleHtml: string;
@@ -166,6 +170,7 @@ const uid = pageId(Astro.locals, "docs-search");
     meta?: Record<string, string>;
   }
   interface PagefindApi {
+    init?(): Promise<void> | void;
     search(query: string): Promise<{ results: { data(): Promise<PagefindData> }[] }>;
   }
 
@@ -193,7 +198,7 @@ const uid = pageId(Astro.locals, "docs-search");
     private readonly uid: string;
     private readonly hotkey: boolean;
     private readonly slash: boolean;
-    private readonly items: SearchItem[];
+    private readonly items: PreparedSearchItem[];
     private results: SearchResult[] = [];
     private active = 0;
     private timer: ReturnType<typeof setTimeout> | undefined;
@@ -220,7 +225,10 @@ const uid = pageId(Astro.locals, "docs-search");
       this.hotkey = this.panel.dataset.hotkey !== "false";
       this.slash = this.panel.dataset.slash !== "false";
       try {
-        this.items = JSON.parse(this.panel.dataset.items ?? "[]") as SearchItem[];
+        const parsed = JSON.parse(this.panel.dataset.items ?? "[]") as SearchItem[];
+        this.items = parsed
+          .filter((item) => item.locale === this.locale)
+          .map((item) => ({ item, folded: foldForSearch(`${item.title} ${item.lede ?? ""}`, this.locale) }));
       } catch {
         this.items = [];
       }
@@ -245,10 +253,10 @@ const uid = pageId(Astro.locals, "docs-search");
     }
 
     private fallback(query: string): SearchResult[] {
+      const needle = foldForSearch(query, this.locale);
       return this.items
-        .filter((item) => item.locale === this.locale)
-        .filter((item) => matchesSearch(item.title + " " + (item.lede ?? ""), query, this.locale))
-        .map((item) => ({
+        .filter((entry) => !needle || entry.folded.includes(needle))
+        .map(({ item }) => ({
           titleHtml: highlight(item.title, query),
           excerptHtml: highlight(item.lede ?? "", query),
           url: item.href,
@@ -262,9 +270,17 @@ const uid = pageId(Astro.locals, "docs-search");
         const mod = (await import(/* @vite-ignore */ url)) as { default?: PagefindApi } & Partial<PagefindApi>;
         const api = mod.default ?? (mod as PagefindApi);
         if (typeof api.search !== "function") throw new Error("pagefind search unavailable");
+        await api.init?.();
         return api;
       })();
       return this.pagefindPromise;
+    }
+
+    private warmPagefind() {
+      if (this.indexFailed || this.pagefindPromise) return;
+      void this.loadPagefind().catch(() => {
+        this.indexFailed = true;
+      });
     }
 
     private async runSearch() {
@@ -281,9 +297,10 @@ const uid = pageId(Astro.locals, "docs-search");
         if (this.indexFailed) throw new Error("pagefind index unavailable");
         const pagefind = await this.loadPagefind();
         const response = await pagefind.search(query.trim());
+        const loaded = await Promise.all(response.results.slice(0, 24).map((hit) => hit.data()));
+        if (run !== this.run) return;
         const found: SearchResult[] = [];
-        for (const hit of response.results.slice(0, 12)) {
-          const data = await hit.data();
+        for (const data of loaded) {
           if (data.meta?.locale && data.meta.locale !== this.locale) continue;
           found.push({
             titleHtml: highlight(data.meta?.title ?? data.url, query),
@@ -291,8 +308,8 @@ const uid = pageId(Astro.locals, "docs-search");
             url: data.url,
             group: data.meta?.group ?? "",
           });
+          if (found.length >= 12) break;
         }
-        if (run !== this.run) return;
         this.results = found;
       } catch {
         if (run !== this.run) return;
@@ -381,6 +398,7 @@ const uid = pageId(Astro.locals, "docs-search");
       if (this.dialog.open) return;
       this.dialog.showModal();
       this.trigger.setAttribute("aria-expanded", "true");
+      this.warmPagefind();
       this.dispatch();
       if (this.input.value.trim().length < 2) {
         this.results = this.fallback("");
@@ -406,6 +424,8 @@ const uid = pageId(Astro.locals, "docs-search");
     mount() {
       const { signal } = this.ac;
       this.trigger.addEventListener("click", () => this.openDialog(), { signal });
+      this.trigger.addEventListener("pointerenter", () => this.warmPagefind(), { signal, once: true });
+      this.trigger.addEventListener("focus", () => this.warmPagefind(), { signal, once: true });
       this.panel.querySelector("[data-docs-search-close]")?.addEventListener("click", () => this.closeDialog(), { signal });
       this.openButton.addEventListener("click", () => this.choose(this.active), { signal });
       this.input.addEventListener("input", () => this.schedule(), { signal });

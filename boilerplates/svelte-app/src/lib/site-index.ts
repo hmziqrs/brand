@@ -297,25 +297,42 @@ function labelEntries(
   }));
 }
 
-async function ogEntries(): Promise<SiteEntry[]> {
-  const blog = await allBlogEntries();
-  return [
-    ...(await siteEntries()),
-    ...labelEntries(blog, "tags", (entry) => entry.metadata.tags ?? []),
-    ...labelEntries(blog, "category", (entry) => (entry.metadata.category ? [entry.metadata.category] : [])),
-  ];
+let cachedThemeDark: Record<string, string> | undefined;
+let cachedOgIndex: Promise<{ entries: SiteEntry[]; byPath: Map<string, SiteEntry>; slugs: string[] }> | undefined;
+
+function themeDark(): Record<string, string> {
+  cachedThemeDark ??= readTheme(`${paletteCss}\n${systemCss}`).dark;
+  return cachedThemeDark;
+}
+
+function ogIndex() {
+  cachedOgIndex ??= (async () => {
+    const blog = await allBlogEntries();
+    const entries: SiteEntry[] = [
+      ...(await siteEntries()),
+      ...labelEntries(blog, "tags", (entry) => entry.metadata.tags ?? []),
+      ...labelEntries(blog, "category", (entry) => (entry.metadata.category ? [entry.metadata.category] : [])),
+    ];
+    const byPath = new Map<string, SiteEntry>();
+    const slugSet = new Set<string>();
+    for (const entry of entries) {
+      byPath.set(entry.path.replace(/\/+$/, "") || "/", entry);
+      for (const path of localizedEntryPaths(entry)) {
+        const cleanPath = path.replace(/\/+$/, "") || "/";
+        if (!byPath.has(cleanPath)) byPath.set(cleanPath, entry);
+        const slug = ogSlugForPath(path);
+        if (slug) slugSet.add(slug);
+      }
+    }
+    return { entries, byPath, slugs: [...slugSet] };
+  })();
+  return cachedOgIndex;
 }
 
 export async function ogPngForPath(pathname?: string | null): Promise<Buffer> {
-  const entries = await ogEntries();
-  const clean = pathname ? `${pathname.replace(/\/+$/, "")}/` : null;
-  const found = clean
-    ? entries.find((entry) =>
-        localizedEntryPaths(entry).some(
-          (path) => path === clean || path.replace(/\/+$/, "") === clean.replace(/\/+$/, ""),
-        ),
-      )
-    : entries.find((entry) => entry.path === "/");
+  const { byPath } = await ogIndex();
+  const clean = pathname ? pathname.replace(/\/+$/, "") || "/" : "/";
+  const found = byPath.get(clean);
   const card = ogCardFor(
     found
       ? {
@@ -330,8 +347,7 @@ export async function ogPngForPath(pathname?: string | null): Promise<Buffer> {
         : null,
     site,
   );
-  const theme = readTheme(`${paletteCss}\n${systemCss}`).dark;
-  return renderOgPng(ogCtx(), theme, site, card);
+  return renderOgPng(ogCtx(), themeDark(), site, card);
 }
 
 export function ogSlugForPath(pathname: string): string | null {
@@ -341,14 +357,7 @@ export function ogSlugForPath(pathname: string): string | null {
 }
 
 export async function ogSlugs(): Promise<string[]> {
-  const entries = await ogEntries();
-  const slugs = entries.flatMap((entry) =>
-    localizedEntryPaths(entry).flatMap((path) => {
-      const slug = ogSlugForPath(path);
-      return slug ? [slug] : [];
-    }),
-  );
-  return [...new Set(slugs)];
+  return (await ogIndex()).slugs;
 }
 
 export function ogPngForSlug(slug: string): Promise<Buffer> {

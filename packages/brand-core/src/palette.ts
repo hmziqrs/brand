@@ -83,8 +83,10 @@ export function paletteGaps(css: string): PaletteGap[] {
     .filter((gap) => gap.tokens.length > 0);
 }
 
+const paletteTokenSet = new Set<string>(paletteTokens);
+
 export function isPaletteToken(name: string): name is PaletteToken {
-  return (paletteTokens as readonly string[]).includes(name);
+  return paletteTokenSet.has(name);
 }
 
 export function themeToken(css: string, token: PaletteToken, mode: Mode = "dark"): string {

@@ -155,11 +155,13 @@ export function siteChrome(pages: readonly Page[]): Finding[] {
   const locales = new Set(real.flatMap((page) => localeOf(page) ?? []));
   const readHref = hrefReader(canonicalOf(home)?.origin, locales);
   const chromes = new Map(real.map((page) => [page, chromeOf(page, readHref)]));
+  const byPath = new Map<string, Page>();
+  for (const page of real) if (!byPath.has(page.path)) byPath.set(page.path, page);
   const homeChrome = chromes.get(home) ?? {};
   const referenceFor = (page: Page): Reference => {
     const locale = localeOf(page);
     if (locale === undefined || locale === localeOf(home)) return { chrome: homeChrome, page: home, labels: true };
-    const localeHome = real.find((candidate) => candidate.path === `/${locale}/`);
+    const localeHome = byPath.get(`/${locale}/`);
     const chrome = localeHome === undefined ? undefined : chromes.get(localeHome);
     if (localeHome === undefined || localeHome === page || chrome?.header === undefined)
       return { chrome: homeChrome, page: home, labels: false };

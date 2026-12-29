@@ -1,6 +1,9 @@
 import { blankComments } from "../classes.ts";
 import { lineAt } from "../files.ts";
+import { readTagEnd } from "../markup.ts";
 import type { Finding } from "../types.ts";
+
+export { readTagEnd };
 
 const switchRole = /\brole\s*=\s*["']switch["']/;
 const pillRadius = /\brounded-pill\b/;
@@ -10,23 +13,6 @@ const controlTagStart =
 const classCallStart = /\b(?:cn|clsx|cva|tv|twMerge)\(/g;
 
 export const pillMessage = "use rounded-control on controls, not rounded-pill";
-
-export function readTagEnd(src: string, from: number): number {
-  let quote = "";
-  let braces = 0;
-  for (let i = from; i < src.length; i++) {
-    const c = src[i] ?? "";
-    if (quote !== "") {
-      if (c === quote) quote = "";
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") quote = c;
-    else if (c === "{") braces++;
-    else if (c === "}") braces = Math.max(0, braces - 1);
-    else if (c === ">" && braces === 0) return i + 1;
-  }
-  return src.length;
-}
 
 function readParenEnd(src: string, openIndex: number): number {
   let depth = 0;
@@ -56,7 +42,7 @@ function triggerClassName(clean: string): string | undefined {
 }
 
 export function controls(file: string, source: string): Finding[] {
-  if (!/\.(?:svelte|astro|tsx|jsx|html)$/.test(file)) return [];
+  if (!/\.(?:svelte|astro|tsx|jsx|html)$/.test(file) || !source.includes("rounded-pill")) return [];
   const clean = blankComments(file, source);
   const found: Finding[] = [];
   const seen = new Set<number>();

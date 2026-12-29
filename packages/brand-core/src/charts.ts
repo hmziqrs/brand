@@ -40,13 +40,16 @@ function monotoneTangents(m: number[], n: number): number[] {
   return t;
 }
 
+const fmt = (n: number): string => String(Math.round(n * 100) / 100);
+
 export function monotonePath(pts: { x: number; y: number }[]): string {
   const n = pts.length;
   const first = pts[0];
   if (!first) return "";
   const second = pts[1];
-  if (!second) return `M${first.x},${first.y}`;
+  if (!second) return `M${fmt(first.x)},${fmt(first.y)}`;
   const dx = second.x - first.x;
+  if (dx === 0) return pts.map((p, i) => `${i === 0 ? "M" : "L"}${fmt(p.x)},${fmt(p.y)}`).join("");
   const m: number[] = [];
   for (let i = 0; i < n - 1; i++) {
     const cur = pts[i];
@@ -54,22 +57,29 @@ export function monotonePath(pts: { x: number; y: number }[]): string {
     if (cur && next) m.push((next.y - cur.y) / dx);
   }
   const t = monotoneTangents(m, n);
-  let d = `M${first.x},${first.y}`;
+  let d = `M${fmt(first.x)},${fmt(first.y)}`;
   for (let i = 0; i < n - 1; i++) {
     const cur = pts[i];
     const next = pts[i + 1];
     if (!cur || !next) continue;
     const ti = t[i] ?? 0;
     const tNext = t[i + 1] ?? 0;
-    d += `C${cur.x + dx / 3},${cur.y + (ti * dx) / 3} ${next.x - dx / 3},${next.y - (tNext * dx) / 3} ${next.x},${next.y}`;
+    d += `C${fmt(cur.x + dx / 3)},${fmt(cur.y + (ti * dx) / 3)} ${fmt(next.x - dx / 3)},${fmt(next.y - (tNext * dx) / 3)} ${fmt(next.x)},${fmt(next.y)}`;
   }
   return d;
 }
 
 export type TrendChartPointData = { label: string; value: number; previous?: number };
 
-const escapeMarkup = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+const HTML_ESCAPES: Readonly<Record<string, string>> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+const escapeMarkup = (s: string) => s.replace(/[&<>"']/g, (c) => HTML_ESCAPES[c] ?? c);
 
 export function trendChartLayout(points: readonly TrendChartPointData[], width: number, height: number) {
   const axisW = 36;

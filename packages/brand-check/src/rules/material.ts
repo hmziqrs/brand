@@ -98,6 +98,7 @@ function tileProblem(tile: Node): { message: string; snippet: string } | undefin
 }
 
 export function materialUse(page: Page, siteMaterial?: string | null): Finding[] {
+  if (!page.source.includes("shader-material") && !page.source.includes("material-grid")) return [];
   const main = mainOf(page);
   if (main === undefined) return [];
   const all = findAll(main, isMaterial).filter((node) => closest(node.parent, isMaterial) === undefined);
@@ -132,16 +133,28 @@ const isGround = (node: Node): boolean =>
 const isBoundary = (node: Node): boolean =>
   ["section", "article", "main", "li"].includes(node.name ?? "") || hasSlot(node, "surface-tile");
 
+function subtreeHasGround(node: Node, skip: Node): boolean {
+  for (const child of node.children ?? []) {
+    if (child === skip) continue;
+    if (child.type === "tag") {
+      if (isGround(child)) return true;
+      if (subtreeHasGround(child, skip)) return true;
+    }
+  }
+  return false;
+}
+
 function hasGround(glass: Node): boolean {
   for (let n = glass.parent; n && n.type !== "root"; n = n.parent) {
     if (isGround(n)) return true;
-    if (find(n, (other) => isGround(other) && closest(other, (up) => up === glass) === undefined)) return true;
+    if (subtreeHasGround(n, glass)) return true;
     if (isBoundary(n)) return false;
   }
   return false;
 }
 
 export function glassGround(page: Page): Finding[] {
+  if (!page.source.includes('data-slot="glass"') && !page.source.includes("data-slot='glass'")) return [];
   const main = mainOf(page);
   if (main === undefined) return [];
   return findAll(main, onGlass)

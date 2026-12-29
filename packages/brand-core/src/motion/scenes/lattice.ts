@@ -116,7 +116,11 @@ function football() {
   return { corners, planes, edges: [...sides.values()] };
 }
 
-const cell = football();
+let cachedCell: ReturnType<typeof football> | undefined;
+
+function getCell() {
+  return (cachedCell ??= football());
+}
 
 function addSite(p: THREE.Vector3, radius: number, seen: Set<string>, found: THREE.Vector3[]) {
   const key = `${Math.round(p.x * 100)},${Math.round(p.y * 100)},${Math.round(p.z * 100)}`;
@@ -144,6 +148,7 @@ function sites(radius: number, offsets: THREE.Vector3[]) {
 }
 
 export function latticeModel(settings: Partial<LatticeSettings> = {}) {
+  const cell = getCell();
   const s = { ...latticeDefaults, ...settings };
   const room = (size: number) => GAP + size / s.spacing;
   const scale = (s.atoms + room(Math.max(s.iron, s.oxygen))) / Math.min(...cell.planes.map((p) => p.distance));
@@ -189,6 +194,7 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
       ),
     );
   if (s.cell > 0) {
+    const cell = getCell();
     const all = new Float32Array(
       cell.edges.flatMap(({ a, b }) =>
         [...(cell.corners[a]?.toArray() ?? [0, 0, 0]), ...(cell.corners[b]?.toArray() ?? [0, 0, 0])].map(
@@ -209,16 +215,21 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
     if (s.cellBack > 0) ball.add(farLines);
     const nearOut = new Float32Array(all.length);
     const farOut = new Float32Array(all.length);
+    const facing = new Uint8Array(cell.planes.length);
     const eye = new THREE.Vector3();
     scene.onBeforeRender = (_renderer, _scene, camera) => {
       ball.worldToLocal(eye.copy(camera.position));
-      const facing = cell.planes.map((f) => eye.dot(f.normal) > f.distance * outer);
+      for (let i = 0; i < cell.planes.length; i++) {
+        const f = cell.planes[i];
+        facing[i] = f && eye.dot(f.normal) > f.distance * outer ? 1 : 0;
+      }
       let nearCount = 0;
       let farCount = 0;
-      cell.edges.forEach(({ faces }, n) => {
-        if (faces.some((f) => facing[f])) nearOut.set(edge(n), 6 * nearCount++);
+      for (let n = 0; n < cell.edges.length; n++) {
+        const faces = cell.edges[n]?.faces;
+        if (faces?.some((f) => facing[f] === 1)) nearOut.set(edge(n), 6 * nearCount++);
         else farOut.set(edge(n), 6 * farCount++);
-      });
+      }
       for (let n = nearCount; n < cell.edges.length; n++) nearOut.copyWithin(n * 6, 0, 6);
       for (let n = farCount; n < cell.edges.length; n++) farOut.copyWithin(n * 6, 0, 6);
       moveSegments(nearLines.geometry, nearOut);

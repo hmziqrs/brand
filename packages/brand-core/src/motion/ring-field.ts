@@ -1,3 +1,5 @@
+import { reducedMotion } from "./canvas.ts";
+
 export type RingSet = { cx: number; cy: number; radii: number[]; depth: number };
 export type RingStar = { x: number; y: number; r: number };
 
@@ -31,28 +33,60 @@ export function pointerField(
 }
 
 export function driftRingField(host: Element, onFrame: (mx: number, my: number) => void) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  if (reducedMotion()) return () => {};
   let raf = 0;
   let tx = 0;
   let ty = 0;
   let mx = 0;
   let my = 0;
+  let visible = true;
+  let rect: DOMRect | undefined;
+  const invalidate = () => {
+    rect = undefined;
+  };
   const loop = () => {
+    if (!visible || document.hidden) {
+      raf = 0;
+      return;
+    }
     mx += (tx - mx) * 0.05;
     my += (ty - my) * 0.05;
     onFrame(mx, my);
     raf = Math.abs(tx - mx) + Math.abs(ty - my) > 0.0005 ? requestAnimationFrame(loop) : 0;
   };
   const on = (e: PointerEvent) => {
-    const p = pointerField(e.clientX, e.clientY, host.getBoundingClientRect());
+    if (!visible || document.hidden) return;
+    const box = rect ?? (rect = host.getBoundingClientRect());
+    const p = pointerField(e.clientX, e.clientY, box);
     if (!p) return;
     tx = p.x;
     ty = p.y;
     if (!raf) raf = requestAnimationFrame(loop);
   };
+  const onVisibility = () => {
+    if (document.hidden && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  };
+  const io = new IntersectionObserver((entries) => {
+    visible = entries.some((entry) => entry.isIntersecting);
+    if (!visible && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  });
+  io.observe(host);
   addEventListener("pointermove", on, { passive: true });
+  addEventListener("scroll", invalidate, { passive: true });
+  addEventListener("resize", invalidate, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
   return () => {
+    io.disconnect();
     removeEventListener("pointermove", on);
+    removeEventListener("scroll", invalidate);
+    removeEventListener("resize", invalidate);
+    document.removeEventListener("visibilitychange", onVisibility);
     cancelAnimationFrame(raf);
   };
 }

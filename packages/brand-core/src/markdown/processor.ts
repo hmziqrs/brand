@@ -70,9 +70,9 @@ export function brandRehypePlugins(options: BrandMarkdownOptions = {}): BrandReh
     callout,
     fileTree,
     flow,
-    [codeMeta, { langs: options.langs, copyLabel: options.copyLabel }] as const,
     table,
     figure,
+    [codeMeta, { langs: options.langs, copyLabel: options.copyLabel }] as const,
     braceEscape,
   ] as const;
 }
@@ -91,8 +91,8 @@ export function createMarkdownProcessor(options: BrandMarkdownOptions = {}) {
     .use(callout)
     .use(fileTree)
     .use(flow)
-    .use(codeMeta, { langs: options.langs, copyLabel: options.copyLabel })
     .use(table)
     .use(figure)
+    .use(codeMeta, { langs: options.langs, copyLabel: options.copyLabel })
     .use(braceEscape);
 }

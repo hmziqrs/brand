@@ -10,11 +10,11 @@ import { detectFramework, type Framework } from "./framework.ts";
 
 export const initUsage = `Usage: hmziq-brand init [options]
 
-Scaffolds brand.config.ts, [fmt] and [lint] in bunfig.toml (under Bun), and the hmziq-brand rules in AGENTS.md (find, families and show); an existing AGENTS.md gets only the rules it lacks appended.
+Scaffolds brand.config.ts, [fmt] and [lint] in bunfig.toml (under Bun), AGENTS.md rules (find, families and show), CLAUDE.md (@AGENTS.md), and the bundled agent skills in .agents/skills/ and .claude/skills/; an existing AGENTS.md gets only the rules it lacks appended.
 On Node, or when an oxlint/oxfmt config already exists, writes oxlint.config.ts and .oxfmtrc.json instead of bunfig.toml.
 With project.inlang/settings.json, adds an i18n scope: messages, locale-links, intl and rtl, and literal-text as a warning.
 On Node without type stripping it writes brand.config.mjs and oxlint.config.mjs.
-  --non-ui   skip the UI scope; keep only comments and suppressions
+  --non-ui   skip the UI scope and UI-only skills; keep comments, suppressions and brand-migrate
   --hook     add a .claude/settings.json PostToolUse hook calling hmziq-brand hook
   --force    overwrite existing files (AGENTS.md is always appended to, never overwritten)
   -h, --help show this
@@ -256,33 +256,65 @@ function skillsSourceDir(): string | null {
   return existsSync(repo) ? repo : null;
 }
 
+const uiOnlySkills = new Set(["brand-ui", "brand-translate", "brand-i18n-audit"]);
+
+function listSkillFiles(dir: string, prefix = ""): string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "evals" || entry.name === "__pycache__" || entry.name === "node_modules") continue;
+    const rel = prefix === "" ? entry.name : join(prefix, entry.name);
+    if (entry.isDirectory()) files.push(...listSkillFiles(join(dir, entry.name), rel));
+    else files.push(rel);
+  }
+  return files.toSorted();
+}
+
+function skillMatches(sourceDir: string, destDir: string, files: readonly string[]): boolean {
+  return files.every((rel) => {
+    const target = join(destDir, rel);
+    return existsSync(target) && readFileSync(target).equals(readFileSync(join(sourceDir, rel)));
+  });
+}
+
+function copySkillTree(sourceDir: string, destDir: string, files: readonly string[]): void {
+  for (const rel of files) {
+    const to = join(destDir, rel);
+    mkdirSync(dirname(to), { recursive: true });
+    cpSync(join(sourceDir, rel), to, { force: true });
+  }
+}
+
+type SkillSync = { name: string; sourceDir: string; files: readonly string[]; force: boolean };
+
+function syncSkillToTarget(cwd: string, target: string, skill: SkillSync): void {
+  const destDir = join(target, skill.name);
+  const dest = join(destDir, "SKILL.md");
+  const fullDestDir = join(cwd, destDir);
+  const full = join(cwd, dest);
+  if (existsSync(full) && skillMatches(skill.sourceDir, fullDestDir, skill.files)) {
+    console.log(`skipped ${dest} (up to date)`);
+    return;
+  }
+  if (existsSync(full) && !skill.force) {
+    console.log(`skipped ${dest} (exists; use --force to overwrite)`);
+    return;
+  }
+  mkdirSync(join(cwd, target), { recursive: true });
+  copySkillTree(skill.sourceDir, fullDestDir, skill.files);
+  console.log(`created ${dest}`);
+}
+
 function writeSkills(cwd: string, nonUi: boolean, force: boolean): void {
   const source = skillsSourceDir();
   if (source === null) return;
   const targets = [".agents/skills", ".claude/skills"];
   for (const entry of readdirSync(source, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    if (nonUi && entry.name === "brand-ui") continue;
-    const skillDir = join(source, entry.name);
-    const skillFile = join(skillDir, "SKILL.md");
-    if (!existsSync(skillFile)) continue;
-    const content = readFileSync(skillFile, "utf8");
-    for (const target of targets) {
-      const destDir = join(target, entry.name);
-      const dest = join(destDir, "SKILL.md");
-      const full = join(cwd, dest);
-      if (existsSync(full) && readFileSync(full, "utf8") === content) {
-        console.log(`skipped ${dest} (up to date)`);
-        continue;
-      }
-      if (existsSync(full) && !force) {
-        console.log(`skipped ${dest} (exists; use --force to overwrite)`);
-        continue;
-      }
-      mkdirSync(join(cwd, target), { recursive: true });
-      cpSync(skillDir, join(cwd, destDir), { recursive: true, force: true });
-      console.log(`created ${dest}`);
-    }
+    if (nonUi && uiOnlySkills.has(entry.name)) continue;
+    const sourceDir = join(source, entry.name);
+    if (!existsSync(join(sourceDir, "SKILL.md"))) continue;
+    const files = listSkillFiles(sourceDir);
+    for (const target of targets) syncSkillToTarget(cwd, target, { name: entry.name, sourceDir, files, force });
   }
 }
 

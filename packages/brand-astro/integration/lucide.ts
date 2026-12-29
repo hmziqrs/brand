@@ -10,7 +10,7 @@ export function loadLucideIcons(root: string): Map<string, string> {
 
 export function lucidePlugin({ root }: { root: string }): VitePlugin {
   return {
-    ...brandLucide({ root, extraRoots: [kitRoot], packages: ["@lucide/astro"] }),
+    ...brandLucide({ root, extraRoots: [kitRoot], packages: ["@lucide/astro", "@lucide/svelte"] }),
     name: "hmziq:brand:lucide",
   };
 }

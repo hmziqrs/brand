@@ -22,16 +22,15 @@ const englishOnlyPaths = [...new Set([...staticPaths, ...blockPaths, ...toolPath
 const localizedPaths = [...new Set([...LOCALIZED_SITE_PATHS, ...docsPaths])];
 
 export const GET: APIRoute = () => {
-  const localizedXml = localizedSitemap(
-    localizedPaths.map((path) => (docsPathSet.has(path) ? { path, mdTwin: ["en"] } : { path })),
-    locales,
-    { url: site.url, baseLocale: "en", basePath: site.basePath, trailingSlash: site.trailingSlash },
-  );
-  const englishXml = localizedSitemap(
-    englishOnlyPaths.map((path) => ({ path })),
-    ["en"],
-    { url: site.url, baseLocale: "en", basePath: site.basePath, trailingSlash: site.trailingSlash },
-  );
-  const merged = localizedXml.replace("</urlset>", englishXml.replace(/^[\s\S]*?<url>/, "<url>"));
-  return new Response(merged, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+  const entries = [
+    ...localizedPaths.map((path) => (docsPathSet.has(path) ? { path, mdTwin: ["en"] as const } : { path })),
+    ...englishOnlyPaths.map((path) => ({ path, locales: ["en"] as const })),
+  ];
+  const xml = localizedSitemap(entries, locales, {
+    url: site.url,
+    baseLocale: "en",
+    basePath: site.basePath,
+    trailingSlash: site.trailingSlash,
+  });
+  return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };

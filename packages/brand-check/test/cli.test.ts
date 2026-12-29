@@ -316,19 +316,35 @@ describe("init", () => {
     expect(read(existing, "CLAUDE.md")).toBe("# Project\n\nKeep this.\n@AGENTS.md\n");
   });
 
-  test("installs brand-ui skill into .agents/skills and .claude/skills for UI projects, and skips it for --non-ui", () => {
+  test("installs UI skills and references into .agents/skills and .claude/skills, and skips UI-only skills for --non-ui", () => {
     const uiDir = fixture();
     expect(run(uiDir, ["init"]).status).toBe(0);
     expect(existsSync(join(uiDir, ".agents/skills/brand-ui/SKILL.md"))).toBe(true);
     expect(existsSync(join(uiDir, ".claude/skills/brand-ui/SKILL.md"))).toBe(true);
+    expect(existsSync(join(uiDir, ".agents/skills/brand-ui/references/performance-patterns.md"))).toBe(true);
+    expect(existsSync(join(uiDir, ".agents/skills/brand-migrate/references/subagents.md"))).toBe(true);
+    expect(existsSync(join(uiDir, ".agents/skills/brand-translate/SKILL.md"))).toBe(true);
+    expect(existsSync(join(uiDir, ".agents/skills/brand-i18n-audit/SKILL.md"))).toBe(true);
     expect(read(uiDir, ".agents/skills/brand-ui/SKILL.md")).toContain("name: brand-ui");
+
+    rmSync(join(uiDir, ".agents/skills/brand-migrate/references/subagents.md"));
+    const staleCheck = run(uiDir, ["init"]);
+    expect(staleCheck.status).toBe(0);
+    expect(staleCheck.output).toContain(
+      "skipped .agents/skills/brand-migrate/SKILL.md (exists; use --force to overwrite)",
+    );
+    expect(run(uiDir, ["init", "--force"]).status).toBe(0);
+    expect(existsSync(join(uiDir, ".agents/skills/brand-migrate/references/subagents.md"))).toBe(true);
 
     const nonUiDir = fixture();
     expect(run(nonUiDir, ["init", "--non-ui"]).status).toBe(0);
     expect(existsSync(join(nonUiDir, ".agents/skills/brand-ui/SKILL.md"))).toBe(false);
     expect(existsSync(join(nonUiDir, ".claude/skills/brand-ui/SKILL.md"))).toBe(false);
+    expect(existsSync(join(nonUiDir, ".agents/skills/brand-translate/SKILL.md"))).toBe(false);
+    expect(existsSync(join(nonUiDir, ".agents/skills/brand-i18n-audit/SKILL.md"))).toBe(false);
     expect(existsSync(join(nonUiDir, ".agents/skills/brand-migrate/SKILL.md"))).toBe(true);
     expect(existsSync(join(nonUiDir, ".claude/skills/brand-migrate/SKILL.md"))).toBe(true);
+    expect(existsSync(join(nonUiDir, ".agents/skills/brand-migrate/references/toolchain-and-perf.md"))).toBe(true);
   });
 
   test("writes the heading and all three rules into an empty existing AGENTS.md", () => {

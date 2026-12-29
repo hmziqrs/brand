@@ -31,11 +31,11 @@ function lockupSvg(
   const width = tileSize + gap + run.ink.width;
   const height = Math.max(tileSize, run.ink.bottom - run.ink.top);
   const wordmarkY = height / 2 - (run.ink.top + run.ink.bottom) / 2;
-  const body = [
-    `<g transform="translate(0 ${((height - tileSize) / 2).toFixed(2)})">${tile(ctx, page, symbol, tileSize, texture)}</g>`,
-    run.svg(tileSize + gap, wordmarkY),
-  ].join("\n");
-  return svgDocument(width, height, body);
+  const tileOffsetY = (height - tileSize) / 2;
+  const tileBody = tile(ctx, page, symbol, tileSize, texture);
+  const positionedTile =
+    Math.abs(tileOffsetY) < 0.005 ? tileBody : `<g transform="translate(0 ${tileOffsetY.toFixed(2)})">${tileBody}</g>`;
+  return svgDocument(width, height, [positionedTile, run.svg(tileSize + gap, wordmarkY)].join("\n"));
 }
 
 export async function render(ctx: FullCtx): Promise<Record<string, Buffer | string>> {
@@ -44,18 +44,19 @@ export async function render(ctx: FullCtx): Promise<Record<string, Buffer | stri
   const page = ctx.theme.dark;
   const folder = `${site.id}/`;
   const texture = site.material ? await loadIngotTexture(site.material) : null;
-  const pack = await packFiles(ctx, site);
+  const wordmarkDark = wordmarkSvg(ctx, page, site.name);
+  const [pack, markPng, wordmarkPng] = await Promise.all([
+    packFiles(ctx, site),
+    png(ctx, svgDocument(1024, 1024, tile(ctx, page, site.symbol, 1024, texture)), 1024),
+    png(ctx, wordmarkDark, 1024),
+  ]);
   const files: Record<string, Buffer | string> = {
     [`${folder}tile.svg`]: tileSvg(ctx, page, site.symbol, texture),
-    [`${folder}wordmark.svg`]: wordmarkSvg(ctx, page, site.name),
+    [`${folder}wordmark.svg`]: wordmarkDark,
     [`${folder}lockup.svg`]: lockupSvg(ctx, page, site.name, site.symbol, texture),
     [`${folder}lockup-light.svg`]: lockupSvg(ctx, ctx.theme.light, site.name, site.symbol, texture),
-    [`${folder}mark-1024.png`]: await png(
-      ctx,
-      svgDocument(1024, 1024, tile(ctx, page, site.symbol, 1024, texture)),
-      1024,
-    ),
-    [`${folder}wordmark-1024.png`]: await png(ctx, wordmarkSvg(ctx, page, site.name), 1024),
+    [`${folder}mark-1024.png`]: markPng,
+    [`${folder}wordmark-1024.png`]: wordmarkPng,
   };
   for (const [name, content] of Object.entries(pack)) {
     files[folder + name] = content;

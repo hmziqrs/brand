@@ -9,15 +9,26 @@ export type ResvgOptions = {
   };
 };
 
+export type RenderedLike = {
+  asPng(): Uint8Array;
+  pixels?: Uint8Array;
+  width?: number;
+  height?: number;
+};
+
 export type ResvgLike = {
   getBBox(): { x: number; y: number; width: number; height: number } | undefined;
-  render(): { asPng(): Uint8Array };
+  render(): RenderedLike;
 };
 
 export type ResvgConstructor = new (svg: string, options?: ResvgOptions) => ResvgLike;
 
+export type RenderAsyncFn = (svg: string | Buffer, options?: ResvgOptions) => Promise<RenderedLike>;
+
 export type Ctx = {
   Resvg: ResvgConstructor;
+  renderAsync?: RenderAsyncFn;
+  encodePng?: (rendered: RenderedLike, width: number, height: number) => Promise<Buffer>;
   fontFiles?: string[];
   fontBuffers?: Uint8Array[];
   color: (tokens: Record<string, string>, name: string) => Color;
@@ -25,7 +36,7 @@ export type Ctx = {
 };
 type Color = { rgb: [number, number, number]; alpha: number };
 
-const resvgOptions = (ctx: Ctx): ResvgOptions => ({
+export const resvgOptions = (ctx: Ctx): ResvgOptions => ({
   font: {
     ...(ctx.fontFiles ? { fontFiles: ctx.fontFiles } : {}),
     ...(ctx.fontBuffers ? { fontBuffers: ctx.fontBuffers } : {}),
@@ -33,6 +44,24 @@ const resvgOptions = (ctx: Ctx): ResvgOptions => ({
     defaultFontFamily: sans,
   },
 });
+
+const fontBufferIds = new WeakMap<Uint8Array, number>();
+let nextFontBufferId = 1;
+
+function fontKey(ctx: Ctx): string {
+  if (ctx.fontFiles?.length) return ctx.fontFiles.join("\0");
+  if (!ctx.fontBuffers?.length) return "";
+  return ctx.fontBuffers
+    .map((buf) => {
+      let id = fontBufferIds.get(buf);
+      if (id === undefined) {
+        id = nextFontBufferId++;
+        fontBufferIds.set(buf, id);
+      }
+      return String(id);
+    })
+    .join(",");
+}
 
 export type Measured = { left: number; width: number; top: number; bottom: number };
 
@@ -45,16 +74,21 @@ export type TextOptions = { size: number; weight?: number; tracking?: number };
 const fontAttrs = (o: TextOptions) =>
   `font-family="${sans}" font-weight="${o.weight ?? 400}" font-size="${round(o.size)}" letter-spacing="${round((o.tracking ?? 0) * o.size)}"`;
 
+const MAX_MEASUREMENTS = 4096;
 const measurements = new Map<string, Measured>();
 
 export function measure(ctx: Ctx, content: string, o: TextOptions): Measured {
-  const key = `${content}|${fontAttrs(o)}`;
+  const key = `${fontKey(ctx)}|${content}|${fontAttrs(o)}`;
   const hit = measurements.get(key);
   if (hit) return hit;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text x="0" y="0" ${fontAttrs(o)}>${esc(content)}</text></svg>`;
   const bbox = new ctx.Resvg(svg, resvgOptions(ctx)).getBBox();
   if (!bbox) throw new Error(`Could not measure ${JSON.stringify(content)}`);
   const m = { left: bbox.x, width: bbox.width, top: bbox.y, bottom: bbox.y + bbox.height };
+  if (measurements.size >= MAX_MEASUREMENTS) {
+    const oldest = measurements.keys().next().value;
+    if (oldest !== undefined) measurements.delete(oldest);
+  }
   measurements.set(key, m);
   return m;
 }
@@ -80,9 +114,30 @@ export function wrap(ctx: Ctx, str: string, o: TextOptions, maxWidth: number): s
   return lines;
 }
 
+const pagePaints = new WeakMap<Record<string, string>, Map<string, string>>();
+
+export function cachedPaint(
+  ctx: Ctx,
+  page: Record<string, string>,
+  token: string,
+  as: "fill" | "stroke" = "fill",
+): string {
+  let cache = pagePaints.get(page);
+  if (!cache) {
+    cache = new Map();
+    pagePaints.set(page, cache);
+  }
+  const key = `${as}:${token}`;
+  const hit = cache.get(key);
+  if (hit !== undefined) return hit;
+  const paint = ctx.svgPaint(ctx.color(page, token), as);
+  cache.set(key, paint);
+  return paint;
+}
+
 function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string {
   const token = name === "current" ? "foreground" : name;
-  return ctx.svgPaint(ctx.color(page, token));
+  return cachedPaint(ctx, page, token);
 }
 
 export function symbolAndSquare(
@@ -157,11 +212,27 @@ export function wordmark(
 }
 
 export function background(ctx: Ctx, page: Record<string, string>, width: number, height: number): string {
-  return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${ctx.svgPaint(ctx.color(page, "background"))}/>`;
+  return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${cachedPaint(ctx, page, "background")}/>`;
+}
+
+export function svgDocument(width: number, height: number, body: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>\n`;
+}
+
+function toBuffer(bytes: Uint8Array): Buffer {
+  return Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }
 
 export function png(ctx: Ctx, width: number, height: number, body: string): Buffer {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>\n`;
-  const bytes = new ctx.Resvg(svg, resvgOptions(ctx)).render().asPng();
-  return Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const svg = svgDocument(width, height, body);
+  return toBuffer(new ctx.Resvg(svg, resvgOptions(ctx)).render().asPng());
+}
+
+export async function pngAsync(ctx: Ctx, width: number, height: number, body: string): Promise<Buffer> {
+  const svg = svgDocument(width, height, body);
+  const rendered = ctx.renderAsync
+    ? await ctx.renderAsync(svg, resvgOptions(ctx))
+    : new ctx.Resvg(svg, resvgOptions(ctx)).render();
+  if (ctx.encodePng) return ctx.encodePng(rendered, width, height);
+  return toBuffer(rendered.asPng());
 }

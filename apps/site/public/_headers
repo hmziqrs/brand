@@ -1,96 +1,111 @@
 /*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.gstatic.com https://www.googleapis.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://firebaseremoteconfig.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-
-/
-  Cache-Control: public, max-age=0, must-revalidate
-
-/recipe/
-  Cache-Control: public, max-age=0, must-revalidate
-
-/rules/
-  Cache-Control: public, max-age=0, must-revalidate
-
-/stack/
-  Cache-Control: public, max-age=0, must-revalidate
-
-/media/
   Cache-Control: public, max-age=0, must-revalidate
 
 /media/raw/*
-  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
 
-/promos/
-  Cache-Control: public, max-age=0, must-revalidate
+/blocks/*/*/frame/*
+  X-Robots-Tag: noindex
 
-/changelog/
-  Cache-Control: public, max-age=0, must-revalidate
+/og.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/privacy/
-  Cache-Control: public, max-age=0, must-revalidate
+/og/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/terms/
-  Cache-Control: public, max-age=0, must-revalidate
+/media/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/tokens/
-  Cache-Control: public, max-age=0, must-revalidate
+/promos/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/docs/*.md
-  Content-Type: text/markdown; charset=utf-8
-  Cache-Control: public, max-age=3600
+/favicon*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/llms*.txt
-  Cache-Control: public, max-age=3600
+/icon-*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/registry.json
-  Cache-Control: public, max-age=3600
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
+/maskable-512.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
 
-/sitemap*.xml
-  Cache-Control: public, max-age=0, must-revalidate
+/site.webmanifest
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
 
 /robots.txt
-  Cache-Control: public, max-age=3600
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
 
-/_astro/*
+/sitemap*.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+
+/llms*.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+
+/registry.json
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+
+/*.md
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+
+/*.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+
+/pagefind/pagefind.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/pagefind/pagefind-entry.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pagefind/wasm.*.pagefind
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/pagefind/fragment/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/index/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/*.pf_meta
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /_brand/textures/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
-/og.png
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/og/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/media/logo/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/promos/*.svg
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/promos/*.jpg
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/favicon*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/icon-*.png
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/apple-touch-icon.png
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/maskable-512.png
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/site.webmanifest
-  Cache-Control: public, max-age=3600
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

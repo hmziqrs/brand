@@ -53,6 +53,8 @@ export const measureLayout = String.raw`(() => {
     }
   }
 
+  const glasses = [...main.querySelectorAll('[data-slot="glass"]')];
+  if (glasses.length === 0) return JSON.stringify(layout);
   const hasPicture = (node) =>
     node.matches('[data-slot="shader-material"],[data-slot="material-grid"],img,video,canvas') ||
     getComputedStyle(node).backgroundImage.includes("url(");
@@ -67,7 +69,7 @@ export const measureLayout = String.raw`(() => {
       return width > 0 && height > 0 && width * height >= box.width * box.height * 0.5;
     });
   };
-  for (const glass of main.querySelectorAll('[data-slot="glass"]')) {
+  for (const glass of glasses) {
     if (!seen(glass) || glass.closest(windows) || glass.closest(overlays)) continue;
     if (glass.parentElement.closest('[data-slot="glass"]')) layout.nestedGlass.push(nameOf(glass));
     else if (!covered(glass)) layout.plainGlass.push(nameOf(glass));

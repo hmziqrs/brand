@@ -4,15 +4,16 @@ import { visit } from "unist-util-visit";
 import type { Root as MdastRoot } from "mdast";
 import type { ElementContent, Root, RootContent } from "hast";
 
-const entities: [RegExp, string][] = [
-  [/&lt;/g, "<"],
-  [/&gt;/g, ">"],
-  [/&#123;/g, "{"],
-  [/&#125;/g, "}"],
-];
+const ENTITY_DECODE = /&(?:lt|gt|#123|#125);/g;
+const ENTITY_MAP: Readonly<Record<string, string>> = {
+  "&lt;": "<",
+  "&gt;": ">",
+  "&#123;": "{",
+  "&#125;": "}",
+};
 
 const decode = (value: string) =>
-  entities.reduce((source, [entity, character]) => source.replace(entity, character), value);
+  value.includes("&") ? value.replace(ENTITY_DECODE, (entity) => ENTITY_MAP[entity] ?? entity) : value;
 
 export const fenceMetaRemark: Plugin<[], MdastRoot, MdastRoot> = () => (tree) => {
   visit(tree, "code", (node) => {
@@ -36,27 +37,39 @@ const fenceChars: Record<string, string> = {
   ">": "&gt;",
 };
 
-export const escapedCharacter = (entity: string): string =>
-  Object.keys(fenceChars).find((character) => fenceChars[character] === entity) ?? "";
+const BRACE_OR_ANGLE = /[{}<>]/;
+
+export const escapedCharacter = (entity: string): string => ENTITY_MAP[entity] ?? "";
 
 function escapeText(value: string): ElementContent[] {
-  return value
-    .split(/([{}<>])/)
-    .filter(Boolean)
-    .map((part): ElementContent =>
+  const out: ElementContent[] = [];
+  for (const part of value.split(/([{}<>])/)) {
+    if (!part) continue;
+    out.push(
       Object.hasOwn(fenceChars, part)
         ? { type: "raw", value: fenceChars[part] ?? part }
         : { type: "text", value: part },
     );
+  }
+  return out;
 }
 
 function escapeChildren(node: { children?: Array<ElementContent | RootContent> }) {
-  if (!node.children) return;
-  node.children = node.children.flatMap((child) => {
-    if (child.type === "text" && child.value && /[{}<>]/.test(child.value)) return escapeText(child.value);
+  const children = node.children;
+  if (!children?.length) return;
+  let next: Array<ElementContent | RootContent> | undefined;
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    if (!child) continue;
+    if (child.type === "text" && child.value && BRACE_OR_ANGLE.test(child.value)) {
+      next ??= children.slice(0, i);
+      next.push(...escapeText(child.value));
+      continue;
+    }
     if (child.type === "element") escapeChildren(child);
-    return [child];
-  });
+    if (next) next.push(child);
+  }
+  if (next) node.children = next;
 }
 
 export const fenceBracesRehype: Plugin<[], Root> = () => (tree) => {

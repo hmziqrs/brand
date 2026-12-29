@@ -1,6 +1,25 @@
 import { describe, expect, it } from "bun:test";
+import { brandCnConfig, brandCnTables } from "@hmziqrs/brand-core/brand-utils";
 import { typeSizes } from "@hmziqrs/brand-core/recipes";
+import { createCn as createConfigCn } from "cn/config";
+import { createCn } from "cn/engine";
 import { cn, setBrandCn } from "../src/lib/brand-utils.ts";
+
+describe("brandCnTables", () => {
+  it("matches the dynamic default brand cn config", () => {
+    const precompiled = createCn(brandCnTables);
+    const dynamic = createConfigCn(brandCnConfig({}));
+    const cases = [
+      ["text-display font-medium", "text-foreground"],
+      ["text-primary", "text-headline", "text-sm"],
+      ["rounded-button", "rounded-control-inner"],
+      ["rounded-md", "rounded-card", "rounded-pill"],
+      ["shadow-raised", "shadow-overlay"],
+      ["px-2 py-1", "px-4"],
+    ];
+    for (const inputs of cases) expect(precompiled(...inputs)).toBe(dynamic(...inputs));
+  });
+});
 
 describe("cn", () => {
   it("keeps a named type size next to a text color", () => {

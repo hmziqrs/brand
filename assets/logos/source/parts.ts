@@ -18,30 +18,29 @@ export function loadIngotTexture(material: string): Promise<IngotTexture> {
   if (cached) return cached;
   const pending = (async () => {
     const file = `${texturesDir}${material}-480.webp`;
-    const [jpeg, raw] = await Promise.all([
-      sharp(file).extract({ left: 0, top: 0, width: 264, height: 264 }).jpeg({ quality: 88 }).toBuffer(),
-      sharp(file).resize(48, 48).raw().toBuffer(),
+    const base = sharp(file);
+    const [jpeg, stats] = await Promise.all([
+      base
+        .clone()
+        .extract({ left: 0, top: 0, width: 264, height: 264 })
+        .jpeg({ quality: 88, mozjpeg: true })
+        .toBuffer(),
+      base.clone().stats(),
     ]);
-    let r = 0;
-    let g = 0;
-    let b = 0;
-    const n = raw.length / 3;
-    for (let i = 0; i < raw.length; i += 3) {
-      r += raw[i] ?? 0;
-      g += raw[i + 1] ?? 0;
-      b += raw[i + 2] ?? 0;
-    }
-    const hex = (v: number) =>
-      Math.round(v / n)
-        .toString(16)
-        .padStart(2, "0");
+    const hex = (v: number) => Math.round(v).toString(16).padStart(2, "0");
+    const r = stats.channels[0]?.mean ?? 0;
+    const g = stats.channels[1]?.mean ?? 0;
+    const b = stats.channels[2]?.mean ?? 0;
     return {
       id: material,
       dataUri: `data:image/jpeg;base64,${jpeg.toString("base64")}`,
       toneHex: `#${hex(r)}${hex(g)}${hex(b)}`,
       scrim: ingotScrim(material),
     };
-  })();
+  })().catch((error: unknown) => {
+    textureCache.delete(material);
+    throw error;
+  });
   textureCache.set(material, pending);
   return pending;
 }
@@ -68,17 +67,28 @@ export type Ctx = {
   color: (tokens: Record<string, string>, name: string) => Color;
   svgPaint: (c: Color, as?: "fill" | "stroke") => string;
 };
-type ResvgLike = { render(): { asPng(): Buffer } };
+type ResvgLike = { render(): { asPng(): Buffer; pixels?: Uint8Array; width?: number; height?: number } };
 
 export type Measured = { left: number; width: number; top: number; bottom: number };
 
 const round = (x: number) => Number(x.toFixed(2));
+const outlineRuns = new WeakMap<OutlineFont, Map<string, { d: string; ink: Measured }>>();
 
 export function outlinedRun(ctx: Ctx, text: string, size: number): { d: string; ink: Measured } {
+  let byKey = outlineRuns.get(ctx.outlineFont);
+  if (!byKey) {
+    byKey = new Map();
+    outlineRuns.set(ctx.outlineFont, byKey);
+  }
+  const key = `${text}\0${size}`;
+  const hit = byKey.get(key);
+  if (hit) return hit;
   const look = logoDefaults;
   const path = ctx.outlineFont.getPath(text, 0, 0, size, { kerning: true, letterSpacing: look.tracking });
   const bb = path.getBoundingBox();
-  return { d: path.toPathData(2), ink: { left: bb.x1, width: bb.x2 - bb.x1, top: bb.y1, bottom: bb.y2 } };
+  const out = { d: path.toPathData(2), ink: { left: bb.x1, width: bb.x2 - bb.x1, top: bb.y1, bottom: bb.y2 } };
+  byKey.set(key, out);
+  return out;
 }
 
 export function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string {
@@ -269,6 +279,15 @@ export function svgDocument(width: number, height: number, body: string): string
 }
 
 export function png(ctx: Ctx, svg: string, width: number): Promise<Buffer> {
-  const raw = new ctx.Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
-  return sharp(raw).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer();
+  const rendered = new ctx.Resvg(svg, {
+    fitTo: { mode: "width", value: width },
+    font: { loadSystemFonts: false },
+  }).render();
+  const pipeline =
+    rendered.pixels && rendered.width && rendered.height
+      ? sharp(rendered.pixels, {
+          raw: { width: rendered.width, height: rendered.height, channels: 4, premultiplied: true },
+        })
+      : sharp(rendered.asPng());
+  return pipeline.png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer();
 }

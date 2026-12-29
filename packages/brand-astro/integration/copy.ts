@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
-import { brandI18n, brandLucide, brandSite, brandTextures } from "@hmziqrs/brand-core/vite";
+import { brandI18n, brandLucide, brandSite, brandTextures, coreVersion } from "@hmziqrs/brand-core/vite";
 import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
 import { callout } from "@hmziqrs/brand-core/markdown/callout";
 import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
@@ -14,6 +14,7 @@ import { table } from "@hmziqrs/brand-core/markdown/table";
 import type { AstroIntegration } from "astro";
 
 const core = ["@hmziqrs/brand-core"];
+function brandCacheKey(_options: { kit: string }): void {}
 
 export default function brand(options: {
   site: string;
@@ -38,7 +39,17 @@ export default function brand(options: {
             : {
                 markdown: {
                   syntaxHighlight: false,
-                  processor: unified({ rehypePlugins: [headingAnchor, callout, fileTree, flow, codeMeta, table] }),
+                  processor: unified({
+                    rehypePlugins: [
+                      headingAnchor,
+                      callout,
+                      fileTree,
+                      flow,
+                      table,
+                      codeMeta,
+                      [brandCacheKey, { kit: coreVersion }],
+                    ],
+                  }),
                 },
               }),
           vite: {

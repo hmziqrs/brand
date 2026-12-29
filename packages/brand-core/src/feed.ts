@@ -6,6 +6,7 @@ import {
   bodyFor,
   cdata,
   dateTime,
+  entryTitle,
   htmlFor,
   isPostKind,
   type SiteAuthor,
@@ -182,10 +183,12 @@ function resolvedEnclosure(
   return { url, type: object.type ?? guessEnclosureType(url), length: object.length };
 }
 
-function resolvedContent(item: FeedItem, channel: FeedChannel): string | undefined {
+const absolutizedItems = new WeakSet<FeedItem>();
+
+function resolvedContent(item: FeedItem, origin: string | undefined): string | undefined {
   const raw = item.html ?? item.content;
   if (raw === undefined) return undefined;
-  const origin = originOf(channel.link);
+  if (absolutizedItems.has(item)) return raw;
   return origin ? absolutizeHtml(raw, origin, item.link) : raw;
 }
 
@@ -198,6 +201,27 @@ function rssAuthorLines(item: FeedItem): string[] {
       `        <author>${escapeXml(author.email)}${author.name && author.name !== author.email ? ` (${escapeXml(author.name)})` : ""}</author>`,
     );
   if (author.name) lines.push(`        <dc:creator>${escapeXml(author.name)}</dc:creator>`);
+  return lines;
+}
+
+function rssManagingEditor(channel: FeedChannel): string | undefined {
+  if (channel.managingEditor) return channel.managingEditor;
+  const author = authorParts(channel.author);
+  if (!author.email) return undefined;
+  return author.name && author.name !== author.email ? `${author.email} (${author.name})` : author.email;
+}
+
+function rssImageLines(channel: FeedChannel): string[] {
+  if (!channel.image) return [];
+  const lines = [
+    `    <image>`,
+    `      <url>${escapeXml(absoluteAgainst(channel.image.url, channel.link))}</url>`,
+    `      <title>${escapeXml(channel.image.title)}</title>`,
+    `      <link>${escapeXml(absoluteAgainst(channel.image.link, channel.link))}</link>`,
+  ];
+  if (channel.image.width !== undefined) lines.push(`      <width>${channel.image.width}</width>`);
+  if (channel.image.height !== undefined) lines.push(`      <height>${channel.image.height}</height>`);
+  lines.push(`    </image>`);
   return lines;
 }
 
@@ -218,25 +242,16 @@ function rssChannelLines(channel: FeedChannel, items: readonly FeedItem[]): stri
   const language = channel.language ?? channel.locale;
   if (language) lines.push(`    <language>${escapeXml(language)}</language>`);
   if (channel.copyright) lines.push(`    <copyright>${escapeXml(channel.copyright)}</copyright>`);
-  if (channel.managingEditor) lines.push(`    <managingEditor>${escapeXml(channel.managingEditor)}</managingEditor>`);
+  const editor = rssManagingEditor(channel);
+  if (editor) lines.push(`    <managingEditor>${escapeXml(editor)}</managingEditor>`);
   if (channel.webMaster) lines.push(`    <webMaster>${escapeXml(channel.webMaster)}</webMaster>`);
   const lastBuildDate = channel.lastBuildDate ?? newestDate(items);
   if (lastBuildDate) lines.push(`    <lastBuildDate>${escapeXml(rfc822(lastBuildDate))}</lastBuildDate>`);
-  if (channel.image) {
-    lines.push(`    <image>`);
-    lines.push(`      <url>${escapeXml(absoluteAgainst(channel.image.url, channel.link))}</url>`);
-    lines.push(`      <title>${escapeXml(channel.image.title)}</title>`);
-    lines.push(`      <link>${escapeXml(absoluteAgainst(channel.image.link, channel.link))}</link>`);
-    if (channel.image.width !== undefined) lines.push(`      <width>${channel.image.width}</width>`);
-    if (channel.image.height !== undefined) lines.push(`      <height>${channel.image.height}</height>`);
-    lines.push(`    </image>`);
-  }
-  const channelAuthor = authorParts(channel.author);
-  if (channelAuthor.email) lines.push(`    <author>${escapeXml(channelAuthor.email)}</author>`);
+  lines.push(...rssImageLines(channel));
   return lines;
 }
 
-function rssItemLines(channel: FeedChannel, item: FeedItem): string[] {
+function rssItemLines(channel: FeedChannel, item: FeedItem, origin: string | undefined): string[] {
   const link = absoluteAgainst(item.link, channel.link);
   const guid = item.guid ?? link;
   const isPermaLink = guid === link || /^https?:\/\//i.test(guid) ? "true" : "false";
@@ -245,7 +260,7 @@ function rssItemLines(channel: FeedChannel, item: FeedItem): string[] {
   lines.push(`      <link>${escapeXml(link)}</link>`);
   lines.push(`      <guid isPermaLink="${isPermaLink}">${escapeXml(guid)}</guid>`);
   if (item.description) lines.push(`      <description>${escapeXml(item.description)}</description>`);
-  const content = resolvedContent(item, channel);
+  const content = resolvedContent(item, origin);
   if (content !== undefined) lines.push(`      <content:encoded>${cdata(content)}</content:encoded>`);
   for (const category of itemCategories(item)) lines.push(`      <category>${escapeXml(category)}</category>`);
   lines.push(...rssAuthorLines(item));
@@ -261,8 +276,9 @@ function rssItemLines(channel: FeedChannel, item: FeedItem): string[] {
 }
 
 export function rssFeed(channel: FeedChannel, items: readonly FeedItem[]): string {
+  const origin = originOf(channel.link);
   const lines = [...rssChannelLines(channel, items)];
-  for (const item of items) lines.push(...rssItemLines(channel, item));
+  for (const item of items) lines.push(...rssItemLines(channel, item, origin));
   lines.push(`  </channel>`, `</rss>`, ``);
   return lines.join("\n");
 }
@@ -278,18 +294,18 @@ function atomAuthorLines(author: FeedAuthor | undefined, indent: string): string
   return lines;
 }
 
-function atomEntryLines(channel: FeedChannel, item: FeedItem): string[] {
+function atomEntryLines(channel: FeedChannel, item: FeedItem, origin: string | undefined): string[] {
   const link = absoluteAgainst(item.link, channel.link);
   const published = itemPublished(item);
   const itemUpdated = item.updated ?? published;
   const lines: string[] = [`  <entry>`];
   lines.push(`    <id>${escapeXml(item.guid ?? link)}</id>`);
   lines.push(`    <title>${escapeXml(item.title)}</title>`);
-  lines.push(`    <link rel="alternate" href="${escapeXml(link)}" />`);
+  lines.push(`    <link rel="alternate" type="text/html" href="${escapeXml(link)}" />`);
   if (published) lines.push(`    <published>${escapeXml(isoDate(published))}</published>`);
   if (itemUpdated) lines.push(`    <updated>${escapeXml(isoDate(itemUpdated))}</updated>`);
   if (item.description) lines.push(`    <summary>${escapeXml(item.description)}</summary>`);
-  const content = resolvedContent(item, channel);
+  const content = resolvedContent(item, origin);
   if (content !== undefined) lines.push(`    <content type="html">${escapeXml(content)}</content>`);
   for (const category of itemCategories(item)) lines.push(`    <category term="${escapeXml(category)}" />`);
   lines.push(...atomAuthorLines(item.author, "    "));
@@ -303,22 +319,28 @@ function atomEntryLines(channel: FeedChannel, item: FeedItem): string[] {
 }
 
 export function atomFeed(channel: FeedChannel, items: readonly FeedItem[]): string {
+  const origin = originOf(channel.link);
+  const language = channel.language ?? channel.locale;
+  const feedOpen = language
+    ? `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${escapeXml(language)}">`
+    : `<feed xmlns="http://www.w3.org/2005/Atom">`;
   const lines: string[] = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
-    `<feed xmlns="http://www.w3.org/2005/Atom">`,
+    feedOpen,
     `  <id>${escapeXml(channel.link)}</id>`,
     `  <title>${escapeXml(channel.title)}</title>`,
-    `  <link rel="alternate" href="${escapeXml(channel.link)}" />`,
+    `  <link rel="alternate" type="text/html" href="${escapeXml(channel.link)}" />`,
   ];
   const selfUrl = channel.selfUrl ?? channel.feedUrl;
-  if (selfUrl) lines.push(`  <link rel="self" href="${escapeXml(absoluteAgainst(selfUrl, channel.link))}" />`);
+  if (selfUrl)
+    lines.push(
+      `  <link rel="self" type="application/atom+xml" href="${escapeXml(absoluteAgainst(selfUrl, channel.link))}" />`,
+    );
   if (channel.description) lines.push(`  <subtitle>${escapeXml(channel.description)}</subtitle>`);
   const updated = channel.updated ?? newestDate(items);
   if (updated) lines.push(`  <updated>${escapeXml(isoDate(updated))}</updated>`);
-  const language = channel.language ?? channel.locale;
-  if (language) lines.push(`  <language>${escapeXml(language)}</language>`);
   lines.push(...atomAuthorLines(channel.author, "  "));
-  for (const item of items) lines.push(...atomEntryLines(channel, item));
+  for (const item of items) lines.push(...atomEntryLines(channel, item, origin));
   lines.push(`</feed>`, ``);
   return lines.join("\n");
 }
@@ -359,15 +381,15 @@ export function feedItems(entries: readonly SiteEntry[], options: FeedItemsOptio
     .filter((entry) => !locale || entry.locales.includes(locale))
     .sort((a, b) => dateTime(b.date ?? b.updated) - dateTime(a.date ?? a.updated));
   const limited = options.limit !== undefined ? sorted.slice(0, options.limit) : sorted;
+  const origin = siteRef ? originOf(typeof siteRef === "string" ? siteRef : siteRef.url) : undefined;
   return limited.map((entry) => {
     const link = linkFor(entry);
     const html = htmlFor(entry, locale);
     const localizedBody = bodyFor(entry, locale);
     const content = html ?? (localizedBody !== "" ? localizedBody : undefined);
-    const origin = siteRef ? originOf(typeof siteRef === "string" ? siteRef : siteRef.url) : undefined;
     const resolvedContentValue = html && origin ? absolutizeHtml(html, origin, entry.path) : content;
-    return {
-      title: entry.title,
+    const item: FeedItem = {
+      title: entryTitle(entry, locale),
       link,
       guid: guidFor(entry),
       description: entry.description,
@@ -379,6 +401,8 @@ export function feedItems(entries: readonly SiteEntry[], options: FeedItemsOptio
       updated: entry.updated ?? entry.date,
       enclosure: entry.enclosure,
     };
+    if (html && origin) absolutizedItems.add(item);
+    return item;
   });
 }
 

@@ -93,12 +93,19 @@ describe("rewriteLucideImports", () => {
     );
   });
 
-  it("rewrites @lucide/svelte barrel imports when targeting Svelte", () => {
+  it("rewrites @lucide/svelte barrel imports including prefixed, suffixed, and renamed aliases", () => {
     const svelteRoot = join(kitRoot, "..", "brand-svelte");
     const svelteIcons = loadCoreLucideIcons("@lucide/svelte", svelteRoot);
-    const input = 'import { ArrowRight, Link as LinkIcon } from "@lucide/svelte";\n';
+    const input = 'import { ArrowRight, Link as LinkIcon, LucideCheck, CheckIcon, SortDesc } from "@lucide/svelte";\n';
     expect(rewriteLucideImports(input, svelteIcons, "@lucide/svelte")).toBe(
-      'import ArrowRight from "@lucide/svelte/icons/arrow-right";\nimport LinkIcon from "@lucide/svelte/icons/link";\n',
+      [
+        'import ArrowRight from "@lucide/svelte/icons/arrow-right";',
+        'import LinkIcon from "@lucide/svelte/icons/link";',
+        'import LucideCheck from "@lucide/svelte/icons/check";',
+        'import CheckIcon from "@lucide/svelte/icons/check";',
+        'import SortDesc from "@lucide/svelte/icons/sort-desc";',
+        "",
+      ].join("\n"),
     );
   });
 

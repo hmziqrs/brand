@@ -17,20 +17,27 @@ const pack = docsGuidePack(locale)?.upgrade;
 const sections = [
   { id: "moving-to-a-new-version", label: pack?.sections["moving-to-a-new-version"] ?? "Moving to a new version" },
   { id: "adopting-in-an-existing-app", label: pack?.sections["adopting-in-an-existing-app"] ?? "Adopting in an existing app" },
+  { id: "toolchain-and-performance", label: pack?.sections["toolchain-and-performance"] ?? "Toolchain and performance" },
   { id: "shader-textures", label: pack?.sections["shader-textures"] ?? "Shader textures" },
   { id: "direct-imports", label: pack?.sections["direct-imports"] ?? "Direct imports" },
 ];
 const movingBullets = pack?.movingBullets ?? [
   "Run it from the site's folder on a clean git tree. It uses Bun, and never commits or pushes.",
-  "It moves every @hmziqrs/brand-* package to the latest version, clears the build caches and refreshes the copied brand skills.",
+  "It moves every @hmziqrs/brand-* package to the latest version, clears the build caches, and refreshes the copied brand skills and their references/ files.",
   "It runs the type check, build, check and doctor, then lists what the new version rejects and the old one did not.",
   "Add --dry-run to print the steps and change nothing. It also works on a tree with changes.",
 ];
 const adoptingBullets = pack?.adoptingBullets ?? [
   "Install the kit package for your framework alongside @hmziqrs/brand-core and @hmziqrs/brand-check.",
-  "Run bunx hmziq-brand init to scaffold brand.config.ts, [fmt]/[lint] in bunfig.toml under Bun (or oxlint.config.ts and .oxfmtrc.json under Node), and AGENTS.md rules without overwriting an existing tsconfig.json.",
+  "Run bunx hmziq-brand init to scaffold brand.config.ts, [fmt]/[lint] in bunfig.toml under Bun (or oxlint.config.ts and .oxfmtrc.json under Node), AGENTS.md rules, and the bundled agent skills without overwriting an existing tsconfig.json.",
   "Add since in brand.config.ts or pass --since HEAD to hmziq-brand check so comments and suppressions report only new lines while existing files migrate incrementally.",
   "Run bunx hmziq-brand doctor to verify config, package versions, stylesheet, icons, sitemap, dark card color, tools and runtime.",
+];
+const toolchainBullets = pack?.toolchainBullets ?? [
+  'Move to tsrs@7.1.0 ("typescript": "npm:tsrs@7.1.0" plus root overrides), bun check, and [fmt]/[lint] in bunfig.toml, removing @astrojs/check, Go typescript, and standalone oxlint/oxfmt packages on Bun.',
+  'In Bun workspaces using Astro + tsrs, set linker = "hoisted" under [install] in bunfig.toml.',
+  'Add brandLucide({ packages: ["@lucide/svelte"] }) in SvelteKit vite.config.ts, exclude simple-icons from vite.optimizeDeps when installed, keep .woff/.woff2 out of assetsInlineLimit, and replace static og.png files with renderOgPng.',
+  "Update _headers with 2-year HSTS, Pagefind WASM ('wasm-unsafe-eval' + worker-src 'self'), img-src blob: for client-drawn previews, Firebase/Google Analytics hosts, ! Cache-Control / ! Content-Type detaches, stale-if-error, and immutable caching for /_brand/textures/*, /pagefind/*, and /_astro/* (or /_app/immutable/*) placed last.",
 ];
 ---
 
@@ -45,7 +52,11 @@ const adoptingBullets = pack?.adoptingBullets ?? [
     <Bullets items={adoptingBullets} />
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="shader-textures" title={sections[2].label} size="md" />
+    <SectionHead as="h2" id="toolchain-and-performance" title={sections[2].label} size="md" />
+    <Bullets items={toolchainBullets} />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="shader-textures" title={sections[3].label} size="md" />
     <Prose>
       {
         pack ? (
@@ -75,7 +86,7 @@ const adoptingBullets = pack?.adoptingBullets ?? [
     </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
-    <SectionHead as="h2" id="direct-imports" title={sections[3].label} size="md" />
+    <SectionHead as="h2" id="direct-imports" title={sections[4].label} size="md" />
     <Prose>
       {
         pack ? (

@@ -1,5 +1,4 @@
-import { toHex } from "./color.ts";
-import { themeColor } from "./palette.ts";
+import { color, readTheme, toHex } from "./color.ts";
 import { absoluteUrl, joinBase } from "./paths.ts";
 import { serializeJsonLd } from "./structured-data.ts";
 
@@ -38,6 +37,7 @@ export interface HeadPage {
   noindex?: boolean;
   robots?: string;
   locale?: string;
+  alternateLocales?: readonly string[];
   twitter?: HeadTwitter | false;
   feeds?: readonly HeadFeed[] | false;
   twins?: { md?: string; txt?: string } | false;
@@ -80,11 +80,45 @@ const feedTypes: Record<HeadFeedKind, string> = {
   text: "text/plain",
 };
 
+const themeColorsCache = new Map<string, { dark: string; light: string }>();
+const MAX_THEME_COLORS_CACHE = 16;
+
 export function themeColors(themeCss: string): { dark: string; light: string } {
-  return {
-    dark: toHex(themeColor(themeCss, "--background", "dark").rgb),
-    light: toHex(themeColor(themeCss, "--background", "light").rgb),
+  const hit = themeColorsCache.get(themeCss);
+  if (hit) return hit;
+  const parsed = readTheme(themeCss);
+  const colors = {
+    dark: toHex(color(parsed.dark, "background").rgb),
+    light: toHex(color(parsed.light, "background").rgb),
   };
+  if (themeColorsCache.size >= MAX_THEME_COLORS_CACHE) {
+    const oldest = themeColorsCache.keys().next().value;
+    if (oldest !== undefined) themeColorsCache.delete(oldest);
+  }
+  themeColorsCache.set(themeCss, colors);
+  return colors;
+}
+
+const OG_LOCALE_DEFAULTS: Record<string, string> = {
+  en: "en_US",
+  ar: "ar_AR",
+  zh: "zh_CN",
+};
+
+export function ogLocaleTag(locale: string | undefined, fallback?: string): string | undefined {
+  const raw = locale ?? fallback;
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.includes("_")) return trimmed;
+  const lower = trimmed.toLowerCase();
+  const mapped = OG_LOCALE_DEFAULTS[lower];
+  if (mapped) return mapped;
+  try {
+    const maximized = new Intl.Locale(trimmed).maximize();
+    if (maximized.region) return `${maximized.language}_${maximized.region}`;
+  } catch {}
+  return trimmed.replace(/-/g, "_");
 }
 
 export function twitterHandle(value: string | undefined | null): string | undefined {
@@ -223,6 +257,7 @@ function robotsFor(page: HeadPage): string {
 
 function canonicalFor(page: HeadPage, pageUrl: string, fromPage: Absolute): string | undefined {
   if (page.canonical === false) return undefined;
+  if (page.noindex && page.canonical === undefined) return undefined;
   return page.canonical ? fromPage(page.canonical) : pageUrl;
 }
 
@@ -238,6 +273,57 @@ function structured(page: HeadPage): readonly object[] {
   if (page.structuredData === undefined) return [];
   if (Array.isArray(page.structuredData)) return page.structuredData as readonly object[];
   return [page.structuredData];
+}
+
+function emitOpenGraph(
+  page: HeadPage,
+  site: HeadSite,
+  property: (prop: string, content: string | undefined) => void,
+  details: {
+    shareTitle: string | undefined;
+    description: string | undefined;
+    url: string;
+    image: HeadImage | undefined;
+  },
+): void {
+  const type = pick(page.type, "website");
+  property("og:type", type);
+  property("og:site_name", site.name);
+  property("og:title", details.shareTitle);
+  property("og:description", details.description);
+  property("og:url", details.url);
+  const activeLocale = pick(page.locale, site.locale);
+  property("og:locale", activeLocale);
+  for (const alt of page.alternateLocales ?? []) {
+    if (alt && alt !== activeLocale) property("og:locale:alternate", alt);
+  }
+  if (details.image) {
+    property("og:image", details.image.src);
+    property("og:image:width", String(details.image.width));
+    property("og:image:height", String(details.image.height));
+    property("og:image:type", imageTypeOf(details.image));
+    property("og:image:alt", details.image.alt);
+  }
+  if (type === "article") articleHead(page, property);
+}
+
+function emitTwitter(
+  page: HeadPage,
+  site: HeadSite,
+  named: (name: string, content: string | undefined) => void,
+  details: { shareTitle: string | undefined; description: string | undefined; image: HeadImage | undefined },
+): void {
+  named("twitter:card", cardFor(page, details.image));
+  if (page.twitter !== false) {
+    named("twitter:site", twitterHandle(pick(page.twitter?.site, site.twitter?.site)));
+    named("twitter:creator", twitterHandle(pick(page.twitter?.creator, site.twitter?.creator)));
+  }
+  named("twitter:title", details.shareTitle);
+  named("twitter:description", details.description);
+  if (details.image) {
+    named("twitter:image", details.image.src);
+    named("twitter:image:alt", details.image.alt);
+  }
 }
 
 export function headTags(page: HeadPage, site: HeadSite, ctx: HeadContext): HeadResult {
@@ -267,37 +353,17 @@ export function headTags(page: HeadPage, site: HeadSite, ctx: HeadContext): Head
     "data-light": ctx.colors.light,
   });
 
-  const type = pick(page.type, "website");
-  property("og:type", type);
-  property("og:site_name", site.name);
-  property("og:title", shareTitle);
-  property("og:description", description);
-  property("og:url", pick(canonical, pageUrl));
-  property("og:locale", pick(page.locale, site.locale));
-
-  const image = pageImage(page, site, fromPage, fromSite);
-  if (image) {
-    property("og:image", image.src);
-    property("og:image:width", String(image.width));
-    property("og:image:height", String(image.height));
-    property("og:image:type", imageTypeOf(image));
-    property("og:image:alt", image.alt);
-  }
-
-  if (type === "article") articleHead(page, property);
-
-  const xImage = xImageFor(page, site, fromPage, fromSite);
-  named("twitter:card", cardFor(page, xImage));
-  if (page.twitter !== false) {
-    named("twitter:site", twitterHandle(pick(page.twitter?.site, site.twitter?.site)));
-    named("twitter:creator", twitterHandle(pick(page.twitter?.creator, site.twitter?.creator)));
-  }
-  named("twitter:title", shareTitle);
-  named("twitter:description", description);
-  if (xImage) {
-    named("twitter:image", xImage.src);
-    named("twitter:image:alt", xImage.alt);
-  }
+  emitOpenGraph(page, site, property, {
+    shareTitle,
+    description,
+    url: pick(canonical, pageUrl) ?? pageUrl,
+    image: pageImage(page, site, fromPage, fromSite),
+  });
+  emitTwitter(page, site, named, {
+    shareTitle,
+    description,
+    image: xImageFor(page, site, fromPage, fromSite),
+  });
 
   for (const feed of feedLinks(page, site, fromPage, fromSite)) {
     link({ rel: "alternate", type: feedTypes[feed.kind], title: pick(feed.title, site.name), href: feed.href });

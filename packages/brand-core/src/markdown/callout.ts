@@ -62,10 +62,15 @@ type Callout = {
 };
 
 function mergeLeadText(first: Element) {
-  const [lead, next, ...rest] = first.children;
-  if (lead?.type !== "text" || next?.type !== "text") return;
-  first.children = [{ type: "text", value: lead.value + next.value }, ...rest];
-  mergeLeadText(first);
+  let count = 0;
+  let combined = "";
+  while (count < first.children.length) {
+    const child = first.children[count];
+    if (child?.type !== "text") break;
+    combined += child.value;
+    count++;
+  }
+  if (count > 1) first.children.splice(0, count, { type: "text", value: combined });
 }
 
 function calloutMatch(node: Element): Callout | undefined {

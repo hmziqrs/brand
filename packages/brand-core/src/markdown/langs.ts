@@ -1,4 +1,6 @@
 import type { LanguageInput } from "shiki/core";
+import { canonicalLang, isBrandLang, langAliases, type BrandLang, type LangAlias } from "./lang-loaders.ts";
+export { canonicalLang, isBrandLang, langAliases, type BrandLang, type LangAlias };
 import astro from "shiki/langs/astro.mjs";
 import bash from "shiki/langs/bash.mjs";
 import batch from "shiki/langs/batch.mjs";
@@ -69,39 +71,6 @@ export const brandLangGrammars = {
   regex,
 } as const;
 
-export type BrandLang = keyof typeof brandLangGrammars;
-
 export const brandLangNames: BrandLang[] = Object.keys(brandLangGrammars) as BrandLang[];
 
 export const brandLangs: LanguageInput[] = brandLangNames.map((name) => brandLangGrammars[name]);
-
-export const langAliases = {
-  sh: "bash",
-  shell: "bash",
-  zsh: "bash",
-  yml: "yaml",
-  md: "markdown",
-  ts: "typescript",
-  js: "javascript",
-  py: "python",
-  rs: "rust",
-  bat: "batch",
-  cmd: "batch",
-  ps1: "powershell",
-  txt: "plaintext",
-  text: "plaintext",
-  "": "plaintext",
-} as const;
-
-export type LangAlias = keyof typeof langAliases;
-
-export function canonicalLang(lang?: string | null): string {
-  const name = (lang ?? "").trim().toLowerCase();
-  if (Object.hasOwn(langAliases, name)) return langAliases[name as LangAlias];
-  return name;
-}
-
-export function isBrandLang(lang?: string | null): boolean {
-  const canonical = canonicalLang(lang);
-  return canonical !== "plaintext" && Object.hasOwn(brandLangGrammars, canonical);
-}

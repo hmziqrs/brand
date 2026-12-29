@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-astro",
-  "version": "0.6.6",
+  "version": "0.7.0",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration.",
   "homepage": "https://brand.hmziq.rs",
@@ -16,7 +16,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=24"
   },
   "type": "module",
   "keywords": [

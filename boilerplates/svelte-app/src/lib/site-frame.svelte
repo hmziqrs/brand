@@ -38,7 +38,7 @@
 	<LocaleSwitcher path={fullPath} locales={pageLocales} />
 {/snippet}
 
-<LocalizedHead path={page.url.pathname} locales={pageLocales} />
+<LocalizedHead path={page.url.pathname} locales={pageLocales} canonical={head === undefined} />
 
 <SiteLayout
 	head={head ?? { canonical: false, theme: false, pathname: page.url.pathname }}

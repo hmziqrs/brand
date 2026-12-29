@@ -29,7 +29,7 @@ export interface GuidePack {
     brandGuideTopics: { title: string; text: string; linkText: string | null }[];
     agentBullets: string[];
   };
-  install: { afterBuild: string };
+  install: { afterBuild: string; toolchainHeading: string; toolchainBullets: string[] };
   setup: { steps: Record<string, { text: string; where: string }> };
   config: {
     sections: Record<string, string>;
@@ -56,6 +56,7 @@ export interface GuidePack {
     sections: Record<string, string>;
     movingBullets: string[];
     adoptingBullets: string[];
+    toolchainBullets: string[];
     shaderIntro: string;
     shaderPlugin: string;
     directImports: string;
@@ -66,6 +67,8 @@ export interface GuidePack {
     llmsFullTxt: string;
     registryJson: string;
     commandLine: string;
+    skillsIntro: string;
+    skillBullets: string[];
     columns: { check: string; stops: string; where: string };
     checks: Record<string, { stops: string; where: string }>;
     toolsLine: string;

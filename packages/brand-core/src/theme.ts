@@ -33,125 +33,7 @@ export function resolveTheme(mode: ThemeMode, prefersDark: boolean): ResolvedThe
   return mode === "system" ? (prefersDark ? "dark" : "light") : mode;
 }
 
-const THEME_RUNTIME = `function themeRuntime(config) {
-  var w = window;
-  var doc = document;
-  if (w.__brandTheme) return;
-  var valid = function (value) {
-    return value === "dark" || value === "light" || value === "system";
-  };
-  var key = config && config.key ? config.key : "theme";
-  var fallback = config && valid(config.fallback) ? config.fallback : "dark";
-  var media = w.matchMedia ? w.matchMedia("(prefers-color-scheme: dark)") : null;
-  var read = function () {
-    try {
-      var stored = w.localStorage.getItem(key);
-      return valid(stored) ? stored : fallback;
-    } catch (_error) {
-      return fallback;
-    }
-  };
-  var write = function (value) {
-    try {
-      w.localStorage.setItem(key, value);
-    } catch (_error) {}
-  };
-  var mode = read();
-  var resolved = function () {
-    if (mode !== "system") return mode;
-    return media ? (media.matches ? "dark" : "light") : fallback === "light" ? "light" : "dark";
-  };
-  var swap = function (target, selector, attr, dark) {
-    var list = target.querySelectorAll(selector);
-    for (var i = 0; i < list.length; i++) {
-      var item = list[i];
-      if (!item) continue;
-      var value = item.getAttribute(dark ? "data-dark" : "data-light");
-      if (value && item.getAttribute(attr) !== value) item.setAttribute(attr, value);
-    }
-  };
-  var paint = function (target) {
-    var root = target && target.documentElement;
-    if (!root) return;
-    var current = resolved();
-    var dark = current === "dark";
-    root.classList.toggle("dark", dark);
-    root.style.colorScheme = current;
-    root.setAttribute("data-theme-mode", mode);
-    swap(target, "link[data-theme-favicon]", "href", dark);
-    swap(target, "meta[data-theme-color]", "content", dark);
-    var toggles = target.querySelectorAll("[data-theme-toggle]");
-    for (var i = 0; i < toggles.length; i++) {
-      var toggle = toggles[i];
-      if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
-    }
-  };
-  var apply = function () {
-    paint(doc);
-    doc.dispatchEvent(new CustomEvent("brand:theme-change", { detail: { mode: mode, resolved: resolved() } }));
-  };
-  var observed = null;
-  var observer =
-    typeof MutationObserver === "function"
-      ? new MutationObserver(function () {
-          paint(doc);
-        })
-      : null;
-  var watchHead = function () {
-    if (!observer || !doc.head || observed === doc.head) return;
-    observer.disconnect();
-    observed = doc.head;
-    observer.observe(observed, { childList: true });
-  };
-  w.__brandTheme = {
-    key: key,
-    fallback: fallback,
-    get: function () {
-      return { mode: mode, resolved: resolved() };
-    },
-  };
-  doc.addEventListener("brand:theme-set", function (event) {
-    var detail = event.detail;
-    var next = detail && detail.mode;
-    if (!valid(next)) return;
-    mode = next;
-    write(mode);
-    apply();
-  });
-  doc.addEventListener("astro:before-swap", function (event) {
-    var next = event.newDocument;
-    if (next) paint(next);
-  });
-  doc.addEventListener("astro:after-swap", function () {
-    watchHead();
-    apply();
-  });
-  if (doc.readyState === "loading")
-    doc.addEventListener("DOMContentLoaded", function () {
-      paint(doc);
-    });
-  if (media) {
-    var onSystem = function () {
-      if (mode === "system") apply();
-    };
-    if (media.addEventListener) media.addEventListener("change", onSystem);
-    else if (media.addListener) media.addListener(onSystem);
-  }
-  w.addEventListener("storage", function (event) {
-    if (event.key !== null && event.key !== key) return;
-    var next = read();
-    if (next === mode) return;
-    mode = next;
-    apply();
-  });
-  w.addEventListener("pageshow", function (event) {
-    if (!event.persisted) return;
-    mode = read();
-    apply();
-  });
-  watchHead();
-  apply();
-}`;
+const THEME_RUNTIME = `function themeRuntime(config) {var w=window,d=document;if(w.__brandTheme)return;var V=function(v){return v==="dark"||v==="light"||v==="system";},k=config&&config.key?config.key:"theme",fb=config&&V(config.fallback)?config.fallback:"dark",m=w.matchMedia?w.matchMedia("(prefers-color-scheme: dark)"):null,R=function(){try{var s=w.localStorage.getItem(k);return V(s)?s:fb;}catch(e){return fb;}},W=function(v){try{w.localStorage.setItem(k,v);}catch(e){}},mode=R(),res=function(){return mode!=="system"?mode:m?(m.matches?"dark":"light"):fb==="light"?"light":"dark";},sw=function(t,sel,a,dk){var l=t.querySelectorAll(sel),i=0,it,v;for(;i<l.length;i++){it=l[i];if(!it)continue;v=it.getAttribute(dk?"data-dark":"data-light");if(v&&it.getAttribute(a)!==v)it.setAttribute(a,v);}},swH=function(t,dk){sw(t,"link[data-theme-favicon]","href",dk);sw(t,"meta[data-theme-color]","content",dk);},pt=function(t){var r=t&&t.documentElement;if(!r)return;var c=res(),dk=c==="dark",p=dk?"true":"false",tg,i=0,it;if(r.classList.contains("dark")!==dk)r.classList.toggle("dark",dk);if(r.style.colorScheme!==c)r.style.colorScheme=c;if(r.getAttribute("data-theme-mode")!==mode)r.setAttribute("data-theme-mode",mode);swH(t,dk);tg=t.querySelectorAll("[data-theme-toggle]");for(;i<tg.length;i++){it=tg[i];if(it&&it.getAttribute("aria-pressed")!==p)it.setAttribute("aria-pressed",p);}},ap=function(){pt(d);d.dispatchEvent(new CustomEvent("brand:theme-change",{detail:{mode:mode,resolved:res()}}));},obs=null,mo=typeof MutationObserver==="function"?new MutationObserver(function(ms){var dk=res()==="dark",i=0,j,ns,n;for(;i<ms.length;i++){ns=ms[i].addedNodes;for(j=0;j<ns.length;j++){n=ns[j];if(n&&n.nodeType===1&&(n.hasAttribute("data-theme-favicon")||n.hasAttribute("data-theme-color"))){swH(d,dk);return;}}}}):null,wh=function(){if(!mo||!d.head||obs===d.head)return;mo.disconnect();obs=d.head;mo.observe(obs,{childList:true});};w.__brandTheme={key:k,fallback:fb,get:function(){return{mode:mode,resolved:res()};}};d.addEventListener("brand:theme-set",function(e){var nx=e.detail&&e.detail.mode;if(!V(nx))return;mode=nx;W(mode);ap();});d.addEventListener("astro:before-swap",function(e){if(e.newDocument)pt(e.newDocument);});d.addEventListener("astro:after-swap",function(){wh();ap();});if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){pt(d);});if(m){var os=function(){if(mode==="system")ap();};if(m.addEventListener)m.addEventListener("change",os);else if(m.addListener)m.addListener(os);}w.addEventListener("storage",function(e){if(e.key!==null&&e.key!==k)return;var nx=R();if(nx===mode)return;mode=nx;ap();});w.addEventListener("pageshow",function(e){if(!e.persisted)return;mode=R();ap();});wh();ap();}`;
 
 export function themeRuntime(config: ThemeConfig): void {
   installRuntime(config);
@@ -167,10 +49,85 @@ export function themeInitScript(config: ThemeConfig = {}): string {
 }
 
 function installRuntime(config: ThemeConfig): void {
-  const script = document.createElement("script");
-  script.textContent = themeInitScript(config);
-  document.head.appendChild(script);
-  script.remove();
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const w = window as RuntimeWindow;
+  if (w.__brandTheme) return;
+  const doc = document;
+  const key = config.key !== undefined && config.key !== "" ? config.key : themeDefaults.key;
+  const fallback = parseThemeMode(config.fallback) ?? themeDefaults.fallback;
+  const media = typeof w.matchMedia === "function" ? w.matchMedia("(prefers-color-scheme: dark)") : null;
+  const read = (): ThemeMode => {
+    try {
+      return parseThemeMode(w.localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const write = (value: ThemeMode) => {
+    try {
+      w.localStorage.setItem(key, value);
+    } catch {}
+  };
+  let mode: ThemeMode = read();
+  const resolved = (): ResolvedTheme =>
+    mode !== "system" ? mode : media ? (media.matches ? "dark" : "light") : fallback === "light" ? "light" : "dark";
+  const swap = (target: Document, selector: string, attr: string, dark: boolean) => {
+    for (const item of target.querySelectorAll(selector)) {
+      const value = item.getAttribute(dark ? "data-dark" : "data-light");
+      if (value && item.getAttribute(attr) !== value) item.setAttribute(attr, value);
+    }
+  };
+  const swapHead = (target: Document, dark: boolean) => {
+    swap(target, "link[data-theme-favicon]", "href", dark);
+    swap(target, "meta[data-theme-color]", "content", dark);
+  };
+  const paint = (target: Document) => {
+    const root = target.documentElement;
+    const current = resolved();
+    const dark = current === "dark";
+    const pressed = dark ? "true" : "false";
+    if (root.classList.contains("dark") !== dark) root.classList.toggle("dark", dark);
+    if (root.style.colorScheme !== current) root.style.colorScheme = current;
+    if (root.getAttribute("data-theme-mode") !== mode) root.setAttribute("data-theme-mode", mode);
+    swapHead(target, dark);
+    for (const toggle of target.querySelectorAll("[data-theme-toggle]")) {
+      if (toggle.getAttribute("aria-pressed") !== pressed) toggle.setAttribute("aria-pressed", pressed);
+    }
+  };
+  const apply = () => {
+    paint(doc);
+    doc.dispatchEvent(new CustomEvent<ThemeChangeDetail>(THEME_CHANGE, { detail: { mode, resolved: resolved() } }));
+  };
+  w.__brandTheme = { key, fallback, get: () => ({ mode, resolved: resolved() }) };
+  doc.addEventListener(THEME_SET, (event) => {
+    const next = parseThemeMode((event as CustomEvent<ThemeSetDetail>).detail?.mode);
+    if (!next) return;
+    mode = next;
+    write(mode);
+    apply();
+  });
+  doc.addEventListener("astro:before-swap", (event) => {
+    const next = (event as Event & { newDocument?: Document }).newDocument;
+    if (next) paint(next);
+  });
+  doc.addEventListener("astro:after-swap", apply);
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => paint(doc));
+  media?.addEventListener?.("change", () => {
+    if (mode === "system") apply();
+  });
+  w.addEventListener("storage", (event) => {
+    if (event.key !== null && event.key !== key) return;
+    const next = read();
+    if (next === mode) return;
+    mode = next;
+    apply();
+  });
+  w.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    mode = read();
+    apply();
+  });
+  apply();
 }
 
 const runtimeOf = (): ThemeRuntime | undefined =>

@@ -8,19 +8,23 @@ on:
       days:
         description: "Delete caches unused for this many days"
         type: string
-        default: "1"
+        default: "5"
       keep_bun:
         description: "Keep newest N bun-install caches"
         type: string
-        default: "1"
+        default: "3"
       keep_dist:
         description: "Keep newest N dist caches"
         type: string
-        default: "3"
+        default: "5"
       keep_site_dist:
         description: "Keep newest N site-dist caches"
         type: string
-        default: "2"
+        default: "3"
+      keep_tsbuildinfo:
+        description: "Keep newest N tsbuildinfo caches"
+        type: string
+        default: "5"
 
 permissions:
   actions: write
@@ -35,13 +39,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      DAYS: ${{ inputs.days || '1' }}
-      KEEP_BUN: ${{ inputs.keep_bun || '1' }}
-      KEEP_DIST: ${{ inputs.keep_dist || '3' }}
-      KEEP_SITE_DIST: ${{ inputs.keep_site_dist || '2' }}
+      DAYS: ${{ inputs.days || '5' }}
+      KEEP_BUN: ${{ inputs.keep_bun || '3' }}
+      KEEP_DIST: ${{ inputs.keep_dist || '5' }}
+      KEEP_SITE_DIST: ${{ inputs.keep_site_dist || '3' }}
+      KEEP_TSBUILDINFO: ${{ inputs.keep_tsbuildinfo || '5' }}
     steps:
       - run: |
-          for value in "$DAYS" "$KEEP_BUN" "$KEEP_DIST" "$KEEP_SITE_DIST"; do
+          for value in "$DAYS" "$KEEP_BUN" "$KEEP_DIST" "$KEEP_SITE_DIST" "$KEEP_TSBUILDINFO"; do
             if [[ ! "$value" =~ ^[0-9]+$ ]]; then
               echo "Invalid numeric input: $value" >&2
               exit 1
@@ -52,7 +57,8 @@ jobs:
               --argjson days "$DAYS" \
               --argjson keep_bun "$KEEP_BUN" \
               --argjson keep_dist "$KEEP_DIST" \
-              --argjson keep_site_dist "$KEEP_SITE_DIST" '
+              --argjson keep_site_dist "$KEEP_SITE_DIST" \
+              --argjson keep_tsbuildinfo "$KEEP_TSBUILDINFO" '
               def stale: (.lastAccessedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < (now - $days * 86400);
               def overflow($prefix; $keep):
                 sort_by(.lastAccessedAt) | reverse | map(select(.key | startswith($prefix))) | .[$keep:];
@@ -60,6 +66,7 @@ jobs:
                 + overflow("bun-++"; 0)
                 + overflow("dist-"; $keep_dist)
                 + overflow("site-dist-"; $keep_site_dist)
+                + overflow("tsbuildinfo-"; $keep_tsbuildinfo)
                 + map(select(stale)))
               | unique_by(.id)
               | .[]

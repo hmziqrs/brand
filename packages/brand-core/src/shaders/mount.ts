@@ -31,6 +31,8 @@ export type ShaderMountOptions = {
   onStatus?: (status: ShaderStatus, message: string) => void;
   onTime?: (time: number) => void;
   onExport?: (exportPng: ShaderExport | undefined) => void;
+  readOptions?: (paused: boolean) => ShaderRenderOptions;
+  onController?: (controller: { update: () => void } | undefined) => void;
 };
 
 type ShaderRoot = HTMLElement & { exportPng?: ShaderExport };
@@ -263,13 +265,20 @@ function animatedTurnedOn(records: MutationRecord[], shader: ShaderRoot): boolea
   );
 }
 
-export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptions): () => void {
-  const labels = options.labels;
+function shaderElements(root: HTMLElement) {
   const shader = root as ShaderRoot;
-  const image = shader.querySelector<HTMLImageElement>("[data-shader-poster]");
-  const canvas = shader.querySelector<HTMLCanvasElement>("[data-shader-canvas]");
-  const button = shader.querySelector<HTMLButtonElement>("[data-shader-pause]");
-  const badge = shader.querySelector<HTMLElement>("[data-shader-static]");
+  return {
+    shader,
+    image: shader.querySelector<HTMLImageElement>("[data-shader-poster]"),
+    canvas: shader.querySelector<HTMLCanvasElement>("[data-shader-canvas]"),
+    button: shader.querySelector<HTMLButtonElement>("[data-shader-pause]"),
+    badge: shader.querySelector<HTMLElement>("[data-shader-static]"),
+  };
+}
+
+export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptions): () => void {
+  const { labels } = options;
+  const { shader, image, canvas, button, badge } = shaderElements(root);
   const posters = readPosters(shader);
   const controller = new AbortController();
   const { signal } = controller;
@@ -277,7 +286,6 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
   let handle: ShaderHandle | undefined;
   let paused = false;
   let started = false;
-
   const setExport = (next: ShaderExport | undefined) => {
     shader.exportPng = next;
     options.onExport?.(next);
@@ -295,7 +303,7 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     report("fallback", text, cause);
   };
   const setPauseUi = () => pauseUi(button, paused, labels);
-  const renderOptions = () => shaderRenderOptions(shader, paused);
+  const renderOptions = () => (options.readOptions ? options.readOptions(paused) : shaderRenderOptions(shader, paused));
   const push = () => {
     if (!handle) return;
     try {
@@ -304,6 +312,7 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
       fail(detail(error, labels.invalidRecipe));
     }
   };
+  options.onController?.({ update: push });
   const swapPoster = () => swapPosterFor(shader, image, posters);
   const posterFailed = () => posterFails(shader, image, report, labels);
   const togglePause = () => {
@@ -348,15 +357,14 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     }
     push();
   });
-
   media.addEventListener("change", motionChanged);
   button?.addEventListener("click", togglePause);
   image?.addEventListener("error", posterFailed);
   watched.observe(shader, { attributes: true, attributeOldValue: true, attributeFilter: WATCHED });
   const observer = autoStart(shader, canvas, report, start, labels);
   if (image && image.complete && image.naturalWidth === 0 && image.getAttribute("src")) posterFailed();
-
   return () => {
+    options.onController?.(undefined);
     controller.abort();
     observer?.disconnect();
     watched.disconnect();

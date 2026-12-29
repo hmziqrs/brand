@@ -144,52 +144,107 @@ function normalizedPhrase(text: string): string {
   return rawWords(text).join(" ");
 }
 
-function tokenScore(query: string, fieldWords: readonly string[], weight: number): number {
-  const stemmedQuery = stem(query);
+type QueryToken = { raw: string; stemmed: string };
+type CompiledQuery = {
+  needNorm: string;
+  needQuery: string;
+  phraseNeedle: string;
+  tokens: readonly QueryToken[];
+  expanded: readonly string[];
+};
+
+function compileQuery(rawNeed: string, query: readonly string[]): CompiledQuery {
+  const tokens: QueryToken[] = query.map((raw) => ({ raw, stemmed: stem(raw) }));
+  const expanded: string[] = [];
+  for (const token of tokens) {
+    expanded.push(token.raw);
+    if (token.stemmed !== token.raw) expanded.push(token.stemmed);
+  }
+  const needQuery = query.join(" ");
+  return {
+    needNorm: normalizedPhrase(rawNeed),
+    needQuery,
+    phraseNeedle: query.length > 1 ? ` ${needQuery} ` : "",
+    tokens,
+    expanded,
+  };
+}
+
+function tokenScoreCompiled(token: QueryToken, fieldWords: readonly string[], weight: number): number {
   let best = 0;
   for (const word of fieldWords) {
-    if (word === query || word === stemmedQuery) return weight;
-    if (query.length >= 3 && (word.startsWith(query) || word.startsWith(stemmedQuery))) best = weight / 2;
+    if (word === token.raw || word === token.stemmed) return weight;
+    if (token.raw.length >= 3 && (word.startsWith(token.raw) || word.startsWith(token.stemmed))) best = weight / 2;
   }
   return best;
 }
 
-function textScore(query: readonly string[], text: string | null | undefined, weight: number): number {
+function tokenScore(query: string, fieldWords: readonly string[], weight: number): number {
+  return tokenScoreCompiled({ raw: query, stemmed: stem(query) }, fieldWords, weight);
+}
+
+const wordsCache = new Map<string, { fieldWords: readonly string[]; phrase: string }>();
+
+function fieldTokens(text: string): { fieldWords: readonly string[]; phrase: string } {
+  const hit = wordsCache.get(text);
+  if (hit !== undefined) return hit;
+  const split = rawWords(text);
+  const out = new Set<string>();
+  for (const word of split) {
+    out.add(word);
+    out.add(stem(word));
+  }
+  const joined = split.join("");
+  if (joined !== "" && split.length > 1) {
+    out.add(joined);
+    out.add(stem(joined));
+  }
+  for (let i = 0; i + 1 < split.length; i++) {
+    const pair = `${split[i]}${split[i + 1]}`;
+    out.add(pair);
+    out.add(stem(pair));
+  }
+  const entry = { fieldWords: [...out], phrase: ` ${split.join(" ")} ` };
+  wordsCache.set(text, entry);
+  return entry;
+}
+
+function textScore(q: CompiledQuery, text: string | null | undefined, weight: number): number {
   if (text === null || text === undefined || text === "") return 0;
-  const fieldWords = words(text);
+  const { fieldWords, phrase } = fieldTokens(text);
   let score = 0;
-  for (const word of query) score += tokenScore(word, fieldWords, weight);
-  const phrase = ` ${rawWords(text).join(" ")} `;
-  if (query.length > 1 && phrase.includes(` ${query.join(" ")} `)) score += weight * 2;
+  for (const token of q.tokens) score += tokenScoreCompiled(token, fieldWords, weight);
+  if (q.phraseNeedle !== "" && phrase.includes(q.phraseNeedle)) score += weight * 2;
   return score;
 }
 
-function keywordsScore(rawNeed: string, query: readonly string[], keywords: readonly string[] | undefined): number {
+const keywordCache = new Map<string, { termNorm: string; termTokens: readonly string[] }>();
+
+function compiledKeyword(term: string): { termNorm: string; termTokens: readonly string[] } {
+  const hit = keywordCache.get(term);
+  if (hit !== undefined) return hit;
+  const entry = { termNorm: normalizedPhrase(term), termTokens: queryWords(term) };
+  keywordCache.set(term, entry);
+  return entry;
+}
+
+function keywordsScore(q: CompiledQuery, keywords: readonly string[] | undefined): number {
   if (keywords === undefined || keywords.length === 0) return 0;
-  const needNorm = normalizedPhrase(rawNeed);
-  const needQuery = query.join(" ");
   let best = 0;
   for (const term of keywords) {
-    const termNorm = normalizedPhrase(term);
+    const { termNorm, termTokens } = compiledKeyword(term);
     if (termNorm === "") continue;
-    if (termNorm === needNorm || termNorm === needQuery) return 24;
-    if (needNorm.includes(termNorm) && termNorm.includes(" ")) {
+    if (termNorm === q.needNorm || termNorm === q.needQuery) return 24;
+    if (q.needNorm.includes(termNorm) && termNorm.includes(" ")) {
       best = Math.max(best, 20);
       continue;
     }
-    const termTokens = queryWords(term);
     if (termTokens.length <= 1) {
-      best = Math.max(best, textScore(query, term, 8));
+      best = Math.max(best, textScore(q, term, 8));
       continue;
     }
-    const matched = termTokens.filter(
-      (token) =>
-        tokenScore(
-          token,
-          query.flatMap((w) => [w, stem(w)]),
-          1,
-        ) > 0,
-    ).length;
+    let matched = 0;
+    for (const token of termTokens) if (tokenScore(token, q.expanded, 1) > 0) matched++;
     if (matched === termTokens.length) best = Math.max(best, 18);
     else if (matched >= 2) best = Math.max(best, matched * 6);
   }
@@ -269,10 +324,10 @@ function driverForReplaced(family: Family, name: string): string | null {
   return replaced === undefined ? null : driverFor(family, replaced);
 }
 
-function bestRecipe(query: readonly string[], recipes: readonly Recipe[]): { compose: string | null; score: number } {
+function bestRecipe(q: CompiledQuery, recipes: readonly Recipe[]): { compose: string | null; score: number } {
   let best = { compose: recipes[0]?.compose ?? null, score: 0 };
   for (const recipe of recipes) {
-    const score = textScore(query, recipe.need, 5) + textScore(query, recipe.compose, 3);
+    const score = textScore(q, recipe.need, 5) + textScore(q, recipe.compose, 3);
     if (score > best.score) best = { compose: recipe.compose, score };
   }
   return best;
@@ -287,7 +342,7 @@ function roleBonus(piece: Piece | null): number {
   return 0;
 }
 
-function familyEntries(rawNeed: string, query: readonly string[], family: Family): Entry[] {
+function familyEntries(q: CompiledQuery, family: Family): Entry[] {
   const primitive = primitiveOf(family) ?? null;
   const mapping = new Map<string | null, string[]>();
   for (const name of family.replaces) {
@@ -296,29 +351,27 @@ function familyEntries(rawNeed: string, query: readonly string[], family: Family
   }
   const keys: (string | null)[] = Object.keys(family.drivers);
   if (keys.length === 0 || mapping.has(null)) keys.push(null);
+  const indexKeywords = registryIndex().keywords;
+  const hasDrivers = Object.keys(family.drivers).length > 0;
   return keys.map((driver) => {
     const replaces = mapping.get(driver) ?? [];
-    const hasDrivers = Object.keys(family.drivers).length > 0;
     const driverRecipes = family.recipes.filter((recipe) =>
       driver === null
         ? !hasDrivers || (!recipe.compose.includes("driver=") && recipe.compose.includes(family.primitive))
         : recipe.compose.includes(`driver=${driver}`),
     );
-    const recipe = bestRecipe(query, driverRecipes);
+    const recipe = bestRecipe(q, driverRecipes);
     const use = driver === null ? undefined : family.drivers[driver];
     const label = driver === null ? family.primitive : `${family.primitive} driver=${driver}`;
-    const kw = [
-      ...(registryIndex().keywords[label] ?? []),
-      ...(driver === null ? (registryIndex().keywords[family.primitive] ?? []) : []),
-    ];
+    const kw = [...(indexKeywords[label] ?? []), ...(driver === null ? (indexKeywords[family.primitive] ?? []) : [])];
     const baseScore =
-      keywordsScore(rawNeed, query, kw) +
-      textScore(query, [family.family, family.primitive, driver ?? ""].join(" "), 10) +
-      Math.max(0, ...replaces.map((name) => textScore(query, name, 12))) +
-      textScore(query, use?.slot, 6) +
-      textScore(query, use?.use, 2) +
-      textScore(query, primitive?.visual, 1) +
-      textScore(query, primitive?.job, 2) +
+      keywordsScore(q, kw) +
+      textScore(q, [family.family, family.primitive, driver ?? ""].join(" "), 10) +
+      Math.max(0, ...replaces.map((name) => textScore(q, name, 12))) +
+      textScore(q, use?.slot, 6) +
+      textScore(q, use?.use, 2) +
+      textScore(q, primitive?.visual, 1) +
+      textScore(q, primitive?.job, 2) +
       recipe.score;
     return {
       label,
@@ -331,38 +384,45 @@ function familyEntries(rawNeed: string, query: readonly string[], family: Family
   });
 }
 
-function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
+let cachedSearchablePieces: Piece[] | undefined;
+
+function searchablePieces(): readonly Piece[] {
+  if (cachedSearchablePieces !== undefined) return cachedSearchablePieces;
   const index = registryIndex();
   const families = registryFamilies();
   const avoided = new Set(index.choices.flatMap((choice) => choice.avoid));
   const replaced = new Set(families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
   const familyPrimitives = new Set(families.map((family) => family.primitive.toLowerCase()));
-  return index.pieces
-    .filter((piece) => {
-      if (piece.role === "internal" || piece.role === "deprecated") return false;
-      if (forbiddenStock.has(piece.name) || avoided.has(piece.name)) return false;
-      if (replaced.has(piece.name.toLowerCase())) return false;
-      if (familyPrimitives.has(piece.name.toLowerCase())) return false;
-      if (piece.svelte?.import === null && piece.astro?.import === null) return false;
-      return true;
-    })
-    .map((piece) => {
-      const kw = registryIndex().keywords[piece.name];
-      const baseScore =
-        keywordsScore(rawNeed, query, kw) +
-        textScore(query, piece.name, 10) +
-        textScore(query, piece.visual, 1) +
-        textScore(query, piece.job, 2) +
-        textScore(query, piece.composes.join(" "), 1);
-      return {
-        label: piece.name,
-        primitive: piece,
-        replaces: [],
-        driver: null,
-        recipe: null,
-        score: baseScore > 0 ? baseScore + roleBonus(piece) : 0,
-      };
-    });
+  cachedSearchablePieces = index.pieces.filter((piece) => {
+    if (piece.role === "internal" || piece.role === "deprecated") return false;
+    if (forbiddenStock.has(piece.name) || avoided.has(piece.name)) return false;
+    if (replaced.has(piece.name.toLowerCase())) return false;
+    if (familyPrimitives.has(piece.name.toLowerCase())) return false;
+    if (piece.svelte?.import === null && piece.astro?.import === null) return false;
+    return true;
+  });
+  return cachedSearchablePieces;
+}
+
+function pieceEntries(q: CompiledQuery): Entry[] {
+  const indexKeywords = registryIndex().keywords;
+  return searchablePieces().map((piece) => {
+    const kw = indexKeywords[piece.name];
+    const baseScore =
+      keywordsScore(q, kw) +
+      textScore(q, piece.name, 10) +
+      textScore(q, piece.visual, 1) +
+      textScore(q, piece.job, 2) +
+      textScore(q, piece.composes.join(" "), 1);
+    return {
+      label: piece.name,
+      primitive: piece,
+      replaces: [],
+      driver: null,
+      recipe: null,
+      score: baseScore > 0 ? baseScore + roleBonus(piece) : 0,
+    };
+  });
 }
 
 function supportsFramework(entry: Entry, framework: Framework): boolean {
@@ -413,10 +473,8 @@ export function findMatches(
       .map((match) => (warning === null ? match : { ...match, warning: `${avoided}: ${warning}` }));
   const query = queryWords(need);
   if (query.length === 0) return [];
-  const ranked = [
-    ...registryFamilies().flatMap((family) => familyEntries(need, query, family)),
-    ...pieceEntries(need, query),
-  ]
+  const compiled = compileQuery(need, query);
+  const ranked = [...registryFamilies().flatMap((family) => familyEntries(compiled, family)), ...pieceEntries(compiled)]
     .filter((entry) => entry.score >= minimumScore && supportsFramework(entry, framework))
     .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
   const top = ranked[0]?.score ?? 0;

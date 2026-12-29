@@ -26,21 +26,32 @@ type InputDigest = { inputs: { path: string; sha256: string }[]; sha256: string 
 type PublicCopy = { id: string; from: string; to: string; files: string[] };
 
 const sha256 = (bytes: Uint8Array | string): string => createHash("sha256").update(bytes).digest("hex");
+const fileHashes = new Map<string, string>();
+const hashFile = (path: string): string => {
+  const hit = fileHashes.get(path);
+  if (hit !== undefined) return hit;
+  const h = sha256(readFileSync(path));
+  fileHashes.set(path, h);
+  return h;
+};
 const problems: string[] = [];
 const bytesMode = process.argv.includes("--bytes");
 
-function bytesProblems(target: Target, dir: string, fix: string): string[] {
+async function bytesProblems(target: Target, dir: string, fix: string): Promise<string[]> {
   const found: string[] = [];
   const tmp = mkdtempSync(join(tmpdir(), "check-assets-"));
   try {
-    const run = Bun.spawnSync(
+    const proc = Bun.spawn(
       [process.execPath, join(root, "scripts/assets/render-assets.ts"), "--only", target.id, "--emit", tmp],
       { stdout: "pipe", stderr: "pipe" },
     );
-    if (run.exitCode !== 0) {
-      found.push(
-        `${target.id}: the byte-compare re-render failed — ${run.stderr.toString().trim() || run.stdout.toString().trim() || "no output"}`,
-      );
+    const [stdout, stderr, exitCode] = await Promise.all([
+      new Response(proc.stdout).text(),
+      new Response(proc.stderr).text(),
+      proc.exited,
+    ]);
+    if (exitCode !== 0) {
+      found.push(`${target.id}: the byte-compare re-render failed — ${stderr.trim() || stdout.trim() || "no output"}`);
       return found;
     }
     const fresh = [...exportFiles(tmp)];
@@ -50,7 +61,7 @@ function bytesProblems(target: Target, dir: string, fix: string): string[] {
         found.push(`${target.id}: ${rel} renders here but isn't committed — ${fix}`);
         continue;
       }
-      if (sha256(readFileSync(committed)) !== sha256(readFileSync(join(tmp, rel)))) {
+      if (hashFile(committed) !== sha256(readFileSync(join(tmp, rel)))) {
         found.push(`${target.id}: ${rel} renders differently on this machine than the committed export — ${fix}`);
       }
     }
@@ -59,6 +70,8 @@ function bytesProblems(target: Target, dir: string, fix: string): string[] {
     rmSync(tmp, { recursive: true, force: true });
   }
 }
+
+const byteJobs: Promise<string[]>[] = [];
 
 for (const target of targets) {
   const fix = `run bun run render-assets --only ${target.id}`;
@@ -109,10 +122,12 @@ for (const target of targets) {
       continue;
     }
     const bytes = readFileSync(path);
+    const hash = sha256(bytes);
+    fileHashes.set(path, hash);
     const dims = dimensions(file.path, bytes);
     if (
       bytes.length !== file.bytes ||
-      sha256(bytes) !== file.sha256 ||
+      hash !== file.sha256 ||
       dims.width !== file.width ||
       dims.height !== file.height
     ) {
@@ -126,7 +141,11 @@ for (const target of targets) {
     }
   }
 
-  if (bytesMode) problems.push(...bytesProblems(target, dir, fix));
+  if (bytesMode) byteJobs.push(bytesProblems(target, dir, fix));
+}
+
+if (byteJobs.length) {
+  for (const found of await Promise.all(byteJobs)) problems.push(...found);
 }
 
 for (const copy of publicCopies as PublicCopy[]) {
@@ -142,7 +161,7 @@ for (const copy of publicCopies as PublicCopy[]) {
       problems.push(`${copy.id}: ${join(copy.to, file)} is missing — ${fix}`);
       continue;
     }
-    if (sha256(readFileSync(from)) !== sha256(readFileSync(to))) {
+    if (hashFile(from) !== hashFile(to)) {
       problems.push(`${copy.id}: ${join(copy.to, file)} doesn't match ${join(copy.from, file)} — ${fix}`);
     }
   }

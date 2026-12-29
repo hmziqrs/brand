@@ -15,9 +15,11 @@ export function slugifyName(name: string): string {
 }
 
 export function downloadBytes(bytes: Uint8Array, filename: string, mime: string): void {
-  const copy = new Uint8Array(bytes.byteLength);
-  copy.set(bytes);
-  const blob = new Blob([copy], { type: mime });
+  const part: BlobPart =
+    bytes.buffer instanceof ArrayBuffer && bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
+      ? (bytes as Uint8Array<ArrayBuffer>)
+      : new Uint8Array(bytes);
+  const blob = new Blob([part], { type: mime });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -78,6 +80,12 @@ export async function downloadIconPack(config: IconConfig): Promise<void> {
   const hasLightSwap = !isMaterialSurface(config.surface) && config.surface !== "brand";
   const swapSurface = config.surface === "light-tile" ? "dark-tile" : "light-tile";
 
+  const sameCircle = config.shape === "circle";
+  const sameRounded = config.shape === "rounded";
+  const selectedSvgPromise = buildStandaloneSvg(config, { size: 512 });
+  const icon512Promise = renderIconPng(config, { size: 512 });
+  const icon1024Promise = renderIconPng(config, { size: 1024 });
+
   const [
     selectedSvg,
     socialSvg,
@@ -96,17 +104,17 @@ export async function downloadIconPack(config: IconConfig): Promise<void> {
     android512,
     maskable512,
   ] = await Promise.all([
-    buildStandaloneSvg(config, { size: 512 }),
-    buildStandaloneSvg(config, { size: 512, shapeOverride: "circle" }),
+    selectedSvgPromise,
+    sameCircle ? selectedSvgPromise : buildStandaloneSvg(config, { size: 512, shapeOverride: "circle" }),
     buildStandaloneSvg(config, { size: 32, shapeOverride: "rounded" }),
     hasLightSwap
       ? buildStandaloneSvg(config, { size: 32, shapeOverride: "rounded", surfaceOverride: swapSurface })
       : Promise.resolve(null),
     renderIconPng(config, { size: 256 }),
-    renderIconPng(config, { size: 512 }),
-    renderIconPng(config, { size: 1024 }),
-    renderIconPng(config, { size: 512, shapeOverride: "circle" }),
-    renderIconPng(config, { size: 1024, shapeOverride: "circle" }),
+    icon512Promise,
+    icon1024Promise,
+    sameCircle ? icon512Promise : renderIconPng(config, { size: 512, shapeOverride: "circle" }),
+    sameCircle ? icon1024Promise : renderIconPng(config, { size: 1024, shapeOverride: "circle" }),
     renderIconPng(config, { size: 16, shapeOverride: "rounded" }),
     renderIconPng(config, { size: 32, shapeOverride: "rounded" }),
     renderIconPng(config, { size: 48, shapeOverride: "rounded" }),
@@ -116,7 +124,7 @@ export async function downloadIconPack(config: IconConfig): Promise<void> {
       scaleOverride: config.source === "svg" ? Math.min(config.svgScale, 0.66) : 0.4,
     }),
     renderIconPng(config, { size: 192, shapeOverride: "rounded" }),
-    renderIconPng(config, { size: 512, shapeOverride: "rounded" }),
+    sameRounded ? icon512Promise : renderIconPng(config, { size: 512, shapeOverride: "rounded" }),
     renderIconPng(config, {
       size: 512,
       shapeOverride: "square",

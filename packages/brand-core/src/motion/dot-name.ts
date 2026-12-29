@@ -50,6 +50,9 @@ export type DotLayout = { cols: number; rows: number; cells: DotCell[] };
 
 const GLYPH_ROWS = 9;
 const PAD = 1;
+const TAU = Math.PI * 2;
+const RAD = 4.5;
+const RAD2 = RAD * RAD;
 
 export function layoutWord(word: string, gap = 1): DotLayout {
   const chars = [...word.toLowerCase()];
@@ -107,57 +110,91 @@ type DotDraw = {
 
 const easeOut = (k: number) => 1 - Math.pow(1 - k, 3);
 
+function updateDotPhysics(d: Dot, reduced: boolean, px: number, py: number): boolean {
+  let tx = 0;
+  let ty = 0;
+  let tg = 0;
+  if (!reduced) {
+    const dx = d.hx + 0.5 - px;
+    const dy = d.hy + 0.5 - py;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < RAD2) {
+      const dist = Math.sqrt(d2);
+      const f = (1 - dist / RAD) ** 2;
+      const scale = (f * 0.7) / (dist || 1);
+      tx = dx * scale;
+      ty = dy * scale;
+      tg = f;
+    }
+  }
+  d.ox += (tx - d.ox) * 0.18;
+  d.oy += (ty - d.oy) * 0.18;
+  d.glow += (tg - d.glow) * 0.18;
+  return Math.abs(tx - d.ox) + Math.abs(ty - d.oy) + Math.abs(tg - d.glow) > 0.004;
+}
+
+function drawSpecialDots(
+  ctx: CanvasRenderingContext2D,
+  special: readonly number[],
+  baseRadius: number,
+  ink: string,
+  accent: string,
+): void {
+  for (let i = 0; i < special.length; i += 5) {
+    const cx = special[i] ?? 0;
+    const cy = special[i + 1] ?? 0;
+    const r = special[i + 2] ?? baseRadius;
+    const a = special[i + 3] ?? 1;
+    const glow = special[i + 4] ?? 0;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    ctx.fill();
+    if (glow > 0.02) {
+      ctx.globalAlpha = a * Math.min(1, glow * 1.4);
+      ctx.fillStyle = accent;
+      ctx.fill();
+    }
+  }
+}
+
+function dotFlight(d: Dot, t: number): [x: number, y: number, a: number] {
+  const lt = t - d.t0;
+  if (lt >= 900) return [d.hx, d.hy, 1];
+  if (lt < 0) return [d.sx, d.sy, 0];
+  const k = easeOut(lt / 900);
+  const a = k < 0.85 ? (Math.random() < 0.25 ? 0.25 : 0.55 + k * 0.4) : 1;
+  return [d.sx + (d.hx - d.sx) * k, d.sy + (d.hy - d.sy) * k, a];
+}
+
 function drawDots(state: DotDraw, now: number): boolean {
   const { ctx, canvas, dots, end, reduced, start, px, py, cell, ink, accent } = state;
   const t = start < 0 ? (reduced ? end : 0) : now - start;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   let busy = t < end;
-  const RAD = 4.5;
+  const special: number[] = [];
+  const baseRadius = cell * 0.36;
+  const canBatch = typeof ctx.moveTo === "function";
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = ink;
+  if (canBatch) ctx.beginPath();
   for (const d of dots) {
-    let tx = 0;
-    let ty = 0;
-    let tg = 0;
-    if (!reduced) {
-      const dx = d.hx + 0.5 - px;
-      const dy = d.hy + 0.5 - py;
-      const dist = Math.hypot(dx, dy);
-      if (dist < RAD) {
-        const f = (1 - dist / RAD) ** 2;
-        tx = (dx / (dist || 1)) * f * 0.7;
-        ty = (dy / (dist || 1)) * f * 0.7;
-        tg = f;
-      }
-    }
-    d.ox += (tx - d.ox) * 0.18;
-    d.oy += (ty - d.oy) * 0.18;
-    d.glow += (tg - d.glow) * 0.18;
-    if (Math.abs(tx - d.ox) + Math.abs(ty - d.oy) + Math.abs(tg - d.glow) > 0.004) busy = true;
-
-    let x = d.hx;
-    let y = d.hy;
-    let a = 1;
-    const lt = t - d.t0;
-    if (lt < 900) {
-      const k = easeOut(Math.max(0, lt) / 900);
-      x = d.sx + (d.hx - d.sx) * k;
-      y = d.sy + (d.hy - d.sy) * k;
-      a = lt < 0 ? 0 : k < 0.85 ? (Math.random() < 0.25 ? 0.25 : 0.55 + k * 0.4) : 1;
-    }
-    x += d.ox;
-    y += d.oy;
+    if (updateDotPhysics(d, reduced, px, py)) busy = true;
+    const [x, y, a] = dotFlight(d, t);
     if (a <= 0) continue;
-    const r = cell * 0.36 * (1 + d.glow * 0.25);
-    ctx.globalAlpha = a;
-    ctx.fillStyle = ink;
-    ctx.beginPath();
-    ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, r, 0, Math.PI * 2);
-    ctx.fill();
-    if (d.glow > 0.02) {
-      ctx.globalAlpha = a * Math.min(1, d.glow * 1.4);
-      ctx.fillStyle = accent;
-      ctx.fill();
+    const cx = (x + d.ox + 0.5) * cell;
+    const cy = (y + d.oy + 0.5) * cell;
+    const r = baseRadius * (1 + d.glow * 0.25);
+    if (canBatch && a === 1 && d.glow <= 0.02) {
+      ctx.moveTo(cx + r, cy);
+      ctx.arc(cx, cy, r, 0, TAU);
+    } else {
+      special.push(cx, cy, r, a, d.glow);
     }
   }
+  if (canBatch) ctx.fill();
+  drawSpecialDots(ctx, special, baseRadius, ink, accent);
   ctx.globalAlpha = 1;
   return busy;
 }
@@ -210,8 +247,14 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
   let cell = 1;
   let px = -1e5;
   let py = -1e5;
+  let visible = true;
+  let rect: DOMRect | undefined;
+  const invalidateRect = () => {
+    rect = undefined;
+  };
 
   const size = () => {
+    invalidateRect();
     const w = canvas.clientWidth;
     if (!w) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -227,14 +270,14 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
   };
   const loop = (now: number) => {
     raf = 0;
-    if (document.hidden) return;
+    if (document.hidden || !visible) return;
     raf = draw(now) ? requestAnimationFrame(loop) : 0;
   };
   const kick = () => {
-    if (!raf && !document.hidden) raf = requestAnimationFrame(loop);
+    if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop);
   };
   const onVisibility = () => {
-    if (!document.hidden && start >= 0) kick();
+    if (!document.hidden && visible && start >= 0) kick();
   };
 
   size();
@@ -246,8 +289,11 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
   });
   ro.observe(canvas);
   const io = new IntersectionObserver((entries) => {
-    if (start < 0 && !reduced && entries.some((e) => e.isIntersecting)) {
+    visible = entries.some((e) => e.isIntersecting);
+    if (visible && start < 0 && !reduced) {
       start = performance.now();
+      kick();
+    } else if (visible && start >= 0) {
       kick();
     }
   });
@@ -255,7 +301,8 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
 
   const zone = canvas.closest("[data-pointer-host]") ?? canvas.closest("section") ?? canvas;
   const move = (e: Event) => {
-    const r = canvas.getBoundingClientRect();
+    if (!visible || document.hidden) return;
+    const r = rect ?? (rect = canvas.getBoundingClientRect());
     if (!r.width || !r.height) return;
     px = (((e as PointerEvent).clientX - r.left) / r.width) * C;
     py = (((e as PointerEvent).clientY - r.top) / r.height) * R;
@@ -266,9 +313,11 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
     kick();
   };
   if (!reduced) {
-    zone.addEventListener("pointermove", move);
-    zone.addEventListener("pointerleave", leave);
+    zone.addEventListener("pointerenter", invalidateRect, { passive: true });
+    zone.addEventListener("pointermove", move, { passive: true });
+    zone.addEventListener("pointerleave", leave, { passive: true });
   }
+  window.addEventListener("scroll", invalidateRect, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
   const off = onThemeChange(() => {
     readColors();
@@ -279,7 +328,9 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
     ro.disconnect();
     io.disconnect();
     off();
+    window.removeEventListener("scroll", invalidateRect);
     document.removeEventListener("visibilitychange", onVisibility);
+    zone.removeEventListener("pointerenter", invalidateRect);
     zone.removeEventListener("pointermove", move);
     zone.removeEventListener("pointerleave", leave);
   };

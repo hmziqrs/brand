@@ -2,6 +2,8 @@ import { PassThrough } from "node:stream";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { describe, expect, it } from "bun:test";
 import { brandTextures, materialInSource, missingTextures, textureFiles, type BrandVitePlugin } from "../src/vite";
+import { shaderLooks } from "../src/shaders/catalog";
+import { shaderLookIds } from "../src/shaders/look-ids";
 
 type Middleware = (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => void;
 
@@ -97,6 +99,10 @@ describe("brandTextures", () => {
     expect(brandTextures({ path: "assets/tex/" }).config?.().define).toEqual({
       __BRAND_TEXTURES_PATH__: JSON.stringify("assets/tex/"),
     });
+  });
+
+  it("keeps shaderLookIds in sync with shaderLooks", () => {
+    expect([...shaderLookIds].toSorted()).toEqual(shaderLooks.map((look) => look.id).toSorted());
   });
 
   it("keeps _brand/textures/ when no path is given", async () => {

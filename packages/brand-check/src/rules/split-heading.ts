@@ -1,14 +1,13 @@
 import { blankComments } from "../classes.ts";
 import { lineAt } from "../files.ts";
+import { readTagEnd, voidTags } from "../markup.ts";
 import type { Finding } from "../types.ts";
-import { readTagEnd } from "./controls.ts";
 
 export const splitHeadingMessage =
   "heading on the left with its text on the right; stack them, with the heading above its content";
 
 type Tag = { name: string; attrs: string; at: number; end: number; children: Tag[]; parent: Tag | null };
 
-const voidTags = new Set(["br", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "col"]);
 const headingTags = new Set(["h1", "h2", "h3"]);
 const headingParts = new Set(["SectionHead", "AccentTitle"]);
 const cardParts = [
@@ -154,7 +153,7 @@ function blankCode(file: string, source: string): string {
 }
 
 export function splitHeading(file: string, source: string): Finding[] {
-  if (!/\.(?:svelte|astro)$/.test(file)) return [];
+  if (!/\.(?:svelte|astro)$/.test(file) || !source.includes("grid-cols-")) return [];
   const clean = blankCode(file, blankComments(file, source));
   return withInner(parseTags(clean))
     .filter((tag) => isSplit(tag, clean))

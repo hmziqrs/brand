@@ -1,12 +1,11 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "a8f6df2360459ac63ffb4814e1c1575b97b1f2884e849616ea03c7587daf355f",
+  "digest": "69c37c98afc0a8ee033da347fce4aecb7c383f86cd57759c3fb4cdbfb6942fcc",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
-    "png-to-ico": "3.0.2",
-    "pngjs": "7.0.0",
+    "ico-encoder": "brand-core/buildIco",
     "sharp": "0.35.6",
     "libvips": "8.18.8"
   },
@@ -119,10 +118,6 @@
   },
   "inputs": [
     {
-      "path": "assets/fonts/jetbrains-mono-latin-400-normal.ttf",
-      "sha256": "473c93ad62d89abd8431c8f5d744c83fe2e3f87d05b2f80c06355f240058d813"
-    },
-    {
       "path": "assets/fonts/onest-latin-400-normal.ttf",
       "sha256": "a04475f4d20e438b98a17210b3a6f22a5a7379381ac5ce0c8684252e094ba2bb"
     },
@@ -144,7 +139,7 @@
     },
     {
       "path": "assets/social/source/parts.ts",
-      "sha256": "92bff1f19cd4d44a6c23c148e948c9c7ee679c13d4e337be2dbaee290589a7b8"
+      "sha256": "b0b1869e3cb3bfa50e15a6e90358556a6f059d63338244b18b0c669d4bee47af"
     },
     {
       "path": "assets/social/source/post-cover.ts",
@@ -156,11 +151,11 @@
     },
     {
       "path": "assets/social/source/signed.ts",
-      "sha256": "cd07667005d8296a4964b89d60c1bf51b5f21d5d2769b5b40accf9a75ed5d66d"
+      "sha256": "a6e00f54daf092885eec30ff633619ad08d9cf459f0a9bc7d13aea999386bbeb"
     },
     {
       "path": "assets/social/source/site-cover.ts",
-      "sha256": "1b94588700494070e730d3c36ac4a6c230b1a9b7871806ab43f2edaef01de33d"
+      "sha256": "f1f65fe3b6ec8febb885d54a3a2a5c1e140537e416e1408b9cd916ce1320d765"
     },
     {
       "path": "assets/social/source/thumbnail.ts",
@@ -168,7 +163,7 @@
     },
     {
       "path": "packages/brand-core/palette.css",
-      "sha256": "c1f0e813fc9322c8f8c22c245920b477544c5677b0c92bb0033400f14ec0e25c"
+      "sha256": "162ad43cce466c44c53f16fb0a17e4e5f3ab21a017b8d91f02809bc6f34e85c0"
     },
     {
       "path": "packages/brand-core/rings.css",
@@ -176,67 +171,15 @@
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "032a299729d53cd3d5e24e754f8acc565016484f604a8d1107c744edf77e9390"
+      "sha256": "c7736b9a165c1dfa083363f2c565413bd9378fdade43551342fe4cb3d855417c"
+    },
+    {
+      "path": "packages/brand-core/src/icon-pack.ts",
+      "sha256": "06c490a57721351e78bbcac95f040e4a2ff2abd68b02a38ec42d24a3d7871be7"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
       "sha256": "8b712165e9bab39162ad19dcbf42be35e0b796e4b0191dc91f2c18b75cd3c752"
-    },
-    {
-      "path": "packages/brand-core/src/motion/book.ts",
-      "sha256": "da0cf2b5de7e51c5a05f4e2872e425674c95a844a9c382f6df2fc768a43ec965"
-    },
-    {
-      "path": "packages/brand-core/src/motion/canvas.ts",
-      "sha256": "cdd4d7fac62c89654b0e848c6731564df9da13027cbe7b0b4debb176ddba6de2"
-    },
-    {
-      "path": "packages/brand-core/src/motion/contour-field.ts",
-      "sha256": "01ed1471772c45247792ab24ad0bdf960fefb198d9b5f2abf94e1ef0e513fa5f"
-    },
-    {
-      "path": "packages/brand-core/src/motion/diagonal-hatch.ts",
-      "sha256": "25db5ceffc617990bc635d63651e97084b3f7eeade41b2cf3341dd7806e0d2e9"
-    },
-    {
-      "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "d931b50125b15768fbb342bf991c16c6da459b7c8b8cf690107227e8bf5b63c6"
-    },
-    {
-      "path": "packages/brand-core/src/motion/dot-field.ts",
-      "sha256": "4a8806b2c7944734b86395fe254f23c4d0b796ec774c96a9dbbd9010919eb5fa"
-    },
-    {
-      "path": "packages/brand-core/src/motion/dot-name.ts",
-      "sha256": "454ea9fc748a94ed193429fc0904e90f09fc8581c05ae9f40caa8769a262a48b"
-    },
-    {
-      "path": "packages/brand-core/src/motion/flow-wires.ts",
-      "sha256": "6f55c39907bdb97a45ab36d9307d9f79ef18a5c47531e629a8fa9a5828ce0870"
-    },
-    {
-      "path": "packages/brand-core/src/motion/heat-field.ts",
-      "sha256": "5e504d1ee14bbaad07756668355d03e5171b183c4fe5aafcb45e089570be2c76"
-    },
-    {
-      "path": "packages/brand-core/src/motion/line-art-kinds.ts",
-      "sha256": "f7369075bf4167a77aeb23b05cef2562c42b4f1deb2dcc65b096397626da8a57"
-    },
-    {
-      "path": "packages/brand-core/src/motion/line-art.ts",
-      "sha256": "2256399d1c343803a22e9052cf157c7eabbbc367223dbdf014428e9d7c55117d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/release-loop.ts",
-      "sha256": "1ce23ae4a583bbb1ba885bf2b928feac04a74712403aadcb4adf2cc2b72572e2"
-    },
-    {
-      "path": "packages/brand-core/src/motion/resolve-title.ts",
-      "sha256": "c1685114fe2bf80c9c2ff7df0e6a1f904bef73745eee03c3a5829f5921bd5ba1"
-    },
-    {
-      "path": "packages/brand-core/src/motion/ring-field.ts",
-      "sha256": "792e12089493343f3543316c8472399da44937f97c3f4c7b9e72f71d9f8a4a59"
     },
     {
       "path": "packages/brand-core/src/motion/ring-shapes.ts",
@@ -247,407 +190,339 @@
       "sha256": "de2938359f1df459951450bdfaa8a9c03fb19bc16b531b6e0e0ba39d4336e873"
     },
     {
-      "path": "packages/brand-core/src/motion/scenes/blocks.ts",
-      "sha256": "31f1d9f29933168625b39266e637e1890c931016fcb36998615d77bb1865cac5"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/coins.ts",
-      "sha256": "34a30112ede5e4c619b801a8186787612e3eaf2f7d166c2093ea50d5a53476dd"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/emblem.ts",
-      "sha256": "6751de5a7b7a930fcfe3730037d0048144db1dfef7f5a87c58e88c02e61af28d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/helix.ts",
-      "sha256": "7aa57d6150d92ad02d6ae52a9778f775f1bc25cf1a6bc2356d338e0b48133331"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "b0683abfcd4efe7d59e58b225e2e406e49e618353ef7e374a45928a6ef75f415"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/lattice.ts",
-      "sha256": "02fe3c600e402a32527bac1e05edb073a8fa96c71a6b5ec0b1d1aec3c406c299"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/layers.ts",
-      "sha256": "bb2677475a9f5d2883a9a7f8ef049553530a250c6feed09ee2e0d4f813fd0ee6"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/network.ts",
-      "sha256": "6e18e6dda0e4a78f60c6161bbb504a3486b394f4ed6be5d9cc015a1120e202cc"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/stage.ts",
-      "sha256": "ea51c36cf458dfc653c8beeb26d463ac8c34bd87a494316e0dc06d94d2fbefc3"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/support.ts",
-      "sha256": "58dea43cf9d12222a49e9b3ba14935a3ffb6f536d494dc2e69d7a8d3fbf9cb4d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/thread.ts",
-      "sha256": "a53b5bf031b9bb61f5076d11ddacfbf724445cd099785bcca31b5c6397f7e8f3"
-    },
-    {
-      "path": "packages/brand-core/src/motion/scenes/tiles.ts",
-      "sha256": "7cc219d6825e2363d1ef2fc2b73339300f274a2f73154bcc86725d79a34ae58d"
-    },
-    {
-      "path": "packages/brand-core/src/motion/wash-glow.ts",
-      "sha256": "4ec0ba4b27c4577966ecf6102fa02f75dd5ea85567f19df8c88736d06a59a87b"
-    },
-    {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "4749c3ce187eff0c3c76ad6bc662bff1d844b37701e1c94a27c125274ccb7836"
+      "sha256": "0de72fa91ec804380bbc3fdc789b7bb18eda6ce36066cf3c069234df16dd513a"
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "1b33cbedc5ffec16942ec11f0f590b084ab36c72fb01f7824770835e0e6ae689"
+      "sha256": "71fc828a02c736c1bec5a53bbde5012de3572268d944ac85cde24877ecfd3694"
     },
     {
       "path": "packages/brand-core/theme.css",
       "sha256": "19f473c00e7b7e2cb7385bc99a02db494a6a4a3f83b94e6bf72aed59b1cbe77d"
     },
     {
-      "path": "packages/brand-textures/shader-textures/brushed-alloy-480.webp",
-      "sha256": "b978e9f6d95c817d0e83b8785c2c1495d53450b7dfba4a96baa2079e1d4ba101"
-    },
-    {
-      "path": "packages/brand-textures/shader-textures/carbon-twill-480.webp",
-      "sha256": "ce595223e156afa78750f84bcedb41fa35377bd26ff8f2a1df2b439953e5dab1"
-    },
-    {
-      "path": "packages/brand-textures/shader-textures/copper-sweep-480.webp",
-      "sha256": "a2130fa3b716c67f93af9c12bc3ef43844297bdca75622eb6506310ea3b433d8"
-    },
-    {
-      "path": "packages/brand-textures/shader-textures/oxide-bloom-480.webp",
-      "sha256": "879381adb98919e6aa28da4c8ee4565654f3b8ba97f11307f84d85ab19777804"
-    },
-    {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "e49aed90f150f3c2eb12a41f704b03f8e85a4ce9e475a3a7222b37ff9adcb87a"
+      "sha256": "d4ae567d8f1c264de7417356f9d71add6c286021a177f83efa219ea081b5a64d"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "904678e156044dcff03d1f5895ba0f36dbcd1512a1b4d0e137f9bf7e85da468c"
+      "sha256": "ec2895a5c6a3c8f788d812a06220196f57c8f891f7b978d3f91980af23199385"
     }
   ],
   "files": [
     {
       "path": "sites/hmziq/og-1200x630.png",
-      "sha256": "b0b669986da6b5942bbeffe9ec9a3aa08a7a32015547070579e945df0b2fb534",
-      "bytes": 36018,
+      "sha256": "6c86d01c1fd6a7e71da3f4d8e2e4dd8973144e99a4a7b6537e8e5438df8f21b5",
+      "bytes": 12598,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/hmziq/x-1200x675.png",
-      "sha256": "c6187dd6141d17ea902f1b3fd314e961374acb260d8ccf8189af97fa02701ea7",
-      "bytes": 36262,
+      "sha256": "fc7567249af9b7db2d3b27bd6b17fde39ae228343c51037a043928f14a6b0022",
+      "bytes": 12721,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/blog/og-1200x630.png",
-      "sha256": "bb42cd4e64575a445ba0e1a5015045a59de6a75c255a81d5c4f7c15db2880649",
-      "bytes": 24626,
+      "sha256": "d929911f569b6758a03e97216b58b18bd3f54c3d3294bd155b78e2c0bd0b7d2b",
+      "bytes": 8593,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/blog/x-1200x675.png",
-      "sha256": "2888d847d0be0e2c69b21f3c0fc2325b2bcdbb122e3e6913e4fd290f8b51527a",
-      "bytes": 24979,
+      "sha256": "71c9a648245b1b439c82850aae20592ab90d72ec812582c0046f34560f2249c5",
+      "bytes": 8688,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/labs/og-1200x630.png",
-      "sha256": "93e86f7be223ea9672af310f307b015969f8def5f5ace096b4f5f12b5d60c6ce",
-      "bytes": 20690,
+      "sha256": "ce2a568c7bfc25059179045e2c545c566b39530bcb23148c893740beb2165a64",
+      "bytes": 6992,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/labs/x-1200x675.png",
-      "sha256": "c3fd21931f75736d3505bffb73a0c8257e51a56853dfbf6128bc774a631d84ef",
-      "bytes": 21093,
+      "sha256": "9474388e007b076d7d08e4655498eeb93437a620253936fa9b07aa4f56fa8f89",
+      "bytes": 7048,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/freeoxide/og-1200x630.png",
-      "sha256": "e85cc665f4bce4039b2c77a7e87293b1c889895d6cda155b62fc842aa7f553a1",
-      "bytes": 30672,
+      "sha256": "e54773ee03b7b5bee8696d6cde3283ed6fad01ceff0606d6bee87a1f879c0c4e",
+      "bytes": 10925,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/freeoxide/x-1200x675.png",
-      "sha256": "2d2a5904c7b5f53067a3ac0e65a4dd74f0d041f4f30723b35bd45873ff8e87d1",
-      "bytes": 31227,
+      "sha256": "1093b236e418d8088cfc579ec72aa7deba14d71a73423f47275269ab3bb5812c",
+      "bytes": 11036,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/gpui-starter/og-1200x630.png",
-      "sha256": "de86a3f15e82412e35aa0add8a51465584b512df172ff2cc22984721228bd5c3",
-      "bytes": 38471,
+      "sha256": "0943fe46e2173486f0b6803cc200275025429ae362c2ad9e1665009405afb4d8",
+      "bytes": 13839,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/gpui-starter/x-1200x675.png",
-      "sha256": "791de1e210137afd7f3dc9ec0a1624b6be65c978e54a2e5afce899a0d62a1632",
-      "bytes": 38911,
+      "sha256": "099de707ba6fa0dc72b1e8213b274527b3800f96f07fae68cf91337f62f2d064",
+      "bytes": 13939,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/gpui-query/og-1200x630.png",
-      "sha256": "a8a5b1d6c9b2decd7df93a938f1b7488f5d3886df69a4f412f18e076295f27ca",
-      "bytes": 39569,
+      "sha256": "216b71df727e4711481e33873cbc6955011453524073335e1dba7cc410c8a030",
+      "bytes": 13692,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/gpui-query/x-1200x675.png",
-      "sha256": "02adeb3440af49130471e9d12b7c694dc284f2ec4d4a6e51926f5cb2dd181524",
-      "bytes": 39994,
+      "sha256": "6c009152c9651ba28d28fbe5931417da8f7a83b6a7937b566b54c30329750754",
+      "bytes": 13777,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/gpui-form/og-1200x630.png",
-      "sha256": "ecde3c1e2319b19b72c343e841cdfe930565974dc5dcb2385ff370c4270621b5",
-      "bytes": 23595,
+      "sha256": "f5ac98216686d7213fa9c1231ed9fd0b5ec8cbdd8b7b3d59249facf18869755c",
+      "bytes": 8065,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/gpui-form/x-1200x675.png",
-      "sha256": "155474968271f387d3ffceb513daf4f5b7c774ebf348b22c1d5b7826c5bb6ebc",
-      "bytes": 23907,
+      "sha256": "bba6a49694badb55561705b706c7800264e8a03fff6e531e2ac15a21620bf014",
+      "bytes": 8029,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/claude-multi/og-1200x630.png",
-      "sha256": "7cc0c3e54f23dea340b4f65294d647adfc1de24a6e3fbfb16857473f11073b62",
-      "bytes": 31385,
+      "sha256": "7b413ca015c51736293eb48970e648a2baf2e05531da3656e77dff908b857f41",
+      "bytes": 11316,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/claude-multi/x-1200x675.png",
-      "sha256": "a1d557ca08baabb87b35d508d99a61d31cff1de17f508411c47666f55db4e3f9",
-      "bytes": 31638,
+      "sha256": "de29d2a75453f1bb96a8e7f385a0930678ae052db682bcea4ba0bf4ede0dd76c",
+      "bytes": 11397,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/supernsh/og-1200x630.png",
-      "sha256": "79e3a3e1c413eddf2179badd0252c2ce8fb6747facb3b90701530f091bf8b5a7",
-      "bytes": 25487,
+      "sha256": "ad5804712427a84520d6ba6431301c8eda2331c6afe6df2231f7bc9071ceb9c5",
+      "bytes": 8792,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/supernsh/x-1200x675.png",
-      "sha256": "448310952a683eb2311cd7e2c6c035f08314e0e9d2c74446324ad6dd0cdb940e",
-      "bytes": 25731,
+      "sha256": "3a85a5beadcaa6704c98bc86e5a4fd07a50d0f54a6bd17076cce5843c6642e55",
+      "bytes": 8769,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/supermotion/og-1200x630.png",
-      "sha256": "80378301d25ffa477edfbf29805851b6a605e98e74129faa2810a44fcd792e18",
-      "bytes": 26330,
+      "sha256": "9a0aac1c72bed525c14100a0e3e4a02d36cb40e2abb463b17ae2b55953bb80d2",
+      "bytes": 9210,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/supermotion/x-1200x675.png",
-      "sha256": "e42f2949d2c65f7007724fb24ffe2b7d91481979087e2aee6a9b348d79c94f7f",
-      "bytes": 26882,
+      "sha256": "fcffa4a91c3b3e6db80421f6f4d21617673857863cc4631ab1c11ce2c96a5315",
+      "bytes": 9313,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/scode/og-1200x630.png",
-      "sha256": "d49649c012c17541c95341ff6b346dd9bf56bb86392aac8e18f3c2eeec405d95",
-      "bytes": 27103,
+      "sha256": "c952e8088f1a78cb5661b43fc20cfdf26a09c2ee23fbb5abdc9666dbfd822b14",
+      "bytes": 10079,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/scode/x-1200x675.png",
-      "sha256": "fc19e251064af5a6ad797f969781f966f0fbbe9cde6e1ec059698bce36f069e5",
-      "bytes": 27334,
+      "sha256": "3bc04da0a6bbaa240eb45427f0ad53f4a08dcba747bc26b7d56bb7dfbb7079d6",
+      "bytes": 10104,
       "width": 1200,
       "height": 675
     },
     {
       "path": "sites/oxlabs/og-1200x630.png",
-      "sha256": "6385cbc3969a1ebff5e7d15587ca647156858025b324ca4b39fe3ce01c9dbb22",
-      "bytes": 42565,
+      "sha256": "ec7dd9378724d1d1e39d14d26cb76ed0e48f1d0d6c1ab4fd50d9d09d985faaaa",
+      "bytes": 15003,
       "width": 1200,
       "height": 630
     },
     {
       "path": "sites/oxlabs/x-1200x675.png",
-      "sha256": "77942a968fcb8f6a7c791e3909bdfb9ff2307500a9aed1fc22568d25752c7736",
-      "bytes": 42806,
+      "sha256": "0c8ddcf9d7b009cccadaa4f4bd64e8f1babf3c3e19a1c2441a18c204e38433ba",
+      "bytes": 15123,
       "width": 1200,
       "height": 675
     },
     {
       "path": "github/brand-1280x640.png",
-      "sha256": "23b9c2832e6d0754769af5ab2c52dda9af7a39be1a07b76af1c9df35a6d373a3",
-      "bytes": 50656,
+      "sha256": "26df8256570a9e7c99e190af10a6a1dc86b6c36ce7924c236794b551b6553a9d",
+      "bytes": 19681,
       "width": 1280,
       "height": 640
     },
     {
       "path": "github/claude-multi-1280x640.png",
-      "sha256": "8811b5c6b9d02ddbdaaba3667d83e6bb50cc96ce2c1d02f5bd882862697c9a1a",
-      "bytes": 31583,
+      "sha256": "936e980610e1e68cbb4d9a65272681b3bb3a8252a5b0ad49627e65027c71594f",
+      "bytes": 11424,
       "width": 1280,
       "height": 640
     },
     {
       "path": "blog/cover-sample-1200x675.png",
-      "sha256": "02e50a3198a0387c912e54c7fd0329307b04657fbc255b18dcad94d09b5c6546",
-      "bytes": 117140,
+      "sha256": "bbb36a1e198895fe9094ba5c6ce970be47b0b76b8cf257ad3825b12e2dd9e32c",
+      "bytes": 28906,
       "width": 1200,
       "height": 675
     },
     {
       "path": "blog/og-sample-1200x630.png",
-      "sha256": "bf3ff46a0a2e6406b6c08cf75459981cfb1b68c5c26c37cae322f668ef3a5337",
-      "bytes": 109161,
+      "sha256": "c95cbf6c26b36db95566acce4e76088771ef866f1412e5fd8df6a9d55ba27e3d",
+      "bytes": 26999,
       "width": 1200,
       "height": 630
     },
     {
       "path": "blog/og-sample-rings-1200x630.png",
-      "sha256": "091c796331582c9bec8a9f9ef508d71d825b71e25ac9c7e9e280d2a7f4985339",
-      "bytes": 48089,
+      "sha256": "c9ed242440aa53f659c6bdc5ff18fa77f3d956476c0a4aafad7da0fbe6311251",
+      "bytes": 18792,
       "width": 1200,
       "height": 630
     },
     {
       "path": "blog/og-sample-page-1200x630.png",
-      "sha256": "207256a077bfb7009c451bc8837bbba9da3fd291282162dd64a106c8149a637b",
-      "bytes": 54781,
+      "sha256": "aad687b07f864acb03374897728b9a1f36b4503b0b4e36162ed42f477828c878",
+      "bytes": 21224,
       "width": 1200,
       "height": 630
     },
     {
       "path": "avatars/hmziq-400x400.png",
-      "sha256": "8346259d28a9ea7331c8b5fba0758877aa7ce550f5f3118195e9cdab78eff8b6",
-      "bytes": 4439,
+      "sha256": "c7b3882d32e9f0c044d96e345aa9ada175f47f808caee24b95cba516c5af6957",
+      "bytes": 1145,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/blog-400x400.png",
-      "sha256": "3bfe598f247c55d79f8a4b6eec98d884c728f9f38c2d440ba843812fe2cd3122",
-      "bytes": 4082,
+      "sha256": "ef31eaca7eb3047229c72c41d577a835415160e3f7d5fb68a9d374266bd1f382",
+      "bytes": 1170,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/labs-400x400.png",
-      "sha256": "4eb0744cd8fd1ca14f4bf0938d17b22e1378d7db06126881d81577c58dde26c8",
-      "bytes": 3672,
+      "sha256": "22d2effb4576ea6032df0048f8e38452a2413fded88ca33d61ce8025520b51a1",
+      "bytes": 1130,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/freeoxide-400x400.png",
-      "sha256": "19d6a6ce2187e97eca1e31a78699f6ef52fc8298663b3d44ee2eb3f34c0b4115",
-      "bytes": 4246,
+      "sha256": "bd8afd4ef4ecb1187a965a397aae34ab47657643cec724e4f7ad633b21037fdb",
+      "bytes": 1260,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/gpui-starter-400x400.png",
-      "sha256": "deb321712a2cdbe9dcef740963c3c14536a10112bb8761987e2d4e4ed7bf66fe",
-      "bytes": 4874,
+      "sha256": "02d57e07d335940b94eb239016d2782a3b2ebf5d8a55b52d590826f4b673a8cb",
+      "bytes": 1830,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/gpui-query-400x400.png",
-      "sha256": "42408447b251e529999ab52caa99017c56efad11455addeb97bc63515768924a",
-      "bytes": 4971,
+      "sha256": "782b62c2d297cf3eab11936c887ad20abfbbac5dc591999ee3181f64cc67fa2b",
+      "bytes": 1768,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/gpui-form-400x400.png",
-      "sha256": "9ba79d3821d4d8a11ae516d1e54a29dbc61ed2d5a5ee4fb671c5b6613181edd4",
-      "bytes": 4462,
+      "sha256": "05b90b4b14e39ebb6a8ccc7eb8dceb9242facf3e110ff4d30031511c0791a45b",
+      "bytes": 1464,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/claude-multi-400x400.png",
-      "sha256": "29f8e16462a8922ae51cfdde3a1a25c472b3e5608e8bb6e542020d0db764f15a",
-      "bytes": 4799,
+      "sha256": "fd19ef581c3d779bef89c4f3924f33630fa7e5f39e306f01356ad21cec076ca8",
+      "bytes": 1568,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/supernsh-400x400.png",
-      "sha256": "ac4b9a05a6f7ab6b9407cdf368797721bd1e2748109d497819ce21de6e1c7947",
-      "bytes": 4745,
+      "sha256": "c4860c7fdca29c10b57350978ae39f4e5167f643b21983a9600f198a98123ead",
+      "bytes": 1585,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/supermotion-400x400.png",
-      "sha256": "14d6277a1f6365446a1bc228203669699b768abba6c9edba76ea6cc881ef62df",
-      "bytes": 5137,
+      "sha256": "3bf952b10bf91469f78f519dbd2652023ea3ae2897b5bf8cde121de36ef65c2e",
+      "bytes": 1611,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/scode-400x400.png",
-      "sha256": "65b19f231b1d70c5c2158400236621678a0337e930a99094fe91ffedb6a947d4",
-      "bytes": 4782,
+      "sha256": "d942001f797c5ad4e4e741fddc05fd7cdc7da3a4fd32e73c19cff194da58c3db",
+      "bytes": 1764,
       "width": 400,
       "height": 400
     },
     {
       "path": "avatars/oxlabs-400x400.png",
-      "sha256": "254929ec082d236be60e5d892d59f29c9b5e78fc1742015fb9e52b09f7d78a5d",
-      "bytes": 5067,
+      "sha256": "b8e325fc29a56ac55fb118a0d96b2b983c54726b03c6cc897c3f8612ae220f22",
+      "bytes": 1859,
       "width": 400,
       "height": 400
     },
     {
       "path": "x/header-1500x500.png",
-      "sha256": "21669b98277f8acd17c8384d9f0b65ba4c9b9d7dcc7706c931f2c86d8b5b7674",
-      "bytes": 19238,
+      "sha256": "15a610163091d99333b00d1890b3f9a8ef27ffd2dc79cf9ebb93b95b889d7975",
+      "bytes": 6523,
       "width": 1500,
       "height": 500
     },
     {
       "path": "linkedin/background-1584x396.png",
-      "sha256": "d2470b57d05a5fc69d3b212be0b8080d5f1e6d13bc993e92036b1061b6826250",
-      "bytes": 16280,
+      "sha256": "9b52367d201c7dfe35f5a14c1a278f2f4b610e2d134c0bef2541418126f930b5",
+      "bytes": 5788,
       "width": 1584,
       "height": 396
     },
     {
       "path": "facebook/cover-sample-1702x630.png",
-      "sha256": "758f3e7f57d35167bd3ac02b2562a2c882cd44601de3e58c310a04a1f67cae42",
-      "bytes": 14132,
+      "sha256": "6ca2ddd60747c32178b4cb060c3c19a5d89be01b2bdf47fa2ef2fddd9b88d35b",
+      "bytes": 3747,
       "width": 1702,
       "height": 630
     },
@@ -658,8 +533,8 @@
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",
-      "sha256": "703f9d9c389d915e56213a337e4b4b4cbad5c83c374b793b9dad7170eb29aa56",
-      "bytes": 100277,
+      "sha256": "f2e890e3a836e574cfd7ea48c06710c72c72a73f456050316d70ee4600df0985",
+      "bytes": 29891,
       "width": 3840,
       "height": 2160
     }

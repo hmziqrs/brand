@@ -5,7 +5,7 @@ import site from "#src/site.ts";
 export const GET: APIRoute = () =>
   new Response(
     robotsText({
-      disallow: ["/media/raw/", "/tokens/"],
+      disallow: ["/media/raw/", "/tokens/", "/blocks/*/*/frame/"],
       ai: "allow",
       sitemapUrl: `${site.url.replace(/\/+$/, "")}/sitemap-index.xml`,
     }),

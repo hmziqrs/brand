@@ -1,12 +1,11 @@
+export { buildIco, type IcoEntry } from "@hmziqrs/brand-core/icon-pack";
+
 export interface ZipEntry {
   name: string;
   bytes: Uint8Array;
 }
 
-export interface IcoEntry {
-  size: number;
-  bytes: Uint8Array;
-}
+const utf8Encoder = new TextEncoder();
 
 const crcTable = (() => {
   const table = new Uint32Array(256);
@@ -23,37 +22,9 @@ const crcTable = (() => {
 export function crc32(bytes: Uint8Array): number {
   let c = 0xffffffff;
   for (let i = 0; i < bytes.length; i++) {
-    c = (crcTable[(c ^ (bytes[i] ?? 0)) & 0xff] ?? 0) ^ (c >>> 8);
+    c = (crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8)) >>> 0;
   }
   return (c ^ 0xffffffff) >>> 0;
-}
-
-export function buildIco(entries: readonly IcoEntry[]): Uint8Array {
-  const headerSize = 6 + entries.length * 16;
-  const totalBytes = headerSize + entries.reduce((sum, entry) => sum + entry.bytes.length, 0);
-  const out = new Uint8Array(totalBytes);
-  const view = new DataView(out.buffer);
-  view.setUint16(0, 0, true);
-  view.setUint16(2, 1, true);
-  view.setUint16(4, entries.length, true);
-
-  let offset = headerSize;
-  entries.forEach((entry, index) => {
-    const dir = 6 + index * 16;
-    const dim = entry.size >= 256 ? 0 : entry.size;
-    out[dir] = dim;
-    out[dir + 1] = dim;
-    out[dir + 2] = 0;
-    out[dir + 3] = 0;
-    view.setUint16(dir + 4, 1, true);
-    view.setUint16(dir + 6, 32, true);
-    view.setUint32(dir + 8, entry.bytes.length, true);
-    view.setUint32(dir + 12, offset, true);
-    out.set(entry.bytes, offset);
-    offset += entry.bytes.length;
-  });
-
-  return out;
 }
 
 interface PreparedZipEntry {
@@ -104,13 +75,12 @@ function writeCentralHeader(view: DataView, out: Uint8Array, pos: number, entry:
 }
 
 export function buildZip(entries: readonly ZipEntry[]): Uint8Array {
-  const encoder = new TextEncoder();
   const prepared: PreparedZipEntry[] = [];
   let localTotal = 0;
   let centralTotal = 0;
 
   for (const entry of entries) {
-    const nameBytes = encoder.encode(entry.name);
+    const nameBytes = utf8Encoder.encode(entry.name);
     prepared.push({
       nameBytes,
       bytes: entry.bytes,

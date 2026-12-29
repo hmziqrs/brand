@@ -60,7 +60,7 @@ bun add -d @hmziqrs/brand-check
 bunx hmziq-brand init
 ```
 
-`init` writes `brand.config.ts` and `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node). Add `--hook` for the Claude Code edit hook, or `--non-ui` to skip the UI rules. The [install guide](https://brand.hmziq.rs/docs/install/) covers the stylesheet setup.
+`init` writes `brand.config.ts`, `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node), `AGENTS.md` rules, and the bundled agent skills (`brand-ui`, `brand-migrate`, `brand-translate`, `brand-i18n-audit`) into `.agents/skills/` and `.claude/skills/`. Add `--hook` for the Claude Code edit hook, or `--non-ui` to skip the UI rules and UI skills. The [install guide](https://brand.hmziq.rs/docs/install/) covers the stylesheet and toolchain setup.
 
 > [!IMPORTANT]
 > In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`. With the isolated linker, TypeScript 7.1 with `@astrojs/ts-content-mapper` (`astro sync && bun check --no-script --runExternalCode`) can't see the kit's own dependencies (`tailwind-variants`, `@starwind-ui/astro`), and component props such as `size` and `variant` go missing.

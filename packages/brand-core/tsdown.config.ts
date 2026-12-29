@@ -47,6 +47,7 @@ export default [
     platform: "neutral",
     clean: false,
     dts: false,
+    minify: true,
     deps: { alwaysBundle: [/./], onlyBundle: false },
   },
 ];

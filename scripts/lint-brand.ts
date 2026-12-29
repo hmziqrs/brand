@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { isAbsolute, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -45,7 +46,9 @@ let cachedRepoTracked: string[] | undefined;
 const readCached = (file: string): Promise<string> => {
   const cached = scanCache.files.get(file);
   if (cached !== undefined) return cached;
-  return Promise.resolve(readFileSync(file, "utf8"));
+  const promise = readFile(file, "utf8");
+  scanCache.files.set(file, promise);
+  return promise;
 };
 
 const scanPaths = async (
@@ -124,8 +127,31 @@ const namingSource = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|
 const stockDirs = ["packages/brand-astro/src/starwind/", "packages/brand-svelte/src/lib/ui/"];
 const isStock = (file: string): boolean =>
   stockDirs.some((dir) => file.startsWith(dir)) && !file.startsWith("packages/brand-svelte/src/lib/ui/combobox/");
-const lockfiles = new Set(["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]);
+const namingPattern = /\b(?:kicker|eyebrow)\b/i;
 
+function scanNamingFile(file: string, text: string): string[] {
+  if (!namingPattern.test(text)) return [];
+  return text
+    .split("\n")
+    .flatMap((lineText, i) =>
+      namingPattern.test(lineText)
+        ? [`${file}:${i + 1}  ${lineText.trim()}  (remove it: the heading carries itself)`]
+        : [],
+    );
+}
+
+function scanConventionFile(file: string, text: string): string[] {
+  const rules = conventions.filter((rule) => rule.applies(file) && rule.pattern.test(text));
+  if (rules.length === 0) return [];
+  const lines = text.split("\n");
+  return rules.flatMap((rule) =>
+    lines.flatMap((lineText, i) =>
+      rule.pattern.test(lineText) ? [`${file}:${i + 1}  ${rule.name}: ${rule.fix}`] : [],
+    ),
+  );
+}
+
+const lockfiles = new Set(["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]);
 const colors = scope("colors");
 const motion = scope("motion");
 const labels = scope("labels");
@@ -220,15 +246,7 @@ const checks = {
     scan: async () => {
       const files = tracked(["."]).filter((file) => namingSource.test(file) && !isStock(file));
       const contents = await Promise.all(files.map((file) => readCached(at(file))));
-      return files.flatMap((file, index) =>
-        (contents[index] ?? "")
-          .split("\n")
-          .flatMap((text, i) =>
-            /\b(?:kicker|eyebrow)\b/i.test(text)
-              ? [`${file}:${i + 1}  ${text.trim()}  (remove it: the heading carries itself)`]
-              : [],
-          ),
-      );
+      return files.flatMap((file, index) => scanNamingFile(file, contents[index] ?? ""));
     },
     examples: [],
   },
@@ -242,16 +260,7 @@ const checks = {
         .map((file) => `${file}  bun only: bun.lock is the only lockfile; delete it`);
       const sourceFiles = all.filter((file) => source.test(file));
       const contents = await Promise.all(sourceFiles.map((file) => readCached(at(file))));
-      const sourceFindings = sourceFiles.flatMap((file, index) => {
-        const lines = (contents[index] ?? "").split("\n");
-        return conventions
-          .filter((rule) => rule.applies(file))
-          .flatMap((rule) =>
-            lines.flatMap((text, i) =>
-              rule.pattern.test(text) ? [`${file}:${i + 1}  ${rule.name}: ${rule.fix}`] : [],
-            ),
-          );
-      });
+      const sourceFindings = sourceFiles.flatMap((file, index) => scanConventionFile(file, contents[index] ?? ""));
       return [...lockFindings, ...sourceFindings];
     },
     examples: [],
@@ -265,7 +274,7 @@ async function selfTest(example: Example): Promise<string[]> {
   const path = at(`scripts/examples/${example.file}`);
   const found =
     example.kind === "html"
-      ? await checkHtml(path, { rules: example.rules })
+      ? await checkHtml(path, { rules: example.rules, cache: scanCache })
       : await checkSource([path], { rules: example.rules, cache: scanCache });
   if (example.file.includes("-passing")) return found.map((f) => `${example.file} should pass: ${line(f)}`);
   return example.rules

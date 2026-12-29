@@ -51,7 +51,20 @@ function urlsIn(node: Node): string[] {
   return [...direct, ...sets].map((url) => url.trim()).filter((url) => url !== "" && !url.startsWith("#"));
 }
 
+function fastRootPath(url: string, basePath: string): string | null | undefined {
+  if (!url.startsWith("/") || url.startsWith("//") || url.includes("\\")) return undefined;
+  const cut = url.search(/[?#]/);
+  const path = cut < 0 ? url : url.slice(0, cut);
+  if (path.includes("/.") || path.includes("%") || /[\s\0-\x1f\x7f-\uffff]/.test(path)) return undefined;
+  if (path.startsWith("/cdn-cgi/")) return null;
+  if (basePath === "") return path;
+  if (path === basePath) return "/";
+  return path.startsWith(`${basePath}/`) ? path.slice(basePath.length) : null;
+}
+
 function sitePath(url: string, page: Page, site: Site): string | undefined {
+  const fast = fastRootPath(url, site.basePath);
+  if (fast !== undefined) return fast ?? undefined;
   const origin = site.origin ?? PLACEHOLDER_ORIGIN;
   const base = `${origin}${site.basePath}${page.path}`;
   if (!URL.canParse(url, base)) return undefined;
@@ -62,30 +75,63 @@ function sitePath(url: string, page: Page, site: Site): string | undefined {
   return target.pathname.startsWith(`${site.basePath}/`) ? target.pathname.slice(site.basePath.length) : undefined;
 }
 
-function exists(path: string, site: Site): boolean {
-  if (site.build.fileFor(path) !== undefined || site.build.redirectFor(path) !== undefined) return true;
-  return site.build.onDemand && !/\.[a-z0-9]+$/i.test(path);
+function exists(path: string, site: Site, cache?: Map<string, boolean>): boolean {
+  const cached = cache?.get(path);
+  if (cached !== undefined) return cached;
+  const ok =
+    site.build.fileFor(path) !== undefined ||
+    site.build.redirectFor(path) !== undefined ||
+    (site.build.onDemand && !/\.[a-z0-9]+$/i.test(path));
+  cache?.set(path, ok);
+  return ok;
 }
 
-export function missingAsset(pages: readonly Page[], site: Site): Finding[] {
-  return pages
-    .filter((page) => page.document && !page.redirect)
-    .flatMap((page) =>
-      findAll(page.root, () => true).flatMap((node) =>
-        [...new Set(urlsIn(node))]
-          .filter((url) => {
-            const path = sitePath(url, page, site);
-            return path !== undefined && !exists(path, site);
-          })
-          .map((url) =>
+function hasUrlAttribs(node: Node): boolean {
+  const a = node.attribs;
+  if (a === undefined) return false;
+  if (node.name === "meta") return a.content !== undefined;
+  return (
+    a.src !== undefined ||
+    a.href !== undefined ||
+    a.poster !== undefined ||
+    a["xlink:href"] !== undefined ||
+    a.srcset !== undefined ||
+    a.imagesrcset !== undefined
+  );
+}
+
+function scanPageAssets(page: Page, site: Site, cache: Map<string, boolean>, out: Finding[]): void {
+  const checkNode = (node: Node): void => {
+    if (hasUrlAttribs(node)) {
+      const urls = urlsIn(node);
+      const unique = urls.length > 1 ? new Set(urls) : urls;
+      for (const url of unique) {
+        const path = sitePath(url, page, site);
+        if (path !== undefined && !exists(path, site, cache)) {
+          out.push(
             reportOn(page, "missing-asset", {
               node,
               message: missingAssetMessage,
               snippet: `${node.name ?? ""} ${url}`,
             }),
-          ),
-      ),
-    );
+          );
+        }
+      }
+    }
+    for (const child of node.children ?? []) {
+      if (child.type !== "text" && child.name !== undefined) checkNode(child);
+    }
+  };
+  checkNode(page.root);
+}
+
+export function missingAsset(pages: readonly Page[], site: Site): Finding[] {
+  const cache = new Map<string, boolean>();
+  const out: Finding[] = [];
+  for (const page of pages) {
+    if (page.document && !page.redirect) scanPageAssets(page, site, cache, out);
+  }
+  return out;
 }
 
 const slashless = (path: string): string => path.replace(/\/+$/, "");

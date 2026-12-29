@@ -1,11 +1,10 @@
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 import type { Element, ElementContent, Root } from "hast";
-import { createHighlighterCore, type HighlighterCore, type LanguageInput } from "shiki/core";
-import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
-import { brandCode } from "../code-theme.ts";
+import type { HighlighterCore, LanguageInput } from "shiki/core";
+import { loadCustomShikiLangs, loadShikiLangAsync, sharedShikiHighlighter, tokenizeCached } from "../shiki-shared.ts";
 import { el, text } from "./hast.ts";
-import { brandLangGrammars, canonicalLang, type BrandLang } from "./langs.ts";
+import { brandLangLoaders, canonicalLang, unwrapGrammar, type BrandLang } from "./lang-loaders.ts";
 
 export const blockClass = "relative overflow-hidden rounded-card border";
 export const barClass = "flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4";
@@ -50,8 +49,7 @@ function tokenize(highlighter: HighlighterCore, code: string, lang: string | und
   const canonical = canonicalLang(lang);
   if (canonical && canonical !== "plaintext") {
     try {
-      const tokenizeTimeLimit = typeof window === "undefined" ? 5000 : undefined;
-      return highlighter.codeToTokens(code, { lang: canonical, theme: "brand", tokenizeTimeLimit }).tokens;
+      return tokenizeCached(highlighter, code, canonical);
     } catch {}
   }
   return code.split("\n").map((line) => [{ content: line }]);
@@ -92,53 +90,73 @@ export function fenceMetaOf(code: Element): string | undefined {
   return typeof direct === "string" ? direct : undefined;
 }
 
-let sharedHighlighter: Promise<HighlighterCore> | undefined;
-const loadedLangs = new Set<string>();
-const pendingLangs = new Map<string, Promise<void>>();
-const pendingCustomLangs = new WeakMap<LanguageInput, Promise<void>>();
-
-function ensureHighlighter(): Promise<HighlighterCore> {
-  sharedHighlighter ??= createHighlighterCore({
-    themes: [brandCode],
-    langs: [],
-    engine: createJavaScriptRegexEngine(),
-  }).catch((error: unknown) => {
-    sharedHighlighter = undefined;
-    throw error;
-  });
-  return sharedHighlighter;
-}
-
-function loadBrandLang(highlighter: HighlighterCore, lang: string | undefined): Promise<void> {
+function loadBrandLang(lang: string | undefined): Promise<void> {
   const canonical = canonicalLang(lang);
-  if (!canonical || canonical === "plaintext" || loadedLangs.has(canonical)) return Promise.resolve();
-  if (!Object.hasOwn(brandLangGrammars, canonical)) return Promise.resolve();
-  const existing = pendingLangs.get(canonical);
-  if (existing) return existing;
-  const task = highlighter
-    .loadLanguage(brandLangGrammars[canonical as BrandLang])
-    .then(() => {
-      loadedLangs.add(canonical);
-    })
-    .finally(() => {
-      pendingLangs.delete(canonical);
-    });
-  pendingLangs.set(canonical, task);
-  return task;
+  if (!canonical || canonical === "plaintext" || !Object.hasOwn(brandLangLoaders, canonical)) return Promise.resolve();
+  return loadShikiLangAsync(canonical, () => brandLangLoaders[canonical as BrandLang]().then(unwrapGrammar));
 }
 
-function loadCustomLangs(highlighter: HighlighterCore, langs: readonly LanguageInput[]): Promise<void[]> {
-  return Promise.all(
-    langs.map((input) => {
-      const existing = pendingCustomLangs.get(input);
-      if (existing) return existing;
-      const task = highlighter.loadLanguage(input).catch((error: unknown) => {
-        pendingCustomLangs.delete(input);
-        throw error;
-      });
-      pendingCustomLangs.set(input, task);
-      return task;
-    }),
+type FenceEntry = {
+  pre: Element;
+  at: { parent: Element | Root; index: number };
+  lang: string | undefined;
+  meta: FenceMeta;
+};
+
+function renderFence(fence: FenceEntry, highlighter: HighlighterCore, copyLabel: string): void {
+  const source = fence.pre.children
+    .filter((child): child is Element => child.type === "element" && child.tagName === "code")
+    .flatMap((code) => code.children)
+    .map((child) => (child.type === "text" ? child.value : ""))
+    .join("")
+    .replace(/\n$/, "");
+  const canonical = canonicalLang(fence.lang);
+  const lines = source.split("\n");
+  const tokenLines = tokenize(highlighter, source, fence.lang);
+  const highlighted = fence.meta.highlight.length > 0 ? new Set(fence.meta.highlight) : undefined;
+  const tokens: ElementContent[] = [];
+  for (let i = 0; i < tokenLines.length; i++) {
+    const line = tokenLines[i] ?? [];
+    if (i) tokens.push(text("\n"));
+    const raw = lines[i] ?? "";
+    const diff =
+      canonical === "diff" && raw.startsWith("+")
+        ? "add"
+        : canonical === "diff" && raw.startsWith("-")
+          ? "remove"
+          : undefined;
+    const spans: ElementContent[] = line.map((token) =>
+      token.color
+        ? el("span", { style: `color:${token.color}` }, text(token.content))
+        : el("span", {}, text(token.content)),
+    );
+    tokens.push(
+      el(
+        "span",
+        {
+          class: "code-line",
+          dataLine: i + 1,
+          ...(highlighted?.has(i + 1) ? { dataHighlighted: "true" } : {}),
+          ...(diff ? { dataDiff: diff } : {}),
+        },
+        ...(spans.length ? spans : [text(raw)]),
+      ),
+    );
+  }
+  fence.pre.properties = { tabIndex: 0, class: preClass };
+  fence.pre.children = [el("code", {}, ...tokens)];
+  fence.at.parent.children[fence.at.index] = el(
+    "div",
+    { dataSlot: "code-block", class: blockClass },
+    el(
+      "div",
+      { class: barClass },
+      fence.meta.title
+        ? el("span", { class: "text-xs text-muted-foreground" }, text(fence.meta.title))
+        : el("span", {}),
+      copyButton(copyLabel, source),
+    ),
+    fence.pre,
   );
 }
 
@@ -147,12 +165,7 @@ export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
   const copyLabel = options?.copyLabel ?? "Copy code";
 
   return async (tree) => {
-    const fences: {
-      pre: Element;
-      at: { parent: Element | Root; index: number };
-      lang: string | undefined;
-      meta: FenceMeta;
-    }[] = [];
+    const fences: FenceEntry[] = [];
     visit(tree, "element", (node, index, parent) => {
       if (node.tagName !== "pre" || index === undefined || !parent) return;
       const code = node.children[0];
@@ -171,62 +184,9 @@ export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
     });
 
     if (!fences.length) return;
-    const highlighter = await ensureHighlighter();
-    if (extraLangs.length) await loadCustomLangs(highlighter, extraLangs);
-    await Promise.all(fences.map((fence) => loadBrandLang(highlighter, fence.lang)));
-    for (const fence of fences) {
-      const source = fence.pre.children
-        .filter((child): child is Element => child.type === "element" && child.tagName === "code")
-        .flatMap((code) => code.children)
-        .map((child) => (child.type === "text" ? child.value : ""))
-        .join("")
-        .replace(/\n$/, "");
-      const canonical = canonicalLang(fence.lang);
-      const lines = source.split("\n");
-      const tokenLines = tokenize(highlighter, source, fence.lang);
-      const tokens: ElementContent[] = [];
-      tokenLines.forEach((line, i) => {
-        if (i) tokens.push(text("\n"));
-        const raw = lines[i] ?? "";
-        const diff =
-          canonical === "diff" && raw.startsWith("+")
-            ? "add"
-            : canonical === "diff" && raw.startsWith("-")
-              ? "remove"
-              : undefined;
-        const spans: ElementContent[] = line.map((token) =>
-          token.color
-            ? el("span", { style: `color:${token.color}` }, text(token.content))
-            : el("span", {}, text(token.content)),
-        );
-        tokens.push(
-          el(
-            "span",
-            {
-              class: "code-line",
-              dataLine: i + 1,
-              ...(fence.meta.highlight.includes(i + 1) ? { dataHighlighted: "true" } : {}),
-              ...(diff ? { dataDiff: diff } : {}),
-            },
-            ...(spans.length ? spans : [text(raw)]),
-          ),
-        );
-      });
-      fence.pre.properties = { tabIndex: 0, class: preClass };
-      fence.pre.children = [el("code", {}, ...tokens)];
-      fence.at.parent.children[fence.at.index] = el(
-        "div",
-        { dataSlot: "code-block", class: blockClass },
-        el(
-          "div",
-          { class: barClass },
-          fence.meta.title
-            ? el("span", { class: "text-xs text-muted-foreground" }, text(fence.meta.title))
-            : el("span", {}),
-          copyButton(copyLabel, source),
-        ),
-        fence.pre,
-      );
-    }
+    const highlighter = sharedShikiHighlighter();
+    if (extraLangs.length) await loadCustomShikiLangs(extraLangs);
+    await Promise.all(fences.map((fence) => loadBrandLang(fence.lang)));
+    for (const fence of fences) renderFence(fence, highlighter, copyLabel);
   };
 };

@@ -1,14 +1,15 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import type { SpawnSyncReturns } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { checkSource } from "../engine.ts";
 import { createScanCache } from "../files.ts";
+import { inside as under } from "../markup.ts";
 import { ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExemption } from "../config.ts";
 import type { LoadedConfig, ResolvedScope } from "../config.ts";
-import type { Finding, Rule, ScanCache, SourceRule } from "../types.ts";
-import type { Command } from "./command.ts";
+import type { Rule, ScanCache, SourceRule } from "../types.ts";
+import { dedupeFindings, type Command, type LevelledFinding } from "./command.ts";
 import { ruleFixes } from "./fix.ts";
 import { prepareBunLint, prepareLint } from "./lint.ts";
 import { resolveTool } from "./tools.ts";
@@ -36,9 +37,6 @@ const isRecord = (value: unknown): value is Json =>
 const sourceFile = /\.(?:tsx?|css|astro|svelte)$/;
 const lintFile = /\.(?:[cm]?[jt]sx?|svelte|astro)$/;
 const commentFile = /\.(?:[cm]?[jt]sx?|css|astro|svelte|html)$/;
-
-const under = (parent: string, child: string): boolean =>
-  child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
 
 function fileOf(edit: unknown): string | undefined {
   if (typeof edit === "string") return edit;
@@ -160,7 +158,6 @@ const parseCli = (argv: string[]) =>
     },
   });
 
-type LevelledFinding = Finding & { level: "warning" | "error" };
 type DirGroup = { dir: string; files: { file: string; owners: ResolvedScope[] }[] };
 type Report = { dir: string; findings: LevelledFinding[]; oxlint?: string };
 
@@ -235,16 +232,6 @@ async function checkGroup(
     ),
   ]);
   return { dir: group.dir, findings: findingsList.flat(), ...(failure !== null ? { oxlint: failure } : {}) };
-}
-
-function dedupeFindings(findings: readonly LevelledFinding[]): LevelledFinding[] {
-  const seen = new Map<string, LevelledFinding>();
-  for (const finding of findings) {
-    const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
-    const prev = seen.get(key);
-    if (prev === undefined || (prev.level === "warning" && finding.level === "error")) seen.set(key, finding);
-  }
-  return [...seen.values()];
 }
 
 function printHookRules(ruleNotes: ReadonlyMap<Rule, string>): void {

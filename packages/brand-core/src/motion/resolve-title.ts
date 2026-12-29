@@ -1,3 +1,5 @@
+import { reducedMotion } from "./canvas.ts";
+
 export type TitleLetter = { c: string; i: number; off: number };
 
 export function titleWords(text: string): TitleLetter[][] {
@@ -19,22 +21,41 @@ export function revealTitle(host: Element, onVisible: () => void) {
 }
 
 export function glowTitle(host: HTMLElement) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  if (reducedMotion()) return () => {};
   const zone = host.closest("[data-pointer-host]") ?? host.closest("section") ?? host;
   const letters = [...host.querySelectorAll<HTMLElement>("[data-ch]")];
+  const lastGlow = new Array<string>(letters.length).fill("");
+  let centers: { cx: number; cy: number; radius: number }[] | undefined;
   let raf = 0;
   let x = -1e5;
   let y = -1e5;
+  const invalidate = () => {
+    centers = undefined;
+  };
+  const measure = () => {
+    centers = letters.map((l) => {
+      const r = l.getBoundingClientRect();
+      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, radius: Math.max(160, r.height * 2.2) };
+    });
+    return centers;
+  };
   const paint = () => {
     raf = 0;
-    const rects = letters.map((l) => l.getBoundingClientRect());
+    const boxes = centers ?? measure();
     for (let i = 0; i < letters.length; i++) {
       const l = letters[i];
-      const r = rects[i];
-      if (!l || !r) continue;
-      const d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
-      const g = Math.max(0, 1 - d / Math.max(160, r.height * 2.2));
-      l.style.setProperty("--g", (g * g).toFixed(3));
+      const box = boxes[i];
+      if (!l || !box) continue;
+      const dx = box.cx - x;
+      const dy = box.cy - y;
+      const r = box.radius;
+      const d2 = dx * dx + dy * dy;
+      const g = d2 < r * r ? Math.max(0, 1 - Math.sqrt(d2) / r) : 0;
+      const next = g > 0 ? (g * g).toFixed(3) : "0";
+      if (lastGlow[i] !== next) {
+        lastGlow[i] = next;
+        l.style.setProperty("--g", next);
+      }
     }
   };
   const move = (e: Event) => {
@@ -46,11 +67,17 @@ export function glowTitle(host: HTMLElement) {
     x = y = -1e5;
     if (!raf) raf = requestAnimationFrame(paint);
   };
-  zone.addEventListener("pointermove", move);
-  zone.addEventListener("pointerleave", leave);
+  zone.addEventListener("pointerenter", invalidate, { passive: true });
+  zone.addEventListener("pointermove", move, { passive: true });
+  zone.addEventListener("pointerleave", leave, { passive: true });
+  window.addEventListener("scroll", invalidate, { passive: true });
+  window.addEventListener("resize", invalidate, { passive: true });
   return () => {
     cancelAnimationFrame(raf);
+    zone.removeEventListener("pointerenter", invalidate);
     zone.removeEventListener("pointermove", move);
     zone.removeEventListener("pointerleave", leave);
+    window.removeEventListener("scroll", invalidate);
+    window.removeEventListener("resize", invalidate);
   };
 }

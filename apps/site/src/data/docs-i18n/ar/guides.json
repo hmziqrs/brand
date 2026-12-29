@@ -82,7 +82,13 @@
     ]
   },
   "install": {
-    "afterBuild": "بعد أول بناء، شغّل {cmd} لتطبيق قواعد الهوية على المصدر وعلى الصفحات المبنية."
+    "afterBuild": "بعد أول بناء، شغّل {cmd} لتطبيق قواعد الهوية على المصدر وعلى الصفحات المبنية.",
+    "toolchainHeading": "سلسلة الأدوات",
+    "toolchainBullets": [
+      "يعمل TypeScript 7.1 على Rust عبر \"typescript\": \"npm:tsrs@7.1.0\" وأمر bun check (عبر astro sync && bun check --no-script --runExternalCode في Astro مع @astrojs/ts-content-mapper، وعبر svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings في SvelteKit مع @sveltejs/ts-content-mapper).",
+      "في مساحات عمل Bun التي تستخدم Astro مع tsrs، اضبط linker = \"hoisted\" تحت [install] في bunfig.toml حتى تتعرّف أداة فحص الأنواع على خصائص مكونات الحزمة من التبعيات غير المباشرة.",
+      "مع Bun 1.5 أو أحدث، يكتب hmziq-brand init إعدادات [fmt] و[lint] في bunfig.toml ويثبّت مهارات الوكلاء المدمجة في .agents/skills/ و.claude/skills/."
+    ]
   },
   "setup": {
     "steps": {
@@ -162,11 +168,11 @@
       "exports": "التصديرات"
     },
     "roles": {
-      "@hmziqrs/brand-core": "متغيّرات تصميمية مستقلة عن الأطر، وملفات أنماط (theme.css وsystem.css وpalette.css وprose.css وglass.css وmaterials.css)، وحسابات الألوان والتباين، ورسوم الشعار والحلقات، و41 رمز هوية مدمجًا، ومحلّل Shiki للمتصفح بتحميل كسول، وإضافات Markdown، ومساعدات التدويل، وإضافات Vite.",
-      "@hmziqrs/brand-astro": "مكونات وكتل Astro، وعناصر Starwind UI بتعديلات الهوية، وملفات أنماط الخطوط، وتكامل brand() لـ Astro.",
+      "@hmziqrs/brand-core": "متغيّرات تصميمية مستقلة عن الأطر، وملفات أنماط (theme.css وsystem.css وpalette.css وprose.css وglass.css وmaterials.css)، وحسابات الألوان والتباين، ورسوم الشعار والحلقات، و41 رمز هوية مدمجًا، ومحلّل Shiki للمتصفح بتحميل كسول، ومصيّرات OG والأغلفة، وروابط Ask AI، ومساعدات robots وخرائط الموقع وllms ونسخ Markdown، وإضافات Markdown، ومساعدات التدويل، وإضافات Vite.",
+      "@hmziqrs/brand-astro": "مكونات وكتل Astro، وعناصر Starwind UI بتعديلات الهوية، وملفات أنماط الخطوط، وتكامل brand() لـ Astro (الذي يربط مصادر Tailwind لكل ملف وإعادة كتابة أيقونات Lucide وخامات المظلّلات وPagefind وفحوص HTML).",
       "@hmziqrs/brand-svelte": "مكونات وكتل SvelteKit، وعناصر shadcn-svelte المبنية على bits-ui. تثبّت التطبيقات حزم الخطوط المتغيّرة مباشرة؛ وتُضمَّن فقط @fontsource/doto.",
       "@hmziqrs/brand-textures": "خامات مظلّلات ثابتة اختيارية مسبقة التصيير بصيغة WebP بعرض 480px و960px مع بيانها لحزمة @hmziqrs/brand-core.",
-      "@hmziqrs/brand-check": "أداة سطر الأوامر (hmziq-brand)، ومحرّك قواعد الهوية، وسجل المكونات المدمج، وإعدادات lint/fmt لـ Bun، وإعدادات oxlint/oxfmt الاختيارية لـ Node، وtsconfig صارم."
+      "@hmziqrs/brand-check": "أداة سطر الأوامر (hmziq-brand)، ومحرّك قواعد الهوية، وسجل المكونات المدمج، ومهارات الوكلاء (brand-ui وbrand-migrate وbrand-translate وbrand-i18n-audit)، وإعدادات lint/fmt لـ Bun، وإعدادات oxlint/oxfmt الاختيارية لـ Node، وtsconfig صارم."
     },
     "installBullets": [
       "Astro: bun add @hmziqrs/brand-core @hmziqrs/brand-astro ثم bun add -D @hmziqrs/brand-check",
@@ -178,20 +184,27 @@
     "sections": {
       "moving-to-a-new-version": "الانتقال إلى إصدار جديد",
       "adopting-in-an-existing-app": "الاعتماد في تطبيق قائم",
+      "toolchain-and-performance": "سلسلة الأدوات والأداء",
       "shader-textures": "خامات المظلّلات",
       "direct-imports": "الاستيراد المباشر"
     },
     "movingBullets": [
       "شغّل الأمر من مجلد الموقع على شجرة git نظيفة. يستخدم Bun، ولا ينفّذ commit أو push أبدًا.",
-      "ينقل جميع حزم @hmziqrs/brand-* إلى أحدث إصدار، ويمسح ذاكرة التخزين المؤقت للبناء، ويحدّث مهارات الهوية المنسوخة.",
+      "ينقل جميع حزم @hmziqrs/brand-* إلى أحدث إصدار، ويمسح ذاكرة التخزين المؤقت للبناء، ويحدّث مهارات الهوية المنسوخة وملفات references/ التابعة لها.",
       "يشغّل فحص الأنواع والبناء وcheck وdoctor، ثم يسرد ما يرفضه الإصدار الجديد وكان الإصدار القديم يقبله.",
       "أضف --dry-run لطباعة الخطوات دون تغيير أي شيء. يعمل أيضًا على شجرة بها تغييرات غير محفوظة."
     ],
     "adoptingBullets": [
       "ثبّت حزمة الإطار الخاص بك إلى جانب @hmziqrs/brand-core و@hmziqrs/brand-check.",
-      "شغّل bunx hmziq-brand init لإنشاء brand.config.ts و[fmt]/[lint] في bunfig.toml تحت Bun (أو oxlint.config.ts و.oxfmtrc.json تحت Node) وقواعد AGENTS.md دون استبدال ملف tsconfig.json القائم.",
+      "شغّل bunx hmziq-brand init لإنشاء brand.config.ts و[fmt]/[lint] في bunfig.toml تحت Bun (أو oxlint.config.ts و.oxfmtrc.json تحت Node) وقواعد AGENTS.md ومهارات الوكلاء المدمجة دون استبدال ملف tsconfig.json القائم.",
       "أضف since في brand.config.ts أو مرّر --since HEAD إلى hmziq-brand check حتى تبلّغ comments وsuppressions عن الأسطر الجديدة فقط بينما ترحّل الملفات القائمة تدريجيًا.",
       "شغّل bunx hmziq-brand doctor للتحقق من الإعدادات وإصدارات الحزم وملف الأنماط والأيقونات وخريطة الموقع ولون البطاقة الداكنة والأدوات وبيئة التشغيل."
+    ],
+    "toolchainBullets": [
+      "انتقل إلى tsrs@7.1.0 (\"typescript\": \"npm:tsrs@7.1.0\" مع overrides في الجذر) وbun check و[fmt]/[lint] في bunfig.toml، واحذف @astrojs/check وGo typescript وحزم oxlint/oxfmt المستقلة على Bun.",
+      "في مساحات عمل Bun التي تستخدم Astro مع tsrs، اضبط linker = \"hoisted\" تحت [install] في bunfig.toml.",
+      "أضف brandLucide({ packages: [\"@lucide/svelte\"] }) في vite.config.ts لـ SvelteKit، واستثنِ simple-icons من vite.optimizeDeps عند تثبيتها، وأبقِ ملفات .woff/.woff2 خارج assetsInlineLimit، واستبدل ملفات og.png الثابتة بـ renderOgPng.",
+      "حدّث _headers ليتضمّن HSTS لمدة سنتين، ودعم Pagefind WASM ('wasm-unsafe-eval' مع worker-src 'self')، وimg-src blob: للمعاينات المرسومة في المتصفح، ونطاقات Firebase/Google Analytics، وتوجيهات ! Cache-Control و! Content-Type، وstale-if-error، والتخزين المؤقت الثابت لمسارات /_brand/textures/* و/pagefind/* و/_astro/* (أو /_app/immutable/*) في النهاية."
     ],
     "shaderIntro": "توجد خامات المظلّلات الثابتة مسبقة التصيير بصيغة WebP في الحزمة الاختيارية @hmziqrs/brand-textures بدلًا من @hmziqrs/brand-core. ثبّتها عند تقديم ملصقات مظلّلات ثابتة أو عند استخدام brandTextures() من @hmziqrs/brand-core/vite.",
     "shaderPlugin": "تقدّم إضافة brandTextures() لـ Vite مسار _brand/textures/ أثناء التطوير، وتربط @hmziqrs/brand-core/shaders/posters بخريطة الروابط ذات التحميل الكسول، وتُخرج الخامات المختارة ضمن حزمة العميل.",
@@ -203,12 +216,20 @@
       "llms-full-txt": "llms-full.txt",
       "registry-json": "registry.json",
       "command-line": "سطر الأوامر",
+      "skills-and-sub-agents": "المهارات والوكلاء الفرعيون",
       "guardrails": "الضوابط"
     },
     "llmsTxt": "يسرد /llms.txt خطوات التثبيت، ثم كل عائلة وصفحة توثيق مع رابط إلى نسختها بصيغة Markdown. وتُقدَّم كل صفحة توثيق أيضًا عند مسارها مضافًا إليه .md، مثل /docs/components/rail.md.",
     "llmsFullTxt": "يجمع /llms-full.txt نصوص Markdown لجميع صفحات التوثيق في ملف واحد (حتى 480,000 حرف)، ويستبدل أقسام ## Snippets الحرفية بروابط إلى ملف .md الخاص بكل صفحة.",
     "registryJson": "يحتوي /registry.json على العائلات والقطع والمهام والأنماط غير المرغوبة وبيانات وصفية مختصرة للصفحات (slug وtitle وhref وimportLine) دون تضمين نصوص Markdown.",
     "commandLine": "تقرأ أوامر find وshow وfamilies السجل المدمج في @hmziqrs/brand-check دون اتصال بالإنترنت. أما doctor وcheck وreview وlint وfmt وcontrast وi18n وhook وupgrade وinit فتعمل على مشروعك. تقبل أوامر الاستعلام والفحص الخيار --json.",
+    "skillsIntro": "ينسخ hmziq-brand init أربع مهارات للوكلاء إلى .agents/skills/ و.claude/skills/، ويبقيها hmziq-brand upgrade مع ملفات references/ الخاصة بها محدّثة:",
+    "skillBullets": [
+      "brand-ui: اكتشاف المكونات عبر find/show/families، والرموز التصميمية، وقواعد أداء وقت التشغيل (references/design-and-layout.md وreferences/performance-patterns.md)، والتحقق المحدّد النطاق.",
+      "brand-migrate: إعداد الموقع وترحيله وترقيته وضبط أداء Bun 1.5 وtsrs وVite والنشر على Cloudflare Workers وتكامل GitHub Actions المتوازي وإثبات لقطات الشاشة، ودليل تنسيق من 6 أدوار للوكلاء الفرعيين (references/subagents.md).",
+      "brand-translate: ترجمة Inlang/Paraglide بلا تعارضات عبر وكيل فرعي لكل صفحة وإضافة @hmziqrs/brand-core/dist/inlang-plugin.js.",
+      "brand-i18n-audit: تدقيق بنيوي وبصري متوازٍ لكل لغة لتحقق RTL وSEO عبر المسارات المبنية."
+    ],
     "columns": {
       "check": "الفحص",
       "stops": "ما يمنعه",
@@ -393,7 +414,8 @@
     "options": [
       "og.logo في إعدادات الموقع سلسلة SVG. تحلّ محل مربع الحرفين في الزاوية نفسها بلا مربع خلفها. و logoSize ارتفاعه بالبكسل، وقيمته الافتراضية 60.",
       "يُقصّ شعار SVG على حدود رسمه. حوّل أي نص فيه إلى مسارات. للصور النقطية، مرّر logo بصيغة { data, mime } على المدخلة، ولا تُقصّ.",
-      "background على المدخلة بصيغة { data, mime, fade }. تملأ البطاقة. و fade قائمة محطات { at, opacity } من اليسار إلى اليمين، و [] تلغيه."
+      "background على المدخلة بصيغة { data, mime, fade }. تملأ البطاقة. و fade قائمة محطات { at, opacity } من اليسار إلى اليمين، و [] تلغيه.",
+      "للتصيير غير المتزامن وملفات PNG أصغر (بنحو 60%)، استخدم renderOgPngAsync / renderCoverPngAsync مع renderAsync من @resvg/resvg-js وخطّاف encodePng اختياري (مثل Sharp removeAlpha().png())."
     ],
     "covers": [
       "يرسم renderCoverPng غلاف حساب التواصل الاجتماعي: اسم الموقع في الوسط فوق خلفية اختيارية. ارفع الملف يدويًا.",

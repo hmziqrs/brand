@@ -1,9 +1,10 @@
+import { existsSync } from "node:fs";
 import { cpus } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const CONCURRENCY = process.env.CI === "true" ? Math.max(2, Math.min(3, cpus().length)) : 6;
+const CONCURRENCY = process.env.CI === "true" ? Math.max(2, Math.min(4, cpus().length)) : 6;
 
 type Task = {
   name: string;
@@ -11,32 +12,47 @@ type Task = {
   steps?: readonly (readonly string[])[];
   cwd?: string;
   deps?: readonly string[];
+  slots?: number;
 };
 type TaskResult = { name: string; code: number; ms: number; stdout: string; stderr: string };
 
-const wave0: readonly Task[] = [
-  { name: "ensure-built", command: ["bun", "scripts/ensure-built.ts"] },
-  { name: "sync-kits", command: ["bun", "scripts/sync-kits.ts"] },
-];
+function binCmd(pkgDir: string, bin: string, args: readonly string[]): readonly string[] {
+  const local = join(root, pkgDir, "node_modules/.bin", bin);
+  if (existsSync(local)) return [local, ...args];
+  const rootBin = join(root, "node_modules/.bin", bin);
+  if (existsSync(rootBin)) return [rootBin, ...args];
+  return ["bun", "run", "--cwd", pkgDir, bin, ...args];
+}
 
 const tasks: readonly Task[] = [
-  { name: "check:packed", command: ["bun", "run", "check:packed"] },
-  { name: "test:svelte", command: ["bun", "run", "--filter", "@hmziqrs/brand-svelte", "test"] },
+  { name: "ensure-built", command: [process.execPath, "scripts/ensure-built.ts"], slots: 2 },
+  { name: "sync-kits", command: [process.execPath, "scripts/sync-kits.ts"], deps: ["ensure-built"] },
+  { name: "check:packed", command: [process.execPath, "scripts/check-packed.ts"], deps: ["ensure-built"], slots: 3 },
   {
-    name: "typecheck:kit",
-    cwd: join(root, "packages/brand-astro"),
-    steps: [
-      ["bun", "check", "--no-script", "-p", "integration/tsconfig.json"],
-      ["bun", "check", "--no-script", "--runExternalCode"],
-    ],
+    name: "test:svelte",
+    command: ["bun", "run", "--filter", "@hmziqrs/brand-svelte", "test"],
+    deps: ["sync-kits"],
+    slots: 2,
   },
   {
     name: "typecheck:site",
     cwd: join(root, "apps/site"),
     command: ["bun", "check", "--no-script", "--runExternalCode"],
+    deps: ["sync-kits"],
   },
-  { name: "test:check", command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test"] },
-  { name: "check:fmt", command: ["bun", "fmt", "--no-script", "--check"] },
+  // why: check:a11y builds apps/site, and typecheck:site reads the same src/paraglide files.
+  {
+    name: "check:a11y",
+    command: [process.execPath, "scripts/check-a11y.ts"],
+    deps: ["typecheck:site"],
+    slots: 2,
+  },
+  {
+    name: "check:markup",
+    command: [process.execPath, "--conditions=svelte", "scripts/check-markup.ts"],
+    deps: ["ensure-built"],
+    slots: 2,
+  },
   {
     name: "bun-lint",
     command: [
@@ -47,56 +63,83 @@ const tasks: readonly Task[] = [
       "--deny-warnings",
       "--report-unused-disable-directives-severity=error",
     ],
+    deps: ["sync-kits"],
+    slots: 2,
   },
-  { name: "lint-brand", command: ["bun", "scripts/lint-brand.ts"] },
-  { name: "check:markup", command: ["bun", "run", "check:markup"] },
-  // why: check:a11y builds apps/site, and typecheck:site reads the same src/paraglide files.
-  { name: "check:a11y", command: ["bun", "run", "check:a11y"], deps: ["typecheck:site"] },
-  { name: "check:i18n", command: ["bun", "run", "check:i18n"] },
-  { name: "typecheck:ts", command: ["bun", "run", "typecheck:ts"] },
+  {
+    name: "typecheck:kit",
+    cwd: join(root, "packages/brand-astro"),
+    steps: [
+      ["bun", "check", "--no-script", "-p", "integration/tsconfig.json"],
+      ["bun", "check", "--no-script", "--runExternalCode"],
+    ],
+    deps: ["sync-kits"],
+  },
+  {
+    name: "test:check",
+    command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test"],
+    deps: ["ensure-built"],
+    slots: 2,
+  },
+  {
+    name: "check:kit:svelte",
+    cwd: join(root, "packages/brand-svelte"),
+    command: binCmd("packages/brand-svelte", "svelte-check", ["--tsconfig", "./tsconfig.json", "--fail-on-warnings"]),
+    deps: ["sync-kits"],
+  },
+  {
+    name: "check:kit:app",
+    cwd: join(root, "boilerplates/svelte-app"),
+    command: binCmd("boilerplates/svelte-app", "svelte-check", ["--tsconfig", "./tsconfig.json", "--fail-on-warnings"]),
+    deps: ["sync-kits"],
+  },
+  { name: "test:astro", command: ["bun", "run", "--filter", "@hmziqrs/brand-astro", "test"], deps: ["sync-kits"] },
+  { name: "test:core", command: ["bun", "run", "--filter", "@hmziqrs/brand-core", "test"], deps: ["ensure-built"] },
   {
     name: "typecheck:app",
     cwd: join(root, "boilerplates/astro-app"),
     command: ["bun", "check", "--no-script", "--runExternalCode"],
+    deps: ["sync-kits"],
   },
-  { name: "test:core", command: ["bun", "run", "--filter", "@hmziqrs/brand-core", "test"] },
-  { name: "test:roster", command: ["bun", "run", "--filter", "@hmziqrs/brand-roster", "test"] },
-  { name: "test:check:dist", command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test:dist"] },
-  { name: "test:astro", command: ["bun", "run", "--filter", "@hmziqrs/brand-astro", "test"] },
-  { name: "test:site", command: ["bun", "run", "--filter", "brand-site", "test"] },
+  { name: "typecheck:ts", command: ["bun", "check", "--no-script", "-b"], deps: ["ensure-built"] },
+  { name: "lint-brand", command: [process.execPath, "scripts/lint-brand.ts"], deps: ["ensure-built"] },
+  { name: "check:fmt", command: ["bun", "fmt", "--no-script", "--check"] },
   {
-    name: "check:kit:svelte",
+    name: "check:i18n",
     command: [
-      "bun",
-      "run",
-      "--cwd",
-      "packages/brand-svelte",
-      "svelte-check",
-      "--tsconfig",
-      "./tsconfig.json",
-      "--fail-on-warnings",
+      process.execPath,
+      "packages/brand-check/bin/brand.ts",
+      "i18n",
+      "--project",
+      "i18n/project.inlang",
+      "--outdir",
+      "i18n/paraglide",
+      "--term",
+      "search",
+      "--term",
+      "previous",
+      "--strict",
     ],
+    deps: ["ensure-built"],
   },
+  { name: "test:roster", command: ["bun", "run", "--filter", "@hmziqrs/brand-roster", "test"], deps: ["ensure-built"] },
   {
-    name: "check:kit:app",
-    command: [
-      "bun",
-      "run",
-      "--cwd",
-      "boilerplates/svelte-app",
-      "svelte-check",
-      "--tsconfig",
-      "./tsconfig.json",
-      "--fail-on-warnings",
-    ],
+    name: "test:check:dist",
+    command: ["bun", "run", "--filter", "@hmziqrs/brand-check", "test:dist"],
+    deps: ["ensure-built"],
   },
-  { name: "check:contrast", command: ["bun", "run", "check:contrast"] },
-  { name: "check:assets", command: ["bun", "run", "check:assets"] },
-  { name: "check:parity", command: ["bun", "run", "check:parity"] },
-  { name: "check:registries", command: ["bun", "run", "check:registries"] },
-  { name: "check:shader-posters", command: ["bun", "run", "check:shader-posters"] },
-  { name: "check:docs", command: ["bun", "run", "check:docs"] },
-  { name: "check:families", command: ["bun", "run", "check:families"] },
+  { name: "test:site", command: ["bun", "run", "--filter", "brand-site", "test"], deps: ["ensure-built"] },
+  { name: "check:contrast", command: [process.execPath, "scripts/check-contrast.ts"] },
+  { name: "check:assets", command: [process.execPath, "scripts/check-assets.ts"] },
+  { name: "check:parity", command: [process.execPath, "scripts/check-parity.ts"] },
+  {
+    name: "check:registries",
+    command: [process.execPath, "scripts/generate-registries.ts", "--check"],
+    deps: ["ensure-built"],
+  },
+  { name: "check:shader-posters", command: [process.execPath, "scripts/generate-shader-posters.ts", "--check"] },
+  { name: "check:docs", command: [process.execPath, "scripts/docs/build.ts", "--check"], deps: ["ensure-built"] },
+  { name: "check:families", command: [process.execPath, "scripts/check-families.ts"] },
 ];
 
 function formatMs(ms: number): string {
@@ -134,52 +177,74 @@ function reportTask(result: TaskResult): void {
   if (result.stderr) process.stderr.write(result.stderr);
 }
 
-async function runSerial(queue: readonly Task[]): Promise<{ results: TaskResult[]; ok: boolean }> {
-  const results: TaskResult[] = [];
-  for (const task of queue) {
-    const result = await runTask(task);
-    results.push(result);
-    reportTask(result);
-    if (result.code !== 0) return { results, ok: false };
-  }
-  return { results, ok: true };
+function taskWeight(task: Task, budget: number): number {
+  return Math.min(budget, Math.max(1, task.slots ?? 1));
 }
 
-function isReady(task: Task, done: ReadonlySet<string>): boolean {
+function depsReady(task: Task, done: ReadonlySet<string>): boolean {
   return (task.deps ?? []).every((dep) => done.has(dep));
+}
+
+function depsFailed(task: Task, failed: ReadonlySet<string>): boolean {
+  return (task.deps ?? []).some((dep) => failed.has(dep));
+}
+
+function pickNextTask(
+  pending: Task[],
+  state: { done: ReadonlySet<string>; failed: Set<string>; usedSlots: number; budget: number },
+): { task: Task; weight: number } | "pruned" | null {
+  for (let i = 0; i < pending.length; i++) {
+    const task = pending[i];
+    if (!task) continue;
+    if (depsFailed(task, state.failed)) {
+      pending.splice(i, 1);
+      state.failed.add(task.name);
+      return "pruned";
+    }
+    const weight = taskWeight(task, state.budget);
+    if (depsReady(task, state.done) && (state.usedSlots + weight <= state.budget || state.usedSlots === 0)) {
+      pending.splice(i, 1);
+      return { task, weight };
+    }
+  }
+  return null;
 }
 
 async function runDag(
   queue: readonly Task[],
-  concurrency: number,
-  env: Record<string, string | undefined>,
+  budget: number,
+  envFor: (task: Task) => Record<string, string | undefined>,
 ): Promise<TaskResult[]> {
   const pending = [...queue];
   const done = new Set<string>();
+  const failed = new Set<string>();
   const running = new Set<Promise<void>>();
   const results: TaskResult[] = [];
+  let usedSlots = 0;
 
-  const launch = (task: Task): void => {
-    const job = runTask(task, env).then((result) => {
+  const launch = (task: Task, weight: number): void => {
+    usedSlots += weight;
+    const job = runTask(task, envFor(task)).then((result) => {
       results.push(result);
       reportTask(result);
-      done.add(task.name);
+      if (result.code === 0) done.add(task.name);
+      else failed.add(task.name);
+      usedSlots -= weight;
       running.delete(job);
     });
     running.add(job);
   };
 
   while (pending.length > 0 || running.size > 0) {
-    while (running.size < concurrency) {
-      const index = pending.findIndex((task) => isReady(task, done));
-      if (index === -1) break;
-      const [task] = pending.splice(index, 1);
-      if (task !== undefined) launch(task);
+    for (;;) {
+      const picked = pickNextTask(pending, { done, failed, usedSlots, budget });
+      if (picked === null) break;
+      if (picked !== "pruned") launch(picked.task, picked.weight);
     }
     if (running.size === 0 && pending.length > 0) {
       throw new Error(`Unresolvable task dependencies: ${pending.map((task) => task.name).join(", ")}`);
     }
-    await Promise.race(running);
+    if (running.size > 0) await Promise.race(running);
   }
   return results;
 }
@@ -196,17 +261,9 @@ function printSummary(results: readonly TaskResult[], totalMs: number): boolean 
 }
 
 const startedAll = performance.now();
-const allResults: TaskResult[] = [];
+const baseEnv: Record<string, string | undefined> = { ...process.env };
+const builtEnv: Record<string, string | undefined> = { ...process.env, BRAND_ALREADY_BUILT: "1" };
 
-const w0 = await runSerial(wave0);
-allResults.push(...w0.results);
-if (!w0.ok) {
-  printSummary(allResults, performance.now() - startedAll);
-  process.exit(1);
-}
-
-const childEnv: Record<string, string | undefined> = { ...process.env, BRAND_ALREADY_BUILT: "1" };
-allResults.push(...(await runDag(tasks, CONCURRENCY, childEnv)));
-
+const allResults = await runDag(tasks, CONCURRENCY, (task) => (task.name === "ensure-built" ? baseEnv : builtEnv));
 const ok = printSummary(allResults, performance.now() - startedAll);
 process.exit(ok ? 0 : 1);

@@ -14,14 +14,13 @@ const COUNT_GAPS_REGEXP = /[\\/_+.#"@[({&]/g;
 const IS_SPACE_REGEXP = /[\s-]/;
 const COUNT_SPACE_REGEXP = /[\s-]/g;
 
-type Memo = Record<string, number>;
-
 type Match = {
   string: string;
   abbreviation: string;
   lowerString: string;
   lowerAbbreviation: string;
-  memo: Memo;
+  stride: number;
+  memo: Float64Array;
 };
 
 function positionMultiplier(match: Match, index: number, stringIndex: number): number {
@@ -45,8 +44,9 @@ function inner(match: Match, stringIndex: number, abbreviationIndex: number): nu
   if (abbreviationIndex === match.abbreviation.length) {
     return stringIndex === match.string.length ? SCORE_CONTINUE_MATCH : PENALTY_NOT_COMPLETE;
   }
-  const key = `${stringIndex},${abbreviationIndex}`;
-  if (match.memo[key] !== undefined) return match.memo[key];
+  const slot = stringIndex * match.stride + abbreviationIndex;
+  const cached = match.memo[slot];
+  if (cached !== undefined && cached >= 0) return cached;
 
   const abbreviationChar = match.lowerAbbreviation.charAt(abbreviationIndex);
   let index = match.lowerString.indexOf(abbreviationChar, stringIndex);
@@ -74,7 +74,7 @@ function inner(match: Match, stringIndex: number, abbreviationIndex: number): nu
     index = match.lowerString.indexOf(abbreviationChar, index + 1);
   }
 
-  match.memo[key] = highScore;
+  match.memo[slot] = highScore;
   return highScore;
 }
 
@@ -84,12 +84,16 @@ function formatInput(value: string): string {
 
 export function computeCommandScore(command: string, search: string, commandKeywords?: string[]): number {
   const text = commandKeywords && commandKeywords.length > 0 ? `${command} ${commandKeywords.join(" ")}` : command;
+  const stride = search.length + 1;
+  const memo = new Float64Array((text.length + 1) * stride);
+  memo.fill(-1);
   const match: Match = {
     string: text,
     abbreviation: search,
     lowerString: formatInput(text),
     lowerAbbreviation: formatInput(search),
-    memo: {},
+    stride,
+    memo,
   };
   return inner(match, 0, 0);
 }
@@ -97,9 +101,10 @@ export function computeCommandScore(command: string, search: string, commandKeyw
 export function searchScore(fields: readonly string[], search: string, locale?: string): number {
   const query = foldForSearch(search, locale);
   if (query === "") return 1;
-  const text = fields
-    .map((field) => foldForSearch(field, locale))
-    .filter(Boolean)
-    .join(" ");
-  return computeCommandScore(text, query);
+  const folded: string[] = [];
+  for (const field of fields) {
+    const f = foldForSearch(field, locale);
+    if (f) folded.push(f);
+  }
+  return computeCommandScore(folded.join(" "), query);
 }

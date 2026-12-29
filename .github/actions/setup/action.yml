@@ -11,6 +11,11 @@ inputs:
     required: false
     default: "false"
 
+outputs:
+  dist-cache-hit:
+    description: Whether the workspace dist cache hit
+    value: ${{ steps.dist.outputs.cache-hit }}
+
 runs:
   using: composite
   steps:
@@ -31,6 +36,7 @@ runs:
           HEAD:tsconfig.json \
           HEAD:patches \
           HEAD:packages/brand-core/src \
+          HEAD:packages/brand-core/messages \
           HEAD:packages/brand-core/package.json \
           HEAD:packages/brand-core/tsconfig.json \
           HEAD:packages/brand-core/tsdown.config.ts \
@@ -43,19 +49,29 @@ runs:
           HEAD:packages/brand-check/tsdown.config.ts \
           HEAD:packages/brand-roster \
           HEAD:skills \
+          HEAD:packages/brand-astro/src \
           HEAD:packages/brand-astro/integration \
           HEAD:packages/brand-astro/package.json \
           HEAD:packages/brand-astro/tsconfig.json \
           HEAD:packages/brand-astro/tsdown.config.ts \
           HEAD:packages/brand-svelte/src \
-          HEAD:packages/brand-svelte/static \
           HEAD:packages/brand-svelte/package.json \
           HEAD:packages/brand-svelte/tsconfig.json \
-          HEAD:packages/brand-svelte/vite.config.ts \
+          HEAD:apps/site/messages \
+          HEAD:apps/site/project.inlang \
+          HEAD:apps/site/src/demos \
+          HEAD:boilerplates/astro-app/messages \
+          HEAD:boilerplates/astro-app/project.inlang \
+          HEAD:boilerplates/svelte-app/messages \
+          HEAD:boilerplates/svelte-app/project.inlang \
           HEAD:assets/fonts \
           HEAD:assets/social/source \
           HEAD:i18n \
           HEAD:scripts/ensure-built.ts \
+          HEAD:scripts/compile-i18n.ts \
+          HEAD:scripts/docs \
+          HEAD:scripts/generate-registries.ts \
+          HEAD:scripts/registry-lib.ts \
           HEAD:bun.lock \
           HEAD:package.json)
         echo "dist=dist-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
@@ -65,6 +81,8 @@ runs:
       with:
         path: ~/.bun/install/cache
         key: ${{ steps.key.outputs.bun }}
+        restore-keys: |
+          bun-install-${{ runner.os }}-${{ runner.arch }}-
     - id: dist
       uses: actions/cache/restore@v6
       with:
@@ -82,9 +100,13 @@ runs:
           apps/site/src/data/props.json
           apps/site/src/data/llms.txt
           i18n/paraglide
+          i18n/project.inlang/cache/brand-messages.json
           apps/site/src/paraglide
+          apps/site/project.inlang/cache/brand-messages.json
           boilerplates/astro-app/src/paraglide
+          boilerplates/astro-app/project.inlang/cache/brand-messages.json
           boilerplates/svelte-app/src/lib/paraglide
+          boilerplates/svelte-app/project.inlang/cache/brand-messages.json
         key: ${{ steps.key.outputs.dist }}
     - shell: bash
       env:
@@ -112,7 +134,11 @@ runs:
           apps/site/src/data/props.json
           apps/site/src/data/llms.txt
           i18n/paraglide
+          i18n/project.inlang/cache/brand-messages.json
           apps/site/src/paraglide
+          apps/site/project.inlang/cache/brand-messages.json
           boilerplates/astro-app/src/paraglide
+          boilerplates/astro-app/project.inlang/cache/brand-messages.json
           boilerplates/svelte-app/src/lib/paraglide
+          boilerplates/svelte-app/project.inlang/cache/brand-messages.json
         key: ${{ steps.key.outputs.dist }}

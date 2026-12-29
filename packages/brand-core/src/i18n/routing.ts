@@ -186,16 +186,92 @@ function prefixedLocale(first: string | undefined, locales: readonly string[], b
   return locales.find((locale) => locale.toLowerCase() === lower);
 }
 
+const STATIC_EXACT_PATHS = new Set([
+  "/robots.txt",
+  "/sitemap.xml",
+  "/sitemap-index.xml",
+  "/sitemap-0.xml",
+  "/llms.txt",
+  "/llms-full.txt",
+  "/registry.json",
+  "/site.webmanifest",
+  "/version.json",
+  "/og.png",
+  "/favicon.ico",
+  "/favicon.svg",
+  "/favicon-light.svg",
+  "/apple-touch-icon.png",
+  "/maskable-512.png",
+]);
+const STATIC_FIRST_SEGMENTS = new Set([
+  "_astro",
+  "_app",
+  "_brand",
+  "pagefind",
+  "og",
+  "media",
+  "promos",
+  "covers",
+  "fonts",
+]);
+const STATIC_BINARY_EXTS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".avif",
+  ".gif",
+  ".svg",
+  ".ico",
+  ".woff",
+  ".woff2",
+  ".ttf",
+  ".otf",
+  ".css",
+  ".js",
+  ".mjs",
+  ".map",
+  ".wasm",
+  ".webmanifest",
+  ".pf_fragment",
+  ".pf_index",
+  ".pf_meta",
+  ".pagefind",
+]);
+
+export function isStaticAssetPath(pathname: string): boolean {
+  if (STATIC_EXACT_PATHS.has(pathname)) return true;
+  const slash2 = pathname.indexOf("/", 1);
+  const first = slash2 === -1 ? pathname.slice(1) : pathname.slice(1, slash2);
+  if (STATIC_FIRST_SEGMENTS.has(first)) return true;
+  if (
+    first.startsWith("favicon") ||
+    first.startsWith("icon-") ||
+    first.startsWith("apple-touch-icon") ||
+    first.startsWith("maskable-")
+  ) {
+    return true;
+  }
+  const dot = pathname.lastIndexOf(".");
+  if (dot <= pathname.lastIndexOf("/")) return false;
+  return STATIC_BINARY_EXTS.has(pathname.slice(dot).toLowerCase());
+}
+
+function firstSegment(path: string): [string | undefined, number] {
+  const slash2 = path.indexOf("/", 1);
+  return slash2 === -1 ? [path.slice(1) || undefined, path.length] : [path.slice(1, slash2) || undefined, slash2];
+}
+
 export function localeFromPath(pathname: string, locales: readonly string[], baseLocale = BRAND_BASE_LOCALE): string {
-  return prefixedLocale(rooted(pathname).split("/")[1], locales, baseLocale) ?? baseLocale;
+  const [first] = firstSegment(rooted(pathname));
+  return prefixedLocale(first, locales, baseLocale) ?? baseLocale;
 }
 
 export function stripLocale(pathname: string, locales: readonly string[], baseLocale = BRAND_BASE_LOCALE): string {
   const path = rooted(pathname);
   const [route, suffix] = splitSuffix(path);
-  const segments = route.split("/");
-  if (prefixedLocale(segments[1], locales, baseLocale) === undefined) return path;
-  const rest = `/${segments.slice(2).join("/")}`;
+  const [first, end] = firstSegment(route);
+  if (prefixedLocale(first, locales, baseLocale) === undefined) return path;
+  const rest = end >= route.length ? "/" : route.slice(end);
   return `${rest}${suffix}`;
 }
 
@@ -341,33 +417,28 @@ export function localizedSitemap(
   locales: readonly string[],
   site: LocaleSite,
 ): string {
-  const urls = entries.flatMap((entry) => {
+  const urls: string[] = [];
+  for (const entry of entries) {
     const set = entry.locales ?? locales;
     const group = localizedAlternates(entry.path, set, site);
-    const routing = {
-      locales,
-      baseLocale: site.baseLocale ?? BRAND_BASE_LOCALE,
-      basePath: site.basePath,
-      trailingSlash: site.trailingSlash,
-    };
-    return set.map((locale) => {
-      const lines = [
-        "  <url>",
-        `    <loc>${escapeXml(localizedUrl(entry.path, locale, site.url, routing))}</loc>`,
-        ...group.alternates.map(
-          (alternate) =>
-            `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}" />`,
-        ),
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(group.xDefault)}" />`,
-        ...mdTwinAlternates(group.alternates, entry.mdTwin, site.basePath),
-      ];
-      if (entry.lastmod) lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
-      if (entry.changefreq) lines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);
-      if (entry.priority !== undefined) lines.push(`    <priority>${escapeXml(String(entry.priority))}</priority>`);
-      lines.push("  </url>");
-      return lines.join("\n");
-    });
-  });
+    const sharedLinks = [
+      ...group.alternates.map(
+        (alternate) =>
+          `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}" />`,
+      ),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(group.xDefault)}" />`,
+      ...mdTwinAlternates(group.alternates, entry.mdTwin, site.basePath),
+    ];
+    const metaLines: string[] = [];
+    if (entry.lastmod) metaLines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
+    if (entry.changefreq) metaLines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);
+    if (entry.priority !== undefined) metaLines.push(`    <priority>${escapeXml(String(entry.priority))}</priority>`);
+    for (const alternate of group.alternates) {
+      urls.push(
+        ["  <url>", `    <loc>${escapeXml(alternate.href)}</loc>`, ...sharedLinks, ...metaLines, "  </url>"].join("\n"),
+      );
+    }
+  }
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',

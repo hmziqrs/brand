@@ -31,11 +31,15 @@ jobs:
           set -u
           tmp=$(mktemp -d)
           trap 'rm -rf "$tmp"' EXIT
+          max_jobs=$(nproc 2>/dev/null || echo 4)
           names=()
           pids=()
           launch() {
             local name="$1"
             shift
+            while [ "$(jobs -rp | wc -l)" -ge "$max_jobs" ]; do
+              wait -n || true
+            done
             names+=("$name")
             ( "$@" >"$tmp/$name.log" 2>&1 ) &
             pids+=($!)
@@ -107,8 +111,17 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts
-      - run: bun run --parallel check:kit:svelte check:kit:app
+      - run: bun scripts/ensure-built.ts && bun scripts/sync-kits.ts --only=svelte
+      - run: |
+          set -eu
+          (cd packages/brand-svelte && ../../node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings) &
+          p1=$!
+          (cd boilerplates/svelte-app && ../../node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings) &
+          p2=$!
+          failed=0
+          wait "$p1" || failed=1
+          wait "$p2" || failed=1
+          exit "$failed"
       - run: bun run check:markup
 
   packed:

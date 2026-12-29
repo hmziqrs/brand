@@ -4,16 +4,31 @@ const attribute = /\b(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 const literal = /"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g;
 const apply = /@apply\s+([^;}]+)/g;
 
-const blankInterpolation = (text: string) => text.replace(/\$\{[^}]*\}/g, (m) => " ".repeat(m.length));
+const blankInterpolation = (text: string) =>
+  text.includes("${") ? text.replace(/\$\{[^}]*\}/g, (m) => " ".repeat(m.length)) : text;
+
+const MAX_BLANK_CACHE = 64;
+const blankCache = new Map<string, { source: string; clean: string }>();
 
 export function blankComments(file: string, source: string) {
-  let out = "";
+  const found = tokenizeComments(file, source);
+  if (found.length === 0) return source;
+  const cached = blankCache.get(file);
+  if (cached?.source === source) return cached.clean;
+  const parts: string[] = [];
   let from = 0;
-  for (const { start, end } of tokenizeComments(file, source)) {
-    out += source.slice(from, start) + source.slice(start, end).replace(/[^\n]/g, " ");
+  for (const { start, end } of found) {
+    parts.push(source.slice(from, start), source.slice(start, end).replace(/[^\n]/g, " "));
     from = end;
   }
-  return out + source.slice(from);
+  parts.push(source.slice(from));
+  const clean = parts.join("");
+  if (blankCache.size >= MAX_BLANK_CACHE) {
+    const oldest = blankCache.keys().next();
+    if (!oldest.done) blankCache.delete(oldest.value);
+  }
+  blankCache.set(file, { source, clean });
+  return clean;
 }
 
 function scanQuoted(source: string, open: number, quote: string): number {
@@ -114,19 +129,74 @@ export function splitToken(token: string): { utility: string; variants: string[]
   return { utility, variants: parts.map((v) => v.replace(/\/.*/, "")) };
 }
 
+const DEFAULT_CALLS = ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"];
+const DEFAULT_GROUP = new RegExp(
+  `\\b(?:class|className|class:list)\\s*=\\s*\\{|\\b(?:${DEFAULT_CALLS.join("|")})\\s*\\(`,
+  "g",
+);
+const MAX_CLASSLIST_CACHE = 64;
+const classListCache = new Map<string, ClassList[]>();
+
+function trimBang(text: string): string {
+  let start = 0;
+  let end = text.length;
+  if (start < end && text.charCodeAt(start) === 33) start++;
+  if (end > start && text.charCodeAt(end - 1) === 33) end--;
+  return start === 0 && end === text.length ? text : text.slice(start, end);
+}
+
 export function utilityOf(token: string): string {
-  return splitToken(token).utility.replace(/^!/, "").replace(/!$/, "");
+  if (!token.includes(":")) return trimBang(token);
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < token.length; i++) {
+    const c = token.charCodeAt(i);
+    if (c === 91 || c === 40) depth++;
+    else if (c === 93 || c === 41) depth = depth > 0 ? depth - 1 : 0;
+    else if (c === 58 && depth === 0) start = i + 1;
+  }
+  return trimBang(start === 0 ? token : token.slice(start));
+}
+
+function makeInside(covered: [number, number][]): (at: number) => boolean {
+  let sorted = false;
+  let cursor = 0;
+  return (at: number) => {
+    if (covered.length === 0) return false;
+    if (!sorted) {
+      covered.sort((a, b) => a[0] - b[0]);
+      sorted = true;
+    }
+    if (cursor > 0 && (covered[cursor]?.[0] ?? 0) > at) cursor = 0;
+    while (cursor < covered.length && (covered[cursor]?.[1] ?? 0) <= at) cursor++;
+    const span = covered[cursor];
+    return span !== undefined && at >= span[0] && at < span[1];
+  };
 }
 
 export function classLists(source: string, options: { calls?: readonly string[] } = {}): ClassList[] {
-  const calls = options.calls ?? ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"];
-  const group = new RegExp(`\\b(?:class|className|class:list)\\s*=\\s*\\{|\\b(?:${calls.join("|")})\\s*\\(`, "g");
+  const custom = options.calls !== undefined;
+  if (!custom) {
+    const cached = classListCache.get(source);
+    if (cached !== undefined) return cached;
+  }
+  const group = custom
+    ? new RegExp(`\\b(?:class|className|class:list)\\s*=\\s*\\{|\\b(?:${options.calls?.join("|")})\\s*\\(`, "g")
+    : DEFAULT_GROUP;
+  group.lastIndex = 0;
   const lists: ClassList[] = [];
   const covered: [number, number][] = [];
-  const inside = (at: number) => covered.some(([s, e]) => at >= s && at < e);
+  const inside = makeInside(covered);
   attributeLists(source, covered, lists);
   groupLists(source, covered, inside, group, lists);
   literalLists(source, inside, lists);
   applyLists(source, lists);
+  if (!custom) {
+    if (classListCache.size >= MAX_CLASSLIST_CACHE) {
+      const oldest = classListCache.keys().next();
+      if (!oldest.done) classListCache.delete(oldest.value);
+    }
+    classListCache.set(source, lists);
+  }
   return lists;
 }

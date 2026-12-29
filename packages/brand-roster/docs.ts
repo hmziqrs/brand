@@ -235,19 +235,19 @@ export const KIT_INSTALL: Readonly<Record<KitKey, InstallKit>> = {
     commands: [
       "bun add @hmziqrs/brand-core @hmziqrs/brand-astro",
       "bun add tailwindcss @tailwindcss/vite",
-      "bun add -D @hmziqrs/brand-check",
+      "bun add -D @hmziqrs/brand-check @astrojs/ts-content-mapper",
       "bunx hmziq-brand init",
     ],
     files: [
       {
         path: "package.json",
         lang: "json",
-        code: '{\n  "imports": {\n    "#brand/*": "@hmziqrs/brand-astro/*"\n  }\n}',
+        code: '{\n  "imports": {\n    "#brand/*": "@hmziqrs/brand-astro/*"\n  },\n  "overrides": {\n    "typescript": "npm:tsrs@7.1.0"\n  }\n}',
       },
       {
         path: "astro.config.ts",
         lang: "typescript",
-        code: 'import { defineConfig } from "astro/config";\nimport brand from "@hmziqrs/brand-astro/integration";\n\nexport default defineConfig({\n  integrations: [brand({ site: "./src/site.ts", check: "error" })],\n});',
+        code: 'import { defineConfig } from "astro/config";\nimport brand from "@hmziqrs/brand-astro/integration";\n\nexport default defineConfig({\n  prefetch: { defaultStrategy: "hover" },\n  devToolbar: { enabled: false },\n  integrations: [brand({ site: "./src/site.ts", check: "error", search: true })],\n  vite: {\n    build: {\n      assetsInlineLimit: (filePath) => (filePath.endsWith(".woff2") || filePath.endsWith(".woff") ? false : undefined),\n    },\n  },\n});',
       },
       { path: "src/styles/app.css", lang: "css", code: '@import "tailwindcss";\n@import "#brand/styles/index.css";' },
     ],
@@ -256,11 +256,21 @@ export const KIT_INSTALL: Readonly<Record<KitKey, InstallKit>> = {
     label: "SvelteKit",
     commands: [
       "bun add @hmziqrs/brand-svelte @hmziqrs/brand-core",
-      "bun add tailwindcss",
-      "bun add -D @hmziqrs/brand-check",
+      "bun add tailwindcss @tailwindcss/vite",
+      "bun add -D @hmziqrs/brand-check @sveltejs/ts-content-mapper",
       "bunx hmziq-brand init",
     ],
     files: [
+      {
+        path: "package.json",
+        lang: "json",
+        code: '{\n  "overrides": {\n    "typescript": "npm:tsrs@7.1.0"\n  }\n}',
+      },
+      {
+        path: "vite.config.ts",
+        lang: "typescript",
+        code: 'import tailwindcss from "@tailwindcss/vite";\nimport { sveltekit } from "@sveltejs/kit/vite";\nimport { brandI18n, brandLucide, brandTextures } from "@hmziqrs/brand-core/vite";\nimport { defineConfig } from "vite";\n\nexport default defineConfig({\n  build: {\n    assetsInlineLimit: (filePath) => (filePath.endsWith(".woff2") || filePath.endsWith(".woff") ? false : undefined),\n  },\n  ssr: { noExternal: ["bits-ui", "svelte-sonner", "@hmziqrs/brand-core"] },\n  plugins: [\n    tailwindcss(),\n    brandI18n({ sources: false }),\n    brandLucide({ packages: ["@lucide/svelte"] }),\n    brandTextures(),\n    sveltekit(),\n  ],\n});',
+      },
       {
         path: "src/app.css",
         lang: "css",
@@ -561,13 +571,13 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
 export const PACKAGES_OVERVIEW: readonly { name: string; role: string; exports: string }[] = [
   {
     name: "@hmziqrs/brand-core",
-    role: "Framework-free tokens, stylesheets (theme.css, system.css, palette.css, prose.css, glass.css, materials.css), color and contrast math, logo and ring art, 41 built-in brand glyphs, lazy browser Shiki tokenizer, Markdown plugins, i18n helpers and Vite plugins.",
+    role: "Framework-free tokens, stylesheets (theme.css, system.css, palette.css, prose.css, glass.css, materials.css), color and contrast math, logo and ring art, 41 built-in brand glyphs, lazy browser Shiki tokenizer, OG/cover renderers, Ask AI links, robots/sitemap/llms/twin helpers, Markdown plugins, i18n helpers and Vite plugins.",
     exports:
-      "Subpaths such as ./theme.css, ./system.css, ./palette.css, ./site, ./brand-icons, ./code-tokenize, ./color, ./contrast, ./vite, ./markdown/*, ./motion/*, ./shaders/*, ./i18n/*, ./messages/*.",
+      "Subpaths such as ./theme.css, ./system.css, ./palette.css, ./site, ./brand-icons, ./code-tokenize, ./og, ./ask-ai, ./llms, ./twins, ./color, ./contrast, ./vite, ./markdown/*, ./motion/*, ./shaders/*, ./i18n/*, ./messages/*.",
   },
   {
     name: "@hmziqrs/brand-astro",
-    role: "Astro components, blocks, Starwind UI primitives with brand changes, font stylesheets and the brand() Astro integration.",
+    role: "Astro components, blocks, Starwind UI primitives with brand changes, font stylesheets and the brand() Astro integration (wiring per-file Tailwind sources, Lucide icon rewriting, shader textures, Pagefind and HTML checks).",
     exports: "./integration, ./styles/fonts*.css, ./* (direct file imports mapped to src/*, typically via #brand/*).",
   },
   {
@@ -583,7 +593,7 @@ export const PACKAGES_OVERVIEW: readonly { name: string; role: string; exports: 
   },
   {
     name: "@hmziqrs/brand-check",
-    role: "CLI (hmziq-brand), brand rule engine, bundled component registry, Bun lint/fmt config, optional Node oxlint/oxfmt presets and strict tsconfig.",
+    role: "CLI (hmziq-brand), brand rule engine, bundled component registry, agent skills (brand-ui, brand-migrate, brand-translate, brand-i18n-audit), Bun lint/fmt config, optional Node oxlint/oxfmt presets and strict tsconfig.",
     exports: "., ./oxlint, ./oxlint/type-aware, ./oxlint/server, ./oxfmt.json, ./tsconfig.strict.json.",
   },
 ];
@@ -1138,13 +1148,14 @@ function buildPage(page: PageRef, group: string): DocsPage {
 const PAGE_LIST: readonly DocsPage[] = DOCS_GROUPS.flatMap((group) =>
   group.pages.map((page) => buildPage(page, group.title)),
 );
+const PAGE_BY_SLUG = new Map<string, DocsPage>(PAGE_LIST.map((page) => [page.slug, page]));
 
 export function docsPages(): DocsPage[] {
   return [...PAGE_LIST];
 }
 
 export function docsPage(slug: string): DocsPage | undefined {
-  return PAGE_LIST.find((page) => page.slug === slug);
+  return PAGE_BY_SLUG.get(slug);
 }
 
 function pieceAnchor(name: string): string | undefined {
@@ -1257,6 +1268,7 @@ function installMarkdown(): string {
   );
   return [
     ...kits,
+    '## Toolchain\n\n- TypeScript 7.1 runs on Rust via `"typescript": "npm:tsrs@7.1.0"` and `bun check` (`astro sync && bun check --no-script --runExternalCode` for Astro with `@astrojs/ts-content-mapper`, `svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings` for SvelteKit with `@sveltejs/ts-content-mapper`).\n- In a Bun workspace using Astro and `tsrs`, set `linker = "hoisted"` under `[install]` in `bunfig.toml` so component props from transitive kit dependencies resolve.\n- Under Bun 1.5+, `hmziq-brand init` writes `[fmt]` and `[lint]` in `bunfig.toml` and installs the bundled agent skills into `.agents/skills/` and `.claude/skills/`.',
     `## Check\n\nAfter the first build, run \`${CHECK_COMMAND}\` to run the brand rules on the source and on the built pages.`,
   ].join("\n\n");
 }
@@ -1275,7 +1287,8 @@ function agentsMarkdown(): string {
     "## llms.txt\n\n/llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs page is also served at its path with .md added, such as /docs/components/rail.md.",
     "## llms-full.txt\n\n/llms-full.txt joins the Markdown of every docs page in one file (up to 480,000 characters), replacing verbatim `## Snippets` blocks with links to each page's `.md` file.",
     "## registry.json\n\n/registry.json holds the families, pieces, jobs, anti-patterns, and compact page metadata (`slug`, `title`, `href`, `importLine`) without embedded page Markdown.",
-    `## Command line\n\n\`find\`, \`show\`, and \`families\` read the registry bundled with \`@hmziqrs/brand-check\` offline. \`doctor\`, \`check\`, \`lint\`, \`fmt\`, \`contrast\`, \`i18n\`, \`hook\`, and \`init\` run against your project. Query and check commands accept \`--json\`.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
+    `## Command line\n\n\`find\`, \`show\`, and \`families\` read the registry bundled with \`@hmziqrs/brand-check\` offline. \`doctor\`, \`check\`, \`review\`, \`lint\`, \`fmt\`, \`contrast\`, \`i18n\`, \`hook\`, \`upgrade\`, and \`init\` run against your project. Query and check commands accept \`--json\`.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
+    "## Skills and sub-agents\n\n`hmziq-brand init` copies four agent skills into `.agents/skills/` and `.claude/skills/` (`hmziq-brand upgrade` keeps them and their `references/` files current):\n\n- `brand-ui`: component discovery via `find`/`show`/`families`, design tokens, runtime performance rules (`references/design-and-layout.md`, `references/performance-patterns.md`), and scoped verification.\n- `brand-migrate`: end-to-end site setup, migration, upgrades, Bun 1.5 / `tsrs` / Vite performance tuning, Cloudflare Workers deploy, parallel GitHub Actions CI, screenshot proof, and a 6-role sub-agent playbook (`references/subagents.md`).\n- `brand-translate`: collision-free Inlang/Paraglide localization with one sub-agent per page and `@hmziqrs/brand-core/dist/inlang-plugin.js`.\n- `brand-i18n-audit`: parallel per-locale structural and visual RTL/SEO audit across built routes.",
     `## Guardrails\n\n${checks}`,
   ].join("\n\n");
 }
@@ -1331,6 +1344,7 @@ export const SOCIAL_IMAGES_TEXT = {
     "og.logo in the site config is an SVG string. It replaces the letter tile in the same corner, with no tile behind it. logoSize is its height in px, 60 by default.",
     "An SVG logo is cropped to what it draws. Turn any text in it into paths. For a bitmap, pass logo as { data, mime } on the entry; it is not cropped.",
     "background on the entry is { data, mime, fade }. It fills the card. fade is a list of { at, opacity } stops from left to right, and [] turns it off.",
+    "For build-time batching and smaller PNGs (~60% smaller), use renderOgPngAsync / renderCoverPngAsync with @resvg/resvg-js renderAsync and an optional encodePng hook (such as Sharp removeAlpha().png()).",
   ],
   covers: [
     "renderCoverPng draws the cover of a social profile: the site name in the middle, over an optional background. Upload the file by hand.",
@@ -1351,7 +1365,11 @@ function socialImagesMarkdown(): string {
 
 function upgradeMarkdown(): string {
   return [
-    "## Adopting in an existing app\n\n1. Install the kit package for your framework alongside `@hmziqrs/brand-core` and `@hmziqrs/brand-check`.\n2. Run `bunx hmziq-brand init` to scaffold `brand.config.ts`, `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node), and the `AGENTS.md` rules without overwriting an existing `tsconfig.json`.\n3. Add `since` in `brand.config.ts` or pass `--since HEAD` to `hmziq-brand check` so `comments` and `suppressions` report only new lines while existing files are migrated incrementally.\n4. Run `bunx hmziq-brand doctor` to verify config, packages, stylesheet, tools, registry, and runtime.",
+    "## Moving to a new version\n\n" +
+      fence("bash", "bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade") +
+      "\n\n- Run it from the site's folder on a clean git tree. It uses Bun, and never commits or pushes.\n- It moves every `@hmziqrs/brand-*` package to the latest version, clears the build caches, and refreshes the copied brand skills and their `references/` files.\n- It runs the type check, build, `check`, and `doctor`, then lists what the new version rejects and the old one did not.\n- Add `--dry-run` to print the steps and change nothing. It also works on a tree with changes.",
+    "## Adopting in an existing app\n\n1. Install the kit package for your framework alongside `@hmziqrs/brand-core` and `@hmziqrs/brand-check`.\n2. Run `bunx hmziq-brand init` to scaffold `brand.config.ts`, `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or `oxlint.config.ts` and `.oxfmtrc.json` under Node), `AGENTS.md` rules, and the bundled agent skills without overwriting an existing `tsconfig.json`.\n3. Add `since` in `brand.config.ts` or pass `--since HEAD` to `hmziq-brand check` so `comments` and `suppressions` report only new lines while existing files are migrated incrementally.\n4. Run `bunx hmziq-brand doctor` to verify config, package versions, stylesheet, icons, sitemap, dark card color, tools, and runtime.",
+    '## Toolchain and performance\n\n- Move to `tsrs@7.1.0` (`"typescript": "npm:tsrs@7.1.0"` plus root `overrides`), `bun check`, and `[fmt]`/`[lint]` in `bunfig.toml` (removing `@astrojs/check`, Go `typescript`, and standalone `oxlint`/`oxfmt` packages on Bun).\n- In Bun workspaces using Astro + `tsrs`, set `linker = "hoisted"` under `[install]` in `bunfig.toml`.\n- Add `brandLucide({ packages: ["@lucide/svelte"] })` in SvelteKit `vite.config.ts`, exclude `simple-icons` from `vite.optimizeDeps` when installed, keep `.woff`/`.woff2` out of `assetsInlineLimit`, and switch static `og.png` files to `renderOgPng`.\n- Update `_headers` with 2-year HSTS, Pagefind WASM (`\'wasm-unsafe-eval\'` + `worker-src \'self\'`), `img-src blob:` for client-drawn previews, Firebase/Google Analytics hosts, `! Cache-Control` / `! Content-Type` detaches, `stale-if-error`, and immutable caching for `/_brand/textures/*`, `/pagefind/*`, and `/_astro/*` (or `/_app/immutable/*`) placed last.',
     "## Shader textures\n\nPre-rendered WebP shader poster textures live in the optional `@hmziqrs/brand-textures` package instead of inside `@hmziqrs/brand-core`. Install it when serving static shader posters or using `brandTextures()` from `@hmziqrs/brand-core/vite`:\n\n" +
       fence("bash", "bun add @hmziqrs/brand-textures"),
     "The `brandTextures()` Vite plugin serves `_brand/textures/` during dev, aliases `@hmziqrs/brand-core/shaders/posters` to the lazy URL map, and emits the selected textures into the client bundle.",
@@ -1798,21 +1816,28 @@ export function llmsIndex(include: (page: DocsPage) => boolean = () => true): st
 export function llmsFull(pages: readonly string[], maxChars = 480_000): string {
   const separator = "\n\n---\n\n";
   const kept: string[] = [];
+  let length = 0;
   for (const page of pages) {
-    const candidate = [...kept, page].join(separator);
-    if (candidate.length + 1 > maxChars) break;
+    const added = kept.length === 0 ? page.length : separator.length + page.length;
+    if (length + added + 1 > maxChars) break;
     kept.push(page);
+    length += added;
   }
   return kept.length > 0 ? `${kept.join(separator)}\n` : "";
 }
 
 const hrefKey = (href: string): string => href.replace(/\/$/, "");
+const PAGE_BY_HREF = new Map<string, DocsPage>(PAGE_LIST.map((page) => [hrefKey(page.href), page]));
+const BLOCK_BY_HREF = new Map<string, BlockGroup>(
+  BLOCK_GROUPS.map((group) => [hrefKey(`/blocks/${group.slug}/`), group]),
+);
 
 function anchorExists(docs: string): boolean {
   const [base = "", hash] = docs.split("#");
-  const page = PAGE_LIST.find((item) => hrefKey(item.href) === hrefKey(base));
+  const key = hrefKey(base);
+  const page = PAGE_BY_HREF.get(key);
   if (page) return hash === undefined || page.sections.some((item) => item.id === hash);
-  const block = BLOCK_GROUPS.find((group) => hrefKey(`/blocks/${group.slug}/`) === hrefKey(base));
+  const block = BLOCK_BY_HREF.get(key);
   if (block) return hash === undefined || block.pieces.some((name) => kebab(name) === hash);
   return false;
 }

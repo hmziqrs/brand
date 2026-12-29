@@ -67,6 +67,11 @@
     background-color: var(--background);
     color: var(--foreground);
   }
+
+  [data-slot="code-block"],
+  [data-slot="file-tree"] {
+    contain: layout style;
+  }
 }
 
 @utility frost {

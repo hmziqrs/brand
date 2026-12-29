@@ -65,9 +65,14 @@ export function createSources({
   return state;
 }
 
-export function libraryFile(id: string) {
-  let path = id.replace(/[?#].*$/, "");
-  if (path.startsWith("\0") || !LISTED.has(extname(path))) return null;
+export function libraryFile(id: string, cache?: Map<string, string | null>): string | null {
+  const clean = id.replace(/[?#].*$/, "");
+  if (cache?.has(clean)) return cache.get(clean) ?? null;
+  let path = clean;
+  if (path.startsWith("\0") || !LISTED.has(extname(path))) {
+    cache?.set(clean, null);
+    return null;
+  }
   try {
     if (existsSync(path)) path = realpathSync(path);
   } catch {}
@@ -76,9 +81,10 @@ export function libraryFile(id: string) {
     const source = join(coreSrc, path.slice(dist.length).replace(/\.js$/, ".ts"));
     if (existsSync(source)) path = source;
   }
-  if (!LISTED.has(extname(path))) return null;
-  if (path.startsWith(kitSrc + sep) || path.startsWith(coreSources + sep)) return path;
-  return null;
+  const resolved =
+    LISTED.has(extname(path)) && (path.startsWith(kitSrc + sep) || path.startsWith(coreSources + sep)) ? path : null;
+  cache?.set(clean, resolved);
+  return resolved;
 }
 
 const RESCAN_FILE = /\.(astro|[cm]?[jt]sx?|mdx?|svelte|vue|css)$/;
@@ -99,12 +105,13 @@ export function sourcesPlugin({
   srcDir: string;
   command: string;
 }): VitePlugin {
+  const cache = new Map<string, string | null>();
   return {
     name: "hmziq:brand:sources",
     enforce: "pre",
     transform(_code: string, id: string) {
       if (state.css === "all") return null;
-      const path = libraryFile(id);
+      const path = libraryFile(id, cache);
       if (!path) return null;
       state.loaded.add(path);
       if (command === "dev") state.add(path);

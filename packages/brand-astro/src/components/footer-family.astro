@@ -32,7 +32,7 @@ const others = sites ?? config.family.sites.filter((f) => f.id !== leaveOut && f
                   <span data-slot="mark" dir="ltr" aria-hidden="true" class="inline-grid size-6 shrink-0 place-items-center overflow-hidden rounded-[22%] [&>svg]:size-full" set:html={f.logo} />
                 ) : (
                   <span data-slot="mark" dir="ltr" aria-hidden="true" class="inline-grid size-6 shrink-0 place-items-center overflow-hidden rounded-[22%]">
-                    <img src={f.logo} alt="" width="24" height="24" class="size-full object-cover" />
+                    <img src={f.logo} alt="" width="24" height="24" decoding="async" class="size-full object-cover" />
                   </span>
                 )
               ) : (

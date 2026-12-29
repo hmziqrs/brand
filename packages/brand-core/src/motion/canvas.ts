@@ -1,6 +1,26 @@
 export type RGB = [number, number, number];
 
 let probeCtx: CanvasRenderingContext2D | null | undefined;
+const RGB_RE = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i;
+const HEX6_RE = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i;
+const HEX3_RE = /^#([\da-f])([\da-f])([\da-f])$/i;
+
+function parseDirectColor(css: string): RGB | undefined {
+  const s = css.trim();
+  const rgb = RGB_RE.exec(s);
+  if (rgb) return [Math.round(Number(rgb[1])), Math.round(Number(rgb[2])), Math.round(Number(rgb[3]))];
+  const hex6 = HEX6_RE.exec(s);
+  if (hex6) return [parseInt(hex6[1] ?? "0", 16), parseInt(hex6[2] ?? "0", 16), parseInt(hex6[3] ?? "0", 16)];
+  const hex3 = HEX3_RE.exec(s);
+  if (hex3) {
+    return [
+      parseInt((hex3[1] ?? "0") + (hex3[1] ?? "0"), 16),
+      parseInt((hex3[2] ?? "0") + (hex3[2] ?? "0"), 16),
+      parseInt((hex3[3] ?? "0") + (hex3[3] ?? "0"), 16),
+    ];
+  }
+  return undefined;
+}
 
 function colorContext(): CanvasRenderingContext2D | null {
   if (probeCtx !== undefined) return probeCtx;
@@ -11,12 +31,16 @@ function colorContext(): CanvasRenderingContext2D | null {
 }
 
 export function readColor(host: Element, css: string): RGB {
+  const direct = parseDirectColor(css);
+  if (direct) return direct;
   const probe = document.createElement("span");
   probe.style.color = css;
   probe.style.display = "none";
   host.appendChild(probe);
   const resolved = getComputedStyle(probe).color;
   probe.remove();
+  const parsed = parseDirectColor(resolved);
+  if (parsed) return parsed;
   const x = colorContext();
   if (!x) return [0, 0, 0];
   x.clearRect(0, 0, 1, 1);
@@ -35,17 +59,13 @@ export const mix = (a: RGB, b: RGB, t: number): RGB => [
 ];
 
 export const bayer8 = (() => {
-  const m = [
-    [0, 32, 8, 40, 2, 34, 10, 42],
-    [48, 16, 56, 24, 50, 18, 58, 26],
-    [12, 44, 4, 36, 14, 46, 6, 38],
-    [60, 28, 52, 20, 62, 30, 54, 22],
-    [3, 35, 11, 43, 1, 33, 9, 41],
-    [51, 19, 59, 27, 49, 17, 57, 25],
-    [15, 47, 7, 39, 13, 45, 5, 37],
-    [63, 31, 55, 23, 61, 29, 53, 21],
-  ];
-  return (x: number, y: number) => ((m[y & 7]?.[x & 7] ?? 0) + 0.5) / 64;
+  const m = new Float32Array([
+    0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30,
+    54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23,
+    61, 29, 53, 21,
+  ]);
+  for (let i = 0; i < 64; i++) m[i] = ((m[i] ?? 0) + 0.5) / 64;
+  return (x: number, y: number) => m[((y & 7) << 3) | (x & 7)] ?? 0;
 })();
 
 export const sansFamily = (el: Element) =>
@@ -61,15 +81,46 @@ export function rng(seed: number) {
   };
 }
 
-export const reducedMotion = () =>
-  typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let motionQuery: MediaQueryList | undefined;
+let motionMatch = false;
+let motionInit = false;
+
+export function reducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof matchMedia !== "function") return false;
+  if (!motionInit) {
+    motionInit = true;
+    motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+    motionMatch = motionQuery.matches;
+    motionQuery.addEventListener?.("change", (event) => {
+      motionMatch = event.matches;
+    });
+  }
+  return motionQuery ? motionQuery.matches : motionMatch;
+}
 
 export const isDark = (el: Element) => el.closest(".dark, .light")?.classList.contains("dark") ?? false;
 
+const themeListeners = new Set<() => void>();
+let themeObserver: MutationObserver | undefined;
+
 export function onThemeChange(fn: () => void) {
-  const mo = new MutationObserver(fn);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
-  return () => mo.disconnect();
+  themeListeners.add(fn);
+  if (!themeObserver && typeof MutationObserver !== "undefined" && typeof document !== "undefined") {
+    themeObserver = new MutationObserver(() => {
+      for (const listener of themeListeners) listener();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "style", "data-theme"],
+    });
+  }
+  return () => {
+    themeListeners.delete(fn);
+    if (themeListeners.size === 0 && themeObserver) {
+      themeObserver.disconnect();
+      themeObserver = undefined;
+    }
+  };
 }
 
 export const pointerHost = (el: HTMLElement): HTMLElement => {
@@ -99,13 +150,16 @@ export function mountCanvas(
   let t = 0;
   const still = !opts.animate || reducedMotion();
 
-  const size = () => {
-    const r = canvas.getBoundingClientRect();
+  const size = (entries?: readonly ResizeObserverEntry[]) => {
+    const box = entries?.[0]?.contentRect;
+    const r = box && box.width > 0 ? box : canvas.getBoundingClientRect();
     const dpr = Math.min(opts.dpr ?? devicePixelRatio ?? 1, 2);
     w = Math.max(1, Math.round(r.width));
     h = Math.max(1, Math.round(r.height));
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+    if (canvas.width !== pw) canvas.width = pw;
+    if (canvas.height !== ph) canvas.height = ph;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     opts.setup?.({ ctx, w, h });
     if (still) opts.draw({ ctx, w, h, t, dt: 0 });
@@ -138,7 +192,7 @@ export function mountCanvas(
 
   const follow = () => (playing() ? resume() : pause());
 
-  const ro = new ResizeObserver(size);
+  const ro = new ResizeObserver((entries) => size(entries));
   ro.observe(canvas);
   const io = new IntersectionObserver((e) => {
     inView = e.some((x) => x.isIntersecting);
@@ -171,8 +225,12 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
   let tx = -1e4;
   let ty = -1e4;
   let idle = 99;
+  let rect: DOMRect | undefined;
+  const invalidate = () => {
+    rect = undefined;
+  };
   const move = (e: PointerEvent) => {
-    const r = canvas.getBoundingClientRect();
+    const r = rect ?? (rect = canvas.getBoundingClientRect());
     tx = e.clientX - r.left;
     ty = e.clientY - r.top;
     if (!p.inside) {
@@ -184,8 +242,11 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
     onMove?.();
   };
   const leave = () => (p.inside = false);
-  host.addEventListener("pointermove", move);
-  host.addEventListener("pointerleave", leave);
+  host.addEventListener("pointerenter", invalidate, { passive: true });
+  host.addEventListener("pointermove", move, { passive: true });
+  host.addEventListener("pointerleave", leave, { passive: true });
+  window.addEventListener("scroll", invalidate, { passive: true });
+  window.addEventListener("resize", invalidate, { passive: true });
   return {
     p,
     step(
@@ -221,8 +282,11 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
       p.live = p.inside;
     },
     destroy() {
+      host.removeEventListener("pointerenter", invalidate);
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", invalidate);
+      window.removeEventListener("resize", invalidate);
     },
   };
 }

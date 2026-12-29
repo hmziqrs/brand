@@ -26,7 +26,6 @@
     "@hmziqrs/brand-core": "workspace:*",
     "@hmziqrs/brand-textures": "workspace:*",
     "@inlang/paraglide-js": "catalog:",
-    "@inlang/plugin-message-format": "catalog:",
     "@lucide/astro": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "astro": "catalog:",

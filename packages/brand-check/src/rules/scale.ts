@@ -121,11 +121,18 @@ function shapeVerdict(u: string) {
   return geometry(val) || roleRadius.test(val) ? null : scaleVerdict(messages.radius);
 }
 
+const SPACING_FIRST = new Set([112, 109, 103, 45, 116, 108, 102]);
+
 function judge(u: string, strong: boolean): { rule: "scale" | "scale-names"; message: string } | null {
-  for (const verdict of [spacingVerdict(u), radiusVerdict(u, strong), shadowVerdict(u, strong), shapeVerdict(u)]) {
-    if (verdict !== undefined) return verdict;
+  if (u.length === 0) return null;
+  const first = u.charCodeAt(0);
+  if (first === 114) return radiusVerdict(u, strong) ?? null;
+  if (first === 115) {
+    if (u.startsWith("shadow")) return shadowVerdict(u, strong) ?? null;
+    return u.startsWith("space-") ? (spacingVerdict(u) ?? null) : null;
   }
-  return null;
+  if (first === 91) return typeVerdict(u) ?? shapeVerdict(u) ?? null;
+  return SPACING_FIRST.has(first) ? (spacingVerdict(u) ?? null) : null;
 }
 
 const declaration =
@@ -155,6 +162,7 @@ function shadowPasses(value: string) {
 }
 
 function scanTokens(file: string, source: string): Finding[] {
+  if (!source.includes(".5") && !source.includes("px]") && !source.includes("rem]")) return [];
   const found: Finding[] = [];
   for (const pattern of [half, fixed]) {
     for (const m of source.matchAll(pattern))
@@ -184,7 +192,7 @@ function scanClassLists(file: string, source: string, text: string): Finding[] {
 }
 
 function scanCssBlocks(file: string, source: string, text: string, css: boolean): Finding[] {
-  if (/\.tsx?$/.test(file)) return [];
+  if (/\.tsx?$/.test(file) || (!css && !text.includes("<style"))) return [];
   const found: Finding[] = [];
   const blocks = css
     ? [{ at: 0, body: text }]

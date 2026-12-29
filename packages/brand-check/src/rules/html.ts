@@ -56,6 +56,7 @@ function markH1Ancestors(root: Node, target: Node): Set<Node> {
 }
 
 function aboveH1(file: string, source: string, root: Node): Finding[] {
+  if (!source.includes("<h1") && !source.includes("<H1")) return [];
   const mainNode = find(root, (n) => n.name === "main");
   const scope = mainNode ?? find(root, (n) => n.name === "body") ?? root;
   const h1 = find(scope, (n) => n.name === "h1");
@@ -98,6 +99,7 @@ function aboveH1(file: string, source: string, root: Node): Finding[] {
 }
 
 function labelsHtml(file: string, source: string, root: Node): Finding[] {
+  if (!source.includes("uppercase")) return [];
   const found: Finding[] = [];
   const visit = (node: Node) => {
     for (const child of node.children ?? []) {
@@ -122,6 +124,7 @@ function labelsHtml(file: string, source: string, root: Node): Finding[] {
 }
 
 function footerForm(file: string, source: string, root: Node): Finding[] {
+  if (!source.includes("<form") && !source.includes("<FORM")) return [];
   const found: Finding[] = [];
   const visit = (node: Node, inFooter: boolean) => {
     for (const child of node.children ?? []) {
@@ -157,6 +160,7 @@ function duplicateLedeSlot(node: Node): string | null {
 }
 
 function duplicateLede(file: string, source: string, root: Node): Finding[] {
+  if (!source.includes("description") && !source.includes("DESCRIPTION")) return [];
   const meta = find(root, (n) => n.name === "meta" && (n.attribs?.name ?? "").toLowerCase() === "description");
   const description = (meta?.attribs?.content ?? "").replace(/\s+/g, " ").trim();
   if (!description) return [];

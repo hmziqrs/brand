@@ -1,6 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderSvelte } from "./markup/render-svelte.ts";
 import { markupFunction } from "../packages/brand-roster/markup-functions.ts";
@@ -27,10 +28,63 @@ const fixtures: Record<string, Fixture> = {
 };
 const astroApp = join(root, "boilerplates/astro-app");
 const astroRunner = join(root, "scripts/markup/render-astro.ts");
+const MARKUP_CACHE_FILE = join(root, "apps/site/node_modules/.markup-pass-cache.json");
+const MARKUP_INPUTS = [
+  "packages/brand-roster/pieces.json",
+  "packages/brand-roster/markup-fixtures.json",
+  "packages/brand-roster/markup-functions.ts",
+  "packages/brand-core/dist",
+  "packages/brand-svelte/src/lib",
+  "packages/brand-astro/src",
+  "boilerplates/astro-app/src/site.ts",
+  "scripts/markup",
+  "scripts/check-markup.ts",
+  "i18n/paraglide",
+];
 const MAX_DIFF_LINES = 60;
+
+function walkInputFiles(dir: string, out: string[]): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules" || entry.name === "test") continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walkInputFiles(full, out);
+    else if (!entry.name.endsWith(".test.ts") && !entry.name.endsWith(".spec.ts")) out.push(full);
+  }
+}
+
+function markupInputHash(): string {
+  const files: string[] = [];
+  for (const rel of MARKUP_INPUTS) {
+    const full = join(root, rel);
+    const stat = statSync(full, { throwIfNoEntry: false });
+    if (!stat) continue;
+    if (stat.isDirectory()) walkInputFiles(full, files);
+    else files.push(full);
+  }
+  const sorted = files
+    .map((file) => [relative(root, file).split(sep).join("/"), file] as const)
+    .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const hash = createHash("sha256");
+  for (const [label, file] of sorted) hash.update(label).update("\0").update(readFileSync(file)).update("\0");
+  return hash.digest("hex");
+}
+
+const useCache = args.length === 0 && extraPath === undefined && process.env.BRAND_NO_CACHE !== "1";
+const inputHash = useCache ? markupInputHash() : "";
+if (useCache && existsSync(MARKUP_CACHE_FILE)) {
+  try {
+    const cached = JSON.parse(readFileSync(MARKUP_CACHE_FILE, "utf8")) as { hash: string; summary: string };
+    if (cached.hash === inputHash) {
+      console.log(`${cached.summary} (cached)`);
+      process.exit(0);
+    }
+  } catch {}
+}
 
 const baseOf = (key: string): string => key.replace(/#.*$/, "");
 const keys = Object.keys(fixtures);
+const baseKeys = new Set(keys.map(baseOf));
+const rosterByName = new Map(roster.map((entry) => [entry.name, entry]));
 const requested = args;
 const names = [
   ...new Set(
@@ -45,8 +99,7 @@ const names = [
 ];
 const skipped = new Map<string, string>();
 if (requested.length === 0) {
-  for (const piece of roster)
-    if (piece.props && !keys.some((key) => baseOf(key) === piece.name)) names.push(piece.name);
+  for (const piece of roster) if (piece.props && !baseKeys.has(piece.name)) names.push(piece.name);
 }
 
 type Target = {
@@ -64,7 +117,7 @@ const targets: Target[] = [];
 const astroOnly: Target[] = [];
 
 for (const name of names) {
-  const piece = roster.find((entry) => entry.name === baseOf(name));
+  const piece = rosterByName.get(baseOf(name));
   const fixture = fixtures[name];
   if (!piece) {
     failures.set(name, "not in packages/brand-roster/pieces.json");
@@ -156,27 +209,40 @@ function sameLines(a: readonly string[], b: readonly string[]): boolean {
   return true;
 }
 
+function trimCommon(svelte: string[], astro: string[]): [string[], string[]] {
+  let start = 0;
+  let endA = svelte.length;
+  let endB = astro.length;
+  while (start < endA && start < endB && svelte[start] === astro[start]) start++;
+  while (endA > start && endB > start && svelte[endA - 1] === astro[endB - 1]) {
+    endA--;
+    endB--;
+  }
+  return [svelte.slice(start, endA), astro.slice(start, endB)];
+}
+
 function lineDiff(svelte: string[], astro: string[]): string[] {
   if (sameLines(svelte, astro)) return [];
-  const n = svelte.length;
-  const m = astro.length;
+  const [a, b] = trimCommon(svelte, astro);
+  const n = a.length;
+  const m = b.length;
   const stride = m + 1;
   const lcs = new Uint32Array((n + 1) * stride);
   const cell = (r: number, c: number): number => lcs[r * stride + c] ?? 0;
   for (let i = n - 1; i >= 0; i--)
     for (let j = m - 1; j >= 0; j--)
-      lcs[i * stride + j] = svelte[i] === astro[j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
+      lcs[i * stride + j] = a[i] === b[j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
   const lines: string[] = [];
   let i = 0;
   let j = 0;
   while (i < n || j < m) {
-    if (i < n && j < m && svelte[i] === astro[j]) {
+    if (i < n && j < m && a[i] === b[j]) {
       i++;
       j++;
     } else if (j < m && (i >= n || cell(i, j + 1) >= cell(i + 1, j))) {
-      lines.push(`+ astro ${astro[j++]}`);
+      lines.push(`+ astro ${b[j++]}`);
     } else {
-      lines.push(`- svelte ${svelte[i++]}`);
+      lines.push(`- svelte ${a[i++]}`);
     }
   }
   return lines;
@@ -234,9 +300,11 @@ function checkAstroOnly(target: Target, html: Rendered | undefined): number {
 
 let ok = 0;
 const total = names.length - skipped.size + astroOnly.length;
+const targetByName = new Map(targets.map((entry) => [entry.name, entry]));
+const astroOnlyByName = new Map(astroOnly.map((entry) => [entry.name, entry]));
 for (const name of names) {
   if (skipped.has(name)) {
-    const only = astroOnly.find((entry) => entry.name === name);
+    const only = astroOnlyByName.get(name);
     if (only) ok += checkAstroOnly(only, astroRendered.get(name));
     else console.log(`skip ${name}: ${skipped.get(name)}`);
     continue;
@@ -245,7 +313,7 @@ for (const name of names) {
     console.log(`error ${name}: ${failures.get(name)}`);
     continue;
   }
-  const target = targets.find((entry) => entry.name === name);
+  const target = targetByName.get(name);
   if (!target) continue;
   const svelteHtml = svelteRendered.get(name) ?? { error: "no svelte output" };
   const astroHtml = astroRendered.get(name) ?? { error: "no astro output" };
@@ -280,5 +348,10 @@ for (const name of names) {
   }
 }
 
-console.log(`markup: ${ok}/${total} pieces match${skipped.size ? `, ${skipped.size} skipped` : ""}`);
+const summary = `markup: ${ok}/${total} pieces match${skipped.size ? `, ${skipped.size} skipped` : ""}`;
+console.log(summary);
+if (ok === total && useCache) {
+  mkdirSync(dirname(MARKUP_CACHE_FILE), { recursive: true });
+  writeFileSync(MARKUP_CACHE_FILE, JSON.stringify({ hash: inputHash, summary }));
+}
 process.exitCode = ok === total ? 0 : 1;

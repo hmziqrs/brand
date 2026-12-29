@@ -31,11 +31,15 @@ export type RunResult = { status: number | null; stdout: string; stderr: string 
 export const packageManifest = (dir: string): Manifest =>
   JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as Manifest;
 
+let cachedRootCatalog: Record<string, string> | null | undefined;
+
 export function resolveCatalogVersion(spec: string | undefined, pkgName: string): string | undefined {
   if (spec === undefined || !spec.startsWith("catalog:")) return spec;
-  const repo = packageManifest(root);
-  const catalog = Array.isArray(repo.workspaces) ? undefined : repo.workspaces?.catalog;
-  return catalog?.[pkgName] ?? spec;
+  if (cachedRootCatalog === undefined) {
+    const repo = packageManifest(root);
+    cachedRootCatalog = Array.isArray(repo.workspaces) ? null : (repo.workspaces?.catalog ?? null);
+  }
+  return cachedRootCatalog?.[pkgName] ?? spec;
 }
 
 export function exec(command: string, args: string[], cwd: string): RunResult {
@@ -113,6 +117,9 @@ ${serialized.match(/"catalog:[^"]*"/g)?.join(", ")}`);
       relative(join(extracted, "package"), file).split("\\").join("/"),
     ),
   );
+  for (const leak of ["dist/.source-hash", "dist/.source-stat"]) {
+    if (files.has(leak)) throw new Error(`${packed.name} leaks build stamp ${leak} into its tarball.`);
+  }
   for (const target of exportTargets(packed.exports, [])) {
     const path = target.replace(/^\.\//, "");
     const star = path.indexOf("*");

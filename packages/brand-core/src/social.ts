@@ -167,10 +167,22 @@ const platformIds = Object.keys(socialPlatforms) as SocialPlatform[];
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-const byName = new Map<string, SocialPlatform>();
-for (const id of platformIds) {
-  const info = socialPlatforms[id];
-  for (const name of [id, info.label, ...info.aliases]) if (!byName.has(squash(name))) byName.set(squash(name), id);
+let byNameCache: Map<string, SocialPlatform> | undefined;
+
+function buildNameLookup(): Map<string, SocialPlatform> {
+  const map = new Map<string, SocialPlatform>();
+  for (const id of platformIds) {
+    const info = socialPlatforms[id];
+    for (const name of [id, info.label, ...info.aliases]) {
+      const key = squash(name);
+      if (!map.has(key)) map.set(key, id);
+    }
+  }
+  return map;
+}
+
+function nameLookup(): Map<string, SocialPlatform> {
+  return (byNameCache ??= buildNameLookup());
 }
 
 const FEED_PATH = /(?:^|\/)(?:rss|atom|feed)(?:\.xml|\.json)?\/?$|\.(?:rss|atom)$|\/feed\.(?:xml|json)$/i;
@@ -198,7 +210,7 @@ export function platformOf(nameOrHref: string): SocialPlatform | undefined {
   if (!s) return undefined;
   if (/^mailto:/i.test(s)) return "mail";
   if (/^[a-z][a-z\d+.-]*:\/\//i.test(s) || s.startsWith("//")) return platformOfUrl(s);
-  const named = byName.get(squash(s));
+  const named = nameLookup().get(squash(s));
   if (named) return named;
   if (!/\s/.test(s) && /^[\w-]+(?:\.[\w-]+)+(?:[/?#]|$)/.test(s)) return platformOfUrl(s);
   return undefined;

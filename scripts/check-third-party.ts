@@ -175,7 +175,7 @@ const palette = `:root,
 `;
 
 fresh.write(
-  "astro.config.mjs",
+  "astro.config.ts",
   `import { defineConfig } from "astro/config"
 import brand from "@hmziqrs/brand-astro/integration"
 

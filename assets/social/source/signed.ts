@@ -1,6 +1,6 @@
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts";
 import { arcs, hash, rng } from "../../../packages/brand-core/src/motion/rings.ts";
-import { background, type Ctx, mark, measure, png, wordmark, wrap } from "./parts.ts";
+import { background, cachedPaint, type Ctx, mark, measure, png, pngAsync, wordmark, wrap } from "./parts.ts";
 
 type Page = Record<string, string>;
 type Color = ReturnType<Ctx["color"]>;
@@ -87,7 +87,17 @@ const attrs = (size: number, weight = 400, tracking = 0) =>
   `font-family="Onest" font-weight="${weight}" font-size="${round(size)}" letter-spacing="${round(tracking * size)}"`;
 const withAlpha = (c: Color, alpha: number): Color => ({ ...c, alpha });
 const svgHex = (ctx: Ctx, c: Color) => /fill="([^"]+)"/.exec(ctx.svgPaint({ ...c, alpha: 1 }))?.[1] ?? "#000";
-const dataUrl = ({ data, mime }: SignedImage) => `data:${mime};base64,${Buffer.from(data).toString("base64")}`;
+const dataUrls = new WeakMap<Uint8Array, { mime: string; url: string }>();
+const dataUrl = ({ data, mime }: SignedImage): string => {
+  const hit = dataUrls.get(data);
+  if (hit && hit.mime === mime) return hit.url;
+  const url = `data:${mime};base64,${Buffer.from(data).toString("base64")}`;
+  dataUrls.set(data, { mime, url });
+  return url;
+};
+
+const trimmedLogos = new Map<string, SignedImage>();
+const MAX_TRIMMED_LOGOS = 128;
 
 function ch(ctx: Ctx, size: number): number {
   return measure(ctx, "00", { size }).width - measure(ctx, "0", { size }).width;
@@ -101,8 +111,10 @@ function balance(
 ): string[] {
   const lines = wrap(ctx, str, o, maxWidth);
   if (lines.length < 2) return lines;
-  let lo = 0;
+  const totalWidth = measure(ctx, str, o).width;
+  let lo = Math.max(0, Math.floor(totalWidth / lines.length) - o.size);
   let hi = maxWidth;
+  if (wrap(ctx, str, o, lo).length <= lines.length) lo = 0;
   while (hi - lo > 1) {
     const mid = (lo + hi) / 2;
     if (wrap(ctx, str, o, mid).length > lines.length) lo = mid;
@@ -187,6 +199,8 @@ export function backdrop(ctx: Ctx, page: Page, image: SignedBackground, box: Bac
 }
 
 function trimmed(ctx: Ctx, svg: string): SignedImage {
+  const hit = trimmedLogos.get(svg);
+  if (hit) return hit;
   const box = new ctx.Resvg(svg, { font: { loadSystemFonts: false } }).getBBox();
   if (!box || box.width <= 0 || box.height <= 0) throw new Error("The logo SVG draws nothing.");
   const { x, y, width, height } = box;
@@ -195,7 +209,13 @@ function trimmed(ctx: Ctx, svg: string): SignedImage {
       .replace(/\s(?:width|height|viewBox|preserveAspectRatio)\s*=\s*(?:"[^"]*"|'[^']*')/g, "")
       .replace(/^<svg/, `<svg width="${width}" height="${height}" viewBox="${x} ${y} ${width} ${height}"`),
   );
-  return { data: Buffer.from(source), mime: "image/svg+xml" };
+  const out: SignedImage = { data: Buffer.from(source), mime: "image/svg+xml" };
+  if (trimmedLogos.size >= MAX_TRIMMED_LOGOS) {
+    const oldest = trimmedLogos.keys().next().value;
+    if (oldest !== undefined) trimmedLogos.delete(oldest);
+  }
+  trimmedLogos.set(svg, out);
+  return out;
 }
 
 function corner(ctx: Ctx, page: Page, card: SignedCard, pad: number): string {
@@ -225,12 +245,12 @@ function line(
 ): string {
   const { x, y } = at;
   const ink = measure(ctx, str, { size, weight, tracking });
-  const paint = ctx.svgPaint(ctx.color(page, token));
+  const paint = cachedPaint(ctx, page, token);
   const split = accentTail ? str.lastIndexOf(" ") : -1;
   const content =
     split === -1
       ? esc(str)
-      : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "brand"))}>${esc(str.slice(split + 1))}</tspan>`;
+      : `${esc(str.slice(0, split + 1))}<tspan ${cachedPaint(ctx, page, "brand")}>${esc(str.slice(split + 1))}</tspan>`;
   return `<text x="${round(x - ink.left)}" y="${round(y)}" ${attrs(size, weight, tracking)} xml:space="preserve" ${paint}>${content}</text>`;
 }
 
@@ -283,19 +303,29 @@ function titleSize(card: SignedCard): number {
   return t.plain;
 }
 
-export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
-  const { width: W, height: H, site } = card;
-  const { wordmarkSize, bylineScale, bylineGap, cornerSize } = signed;
-  const pad = card.pad ?? signed.pad;
+function backdropLayers(ctx: Ctx, page: Page, card: SignedCard): string[] {
+  const { width: W, height: H } = card;
   const out: string[] = [background(ctx, page, W, H)];
-  const inner = W - 2 * pad;
-
   if (card.background) out.push(...backdrop(ctx, page, card.background, { width: W, height: H, from: "left" }));
   if (card.cover) out.push(cover(ctx, page, card.cover, W, H));
   else if (card.rings) {
     const box = signed.rings.box;
     out.push(rings(ctx, page, card.rings, { x: W - box, y: H / 2 - (440 * box) / 520 / 2, width: box }));
   }
+  return out;
+}
+
+export function signedCardSvg(
+  ctx: Ctx,
+  page: Page,
+  card: SignedCard,
+  options: { omitBackdrop?: boolean } = {},
+): string {
+  const { width: W, height: H, site } = card;
+  const { wordmarkSize, bylineScale, bylineGap, cornerSize } = signed;
+  const pad = card.pad ?? signed.pad;
+  const out: string[] = options.omitBackdrop ? [] : backdropLayers(ctx, page, card);
+  const inner = W - 2 * pad;
 
   const name = wordmark(ctx, page, site.name, { size: wordmarkSize });
   const nameInk = measure(ctx, site.name, {
@@ -408,4 +438,8 @@ export function signedPath(url: string, site: Pick<SignedSiteInput, "url">): str
 
 export function signedCard(ctx: Ctx, page: Page, card: SignedCard): Buffer {
   return png(ctx, card.width, card.height, signedCardSvg(ctx, page, card));
+}
+
+export function signedCardAsync(ctx: Ctx, page: Page, card: SignedCard): Promise<Buffer> {
+  return pngAsync(ctx, card.width, card.height, signedCardSvg(ctx, page, card));
 }

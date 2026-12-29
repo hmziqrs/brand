@@ -1,4 +1,4 @@
-import { siGithub, siX } from "simple-icons";
+import { siGithub, siX } from "@hmziqrs/brand-core/brand-icons";
 import Rocket from "@lucide/svelte/icons/rocket";
 import Database from "@lucide/svelte/icons/database";
 import Braces from "@lucide/svelte/icons/braces";

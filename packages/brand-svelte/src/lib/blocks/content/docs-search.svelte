@@ -6,7 +6,7 @@
 	import Search from "@lucide/svelte/icons/search";
 	import X from "@lucide/svelte/icons/x";
 	import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
-	import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+	import { foldForSearch } from "@hmziqrs/brand-core/i18n/format";
 	import type { DocsSearchItem, DocsSearchProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
 	import { brandkit_common_open } from "$paraglide/messages/brandkit_common_open.js";
@@ -28,6 +28,7 @@
 	}
 
 	interface PagefindApi {
+		init?(): Promise<void> | void;
 		search(query: string): Promise<{ results: { data(): Promise<{ url: string; excerpt: string; meta?: Record<string, string> }> }[] }>;
 	}
 
@@ -88,11 +89,20 @@
 		window.dispatchEvent(new CustomEvent(BRAND_EVENTS.DocsSearch.event, { detail }));
 	}
 
-	function fallbackResults(query: string): SearchResult[] {
-		return items
+	const preparedItems = $derived(
+		items
 			.filter((item) => item.locale === resolvedLocale)
-			.filter((item) => matchesSearch(item.title + " " + (item.lede ?? ""), query, resolvedLocale))
 			.map((item: DocsSearchItem) => ({
+				item,
+				folded: foldForSearch(`${item.title} ${item.lede ?? ""}`, resolvedLocale),
+			})),
+	);
+
+	function fallbackResults(query: string): SearchResult[] {
+		const needle = foldForSearch(query, resolvedLocale);
+		return preparedItems
+			.filter((entry) => !needle || entry.folded.includes(needle))
+			.map(({ item }) => ({
 				titleHtml: highlight(item.title, query),
 				excerptHtml: highlight(item.lede ?? "", query),
 				url: item.href,
@@ -105,9 +115,17 @@
 			const mod = (await import(/* @vite-ignore */ index)) as { default?: PagefindApi } & PagefindApi;
 			const api = mod.default ?? mod;
 			if (typeof api.search !== "function") throw new Error("pagefind search unavailable");
+			await api.init?.();
 			return api;
 		})();
 		return pagefindPromise;
+	}
+
+	function warmPagefind() {
+		if (indexFailed || pagefindPromise) return;
+		void loadPagefind().catch(() => {
+			indexFailed = true;
+		});
 	}
 
 	async function runSearch(query: string) {
@@ -123,9 +141,10 @@
 			if (indexFailed) throw new Error("pagefind index unavailable");
 			const pagefind = await loadPagefind();
 			const response = await pagefind.search(query.trim());
+			const loaded = await Promise.all(response.results.slice(0, 24).map((hit) => hit.data()));
+			if (run !== latestRun) return;
 			const found: SearchResult[] = [];
-			for (const hit of response.results.slice(0, 12)) {
-				const data = await hit.data();
+			for (const data of loaded) {
 				if (data.meta?.locale && data.meta.locale !== resolvedLocale) continue;
 				found.push({
 					titleHtml: highlight(data.meta?.title ?? data.url, query),
@@ -133,8 +152,8 @@
 					url: data.url,
 					group: data.meta?.group ?? "",
 				});
+				if (found.length >= 12) break;
 			}
-			if (run !== latestRun) return;
 			results = found;
 		} catch {
 			if (run !== latestRun) return;
@@ -166,6 +185,7 @@
 	function openSearch() {
 		if (value.trim().length < 2) results = fallbackResults("");
 		open = true;
+		warmPagefind();
 		dispatch(value, results.length);
 	}
 
@@ -214,6 +234,8 @@
 	aria-haspopup="dialog"
 	aria-expanded={open}
 	onclick={openSearch}
+	onpointerenter={warmPagefind}
+	onfocus={warmPagefind}
 	class={cn("flex size-9 items-center justify-center gap-2 rounded-control border border-input text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-auto sm:justify-start sm:pe-2 sm:ps-3", className)}
 >
 	<Search class="lucide size-3.75 shrink-0" aria-hidden="true" />

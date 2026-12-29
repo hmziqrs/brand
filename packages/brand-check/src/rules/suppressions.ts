@@ -32,7 +32,7 @@ const markupFile = /\.(?:astro|svelte|html|[jt]sx)$/;
 const allowAttribute = /data-brand-allow\s*=/g;
 
 function allowLines(file: string, source: string) {
-  if (!markupFile.test(file)) return [];
+  if (!markupFile.test(file) || !source.includes("data-brand-allow")) return [];
   const text = blankComments(file, source);
   return [...text.matchAll(allowAttribute)].map((m) => {
     const at = m.index ?? 0;

@@ -52,18 +52,30 @@ const classListCall = /classList\.(?:add|remove|toggle|replace|contains)\(([^)]*
 const declaredVar = /(?:--([\w-]+)["'`]?\s*:|setProperty\(\s*["'`]--([\w-]+)|style:--([\w-]+))/g;
 const runtimeVar = /^(?:(?:tw|bits|radix|reka|embla|starwind|anchor|available)-|transform-origin$)/;
 
+function harvestClassListCalls(source: string, into: Set<string>): void {
+  if (!source.includes("classList.")) return;
+  for (const m of source.matchAll(classListCall)) {
+    for (const q of (m[1] ?? "").matchAll(/["'`]([\w-]+)["'`]/g)) {
+      if (q[1] !== undefined) into.add(q[1]);
+    }
+  }
+}
+
 export function harvest(file: string, source: string, into: Set<string>, vars: Set<string>) {
-  for (const m of source.matchAll(declaredVar)) {
-    const name = m[1] ?? m[2] ?? m[3];
-    if (name !== undefined) vars.add(name);
+  if (source.includes("--")) {
+    for (const m of source.matchAll(declaredVar)) {
+      const name = m[1] ?? m[2] ?? m[3];
+      if (name !== undefined) vars.add(name);
+    }
   }
   const text = blankComments(file, source);
   const css = file.endsWith(".css") ? text : [...text.matchAll(styleBlock)].map((m) => m[1] ?? "").join("\n");
   for (const m of css.matchAll(selector)) if (m[1] !== undefined) into.add(m[1]);
   if (file.endsWith(".css")) return;
-  for (const m of source.matchAll(quotedSelector)) if (m[1] !== undefined) into.add(m[1]);
-  for (const m of source.matchAll(classListCall))
-    for (const q of (m[1] ?? "").matchAll(/["'`]([\w-]+)["'`]/g)) if (q[1] !== undefined) into.add(q[1]);
+  if (source.includes(".")) {
+    for (const m of source.matchAll(quotedSelector)) if (m[1] !== undefined) into.add(m[1]);
+  }
+  harvestClassListCalls(source, into);
 }
 
 function makeKnown(
@@ -210,9 +222,12 @@ function tokenMatches(part: { at: number; text: string }, text: string) {
   });
 }
 
+function literalCandidate(tokens: RegExpMatchArray[]): boolean {
+  return tokens.length >= 2 && tokens.every((m) => classLike.test(m[0].replace(/\[[^\]]*\]/g, "[]")));
+}
+
 function literalPasses(tokens: RegExpMatchArray[], tailwind: Tailwind): boolean {
-  if (tokens.length < 2) return false;
-  if (!tokens.every((m) => classLike.test(m[0].replace(/\[[^\]]*\]/g, "[]")))) return false;
+  if (!literalCandidate(tokens)) return false;
   return tokens.some((m) => tailwind.known(m[0]));
 }
 
@@ -262,7 +277,7 @@ function collectParsedParts(ctx: ClassContext, list: ClassList): ParsedPart[] {
 function collectWarmTokens(ctx: ClassContext, parsed: readonly ParsedPart[]): string[] {
   const out: string[] = [];
   for (const entry of parsed) {
-    if (entry.kind === "literal") continue;
+    if (entry.kind === "literal" && !literalCandidate(entry.tokens)) continue;
     for (const m of entry.tokens) {
       const token = m[0];
       const u = utilityOf(token);
@@ -292,12 +307,14 @@ export function classes(
     found: [],
     custom: (u) => declared.defined.has(u) || tailwind.defined.has(u) || /^(?:group|peer)(?:\/[\w-]+)?$/.test(u),
     variantName: (token) => new RegExp(`(?:["'\\x60]|[\\s{,])${escape(token)}["'\\x60]?\\s*:`).test(text),
-    undeclared: (token) =>
-      [...token.matchAll(/(?:var\(|\()--([\w-]+)/g)]
+    undeclared: (token) => {
+      if (!token.includes("--")) return [];
+      return [...token.matchAll(/(?:var\(|\()--([\w-]+)/g)]
         .map((m) => m[1] ?? "")
         .filter(
           (name) => name !== "" && !runtimeVar.test(name) && !declared.vars.has(name) && !tailwind.vars.has(name),
-        ),
+        );
+    },
   };
   const parsed = classLists(text).flatMap((list) => collectParsedParts(ctx, list));
   if (tailwind.warm !== undefined) tailwind.warm(collectWarmTokens(ctx, parsed));
@@ -364,6 +381,7 @@ function greyHits(file: string, source: string, text: string, part: { at: number
 
 export function greySurface(file: string, source: string): Finding[] {
   if (!/\.(?:svelte|astro|tsx|jsx|html)$/.test(file) || /(?:^|\/)ui\//.test(file)) return [];
+  if (!source.includes("rounded") || !source.includes("bg-")) return [];
   const text = blankComments(file, source);
   return classLists(text).flatMap((list) => list.parts.flatMap((part) => greyHits(file, source, text, part)));
 }
