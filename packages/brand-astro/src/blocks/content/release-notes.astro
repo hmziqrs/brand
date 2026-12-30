@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp } from "@lucide/astro";
 import { changeCount, isBreaking, KIND_TONE, releaseSummary, spotFor } from "@hmziqrs/brand-core/changelog";
 import { cn } from "#brand/brand-utils.ts";
 import Tag from "#brand/components/tag.astro";
+import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
 import { changeHtml } from "./release-list";
 import type { ChangeItem } from "./types";
 import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
@@ -62,7 +63,7 @@ const toggleClass = (top: boolean) =>
           class="inline-flex cursor-pointer items-center gap-1 self-start rounded-control pt-1 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <ChevronDown class="lucide size-4 shrink-0 text-muted-foreground transition-transform group-data-[closed]/group:-rotate-90 rtl:group-data-[closed]/group:rotate-90 motion-reduce:transition-none" />
-          <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
+          <Tag tone={KIND_TONE[kind]} data-kind={kind}>{changeKindLabel(kind, getLocale())}</Tag>
           <span data-group-count class="text-xs text-muted-foreground tabular-nums">{items.length}</span>
         </button>
         <ul class="flex max-w-[46rem] min-w-0 flex-col gap-2">

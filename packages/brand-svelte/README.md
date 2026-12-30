@@ -43,11 +43,19 @@ Install Tailwind CSS v4 (peer dependency), then import in this order so Tailwind
 @import "@hmziqrs/brand-svelte/styles/sources.css";
 ```
 
+`sources.css` makes Tailwind scan every kit file. For a smaller stylesheet, let `brandI18n()` write `src/brand-sources.css` with only the pieces your site imports, and replace the last line with:
+
+```css
+@import "@hmziqrs/brand-core/sources.css";
+@import "@hmziqrs/brand-svelte/styles/variants.css";
+@import "./brand-sources.css";
+```
+
 Import pieces directly by subpath, for example `import { Button } from "@hmziqrs/brand-svelte/ui/button";`.
 
 Install `@fontsource-variable/onest`, `@fontsource-variable/jetbrains-mono`, and `@fontsource-variable/noto-sans-arabic` directly in your app as needed (`@hmziqrs/brand-svelte` only bundles `@fontsource/doto`).
 
-In `vite.config.ts`, register `brandI18n({ sources: false })` (when `src/app.css` imports `@hmziqrs/brand-svelte/styles/sources.css`), `brandLucide({ packages: ["@lucide/svelte"] })`, and `brandTextures()` from `@hmziqrs/brand-core/vite`, put custom aliases in Vite's top-level `resolve.alias`, exclude `"simple-icons"` from `optimizeDeps` if installed, keep `.woff`/`.woff2` out of `build.assetsInlineLimit`, and list `bits-ui`, `svelte-sonner`, and `@hmziqrs/brand-core` in `ssr.noExternal`.
+In `vite.config.ts`, register `brandI18n({ sources: false })` when `src/app.css` imports `@hmziqrs/brand-svelte/styles/sources.css` (or `brandI18n()` with `brand-sources.css`), `brandLucide({ packages: ["@lucide/svelte"] })`, and `brandTextures()` from `@hmziqrs/brand-core/vite`, put custom aliases in Vite's top-level `resolve.alias`, exclude `"simple-icons"` from `optimizeDeps` if installed, keep `.woff`/`.woff2` out of `build.assetsInlineLimit`, and list `bits-ui`, `svelte-sonner`, and `@hmziqrs/brand-core` in `ssr.noExternal`.
 
 `@sveltejs/package@4` publishes `dist/src` and `dist/types` (with `.d.svelte.ts` declarations), excluding `templates/`, `tweakers/`, and test files. `package.json` exports `./site`, `./i18n`, `./i18n/*`, `./pages`, `./brand-utils`, `./components/*.svelte`, `./components/*.js`, `./blocks/*.svelte`, `./blocks/*.js`, `./ui/*`, `./ui/*.svelte`, `./styles/kit.css`, `./styles/sources.css`, and `./styles/variants.css`.
 

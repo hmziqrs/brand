@@ -1,16 +1,30 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { VariantProps } from "tailwind-variants";
+import { focusRing } from "@hmziqrs/brand-core/recipes";
+import { kitWord } from "@hmziqrs/brand-core/i18n/words";
+import { cn, pageId } from "#brand/brand-utils.ts";
 
 import { table } from "./variants";
 
 type Props = HTMLAttributes<"table"> & VariantProps<typeof table>;
 
 const { class: className, ...rest } = Astro.props;
+
+let body = Astro.slots.has("default") ? await Astro.slots.render("default") : "";
+const caption = /<caption\b(?:"[^"]*"|[^">])*>/.exec(body)?.[0];
+let captionId = caption ? /\sid="([^"]+)"/.exec(caption)?.[1] : undefined;
+if (caption && !captionId) {
+  captionId = pageId(Astro.locals, "table-caption");
+  body = body.replace(caption, () => caption.replace("<caption", `<caption id="${captionId}"`));
+}
+const labelledBy = rest["aria-labelledby"] ?? (rest["aria-label"] ? undefined : captionId);
+const locale = (Astro.locals as { locale?: string }).locale ?? Astro.currentLocale;
+const regionLabel = labelledBy ? undefined : (rest["aria-label"] ?? kitWord("table", locale));
 ---
 
-<div data-slot="table-container" class="relative w-full overflow-x-auto">
+<div data-slot="table-container" class={cn("relative w-full overflow-x-auto", focusRing, "focus-visible:ring-inset")} tabindex="0" role="region" aria-label={regionLabel} aria-labelledby={labelledBy}>
   <table class={table({ class: className })} {...rest} data-slot="table">
-    <slot />
+    <Fragment set:html={body} />
   </table>
 </div>

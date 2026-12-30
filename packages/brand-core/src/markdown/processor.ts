@@ -18,7 +18,10 @@ import type { LanguageInput } from "shiki/core";
 export type BrandMarkdownOptions = {
   langs?: LanguageInput[];
   locale?: string;
+  locales?: readonly string[];
+  baseLocale?: string;
   copyLabel?: string;
+  copiedLabel?: string;
   headingLabel?: string;
 };
 
@@ -62,6 +65,11 @@ export type BrandRehypePluginEntry =
   | readonly [typeof headingAnchor, HeadingAnchorOptions]
   | readonly [typeof codeMeta, CodeMetaOptions];
 
+function codeMetaOptions(options: BrandMarkdownOptions): CodeMetaOptions {
+  const { langs, locale, locales, baseLocale, copyLabel, copiedLabel } = options;
+  return { langs, locale, locales, baseLocale, copyLabel, copiedLabel };
+}
+
 export function brandRehypePlugins(options: BrandMarkdownOptions = {}): BrandRehypePluginEntry[] {
   return [
     fenceMetaRehype,
@@ -72,7 +80,7 @@ export function brandRehypePlugins(options: BrandMarkdownOptions = {}): BrandReh
     flow,
     table,
     figure,
-    [codeMeta, { langs: options.langs, copyLabel: options.copyLabel }] as const,
+    [codeMeta, codeMetaOptions(options)] as const,
     braceEscape,
   ] as const;
 }
@@ -93,6 +101,6 @@ export function createMarkdownProcessor(options: BrandMarkdownOptions = {}) {
     .use(flow)
     .use(table)
     .use(figure)
-    .use(codeMeta, { langs: options.langs, copyLabel: options.copyLabel })
+    .use(codeMeta, codeMetaOptions(options))
     .use(braceEscape);
 }

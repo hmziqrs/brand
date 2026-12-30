@@ -1,0 +1,6 @@
+---
+import { overwriteGetLocale } from "$paraglide/runtime.js";
+
+const { locale } = Astro.props as { locale: string };
+overwriteGetLocale(() => locale as "en");
+---

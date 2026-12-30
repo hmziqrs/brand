@@ -224,3 +224,24 @@ describe("localizedFeedPaths", () => {
     });
   });
 });
+
+describe("feed layout and channel art", () => {
+  const item = {
+    title: "Hello",
+    link: "/blog/hello/",
+    author: { name: "hmziq", email: "a@b.test" },
+    date: "2026-01-02",
+  };
+
+  it("indents the RSS author lines like their siblings", () => {
+    const xml = rssFeed(channel, [item]);
+    expect(xml).toContain("\n      <author>a@b.test (hmziq)</author>\n      <dc:creator>hmziq</dc:creator>\n");
+  });
+
+  it("writes the Atom icon and logo only when the channel has them, against the site origin", () => {
+    const xml = atomFeed({ ...channel, icon: "/favicon.svg", logo: "https://cdn.test/logo.png" }, [item]);
+    expect(xml).toContain("\n  <icon>https://blog.example/favicon.svg</icon>\n");
+    expect(xml).toContain("\n  <logo>https://cdn.test/logo.png</logo>\n");
+    expect(atomFeed(channel, [item])).not.toMatch(/<icon>|<logo>/);
+  });
+});

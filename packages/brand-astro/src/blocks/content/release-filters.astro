@@ -14,6 +14,7 @@ import { cn } from "#brand/brand-utils.ts";
 import SearchBox from "#brand/blocks/site/search-box.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
 import Chip from "#brand/components/chip.astro";
+import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
 
 interface Props extends ReleaseFiltersProps, Omit<HTMLAttributes<"div">, keyof ReleaseFiltersProps | "class"> {
   class?: string;
@@ -29,7 +30,7 @@ const openOlder = (count: number) => (labels?.openOlder ? labels.openOlder(count
 const fold = labels?.fold ?? brandkit_kit_changelog_fold();
 const hasBreaking = totalBreakingCount(releases) > 0;
 const kinds = [ALL_KINDS, ...(hasBreaking ? [BREAKING_KIND] : []), ...kindsOf(releases)];
-const itemText = (k: string) => (k === ALL_KINDS ? all : k === BREAKING_KIND ? breakingLabel : k);
+const itemText = (k: string) => (k === ALL_KINDS ? all : k === BREAKING_KIND ? breakingLabel : changeKindLabel(k, getLocale()));
 const toneOf = (k: string) => (k === ALL_KINDS ? undefined : k === BREAKING_KIND ? "red" : KIND_TONE[k]);
 ---
 

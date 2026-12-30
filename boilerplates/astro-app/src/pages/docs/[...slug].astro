@@ -1,8 +1,9 @@
 ---
 import { render } from "astro:content";
 import Docs from "#src/layouts/Docs.astro";
-import { docsForLocale, docsNeighboursV2, docsTocFromMarkdown, docsTrail } from "@hmziqrs/brand-core/docs-reference";
+import { docsForLocale, docsNeighboursV2, docsTrail } from "@hmziqrs/brand-core/docs-reference";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { tocFrom } from "@hmziqrs/brand-core/scroll-spy";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { docsRawEntries, docsSite } from "#src/lib/docs-site";
 import siteConfig from "#src/site";
@@ -35,8 +36,8 @@ if (!page) return Astro.redirect(go("/404"));
 const raw = (await docsRawEntries()).find((entry) => entry.slugPath === page.slug && entry.locale === locale);
 if (!raw) return Astro.redirect(go("/404"));
 
-const { Content } = await render(raw.entry);
-const toc = docsTocFromMarkdown(raw.entry.body ?? "", locale);
+const { Content, headings } = await render(raw.entry);
+const toc = tocFrom(headings);
 const trail = docsTrail(view, page);
 const meta = slugPath ? undefined : { title: brandkit_pages_head_title({ page: brandkit_pages_nav_docs(), siteName: siteConfig.name }) };
 const neighbours = docsNeighboursV2(view, page);

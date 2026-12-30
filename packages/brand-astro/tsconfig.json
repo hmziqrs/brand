@@ -3,6 +3,9 @@
   "include": [".astro/types.d.ts", "src/**/*", "node_modules/@hmziqrs/brand-core/site-env.d.ts"],
   "exclude": ["dist", "dist.next", "dist.old"],
   "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,

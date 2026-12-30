@@ -39,6 +39,7 @@ const topicsLabel = labels?.topics ?? brandkit_kit_faq_topics();
 const reviewedLabel = labels?.reviewed ?? brandkit_kit_faq_reviewed();
 const emptyLabel = labels?.empty ?? brandkit_kit_faq_empty();
 const emptyEndLabel = labels?.emptyEnd ?? brandkit_kit_faq_empty_end();
+const firstId = entries[0]?.id;
 const topicTotal = new Set(entries.map((e) => e.topic)).size;
 const summary = labels?.summary ?? brandkit_kit_faq_summary({ questions: brandkit_kit_faq_count({ count: entries.length }), topics: brandkit_kit_faq_topic_count({ count: topicTotal }) });
 const shownOf = (shown: string) => (labels?.shownOf ? labels.shownOf(shown) : brandkit_kit_faq_shown_of({ shown, total: entries.length }));
@@ -80,8 +81,8 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
               </h2>
               <Questions class="max-w-none">
                 {t.items.map((e) => (
-                  <div data-faq-question data-words={faqWords(e)} data-first={e.id === entries[0].id ? "" : undefined}>
-                    <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pe-0 max-sm:[&>div]:ps-0">
+                  <div data-faq-question data-words={faqWords(e)} data-first={e.id === firstId ? "" : undefined}>
+                    <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === firstId} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pe-0 max-sm:[&>div]:ps-0">
                       <span slot="question" class="text-lg text-foreground">{e.q}</span>
                       <RichBlocks blocks={e.blocks} class="pt-1" />
                     </Question>

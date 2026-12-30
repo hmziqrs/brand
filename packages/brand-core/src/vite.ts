@@ -355,7 +355,7 @@ export async function brandI18n(options: BrandI18nOptions = {}): Promise<BrandVi
     paraglide = await import("@inlang/paraglide-js");
   } catch {
     throw new Error(
-      "brandI18n: install @inlang/paraglide-js (2.23 or later) and @inlang/plugin-message-format (4 or later).",
+      "brandI18n: install @inlang/paraglide-js (2.23 or later; TypeScript 7.1 (tsrs) needs 3) and @inlang/plugin-message-format (4 or later).",
     );
   }
   const projectDir = resolve(root, project);

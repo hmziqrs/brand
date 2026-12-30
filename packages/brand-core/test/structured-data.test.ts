@@ -91,7 +91,7 @@ describe("blog, collection pages and isPartOf", () => {
     });
     expect(node.isPartOf).toEqual({
       "@type": "Blog",
-      "@id": "https://a.test/blog/",
+      "@id": "https://a.test/blog/#blog",
       url: "https://a.test/blog/",
       name: "Notes",
     });
@@ -104,7 +104,7 @@ describe("blog, collection pages and isPartOf", () => {
       }).isPartOf,
     ).toEqual({
       "@type": "Blog",
-      "@id": "https://a.test/",
+      "@id": "https://a.test/#blog",
       url: "https://a.test/",
     });
     expect(blogPosting({ headline: "Post", url: "https://a.test/p", datePublished: "2026-01-02" })).not.toHaveProperty(
@@ -131,10 +131,10 @@ describe("blog, collection pages and isPartOf", () => {
     expect(node).toMatchObject({
       "@context": "https://schema.org",
       "@type": "Blog",
-      "@id": "https://a.test/blog/",
+      "@id": "https://a.test/blog/#blog",
       name: "Notes",
       author: { "@type": "Person", name: "hmziq" },
-      isPartOf: { "@type": "WebSite", "@id": "https://a.test/", name: "A" },
+      isPartOf: { "@type": "WebSite", "@id": "https://a.test/#website", name: "A" },
     });
     const posts = node.blogPost as Record<string, unknown>[];
     expect(posts).toHaveLength(1);
@@ -148,7 +148,7 @@ describe("blog, collection pages and isPartOf", () => {
     expect(blog({ name: "Empty", url: "https://a.test/" })).toEqual({
       "@context": "https://schema.org",
       "@type": "Blog",
-      "@id": "https://a.test/",
+      "@id": "https://a.test/#blog",
       name: "Empty",
       url: "https://a.test/",
     });
@@ -172,7 +172,7 @@ describe("blog, collection pages and isPartOf", () => {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": "https://a.test/tags/rust/",
-      isPartOf: { "@type": "Blog", "@id": "https://a.test/blog/" },
+      isPartOf: { "@type": "Blog", "@id": "https://a.test/blog/#blog" },
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -344,7 +344,7 @@ describe("publisher, home, post, and docs json-ld", () => {
       keywords: "rust",
       articleSection: "Engineering",
       inLanguage: "en",
-      isPartOf: { "@type": "Blog", "@id": "https://blog.example/blog/", name: "Notes" },
+      isPartOf: { "@type": "Blog", "@id": "https://blog.example/blog/#blog", name: "Notes" },
     });
     expect(crumbs).toMatchObject({
       "@type": "BreadcrumbList",
@@ -375,5 +375,30 @@ describe("publisher, home, post, and docs json-ld", () => {
         ],
       },
     });
+  });
+});
+
+describe("node ids", () => {
+  const root = "https://a.test/";
+  const site = { name: "A", url: "https://a.test" };
+
+  it("tells a blog at the site root apart from the website there", () => {
+    const [, web] = homeJsonLd(site);
+    const own = blog({ name: "Notes", url: root, isPartOf: root });
+    expect(web?.["@id"]).toBe("https://a.test/#website");
+    expect(own["@id"]).toBe("https://a.test/#blog");
+    expect(own.isPartOf).toMatchObject({ "@type": "WebSite", "@id": web?.["@id"] });
+    const post = blogPosting({ headline: "P", url: "https://a.test/p", datePublished: "2026-01-02", isPartOf: root });
+    expect(post.isPartOf).toMatchObject({ "@type": "Blog", "@id": own["@id"] });
+  });
+
+  it("keeps the page url as the id of a page that is part of another", () => {
+    const page = collectionPage({
+      name: "Docs",
+      url: "https://a.test/docs/",
+      isPartOf: { url: root, type: "CollectionPage" },
+    });
+    expect(page["@id"]).toBe("https://a.test/docs/");
+    expect(page.isPartOf).toMatchObject({ "@id": root });
   });
 });

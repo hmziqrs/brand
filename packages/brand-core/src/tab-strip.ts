@@ -1,6 +1,7 @@
+import { TAB_STRIP_CHANGE_EVENT } from "./event-names.ts";
 import type { TabStripDriver } from "./props/navigation.ts";
 
-export const TAB_STRIP_CHANGE_EVENT = "brand:tab-strip-change";
+export { TAB_STRIP_CHANGE_EVENT };
 
 const ITEM = "[data-slot='tab-strip-item']";
 const ROOT = "[data-tab-strip-driver]";

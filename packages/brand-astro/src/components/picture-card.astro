@@ -27,6 +27,8 @@ const {
   more,
   loading,
   fetchpriority,
+  sizes,
+  srcset,
   pictureClass,
   class: className,
   ...rest
@@ -71,7 +73,7 @@ const titleClass = ["text-foreground decoration-brand-ink underline-offset-4 gro
           pictureClass,
         )}
       >
-        {image ? <ThemedImage image={image} loading={loading} fetchpriority={fetchpriority} class="absolute inset-0 size-full object-cover" /> : art && <LineArt kind={art} />}
+        {image ? <ThemedImage image={image} loading={loading} fetchpriority={fetchpriority} sizes={sizes} {...(srcset ? { srcset } : {})} class="absolute inset-0 size-full object-cover" /> : art && <LineArt kind={art} />}
         {tag && (image ? <Glass as="span" class="absolute bottom-3 start-3 rounded-pill px-2 py-1 text-xs font-medium shadow-none">{tag}</Glass> : <Tag class="absolute bottom-3 start-3">{tag}</Tag>)}
       </span>
     )

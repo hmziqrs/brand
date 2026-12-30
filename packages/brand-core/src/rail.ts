@@ -1,10 +1,11 @@
 import type { RailDriver, RailGroupData, RailItemData } from "./props/navigation.ts";
+import { RAIL_CHANGE_EVENT } from "./event-names.ts";
 import { activeHeading, isRendered, scrollSpy } from "./scroll-spy.ts";
+
+export { RAIL_CHANGE_EVENT };
 
 export type RailBox = { x: number; y: number; height: number };
 export type RailRect = { left: number; right: number; top: number; height: number };
-
-export const RAIL_CHANGE_EVENT = "brand:rail-change";
 
 export function railOffset(container: RailRect, item: RailRect, rtl: boolean): RailBox {
   return {

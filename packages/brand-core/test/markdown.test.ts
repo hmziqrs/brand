@@ -20,6 +20,9 @@ import { slug, tocFrom } from "../src/scroll-spy";
 import { canonicalLang, brandLangs } from "../src/markdown/langs";
 import { el, text, textOf } from "../src/markdown/hast";
 import type { Root } from "hast";
+import { kitWord } from "../src/i18n/words";
+import arCommon from "../messages/common/ar.json";
+import zhCommon from "../messages/common/zh.json";
 import type { Root as MdastRoot } from "mdast";
 
 let sample = "";
@@ -162,7 +165,7 @@ describe("callout", () => {
 describe("codeMeta", () => {
   it("renders a titled fence as the CodeBlock: the label bar with a copy button, then highlighted lines", () => {
     expect(sample).toContain(
-      '<span class="text-xs text-muted-foreground">Deploy the blog</span><button type="button" data-slot="copy-button" aria-label="Copy code" data-copy-text="bun run deploy" class="shrink-0"><svg',
+      '<span class="text-xs text-muted-foreground">Deploy the blog</span><button type="button" data-slot="copy-button" aria-label="Copy code" data-copy-text="bun run deploy" data-code-copy="" data-copy-label="Copy code" data-copied-label="Copied" class="shrink-0"><svg',
     );
     expect(sample).toContain(
       '<span class="code-line" data-line="1"><span style="color:var(--code-token-function)">bun</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-string)">run</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-string)">deploy</span></span></code></pre></div>',
@@ -654,5 +657,53 @@ describe("parseMarkdown", () => {
     const parsed = await parseMarkdown(`${"word ".repeat(80)}\n`);
     expect(parsed.excerpt.length).toBeLessThanOrEqual(160);
     expect(parsed.excerpt.endsWith("\u2026")).toBe(true);
+  });
+});
+
+describe("code block copy labels", () => {
+  const source = "```ts\nconst a = 1;\n```\n";
+  const html = async (options: Parameters<typeof createMarkdownProcessor>[0], path?: string, cwd?: string) => {
+    const processor = createMarkdownProcessor(options).use(rehypeStringify);
+    return String(await processor.process({ value: source, ...(path ? { path } : {}), ...(cwd ? { cwd } : {}) }));
+  };
+  const labels = (markup: string) => [
+    /aria-label="([^"]*)"/.exec(markup)?.[1],
+    /data-copy-label="([^"]*)"/.exec(markup)?.[1],
+    /data-copied-label="([^"]*)"/.exec(markup)?.[1],
+  ];
+  const arabic = [kitWord("copyCode", "ar"), kitWord("copyCode", "ar"), arCommon.brandkit_common_copied];
+  const chinese = [kitWord("copyCode", "zh"), kitWord("copyCode", "zh"), zhCommon.brandkit_common_copied];
+  const english = ["Copy code", "Copy code", "Copied"];
+
+  it("reads the locale from a suffix or a folder of the file path", async () => {
+    expect(labels(await html({}, "/w/src/content/blog/post.ar.md"))).toEqual(arabic);
+    expect(labels(await html({}, "/w/src/content/docs/zh/intro.md"))).toEqual(chinese);
+    expect(labels(await html({}, "/w/src/content/docs/en/intro.en.md"))).toEqual(english);
+    expect(labels(await html({}, "/w/src/content/docs/intro.md"))).toEqual(english);
+    expect(labels(await html({}))).toEqual(english);
+  });
+
+  it("stays on the base locale for a locale the project does not list, or a folder above it", async () => {
+    expect(labels(await html({ locales: ["en", "zh"] }, "/w/docs/ar/intro.md"))).toEqual(english);
+    expect(labels(await html({ locales: ["en", "zh"], baseLocale: "zh" }, "/w/docs/intro.md"))).toEqual(chinese);
+    expect(labels(await html({}, "/home/ar/site/docs/intro.md", "/home/ar/site"))).toEqual(english);
+  });
+
+  it("takes the locale option, and an explicit label wins", async () => {
+    expect(labels(await html({ locale: "ar" }))).toEqual(arabic);
+    expect(labels(await html({ copyLabel: "Grab" }, "/w/post.ar.md"))).toEqual([
+      "Grab",
+      "Grab",
+      arCommon.brandkit_common_copied,
+    ]);
+    const parsed = await parseMarkdown(source, { locale: "zh" });
+    expect(JSON.stringify(parsed.hast)).toContain(zhCommon.brandkit_common_copied);
+  });
+});
+
+describe("a fence without a language", () => {
+  it("keeps its bare markup, with no code block or copy button", async () => {
+    const markup = await render("```\nplain <text>\nsecond\n```\n");
+    expect(markup).toBe("<pre><code>plain &#x3C;text>\nsecond\n</code></pre>");
   });
 });

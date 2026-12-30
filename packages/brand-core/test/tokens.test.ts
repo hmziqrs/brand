@@ -89,6 +89,63 @@ describe("tokens", () => {
   });
 });
 
+describe("the Onest fallback face", () => {
+  const faceIn = (path: string) =>
+    /@font-face\s*\{[^}]*"Onest Fallback"[^}]*\}/.exec(readFileSync(join(core, path), "utf8"))?.[0] ?? "";
+  const face = faceIn("../brand-astro/src/styles/fonts-sans.css");
+  const percent = (name: string) => Number(new RegExp(`\\b${name}:\\s*([\\d.]+)%`).exec(face)?.[1]) / 100;
+
+  function verticalMetrics(file: string) {
+    const bytes = readFileSync(join(repoFonts, file));
+    const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const offsets = new Map<string, number>();
+    for (let i = 0; i < data.getUint16(4); i++) {
+      const at = 12 + i * 16;
+      offsets.set(bytes.toString("latin1", at, at + 4), data.getUint32(at + 8));
+    }
+    const unitsPerEm = data.getUint16((offsets.get("head") ?? 0) + 18);
+    const hhea = offsets.get("hhea") ?? 0;
+    return [4, 6, 8].map((field) => Math.abs(data.getInt16(hhea + field)) / unitsPerEm);
+  }
+
+  it("follows Onest in the sans and heading stacks", () => {
+    const families =
+      /--font-sans:([^;]+);/
+        .exec(css)?.[1]
+        ?.split(",")
+        .map((name) => name.trim()) ?? [];
+    expect(families.slice(0, 3)).toEqual(['"Onest Variable"', '"Onest"', '"Onest Fallback"']);
+  });
+
+  it("keeps the line box of the bundled Onest once Arial is resized", () => {
+    const resized = percent("size-adjust");
+    expect(face).toContain('src: local("Arial")');
+    expect(resized).toBeGreaterThan(1);
+    const overrides = ["ascent-override", "descent-override", "line-gap-override"].map(
+      (name) => percent(name) * resized,
+    );
+    for (const [index, metric] of verticalMetrics("onest-latin-400-normal.ttf").entries()) {
+      expect(overrides[index]).toBeCloseTo(metric, 3);
+    }
+  });
+
+  it("comes only with the files that load Onest, the same in both kits", () => {
+    expect(faceIn("system.css")).toBe("");
+    expect(faceIn("../../boilerplates/svelte-app/src/app.css")).toBe(face);
+  });
+
+  it("leaves Arabic and Greek to the fonts that drew them before", () => {
+    const ranges = Array.from(face.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g), ([, from, to]) => [
+      Number.parseInt(from ?? "", 16),
+      Number.parseInt(to ?? from ?? "", 16),
+    ]);
+    expect(ranges.length).toBeGreaterThan(0);
+    for (const code of [0x0627, 0x060c, 0x0750, 0xfe8e, 0x03ac, 0x1f00]) {
+      expect(ranges.some(([from = 0, to = 0]) => code >= from && code <= to)).toBe(false);
+    }
+  });
+});
+
 describe("social rendering with static tokens", () => {
   const ctx: Ctx = {
     Resvg,

@@ -20,8 +20,10 @@
 
 <svelte:head>
 	{#if canonical}<link rel="canonical" href={alternates.canonical} />{/if}
-	{#each alternates.alternates as alternate (alternate.hreflang)}
-		<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
-	{/each}
-	<link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
+	{#if alternates.alternates.length > 1}
+		{#each alternates.alternates as alternate (alternate.hreflang)}
+			<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+		{/each}
+		<link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
+	{/if}
 </svelte:head>

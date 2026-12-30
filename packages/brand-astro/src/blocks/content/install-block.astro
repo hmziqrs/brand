@@ -21,14 +21,14 @@ const [first] = commands;
 
 <div {...rest} data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)}>
   <div class="flex flex-wrap items-center gap-3">
-    <TabStrip variant="segmented" driver="pressed" label={packageManager} value={first[0]} items={commands.map(([manager]) => ({ value: manager, label: manager }))} />
+    {first && <TabStrip variant="segmented" driver="pressed" label={packageManager} value={first[0]} items={commands.map(([manager]) => ({ value: manager, label: manager }))} />}
     {versionText && <Tag tone="brand">{versionText}</Tag>}
     {docs && (
       <Button href={docs.href} variant="ghost" size="sm" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label}</Button>
     )}
   </div>
   <div data-install-command class="contents">
-    <CopyRow value={first[1]} kind="command" size="card" copy="label" />
+    {first && <CopyRow value={first[1]} kind="command" size="card" copy="label" />}
   </div>
   {
     commands.map(([manager, command]) => (

@@ -1,11 +1,12 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { NotFoundPageProps } from "@hmziqrs/brand-core/props";
-import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
+import { localizedLinkHref } from "@hmziqrs/brand-core/i18n/routing";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import { brandkit_kit_not_found_next } from "$paraglide/messages/brandkit_kit_not_found_next.js";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import Section from "#brand/blocks/site/section.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import DotName from "#brand/components/dot-name.astro";
@@ -18,7 +19,9 @@ type Props = Root<"div", NotFoundPageProps>;
 
 const { data, art = "dots", seed = site.id, labels, class: className, ...rest } = Astro.props;
 
-const slashed = (href: string) => applyTrailingSlash(href, site.trailingSlash);
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = (href: string) =>
+  localizedLinkHref(href, locale, { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash });
 const status = data.status ?? "404";
 const pages = data.next?.pages ?? [];
 const next = data.next && (data.next.title || pages.length) ? data.next : undefined;
@@ -34,8 +37,8 @@ const nextTitle = labels?.next ?? brandkit_kit_not_found_next();
         {
           actions && (
             <Fragment slot="actions">
-              {data.home && <PagerLink href={slashed(data.home.href)} kind="prev" label={data.home.label} class="h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground" />}
-              {data.docs && <PagerLink href={slashed(data.docs.href)} kind="next" label={data.docs.label} class={data.home ? "h-10 gap-2 rounded-button border px-6 font-medium text-foreground hover:bg-muted" : "h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground"} />}
+              {data.home && <PagerLink href={go(data.home.href)} kind="prev" label={data.home.label} class="h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground" />}
+              {data.docs && <PagerLink href={go(data.docs.href)} kind="next" label={data.docs.label} class={data.home ? "h-10 gap-2 rounded-button border px-6 font-medium text-foreground hover:bg-muted" : "h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground"} />}
             </Fragment>
           )
         }
@@ -68,7 +71,7 @@ const nextTitle = labels?.next ?? brandkit_kit_not_found_next();
           <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
             {pages.map((p) => (
               <li class="flex min-w-0">
-                <PictureCard title={p.title} summary={p.dek} meta={p.meta} href={slashed(p.href)} as="h3" class="w-full" />
+                <PictureCard title={p.title} summary={p.dek} meta={p.meta} href={go(p.href)} as="h3" class="w-full" />
               </li>
             ))}
           </ul>

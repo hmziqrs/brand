@@ -3,6 +3,8 @@
 	import { mount, unmount, type Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { ProseProps } from "@hmziqrs/brand-core/props";
+	import { bindCopyButtons } from "@hmziqrs/brand-core/content";
+	import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
 	import { cn } from "$brand/brand-utils.js";
 	import CopyButton from "$brand/components/copy-button.svelte";
 
@@ -15,6 +17,16 @@
 	}: ProseProps & { class?: string; children?: Snippet } & Omit<HTMLAttributes<HTMLDivElement>, keyof ProseProps | "class" | "children"> = $props();
 
 	let root = $state<HTMLElement>();
+
+	$effect(() => {
+		const host = root;
+		if (!host) return;
+		return bindCopyButtons(host, {
+			event: BRAND_EVENTS.CopyButton.event,
+			selector: "[data-slot='copy-button'][data-code-copy]",
+			skip: (target) => target.closest("[data-slot='prose']") !== host,
+		});
+	});
 
 	$effect(() => {
 		const host = root;

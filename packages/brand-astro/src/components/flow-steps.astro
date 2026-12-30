@@ -105,25 +105,28 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
       light();
     };
 
-    const enter = nodes.map((_, i) => () => {
-      hot = i;
-      light();
-    });
+    const hovers = nodes.map((node, i) => ({
+      node,
+      enter: () => {
+        hot = i;
+        light();
+      },
+    }));
     const leave = () => {
       hot = -1;
       light();
     };
-    nodes.forEach((n, i) => {
-      n.addEventListener("pointerenter", enter[i]);
-      n.addEventListener("pointerleave", leave);
-    });
+    for (const { node, enter } of hovers) {
+      node.addEventListener("pointerenter", enter);
+      node.addEventListener("pointerleave", leave);
+    }
     const stop = observeFlowWires(board, nodes, draw);
     return () => {
       stop();
-      nodes.forEach((n, i) => {
-        n.removeEventListener("pointerenter", enter[i]);
-        n.removeEventListener("pointerleave", leave);
-      });
+      for (const { node, enter } of hovers) {
+        node.removeEventListener("pointerenter", enter);
+        node.removeEventListener("pointerleave", leave);
+      }
     };
   }
 

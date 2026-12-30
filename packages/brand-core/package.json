@@ -574,6 +574,10 @@
       "types": "./dist/i18n/routing.d.ts",
       "default": "./dist/i18n/routing.js"
     },
+    "./i18n/words": {
+      "types": "./dist/i18n/words.d.ts",
+      "default": "./dist/i18n/words.js"
+    },
     "./messages/*": "./messages/*",
     "./package.json": "./package.json"
   },

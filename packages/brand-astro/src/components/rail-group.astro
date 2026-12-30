@@ -1,6 +1,6 @@
 ---
 import { ChevronDown } from "@lucide/astro";
-import { cn } from "#brand/brand-utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import Tag from "#brand/components/tag.astro";
 import type { Root } from "#brand/types.ts";
 import type { RailGroupProps } from "@hmziqrs/brand-core/props";
@@ -18,12 +18,13 @@ const {
   ...rest
 } = Astro.props;
 const foldable = collapsible && Boolean(title);
+const titleId = title ? pageId(Astro.locals, "rail-group-title") : undefined;
 ---
 
 <div {...rest} data-slot={slot} data-rail-group class={cn(railGroup, className)}>
   {
     title ? (
-      <h2 class={railGroupTitle}>
+      <h2 id={titleId} class={railGroupTitle}>
         {foldable ? (
           <button
             type="button"
@@ -46,7 +47,7 @@ const foldable = collapsible && Boolean(title);
       </h2>
     ) : null
   }
-  <ul id={listId} class={railList}>
+  <ul id={listId} aria-labelledby={titleId} class={railList}>
     <slot />
   </ul>
 </div>

@@ -311,6 +311,20 @@ export function localizedHrefFor(
   };
 }
 
+export function localizedLinkHref(href: string, locale: string, routing: LocaleRouting): string {
+  const baseLocale = routing.baseLocale ?? BRAND_BASE_LOCALE;
+  if (locale === baseLocale || !href.startsWith("/") || href.startsWith("//"))
+    return applyTrailingSlash(href, routing.trailingSlash);
+  const [route] = splitSuffix(href);
+  if (isStaticAssetPath(route) || /\.[a-z][a-z\d]*$/i.test(route)) return href;
+  const base = basePrefix(routing.basePath);
+  const inBase = base !== "" && (route === base || route.startsWith(`${base}/`));
+  const [first] = firstSegment(inBase ? route.slice(base.length) || "/" : route);
+  if (prefixedLocale(first, routing.locales, baseLocale) !== undefined)
+    return applyTrailingSlash(href, routing.trailingSlash);
+  return localizedPath(href, locale, routing);
+}
+
 export type ChromeSite = {
   nav: readonly NavItem[];
   cta?: NavCta;
@@ -361,8 +375,9 @@ export function localizedAlternates(path: string, locales: readonly string[], si
   const routing = { locales, baseLocale, basePath: site.basePath, trailingSlash: site.trailingSlash };
   const href = (locale: string) => localizedUrl(path, locale, site.url, routing);
   const fallback = locales.includes(baseLocale) ? baseLocale : (locales[0] ?? baseLocale);
+  const own = site.locale !== undefined && locales.includes(site.locale) ? site.locale : fallback;
   return {
-    canonical: href(site.locale ?? fallback),
+    canonical: href(own),
     xDefault: href(fallback),
     alternates: locales.map((locale) => ({ locale, hreflang: locale, href: href(locale) })),
   };

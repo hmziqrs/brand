@@ -1,4 +1,12 @@
+import type { Nodes } from "mdast";
+import remarkDirective from "remark-directive";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
 import { localizedPath } from "./i18n/routing.ts";
+import { directiveSource } from "./markdown/directive.ts";
+import { assignHeadingIds } from "./markdown/heading-anchor.ts";
 import { applyTrailingSlash, type TrailingSlash } from "./paths.ts";
 import { slug } from "./scroll-spy.ts";
 import type { TocItem } from "./vocabulary.ts";
@@ -252,70 +260,34 @@ export function docsTrail(site: DocsSiteData, page: DocsPageData): DocsTrailCrum
   return crumbs;
 }
 
-function stripInlineMarkdown(label: string): string {
-  let out = label.trim();
-  for (let i = 0; i < 4; i++) {
-    const next = out
-      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-      .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
-      .replace(/(`+)(.+?)\1/g, "$2")
-      .replace(/(\*\*|__)(.+?)\1/g, "$2")
-      .replace(/~~(.+?)~~/g, "$1")
-      .replace(/\*([^*]+)\*/g, "$1")
-      .replace(/\b_([^_]+)_\b/g, "$1")
-      .replace(/<[^>]+>/g, "")
-      .replace(/\\([\\`*{}[\]()#+\-.!_>~|])/g, "$1");
-    if (next === out) break;
-    out = next;
-  }
-  return out.replace(/\s+/g, " ").trim();
+function headingText(node: Nodes): string {
+  if (node.type === "html" || node.type === "image" || node.type === "imageReference") return "";
+  if (node.type === "break") return "\n";
+  if ("value" in node) return node.value;
+  return "children" in node ? node.children.map(headingText).join("") : "";
 }
 
-function docsTocId(
-  label: string,
-  locale: string | undefined,
-  seen: Map<string, number>,
-  used: ReadonlySet<string>,
-): string | undefined {
-  const base = slug(label, locale);
-  if (!base) return undefined;
-  let nth = seen.get(base) ?? 0;
-  let id = nth === 0 ? base : `${base}-${nth}`;
-  while (used.has(id)) {
-    nth = nth === 0 ? 1 : nth + 1;
-    id = `${base}-${nth}`;
-  }
-  seen.set(base, nth + 1);
-  return id;
+function markdownHeadings(source: string): { depth: number; text: string }[] {
+  const parser = unified().use(remarkParse).use(remarkGfm).use(remarkDirective).use(directiveSource);
+  const headings: { depth: number; text: string }[] = [];
+  visit(parser.parse(source), "heading", (node) => {
+    if (node.depth >= 2 && node.depth <= 4) headings.push({ depth: node.depth, text: headingText(node).trim() });
+  });
+  return headings;
 }
 
 export function docsTocFromMarkdown(body: string, locale?: string): TocItem[] {
-  const lines = body.replace(/^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/, "").split(/\r?\n/);
-  const items: TocItem[] = [];
-  const seen = new Map<string, number>();
-  const used = new Set<string>();
-  let fence: string | undefined;
-  for (const line of lines) {
-    const stripped = line.replace(/^\s{0,3}/, "");
-    if (!fence && (stripped.startsWith("```") || stripped.startsWith("~~~"))) {
-      fence = stripped.charAt(0);
-      continue;
-    }
-    if (fence) {
-      if (stripped.startsWith(fence.repeat(3))) fence = undefined;
-      continue;
-    }
-    const match = /^(#{2,3})[ \t]+(.+?)[ \t]*$/.exec(line);
-    if (!match?.[1] || match[2] === undefined) continue;
-    const label = stripInlineMarkdown(match[2].replace(/\s+#+\s*$/, ""));
-    if (!label) continue;
-    const id = docsTocId(label, locale, seen, used);
-    if (!id) continue;
-    used.add(id);
-    items.push({ id, label, depth: match[1].length === 2 ? 2 : 3 });
-  }
-  return items;
+  const source = body.replace(/^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/, "");
+  const headings = markdownHeadings(source);
+  const ids = assignHeadingIds(
+    headings.map((heading) => heading.text),
+    locale,
+  );
+  return headings.flatMap(({ depth, text }, index): TocItem[] => {
+    const id = ids[index];
+    const label = text.replace(/\s+/g, " ").trim();
+    return depth < 4 && id && label ? [{ id, label, depth: depth === 2 ? 2 : 3 }] : [];
+  });
 }
 export function docsNeighbours(
   site: DocsSiteData,

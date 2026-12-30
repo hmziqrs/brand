@@ -68,6 +68,7 @@ const targets: readonly Target[] = [
     dir: join(root, "packages/brand-core"),
     inputs: [
       "src",
+      "messages",
       "package.json",
       "tsconfig.json",
       "../../tsconfig.base.json",
@@ -96,6 +97,7 @@ const targets: readonly Target[] = [
       "../brand-roster/cli-registry-pages.json",
       "../brand-roster/cli-registry-types.json",
       "../../skills",
+      "../../patches",
     ],
     dtsInputs: ["../brand-core/dist"],
     toolPkg: "tsdown",

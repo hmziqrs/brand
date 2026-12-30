@@ -13,17 +13,21 @@ type Props = Omit<
 
 const { image, dark, loading = "lazy", fetchpriority, sizes, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
 
+const loadingFor = (theme: "light" | "dark") => {
+  const hidden = site.theme.default !== "system" && site.theme.default !== theme;
+  return loading === "eager" && hidden ? "lazy" : loading;
+};
 const sources =
   dark === undefined
-    ? [{ src: image.src, cls: cn(image.lineArt && "invert dark:invert-0", className) }]
+    ? [{ src: image.src, cls: cn(image.lineArt && "invert dark:invert-0", className), load: loading }]
     : [
-        { src: image.src, cls: cn(className, "dark:hidden") },
-        { src: dark, cls: cn(className, "hidden dark:block") },
+        { src: image.src, cls: cn(className, "dark:hidden"), load: loadingFor("light") },
+        { src: dark, cls: cn(className, "hidden dark:block"), load: loadingFor("dark") },
       ];
 ---
 
 {
-  sources.map(({ src, cls }) =>
+  sources.map(({ src, cls, load }) =>
     typeof src === "string" ? (
       <img
         data-slot="themed-image"
@@ -31,7 +35,7 @@ const sources =
         alt={image.alt}
         width={width}
         height={height}
-        loading={loading}
+        loading={load}
         decoding="async"
         fetchpriority={fetchpriority}
         sizes={sizes}
@@ -45,7 +49,7 @@ const sources =
         alt={image.alt}
         width={width}
         height={height}
-        loading={loading}
+        loading={load}
         fetchpriority={fetchpriority}
         sizes={sizes}
         class={cls}

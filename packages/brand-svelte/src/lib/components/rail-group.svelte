@@ -28,11 +28,13 @@
 		} = $props();
 
 	const foldable = $derived(collapsible && Boolean(title));
+	const uid = $props.id();
+	const titleId = $derived(title ? `${uid}-title` : undefined);
 </script>
 
 <div {...rest} data-slot={slot} data-rail-group class={cn(railGroup, className)}>
 	{#if title}
-		<h2 class={railGroupTitle}>
+		<h2 id={titleId} class={railGroupTitle}>
 			{#if foldable}
 				<button
 					type="button"
@@ -53,7 +55,7 @@
 			{/if}
 		</h2>
 	{/if}
-	<ul id={listId} hidden={foldable && !open} class={railList}>
+	<ul id={listId} aria-labelledby={titleId} hidden={foldable && !open} class={railList}>
 		{@render children?.()}
 	</ul>
 </div>

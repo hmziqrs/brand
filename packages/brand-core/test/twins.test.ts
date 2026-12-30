@@ -35,6 +35,15 @@ describe("pageMarkdown", () => {
     expect(pageText({ site, entry: localized, locale: "ar" })).toContain("مرحبا بالعالم");
   });
 
+  it("takes the footer words from moreLabel, as text or per locale", () => {
+    const text = pageMarkdown({ site, entry: entry({}), moreLabel: "Read on" });
+    expect(text).toContain("---\n\nRead on\n");
+    expect(text).not.toContain("More from");
+    const more = (locale: string | undefined) => `المزيد (${locale})`;
+    expect(pageMarkdown({ site, entry: entry({}), locale: "ar", moreLabel: more })).toContain("المزيد (ar)");
+    expect(pageText({ site, entry: entry({}), locale: "ar", moreLabel: more })).toContain("المزيد (ar)");
+  });
+
   it("resolves the localized body", () => {
     const out = pageMarkdown({ site, entry: entry({}), locale: "ar" });
     expect(out).toContain("Arabic body");

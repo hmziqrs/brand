@@ -9,9 +9,17 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { coreRoot } from "./paths.ts";
 import type { AstroConfig, AstroIntegrationLogger } from "astro";
+import type { ProjectLocales } from "./i18n.ts";
 import type { ConfigUpdate } from "./types.ts";
 
-export const corePlugins = (): RehypePlugins => [headingAnchor, callout, fileTree, flow, table, codeMeta];
+export const corePlugins = (project?: ProjectLocales): RehypePlugins => [
+  headingAnchor,
+  callout,
+  fileTree,
+  flow,
+  table,
+  [codeMeta, { locales: project?.locales ?? [], baseLocale: project?.baseLocale }],
+];
 
 export function kitVersion(): string {
   const { version } = JSON.parse(readFileSync(join(coreRoot, "package.json"), "utf8")) as { version: string };
@@ -31,9 +39,10 @@ const nameOf = (entry: RehypePlugins[number]) => {
 export function brandMarkdown(
   config: AstroConfig,
   logger: AstroIntegrationLogger,
+  project?: ProjectLocales,
 ): NonNullable<ConfigUpdate["markdown"]> {
   // why: Astro reuses rendered Markdown until the serialized config changes, and functions do not serialize
-  const plugins: RehypePlugins = [...corePlugins(), [brandCacheKey, { kit: kitVersion() }]];
+  const plugins: RehypePlugins = [...corePlugins(project), [brandCacheKey, { kit: kitVersion() }]];
   const processor = config.markdown.processor;
   if (processor && isUnifiedProcessor(processor)) {
     const list = processor.options.rehypePlugins;

@@ -6,6 +6,7 @@ import { twinEntries, type TwinEntry } from "@hmziqrs/brand-core/twins";
 import type { PostItem } from "@hmziqrs/brand-core/vocabulary";
 import { parseMarkdown } from "@hmziqrs/brand-core/markdown/extract";
 import settings from "#root/project.inlang/settings.json";
+import { moreFromLabel } from "@hmziqrs/brand-core/i18n/words";
 import site from "#src/site";
 
 const settingsRecord = settings as { locales?: readonly string[]; baseLocale?: unknown };
@@ -14,6 +15,8 @@ export const baseLocale: string =
   typeof settingsRecord.baseLocale === "string" && settingsRecord.baseLocale.length > 0
     ? settingsRecord.baseLocale
     : (locales[0] ?? "en");
+
+export const moreLabel = (locale: string | undefined): string => moreFromLabel(site.name, locale);
 
 export const staticPagePaths = [
   "/",

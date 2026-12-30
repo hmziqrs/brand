@@ -20,6 +20,8 @@ export type TypeSize = (typeof typeSizes)[number];
 
 export const focusRing = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
+const insetFocusRing = `${focusRing} focus-visible:ring-inset`;
+
 export const measure = "max-w-[46rem]";
 
 export const container = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
@@ -30,8 +32,7 @@ export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
 
 export const railList = "flex flex-col border-s";
 
-export const railItem =
-  "-ms-px flex min-w-0 flex-1 items-center gap-3 border-s border-transparent py-2 ps-4 text-start text-muted-foreground no-underline transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current]:border-primary aria-[current]:text-foreground motion-reduce:transition-none";
+export const railItem = `-ms-px flex min-w-0 flex-1 items-center gap-3 border-s border-transparent py-2 ps-4 text-start text-muted-foreground no-underline transition-colors ${insetFocusRing} hover:text-foreground focus-visible:text-foreground aria-[current]:border-primary aria-[current]:text-foreground motion-reduce:transition-none`;
 
 export const railItemDeep = "ps-8 text-sm";
 
@@ -88,12 +89,11 @@ export const copyRow = {
     control: "min-w-0 flex-1 py-1 break-words",
   },
   command: {
-    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none whitespace-nowrap",
-    control: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 whitespace-nowrap",
+    card: `min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none whitespace-nowrap ${insetFocusRing}`,
+    control: `min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 whitespace-nowrap ${insetFocusRing}`,
   },
   url: {
-    card: "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none text-start font-mono text-sm whitespace-nowrap",
-    control:
-      "min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 text-start font-mono text-sm whitespace-nowrap",
+    card: `min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none text-start font-mono text-sm whitespace-nowrap ${insetFocusRing}`,
+    control: `min-w-0 flex-1 overflow-x-auto scroll-fade-x scrollbar-none py-1 text-start font-mono text-sm whitespace-nowrap ${insetFocusRing}`,
   },
 } as const;

@@ -97,11 +97,18 @@ type ReleaseFilter = {
   raw: string;
   q: string;
   kind: string;
+  kindName: string;
   allKinds: string;
   breakingKind: string;
   keep: number;
   searching: boolean;
 };
+
+function shownKind(filters: Element | null | undefined, kind: string, breakingKind: string): string {
+  if (kind === breakingKind) return kind;
+  const chip = filters?.querySelector("[data-topic-chip][aria-pressed='true']");
+  return chip?.textContent?.trim() ?? kind;
+}
 
 function readReleaseFilter(root: HTMLElement): ReleaseFilter {
   const raw = root.querySelector<HTMLInputElement>("[data-release-search] input")?.value ?? "";
@@ -111,7 +118,8 @@ function readReleaseFilter(root: HTMLElement): ReleaseFilter {
   const kind = filters?.querySelector<HTMLElement>("[data-slot='topic-chips']")?.dataset.value ?? allKinds;
   const keep = root.dataset.keep ? Number(root.dataset.keep) : Infinity;
   const q = foldForSearch(raw);
-  return { raw, q, kind, allKinds, breakingKind, keep, searching: q.length > 0 };
+  const kindName = shownKind(filters, kind, breakingKind);
+  return { raw, q, kind, kindName, allKinds, breakingKind, keep, searching: q.length > 0 };
 }
 
 function itemMatchesFilter(change: HTMLElement, groupKind: string, filter: ReleaseFilter): boolean {
@@ -156,7 +164,7 @@ function updateHeads(item: HTMLElement, counts: Record<string, number>, breaking
     const n = counts[tag.dataset.headKind ?? ""] ?? 0;
     tag.hidden = n === 0;
     const label = tag.querySelector("[data-slot='tag']");
-    if (label) label.textContent = `${tag.dataset.headKind} ${n}`;
+    if (label) label.textContent = `${tag.dataset.headLabel ?? tag.dataset.headKind} ${n}`;
   }
 }
 
@@ -180,7 +188,7 @@ function updateEmpty(root: HTMLElement, shown: number, filter: ReleaseFilter) {
   const where = empty.querySelector("[data-in]");
   if (where)
     where.textContent =
-      filter.kind !== filter.allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind: filter.kind })}` : "";
+      filter.kind !== filter.allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind: filter.kindName })}` : "";
 }
 
 function updateOpenAll(root: HTMLElement, folded: HTMLElement[]) {

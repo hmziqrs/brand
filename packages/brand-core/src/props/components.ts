@@ -239,8 +239,13 @@ export type TagProps = {
   href?: string;
 };
 
+export type TerminalBodyLabels = {
+  region: string;
+};
+
 export type TerminalBodyProps = {
   style?: string | Record<string, string>;
+  labels?: Partial<TerminalBodyLabels>;
 };
 
 export type WashGlowProps = {
@@ -379,6 +384,8 @@ export type PictureCardProps = {
   more?: string;
   loading?: "lazy" | "eager";
   fetchpriority?: "high" | "low" | "auto";
+  sizes?: string;
+  srcset?: string;
   pictureClass?: string;
 };
 
@@ -386,6 +393,8 @@ export type CodeLinesProps = {
   code: string;
   lang?: CodeLanguage;
 };
+
+export type { TerminalLineData };
 
 export type TerminalLineProps = {
   line: TerminalLineData;

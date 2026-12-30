@@ -128,6 +128,14 @@
 
 	let layoutRoot = $state<HTMLElement>();
 
+	function nameApartFromButton(heading: HTMLElement): boolean {
+		if (heading.matches("[aria-label], [aria-labelledby]")) return false;
+		const words = heading.cloneNode(true) as HTMLElement;
+		for (const extra of words.querySelectorAll(".heading-anchor, [aria-hidden='true']")) extra.remove();
+		heading.setAttribute("aria-label", words.textContent?.trim() ?? "");
+		return true;
+	}
+
 	$effect(() => {
 		const title = page.title;
 		const host = layoutRoot?.querySelector<HTMLElement>("[data-docs-prose]");
@@ -135,6 +143,7 @@
 		const copies: ReturnType<typeof mount>[] = [];
 		const wraps: HTMLElement[] = [];
 		const headings: HTMLElement[] = [];
+		const named: HTMLElement[] = [];
 		for (const heading of host.querySelectorAll<HTMLElement>("h2[id], h3[id]")) {
 			heading.classList.add("group", "relative");
 			headings.push(heading);
@@ -143,6 +152,7 @@
 			wrap.dataset.docsHeadingCopy = "";
 			wrap.className =
 				"absolute top-1 start-0 max-md:-ms-6 md:-ms-8 max-md:[&>*]:size-6 inline-flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:hidden";
+			if (nameApartFromButton(heading)) named.push(heading);
 			heading.append(wrap);
 			wraps.push(wrap);
 			copies.push(
@@ -155,6 +165,7 @@
 		return () => {
 			for (const copy of copies) void unmount(copy);
 			for (const wrap of wraps) wrap.remove();
+			for (const heading of named) heading.removeAttribute("aria-label");
 			for (const heading of headings) heading.classList.remove("group", "relative");
 		};
 	});

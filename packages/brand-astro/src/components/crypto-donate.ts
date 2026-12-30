@@ -203,7 +203,7 @@ async function drawQr(el: HTMLElement, value: string) {
     for (let y = 0; y < grid.size; y++) {
       for (let x = 0; x < grid.size; x++) {
         if (inHole(grid.size, grid.hole, x, y)) continue;
-        const k = at(x, y, grid.data[y][x]);
+        const k = at(x, y, grid.data[y]?.[x] === true);
         if (k <= 0) continue;
         const side = unit * k;
         ctx.fillRect((x + 1.5) * unit - side / 2, (y + 1.5) * unit - side / 2, side, side);
@@ -219,7 +219,7 @@ async function drawQr(el: HTMLElement, value: string) {
     ctx.fillStyle = color;
     if (same) {
       draw(next, (x, y, on) => {
-        const was = from.data[y][x];
+        const was = from.data[y]?.[x] === true;
         const p = clamp01((t - delay(next, x, y)) / DURATION);
         if (on && was) return 1;
         if (on) return easeOut(p);
@@ -296,13 +296,10 @@ class DonateCard {
       name: c.name,
       ticker: c.ticker,
       icon: c.icon,
-      routes: c.routes.map((r): DonateRoute => ({
-        chain: this.catalog.chains[r.chain],
-        address: r.address,
-        token: r.token,
-        decimals: r.decimals,
-        uri: r.uri,
-      })),
+      routes: c.routes.flatMap((r): DonateRoute[] => {
+        const chain = this.catalog.chains[r.chain];
+        return chain ? [{ chain, address: r.address, token: r.token, decimals: r.decimals, uri: r.uri }] : [];
+      }),
     }));
     const start = startState(this.options, root.dataset.coin, root.dataset.chain);
     this.state = { coin: start.coinId, chain: start.chainId, query: "", rowsOpen: true, picker: false };

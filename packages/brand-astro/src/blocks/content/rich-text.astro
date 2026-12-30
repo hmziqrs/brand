@@ -16,7 +16,7 @@ const external = (href?: string) => site.isExternal(href ?? "");
   inner ? (
     list.map((s) =>
       s.kind === "code" ? (
-        <code class={cn("rounded-control bg-muted px-2 py-1 font-mono text-[0.88em] text-foreground [font-variant-ligatures:none]", s.value.length <= 28 ? "whitespace-nowrap" : "break-words")}>{s.value}</code>
+        <code dir="ltr" class={cn("rounded-control bg-muted px-2 py-1 font-mono text-[0.88em] text-foreground [font-variant-ligatures:none]", s.value.length <= 28 ? "whitespace-nowrap" : "break-words")}>{s.value}</code>
       ) : s.kind === "bold" ? (
         <strong class="font-medium text-foreground"><Astro.self segments={s.inner ?? []} inner /></strong>
       ) : s.kind === "link" ? (

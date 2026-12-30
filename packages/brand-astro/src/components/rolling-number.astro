@@ -94,9 +94,9 @@ const digits = [..."0123456789"];
     });
     for (const stale of existing.values()) stale.remove();
     let anchor: Element | null = null;
-    for (let i = next.length - 1; i >= 0; i--) {
-      if (next[i].nextElementSibling !== anchor || next[i].parentElement !== root) root.insertBefore(next[i], anchor);
-      anchor = next[i];
+    for (const el of [...next].reverse()) {
+      if (el.nextElementSibling !== anchor || el.parentElement !== root) root.insertBefore(el, anchor);
+      anchor = el;
     }
   };
 

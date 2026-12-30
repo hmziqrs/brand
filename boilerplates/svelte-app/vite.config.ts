@@ -5,7 +5,7 @@ import { mdsvex } from "mdsvex";
 import { brandRemarkPlugins, brandRehypePlugins } from "@hmziqrs/brand-core/markdown/processor";
 import { braceEscape } from "@hmziqrs/brand-core/markdown/meta";
 import { fileURLToPath } from "node:url";
-import { brandI18n, brandLucide, brandTextures } from "@hmziqrs/brand-core/vite";
+import { brandI18n, brandLucide, brandTextures, readInlangSettings } from "@hmziqrs/brand-core/vite";
 import { defineConfig } from "vite";
 
 const brand = fileURLToPath(new URL("../../packages/brand-svelte/src/lib", import.meta.url));
@@ -44,11 +44,14 @@ function escapeAttributeBraces(): (tree: HastNode) => void {
   };
 }
 
+const project = readInlangSettings(fileURLToPath(new URL("project.inlang", import.meta.url)));
+const copyLocales = { locales: project?.locales ?? [], baseLocale: project?.baseLocale };
+
 const markdown = mdsvex({
   extensions: [".md"],
   highlight: false,
   remarkPlugins: [...brandRemarkPlugins()] as unknown as NonNullable<Parameters<typeof mdsvex>[0]>["remarkPlugins"],
-  rehypePlugins: [...brandRehypePlugins(), braceEscape, escapeAttributeBraces] as unknown as NonNullable<
+  rehypePlugins: [...brandRehypePlugins(copyLocales), braceEscape, escapeAttributeBraces] as unknown as NonNullable<
     Parameters<typeof mdsvex>[0]
   >["rehypePlugins"],
 });

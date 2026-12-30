@@ -1,6 +1,4 @@
-import { BANNER_EVENT } from "./banner.ts";
-import { RAIL_CHANGE_EVENT } from "./rail.ts";
-import { TAB_STRIP_CHANGE_EVENT } from "./tab-strip.ts";
+import { BANNER_EVENT, RAIL_CHANGE_EVENT, TAB_STRIP_CHANGE_EVENT } from "./event-names.ts";
 
 export const BRAND_EVENTS = {
   AskAiBar: {

@@ -3,7 +3,9 @@
 	import { type } from '@hmziqrs/brand-core/recipes';
 	import type { NotFoundPageProps } from '@hmziqrs/brand-core/props';
 	import { cn } from '$brand/brand-utils.js';
-	import { applyTrailingSlash } from '@hmziqrs/brand-core/paths';
+	import { localizedLinkHref } from '@hmziqrs/brand-core/i18n/routing';
+	import { brandLocale } from '$brand/i18n.js';
+	import { baseLocale, locales } from '$paraglide/runtime.js';
 	import { brandSite } from '$brand/site.js';
 	import { brandkit_kit_not_found_next } from '$paraglide/messages/brandkit_kit_not_found_next.js';
 	import Section from '$brand/blocks/site/section.svelte';
@@ -16,7 +18,9 @@
 
 	let { data, art = 'dots', seed = brandSite().id, labels, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class"> & NotFoundPageProps & { class?: string } = $props();
 
-	const slashed = (href: string) => applyTrailingSlash(href, brandSite().trailingSlash);
+	const locale = brandLocale();
+	const go = (href: string) =>
+		localizedLinkHref(href, locale, { locales, baseLocale, basePath: brandSite().basePath, trailingSlash: brandSite().trailingSlash });
 	const pages = $derived(data.next?.pages ?? []);
 	const rings = $derived(art === 'rings');
 	const status = $derived(data.status ?? '404');
@@ -31,8 +35,8 @@
 			<PageIntro title={data.title} lede={data.lede}>
 				{#if actions}
 					<div class="flex flex-wrap gap-3 pt-2">
-						{#if data.home}<PagerLink href={slashed(data.home.href)} kind="prev" label={data.home.label} class="h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground" />{/if}
-						{#if data.docs}<PagerLink href={slashed(data.docs.href)} kind="next" label={data.docs.label} class={data.home ? 'h-10 gap-2 rounded-button border px-6 font-medium text-foreground hover:bg-muted' : 'h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground'} />{/if}
+						{#if data.home}<PagerLink href={go(data.home.href)} kind="prev" label={data.home.label} class="h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground" />{/if}
+						{#if data.docs}<PagerLink href={go(data.docs.href)} kind="next" label={data.docs.label} class={data.home ? 'h-10 gap-2 rounded-button border px-6 font-medium text-foreground hover:bg-muted' : 'h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground'} />{/if}
 					</div>
 				{/if}
 				{#if (!art || rings) && data.hint}<p class={type.small}>{data.hint}</p>{/if}
@@ -60,7 +64,7 @@
 			{#if pages.length > 0}
 				<ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
 					{#each pages as p, i (i)}
-						<li class="flex min-w-0"><PictureCard title={p.title} dek={p.dek} meta={p.meta} href={slashed(p.href)} as="h3" class="w-full" /></li>
+						<li class="flex min-w-0"><PictureCard title={p.title} dek={p.dek} meta={p.meta} href={go(p.href)} as="h3" class="w-full" /></li>
 					{/each}
 				</ul>
 			{/if}

@@ -38,6 +38,7 @@ export interface PageMarkdownInput {
   indexLinks?: readonly (SiteEntry | TwinLink)[];
   index?: readonly (SiteEntry | TwinLink)[];
   links?: readonly (SiteEntry | TwinLink)[];
+  moreLabel?: string | ((locale: string | undefined) => string);
 }
 
 export interface TwinEntry {
@@ -81,6 +82,11 @@ function moreLinks(input: PageMarkdownInput): { title: string; href: string }[] 
   return out;
 }
 
+function moreTitle({ site, locale, moreLabel }: PageMarkdownInput): string {
+  const label = typeof moreLabel === "function" ? moreLabel(locale) : moreLabel;
+  return label ?? `More from ${site.name}`;
+}
+
 export function pageMarkdown(input: PageMarkdownInput): string {
   const { site, entry, locale } = input;
   const canonical = canonicalFor(site, entry, locale);
@@ -90,11 +96,8 @@ export function pageMarkdown(input: PageMarkdownInput): string {
   if (entry.description) parts.push(entry.description);
   const body = bodyFor(entry, locale);
   if (body) parts.push(body);
-  const links = moreLinks(input);
-  const footer =
-    links.length > 0
-      ? `More from ${site.name}\n\n${links.map((link) => `- [${link.title}](${link.href})`).join("\n")}`
-      : `More from ${site.name}`;
+  const links = moreLinks(input).map((link) => `- [${link.title}](${link.href})`);
+  const footer = [moreTitle(input), ...(links.length > 0 ? [links.join("\n")] : [])].join("\n\n");
   parts.push(`---\n\n${footer}`);
   return `${parts.join("\n\n")}\n`;
 }

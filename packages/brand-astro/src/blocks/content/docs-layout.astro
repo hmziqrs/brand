@@ -69,7 +69,7 @@ const trailResolved = (trail ?? docsTrail(localized, page)).map(slashed);
 const neighbours = prev || next ? { prev: prev && slashed(prev), next: next && slashed(next) } : docsNeighboursV2(localized, page);
 const tocResolved = [...(toc ?? [])];
 const groupText = page.group ?? (page.groupPath?.length ? page.groupPath.join(" / ") : "");
-const ordered = localized.order.map((slug) => localized.pages[slug]).filter(Boolean);
+const ordered = localized.order.map((slug) => localized.pages[slug]).filter((entry) => entry !== undefined);
 const searchItems = docsSearchItems(ordered, resolvedLocale, (entry) => hrefForSlug(entry.slug));
 const siteNav = nav !== false && (nav.links ?? config.nav).length > 0 ? nav : undefined;
 const searchHtml = Astro.slots.has("search") ? (await Astro.slots.render("search")).trim() : "";
@@ -270,6 +270,14 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
 
+  const nameApartFromButton = (heading: HTMLElement): boolean => {
+    if (heading.matches("[aria-label], [aria-labelledby]")) return false;
+    const words = heading.cloneNode(true) as HTMLElement;
+    for (const extra of words.querySelectorAll(".heading-anchor, [aria-hidden='true']")) extra.remove();
+    heading.setAttribute("aria-label", words.textContent?.trim() ?? "");
+    return true;
+  };
+
   mountEach<HTMLElement>("[data-slot='docs-layout']", (root) => {
     const holder = root.querySelector<HTMLElement>("[data-docs-copy-holder]");
     const source = holder
@@ -278,6 +286,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
     const label = root.dataset.copyHeadingLabel ?? "";
     const wraps: HTMLElement[] = [];
     const headings: HTMLElement[] = [];
+    const named: HTMLElement[] = [];
     const prose = root.querySelector<HTMLElement>("[data-docs-prose]");
     if (source) {
       for (const heading of prose?.querySelectorAll<HTMLElement>("h2[id], h3[id]") ?? []) {
@@ -295,12 +304,14 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
         target.dataset.copyLabel = label;
         target.setAttribute("aria-label", label);
         wrap.append(clone);
+        if (nameApartFromButton(heading)) named.push(heading);
         heading.append(wrap);
         wraps.push(wrap);
       }
     }
     return () => {
       for (const wrap of wraps) wrap.remove();
+      for (const heading of named) heading.removeAttribute("aria-label");
       for (const heading of headings) heading.classList.remove("group", "relative");
     };
   }, { skipIslands: true });

@@ -28,6 +28,8 @@
 		more,
 		loading = "lazy",
 		fetchpriority,
+		sizes,
+		srcset,
 		pictureClass,
 		head,
 		class: className,
@@ -82,6 +84,8 @@
 					height={imageHeight}
 					{loading}
 					{fetchpriority}
+					{sizes}
+					{srcset}
 					decoding="async"
 					class={cn("absolute inset-0 size-full object-cover", image.lineArt && "invert dark:invert-0")}
 				/>

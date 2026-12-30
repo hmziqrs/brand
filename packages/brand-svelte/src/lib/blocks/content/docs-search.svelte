@@ -14,7 +14,7 @@
 	import { brandkit_kit_docs_search_empty } from "$paraglide/messages/brandkit_kit_docs_search_empty.js";
 	import { brandkit_kit_docs_search_loading } from "$paraglide/messages/brandkit_kit_docs_search_loading.js";
 	import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandkit_kit_docs_search_placeholder.js";
-	import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
+	import { kitWord } from "@hmziqrs/brand-core/i18n/words";
 	import { brandLocale } from "$brand/i18n.js";
 	import { cn } from "$brand/brand-utils.js";
 	import { Kbd } from "$brand/ui/kbd/index.js";
@@ -52,7 +52,7 @@
 	const searchLabel = $derived(label ?? labels?.search ?? brandkit_kit_docs_search());
 	const placeholderText = $derived(placeholder ?? labels?.placeholder ?? brandkit_kit_docs_search_placeholder());
 	const loadingText = $derived(labels?.loading ?? brandkit_kit_docs_search_loading());
-	const closeText = $derived(labels?.close ?? brandkit_kit_sheet_close());
+	const closeText = $derived(labels?.close ?? kitWord("closeSearch", resolvedLocale));
 	const emptyText = $derived(labels?.empty ?? brandkit_kit_docs_search_empty());
 	const openText = $derived(brandkit_common_open());
 	const nothingText = (query: string) =>

@@ -87,7 +87,9 @@ function swatchStyle(optionValue: string): string | undefined {
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { loadTweaks, onTweaksChange, saveTweaks, setTweakValue, type TweaksConfig, type TweaksState, type TweakValue } from "@hmziqrs/brand-core/tweaks";
 
-  function syncSegmented(wrap: HTMLElement, current: TweaksState[string]): void {
+  type FieldValue = TweakValue | undefined;
+
+  function syncSegmented(wrap: HTMLElement, current: FieldValue): void {
     const group = wrap.querySelector<HTMLElement>("[data-slot='tab-strip']");
     const text = typeof current === "string" ? current : "";
     if (!group) return;
@@ -97,7 +99,7 @@ function swatchStyle(optionValue: string): string | undefined {
     }
   }
 
-  function syncSlider(wrap: HTMLElement, current: TweaksState[string]): void {
+  function syncSlider(wrap: HTMLElement, current: FieldValue): void {
     const input = wrap.querySelector<HTMLInputElement>("[data-tweak-input]");
     const fallback = input?.min ?? 0;
     if (input) input.value = String(current ?? fallback);
@@ -105,7 +107,7 @@ function swatchStyle(optionValue: string): string | undefined {
     if (output) output.textContent = String(current ?? fallback);
   }
 
-  function syncToggle(wrap: HTMLElement, current: TweaksState[string]): void {
+  function syncToggle(wrap: HTMLElement, current: FieldValue): void {
     const toggle = wrap.querySelector<HTMLElement>("[data-tweak-toggle]");
     if (!toggle) return;
     const on = current === true;
@@ -113,7 +115,7 @@ function swatchStyle(optionValue: string): string | undefined {
     toggle.dataset.state = on ? "checked" : "unchecked";
   }
 
-  function syncColor(wrap: HTMLElement, current: TweaksState[string]): void {
+  function syncColor(wrap: HTMLElement, current: FieldValue): void {
     const input = wrap.querySelector<HTMLInputElement>("[data-tweak-input]");
     if (input && typeof current === "string" && /^#[0-9a-f]{6}$/i.test(current)) input.value = current;
     for (const swatch of wrap.querySelectorAll<HTMLElement>("[data-tweak-swatch]")) {
@@ -124,7 +126,7 @@ function swatchStyle(optionValue: string): string | undefined {
   mountEach<HTMLElement>("[data-slot='tweaks-panel']", (panel) => {
     const config = JSON.parse(panel.dataset.config ?? "{}") as TweaksConfig;
 
-    const syncField = (wrap: HTMLElement, current: TweaksState[string]) => {
+    const syncField = (wrap: HTMLElement, current: FieldValue) => {
       const kind = wrap.dataset.tweakKind ?? "";
       if (kind === "segmented") syncSegmented(wrap, current);
       else if (kind === "slider") syncSlider(wrap, current);

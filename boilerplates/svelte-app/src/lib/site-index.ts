@@ -12,6 +12,7 @@ import { pageMarkdown, pageText, twinEntries, type TwinEntry } from "@hmziqrs/br
 import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 import systemCss from "@hmziqrs/brand-core/system.css?raw";
 import settings from "#root/project.inlang/settings.json";
+import { moreFromLabel } from "@hmziqrs/brand-core/i18n/words";
 import { allBlogEntries, allDocsEntries, groupTranslations, type BlogEntry, type DocsEntry } from "./content.ts";
 import site from "./site.ts";
 
@@ -256,6 +257,7 @@ export function twinContent(twin: TwinEntry, ext: ".md" | ".txt"): string {
     site: { ...site, baseLocale: BASE_LOCALE },
     entry: { ...twin.entry, path: twin.path },
     locale: twin.locale,
+    moreLabel: (locale: string | undefined) => moreFromLabel(site.name, locale),
   };
   return ext === ".md" ? pageMarkdown(input) : pageText(input);
 }

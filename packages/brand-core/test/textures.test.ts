@@ -101,6 +101,17 @@ describe("brandTextures", () => {
     });
   });
 
+  it("versions every texture URL, which is what lets the folder be cached forever", async () => {
+    const { shaderPosters } = await import("../shader-posters-lazy.js");
+    const urls = Object.values(shaderPosters).flatMap(({ src, small, srcset }) => [
+      src,
+      small ?? src,
+      ...srcset.split(", ").map((entry) => entry.split(" ")[0] ?? ""),
+    ]);
+    expect(urls.length).toBeGreaterThan(0);
+    expect(urls.filter((url) => !/\?v=[0-9a-f]{10}$/.test(url))).toEqual([]);
+  });
+
   it("keeps shaderLookIds in sync with shaderLooks", () => {
     expect([...shaderLookIds].toSorted()).toEqual(shaderLooks.map((look) => look.id).toSorted());
   });

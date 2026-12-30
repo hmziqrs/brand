@@ -7,6 +7,7 @@
 	import { onMount, type Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { ALL_KINDS, dateTime, narrowReleases } from "@hmziqrs/brand-core/changelog";
+	import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
 	import { cn } from "$brand/brand-utils.js";
 	import Section from "$brand/blocks/site/section.svelte";
 	import { type } from "@hmziqrs/brand-core/recipes";
@@ -46,7 +47,7 @@
 		const locale = brandLocale();
 	const latestText = $derived(labels?.latest ?? brandkit_kit_changelog_latest());
 	const emptyText = $derived(labels?.empty ?? brandkit_kit_changelog_empty());
-	const inWords = (value: string) => (labels?.in ? labels.in(value) : brandkit_kit_changelog_in({ kind: value }));
+	const inWords = (value: string) => (labels?.in ? labels.in(value) : brandkit_kit_changelog_in({ kind: changeKindLabel(value, locale) }));
 
 	let kind = $state(ALL_KINDS);
 	let query = $state("");

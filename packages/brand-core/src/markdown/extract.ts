@@ -102,7 +102,14 @@ const processorCache = new Map<string, ReturnType<typeof createMarkdownProcessor
 
 function processorFor(options: BrandMarkdownOptions) {
   if (options.langs?.length) return createMarkdownProcessor(options);
-  const key = `${options.locale ?? ""}\0${options.copyLabel ?? ""}\0${options.headingLabel ?? ""}`;
+  const key = JSON.stringify([
+    options.locale,
+    options.locales,
+    options.baseLocale,
+    options.copyLabel,
+    options.copiedLabel,
+    options.headingLabel,
+  ]);
   let processor = processorCache.get(key);
   if (!processor) {
     if (processorCache.size >= 32) processorCache.clear();

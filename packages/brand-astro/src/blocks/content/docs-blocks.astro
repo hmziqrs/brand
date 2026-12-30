@@ -22,12 +22,14 @@ const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = 
     if (b.kind === "p") return <p set:html={html(b.html)} />;
     if (b.kind === "h2") return <h2 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)">{b.text}</h2>;
     if (b.kind === "h3" || b.kind === "h4") return <h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="text-base font-medium">{b.text}</h3>;
-    if (b.kind === "code")
+    if (b.kind === "code") {
+      const [only] = b.files;
       return (
         <div data-slot="docs-code" class={codeClass}>
-          {b.files.length > 1 ? <CodeBlock files={b.files.map((f) => ({ ...f, lang: f.lang as CodeLanguage }))} /> : <CodeBlock code={b.files[0].code} lang={b.files[0].lang as CodeLanguage} label={b.files[0].label || undefined} />}
+          {b.files.length > 1 ? <CodeBlock files={b.files.map((f) => ({ ...f, lang: f.lang as CodeLanguage }))} /> : only && <CodeBlock code={only.code} lang={only.lang as CodeLanguage} label={only.label || undefined} />}
         </div>
       );
+    }
     if (b.kind === "list") {
       const ordered = b.ordered;
       const Tag = ordered ? "ol" : "ul";

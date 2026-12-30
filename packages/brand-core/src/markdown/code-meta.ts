@@ -2,7 +2,9 @@ import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 import type { Element, ElementContent, Root } from "hast";
 import type { HighlighterCore, LanguageInput } from "shiki/core";
+import { BRAND_BASE_LOCALE, BRAND_LOCALES } from "../i18n/packs.ts";
 import { loadCustomShikiLangs, loadShikiLangAsync, sharedShikiHighlighter, tokenizeCached } from "../shiki-shared.ts";
+import { copyLabels, fileLocale, type CopyLabels, type MarkdownFile } from "./copy-labels.ts";
 import { el, text } from "./hast.ts";
 import { brandLangLoaders, canonicalLang, unwrapGrammar, type BrandLang } from "./lang-loaders.ts";
 
@@ -14,6 +16,10 @@ const preClass =
 export type CodeMetaOptions = {
   langs?: LanguageInput[];
   copyLabel?: string;
+  copiedLabel?: string;
+  locale?: string;
+  locales?: readonly string[];
+  baseLocale?: string;
 };
 
 export type FenceMeta = {
@@ -55,10 +61,19 @@ function tokenize(highlighter: HighlighterCore, code: string, lang: string | und
   return code.split("\n").map((line) => [{ content: line }]);
 }
 
-function copyButton(label: string, source: string): Element {
+function copyButton(labels: CopyLabels, source: string): Element {
   return el(
     "button",
-    { type: "button", dataSlot: "copy-button", "aria-label": label, dataCopyText: source, class: "shrink-0" },
+    {
+      type: "button",
+      dataSlot: "copy-button",
+      "aria-label": labels.copy,
+      dataCopyText: source,
+      dataCodeCopy: "",
+      dataCopyLabel: labels.copy,
+      dataCopiedLabel: labels.copied,
+      class: "shrink-0",
+    },
     el(
       "svg",
       {
@@ -103,7 +118,7 @@ type FenceEntry = {
   meta: FenceMeta;
 };
 
-function renderFence(fence: FenceEntry, highlighter: HighlighterCore, copyLabel: string): void {
+function renderFence(fence: FenceEntry, highlighter: HighlighterCore, labels: CopyLabels): void {
   const source = fence.pre.children
     .filter((child): child is Element => child.type === "element" && child.tagName === "code")
     .flatMap((code) => code.children)
@@ -154,39 +169,50 @@ function renderFence(fence: FenceEntry, highlighter: HighlighterCore, copyLabel:
       fence.meta.title
         ? el("span", { class: "text-xs text-muted-foreground" }, text(fence.meta.title))
         : el("span", {}),
-      copyButton(copyLabel, source),
+      copyButton(labels, source),
     ),
     fence.pre,
   );
 }
 
-export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
-  const extraLangs = options?.langs ?? [];
-  const copyLabel = options?.copyLabel ?? "Copy code";
+function labelsFor(options: CodeMetaOptions, file: MarkdownFile): CopyLabels {
+  const locale =
+    options.locale ?? fileLocale(file, options.locales ?? BRAND_LOCALES) ?? options.baseLocale ?? BRAND_BASE_LOCALE;
+  const words = copyLabels(locale);
+  return { copy: options.copyLabel ?? words.copy, copied: options.copiedLabel ?? words.copied };
+}
 
-  return async (tree) => {
-    const fences: FenceEntry[] = [];
-    visit(tree, "element", (node, index, parent) => {
-      if (node.tagName !== "pre" || index === undefined || !parent) return;
-      const code = node.children[0];
-      if (!code || code.type !== "element" || code.tagName !== "code") return;
-      const language = (code.properties.className ?? []).find(
-        (name): name is string => typeof name === "string" && name.startsWith("language-"),
-      );
-      const meta = fenceMetaOf(code);
-      if (!language && !meta) return;
-      fences.push({
-        pre: node,
-        at: { parent, index },
-        lang: language?.slice("language-".length),
-        meta: parseFenceMeta(meta),
-      });
+function collectFences(tree: Root): FenceEntry[] {
+  const fences: FenceEntry[] = [];
+  visit(tree, "element", (node, index, parent) => {
+    if (node.tagName !== "pre" || index === undefined || !parent) return;
+    const code = node.children[0];
+    if (!code || code.type !== "element" || code.tagName !== "code") return;
+    const language = (code.properties.className ?? []).find(
+      (name): name is string => typeof name === "string" && name.startsWith("language-"),
+    );
+    const meta = fenceMetaOf(code);
+    if (!language && !meta) return;
+    fences.push({
+      pre: node,
+      at: { parent, index },
+      lang: language?.slice("language-".length),
+      meta: parseFenceMeta(meta),
     });
+  });
+  return fences;
+}
 
+export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options = {}) {
+  const extraLangs = options.langs ?? [];
+
+  return async (tree, file) => {
+    const fences = collectFences(tree);
     if (!fences.length) return;
     const highlighter = sharedShikiHighlighter();
     if (extraLangs.length) await loadCustomShikiLangs(extraLangs);
     await Promise.all(fences.map((fence) => loadBrandLang(fence.lang)));
-    for (const fence of fences) renderFence(fence, highlighter, copyLabel);
+    const labels = labelsFor(options, file);
+    for (const fence of fences) renderFence(fence, highlighter, labels);
   };
 };

@@ -12,7 +12,8 @@ import { runPagefind } from "./pagefind.ts";
 import { requireFile, resolveFrom } from "./paths.ts";
 import { brandAliases } from "./import-graph.ts";
 import { createSources, missingSources, sourcesPlugin } from "./sources.ts";
-import { i18nPlugins } from "./i18n.ts";
+import { i18nPlugins, projectLocales } from "./i18n.ts";
+import { addLocaleNotFoundPages } from "./not-found.ts";
 import { guardStaleCore } from "./stale-core.ts";
 import { copyTextures } from "./textures.ts";
 import { siteEnvFallback, siteEnvFile, virtualPlugin } from "./virtual.ts";
@@ -234,6 +235,8 @@ async function runBuildDone(args: {
     logger,
   });
   if (options.check) await checkBuiltHtml({ dir, root, level: options.check, site, logger });
+  const added = addLocaleNotFoundPages(fileURLToPath(dir), projectLocales(options.i18n, root)?.locales ?? []);
+  if (added.length) logger.info(`Wrote <locale>/404.html for ${added.join(", ")}.`);
 }
 
 export default function brand(input: BrandOptions = {}): AstroIntegration {
@@ -311,7 +314,7 @@ export default function brand(input: BrandOptions = {}): AstroIntegration {
           logger,
         });
         sources = built.sources;
-        if (options.markdown) update.markdown = brandMarkdown(config, logger);
+        if (options.markdown) update.markdown = brandMarkdown(config, logger, projectLocales(options.i18n, root));
         update.vite = built.vite;
         updateConfig(update);
       },

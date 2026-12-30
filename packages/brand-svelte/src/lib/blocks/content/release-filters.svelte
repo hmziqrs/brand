@@ -11,6 +11,8 @@
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import Chip from "$brand/components/chip.svelte";
+	import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
+	import { brandLocale } from "$brand/i18n.js";
 	import type { ReleaseFiltersProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -24,6 +26,7 @@
 		labels,
 		class: className, ...rest
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ReleaseFiltersProps & { onOpen?: (open: boolean) => void; class?: string } = $props();
+	const locale = brandLocale();
 
 	const all = brandkit_common_all();
 	const breakingLabel = $derived(labels?.breaking ?? brandkit_kit_changelog_breaking());
@@ -32,7 +35,7 @@
 	const fold = $derived(labels?.fold ?? brandkit_kit_changelog_fold());
 	const hasBreaking = $derived(totalBreakingCount(releases) > 0);
 	const kinds = $derived([ALL_KINDS, ...(hasBreaking ? [BREAKING_KIND] : []), ...kindsOf(releases)]);
-	const itemText = (k: string) => (k === ALL_KINDS ? all : k === BREAKING_KIND ? breakingLabel : k);
+	const itemText = (k: string) => (k === ALL_KINDS ? all : k === BREAKING_KIND ? breakingLabel : changeKindLabel(k, locale));
 	const toneOf = (k: string) => (k === ALL_KINDS ? undefined : k === BREAKING_KIND ? "red" : KIND_TONE[k]);
 </script>
 

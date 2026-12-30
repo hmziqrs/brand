@@ -6,6 +6,7 @@ import type { AstroIntegrationLogger } from "astro";
 
 const coreInputs = [
   "src",
+  "messages",
   "package.json",
   "tsconfig.json",
   "../../tsconfig.base.json",

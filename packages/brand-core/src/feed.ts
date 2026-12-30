@@ -40,6 +40,8 @@ export interface FeedChannel {
   selfUrl?: string;
   feedUrl?: string;
   image?: { url: string; title: string; link: string; width?: number; height?: number };
+  icon?: string;
+  logo?: string;
 }
 
 export interface FeedItem {
@@ -198,9 +200,9 @@ function rssAuthorLines(item: FeedItem): string[] {
   const lines: string[] = [];
   if (author.email)
     lines.push(
-      `        <author>${escapeXml(author.email)}${author.name && author.name !== author.email ? ` (${escapeXml(author.name)})` : ""}</author>`,
+      `      <author>${escapeXml(author.email)}${author.name && author.name !== author.email ? ` (${escapeXml(author.name)})` : ""}</author>`,
     );
-  if (author.name) lines.push(`        <dc:creator>${escapeXml(author.name)}</dc:creator>`);
+  if (author.name) lines.push(`      <dc:creator>${escapeXml(author.name)}</dc:creator>`);
   return lines;
 }
 
@@ -318,6 +320,12 @@ function atomEntryLines(channel: FeedChannel, item: FeedItem, origin: string | u
   return lines;
 }
 
+function atomArtLines({ icon, logo, link }: FeedChannel): string[] {
+  const line = (tag: string, url: string | undefined) =>
+    url ? [`  <${tag}>${escapeXml(absoluteAgainst(url, link))}</${tag}>`] : [];
+  return [...line("icon", icon), ...line("logo", logo)];
+}
+
 export function atomFeed(channel: FeedChannel, items: readonly FeedItem[]): string {
   const origin = originOf(channel.link);
   const language = channel.language ?? channel.locale;
@@ -337,6 +345,7 @@ export function atomFeed(channel: FeedChannel, items: readonly FeedItem[]): stri
       `  <link rel="self" type="application/atom+xml" href="${escapeXml(absoluteAgainst(selfUrl, channel.link))}" />`,
     );
   if (channel.description) lines.push(`  <subtitle>${escapeXml(channel.description)}</subtitle>`);
+  lines.push(...atomArtLines(channel));
   const updated = channel.updated ?? newestDate(items);
   if (updated) lines.push(`  <updated>${escapeXml(isoDate(updated))}</updated>`);
   lines.push(...atomAuthorLines(channel.author, "  "));

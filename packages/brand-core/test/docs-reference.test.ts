@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { parseMarkdown } from "../src/markdown/extract";
 import {
   docsForLocale,
   docsHeadings,
@@ -256,7 +257,7 @@ describe("docsTocFromMarkdown", () => {
         "## Not a heading",
         "```",
         "## Getting started with code and links",
-        "### Sub *heading* ![Alt text](img.png)",
+        "### Sub *heading* ![Alt text](img.png) text",
         "#### Deep heading",
         "~~~",
         "## Also not a heading",
@@ -267,9 +268,44 @@ describe("docsTocFromMarkdown", () => {
     expect(toc).toEqual([
       { id: "getting-started-with-code-and-links", label: "Getting started with code and links", depth: 2 },
       { id: "getting-started-with-code-and-links-1", label: "Getting started with code and links", depth: 2 },
-      { id: "sub-heading-alt-text", label: "Sub heading Alt text", depth: 3 },
+      { id: "sub-heading-text", label: "Sub heading text", depth: 3 },
       { id: "getting-started-with-code-and-links-2", label: "Getting started with code and links", depth: 2 },
     ]);
+  });
+});
+
+describe("docsTocFromMarkdown against the renderer", () => {
+  const rows: [name: string, source: string][] = [
+    ["a generic in a code span", "## `Map<K, V>`"],
+    ["a tag in a code span", "## Use `<div>` tag"],
+    ["a setext heading", "Setext title\n---"],
+    ["a setext heading over two lines", "Setext title\nrest of it\n---"],
+    ["an escaped generic", "## Array\\<T\\>"],
+    ["an escaped underscore", "## foo\\_bar"],
+    ["an escaped asterisk", "## \\*args"],
+    ["inline HTML", "## Press <kbd>Enter</kbd> now"],
+    ["an autolink", "## See <https://example.com>"],
+    ["an entity", "## A &amp; B"],
+    ["an ampersand", "## A & B"],
+    ["bold, links and strikethrough", "## **Bold** [link](/x) ~~gone~~ [ref][r]\n\n[r]: /y"],
+    ["an image", "## ![logo](x.png) Title"],
+    ["duplicates", "## Same\n\n## Same\n\n### Same"],
+    ["a duplicate that a numbered title takes first", "## Step 1\n\n## Step\n\n## Step"],
+    ["a duplicate counted from a level the list leaves out", "#### Notes\n\n## Notes"],
+    ["headings inside fences", "```md\n## no\n```\n\n~~~~\n~~~\n## no\n~~~~\n\n## yes"],
+    ["headings inside a quote and a list", "> ## Quoted\n\n- ## Listed"],
+    ["a thematic break after a list", "- item\n---\n\n## After"],
+    ["a closing sequence", "## Closed ##"],
+    ["a text directive", "## Port :8080 open"],
+  ];
+
+  it.each(rows)("gives the renderer's ids and labels for %s", async (_name, source) => {
+    const { headings } = await parseMarkdown(source);
+    expect(docsTocFromMarkdown(source)).toEqual(
+      headings.map((heading) => ({ id: heading.id, label: heading.text, depth: heading.depth === 2 ? 2 : 3 })),
+    );
+    expect(headings.length).toBeGreaterThan(0);
+    expect(new Set(headings.map((heading) => heading.id)).size).toBe(headings.length);
   });
 });
 

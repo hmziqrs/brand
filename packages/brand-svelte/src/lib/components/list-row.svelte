@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/brand-utils.js";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import type { ListRowProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -31,7 +32,7 @@
 	this={tag}
 	{href}
 	data-slot={slot}
-	class={cn("flex min-w-0 items-center gap-3", href && "outline-none transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5", className)}
+	class={cn("flex min-w-0 items-center gap-3", href && [focusRing, "focus-visible:ring-inset transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5"], className)}
 	{...rest}
 >
 	{#if leading}<span data-slot="list-row-leading" class="flex shrink-0 items-center empty:hidden">{@render leading()}</span>{/if}

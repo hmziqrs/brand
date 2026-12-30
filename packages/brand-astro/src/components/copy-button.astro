@@ -50,35 +50,8 @@ const copied = copiedProp ?? labels?.copied ?? brandkit_common_copied();
 }
 
 <script>
+  import { bindCopyButtons } from "@hmziqrs/brand-core/content";
   import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
-  const timers = new WeakMap<HTMLElement, number>();
-  document.addEventListener("click", (event) => {
-    if (event.target instanceof Element && isIslandOwned(event.target)) return;
-    const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-slot='copy-button']");
-    if (!button) return;
-    const text = button.dataset.copyText ?? "";
-    navigator.clipboard?.writeText(text).then(
-      () => {
-        const previous = timers.get(button);
-        if (previous !== undefined) window.clearTimeout(previous);
-        button.dataset.copied = "";
-        button.dispatchEvent(new CustomEvent(BRAND_EVENTS.CopyButton.event, { bubbles: true, detail: { text } }));
-        const word = button.closest("[data-slot='tooltip']")?.querySelector<HTMLElement>("[data-copy-word]") ?? button.querySelector<HTMLElement>("[data-copy-word]");
-        if (word) {
-          word.dataset.original ??= word.textContent ?? "";
-          word.textContent = button.dataset.copiedLabel ?? "";
-        }
-        if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", button.dataset.copiedLabel ?? "");
-        const id = window.setTimeout(() => {
-          timers.delete(button);
-          delete button.dataset.copied;
-          if (word && word.dataset.original) word.textContent = word.dataset.original;
-          if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", button.dataset.copyLabel ?? "");
-        }, 2000);
-        timers.set(button, id);
-      },
-      () => {},
-    );
-  });
+  bindCopyButtons(document, { event: BRAND_EVENTS.CopyButton.event, skip: isIslandOwned });
 </script>

@@ -92,6 +92,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
         {
           (_: Release, i: number) => {
             const x = cv.roles[i];
+            if (!x) return null;
             return (
               <div class="flex min-w-0 flex-col gap-3 print:gap-2">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-2">

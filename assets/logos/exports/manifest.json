@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "41b8bbe0cbe3e94dacae43e6a86663ca905cf90edbf68a7d2dea9d84786b5391",
+  "digest": "2bf5b99920afd87c56615e74bad84ca0e18ed3523905d6e74446a941ddff3d1c",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -96,7 +96,7 @@
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "71fc828a02c736c1bec5a53bbde5012de3572268d944ac85cde24877ecfd3694"
+      "sha256": "e52d2360b7b00561431594b38305f77a82a2b43de45b002f0419305d68009099"
     },
     {
       "path": "packages/brand-textures/shader-textures/brushed-alloy-480.webp",

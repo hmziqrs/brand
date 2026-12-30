@@ -41,7 +41,7 @@ const previous = bumpPatch(version, -1);
 const stage = loopStage(loopStart);
 const point = loopPoint(loopStart);
 const log = fillVersion(steps[stage.active]?.log ?? "", version, previous);
-const rows = installers.map((_, i) => installerView(stage.active, stage.phase, i));
+const rows = installers.map((installer, i) => ({ installer, view: installerView(stage.active, stage.phase, i) }));
 const logs = steps.map((s) => fillVersion(s.log, version, previous));
 const statuses = [...new Set(installers.flatMap((r) => installerStatuses(r.sign)))];
 const place = [
@@ -69,6 +69,7 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
       {
         steps.slice(0, loopStops.length).map((step, n) => {
           const stop = loopStops[n];
+          if (!stop) return null;
           return (
             <div class={cn("pointer-events-none absolute w-40 -translate-x-1/2 text-center", place[n])} style={`left: ${(stop.x / loopWidth) * 100}%; top: ${(stop.y / loopHeight) * 100}%;`}>
               <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="text-sm font-medium text-foreground data-active:text-brand-ink">{step.label}</p>
@@ -105,13 +106,13 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
 
   <ul class="flex min-w-0 flex-col gap-2" aria-label={listLabel}>
     {
-      installers.map((r, i) => (
-        <li data-loop-row={i} data-state={rows[i].state} data-busy={rows[i].busy || undefined} data-bar={rows[i].bar || undefined} class="group/row flex min-w-0 items-center gap-3 rounded-card px-4 py-3 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-primary/60 data-busy:not-hover:ring-primary/40 motion-reduce:transition-none">
+      rows.map(({ installer: r, view }, i) => (
+        <li data-loop-row={i} data-state={view.state} data-busy={view.busy || undefined} data-bar={view.bar || undefined} class="group/row flex min-w-0 items-center gap-3 rounded-card px-4 py-3 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-primary/60 data-busy:not-hover:ring-primary/40 motion-reduce:transition-none">
           <span class="grid size-8 shrink-0 place-items-center rounded-control ring-1 ring-foreground/10"><BrandIcon icon={icon(r.os)} class="size-4" /></span>
           <span class="flex min-w-0 flex-1 flex-col gap-1">
             <span class="truncate font-mono text-sm text-foreground">{fillVersion(r.file, version, previous)}</span>
             <span class="grid h-4 items-center *:col-start-1 *:row-start-1">
-              <span class="invisible h-1 overflow-hidden rounded-full bg-foreground/10 group-data-bar/row:visible"><span data-loop-bar class="block h-full rounded-full bg-primary" style={`width: ${rows[i].share * 100}%;`}></span></span>
+              <span class="invisible h-1 overflow-hidden rounded-full bg-foreground/10 group-data-bar/row:visible"><span data-loop-bar class="block h-full rounded-full bg-primary" style={`width: ${view.share * 100}%;`}></span></span>
               <span class="truncate font-mono text-xs text-muted-foreground group-data-bar/row:invisible">{r.target}</span>
             </span>
           </span>
@@ -124,7 +125,7 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
                   <Check class="lucide invisible size-4 text-green group-data-[state=signed]/row:visible" />
                   <KeyRound class="lucide invisible size-4 group-data-[state=signing]/row:visible" />
                 </span>
-                <span data-loop-status>{rows[i].state === "signed" ? r.sign : rows[i].state}</span>
+                <span data-loop-status>{view.state === "signed" ? r.sign : view.state}</span>
               </span>
             </span>
             <span class="text-xs text-muted-foreground tabular-nums">{r.size}</span>

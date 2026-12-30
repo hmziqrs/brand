@@ -122,13 +122,21 @@ function organizationNode(input: OrganizationInput): JsonLd {
 const partyNode = (input: PersonInput | OrganizationInput, type: "person" | "organization" = "person"): JsonLd =>
   type === "organization" ? organizationNode(input) : personNode(input);
 
+const nodeFragments: Partial<Record<NonNullable<PartOfInput["type"]>, string>> = {
+  Blog: "#blog",
+  WebSite: "#website",
+};
+
+const nodeId = (url: string, type: NonNullable<PartOfInput["type"]>): string => `${url}${nodeFragments[type] ?? ""}`;
+
 function partOfNode(
   input: string | PartOfInput | undefined,
   type: NonNullable<PartOfInput["type"]>,
 ): JsonLd | undefined {
   if (input === undefined) return undefined;
   const part = typeof input === "string" ? { url: input } : input;
-  return clean({ "@type": part.type ?? type, "@id": part.url, url: part.url, name: part.name });
+  const kind = part.type ?? type;
+  return clean({ "@type": kind, "@id": nodeId(part.url, kind), url: part.url, name: part.name });
 }
 
 function people(input: PersonInput | readonly PersonInput[] | undefined): readonly PersonInput[] {
@@ -192,6 +200,7 @@ export function webSite(input: WebSiteInput): JsonLd {
   return clean({
     "@context": CONTEXT,
     "@type": "WebSite",
+    "@id": nodeId(input.url, "WebSite"),
     name: input.name,
     url: input.url,
     description: input.description,
@@ -208,7 +217,7 @@ export function blog(input: BlogInput): JsonLd {
   return clean({
     "@context": CONTEXT,
     "@type": "Blog",
-    "@id": input.url,
+    "@id": nodeId(input.url, "Blog"),
     name: input.name,
     url: input.url,
     description: input.description,

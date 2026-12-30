@@ -41,7 +41,7 @@ const smPlace = (i: number, t: number) => {
   return i === t - 1 && (t - 3) % 2 === 1 ? "sm:col-span-2" : "";
 };
 const surfacePlace = (i: number, n: number) => {
-  const plan = (card ? plans.card : plans.plain)[Math.min(n, 5)];
+  const plan = (card ? plans.card : plans.plain)[Math.min(n, 5)] ?? [];
   return cn(plan[i] ?? "lg:col-span-4 lg:col-start-1", smPlace(i, n + (card ? 1 : 0)));
 };
 const cardPlace = (n: number) =>

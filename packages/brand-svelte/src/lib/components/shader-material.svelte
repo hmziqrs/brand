@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { untrack } from "svelte";
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
@@ -18,9 +17,7 @@
 	import { brandkit_kit_shader_invalid_recipe } from "$paraglide/messages/brandkit_kit_shader_invalid_recipe.js";
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
-	import { shaderLooks, normalizeShaderRecipe } from "@hmziqrs/brand-core/shaders/catalog";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
-	import { mountShaderMaterial } from "@hmziqrs/brand-core/shaders/mount";
 	import type { ShaderMaterialProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -45,14 +42,18 @@
 
 	let root: HTMLDivElement | undefined = $state();
 	let controller: { update: () => void } | undefined;
-	const selected = $derived(normalizeShaderRecipe(recipe ?? shaderLooks.find(look => look.id === activePreset) ?? shaderLooks[0]));
-	const image = $derived(shaderPosters[selected.id] ?? shaderPosters["oxide-bloom"]);
+	const posterId = $derived.by(() => {
+		const id = recipe ? recipe.id : activePreset;
+		return id && Object.hasOwn(shaderPosters, id) ? id : "oxide-bloom";
+	});
+	const recipeKey = $derived(recipe ? JSON.stringify(recipe) : undefined);
+	const image = $derived(shaderPosters[posterId] ?? shaderPosters["oxide-bloom"]);
 	const snapshot = $derived(poster ?? image.src);
 	const srcset = $derived(poster ? posterSrcset : image.srcset);
 	const switchTargets = $derived(
 		Object.fromEntries(
 			posters.flatMap((id): [string, [string, string]][] => {
-				const target = id === selected.id ? undefined : shaderPosters[id];
+				const target = id === posterId ? undefined : shaderPosters[id];
 				return target ? [[id, [target.src, target.srcset]]] : [];
 			}),
 		),
@@ -78,23 +79,40 @@
 	$effect(() => {
 		const element = root;
 		if (!element || !needsMount) return;
-		return untrack(() => mountShaderMaterial(element, {
-			labels: text,
-			readOptions: (paused) => ({
-				recipe: time !== undefined && Number.isFinite(time) ? { ...selected, time: Math.max(0, Math.min(60, time)) } : selected,
-				animated: activeAnimated && !paused,
-				quality: Math.max(0.25, Math.min(1, Number.isFinite(quality) ? quality : 0.75)),
-				output: Number.isFinite(output) ? output : 0,
-				compare: Number.isFinite(compare) ? compare : -1,
-			}),
-			onController: (next) => { controller = next; },
-			onStatus: (next, detail) => onstatus?.(next, detail),
-			onTime: value => ontime?.(value),
-			onExport: next => { exportPng = next; },
-		}));
+		let dispose: (() => void) | undefined;
+		let gone = false;
+		void Promise.all([
+			import("@hmziqrs/brand-core/shaders/mount"),
+			import("@hmziqrs/brand-core/shaders/catalog"),
+		]).then(([{ mountShaderMaterial }, { normalizeShaderRecipe, shaderLooks }]) => {
+			if (gone) return;
+			const selected = () => normalizeShaderRecipe(recipe ?? shaderLooks.find(look => look.id === activePreset) ?? shaderLooks[0]);
+			dispose = mountShaderMaterial(element, {
+				labels: text,
+				readOptions: (paused) => {
+					const next = selected();
+					return {
+						recipe: time !== undefined && Number.isFinite(time) ? { ...next, time: Math.max(0, Math.min(60, time)) } : next,
+						animated: activeAnimated && !paused,
+						quality: Math.max(0.25, Math.min(1, Number.isFinite(quality) ? quality : 0.75)),
+						output: Number.isFinite(output) ? output : 0,
+						compare: Number.isFinite(compare) ? compare : -1,
+					};
+				},
+				onController: (next) => { controller = next; },
+				onStatus: (next, detail) => onstatus?.(next, detail),
+				onTime: value => ontime?.(value),
+				onExport: next => { exportPng = next; },
+			});
+		});
+		return () => {
+			gone = true;
+			dispose?.();
+		};
 	});
 	$effect(() => {
-		void selected;
+		void recipeKey;
+		void activePreset;
 		void activeAnimated;
 		void time;
 		void quality;
@@ -105,7 +123,7 @@
 </script>
 
 {#if drawn}
-<div bind:this={root} data-slot="shader-material" data-labels={needsMount ? JSON.stringify(text) : undefined} data-rendering={activeRendering} data-status={activeRendering === "image" ? "image" : "loading"} data-image-status={activeRendering === "image" ? "ready" : undefined} data-preset={activePreset} data-poster-preset={selected.id} data-time={time} data-animated={activeAnimated ? "true" : "false"} data-quality={quality} data-output={output} data-compare={compare} data-controls={activeControls ? "true" : "false"} data-loading={activeLoading} data-poster-custom={poster ? "true" : "false"} data-poster-state="source" data-poster-src={image.src} data-poster-srcset={image.srcset} data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined} class={cn(wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)} {...rest}>
+<div bind:this={root} data-slot="shader-material" data-labels={needsMount ? JSON.stringify(text) : undefined} data-rendering={activeRendering} data-status={activeRendering === "image" ? "image" : "loading"} data-image-status={activeRendering === "image" ? "ready" : undefined} data-preset={activePreset} data-poster-preset={posterId} data-time={time} data-animated={activeAnimated ? "true" : "false"} data-quality={quality} data-output={output} data-compare={compare} data-controls={activeControls ? "true" : "false"} data-loading={activeLoading} data-poster-custom={poster ? "true" : "false"} data-poster-state="source" data-poster-src={image.src} data-poster-srcset={image.srcset} data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined} class={cn(wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)} {...rest}>
 	<img data-shader-poster src={snapshot} {srcset} {sizes} loading={activeLoading} {fetchpriority} width={image.width} height={image.height} decoding="async" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" style:opacity={visualOpacity} style:mix-blend-mode={blend} />
 	{#if activeRendering === "live"}
 		<canvas data-shader-canvas aria-hidden="true" class="absolute inset-0 h-full w-full" style:opacity={visualOpacity} style:mix-blend-mode={blend} style:visibility="hidden"></canvas>

@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "bun:test";
+import { BANNER_EVENT } from "../src/banner";
 import { BRAND_EVENTS, type BrandEventPiece } from "../src/events";
+import { RAIL_CHANGE_EVENT } from "../src/rail";
+import { TAB_STRIP_CHANGE_EVENT } from "../src/tab-strip";
 
 const twins: Record<BrandEventPiece, { files: string[]; markers?: string[] }> = {
   AskAiBar: { files: ["brand-astro/src/blocks/content/ask-ai-bar.astro"] },
@@ -26,7 +29,38 @@ const twins: Record<BrandEventPiece, { files: string[]; markers?: string[] }> = 
 const twinSource = (piece: BrandEventPiece) =>
   twins[piece].files.map((file) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8")).join("\n");
 
+async function loadedWith(outputs: (Blob & { path: string })[], entry: string) {
+  const files = new Map(outputs.map((output) => [output.path.split("/").at(-1) ?? "", output]));
+  const queue = [entry];
+  const seen = new Map<string, string>();
+  for (const name of queue) {
+    const file = files.get(name);
+    if (!file || seen.has(name)) continue;
+    const text = await file.text();
+    seen.set(name, text);
+    for (const found of text.matchAll(/from\s*"\.\/([^"]+)"/g)) queue.push(found[1] ?? "");
+  }
+  return [...seen.values()].join("\n");
+}
+
 describe("BRAND_EVENTS", () => {
+  it("ships no banner, rail or tab strip runtime with the event names", async () => {
+    const source = (name: string) => new URL(`../src/${name}.ts`, import.meta.url).pathname;
+    const entrypoints = ["events", "banner", "rail", "tab-strip"].map(source);
+    const built = await Bun.build({ entrypoints, target: "browser", splitting: true });
+    const code = await loadedWith(built.outputs, "events.js");
+    expect(code).toContain(BRAND_EVENTS.Rail.event);
+    expect(code).not.toMatch(/localStorage|addEventListener|querySelector|getBoundingClientRect/);
+  });
+
+  it("keeps the event names exported from the modules that fire them", () => {
+    expect([BANNER_EVENT, RAIL_CHANGE_EVENT, TAB_STRIP_CHANGE_EVENT]).toEqual([
+      BRAND_EVENTS.Banner.event,
+      BRAND_EVENTS.Rail.event,
+      BRAND_EVENTS.TabStrip.event,
+    ]);
+  });
+
   it("gives every piece a unique event name", () => {
     const names = Object.values(BRAND_EVENTS).map((entry) => entry.event);
     expect(new Set(names).size).toBe(names.length);

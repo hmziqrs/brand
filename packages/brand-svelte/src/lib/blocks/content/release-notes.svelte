@@ -8,6 +8,8 @@
 	import { cn } from "$brand/brand-utils.js";
 	import InlineCode from "$brand/components/inline-code.svelte";
 	import Tag from "$brand/components/tag.svelte";
+	import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
+	import { brandLocale } from "$brand/i18n.js";
 	import type { ChangeItem } from "./types.js";
 	import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
 
@@ -26,6 +28,7 @@
 		open?: boolean;
 		class?: string;
 	} = $props();
+	const locale = brandLocale();
 
 	let groupClosed = $state<Record<string, boolean>>({});
 	const dots = "absolute top-[0.6em] start-0 size-2 rounded-full border transition-colors motion-reduce:transition-none";
@@ -102,7 +105,7 @@
 				class="inline-flex cursor-pointer items-center gap-1 self-start rounded-control pt-1 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
 				<ChevronDown class={cn("lucide size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", !isOpen && "-rotate-90 rtl:rotate-90")} />
-				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
+				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{changeKindLabel(kind, locale)}</Tag>
 				<span data-group-count class="text-xs text-muted-foreground tabular-nums">{items.length}</span>
 			</button>
 			<ul hidden={!isOpen} class="flex max-w-[46rem] min-w-0 flex-col gap-2">

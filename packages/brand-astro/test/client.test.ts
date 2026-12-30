@@ -1,5 +1,9 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import { corePlugins } from "../integration/markdown.ts";
+import { kitWord } from "@hmziqrs/brand-core/i18n/words";
+import arCommon from "../../brand-core/messages/common/ar.json";
 import { mountPiece } from "./mount.ts";
 import { startRenderer, type Renderer } from "./render.ts";
 
@@ -287,6 +291,36 @@ describe("DocsReference", () => {
   });
 });
 
+describe("DocsLayout heading links", () => {
+  const page = { slug: "guide", translationKey: "guide", locale: "en", title: "Guide", groupPath: [] };
+  const site = {
+    product: "Example",
+    base: "https://example.com",
+    github: "https://github.com/example/example",
+    locale: "en",
+    locales: ["en"],
+    start: "guide",
+    order: ["guide"],
+    menu: [{ group: null, pages: [{ title: "Guide", slug: "guide" }] }],
+    pages: { guide: page },
+  };
+
+  it("keeps the copy button out of the heading's name", async () => {
+    const body =
+      '<h2 id="install">Install <code>bun</code><a class="heading-anchor" href="#install" aria-label="Install"></a></h2>' +
+      '<h3 id="named" aria-label="Kept">Named</h3>';
+    await mountPiece(renderer, "blocks/content/docs-layout.astro", { site, page }, { default: body });
+    const install = find("#install");
+    expect(install.querySelector("[data-docs-heading-copy] [data-slot='copy-button']")).toBeTruthy();
+    expect(install.getAttribute("aria-label")).toBe("Install bun");
+    expect(find("#named").getAttribute("aria-label")).toBe("Kept");
+
+    document.dispatchEvent(new Event("astro:before-swap"));
+    expect(install.hasAttribute("aria-label")).toBe(false);
+    expect(find("#named").getAttribute("aria-label")).toBe("Kept");
+  });
+});
+
 describe("AskAiBar", () => {
   it("copies prompt before opening Gemini, surfaces visible status, and preserves modifier clicks", async () => {
     const steps: string[] = [];
@@ -405,4 +439,38 @@ describe("AskAiBar", () => {
       Object.defineProperty(navigator, "clipboard", { value: previousClipboard, configurable: true });
     }
   });
+});
+
+describe("CopyButton", () => {
+  const button = (selector: string) => find<HTMLButtonElement>(selector);
+  const name = (selector: string) => button(selector).getAttribute("aria-label");
+
+  it("keeps a name on Markdown code buttons and on buttons without copy labels", async () => {
+    const write = spyOn(navigator.clipboard, "writeText").mockImplementation(() => Promise.resolve());
+    await mountPiece(renderer, "components/copy-button.astro", { text: "bun add kit" });
+    const processor = await createMarkdownProcessor({
+      syntaxHighlight: false,
+      rehypePlugins: corePlugins({ locales: ["en", "ar"], baseLocale: "en" }),
+    });
+    const fileURL = new URL("file:///site/src/content/docs/install.ar.md");
+    const { code: html } = await processor.render("```ts\nconst a = 1;\n```", { fileURL });
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `${html}<button data-slot="copy-button" data-copy-text="x" aria-label="Copy link">c</button>`,
+    );
+    const code = "[data-code-copy]";
+    const bare = '[data-copy-text="x"]';
+
+    click(button(code));
+    click(button(bare));
+    await settle();
+    expect(write.mock.calls.map((call) => call[0])).toEqual(["const a = 1;", "x"]);
+    expect(name(code)).toBe(arCommon.brandkit_common_copied);
+    expect(name(bare)).toBe("Copy link");
+
+    await settle(2100);
+    expect(name(code)).toBe(kitWord("copyCode", "ar"));
+    expect(name(bare)).toBe("Copy link");
+    write.mockRestore();
+  }, 10_000);
 });

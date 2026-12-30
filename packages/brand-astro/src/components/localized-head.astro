@@ -15,12 +15,14 @@ const {
 } = Astro.props as LocalizedHeadProps;
 
 const alternates = localizedAlternates(path, locales, { url, locale, baseLocale, basePath, trailingSlash: site.trailingSlash });
+const translated = alternates.alternates.length > 1;
 ---
 
 {canonical && <link rel="canonical" href={alternates.canonical} />}
 {
-  alternates.alternates.map((alternate) => (
-    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
-  ))
+  translated &&
+    alternates.alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))
 }
-<link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
+{translated && <link rel="alternate" hreflang="x-default" href={alternates.xDefault} />}

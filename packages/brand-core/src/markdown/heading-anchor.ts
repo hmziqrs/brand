@@ -12,12 +12,16 @@ export type HeadingAnchorOptions = {
 
 export function assignHeadingIds(texts: readonly string[], locale?: string): string[] {
   const seen = new Map<string, number>();
+  const used = new Set<string>();
+  const numbered = (base: string, nth: number) => (nth > 0 ? `${base}-${nth}` : base);
   return texts.map((value) => {
     const base = slug(value, locale);
     if (!base) return "";
-    const nth = seen.get(base) ?? 0;
+    let nth = seen.get(base) ?? 0;
+    while (used.has(numbered(base, nth))) nth++;
     seen.set(base, nth + 1);
-    return nth > 0 ? `${base}-${nth}` : base;
+    used.add(numbered(base, nth));
+    return numbered(base, nth);
   });
 }
 

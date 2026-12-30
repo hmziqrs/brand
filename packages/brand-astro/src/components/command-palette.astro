@@ -252,8 +252,8 @@ const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) 
   const step = (all: HTMLElement[], current: HTMLElement | null, dir: 1 | -1): HTMLElement | null => {
     if (!all.length) return null;
     const i = current ? all.indexOf(current) : -1;
-    if (i < 0) return dir > 0 ? all[0] : all[all.length - 1];
-    return all[(i + dir + all.length) % all.length];
+    if (i < 0) return (dir > 0 ? all[0] : all[all.length - 1]) ?? null;
+    return all[(i + dir + all.length) % all.length] ?? null;
   };
 
   const paletteAction = (panelActionFor: WeakMap<HTMLElement, Action>, key: (label: string) => HTMLElement, { action, icon }: { action: Action; icon: HTMLTemplateElement | null }) => {

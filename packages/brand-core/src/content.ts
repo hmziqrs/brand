@@ -226,3 +226,59 @@ export function toPostItem(entry: PostEntryLike, options: PostItemOptions = {}):
   }
   return item;
 }
+
+export type CopyButtonBinding = {
+  event: string;
+  selector?: string;
+  skip?: (target: Element) => boolean;
+};
+
+const COPIED_MS = 2000;
+const copiedTimers = new WeakMap<HTMLElement, number>();
+const restingNames = new WeakMap<HTMLElement, string>();
+
+function copyWord(button: HTMLElement): HTMLElement | null {
+  const tooltip = button.closest("[data-slot='tooltip']")?.querySelector<HTMLElement>("[data-copy-word]");
+  return tooltip ?? button.querySelector<HTMLElement>("[data-copy-word]");
+}
+
+function showCopied(button: HTMLElement, text: string, eventName: string): void {
+  window.clearTimeout(copiedTimers.get(button));
+  button.dataset.copied = "";
+  button.dispatchEvent(new CustomEvent(eventName, { bubbles: true, detail: { text } }));
+  const copied = button.dataset.copiedLabel;
+  const word = copyWord(button);
+  const name = restingNames.get(button) ?? button.getAttribute("aria-label");
+  if (name) restingNames.set(button, name);
+  if (word && copied) {
+    word.dataset.original ??= word.textContent ?? "";
+    word.textContent = copied;
+  }
+  if (name && copied) button.setAttribute("aria-label", copied);
+  const rest = () => {
+    copiedTimers.delete(button);
+    restingNames.delete(button);
+    delete button.dataset.copied;
+    if (word?.dataset.original) word.textContent = word.dataset.original;
+    const label = button.dataset.copyLabel;
+    if (name) button.setAttribute("aria-label", label !== undefined && label !== "" ? label : name);
+  };
+  copiedTimers.set(button, window.setTimeout(rest, COPIED_MS));
+}
+
+export function bindCopyButtons(root: Document | HTMLElement, binding: CopyButtonBinding): () => void {
+  const { event: eventName, selector = "[data-slot='copy-button']", skip } = binding;
+  const onClick = (event: Event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || skip?.(target)) return;
+    const button = target.closest<HTMLElement>(selector);
+    if (!button) return;
+    const text = button.dataset.copyText ?? "";
+    navigator.clipboard?.writeText(text).then(
+      () => showCopied(button, text, eventName),
+      () => {},
+    );
+  };
+  root.addEventListener("click", onClick);
+  return () => root.removeEventListener("click", onClick);
+}

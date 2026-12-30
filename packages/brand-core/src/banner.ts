@@ -1,4 +1,6 @@
-export const BANNER_EVENT = "banner:dismiss";
+import { BANNER_EVENT } from "./event-names.ts";
+
+export { BANNER_EVENT };
 
 export type BannerDetail = { key?: string };
 

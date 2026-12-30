@@ -108,9 +108,7 @@ function reportShader(parts: ReportParts, next: ShaderStatus, text: string, caus
   if (canvas) canvas.style.visibility = next === "ready" ? "visible" : "hidden";
   if (image) image.hidden = next === "ready" && shader.dataset.rendering === "live";
   if (button) button.hidden = next !== "ready" || shader.dataset.animated !== "true" || media.matches;
-  if (!badge) return;
-  badge.hidden = next !== "fallback";
-  badge.title = text;
+  if (badge) badge.title = text;
 }
 
 function reportTime({ shader, options }: ReportParts, time: number) {

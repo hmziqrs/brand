@@ -13,19 +13,20 @@ type Props = Root<"div", CodeBlockProps & { lang?: CodeLanguage; files?: CodeFil
 const { code = "", lang = "text", label, files, copy = true, langChip = false, labels, class: className, ...rest } = Astro.props;
 const versionsLabel = labels?.versions ?? brandkit_kit_code_versions();
 
-const list: CodeFile[] = files ?? [{ label: label ?? "", code, lang }];
 const bar = Boolean(label || langChip);
-const panels = list.map((f) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text") }));
-const tabs = files?.map((f, i) => ({ value: String(i), label: f.label }));
+const tabbed = files && {
+  items: files.map((f, i) => ({ value: String(i), label: f.label })),
+  panels: files.map((f) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text") })),
+};
+const lines = files ? [] : tokenize(code, lang);
 const chip = "inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground";
-const current = panels[0];
 ---
 
 <div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
   {
-    tabs ? (
-      <TabStrip variant="segmented" driver="panel" label={versionsLabel} items={tabs} value="0" class="gap-0 p-2">
-        {panels.map((f, i) => (
+    tabbed ? (
+      <TabStrip variant="segmented" driver="panel" label={versionsLabel} items={tabbed.items} value="0" class="gap-0 p-2">
+        {tabbed.panels.map((f, i) => (
           <Fragment slot={`panel-${i}`}>
             <div class="flex items-start">
               <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
@@ -43,16 +44,16 @@ const current = panels[0];
           <div data-code-bar class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
             <div class="flex min-w-0 items-center gap-3">
               {label && <span class="truncate text-xs text-muted-foreground">{label}</span>}
-              {langChip && current.lang && <span class={chip}>{current.lang}</span>}
+              {langChip && lang && <span class={chip}>{lang}</span>}
             </div>
-            {copy && <CopyButton text={current.code} class="rounded-overlay-inner" />}
+            {copy && <CopyButton text={code} class="rounded-overlay-inner" />}
           </div>
         )}
         <div class={copy && !bar ? "flex items-start" : undefined}>
-          <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{current.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < current.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
+          <pre data-slot="code-panel" dir="ltr" tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono [tab-size:2] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
           {copy && !bar && (
             <div class="shrink-0 p-2">
-              <CopyButton text={current.code} class="rounded-card-inner" />
+              <CopyButton text={code} class="rounded-card-inner" />
             </div>
           )}
         </div>

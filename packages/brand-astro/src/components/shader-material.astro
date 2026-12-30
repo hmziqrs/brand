@@ -57,11 +57,12 @@ const activeAnimated = animated ?? false;
 const activeControls = controls ?? !wash;
 const activeLoading = loading ?? (wash ? "eager" : "lazy");
 
-const selected = shaderLooks.find((look) => look.id === (recipe?.id ?? activePreset)) ?? shaderLooks[0];
-const posterInfo = shaderPosters[selected.id] ?? shaderPosters["oxide-bloom"];
+const posterId = shaderLooks.find((look) => look.id === (recipe?.id ?? activePreset))?.id ?? "oxide-bloom";
+const posterInfo = shaderPosters[posterId] ?? shaderPosters["oxide-bloom"];
+if (!posterInfo) throw new Error("The shader posters have no oxide-bloom entry.");
 const switchTargets = Object.fromEntries(
   posters.flatMap((id) => {
-    const target = id === selected.id ? undefined : shaderPosters[id];
+    const target = id === posterId ? undefined : shaderPosters[id];
     return target ? [[id, [target.src, target.srcset]]] : [];
   }),
 );
@@ -91,7 +92,7 @@ const text = {
       data-rendering={activeRendering}
       data-status={activeRendering === "image" ? "image" : "loading"}
       data-preset={activePreset}
-      data-poster-preset={selected.id}
+      data-poster-preset={posterId}
       data-recipe={recipe ? JSON.stringify(recipe) : undefined}
       data-time={time}
       data-animated={activeAnimated ? "true" : "false"}
@@ -164,8 +165,17 @@ const text = {
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
-  import { mountShaderMaterial, type ShaderMountLabels } from "@hmziqrs/brand-core/shaders/mount";
+  import type { ShaderMountLabels } from "@hmziqrs/brand-core/shaders/mount";
 
-  mountEach<HTMLElement>("[data-slot='shader-material'][data-rendering='live'], [data-slot='shader-material'][data-poster-fallback]", (root) =>
-    mountShaderMaterial(root, { labels: JSON.parse(root.dataset.labels ?? "{}") as ShaderMountLabels }), { skipIslands: true });
+  mountEach<HTMLElement>("[data-slot='shader-material'][data-rendering='live'], [data-slot='shader-material'][data-poster-fallback]", (root) => {
+    let dispose: (() => void) | undefined;
+    let gone = false;
+    void import("@hmziqrs/brand-core/shaders/mount").then(({ mountShaderMaterial }) => {
+      if (!gone) dispose = mountShaderMaterial(root, { labels: JSON.parse(root.dataset.labels ?? "{}") as ShaderMountLabels });
+    });
+    return () => {
+      gone = true;
+      dispose?.();
+    };
+  }, { skipIslands: true });
 </script>

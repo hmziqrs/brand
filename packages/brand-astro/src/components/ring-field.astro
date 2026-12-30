@@ -36,12 +36,12 @@ const { class: className, ...rest} = Astro.props;
     const stars = [...root.querySelectorAll<SVGCircleElement>("[data-star]")];
     const sets = [...root.querySelectorAll<SVGGElement>("[data-ring-set]")];
     return driftRingField(root, (mx, my) => {
-      stars.forEach((el, i) => {
-        const at = starAt(ringFieldStars[i], mx, my);
-        el.setAttribute("cx", String(at.cx));
-        el.setAttribute("cy", String(at.cy));
+      ringFieldStars.forEach((star, i) => {
+        const at = starAt(star, mx, my);
+        stars[i]?.setAttribute("cx", String(at.cx));
+        stars[i]?.setAttribute("cy", String(at.cy));
       });
-      sets.forEach((el, i) => el.setAttribute("transform", setTransform(ringFieldSets[i], mx, my)));
+      ringFieldSets.forEach((set, i) => sets[i]?.setAttribute("transform", setTransform(set, mx, my)));
     });
   }, { skipIslands: true });
 </script>

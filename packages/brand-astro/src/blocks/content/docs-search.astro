@@ -11,7 +11,7 @@ import { brandkit_kit_docs_search } from "$paraglide/messages/brandkit_kit_docs_
 import { brandkit_kit_docs_search_empty } from "$paraglide/messages/brandkit_kit_docs_search_empty.js";
 import { brandkit_kit_docs_search_loading } from "$paraglide/messages/brandkit_kit_docs_search_loading.js";
 import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandkit_kit_docs_search_placeholder.js";
-import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
+import { kitWord } from "@hmziqrs/brand-core/i18n/words";
 import Glass from "#brand/components/glass.astro";
 
 interface Props extends DocsSearchProps, Omit<HTMLAttributes<"button">, keyof DocsSearchProps | "class"> {
@@ -39,7 +39,7 @@ const loadingText = labels?.loading ?? brandkit_kit_docs_search_loading();
 const nothingText = labels?.nothingMatches ? labels.nothingMatches("{search}") : brandkit_command_palette_nothing_matches({ search: "{search}" });
 const emptyText = labels?.empty ?? brandkit_kit_docs_search_empty();
 const openText = brandkit_common_open();
-const closeText = labels?.close ?? brandkit_kit_sheet_close();
+const closeText = labels?.close ?? kitWord("closeSearch", locale ?? getLocale());
 const resolvedLocale = locale ?? getLocale();
 const resolvedIndex = indexUrl ?? `${import.meta.env.BASE_URL}pagefind/pagefind.js`;
 const uid = pageId(Astro.locals, "docs-search");

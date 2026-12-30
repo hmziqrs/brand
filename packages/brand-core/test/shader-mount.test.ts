@@ -181,6 +181,16 @@ describe("a live shader that loses its GPU", () => {
 });
 
 describe("a live shader that fails", () => {
+  it("keeps the poster and shows visitors no author badge or play button", async () => {
+    gpu.hasAdapter = false;
+    const { root, image } = mount();
+    root.insertAdjacentHTML("beforeend", "<button data-shader-pause hidden></button>");
+    await until(() => root.dataset.status === "fallback");
+    expect(image.hidden).toBe(false);
+    expect(root.querySelector<HTMLElement>("[data-shader-static]")?.hidden).toBe(true);
+    expect(root.querySelector<HTMLButtonElement>("[data-shader-pause]")?.hidden).toBe(true);
+  });
+
   it("shows the label and keeps the raw error for debugging", async () => {
     gpu.hasAdapter = false;
     const { root } = mount();

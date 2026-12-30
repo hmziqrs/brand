@@ -4,7 +4,14 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
-import { brandI18n, brandLucide, brandSite, brandTextures, coreVersion } from "@hmziqrs/brand-core/vite";
+import {
+  brandI18n,
+  brandLucide,
+  brandSite,
+  brandTextures,
+  coreVersion,
+  readInlangSettings,
+} from "@hmziqrs/brand-core/vite";
 import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
 import { callout } from "@hmziqrs/brand-core/markdown/callout";
 import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
@@ -33,6 +40,7 @@ export default function brand(options: {
           setting && existsSync(join(project, "settings.json"))
             ? await brandI18n({ project, outdir: join(root, setting.outdir ?? "src/paraglide"), sources: false })
             : [];
+        const settings = setting ? readInlangSettings(project) : undefined;
         updateConfig({
           ...(options.markdown === false
             ? {}
@@ -46,7 +54,7 @@ export default function brand(options: {
                       fileTree,
                       flow,
                       table,
-                      codeMeta,
+                      [codeMeta, { locales: settings?.locales ?? [], baseLocale: settings?.baseLocale }],
                       [brandCacheKey, { kit: coreVersion }],
                     ],
                   }),

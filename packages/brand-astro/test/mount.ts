@@ -16,8 +16,13 @@ plugin({
   },
 });
 
-export async function mountPiece(renderer: Renderer, path: string, props: Record<string, unknown>): Promise<void> {
-  const html = await renderer.render(path, { props });
+export async function mountPiece(
+  renderer: Renderer,
+  path: string,
+  props: Record<string, unknown>,
+  slots?: Record<string, string>,
+): Promise<void> {
+  const html = await renderer.render(path, { props, slots });
   document.dispatchEvent(new Event("astro:before-swap"));
   document.body.innerHTML = html.replace(RENDERED_SCRIPT, "");
   const sources = [...html.matchAll(RENDERED_SOURCE)].flatMap((match) => match[1] ?? []);

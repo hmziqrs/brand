@@ -6,6 +6,7 @@ import {
   localizedAlternates,
   localizedChrome,
   localizedHrefFor,
+  localizedLinkHref,
   localizedPath,
   localizeMarkdownLinks,
   localizedSitemap,
@@ -158,6 +159,14 @@ describe("alternates", () => {
     const alternates = localizedAlternates("/docs/intro", ["de", "en"], { ...site, baseLocale: "en" });
     expect(alternates.xDefault).toBe("https://brand.example/docs/intro");
     expect(alternates.canonical).toBe("https://brand.example/docs/intro");
+  });
+
+  it("points the canonical at the fallback when the page has no copy in the current locale", () => {
+    const alternates = localizedAlternates("/pricing", locales, { ...site, locale: "ur" });
+    expect(alternates.canonical).toBe("https://brand.example/pricing");
+    expect(alternates.alternates.map((alternate) => alternate.href)).toContain(alternates.canonical);
+    const only = localizedAlternates("/tags/only", ["ar"], { ...site, locale: "en" });
+    expect(only.canonical).toBe("https://brand.example/ar/tags/only");
   });
 
   it("builds absolute urls without a double slash", () => {
@@ -437,5 +446,42 @@ describe("sitemap twins, priority, and robots", () => {
       trailingSlash: "never",
     });
     expect(bare).toContain('type="text/markdown" hreflang="en" href="https://brand.example/sub/index.md"');
+  });
+});
+
+describe("localizedLinkHref", () => {
+  const routing = { locales, baseLocale: "en", trailingSlash: "always" as const };
+
+  it("prefixes a page path with the current locale", () => {
+    expect(localizedLinkHref("/", "ar", routing)).toBe("/ar/");
+    expect(localizedLinkHref("/docs", "ar", routing)).toBe("/ar/docs/");
+    expect(localizedLinkHref("/docs", "en", routing)).toBe("/docs/");
+    expect(localizedLinkHref("/docs?q=1#top", "ar", routing)).toBe("/ar/docs/?q=1#top");
+    expect(localizedLinkHref("/docs", "ar", { ...routing, basePath: "/kit" })).toBe("/kit/ar/docs/");
+    expect(localizedLinkHref("/kit/docs", "ar", { ...routing, basePath: "/kit" })).toBe("/kit/ar/docs/");
+  });
+
+  it("only applies the trailing slash in the base locale", () => {
+    expect(localizedLinkHref("/docs", "en", { ...routing, basePath: "/kit" })).toBe("/docs/");
+  });
+
+  it("never prefixes twice", () => {
+    expect(localizedLinkHref("/ar/docs", "ar", routing)).toBe("/ar/docs/");
+    expect(localizedLinkHref("/kit/ar/docs", "ar", { ...routing, basePath: "/kit" })).toBe("/kit/ar/docs/");
+  });
+
+  it("leaves external, relative, hash and file links alone", () => {
+    for (const href of [
+      "https://example.com/docs",
+      "//example.com/docs",
+      "mailto:a@b.test",
+      "#top",
+      "docs",
+      "/llms.txt",
+      "/sitemap-index.xml",
+      "/covers/a.png",
+    ]) {
+      expect(localizedLinkHref(href, "ar", routing)).toBe(href);
+    }
   });
 });

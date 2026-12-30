@@ -7,6 +7,7 @@
 	import { formatDate } from "@hmziqrs/brand-core/i18n/format";
 	import { brandLocale } from "$brand/i18n.js";
 	import Tag from "$brand/components/tag.svelte";
+	import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
 	import type { Release } from "./types.js";
 
 	let {
@@ -43,7 +44,7 @@
 		{/if}
 		{#each release.groups as [kind, items] (kind)}
 			<span data-head-kind={kind} class="contents">
-				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>
+				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{changeKindLabel(kind, locale)}{` ${items.length}`}</Tag>
 			</span>
 		{/each}
 	</span>

@@ -20,3 +20,13 @@ export function resolveCredit(input: CreditInput | undefined): Credit {
   }
   return { label, href: KIT_URL };
 }
+
+const CREDIT_TRANSLATIONS: Readonly<Record<string, string>> = {
+  ar: "مبني باستخدام hmziq brand kit",
+  zh: "使用 hmziq brand kit 构建",
+};
+
+export function localizedCreditLabel(credit: { label: string }, locale: string | undefined): string {
+  if (credit.label !== CREDIT_LABEL || !locale || !Object.hasOwn(CREDIT_TRANSLATIONS, locale)) return credit.label;
+  return CREDIT_TRANSLATIONS[locale] ?? credit.label;
+}

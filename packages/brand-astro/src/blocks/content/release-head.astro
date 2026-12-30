@@ -7,6 +7,7 @@ import { breakingCount, dateTime, KIND_TONE } from "@hmziqrs/brand-core/changelo
 import { formatDate } from "@hmziqrs/brand-core/i18n/format";
 import { getLocale } from "$paraglide/runtime.js";
 import Tag from "#brand/components/tag.astro";
+import { changeKindLabel } from "@hmziqrs/brand-core/i18n/words";
 import type { Release } from "./types";
 
 interface Props extends ReleaseHeadProps, Omit<HTMLAttributes<"div">, keyof ReleaseHeadProps | "class"> {
@@ -35,8 +36,8 @@ const versionId = anchor ? `v${release.v}` : undefined;
       </span>
     )}
     {release.groups.map(([kind, items]) => (
-      <span data-head-kind={kind} class="contents">
-        <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>
+      <span data-head-kind={kind} data-head-label={changeKindLabel(kind, locale)} class="contents">
+        <Tag tone={KIND_TONE[kind]} data-kind={kind}>{changeKindLabel(kind, locale)}{` ${items.length}`}</Tag>
       </span>
     ))}
   </span>

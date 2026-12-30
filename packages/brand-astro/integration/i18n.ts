@@ -1,11 +1,20 @@
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { brandI18n } from "@hmziqrs/brand-core/vite";
+import { brandI18n, readInlangSettings } from "@hmziqrs/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
 import type { ResolvedBrandOptions, VitePluginOption } from "./types.ts";
 
 export const DEFAULT_PROJECT = "./project.inlang";
 export const DEFAULT_OUTDIR = "./src/paraglide";
+
+export type ProjectLocales = { locales: string[]; baseLocale: string };
+
+export function projectLocales(setting: ResolvedBrandOptions["i18n"], root: string): ProjectLocales | undefined {
+  if (setting === false) return undefined;
+  const project = setting === "auto" ? undefined : setting.project;
+  const settings = readInlangSettings(resolve(root, project ?? DEFAULT_PROJECT));
+  return settings?.locales ? { locales: settings.locales, baseLocale: settings.baseLocale ?? "en" } : undefined;
+}
 
 export async function i18nPlugins(
   setting: ResolvedBrandOptions["i18n"],
