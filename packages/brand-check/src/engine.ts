@@ -16,6 +16,7 @@ import { classes, greySurface, harvest, loadTailwind, type Tailwind } from "./ru
 import { colors } from "./rules/colors.ts";
 import { comments } from "./rules/comments.ts";
 import { controls } from "./rules/controls.ts";
+import { heroBorder } from "./rules/hero-border.ts";
 import { intl, literalText, localeLinks, messages, rtl } from "./rules/i18n.ts";
 import { kitMap, kitShadow, sourcesFindings, type KitMap } from "./rules/kit.ts";
 import { labels } from "./rules/labels.ts";
@@ -47,6 +48,7 @@ const scanners = {
   "grey-surface": greySurface,
   "section-lede-prop": sectionLedeProp,
   "split-heading": splitHeading,
+  "hero-border": heroBorder,
 };
 const gates = { comments, suppressions };
 

@@ -9,6 +9,8 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Added
 
 - `atomFeed` takes `id`, for a feed that has to keep an earlier id. Without it the id is still the channel link.
+- `hmziq-brand check` has a `hero-border` rule, on by default: a bottom border class on `HeroShell` is a finding.
+  - Migrate: remove the class.
 - Post covers take `srcset`: `cover: { src, srcset }` in `toPostItem`, and on any `Picture` drawn by `ThemedImage` or `PictureCard`.
 
 ### Changed
@@ -18,6 +20,7 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Fixed
 
+- `AboutEssay` has no line between its hero and the next section.
 - A 404 or 500 page has no `og:url`.
 - The changelog button reads "Open the older release" when one release is folded.
 - The default `llms.txt` note no longer says that every listed page has a Markdown twin.

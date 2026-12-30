@@ -216,7 +216,7 @@ export default defineConfig({
     {
       name: "headings",
       paths: kit.filter((path) => path !== "packages/brand-core/src"),
-      rules: ["split-heading"],
+      rules: ["split-heading", "hero-border"],
     },
     {
       name: "comments",

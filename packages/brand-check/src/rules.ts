@@ -24,6 +24,7 @@ export const sourceRules: readonly SourceRule[] = [
   "sources",
   "section-lede-prop",
   "split-heading",
+  "hero-border",
 ];
 export const optInRules: readonly SourceRule[] = [
   "comments",
@@ -79,6 +80,7 @@ export const allRules = [
   "sources",
   "section-lede-prop",
   "split-heading",
+  "hero-border",
   "above-h1",
   "footer-form",
   "duplicate-lede",

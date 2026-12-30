@@ -45,7 +45,7 @@
 {/snippet}
 
 <div {...rest} data-slot="about-essay" class={cn("pb-24 md:pb-32", className)}>
-	<HeroShell class="border-b border-border py-24 md:py-32 lg:py-32" scrim={false} stage={stageBlock} heading={headingBlock} />
+	<HeroShell class="py-24 md:py-32 lg:py-32" scrim={false} stage={stageBlock} heading={headingBlock} />
 
 	<Container size="wide" class="mt-24 flex flex-col gap-12 md:mt-32">
 		<SectionHead title={b.title} />

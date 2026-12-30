@@ -300,6 +300,7 @@ For anything else `find` prints the top three matches (`--limit <n>`, `--with-pr
 | `sources`           | source       | Missing or disallowed source entries configured in `ban`                                                                                                         |
 | `section-lede-prop` | source       | `lede` on `Section` or `SectionHead`                                                                                                                             |
 | `split-heading`     | source       | A two-column grid with the heading on the left and only text, lists or cards on the right                                                                        |
+| `hero-border`       | source       | A bottom border class on `HeroShell`                                                                                                                             |
 | `comments`          | source       | Code comments (opt-in)                                                                                                                                           |
 | `suppressions`      | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers                                                                                                  |
 | `literal-text`      | source       | Hard-coded user-facing text in templates (opt-in)                                                                                                                |
@@ -386,7 +387,7 @@ A scope without `rules` gets its profile's rules.
 - `hmziq`, the default: every non-opt-in rule (`colors`, `motion`, `controls`,
   `labels`, `scale`, `scale-names`, `radius-nesting`, `classes`,
   `primitive-copy`, `suppressions`, `kit-shadow`, `sources`,
-  `section-lede-prop`, `split-heading`, `above-h1`, `footer-form`, `duplicate-lede`, `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset`, `empty-search`, `link-slash`).
+  `section-lede-prop`, `split-heading`, `hero-border`, `above-h1`, `footer-form`, `duplicate-lede`, `site-chrome`, `sticky-nav`, `flat-mark`, `section-lede`, `gray-band`, `post-rows`, `material-use`, `glass-ground`, `unique-title`, `shared-og`, `empty-link`, `missing-asset`, `empty-search`, `link-slash`).
 - `core`: `colors`, `motion`, `above-h1`, `classes`, `primitive-copy` and
   `suppressions`. Sites with their own spacing and type scale, or their own UI
   primitives, use it.
