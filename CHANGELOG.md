@@ -9,6 +9,32 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 ### Added
 
 - `brand-migrate` skill: repos with TLA+ specs check them with [everystate](https://github.com/mattzcarey/everystate) instead of `tla2tools.jar`, so they no longer need Java.
+- `hmziq-brand init` and `hmziq-brand upgrade` add `patches/tsrs@7.1.0.patch` and its `patchedDependencies` entry to SvelteKit sites. `vite build` fails under Bun with `tsrs@7.1.0` without it. `hmziq-brand doctor` warns when the patch is missing or a Dockerfile installs without it.
+  - Migrate: only if you build in Docker, add `COPY patches ./patches` before `bun install`. A site that already has this patch keeps its own file.
+- `siBun`, `siRust` and `siGoogle` in `@hmziqrs/brand-core/brand-icons`.
+- `PictureCard` accepts `sizes` and `srcset`, `SidebarInset` accepts `as="div"`, `TerminalBody` accepts `labels.region`, `atomFeed` accepts `icon` and `logo`, and `pageMarkdown` accepts `moreLabel`. `TerminalLineData` is exported from `@hmziqrs/brand-core/props`, and the new `@hmziqrs/brand-core/i18n/words` has the Arabic and Chinese labels that this release adds.
+
+### Changed
+
+- `ShaderMaterial` loads the shader code only when a live shader is on the page, and an eager `ThemedImage` loads only the default theme's file early.
+- Importing `@hmziqrs/brand-core/events` no longer loads the `Banner`, `Rail` and `TabStrip` code.
+
+### Fixed
+
+- **Search:** the deploy guide and the kit's own site no longer delete `pagefind-worker.js`, which Pagefind needs to search off the main thread.
+  - Migrate: if your deploy script deletes `pagefind-worker*`, remove that line.
+- **`hmziq-brand hook` and `lint`:** a `tsconfig.json` with `contentMappers` no longer gives false errors under `bun lint`, and both commands follow the `[lint]` section of `bunfig.toml`.
+- **`hmziq-brand init`:** the generated `bunfig.toml` passes `bun fmt --check`, `--force` keeps your `ignorePatterns`, and the skills go to the top of the git repository.
+- **`hmziq-brand doctor`:** finds `bun lint` and `bun fmt` when it runs under Node in a Bun project, and finds a sitemap in `build/prerendered`.
+- **Types:** the Astro kit's source has no type errors in a site that extends `@hmziqrs/brand-check/tsconfig.strict.json`.
+- **Docs anchors:** `docsTocFromMarkdown` gives the same ids and labels as the rendered page, and repeated headings no longer share an id.
+- **Copy buttons:** buttons in markdown code blocks keep their accessible name after a click, are labelled in the page's language (English, Arabic, Chinese), and now copy in the Svelte `Prose`.
+- **Accessibility:** `TerminalBody` and `Table` can be scrolled with the keyboard and have a name, rail items, copy rows and linked list rows show the kit's focus ring, docs headings are no longer read with "Copy link to this heading", and the docs search close button is called "Close search".
+- **Localized sites:** a site with locales also gets `<locale>/404.html`, so Cloudflare serves the translated 404. A page without a translation has a canonical that is one of its alternates, single-locale sites emit no `hreflang`, `NotFoundPage` links keep the locale, and the footer credit and changelog labels are translated in Arabic and Chinese.
+- **Feeds and structured data:** `Blog` and `WebSite` nodes have different `@id`s (`#blog` and `#website`), and `rssFeed` indents `dc:creator` correctly.
+- **Text shift:** an "Onest Fallback" font keeps text in place while Onest loads in Astro sites and the Svelte starter.
+- `FooterFamily` picture marks line up with letter marks, inline code in changelog text stays left to right, `ShaderMaterial` no longer shows "Static preset preview" when the GPU is unavailable, and an unknown chain in a donate list is skipped.
+- `cache-sweep.yml` in the deploy guide gives `actions: write` to its job only and fails when a delete fails.
 
 ## [0.7.0] - 2026-12-29
 

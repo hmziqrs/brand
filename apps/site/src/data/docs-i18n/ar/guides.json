@@ -168,7 +168,7 @@
       "exports": "التصديرات"
     },
     "roles": {
-      "@hmziqrs/brand-core": "متغيّرات تصميمية مستقلة عن الأطر، وملفات أنماط (theme.css وsystem.css وpalette.css وprose.css وglass.css وmaterials.css)، وحسابات الألوان والتباين، ورسوم الشعار والحلقات، و41 رمز هوية مدمجًا، ومحلّل Shiki للمتصفح بتحميل كسول، ومصيّرات OG والأغلفة، وروابط Ask AI، ومساعدات robots وخرائط الموقع وllms ونسخ Markdown، وإضافات Markdown، ومساعدات التدويل، وإضافات Vite.",
+      "@hmziqrs/brand-core": "متغيّرات تصميمية مستقلة عن الأطر، وملفات أنماط (theme.css وsystem.css وpalette.css وprose.css وglass.css وmaterials.css)، وحسابات الألوان والتباين، ورسوم الشعار والحلقات، و44 رمز هوية مدمجًا، ومحلّل Shiki للمتصفح بتحميل كسول، ومصيّرات OG والأغلفة، وروابط Ask AI، ومساعدات robots وخرائط الموقع وllms ونسخ Markdown، وإضافات Markdown، ومساعدات التدويل، وإضافات Vite.",
       "@hmziqrs/brand-astro": "مكونات وكتل Astro، وعناصر Starwind UI بتعديلات الهوية، وملفات أنماط الخطوط، وتكامل brand() لـ Astro (الذي يربط مصادر Tailwind لكل ملف وإعادة كتابة أيقونات Lucide وخامات المظلّلات وPagefind وفحوص HTML).",
       "@hmziqrs/brand-svelte": "مكونات وكتل SvelteKit، وعناصر shadcn-svelte المبنية على bits-ui. تثبّت التطبيقات حزم الخطوط المتغيّرة مباشرة؛ وتُضمَّن فقط @fontsource/doto.",
       "@hmziqrs/brand-textures": "خامات مظلّلات ثابتة اختيارية مسبقة التصيير بصيغة WebP بعرض 480px و960px مع بيانها لحزمة @hmziqrs/brand-core.",
@@ -203,6 +203,7 @@
     "toolchainBullets": [
       "انتقل إلى tsrs@7.1.0 (\"typescript\": \"npm:tsrs@7.1.0\" مع overrides في الجذر) وbun check و[fmt]/[lint] في bunfig.toml، واحذف @astrojs/check وGo typescript وحزم oxlint/oxfmt المستقلة على Bun.",
       "في مساحات عمل Bun التي تستخدم Astro مع tsrs، اضبط linker = \"hoisted\" تحت [install] في bunfig.toml.",
+      "في موقع SvelteKit يستخدم tsrs@7.1.0، أبقِ مجلد patches/ الذي يضيفه hmziq-brand init وupgrade، وانسخه قبل bun install في Dockerfile. من دونه يفشل vite build مع Bun.",
       "أضف brandLucide({ packages: [\"@lucide/svelte\"] }) في vite.config.ts لـ SvelteKit، واستثنِ simple-icons من vite.optimizeDeps عند تثبيتها، وأبقِ ملفات .woff/.woff2 خارج assetsInlineLimit، واستبدل ملفات og.png الثابتة بـ renderOgPng.",
       "حدّث _headers ليتضمّن HSTS لمدة سنتين، ودعم Pagefind WASM ('wasm-unsafe-eval' مع worker-src 'self')، وimg-src blob: للمعاينات المرسومة في المتصفح، ونطاقات Firebase/Google Analytics، وتوجيهات ! Cache-Control و! Content-Type، وstale-if-error، والتخزين المؤقت الثابت لمسارات /_brand/textures/* و/pagefind/* و/_astro/* (أو /_app/immutable/*) في النهاية."
     ],

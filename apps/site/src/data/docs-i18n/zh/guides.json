@@ -168,7 +168,7 @@
       "exports": "导出"
     },
     "roles": {
-      "@hmziqrs/brand-core": "与框架无关的设计令牌、样式表（theme.css、system.css、palette.css、prose.css、glass.css、materials.css）、色彩与对比度计算、标志与圆环图形、41 个内置品牌图标、按需加载的浏览器端 Shiki 分词器、OG/封面渲染器、Ask AI 链接、robots/站点地图/llms/Markdown 副本辅助函数、Markdown 插件、i18n 辅助函数和 Vite 插件。",
+      "@hmziqrs/brand-core": "与框架无关的设计令牌、样式表（theme.css、system.css、palette.css、prose.css、glass.css、materials.css）、色彩与对比度计算、标志与圆环图形、44 个内置品牌图标、按需加载的浏览器端 Shiki 分词器、OG/封面渲染器、Ask AI 链接、robots/站点地图/llms/Markdown 副本辅助函数、Markdown 插件、i18n 辅助函数和 Vite 插件。",
       "@hmziqrs/brand-astro": "Astro 组件、区块、经品牌定制的 Starwind UI 基础组件、字体样式表以及 brand() Astro 集成（自动串联按文件 Tailwind 扫描源、Lucide 图标重写、着色器纹理、Pagefind 和 HTML 检查）。",
       "@hmziqrs/brand-svelte": "SvelteKit 组件、区块以及基于 bits-ui 的 shadcn-svelte UI 基础组件。应用需直接安装可变字体包；仅内置 @fontsource/doto。",
       "@hmziqrs/brand-textures": "可选包，为 @hmziqrs/brand-core 提供预渲染的 480px 和 960px WebP 着色器海报纹理及清单文件。",
@@ -203,6 +203,7 @@
     "toolchainBullets": [
       "迁移到 tsrs@7.1.0（\"typescript\": \"npm:tsrs@7.1.0\" 加根目录 overrides）、bun check 以及 bunfig.toml 中的 [fmt]/[lint]，在 Bun 项目中移除 @astrojs/check、Go 版 typescript 以及独立的 oxlint/oxfmt 包。",
       "在使用 Astro 与 tsrs 的 Bun 工作区中，请在 bunfig.toml 的 [install] 下设置 linker = \"hoisted\"。",
+      "在使用 tsrs@7.1.0 的 SvelteKit 站点中，请保留 hmziq-brand init 和 upgrade 添加的 patches/ 目录，并在 Dockerfile 中于 bun install 之前复制它；缺少它时 vite build 在 Bun 下会失败。",
       "在 SvelteKit 的 vite.config.ts 中添加 brandLucide({ packages: [\"@lucide/svelte\"] })，如安装了 simple-icons 则将其从 vite.optimizeDeps 排除，在 assetsInlineLimit 中排除 .woff/.woff2，并将静态 og.png 改为由 renderOgPng 生成。",
       "更新 _headers：启用 2 年 HSTS、Pagefind WASM（'wasm-unsafe-eval' 与 worker-src 'self'）、客户端绘制预览所需的 img-src blob:、Firebase/Google Analytics 域名、! Cache-Control / ! Content-Type 覆写指令、stale-if-error，并将 /_brand/textures/*、/pagefind/* 与 /_astro/*（或 /_app/immutable/*）的 immutable 缓存块放在末尾。"
     ],

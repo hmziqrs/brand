@@ -36,6 +36,7 @@ const adoptingBullets = pack?.adoptingBullets ?? [
 const toolchainBullets = pack?.toolchainBullets ?? [
   'Move to tsrs@7.1.0 ("typescript": "npm:tsrs@7.1.0" plus root overrides), bun check, and [fmt]/[lint] in bunfig.toml, removing @astrojs/check, Go typescript, and standalone oxlint/oxfmt packages on Bun.',
   'In Bun workspaces using Astro + tsrs, set linker = "hoisted" under [install] in bunfig.toml.',
+  "In a SvelteKit site with tsrs@7.1.0, keep the patches/ folder that hmziq-brand init and upgrade add, and copy it before bun install in a Dockerfile. vite build fails under Bun without it.",
   'Add brandLucide({ packages: ["@lucide/svelte"] }) in SvelteKit vite.config.ts, exclude simple-icons from vite.optimizeDeps when installed, keep .woff/.woff2 out of assetsInlineLimit, and replace static og.png files with renderOgPng.',
   "Update _headers with 2-year HSTS, Pagefind WASM ('wasm-unsafe-eval' + worker-src 'self'), img-src blob: for client-drawn previews, Firebase/Google Analytics hosts, ! Cache-Control / ! Content-Type detaches, stale-if-error, and immutable caching for /_brand/textures/*, /pagefind/*, and /_astro/* (or /_app/immutable/*) placed last.",
 ];
