@@ -11,8 +11,16 @@ import type { LoadedConfig, ResolvedScope } from "../config.ts";
 import type { Rule, ScanCache, SourceRule } from "../types.ts";
 import { dedupeFindings, type Command, type LevelledFinding } from "./command.ts";
 import { ruleFixes } from "./fix.ts";
-import { prepareBunLint, prepareLint } from "./lint.ts";
-import { resolveTool } from "./tools.ts";
+import {
+  hasOxlintConfig,
+  isComponent,
+  lintingBunfig,
+  prepareBunLint,
+  prepareLint,
+  prepareNativeLint,
+  type LintSetup,
+} from "./lint.ts";
+import { bunTool, programFor, resolveTool } from "./tools.ts";
 import type { ResolvedTool } from "./tools.ts";
 
 export const hookUsage = `Usage: hmziq-brand hook [options]
@@ -81,6 +89,8 @@ function findOxlint(start: string): string | null {
 type HookLinter = ResolvedTool | { kind: "bin"; bin: string; prefix: readonly string[] };
 
 function resolveHookLinter(first: string, cwd: string): HookLinter | null {
+  const configured = isComponent(first) || lintingBunfig(cwd) === undefined ? null : bunTool("lint", cwd);
+  if (configured !== null) return configured;
   const local = findOxlint(dirname(first));
   if (local !== null) return { kind: "bin", bin: local, prefix: [] };
   // why: Bun's createRequire.resolve auto-installs oxlint from cache without native bindings when node_modules/oxlint is absent.
@@ -90,15 +100,37 @@ function resolveHookLinter(first: string, cwd: string): HookLinter | null {
   return resolveTool("oxlint", "oxlint", "lint", cwd);
 }
 
-function runHookLinter(tool: HookLinter, args: readonly string[], cwd: string): SpawnSyncReturns<string> {
+function runHookLinter(tool: HookLinter, setup: LintSetup, cwd: string): SpawnSyncReturns<string> {
+  const { args, runtimeArgs = [] } = setup;
   if (tool.kind === "bun" || tool.kind === "package") {
-    return spawnSync(process.execPath, [tool.bin, ...tool.prefix, ...args], { cwd, encoding: "utf8" });
+    return spawnSync(programFor(tool.bin), [...runtimeArgs, tool.bin, ...tool.prefix, ...args], {
+      cwd,
+      encoding: "utf8",
+    });
   }
   return spawnSync(tool.bin, args, {
     cwd,
     encoding: "utf8",
     shell: process.platform === "win32" && tool.bin.endsWith(".cmd"),
   });
+}
+
+function prepareHookLint(files: readonly string[], cwd: string, isBun: boolean): Promise<LintSetup | string> {
+  if (!isBun) return prepareLint(files, cwd);
+  if (hasOxlintConfig(cwd) || files.some(isComponent)) return prepareBunLint(files, cwd);
+  return Promise.resolve(prepareNativeLint(files, cwd));
+}
+
+async function lintFiles(files: readonly string[], cwd: string): Promise<string | null> {
+  const failures = await Promise.all([
+    oxlintBatch(files.filter(isComponent), cwd),
+    oxlintBatch(
+      files.filter((file) => !isComponent(file)),
+      cwd,
+    ),
+  ]);
+  const found = failures.filter((failure) => failure !== null);
+  return found.length === 0 ? null : found.join("\n");
 }
 
 async function oxlintBatch(files: readonly string[], cwd: string): Promise<string | null> {
@@ -108,13 +140,13 @@ async function oxlintBatch(files: readonly string[], cwd: string): Promise<strin
   const tool = resolveHookLinter(first, cwd);
   if (tool === null) return null;
   const isBun = tool.kind === "bun";
-  const setup = isBun ? await prepareBunLint([...files], cwd) : await prepareLint([...files], cwd);
+  const setup = await prepareHookLint(files, cwd, isBun);
   const label = files.length === 1 ? first : `${files.length} files`;
   const name = isBun ? "bun lint" : "oxlint";
   if (typeof setup === "string") return `${name} failed on ${label}:\n${setup}`;
   let result: SpawnSyncReturns<string>;
   try {
-    result = runHookLinter(tool, setup.args, cwd);
+    result = runHookLinter(tool, setup, cwd);
   } finally {
     setup.cleanup();
   }
@@ -222,7 +254,7 @@ async function checkGroup(
 ): Promise<Report> {
   const lintTargets = group.files.map((item) => item.file).filter((file) => lintFile.test(file));
   const [failure, findingsList] = await Promise.all([
-    oxlintBatch(lintTargets, group.dir),
+    lintFiles(lintTargets, group.dir),
     Promise.all(
       group.files.flatMap(({ file, owners }) =>
         owners.map((scope) =>

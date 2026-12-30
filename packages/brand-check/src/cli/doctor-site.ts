@@ -201,11 +201,19 @@ function checkManifest({ cwd, dist, loaded }: SiteContext): CheckResult | undefi
   };
 }
 
-function checkSitemap({ dist, loaded }: SiteContext): CheckResult | undefined {
+const serverBuildDirs = buildDirs.flatMap((dir) => [join(dir, "client"), join(dir, "prerendered")]);
+
+function builtFile({ cwd, dist }: SiteContext, name: string): string | undefined {
+  const folders = [...(dist === undefined ? [] : [dist]), ...serverBuildDirs.map((dir) => join(cwd, dir))];
+  return folders.map((dir) => join(dir, name)).find((file) => existsSync(file));
+}
+
+function checkSitemap(context: SiteContext): CheckResult | undefined {
+  const { dist, loaded } = context;
   if (dist === undefined || loaded?.site.sitemap === false) return undefined;
-  const missing = ["sitemap-index.xml", "sitemap-0.xml"].filter((name) => !existsSync(join(dist, name)));
-  const robots = join(dist, "robots.txt");
-  const named = existsSync(robots) && /^sitemap:.*\/sitemap-index\.xml\s*$/im.test(readFileSync(robots, "utf8"));
+  const missing = ["sitemap-index.xml", "sitemap-0.xml"].filter((name) => builtFile(context, name) === undefined);
+  const robots = builtFile(context, "robots.txt");
+  const named = robots !== undefined && /^sitemap:.*\/sitemap-index\.xml\s*$/im.test(readFileSync(robots, "utf8"));
   const problems = [
     ...(missing.length > 0 ? [`the build has no ${missing.join(" or ")}`] : []),
     ...(named ? [] : ["robots.txt does not name sitemap-index.xml"]),

@@ -1,22 +1,23 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import basePreset from "../../oxlint.js";
-import typeAwarePreset from "../../oxlint/type-aware.js";
-import { brandCheckRoot } from "./tools.ts";
+import { bunfigContent, bunfigLintOrFmtHeader, stripBunfigLintAndFmt } from "./bunfig.ts";
+import { brandCheckRoot, declaresBun, foldersToGitRoot, isBunProject, runsOnBun } from "./tools.ts";
+import { addTsrsPatch } from "./tsrs-patch.ts";
 import { parseArgs } from "node:util";
 import type { Command } from "./command.ts";
 import { detectFramework, type Framework } from "./framework.ts";
 
 export const initUsage = `Usage: hmziq-brand init [options]
 
-Scaffolds brand.config.ts, [fmt] and [lint] in bunfig.toml (under Bun), AGENTS.md rules (find, families and show), CLAUDE.md (@AGENTS.md), and the bundled agent skills in .agents/skills/ and .claude/skills/; an existing AGENTS.md gets only the rules it lacks appended.
+Scaffolds brand.config.ts, [fmt] and [lint] in bunfig.toml (under Bun), AGENTS.md rules (find, families and show), CLAUDE.md (@AGENTS.md), and the bundled agent skills in .agents/skills/ and .claude/skills/ at the top of the git repository; an existing AGENTS.md gets only the rules it lacks appended.
 On Node, or when an oxlint/oxfmt config already exists, writes oxlint.config.ts and .oxfmtrc.json instead of bunfig.toml.
+On SvelteKit with tsrs 7.1.0, adds the patch the build needs under Bun: patches/ and patchedDependencies in package.json.
 With project.inlang/settings.json, adds an i18n scope: messages, locale-links, intl and rtl, and literal-text as a warning.
 On Node without type stripping it writes brand.config.mjs and oxlint.config.mjs.
   --non-ui   skip the UI scope and UI-only skills; keep comments, suppressions and brand-migrate
   --hook     add a .claude/settings.json PostToolUse hook calling hmziq-brand hook
-  --force    overwrite existing files (AGENTS.md is always appended to, never overwritten)
+  --force    overwrite existing files (AGENTS.md is always appended to, and bunfig.toml keeps its ignorePatterns)
   -h, --help show this
 
 Never rewrites an existing tsconfig.json; it prints the extends line to add.`;
@@ -284,10 +285,15 @@ function copySkillTree(sourceDir: string, destDir: string, files: readonly strin
   }
 }
 
+function skillsHome(cwd: string, target: string): string {
+  const own = join(cwd, target);
+  return existsSync(join(own, "brand-migrate")) ? own : join(foldersToGitRoot(cwd).at(-1) ?? cwd, target);
+}
+
 type SkillSync = { name: string; sourceDir: string; files: readonly string[]; force: boolean };
 
 function syncSkillToTarget(cwd: string, target: string, skill: SkillSync): void {
-  const destDir = join(target, skill.name);
+  const destDir = relative(cwd, join(skillsHome(cwd, target), skill.name));
   const dest = join(destDir, "SKILL.md");
   const fullDestDir = join(cwd, destDir);
   const full = join(cwd, dest);
@@ -299,7 +305,6 @@ function syncSkillToTarget(cwd: string, target: string, skill: SkillSync): void 
     console.log(`skipped ${dest} (exists; use --force to overwrite)`);
     return;
   }
-  mkdirSync(join(cwd, target), { recursive: true });
   copySkillTree(skill.sourceDir, fullDestDir, skill.files);
   console.log(`created ${dest}`);
 }
@@ -357,90 +362,6 @@ const oxfmtConfigFiles = [
   "oxfmt.config.cjs",
 ];
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const tomlKey = (key: string): string => (/^[A-Za-z0-9_-]+$/.test(key) ? key : JSON.stringify(key));
-
-function tomlValue(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(tomlValue).join(", ")}]`;
-  if (isRecord(value)) {
-    const entries = Object.entries(value).map(([key, item]) => `${tomlKey(key)} = ${tomlValue(item)}`);
-    return `{ ${entries.join(", ")} }`;
-  }
-  return JSON.stringify(value);
-}
-
-function formatFmtSection(oxfmt: Record<string, unknown>): string {
-  const lines = ["[fmt]"];
-  for (const [key, value] of Object.entries(oxfmt)) {
-    if (key === "ignorePatterns" && Array.isArray(value)) {
-      lines.push("ignorePatterns = [", ...value.map((item) => `  ${tomlValue(item)},`), "]");
-    } else {
-      lines.push(`${tomlKey(key)} = ${tomlValue(value)}`);
-    }
-  }
-  return lines.join("\n");
-}
-
-function formatLintOverrides(overrides: unknown): string[] {
-  if (!Array.isArray(overrides)) return [];
-  const blocks: string[] = [];
-  for (const entry of overrides) {
-    if (!isRecord(entry)) continue;
-    const lines = ["[[lint.overrides]]", `files = ${tomlValue(entry.files)}`];
-    if (isRecord(entry.rules)) {
-      lines.push("[lint.overrides.rules]");
-      for (const [key, value] of Object.entries(entry.rules)) {
-        lines.push(`${tomlKey(key)} = ${tomlValue(value)}`);
-      }
-    }
-    blocks.push(lines.join("\n"));
-  }
-  return blocks;
-}
-
-function bunfigContent(): string {
-  const oxfmt = JSON.parse(readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8")) as Record<
-    string,
-    unknown
-  >;
-  const rules: Record<string, unknown> = {
-    ...(isRecord(basePreset.rules) ? basePreset.rules : {}),
-    ...(isRecord(typeAwarePreset.rules) ? typeAwarePreset.rules : {}),
-  };
-  const categories = ["correctness", "suspicious", "pedantic", "perf", "style", "restriction", "nursery"];
-  const sections = [
-    formatFmtSection(oxfmt),
-    "[lint]\ntypeAware = true\ndenyWarnings = true",
-    ["[lint.categories]", ...categories.map((name) => `${name} = "off"`)].join("\n"),
-    ["[lint.rules]", ...Object.entries(rules).map(([key, value]) => `${tomlKey(key)} = ${tomlValue(value)}`)].join(
-      "\n",
-    ),
-    ...formatLintOverrides(basePreset.overrides),
-  ];
-  return `${sections.join("\n\n")}\n`;
-}
-
-const bunfigLintOrFmtHeader = /^\s*\[{1,2}(?:fmt|lint)(?:\.|\])/m;
-
-function stripBunfigLintAndFmt(text: string): string {
-  const sections: string[] = [];
-  let current: string[] = [];
-  let skip = false;
-  for (const line of text.split(/\r?\n/)) {
-    if (/^\s*\[{1,2}[^[\]]+\]{1,2}\s*$/.test(line)) {
-      if (current.length > 0 && !skip) sections.push(current.join("\n"));
-      current = [line];
-      skip = bunfigLintOrFmtHeader.test(line);
-      continue;
-    }
-    current.push(line);
-  }
-  if (current.length > 0 && !skip) sections.push(current.join("\n"));
-  return sections.join("\n").trimEnd();
-}
-
 function writeBunfig(cwd: string, force: boolean): void {
   const file = join(cwd, "bunfig.toml");
   const generated = bunfigContent();
@@ -455,8 +376,9 @@ function writeBunfig(cwd: string, force: boolean): void {
       return;
     }
     const kept = stripBunfigLintAndFmt(text);
-    writeFileSync(file, kept === "" ? generated : `${kept}\n\n${generated}`);
-    console.log("updated bunfig.toml (replaced [fmt] and [lint])");
+    const replaced = bunfigContent(text);
+    writeFileSync(file, kept === "" ? replaced : `${kept}\n\n${replaced}`);
+    console.log("updated bunfig.toml (replaced [fmt] and [lint], kept ignorePatterns)");
     return;
   }
   const trimmed = text.trimEnd();
@@ -479,23 +401,11 @@ function writeNodeLintAndFmt(
   write(cwd, ".oxfmtrc.json", readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8"), force);
 }
 
-function isBunProject(cwd: string): boolean {
-  if (typeof process.versions.bun === "string" || existsSync(join(cwd, "bunfig.toml"))) return true;
-  const manifest = join(cwd, "package.json");
-  if (!existsSync(manifest)) return false;
-  try {
-    const parsed = JSON.parse(readFileSync(manifest, "utf8")) as { packageManager?: unknown };
-    return typeof parsed.packageManager === "string" && parsed.packageManager.startsWith("bun@");
-  } catch {
-    return false;
-  }
-}
-
 export function runInit(
   argv: string[],
   cwd: string,
   typescript: unknown = process.features.typescript,
-  isBun = isBunProject(cwd),
+  isBun = runsOnBun || declaresBun(cwd),
 ): number {
   let options: Options;
   try {
@@ -521,6 +431,7 @@ export function runInit(
   writeAgents(cwd, options.nonUi);
   writeClaudeMd(cwd);
   writeSkills(cwd, options.nonUi, options.force);
+  if (isBunProject(cwd) && addTsrsPatch(cwd)) console.log("run bun install to apply the patch");
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);
   console.log(
     'tsconfig: add "@hmziqrs/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one',

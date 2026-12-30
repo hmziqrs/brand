@@ -293,6 +293,28 @@ describe("hook", () => {
     expect(out.stderr).toContain("no-explicit-any");
   });
 
+  test("bun lint in the hook reads the site's bunfig.toml and ignores contentMappers", () => {
+    const root = repo("bun-lint-mappers");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    write(
+      root,
+      "bunfig.toml",
+      '[lint]\nplugins = ["typescript"]\n\n[lint.rules]\n"typescript/no-explicit-any" = "error"\n',
+    );
+    write(
+      root,
+      "tsconfig.json",
+      '{"compilerOptions":{"strict":true,"types":[]},"include":["src"],"contentMappers":[{"extensions":[".astro"],"package":"@astrojs/ts-content-mapper"}]}',
+    );
+    const good = hook(root, edited(write(root, "src/good.ts", "export const value = 1;\n")));
+    expect(good.stderr).toBe("");
+    expect(good.status).toBe(0);
+    const bad = hook(root, edited(write(root, "src/bad.ts", "export const value: any = 1;\n")));
+    expect(bad.status).toBe(2);
+    expect(bad.stderr).toContain("no-explicit-any");
+    expect(bad.stderr).not.toContain("runExternalCode");
+  });
+
   test("hook --help exits 0", () => {
     const out = hook(dir, undefined, ["--help"]);
     expect(out.status).toBe(0);

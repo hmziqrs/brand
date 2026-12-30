@@ -153,6 +153,7 @@ function checkPackage(copy: string): void {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
     overrides?: Record<string, string>;
+    patchedDependencies?: Record<string, string>;
   };
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
   if (!("cf" in deps)) throw new Error("generated copy package.json has no cf dependency");

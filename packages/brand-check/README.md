@@ -251,8 +251,10 @@ Writes `brand.config.ts` and `[fmt]`/`[lint]` in `bunfig.toml` under Bun (or
 stylesheet for the `ui` scope, and never touches an existing `tsconfig.json`: it
 prints the `extends` line to add. It copies the bundled agent skills
 (`brand-ui`, `brand-migrate`, `brand-translate`, `brand-i18n-audit` and their
-`references/` files) into `.agents/skills/` and `.claude/skills/` (`--non-ui`
-keeps only `brand-migrate`). It also writes three hmziq-brand rules to
+`references/` files) into `.agents/skills/` and `.claude/skills/` at the top of
+the git repository (`--non-ui` keeps only `brand-migrate`). In a SvelteKit site
+with `tsrs@7.1.0` it adds the patch `vite build` needs under Bun: a file in
+`patches/` and a `patchedDependencies` entry. It also writes three hmziq-brand rules to
 `AGENTS.md`: run `find` before building UI, use a family recipe instead of a
 preset component, and give each new shared component a family or job and a docs
 entry. An existing `AGENTS.md` is never rewritten: `init` appends only the rules
@@ -262,7 +264,7 @@ it lacks, keeps its line endings, and a second run changes nothing.
 | ---------- | -------------------------------------------------------------------------------------- |
 | `--non-ui` | Skip the UI scope and UI-only skills; keep `comments`, `suppressions`, `brand-migrate` |
 | `--hook`   | Also write `.claude/settings.json` with the `hook` command                             |
-| `--force`  | Overwrite files that exist (AGENTS.md is always appended to, never overwritten)        |
+| `--force`  | Overwrite files that exist, except AGENTS.md; bunfig.toml keeps its `ignorePatterns`   |
 
 ## Find a component
 

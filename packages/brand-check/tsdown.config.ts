@@ -32,6 +32,7 @@ export default defineConfig((options): UserConfig => {
     dts: true,
     copy: [
       { from: "../../skills", to: outDir },
+      { from: "../../patches", to: outDir },
       ...REGISTRY_FILES.map((file) => ({
         from: `../brand-roster/${file}`,
         to: outDir,

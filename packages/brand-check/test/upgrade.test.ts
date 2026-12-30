@@ -120,6 +120,20 @@ describe("upgrade", () => {
     expect(git(dir, "status", "--porcelain").stdout.toString()).toBe("");
   });
 
+  test("adds the tsrs patch a SvelteKit site needs before bun install", async () => {
+    const svelte = manifest.replace(
+      '"astro": "^7.0.0"',
+      '"@sveltejs/kit": "^2.0.0",\n    "typescript": "npm:tsrs@7.1.0"',
+    );
+    const planned = site({ "package.json": svelte });
+    expect(await runUpgrade(["--dry-run"], planned, fakeTools([]).tools)).toBe(0);
+    expect(printed.join("\n")).toContain("add the tsrs patch to patches/ and patchedDependencies");
+    expect(existsSync(join(planned, "patches"))).toBe(false);
+    await runUpgrade([], planned, fakeTools([[], []]).tools);
+    expect(existsSync(join(planned, "patches/tsrs@7.1.0.patch"))).toBe(true);
+    expect(readFileSync(join(planned, "package.json"), "utf8")).toContain('"tsrs@7.1.0": "patches/tsrs@7.1.0.patch"');
+  });
+
   test("--dry-run works on a dirty tree and leaves it as it is", async () => {
     const dir = site();
     writeFileSync(join(dir, "note.txt"), "x");

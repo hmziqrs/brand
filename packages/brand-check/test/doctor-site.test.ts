@@ -133,6 +133,16 @@ describe("manifest", () => {
 });
 
 describe("sitemap", () => {
+  test("finds prerendered files that adapter-node writes next to build/client", async () => {
+    const result = await check("sitemap", {
+      "build/client/index.html": "",
+      "build/prerendered/sitemap-index.xml": "",
+      "build/prerendered/sitemap-0.xml": "",
+      "build/prerendered/robots.txt": "Sitemap: https://a.test/sitemap-index.xml\n",
+    });
+    expect(result?.status).toBe("ok");
+  });
+
   const maps = { "dist/index.html": "", "dist/sitemap-index.xml": "", "dist/sitemap-0.xml": "" };
 
   test("fails a missing file and a robots.txt that does not name the index", async () => {

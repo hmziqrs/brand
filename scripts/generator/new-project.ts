@@ -46,6 +46,7 @@ type PkgJson = {
   devDependencies?: Record<string, string>;
   imports?: Record<string, string>;
   overrides?: Record<string, string>;
+  patchedDependencies?: Record<string, string>;
   scripts?: Record<string, string>;
   packageManager?: string;
   trustedDependencies?: string[];
@@ -215,6 +216,10 @@ try {
   pkg.trustedDependencies = ["sharp"];
   if (rootPkg.overrides?.typescript) {
     pkg.overrides = { ...pkg.overrides, typescript: rootPkg.overrides.typescript };
+  }
+  if (kind === "svelte" && rootPkg.patchedDependencies) {
+    pkg.patchedDependencies = rootPkg.patchedDependencies;
+    for (const patch of Object.values(rootPkg.patchedDependencies)) cpSync(join(root, patch), join(dest, patch));
   }
   if (rootPkg.packageManager) pkg.packageManager = rootPkg.packageManager;
   writeJson(pkgPath, pkg);

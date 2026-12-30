@@ -2,7 +2,17 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
-import { brandCheckRoot, hasPackage, missingTool, parseJsonc, resolveTool, runPrepared } from "./tools.ts";
+import { bunfigLintHeader, lintBunfig } from "./bunfig.ts";
+import {
+  brandCheckRoot,
+  foldersToGitRoot,
+  hasPackage,
+  missingTool,
+  parseJsonc,
+  resolveTool,
+  runPrepared,
+  type ResolvedTool,
+} from "./tools.ts";
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [options]
 
@@ -18,7 +28,7 @@ On Node, install oxlint (and optionally oxlint-tsgolint): bun add -D oxlint oxli
 type Consumer = { kind: "json"; path: string; value: unknown } | { kind: "module"; path: string };
 type Preset = { url: string; config: unknown };
 
-export type LintSetup = { args: string[]; cleanup: () => void };
+export type LintSetup = { args: string[]; runtimeArgs?: string[]; cleanup: () => void };
 
 const moduleNames = [
   "oxlint.config.ts",
@@ -180,6 +190,21 @@ function flattenLintConfig(config: unknown, into: Record<string, unknown>, depth
   mergeLintObject(into, config);
 }
 
+export function lintingBunfig(cwd: string): string | undefined {
+  return foldersToGitRoot(cwd)
+    .map((dir) => join(dir, "bunfig.toml"))
+    .find((file) => existsSync(file) && bunfigLintHeader.test(readFileSync(file, "utf8")));
+}
+
+export function prepareNativeLint(argv: readonly string[], cwd: string): LintSetup {
+  const args = [...baseArgs(cwd, argv, true), ...argv];
+  const bunfig = lintingBunfig(cwd);
+  if (bunfig !== undefined) return { args, runtimeArgs: [`--config=${bunfig}`], cleanup: () => undefined };
+  const config = join(cwd, `.hmziq-brand-bunfig-${process.pid}-${++tempCounter}.toml`);
+  writeFileSync(config, lintBunfig());
+  return { args, runtimeArgs: [`--config=${config}`], cleanup: () => rmSync(config, { force: true }) };
+}
+
 export async function prepareBunLint(argv: readonly string[], cwd: string): Promise<LintSetup | string> {
   const args = baseArgs(cwd, argv, true);
   const none = (): void => undefined;
@@ -206,6 +231,25 @@ export async function prepareBunLint(argv: readonly string[], cwd: string): Prom
   };
 }
 
+export const isComponent = (file: string): boolean => /\.(?:astro|svelte)$/.test(file);
+const onlyComponents = ["--no-error-on-unmatched-pattern", "--ignore-pattern", "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"];
+
+export const hasOxlintConfig = (cwd: string): boolean =>
+  [...moduleNames, ...jsonNames].some((name) => existsSync(join(cwd, name)));
+
+async function runBunLint(tool: ResolvedTool, argv: readonly string[], cwd: string): Promise<number> {
+  const pass = (prepare: () => LintSetup | string | Promise<LintSetup | string>): Promise<number> =>
+    runPrepared(tool.bin, cwd, async () => {
+      const setup = await prepare();
+      return typeof setup === "string" ? setup : { ...setup, args: [...tool.prefix, ...setup.args] };
+    });
+  if (hasOwnConfig(argv) || hasOxlintConfig(cwd)) return pass(() => prepareBunLint(argv, cwd));
+  // why: bun lint skips .astro and .svelte files, and with -c it rejects a tsconfig.json that has contentMappers.
+  const scripts = await pass(() => prepareNativeLint(["--no-error-on-unmatched-pattern", ...argv], cwd));
+  const components = await pass(() => prepareBunLint([...onlyComponents, ...argv], cwd));
+  return Math.max(scripts, components);
+}
+
 export function runLint(argv: string[], cwd: string): Promise<number> {
   if (argv[0] === "-h" || argv[0] === "--help") {
     console.log(lintUsage);
@@ -216,8 +260,9 @@ export function runLint(argv: string[], cwd: string): Promise<number> {
     console.error(missingTool("oxlint", "bun add -D oxlint"));
     return Promise.resolve(2);
   }
+  if (tool.kind === "bun") return runBunLint(tool, argv, cwd);
   return runPrepared(tool.bin, cwd, async () => {
-    const setup = tool.kind === "bun" ? await prepareBunLint(argv, cwd) : await prepareLint(argv, cwd);
+    const setup = await prepareLint(argv, cwd);
     return typeof setup === "string" ? setup : { ...setup, args: [...tool.prefix, ...setup.args] };
   });
 }

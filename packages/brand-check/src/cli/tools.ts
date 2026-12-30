@@ -1,8 +1,8 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export function brandCheckRoot(metaUrl: string): string {
@@ -57,7 +57,47 @@ function readBin(manifest: string, binName: string): string | null {
   return typeof target === "string" ? join(dirname(manifest), target) : null;
 }
 
+export const runsOnBun = typeof process.versions.bun === "string";
+
+export function foldersToGitRoot(cwd: string): string[] {
+  const folders = [resolve(cwd)];
+  for (;;) {
+    const dir = folders.at(-1) ?? cwd;
+    if (existsSync(join(dir, ".git"))) return folders;
+    const parent = dirname(dir);
+    if (parent === dir) return folders.slice(0, 1);
+    folders.push(parent);
+  }
+}
+
+export function declaresBun(dir: string): boolean {
+  if (existsSync(join(dir, "bunfig.toml"))) return true;
+  try {
+    const parsed = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as { packageManager?: unknown };
+    return typeof parsed.packageManager === "string" && parsed.packageManager.startsWith("bun@");
+  } catch {
+    return false;
+  }
+}
+
+export const isBunProject = (cwd: string): boolean => runsOnBun || foldersToGitRoot(cwd).some(declaresBun);
+
+let bunOnPath: boolean | undefined;
+
+function canRunBun(cwd: string): boolean {
+  if (runsOnBun) return true;
+  if (!isBunProject(cwd)) return false;
+  bunOnPath ??= spawnSync("bun", ["--version"], { stdio: "ignore" }).status === 0;
+  return bunOnPath;
+}
+
+export const programFor = (bin: string): string => (runsOnBun || isAbsolute(bin) ? process.execPath : "bun");
+
 export type ResolvedTool = { kind: "bun" | "package"; bin: string; prefix: readonly string[] };
+
+export function bunTool(command: "lint" | "fmt", cwd: string): ResolvedTool | null {
+  return canRunBun(cwd) ? { kind: "bun", bin: command, prefix: ["--no-script"] } : null;
+}
 
 export function resolveTool(
   packageName: string,
@@ -67,12 +107,11 @@ export function resolveTool(
 ): ResolvedTool | null {
   const bin = resolvePackageBin(packageName, binName, cwd);
   if (bin !== null) return { kind: "package", bin, prefix: [] };
-  if (typeof process.versions.bun === "string") return { kind: "bun", bin: bunCommand, prefix: ["--no-script"] };
-  return null;
+  return bunTool(bunCommand, cwd);
 }
 
-export function spawnBin(bin: string, args: readonly string[], cwd: string): ChildProcess {
-  return spawn(process.execPath, [bin, ...args], { cwd, stdio: "inherit" });
+export function spawnBin(bin: string, { args, runtimeArgs = [] }: ChildSetup, cwd: string): ChildProcess {
+  return spawn(programFor(bin), [...runtimeArgs, bin, ...args], { cwd, stdio: "inherit" });
 }
 
 const forwardedSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
@@ -90,7 +129,7 @@ export function waitForBin(child: ChildProcess): Promise<number> {
   });
 }
 
-export type ChildSetup = { args: readonly string[]; cleanup: () => void };
+export type ChildSetup = { args: readonly string[]; runtimeArgs?: readonly string[]; cleanup: () => void };
 
 export function runChild(bin: string, args: readonly string[], cwd: string): Promise<number> {
   return runPrepared(bin, cwd, () => ({ args, cleanup: () => undefined }));
@@ -128,7 +167,7 @@ export async function runPrepared(
     cleanup = setup.cleanup;
     const early = interruption();
     if (early !== undefined) return signalExitCodes[early] ?? 2;
-    child = spawnBin(bin, setup.args, cwd);
+    child = spawnBin(bin, setup, cwd);
     return await waitForBin(child);
   } finally {
     for (const { signal, handler } of handlers) process.off(signal, handler);

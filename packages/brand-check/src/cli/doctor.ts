@@ -9,10 +9,11 @@ import { detectFramework } from "./framework.ts";
 import { checkLatest } from "./latest.ts";
 import { registryFamilies, registryIndex } from "./registry.ts";
 import { packageVersion, resolveTool } from "./tools.ts";
+import { checkPatches } from "./tsrs-patch.ts";
 
 export const doctorUsage = `Usage: hmziq-brand doctor [options]
 
-Checks config, framework, installed brand packages, stylesheet, lint/fmt tools, registry, and runtime.
+Checks config, framework, installed brand packages, stylesheet, lint/fmt tools, patches, registry, and runtime.
 Asks npm for the latest brand version; without a network that check only warns.
 In the hmziq profile it also checks, when the site config or built pages exist:
   site       roster sites use the hmziq preset and the roster's maker
@@ -260,6 +261,7 @@ export async function runDoctor(argv: string[], cwd: string): Promise<number> {
   const { result: configResult, loaded } = await checkConfig(cwd);
   const packages = installedPackages(cwd);
   const [latest, site] = await Promise.all([checkLatest(packages), siteChecks(cwd, loaded)]);
+  const patches = checkPatches(cwd);
   const checks: CheckResult[] = [
     configResult,
     checkFramework(cwd),
@@ -267,6 +269,7 @@ export async function runDoctor(argv: string[], cwd: string): Promise<number> {
     ...(latest === undefined ? [] : [latest]),
     checkStylesheet(cwd, loaded),
     checkTools(cwd),
+    ...(patches === undefined ? [] : [patches]),
     checkRegistry(),
     checkRuntime(),
     ...site,

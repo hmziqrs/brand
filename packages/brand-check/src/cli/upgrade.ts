@@ -5,13 +5,15 @@ import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { latestVersion } from "./latest.ts";
 import { packageVersion, resolvePackageBin } from "./tools.ts";
+import { addTsrsPatch, needsTsrsPatch } from "./tsrs-patch.ts";
 
 export const upgradeUsage = `Usage: hmziq-brand upgrade [options]
 
 Moves every @hmziqrs/brand-* package in the repository to the latest version, all to the same one.
 Run it from the site's folder, on a clean git tree (--dry-run accepts any tree). It uses Bun. In order, it:
   1. runs check, to know what the site already fails
-  2. writes the new version into package.json and runs bun install
+  2. writes the new version into package.json, adds the tsrs patch a SvelteKit site needs under Bun
+     (patches/ and patchedDependencies) and runs bun install
   3. deletes the Astro, Vite, SvelteKit and Paraglide caches
   4. refreshes the brand skills in .agents/skills and .claude/skills that are already there,
      in the site's folder and the folders above it, up to the top of the git repository
@@ -19,7 +21,7 @@ Run it from the site's folder, on a clean git tree (--dry-run accepts any tree).
   6. lists what the new version rejects and the old one did not
 When every package is already on the latest version, it only refreshes the skills.
 
-It never commits or pushes. To undo it, run git restore . and bun install.
+It never commits or pushes. To undo it, run git restore . and bun install, and delete patches/ if it is new.
 
 Options:
   --dry-run   print the steps and change nothing
@@ -41,6 +43,7 @@ const brandVersion = /(?<="(@hmziqrs\/brand-[a-z-]+)"\s*:\s*"[~^]?)\d[^"]*(?=")/
 const cacheDirs = [".astro", "node_modules/.astro", "node_modules/.vite", ".svelte-kit", "project.inlang/cache"];
 const skillTargets = [".agents/skills", ".claude/skills"];
 const skillStep = `refresh the brand skills in ${skillTargets.join(" and ")}`;
+const patchStep = "add the tsrs patch to patches/ and patchedDependencies";
 const bundledSkills = "node_modules/@hmziqrs/brand-check/dist/skills";
 const typeScripts = ["typecheck", "check-types", "check:types", "types", "check"];
 
@@ -130,6 +133,7 @@ function printPlan(plan: Plan, cwd: string): void {
   const steps = [
     "hmziq-brand check, to record what already fails",
     ...plan.changed.map(({ file }) => `set @hmziqrs/brand-* to ${plan.version} in ${show(file)}`),
+    ...(needsTsrsPatch(cwd) ? [patchStep] : []),
     "bun install",
     ...plan.caches.map((dir) => `delete ${show(dir)}`),
     skillStep,
@@ -245,6 +249,7 @@ function apply(plan: Plan, cwd: string, tools: UpgradeTools): number {
   const before = findingsNow(cwd, tools);
   if (before === undefined) console.log("The old check could not run, so every finding is listed as new.");
   for (const { file, next } of plan.changed) writeFileSync(file, next);
+  addTsrsPatch(cwd);
   if (tools.run(["bun", "install"], cwd, "show").code !== 0) {
     console.error("bun install failed. Undo the version change with: git restore .");
     return 1;
@@ -282,6 +287,7 @@ export async function runUpgrade(argv: string[], cwd: string, tools: UpgradeTool
       console.log(`Every @hmziqrs/brand-* package is already on ${plan.version}.`);
       if (dryRun) console.log(`1. ${skillStep}`);
       else refreshSkills(root, site);
+      if (needsTsrsPatch(site)) console.log("The tsrs patch is missing. Run hmziq-brand init, then bun install.");
       return 0;
     }
     printPlan(plan, site);

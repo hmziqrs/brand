@@ -19,6 +19,7 @@ import { mergeFmtConfig } from "../src/cli/fmt.ts";
 import { extendsPreset, prepareLint, typescriptConfigError } from "../src/cli/lint.ts";
 import server, { serverOverride } from "../oxlint/server.js";
 import { parseJsonc } from "../src/cli/tools.ts";
+import { withPatchEntry } from "../src/cli/tsrs-patch.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const repository = fileURLToPath(new URL("../../..", import.meta.url));
@@ -461,7 +462,114 @@ describe("init", () => {
   });
 });
 
+describe("init in an existing Bun site", () => {
+  const svelteSite = JSON.stringify(
+    {
+      name: "site",
+      devDependencies: { "@sveltejs/kit": "^2.0.0", typescript: "npm:tsrs@7.1.0" },
+    },
+    null,
+    2,
+  );
+
+  test("the generated bunfig.toml passes bun fmt --check", () => {
+    const dir = fixture();
+    expect(run(dir, ["init"]).status).toBe(0);
+    const check = Bun.spawnSync([process.execPath, "fmt", "--no-script", "--check", "bunfig.toml"], { cwd: dir });
+    expect(check.exitCode).toBe(0);
+  });
+
+  test("--force replaces [lint] and [fmt] but keeps their ignorePatterns and the other sections", () => {
+    const dir = fixture();
+    write(
+      dir,
+      "bunfig.toml",
+      '[install]\nexact = true\n\n[fmt]\nignorePatterns = ["generated/**"]\n\n[lint]\nignorePatterns = [\n  "vendor/**",\n]\n',
+    );
+    expect(run(dir, ["init", "--force"]).status).toBe(0);
+    const parsed = Bun.TOML.parse(read(dir, "bunfig.toml")) as {
+      fmt?: { ignorePatterns: string[] };
+      lint?: { ignorePatterns: string[] };
+      install?: { exact: boolean };
+    };
+    expect(parsed.fmt?.ignorePatterns).toContain("generated/**");
+    expect(parsed.lint?.ignorePatterns).toContain("vendor/**");
+    expect(parsed.install).toEqual({ exact: true });
+  });
+
+  test("puts the skills at the top of the git repository", () => {
+    const dir = fixture();
+    mkdirSync(join(dir, ".git"));
+    write(dir, "web/package.json", "{}");
+    expect(run(join(dir, "web"), ["init"]).status).toBe(0);
+    expect(existsSync(join(dir, ".agents/skills/brand-migrate/SKILL.md"))).toBe(true);
+    expect(existsSync(join(dir, "web/.agents"))).toBe(false);
+  });
+
+  test("adds the tsrs patch to a SvelteKit site once, and doctor asks for it until then", () => {
+    const dir = fixture();
+    write(dir, "bun.lock", "");
+    write(dir, "package.json", `${svelteSite}\n`);
+    expect(run(dir, ["doctor"]).output).toContain("run hmziq-brand init, then bun install");
+    expect(run(dir, ["init"]).output).toContain("run bun install to apply the patch");
+    const manifest = read(dir, "package.json");
+    expect(JSON.parse(manifest)).toEqual({
+      ...(JSON.parse(svelteSite) as object),
+      patchedDependencies: { "tsrs@7.1.0": "patches/tsrs@7.1.0.patch" },
+    });
+    expect(read(dir, "patches/tsrs@7.1.0.patch")).toBe(read(repository, "patches/tsrs@7.1.0.patch"));
+    expect(run(dir, ["init"]).output).not.toContain("run bun install to apply the patch");
+    expect(read(dir, "package.json")).toBe(manifest);
+  });
+
+  test("leaves a site's own tsrs patch alone, and doctor names a Dockerfile that forgets it", () => {
+    const dir = fixture();
+    write(dir, "bun.lock", "");
+    write(dir, "patches/own.patch", "own");
+    write(
+      dir,
+      "package.json",
+      JSON.stringify({ ...JSON.parse(svelteSite), patchedDependencies: { "tsrs@7.1.0": "patches/own.patch" } }),
+    );
+    write(dir, "Dockerfile", "FROM oven/bun\nCOPY package.json bun.lock ./\nRUN bun install --frozen-lockfile\n");
+    expect(run(dir, ["init"]).status).toBe(0);
+    expect(read(dir, "patches/own.patch")).toBe("own");
+    expect(existsSync(join(dir, "patches/tsrs@7.1.0.patch"))).toBe(false);
+    expect(run(dir, ["doctor"]).output).toContain("Dockerfile runs bun install without patches/");
+    write(dir, "Dockerfile", "FROM oven/bun\nCOPY patches ./patches\nRUN bun install --frozen-lockfile\n");
+    expect(run(dir, ["doctor"]).output).not.toContain("without patches/");
+  });
+
+  test("withPatchEntry keeps other patches and the file's indent", () => {
+    const text = '{\n\t"name": "a",\n\t"patchedDependencies": {\n\t\t"b@1.0.0": "patches/b.patch"\n\t}\n}\n';
+    const next = withPatchEntry(text);
+    expect(next).toContain('\n\t\t"tsrs@7.1.0": "patches/tsrs@7.1.0.patch",\n\t\t"b@1.0.0"');
+    expect(withPatchEntry(next)).toBe(next);
+  });
+});
+
 describe("lint", () => {
+  test("bun lint accepts a tsconfig.json with contentMappers and still reports real errors", () => {
+    const dir = fixture();
+    write(dir, "bun.lock", "");
+    write(
+      dir,
+      "tsconfig.json",
+      '{"compilerOptions":{"strict":true,"types":[]},"include":["src"],"contentMappers":[{"extensions":[".astro"],"package":"@astrojs/ts-content-mapper"}]}',
+    );
+    write(dir, "src/ok.ts", "export const ok = 1;\n");
+    const clean = run(dir, ["lint"]);
+    expect(clean.output).not.toContain("runExternalCode");
+    expect(clean.status).toBe(0);
+    write(dir, "src/bad.ts", "export const value: any = 1;\n");
+    write(dir, "src/bad.svelte", '<script lang="ts">\n  const a: any = 1;\n</script>\n\n<p>{a}</p>\n');
+    const failed = run(dir, ["lint"]);
+    expect(failed.status).toBe(1);
+    expect(failed.output).toContain("src/bad.ts");
+    expect(failed.output).toContain("src/bad.svelte");
+    expect(readdirSync(dir).filter((name) => name.startsWith(".hmziq-brand-"))).toEqual([]);
+  });
+
   test("runs the shared rules and merges a consumer config", () => {
     const dir = fixture(["brand-check", "oxlint"]);
     expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
