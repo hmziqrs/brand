@@ -162,4 +162,16 @@ describe("toPostItem", () => {
     expect(item.cover).toEqual({ src: "/c.png", alt: "", width: 800, height: 450 });
     expect(item.date).toBe("2026-01-02T00:00:00.000Z");
   });
+
+  it("keeps an imported image and a cover's own srcset so the kits can size them", () => {
+    const imported = { src: "/_astro/c.png", width: 2000, height: 1000, format: "png" };
+    const post = { title: "A", date: "2026-01-02" };
+    const bare = toPostItem({ ...post, cover: imported }).cover;
+    expect(bare?.src).toBe("/_astro/c.png");
+    expect(bare?.source).toBe(imported);
+    expect(toPostItem({ ...post, cover: { src: imported, alt: "C" } }).cover?.source).toBe(imported);
+    expect(toPostItem({ ...post, cover: { src: "/c.png", srcset: "/c-480.png 480w" } }).cover?.srcset).toBe(
+      "/c-480.png 480w",
+    );
+  });
 });

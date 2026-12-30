@@ -63,7 +63,7 @@ export interface LlmsFullInput {
 }
 
 const DEFAULT_TWINS_NOTE =
-  "Every page above has a Markdown twin at the same address with .md instead of the trailing slash, and a plain-text twin with .txt.";
+  "A page with a Markdown twin serves it at the same address with .md instead of the trailing slash, and a plain-text twin with .txt.";
 
 function siteUrlOf(input: LlmsInput | LlmsFullInput): string | undefined {
   return input.url ?? input.origin ?? input.site?.url ?? input.site?.origin;

@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { kitRoot, resolveFrom } from "./paths.ts";
+import { kitRoot } from "./paths.ts";
 import type { BrandBuildDoneContext, ResolvedBrandOptions } from "./types.ts";
 
 function isPagefindPackage(dir: string): boolean {
@@ -15,23 +15,18 @@ function isPagefindPackage(dir: string): boolean {
   }
 }
 
-function pagefindPackageRoot(root: string): string | null {
-  const entry = resolveFrom("pagefind", root);
-  if (!entry) return null;
-  let dir = entry;
-  for (let i = 0; i < 6; i++) {
-    if (isPagefindPackage(dir)) return dir;
-    const parent = resolve(dir, "..");
-    if (parent === dir) break;
-    dir = parent;
+function nodeModulesAbove(start: string): string[] {
+  const found: string[] = [];
+  for (let dir = resolve(start); !found.includes(join(dir, "node_modules")); dir = dirname(dir)) {
+    found.push(join(dir, "node_modules"));
   }
-  return null;
+  return found;
 }
 
-export function resolvePagefindBinary(root: string): string | null {
-  const candidates = [join(root, "node_modules/.bin/pagefind"), join(kitRoot, "node_modules/.bin/pagefind")];
-  const pkgRoot = pagefindPackageRoot(root);
-  if (pkgRoot) {
+function binaryIn(modules: string): string | undefined {
+  const pkgRoot = join(modules, "pagefind");
+  const candidates = [join(modules, ".bin/pagefind")];
+  if (isPagefindPackage(pkgRoot)) {
     candidates.push(join(pkgRoot, "bin/pagefind"), join(pkgRoot, "bin/pagefind.exe"));
     const pkg = JSON.parse(readFileSync(join(pkgRoot, "package.json"), "utf8")) as {
       bin?: string | Record<string, string>;
@@ -39,7 +34,15 @@ export function resolvePagefindBinary(root: string): string | null {
     const bin = typeof pkg.bin === "string" ? pkg.bin : pkg.bin?.pagefind;
     if (bin) candidates.push(join(pkgRoot, bin));
   }
-  return candidates.find((candidate) => existsSync(candidate)) ?? null;
+  return candidates.find((candidate) => existsSync(candidate));
+}
+
+export function resolvePagefindBinary(root: string): string | null {
+  for (const modules of [...nodeModulesAbove(root), ...nodeModulesAbove(kitRoot)]) {
+    const binary = binaryIn(modules);
+    if (binary) return binary;
+  }
+  return null;
 }
 
 export function runPagefind(args: {

@@ -238,6 +238,13 @@ describe("feed layout and channel art", () => {
     expect(xml).toContain("\n      <author>a@b.test (hmziq)</author>\n      <dc:creator>hmziq</dc:creator>\n");
   });
 
+  it("uses the channel link as the Atom id unless the channel sets one", () => {
+    expect(atomFeed(channel, [])).toContain("\n  <id>" + channel.link + "</id>\n");
+    expect(atomFeed({ ...channel, id: "tag:blog.example,2020:feed" }, [])).toContain(
+      "\n  <id>tag:blog.example,2020:feed</id>\n",
+    );
+  });
+
   it("writes the Atom icon and logo only when the channel has them, against the site origin", () => {
     const xml = atomFeed({ ...channel, icon: "/favicon.svg", logo: "https://cdn.test/logo.png" }, [item]);
     expect(xml).toContain("\n  <icon>https://blog.example/favicon.svg</icon>\n");

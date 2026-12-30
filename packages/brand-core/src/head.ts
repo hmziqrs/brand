@@ -1,5 +1,5 @@
 import { color, readTheme, toHex } from "./color.ts";
-import { absoluteUrl, joinBase } from "./paths.ts";
+import { absoluteUrl, joinBase, stripBase } from "./paths.ts";
 import { serializeJsonLd } from "./structured-data.ts";
 
 export interface HeadImage {
@@ -70,6 +70,7 @@ export interface HeadResult {
   jsonLd: string[];
 }
 
+const ERROR_PAGE = /^(?:\/[a-z]{2,3}(?:-[a-z\d]{2,8})*)?\/(?:404|500)(?:\.html|\/(?:index\.html)?)?$/i;
 const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
 const NOINDEX_ROBOTS = "noindex, nofollow";
 const feedTypes: Record<HeadFeedKind, string> = {
@@ -282,7 +283,7 @@ function emitOpenGraph(
   details: {
     shareTitle: string | undefined;
     description: string | undefined;
-    url: string;
+    url: string | undefined;
     image: HeadImage | undefined;
   },
 ): void {
@@ -356,7 +357,7 @@ export function headTags(page: HeadPage, site: HeadSite, ctx: HeadContext): Head
   emitOpenGraph(page, site, property, {
     shareTitle,
     description,
-    url: pick(canonical, pageUrl) ?? pageUrl,
+    url: ERROR_PAGE.test(stripBase(ctx.base, ctx.pathname)) ? undefined : (canonical ?? pageUrl),
     image: pageImage(page, site, fromPage, fromSite),
   });
   emitTwitter(page, site, named, {

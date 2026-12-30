@@ -101,7 +101,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		{#if picture && !band}
 			<figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
 				{#if cover}
-					<ThemedImage image={cover} loading="eager" fetchpriority="high" class="block h-auto max-h-[38rem] w-full object-cover" />
+					<ThemedImage image={cover} sizes={wide ? recipes.coverSizes.wide : recipes.coverSizes.narrow} loading="eager" fetchpriority="high" class="block h-auto max-h-[38rem] w-full object-cover" />
 				{:else if art}
 					<LineArt kind={art} fit />
 				{/if}
@@ -115,7 +115,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		<div class="absolute inset-0 overflow-clip">
 			<div data-post-cover-media class="absolute inset-0">
 				{#if cover}
-					<ThemedImage image={cover} loading="eager" fetchpriority="high" class="block size-full object-cover" />
+					<ThemedImage image={cover} sizes={recipes.coverSizes.band} loading="eager" fetchpriority="high" class="block size-full object-cover" />
 				{:else if art}
 					<LineArt kind={art} fit />
 				{/if}

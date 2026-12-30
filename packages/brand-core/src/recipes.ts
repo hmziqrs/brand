@@ -28,6 +28,14 @@ export const container = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: 
 
 export type ContainerSize = keyof typeof container;
 
+export const coverSizes = {
+  band: "100vw",
+  wide: "(min-width: 82rem) 79rem, 100vw",
+  narrow: "(min-width: 46rem) 43rem, 100vw",
+  half: "(min-width: 82rem) 39rem, (min-width: 40rem) 50vw, 100vw",
+  third: "(min-width: 82rem) 26rem, (min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw",
+} as const;
+
 export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
 
 export const railList = "flex flex-col border-s";

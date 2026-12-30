@@ -55,6 +55,7 @@ describe("llmsSectionsFromIndex", () => {
     expect(sections[1]?.links?.map((link) => link.title)).toEqual(["New", "Old"]);
     expect(sections[2]?.links?.map((link) => link.title)).toEqual(["About"]);
     expect(sections[3]?.note).toContain(".md");
+    expect(sections[3]?.note).not.toMatch(/every page/i);
   });
 
   it("omits empty sections and can drop the twins note", () => {

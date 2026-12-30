@@ -6,6 +6,25 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `atomFeed` takes `id`, for a feed that has to keep an earlier id. Without it the id is still the channel link.
+- Post covers take `srcset`: `cover: { src, srcset }` in `toPostItem`, and on any `Picture` drawn by `ThemedImage` or `PictureCard`.
+
+### Changed
+
+- **Astro:** a post cover imported through `image()` is resized to several widths, and `PostList`, `MagazineIndex` and `PostHeader` set `sizes`. Covers from `public/` load as before unless they bring a `srcset`.
+- **Astro:** `<locale>/404/index.html` moves to `<locale>/404.html` after the build instead of being copied, so `/<locale>/404/` no longer answers 200.
+
+### Fixed
+
+- A 404 or 500 page has no `og:url`.
+- The changelog button reads "Open the older release" when one release is folded.
+- The default `llms.txt` note no longer says that every listed page has a Markdown twin.
+- The `_headers` in the starters and the deploy guide cache `/pagefind/filter/*` and `pagefind-worker.js`.
+  - Migrate: only if you keep your own `_headers`, add both rules.
+- **Astro:** search finds a `pagefind` that is hoisted to the workspace root, instead of warning that it is not installed.
+
 ## [0.7.1] - 2026-12-30
 
 _Fixes from moving seven repositories to 0.7.0: search, SvelteKit builds under Bun, the CLI, accessibility and localized sites._

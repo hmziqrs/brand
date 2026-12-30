@@ -766,9 +766,11 @@ function headersText(headerKind: string): string {
   block("/*.md", feedCache, "  ! Content-Type", "  Content-Type: text/markdown; charset=utf-8");
   block("/*.txt", feedCache, "  ! Content-Type", "  Content-Type: text/plain; charset=utf-8");
   block("/pagefind/pagefind.js", "public, max-age=3600, stale-while-revalidate=86400");
+  block("/pagefind/pagefind-worker.js", "public, max-age=3600, stale-while-revalidate=86400");
   block("/pagefind/pagefind-entry.json", "public, max-age=0, must-revalidate");
   block("/pagefind/wasm.*.pagefind", "public, max-age=3600, stale-while-revalidate=86400");
   for (const route of [
+    "/pagefind/filter/*",
     "/pagefind/fragment/*",
     "/pagefind/index/*",
     "/pagefind/*.pf_meta",

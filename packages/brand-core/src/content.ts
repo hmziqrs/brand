@@ -1,4 +1,5 @@
 import { BRAND_BASE_LOCALE, BRAND_LOCALES } from "./i18n/packs.ts";
+import type { ImageMeta } from "./vocabulary.ts";
 
 export function readingMinutes(words: number, wpm = 200): number {
   if (!Number.isFinite(words) || words <= 0) return 0;
@@ -126,8 +127,19 @@ export function isPublished(entry: { draft?: boolean }, includeDrafts = false): 
   return includeDrafts || !entry.draft;
 }
 
+type CoverFile = { src: string; width?: number; height?: number; format?: string };
+
 export type PostCoverInput =
-  string | { src: string | { src: string }; alt?: string; width?: number; height?: number; lineArt?: boolean };
+  | string
+  | {
+      src: string | CoverFile;
+      alt?: string;
+      width?: number;
+      height?: number;
+      format?: string;
+      srcset?: string;
+      lineArt?: boolean;
+    };
 
 export type PostCover = {
   src: string;
@@ -135,6 +147,8 @@ export type PostCover = {
   width?: number;
   height?: number;
   lineArt?: boolean;
+  srcset?: string;
+  source?: ImageMeta;
 };
 
 export type PostEntryLike = {
@@ -177,6 +191,12 @@ function isoDate(value: string | Date): string {
   return Number.isNaN(date.getTime()) ? String(value) : date.toISOString();
 }
 
+const isImageFile = (file: { src: unknown; width?: number; height?: number; format?: string }): file is ImageMeta =>
+  typeof file.src === "string" &&
+  typeof file.width === "number" &&
+  typeof file.height === "number" &&
+  typeof file.format === "string";
+
 function coverOf(entry: PostEntryLike): PostCover | undefined {
   if (!entry.cover) return undefined;
   if (typeof entry.cover === "string") {
@@ -187,12 +207,15 @@ function coverOf(entry: PostEntryLike): PostCover | undefined {
     };
   }
   const src = typeof entry.cover.src === "string" ? entry.cover.src : entry.cover.src.src;
+  const file = typeof entry.cover.src === "string" ? entry.cover : entry.cover.src;
   return {
     src,
     alt: entry.cover.alt ?? entry.cover_alt ?? "",
     ...(entry.cover.width !== undefined ? { width: entry.cover.width } : {}),
     ...(entry.cover.height !== undefined ? { height: entry.cover.height } : {}),
     ...((entry.cover.lineArt ?? entry.cover_line_art) ? { lineArt: true } : {}),
+    ...(entry.cover.srcset !== undefined ? { srcset: entry.cover.srcset } : {}),
+    ...(isImageFile(file) ? { source: file } : {}),
   };
 }
 

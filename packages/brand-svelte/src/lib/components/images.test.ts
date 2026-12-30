@@ -36,6 +36,25 @@ describe("ThemedImage", () => {
   });
 });
 
+describe("cover srcset", () => {
+  const srcset = "/a-480.webp 480w, /a.webp 960w";
+
+  const own = { image: { ...picture, srcset }, sizes: "100vw" };
+  const imgIn = (container: HTMLElement) => {
+    const img = container.querySelector("img");
+    return [img?.getAttribute("srcset"), img?.getAttribute("sizes")];
+  };
+
+  test("comes from the picture itself, with sizes only when there is one", () => {
+    expect(imgIn(render(ThemedImage, own).container)).toEqual([srcset, "100vw"]);
+    cleanup();
+    expect(imgIn(render(PictureCard, { title: "A", ...own }).container)).toEqual([srcset, "100vw"]);
+    cleanup();
+    const plain = render(ThemedImage, { image: picture, sizes: "100vw" }).container.querySelector("img");
+    expect(plain?.hasAttribute("sizes")).toBe(false);
+  });
+});
+
 describe("PictureCard", () => {
   test("passes sizes and srcset to its picture", () => {
     const sizes = "(min-width: 40rem) 20rem, 100vw";

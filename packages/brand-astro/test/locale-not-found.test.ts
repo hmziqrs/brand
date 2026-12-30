@@ -29,7 +29,7 @@ describe("localized 404 pages", () => {
     expect(projectLocales(false, root)).toBeUndefined();
   });
 
-  it("writes <locale>/404.html after the build for the configured locales only", async () => {
+  it("moves <locale>/404/index.html to <locale>/404.html for the configured locales only", async () => {
     const hook = brand({ check: false, i18n: { project: join(root, "project.inlang") } }).hooks["astro:build:done"];
     const logger = { info() {}, warn() {}, error() {}, debug() {} };
     await hook?.({
@@ -39,7 +39,7 @@ describe("localized 404 pages", () => {
     } as unknown as HookParameters<"astro:build:done">);
 
     expect(read("dist/ar/404.html")).toBe("ar");
-    expect(read("dist/ar/404/index.html")).toBe("ar");
+    expect(existsSync(join(root, "dist/ar/404"))).toBe(false);
     expect(read("dist/zh/404.html")).toBe("kept");
     expect(read("dist/zh/404/index.html")).toBe("folder");
     expect(existsSync(join(root, "dist/fr/404.html"))).toBe(false);

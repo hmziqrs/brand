@@ -37,7 +37,7 @@
       "declarations": ["input count", "local countPlural = count: plural"],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "Open the {count} older release",
+        "countPlural=one": "Open the older release",
         "countPlural=other": "Open all {count} older releases"
       }
     }

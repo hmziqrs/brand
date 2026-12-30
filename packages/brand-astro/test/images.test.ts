@@ -30,6 +30,39 @@ describe("ThemedImage", () => {
   });
 });
 
+describe("post covers", () => {
+  const imported = { src: "/_astro/cover.png", width: 2000, height: 1000, format: "png" };
+
+  it("resizes an imported cover to several widths", async () => {
+    const [tag] = await images("blocks/content/post-list.astro", {
+      variant: "pictures",
+      posts: [
+        { title: "A", date: "2026-01-02", href: "/a/", cover: { src: imported.src, alt: "A", source: imported } },
+      ],
+    });
+    expect(tag).toMatch(/srcset="[^"]* 480w,[^"]* 768w,[^"]* 1200w,[^"]* 1600w,[^"]* 2000w"/);
+    expect(tag).toContain('sizes="(min-width: 82rem) 26rem, (min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"');
+  }, 30_000);
+
+  it("writes the srcset a public cover brings, and no sizes without one", async () => {
+    const [own] = await images("blocks/content/post-header.astro", {
+      title: "A",
+      date: "2026-01-02",
+      author: false,
+      cover: { ...picture, srcset: "/a-480.webp 480w, /a.webp 960w" },
+    });
+    expect(own).toContain('srcset="/a-480.webp 480w, /a.webp 960w"');
+    expect(own).toContain('sizes="100vw"');
+    const [plain] = await images("blocks/content/post-header.astro", {
+      title: "A",
+      date: "2026-01-02",
+      author: false,
+      cover: picture,
+    });
+    expect(plain).not.toMatch(/\s(?:srcset|sizes)=/);
+  }, 30_000);
+});
+
 describe("PictureCard", () => {
   it("passes sizes and srcset to its picture", async () => {
     const [tag] = await images("components/picture-card.astro", {

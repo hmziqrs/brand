@@ -4,6 +4,7 @@ import type { ImageMetadata } from "astro";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
+import { mapSrcset } from "@hmziqrs/brand-core/paths";
 import type { ThemedImageProps } from "@hmziqrs/brand-core/props";
 
 type Props = Omit<
@@ -11,48 +12,61 @@ type Props = Omit<
   "src" | "alt"
 >;
 
-const { image, dark, loading = "lazy", fetchpriority, sizes, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
+const { image, dark, loading = "lazy", fetchpriority, sizes, srcset, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
+
+const RESIZED = [480, 768, 1200, 1600, 2400];
+const RASTER = new Set(["avif", "jpeg", "jpg", "png", "webp"]);
 
 const loadingFor = (theme: "light" | "dark") => {
   const hidden = site.theme.default !== "system" && site.theme.default !== theme;
   return loading === "eager" && hidden ? "lazy" : loading;
 };
+const variants = (src: ThemedImageProps["image"]["src"], own?: string) => {
+  const set = srcset ?? (own ? mapSrcset(own, site.link) : undefined);
+  const resize = !set && sizes && typeof src !== "string" && RASTER.has(src.format ?? "");
+  const widths = resize ? [...RESIZED.filter((step) => step < src.width), src.width] : undefined;
+  return { src, srcset: set, widths, sizes: set || widths ? sizes : undefined };
+};
+const main = variants(image.source ?? image.src, image.srcset);
 const sources =
   dark === undefined
-    ? [{ src: image.src, cls: cn(image.lineArt && "invert dark:invert-0", className), load: loading }]
+    ? [{ ...main, cls: cn(image.lineArt && "invert dark:invert-0", className), load: loading }]
     : [
-        { src: image.src, cls: cn(className, "dark:hidden"), load: loadingFor("light") },
-        { src: dark, cls: cn(className, "hidden dark:block"), load: loadingFor("dark") },
+        { ...main, cls: cn(className, "dark:hidden"), load: loadingFor("light") },
+        { ...variants(dark, undefined), cls: cn(className, "hidden dark:block"), load: loadingFor("dark") },
       ];
 ---
 
 {
-  sources.map(({ src, cls, load }) =>
-    typeof src === "string" ? (
+  sources.map((source) =>
+    typeof source.src === "string" ? (
       <img
         data-slot="themed-image"
-        src={site.link(src)}
+        src={site.link(source.src)}
         alt={image.alt}
         width={width}
         height={height}
-        loading={load}
+        loading={source.load}
         decoding="async"
         fetchpriority={fetchpriority}
-        sizes={sizes}
-        class={cls}
+        srcset={source.srcset}
+        sizes={source.sizes}
+        class={source.cls}
         {...rest}
       />
     ) : (
       <Image
         data-slot="themed-image"
-        src={src as ImageMetadata}
+        src={source.src as ImageMetadata}
         alt={image.alt}
         width={width}
         height={height}
-        loading={load}
+        loading={source.load}
         fetchpriority={fetchpriority}
-        sizes={sizes}
-        class={cls}
+        {...(source.widths ? { widths: source.widths } : {})}
+        {...(source.srcset ? { srcset: source.srcset } : {})}
+        sizes={source.sizes}
+        class={source.cls}
         {...rest}
       />
     ),

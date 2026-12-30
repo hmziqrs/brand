@@ -40,6 +40,7 @@ export interface FeedChannel {
   selfUrl?: string;
   feedUrl?: string;
   image?: { url: string; title: string; link: string; width?: number; height?: number };
+  id?: string;
   icon?: string;
   logo?: string;
 }
@@ -335,7 +336,7 @@ export function atomFeed(channel: FeedChannel, items: readonly FeedItem[]): stri
   const lines: string[] = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     feedOpen,
-    `  <id>${escapeXml(channel.link)}</id>`,
+    `  <id>${escapeXml(channel.id ?? channel.link)}</id>`,
     `  <title>${escapeXml(channel.title)}</title>`,
     `  <link rel="alternate" type="text/html" href="${escapeXml(channel.link)}" />`,
   ];

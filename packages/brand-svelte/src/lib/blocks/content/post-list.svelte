@@ -4,6 +4,7 @@
 	import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
 	import { cn } from "$brand/brand-utils.js";
 	import { artFor } from "@hmziqrs/brand-core/motion/line-art";
+	import { coverSizes } from "@hmziqrs/brand-core/recipes";
 	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import PostCard from "./post-card.svelte";
@@ -42,7 +43,7 @@
 	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)}>
 		{#if lead && first}
 			<div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" more={readLabel} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
+				<PictureCard title={first.title} summary={first.summary} image={first.cover} sizes={coverSizes.wide} art={art(first)} href={first.href} as={leadHeading} size="xl" more={readLabel} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
 					{#snippet head()}<PostMeta post={first} {tone} link={false} />{/snippet}
 				</PictureCard>
 			</div>
@@ -51,7 +52,7 @@
 			<div class={cn("grid gap-x-6 gap-y-12", grid)}>
 				{#each others as post, i (i)}
 					<div data-post data-topic={post.topic} data-search={searchable(post)} class="flex min-w-0">
-						<PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={itemHeading} {pictureClass} class="w-full">
+						<PictureCard title={post.title} summary={post.summary} image={post.cover} sizes={columns === 2 ? coverSizes.half : coverSizes.third} art={art(post)} href={post.href} as={itemHeading} {pictureClass} class="w-full">
 							{#snippet head()}<PostMeta {post} {tone} link={false} />{/snippet}
 						</PictureCard>
 					</div>

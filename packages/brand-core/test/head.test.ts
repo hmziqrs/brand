@@ -190,6 +190,21 @@ describe("headTags", () => {
     expect(JSON.parse(must(out.jsonLd[0]))["@type"]).toBe("BlogPosting");
   });
 
+  it.each(["/notes/404/", "/notes/500/", "/notes/404", "/notes/404.html", "/notes/ar/404/", "/notes/zh-Hant/404/"])(
+    "gives the error page %s no og:url",
+    (pathname) => {
+      expect(value(headTags({ title: "Lost" }, site, { ...ctx, pathname }).tags, "og:url")).toBeUndefined();
+    },
+  );
+
+  it.each(["/notes/docs/404/", "/notes/404-handling/", "/notes/blog/500/", "/notes/4040/"])(
+    "keeps og:url on the real page %s",
+    (pathname) => {
+      const tags = headTags({ title: "Real" }, site, { ...ctx, pathname }).tags;
+      expect(value(tags, "og:url")).toBe(new URL(pathname, ctx.origin).href);
+    },
+  );
+
   it("handles noindex, no canonical, no images, no feeds, no icons", () => {
     const out = headTags(
       { title: "Draft", noindex: true, robots: "index", canonical: false, image: false, feeds: false, twitter: false },

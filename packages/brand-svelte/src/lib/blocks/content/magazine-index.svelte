@@ -9,7 +9,7 @@
 	import { brandkit_kit_topics_further_back } from "$paraglide/messages/brandkit_kit_topics_further_back.js";
 	import { brandkit_kit_topics_shelf } from "$paraglide/messages/brandkit_kit_topics_shelf.js";
 	import { brandkit_kit_topics_shelf_lede } from "$paraglide/messages/brandkit_kit_topics_shelf_lede.js";
-	import { type } from "@hmziqrs/brand-core/recipes";
+	import { coverSizes, type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -80,7 +80,7 @@
 </script>
 
 {#snippet card(p: PostItem, size: "md" | "lg")}
-	<PictureCard title={p.title} dek={p.summary} image={p.cover} art={p.art} href={p.href} as="h3" {size}>
+	<PictureCard title={p.title} dek={p.summary} image={p.cover} sizes={size === "lg" ? coverSizes.half : coverSizes.third} art={p.art} href={p.href} as="h3" {size}>
 		{#snippet head()}<PostMeta post={{ ...p, updated: undefined }} {tone} link={false} />{/snippet}
 	</PictureCard>
 {/snippet}
@@ -93,7 +93,7 @@
 
 	{#if start}
 		<Container size="wide" class="mt-16 md:mt-24">
-			<PictureCard title={start.title} dek={start.summary} image={start.cover} art={start.art} href={start.href} as="h2" size="xl" more={words.read} loading="eager">
+			<PictureCard title={start.title} dek={start.summary} image={start.cover} sizes={coverSizes.wide} art={start.art} href={start.href} as="h2" size="xl" more={words.read} loading="eager">
 				{#snippet head()}<PostMeta post={start} {tone} link={false} />{/snippet}
 			</PictureCard>
 		</Container>

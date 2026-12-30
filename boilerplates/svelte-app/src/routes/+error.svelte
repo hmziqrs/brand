@@ -23,7 +23,7 @@
 		description: missing
 			? brandkit_pages_head_not_found_description({ siteName: site.name })
 			: 'An error happened while drawing this page.',
-		pathname: page.url.pathname,
+		pathname: missing ? '/404' : '/500',
 		canonical: false,
 		theme: false,
 		image: {

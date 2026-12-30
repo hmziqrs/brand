@@ -109,12 +109,18 @@ Place in `public/` (Astro) or `static/` (SvelteKit).
 /pagefind/pagefind.js
   ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/pagefind/pagefind-worker.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /pagefind/pagefind-entry.json
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 /pagefind/wasm.*.pagefind
   ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/pagefind/filter/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 /pagefind/fragment/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable

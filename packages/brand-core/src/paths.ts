@@ -31,6 +31,13 @@ export function joinBase(base: string, path: string): string {
   return `${b.replace(/\/+$/, "")}${path}`;
 }
 
+export function mapSrcset(srcset: string, map: (url: string) => string): string {
+  return srcset
+    .split(",")
+    .map((candidate) => candidate.trim().replace(/^\S+/, (url) => map(url)))
+    .join(", ");
+}
+
 export function stripBase(base: string, pathname: string): string {
   const b = normalizeBase(base).replace(/\/+$/, "");
   if (b === "") return pathname;

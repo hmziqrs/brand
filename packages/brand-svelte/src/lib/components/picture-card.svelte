@@ -9,6 +9,7 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
+	import { mapSrcset } from "@hmziqrs/brand-core/paths";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import Glass from "./glass.svelte";
 	import LineArt from "./line-art.svelte";
@@ -37,6 +38,7 @@
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PictureCardProps & { head?: Snippet; class?: string } = $props();
 
 	const summary = $derived(summaryProp ?? dek);
+	const imageSet = $derived(srcset ?? (image?.srcset ? mapSrcset(image.srcset, brandSite().link) : undefined));
 	const hasPicture = $derived(Boolean(image || art));
 	const imageSrc = $derived(image ? (typeof image.src === "string" ? brandSite().link(image.src) : image.src.src) : undefined);
 	const imageWidth = $derived(image ? (image.width ?? (typeof image.src === "string" ? undefined : image.src.width)) : undefined);
@@ -84,8 +86,8 @@
 					height={imageHeight}
 					{loading}
 					{fetchpriority}
-					{sizes}
-					{srcset}
+					sizes={imageSet ? sizes : undefined}
+					srcset={imageSet}
 					decoding="async"
 					class={cn("absolute inset-0 size-full object-cover", image.lineArt && "invert dark:invert-0")}
 				/>

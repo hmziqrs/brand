@@ -108,6 +108,7 @@ describe("cloudflare _headers caching", () => {
         `${immutablePrefix}/app.abc123.css`,
         `${immutablePrefix}/onest-latin-wght-normal.abc123.woff2`,
         "/_brand/textures/copper-sweep-960.webp",
+        "/pagefind/filter/en_1b1d458.pf_filter",
         "/pagefind/fragment/en_7de497f.pf_fragment",
         "/pagefind/index/en_1234.pf_index",
         "/pagefind/pagefind.en_968dc1f429.pf_meta",
@@ -117,6 +118,13 @@ describe("cloudflare _headers caching", () => {
       }
     },
   );
+
+  test.each(headerFiles)("revalidates the unhashed Pagefind worker after an hour in $path", ({ path }) => {
+    const rules = parseHeaders(readFileSync(`${root}/${path}`, "utf8"));
+    expect(evaluateHeaders(rules, "/pagefind/pagefind-worker.js").get("cache-control")).toEqual([
+      "public, max-age=3600, stale-while-revalidate=86400",
+    ]);
+  });
 
   test.each(headerFiles)("applies explicit single Cache-Control and UTF-8 types across routes in $path", ({ path }) => {
     const rules = parseHeaders(readFileSync(`${root}/${path}`, "utf8"));

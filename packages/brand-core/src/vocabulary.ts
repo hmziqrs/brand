@@ -10,7 +10,15 @@ export type DateInput = Date | string;
 
 export type ImageMeta = { src: string; width: number; height: number; format?: string };
 
-export type Picture = { src: string | ImageMeta; alt: string; width?: number; height?: number; lineArt?: boolean };
+export type Picture = {
+  src: string | ImageMeta;
+  alt: string;
+  width?: number;
+  height?: number;
+  lineArt?: boolean;
+  srcset?: string;
+  source?: ImageMeta;
+};
 
 export type Link = { label: string; href: string; external?: boolean };
 
