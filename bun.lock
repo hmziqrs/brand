@@ -45,6 +45,7 @@
       },
       "devDependencies": {
         "@astrojs/ts-content-mapper": "catalog:",
+        "@hmziqrs/brand-check": "workspace:*",
         "@sveltejs/ts-content-mapper": "catalog:",
         "pagefind": "catalog:",
         "typescript": "catalog:",

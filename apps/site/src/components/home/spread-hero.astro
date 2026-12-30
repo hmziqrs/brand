@@ -2,19 +2,28 @@
 import { localizedHrefFor } from '@hmziqrs/brand-core/i18n/routing';
 import { site_closing_recipe } from '$paraglide/messages/site_closing_recipe.js';
 import { site_closing_rules } from '$paraglide/messages/site_closing_rules.js';
-import { site_hero_card_1 } from '$paraglide/messages/site_hero_card_1.js';
-import { site_hero_card_2 } from '$paraglide/messages/site_hero_card_2.js';
-import { site_hero_card_3 } from '$paraglide/messages/site_hero_card_3.js';
 import { site_hero_prefix } from '$paraglide/messages/site_hero_prefix.js';
 import { site_hero_slop_1 } from '$paraglide/messages/site_hero_slop_1.js';
 import { site_hero_slop_2 } from '$paraglide/messages/site_hero_slop_2.js';
 import { site_hero_slop_3 } from '$paraglide/messages/site_hero_slop_3.js';
 import { site_hero_word } from '$paraglide/messages/site_hero_word.js';
+import { site_home_facts } from '$paraglide/messages/site_home_facts.js';
 import { baseLocale, getLocale, locales } from '$paraglide/runtime.js';
 import { Button } from '#brand/starwind/button/index.ts';
-import Container from '#brand/blocks/site/container.astro';
+import HeroShell from '#brand/blocks/site/hero-shell.astro';
+import CopyRow from '#brand/components/copy-row.astro';
 import Rings from '#brand/components/rings.astro';
+import TerminalBody from '#brand/components/terminal-body.astro';
+import TerminalLine from '#brand/components/terminal-line.astro';
+import TerminalWindow from '#brand/components/terminal-window.astro';
+import { ruleCount, slopReport } from '#src/lib/slop-report.ts';
 import site from '#src/site.ts';
+
+interface Props {
+  parts: number;
+}
+
+const { parts } = Astro.props;
 
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const go = localizedHrefFor(locale, {
@@ -24,108 +33,107 @@ const go = localizedHrefFor(locale, {
   trailingSlash: site.trailingSlash,
 });
 
-const cards = [
-  {
-    slop: ['⚡', site_hero_slop_1()],
-    mark: 'square',
-    text: site_hero_card_1(),
-  },
-  {
-    slop: ['🎨', site_hero_slop_2()],
-    mark: 'face',
-    text: site_hero_card_2(),
-  },
-  {
-    slop: ['🚀', site_hero_slop_3()],
-    mark: 'ring',
-    text: site_hero_card_3(),
-  },
+const slop = [
+  ['⚡', site_hero_slop_1()],
+  ['🎨', site_hero_slop_2()],
+  ['🚀', site_hero_slop_3()],
 ] as const;
+const install = 'bun add -D @hmziqrs/brand-check && bunx hmziq-brand init';
 ---
 
-<section
+<div
   data-slot="home-hero"
   data-big-scene="rust-spread"
   class="ha-hero relative -mt-16"
-  aria-labelledby="ha-title"
 >
   <script is:inline>
     document.documentElement.classList.add('ha-js');
   </script>
-  <div class="ha-stage sticky top-0 flex min-h-svh flex-col overflow-hidden pt-16">
-    <canvas
-      data-rust-canvas
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full"
-    ></canvas>
-    <div
-      data-rust
-      class="ha-rings pointer-events-none absolute top-16 end-0 hidden w-[22rem] xl:block"
-      aria-hidden="true"
-    >
-      <Rings seed="hmziq" tall class="h-auto w-full" />
-    </div>
-    <Container
-      size="wide"
-      class="relative flex flex-1 flex-col items-center justify-center py-12 text-center"
-    >
-      <h1
-        id="ha-title"
+  <HeroShell
+    align="center"
+    aria-labelledby="ha-title"
+    class="ha-stage sticky top-0 flex min-h-svh flex-col justify-center pt-16 motion-reduce:relative"
+  >
+    <Fragment slot="stage">
+      <canvas
+        data-rust-canvas
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full"
+      ></canvas>
+      <div
         data-rust
-        class="ha-title max-w-[14em] text-display text-balance"
+        class="ha-rings pointer-events-none absolute top-16 end-0 hidden w-[22rem] xl:block"
+        aria-hidden="true"
       >
-        {site_hero_prefix()}{' '}
-        <span class="ha-word">{site_hero_word()}</span><span data-rust-origin class="text-primary">.</span>
-      </h1>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <Button data-rust href={go('/recipe/')} size="lg" class="ha-go">
-          {site_closing_recipe()}
-          <span class="ha-arrow rtl:-scale-x-100" aria-hidden="true">
-            →
-          </span>
-        </Button>
-        <Button
-          data-rust
-          href={go('/rules/')}
-          size="lg"
-          variant="outline"
-          class="ha-alt"
-        >
-          {site_closing_rules()}
-        </Button>
+        <Rings seed="hmziq" tall class="h-auto w-full" />
       </div>
-      <ul class="mt-16 grid w-full max-w-[60rem] gap-3 text-start sm:grid-cols-3 lg:gap-6">
-        {cards.map((card) => (
-          <li
-            data-rust
-            class="ha-card relative border-t border-foreground/10 pt-6"
-          >
-            <span class="ha-slop" aria-hidden="true">
-              <span class="ha-emoji">{card.slop[0]}</span>
-              {card.slop[1]}
-            </span>
-            <span class="ha-true">
-              <span
-                class:list={['ha-mark', `ha-mark-${card.mark}`]}
-                aria-hidden="true"
-              >
-                {card.mark === 'face' ? 'Aa' : ''}
-              </span>
-              {card.text}
-            </span>
+    </Fragment>
+    <h1
+      slot="heading"
+      id="ha-title"
+      data-rust
+      class="ha-title max-w-[14em] text-display text-balance"
+    >
+      {site_hero_prefix()}{' '}
+      <span class="ha-word">{site_hero_word()}</span><span data-rust-origin class="text-primary">.</span>
+    </h1>
+    <div slot="actions" class="flex flex-wrap justify-center gap-3">
+      <Button data-rust href={go('/recipe/')} size="lg" class="ha-go">
+        {site_closing_recipe()}
+        <span class="ha-arrow rtl:-scale-x-100" aria-hidden="true">
+          →
+        </span>
+      </Button>
+      <Button
+        data-rust
+        href={go('/rules/')}
+        size="lg"
+        variant="outline"
+        class="ha-alt"
+      >
+        {site_closing_rules()}
+      </Button>
+    </div>
+    <div slot="below" data-rust class="ha-cell mx-auto -mt-4 grid w-full max-w-[48rem] pb-4">
+      <ul class="ha-slop grid gap-3 self-start text-start sm:grid-cols-3 lg:gap-6" aria-hidden="true">
+        {slop.map(([emoji, claim]) => (
+          <li class="flex flex-col gap-3 p-6">
+            <span class="leading-none">{emoji}</span>
+            {claim}
           </li>
         ))}
       </ul>
-    </Container>
-  </div>
-</section>
+      <div class="ha-true flex flex-col items-center gap-4">
+        <div lang="en" class="w-full text-start">
+        <TerminalWindow title="hmziq-brand check">
+          <TerminalBody class="px-4 py-4 text-xs sm:px-6 sm:text-sm">
+            <TerminalLine line={['cmd', 'bunx hmziq-brand check']} />
+            <div class="mt-2 truncate">{slopReport.file}</div>
+            {slopReport.rows.map((row) => (
+              <div class="truncate whitespace-pre">
+                <span class="text-muted-foreground">{row.line}</span>  <span class="text-destructive max-sm:hidden">error  </span>{row.text}<span class="text-muted-foreground">{row.detail}</span>
+              </div>
+            ))}
+            <div class="mt-2">{slopReport.summary}</div>
+          </TerminalBody>
+        </TerminalWindow>
+        </div>
+        <CopyRow value={install} size="card" class="w-full" />
+        <p class="text-sm text-muted-foreground">{site_home_facts({ parts, rules: ruleCount })}</p>
+      </div>
+    </div>
+  </HeroShell>
+</div>
 
 <style>
   .ha-hero {
     --ha-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :global(.ha-js) .ha-hero {
     height: 200svh;
   }
-  .ha-card,
+  .ha-slop,
+  .ha-true,
   .ha-rings,
   .ha-word {
     transition:
@@ -161,46 +169,26 @@ const cards = [
     pointer-events: none;
     transition: opacity 420ms var(--ha-ease);
   }
-  .ha-card {
-    display: grid;
-  }
-  @media (min-width: 640px) {
-    .ha-card {
-      min-height: 6rem;
-    }
-  }
   .ha-slop,
   .ha-true {
     grid-area: 1 / 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    min-width: 0;
   }
   .ha-slop {
     opacity: 0;
+    pointer-events: none;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
   }
-  .ha-emoji {
-    line-height: 1;
-  }
-  .ha-mark {
-    display: block;
-    width: 1.25rem;
-    height: 1.25rem;
-    color: var(--primary);
-    line-height: 1.25rem;
-  }
-  .ha-mark-square {
-    width: 0.75rem;
-    height: 0.75rem;
-    margin: 0.25rem;
-    background: var(--primary);
-  }
-  .ha-mark-ring {
-    border: 1.25px solid var(--primary);
-    border-radius: var(--radius-pill);
-    outline: 1.25px solid
-      color-mix(in oklab, var(--foreground) 22%, transparent);
-    outline-offset: 3px;
+  .ha-slop li {
+    border-radius: var(--radius-card);
+    background-color: color-mix(in oklab, var(--purple) 12%, transparent);
+    box-shadow: 0 0 0 1px
+      color-mix(in oklab, var(--foreground) 16%, transparent);
   }
   .ha-arrow {
     display: inline-block;
@@ -234,7 +222,6 @@ const cards = [
   }
 
   :global(.ha-js) .ha-title:not([data-stage='2'], [data-stage='3']),
-  :global(.ha-js) .ha-card:not([data-stage='2'], [data-stage='3']),
   :global(.ha-js) .ha-go:not([data-stage='2'], [data-stage='3']),
   :global(.ha-js) .ha-alt:not([data-stage='2'], [data-stage='3']) {
     font-family:
@@ -280,37 +267,33 @@ const cards = [
     box-shadow: none;
   }
 
-  :global(.ha-js) .ha-card:not([data-stage='3']) .ha-slop {
+  :global(.ha-js) .ha-cell:not([data-stage='2'], [data-stage='3']) .ha-slop {
     opacity: 1;
   }
-  :global(.ha-js) .ha-card:not([data-stage='3']) .ha-true {
+  :global(.ha-js) .ha-cell:not([data-stage='2'], [data-stage='3']) .ha-true {
     opacity: 0;
-  }
-  :global(.ha-js) .ha-card:not([data-stage='3']) {
-    border-top-color: transparent;
-    border-radius: var(--radius-card);
-    padding: 1.5rem;
-    box-shadow: 0 0 0 1px
-      color-mix(in oklab, var(--foreground) 12%, transparent);
+    pointer-events: none;
   }
   :global(.ha-js)
-    .ha-card:not([data-stage='1'], [data-stage='2'], [data-stage='3']) {
-    background-color: color-mix(in oklab, var(--purple) 12%, transparent);
-    box-shadow: 0 0 0 1px
-      color-mix(in oklab, var(--foreground) 16%, transparent);
+    .ha-cell:not([data-stage='2'], [data-stage='3'])
+    .ha-true:focus-within {
+    opacity: 1;
+  }
+  :global(.ha-js)
+    .ha-cell:not([data-stage='2'], [data-stage='3']):focus-within
+    .ha-slop {
+    opacity: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ha-hero {
+    :global(.ha-js) .ha-hero {
       height: auto;
     }
     :global(.ha-js) .ha-rings {
       opacity: 0;
     }
-    .ha-stage {
-      position: relative;
-    }
-    .ha-card,
+    .ha-slop,
+    .ha-true,
     .ha-rings,
     .ha-word,
     .ha-go,
@@ -336,9 +319,8 @@ const cards = [
   mountEach<HTMLElement>("[data-slot='home-hero']", (host) => {
     const canvas = host.querySelector<HTMLCanvasElement>('[data-rust-canvas]');
     const origin = host.querySelector<HTMLElement>('[data-rust-origin]');
-    const cards = host.querySelector<HTMLElement>('.ha-card');
-    const actions = host.querySelector<HTMLElement>('.ha-go')?.parentElement;
-    if (!canvas || !origin || !cards || !actions) return;
+    const cell = host.querySelector<HTMLElement>('.ha-cell');
+    if (!canvas || !origin || !cell) return;
     const still = restful();
     const born = performance.now();
     return mountRust(host, canvas, {
@@ -352,11 +334,7 @@ const cards = [
         const x = dot.left + dot.width * 0.5 - box.left;
         const y = dot.top + dot.height * 0.72 - box.top;
         if (still) {
-          const gap =
-            (actions.getBoundingClientRect().bottom +
-              cards.getBoundingClientRect().top) /
-              2 -
-            box.top;
+          const gap = cell.getBoundingClientRect().bottom - box.top + 24;
           const big = w * 4;
           return { x: w * 0.5, y: gap - big, r: big, rough: 10 / big };
         }
