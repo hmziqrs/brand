@@ -1,64 +1,17 @@
 ---
-import { localizedHrefFor } from '@hmziqrs/brand-core/i18n/routing';
-import { type } from '@hmziqrs/brand-core/recipes';
 import { ArrowRight } from '@lucide/astro';
-import { site_home_shot_alt } from '$paraglide/messages/site_home_shot_alt.js';
-import { site_home_shot_art } from '$paraglide/messages/site_home_shot_art.js';
-import { site_home_shot_calendar } from '$paraglide/messages/site_home_shot_calendar.js';
-import { site_home_shot_chat } from '$paraglide/messages/site_home_shot_chat.js';
-import { site_home_shot_terminal } from '$paraglide/messages/site_home_shot_terminal.js';
-import { site_home_tool_carbon_line } from '$paraglide/messages/site_home_tool_carbon_line.js';
-import { site_home_tool_carbon_name } from '$paraglide/messages/site_home_tool_carbon_name.js';
-import { site_home_tool_lattice_line } from '$paraglide/messages/site_home_tool_lattice_line.js';
-import { site_home_tool_lattice_name } from '$paraglide/messages/site_home_tool_lattice_name.js';
-import { site_home_tool_ring_line } from '$paraglide/messages/site_home_tool_ring_line.js';
-import { site_home_tool_ring_name } from '$paraglide/messages/site_home_tool_ring_name.js';
-import { site_home_tool_shader_line } from '$paraglide/messages/site_home_tool_shader_line.js';
-import { site_home_tool_shader_name } from '$paraglide/messages/site_home_tool_shader_name.js';
 import { site_parts_cta } from '$paraglide/messages/site_parts_cta.js';
 import { site_parts_title } from '$paraglide/messages/site_parts_title.js';
-import { baseLocale, getLocale, locales } from '$paraglide/runtime.js';
 import { Button } from '#brand/starwind/button/index.ts';
 import Container from '#brand/blocks/site/container.astro';
-import OutlineCard from '#brand/blocks/site/outline-card.astro';
-import ThemedImage from '#brand/components/themed-image.astro';
-import artDark from '#src/assets/docs/brand-art-dark.png';
-import artLight from '#src/assets/docs/brand-art-light.png';
-import chatDark from '#src/assets/docs/chat-dark.png';
-import chatLight from '#src/assets/docs/chat-light.png';
-import calendarDark from '#src/assets/docs/date-picker-dark.png';
-import calendarLight from '#src/assets/docs/date-picker-light.png';
-import terminalDark from '#src/assets/docs/terminal-dark.png';
-import terminalLight from '#src/assets/docs/terminal-light.png';
-import ToolPicture from '#src/components/tools/tool-picture.astro';
+import PiecesWall from '#src/components/pieces-wall.astro';
 import { links } from '#src/lib/links.ts';
-import site from '#src/site.ts';
 
 interface Props {
   parts: number;
 }
 
 const { parts } = Astro.props;
-const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = localizedHrefFor(locale, {
-  locales,
-  baseLocale,
-  basePath: site.basePath,
-  trailingSlash: site.trailingSlash,
-});
-
-const shots = [
-  { slug: 'brand-art', title: site_home_shot_art(), light: artLight, dark: artDark },
-  { slug: 'terminal', title: site_home_shot_terminal(), light: terminalLight, dark: terminalDark },
-  { slug: 'chat', title: site_home_shot_chat(), light: chatLight, dark: chatDark },
-  { slug: 'date-picker', title: site_home_shot_calendar(), light: calendarLight, dark: calendarDark },
-];
-const tools = [
-  { slug: 'shader-studio', name: site_home_tool_shader_name(), line: site_home_tool_shader_line() },
-  { slug: 'ring-tweaker', name: site_home_tool_ring_name(), line: site_home_tool_ring_line() },
-  { slug: 'lattice-tweaker', name: site_home_tool_lattice_name(), line: site_home_tool_lattice_line() },
-  { slug: 'carbon-tweaker', name: site_home_tool_carbon_name(), line: site_home_tool_carbon_line() },
-] as const;
 ---
 
 <section id="parts" class="py-16 md:py-24" aria-labelledby="ha-parts-title">
@@ -66,37 +19,12 @@ const tools = [
     <h2 id="ha-parts-title" class="text-section font-medium text-balance">
       {site_parts_title({ parts })}
     </h2>
-    <Button href={go(links.pieces)} variant="outline" class="mt-8">
+    <Button href={links.pieces} variant="outline" class="mt-8">
       {site_parts_cta()}
       <ArrowRight data-icon="inline-end" />
     </Button>
-    <ul class="mt-12 grid gap-4 md:grid-cols-2">
-      {shots.map((shot) => (
-        <li class="grid min-w-0">
-          <OutlineCard href={go(`/docs/components/${shot.slug}/`)} class="gap-0 p-0">
-            <ThemedImage
-              image={{ src: shot.light, alt: site_home_shot_alt({ name: shot.title }) }}
-              dark={shot.dark}
-              sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 50vw, 100vw"
-              class="h-auto w-full border-b"
-            />
-            <span class={`p-6 ${type.item}`}>{shot.title}</span>
-          </OutlineCard>
-        </li>
-      ))}
-    </ul>
-    <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {tools.map((tool) => (
-        <li class="grid min-w-0">
-          <OutlineCard href={`/tools/${tool.slug}/`} class="gap-0 p-0">
-            <ToolPicture slug={tool.slug} />
-            <span class="flex flex-col gap-1 p-6">
-              <span class={type.item}>{tool.name}</span>
-              <span class={type.small}>{tool.line}</span>
-            </span>
-          </OutlineCard>
-        </li>
-      ))}
-    </ul>
+    <div class="mt-12">
+      <PiecesWall />
+    </div>
   </Container>
 </section>

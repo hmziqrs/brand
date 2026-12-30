@@ -4,4 +4,3 @@
 @source "../../node_modules/@hmziqrs/brand-svelte/dist/src";
 @source not "../data";
 @source not "../paraglide";
-@source not "../../fixtures";
