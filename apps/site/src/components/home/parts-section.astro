@@ -1,10 +1,21 @@
 ---
+import { type } from '@hmziqrs/brand-core/recipes';
 import { ArrowRight } from '@lucide/astro';
+import { site_home_tool_shader_name } from '$paraglide/messages/site_home_tool_shader_name.js';
+import { site_home_tool_shader_line } from '$paraglide/messages/site_home_tool_shader_line.js';
+import { site_home_tool_lattice_name } from '$paraglide/messages/site_home_tool_lattice_name.js';
+import { site_home_tool_lattice_line } from '$paraglide/messages/site_home_tool_lattice_line.js';
+import { site_home_tool_carbon_name } from '$paraglide/messages/site_home_tool_carbon_name.js';
+import { site_home_tool_carbon_line } from '$paraglide/messages/site_home_tool_carbon_line.js';
+import { site_home_tool_ring_name } from '$paraglide/messages/site_home_tool_ring_name.js';
+import { site_home_tool_ring_line } from '$paraglide/messages/site_home_tool_ring_line.js';
 import { site_parts_cta } from '$paraglide/messages/site_parts_cta.js';
 import { site_parts_title } from '$paraglide/messages/site_parts_title.js';
 import { Button } from '#brand/starwind/button/index.ts';
 import Container from '#brand/blocks/site/container.astro';
+import OutlineCard from '#brand/blocks/site/outline-card.astro';
 import PiecesWall from '#src/components/pieces-wall.astro';
+import ToolPicture from '#src/components/tools/tool-picture.astro';
 import { links } from '#src/lib/links.ts';
 
 interface Props {
@@ -12,6 +23,12 @@ interface Props {
 }
 
 const { parts } = Astro.props;
+const tools = [
+  { slug: 'shader-studio', name: site_home_tool_shader_name(), line: site_home_tool_shader_line() },
+  { slug: 'lattice-tweaker', name: site_home_tool_lattice_name(), line: site_home_tool_lattice_line() },
+  { slug: 'carbon-tweaker', name: site_home_tool_carbon_name(), line: site_home_tool_carbon_line() },
+  { slug: 'ring-tweaker', name: site_home_tool_ring_name(), line: site_home_tool_ring_line() },
+] as const;
 ---
 
 <section id="parts" class="py-16 md:py-24" aria-labelledby="ha-parts-title">
@@ -26,5 +43,18 @@ const { parts } = Astro.props;
     <div class="mt-12">
       <PiecesWall />
     </div>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {tools.map((tool) => (
+        <li class="grid min-w-0">
+          <OutlineCard href={`/tools/${tool.slug}/`} class="gap-0 p-0">
+            <ToolPicture slug={tool.slug} />
+            <span class="flex flex-col gap-1 p-6">
+              <span class={type.item}>{tool.name}</span>
+              <span class={type.small}>{tool.line}</span>
+            </span>
+          </OutlineCard>
+        </li>
+      ))}
+    </ul>
   </Container>
 </section>

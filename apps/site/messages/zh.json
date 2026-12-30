@@ -30,6 +30,14 @@
   "site_hero_card_3": "由名字生成的圆环，如同指纹",
   "site_six_title": "六个站点，对比使用与不使用我的 AI 套件。",
   "site_six_label": "六个虚构项目。每个站点先以 AI 默认生成的模板形态呈现，当橙色线条扫过后，转变为使用套件规则和组件构建的页面。",
+  "site_home_tool_shader_name": "着色器工作室",
+  "site_home_tool_shader_line": "混合两种材质、调色并保存图片。",
+  "site_home_tool_lattice_name": "晶格调节器",
+  "site_home_tool_lattice_line": "修改 3D 晶格的原子、化学键和旋转。",
+  "site_home_tool_carbon_name": "碳纤维调节器",
+  "site_home_tool_carbon_line": "调整碳纤维编织，并在标志上查看效果。",
+  "site_home_tool_ring_name": "圆环调节器",
+  "site_home_tool_ring_line": "选择品牌圆环的运动方式和速度。",
   "site_parts_title": "已有 {parts} 个可用组件，持续增长中。",
   "site_parts_cta": "浏览组件"
 }
