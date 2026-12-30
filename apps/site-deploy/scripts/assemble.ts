@@ -22,13 +22,19 @@ const UNUSED_PAGEFIND_PREFIXES = [
   "pagefind-component-ui.",
   "pagefind-highlight.",
   "pagefind-modular-ui.",
-  "pagefind-worker.",
 ];
 if (existsSync(pagefindDir)) {
   for (const name of readdirSync(pagefindDir)) {
     if (UNUSED_PAGEFIND_PREFIXES.some((prefix) => name.startsWith(prefix))) {
       rmSync(join(pagefindDir, name), { force: true });
     }
+  }
+  const loader = readFileSync(join(pagefindDir, "pagefind.js"), "utf8");
+  const loaded = new Set(loader.match(/pagefind-[a-z-]+\.js(?:on)?\b/g));
+  const missing = [...loaded].filter((name) => !existsSync(join(pagefindDir, name)));
+  if (missing.length > 0) {
+    console.error(`pagefind.js loads files this build does not have: ${missing.join(", ")}`);
+    process.exit(1);
   }
 }
 

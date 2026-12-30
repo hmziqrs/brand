@@ -5,7 +5,7 @@ Canonical runtime, TypeScript 7.1, linting, bundling, and test setup for `@hmziq
 ## 1. Runtime & Packages
 
 - **Bun 1.5+ primary (Node `>=24` only where required):** Set `"packageManager": "bun@1.5.0"` (or current 1.5.x). Use `bun install`, `bun add`, `bun run`, `bunx` — never `npm`/`npx`/`yarn`/`pnpm`/`node` for daily scripts. Published `@hmziqrs/brand-*` packages target Node `>=24` (e.g., CI deploy/publish).
-- **Bun workspaces & catalogs:** Use `bun run --filter` / `--parallel` (no Turborepo). Centralize shared monorepo deps in root `workspaces.catalog` (`"catalog:"`), keeping `peerDependencies` explicit.
+- **Bun workspaces & catalogs:** Use `bun run --filter` / `--parallel` (no Turborepo). Centralize shared monorepo deps in root `workspaces.catalog` (`"catalog:"`), keeping `peerDependencies` explicit. Publish with `bun pm pack` or `bun publish`, which replace `catalog:` and `workspace:` with real versions. `npm pack` and `npm publish` leave them in the tarball, and the package cannot be installed: a package released with npm, a published root included, needs explicit versions in `dependencies`.
 - **Matched versions:** Pin `@hmziqrs/brand-core`, `@hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte`), `@hmziqrs/brand-textures`, and `@hmziqrs/brand-check` (devDep) to one version.
 - **`bunfig.toml` `[install]`:** Set `minimumReleaseAge = 86400`, exclude all five `@hmziqrs/brand-*` packages in `minimumReleaseAgeExcludes`, and in Bun workspaces using Astro + `tsrs` set `linker = "hoisted"` (otherwise the isolated linker hides kit transitive deps like `tailwind-variants` and `@starwind-ui/astro`, dropping component props during typecheck):
   ```toml
@@ -25,6 +25,7 @@ Canonical runtime, TypeScript 7.1, linting, bundling, and test setup for `@hmziq
 ## 2. TypeScript 7.1 (`tsrs`), Native Lint, and Format
 
 - **Rust TS:** Pin `"typescript": "npm:tsrs@7.1.0"` and add root `"overrides": { "typescript": "npm:tsrs@7.1.0" }` so Go `typescript` never slips in transitively. Never install `@astrojs/check`.
+- **`tsrs` patch (SvelteKit):** SvelteKit's build calls the `typescript` API through a file `tsrs@7.1.0` runs only under Node, so `bun --bun vite build` fails without `patches/tsrs@7.1.0.patch`. `hmziq-brand init` and `hmziq-brand upgrade` add the file and its root `patchedDependencies` entry; run `bun install` after `init`. Keep the patch in git, and put `COPY patches ./patches` before `bun install` in every Dockerfile (`hmziq-brand doctor` warns when it is missing). Astro sites do not need it.
 - **Strict tsconfig:** Extend `@hmziqrs/brand-check/tsconfig.strict.json` after the framework's base tsconfig; drop legacy `"ignoreDeprecations": "6.0"`. Register `@astrojs/ts-content-mapper` (`extensions: [".astro"]`) or `@sveltejs/ts-content-mapper` (`include: ["src/**/*"]`) in `contentMappers`.
 - **Bun native `[fmt]`/`[lint]`:** `bunx hmziq-brand init` writes `[fmt]` and `[lint]` (`typeAware = true`, `denyWarnings = true`) to `bunfig.toml`. Remove standalone `oxlint`, `oxlint-tsgolint`, `oxfmt`, `oxlint.config.*`, and `.oxfmtrc.json` on Bun.
 - **Standard scripts:**

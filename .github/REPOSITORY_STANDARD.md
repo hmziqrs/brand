@@ -32,6 +32,19 @@ For private repositories, set fork pull-request workflows to run, but disable se
 - Publish jobs use `workflow_dispatch` (plus optional maintainer-owned tag triggers), reject non-default refs before real releases and declare the `npm` environment. Configure the same environment name in npm trusted publishing.
 - Add third-party actions to the allowlist only when necessary. Prefer full commit SHA pins for third-party actions; enable `sha_pinning_required` once every workflow is pinned.
 
+## README
+
+Order the root README for someone who has not seen the project:
+
+1. Logo for dark and light (`<picture>`), the name as the only `h1`, then badges for CI, release, website and license. Every badge links to what it reports.
+2. One paragraph that says what the project is and who it is for, with its limits (platform, beta, paid license).
+3. A picture of the real product when it has a screen.
+4. Quick start with commands that work as pasted.
+5. License in one sentence with a link to `LICENSE`.
+6. Contributor notes (setup, checks, release) last, inside `<details>`.
+
+Workflow file names in badges and links must match the files in `.github/workflows/`.
+
 ## Applying to another repository
 
 ```sh

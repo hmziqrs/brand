@@ -11,7 +11,7 @@ bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade --dry-run
 bunx --package @hmziqrs/brand-check@latest hmziq-brand upgrade
 ```
 
-`upgrade` automatically records baseline findings, aligns all `@hmziqrs/brand-*` versions in every tracked `package.json`, runs `bun install`, clears Astro/Vite/SvelteKit/Paraglide caches, refreshes all bundled skills (including `references/*.md`) up to the git root, runs typecheck/build/`check`/`doctor`, and prints only newly introduced findings. Read every `**Breaking:**` and `Migrate:` note in `CHANGELOG.md` across the version jump.
+`upgrade` automatically records baseline findings, aligns all `@hmziqrs/brand-*` versions in every tracked `package.json`, adds the `tsrs@7.1.0` patch a SvelteKit site needs, runs `bun install`, clears Astro/Vite/SvelteKit/Paraglide caches, refreshes all bundled skills (including `references/*.md`) up to the git root, runs typecheck/build/`check`/`doctor`, and prints only newly introduced findings. Read every `**Breaking:**` and `Migrate:` note in `CHANGELOG.md` across the version jump.
 
 ## 2. Modernization Index (Legacy Sites)
 
