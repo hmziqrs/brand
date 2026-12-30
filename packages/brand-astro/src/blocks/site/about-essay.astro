@@ -31,7 +31,7 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
 ---
 
 <div {...rest} data-slot="about-essay" class={cn("pb-24 md:pb-32", className)}>
-  <HeroShell class="border-b border-border py-24 md:py-32" scrim={false}>
+  <HeroShell class="py-24 md:py-32" scrim={false}>
     <Fragment slot="stage">{preset && <ShaderMaterial preset={preset} rendering="image" controls={false} sizes="100vw" loading="eager" class="absolute inset-0" />}</Fragment>
     <Fragment slot="heading">
       {preset ? (

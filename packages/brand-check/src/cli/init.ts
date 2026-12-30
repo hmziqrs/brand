@@ -119,6 +119,7 @@ function uiScope(stylesheet: string | null): string {
     "sources",
     "section-lede-prop",
     "split-heading",
+    "hero-border",
     "above-h1",
     "footer-form",
     "duplicate-lede",

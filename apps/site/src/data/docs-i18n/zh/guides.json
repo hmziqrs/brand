@@ -293,6 +293,10 @@
         "stops": "标题在左、正文在右的分栏布局。请将标题放在内容上方。",
         "where": "hmziq-brand check（默认，源码）与 review。"
       },
+      "hero-border": {
+        "stops": "在 HeroShell 上添加底部边框类。",
+        "where": "hmziq-brand check（默认，源码）。"
+      },
       "above-h1": {
         "stops": "main 内（若无 main 则为 body 内）首个 h1 之前出现了可见内容。",
         "where": "hmziq-brand check（默认，HTML 与源码）。"

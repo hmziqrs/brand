@@ -424,6 +424,12 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     where: "hmziq-brand check (default, source) and review.",
   },
   {
+    name: "hero-border",
+    stops: "A bottom border class on HeroShell.",
+    where: "hmziq-brand check (default, source).",
+  },
+
+  {
     name: "above-h1",
     stops: "Visible content placed before the first h1 inside main (or body when no main exists).",
     where: "hmziq-brand check (default, HTML and source).",

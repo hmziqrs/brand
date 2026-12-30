@@ -21,7 +21,8 @@ export type SourceRule =
   | "kit-shadow"
   | "sources"
   | "section-lede-prop"
-  | "split-heading";
+  | "split-heading"
+  | "hero-border";
 export type HtmlRule =
   | "above-h1"
   | "labels"

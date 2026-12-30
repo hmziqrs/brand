@@ -293,6 +293,10 @@
         "stops": "عنوان على جانب ونصّه على الجانب المقابل. ضع العنوان فوق محتواه.",
         "where": "hmziq-brand check (افتراضي، المصدر) وreview."
       },
+      "hero-border": {
+        "stops": "صنف حدّ سفلي على HeroShell.",
+        "where": "hmziq-brand check (افتراضي، المصدر)."
+      },
       "above-h1": {
         "stops": "محتوى مرئي يسبق أول h1 داخل main (أو body عند غياب main).",
         "where": "hmziq-brand check (افتراضي، HTML والمصدر)."
