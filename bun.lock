@@ -124,7 +124,7 @@
     },
     "packages/brand-astro": {
       "name": "@hmziqrs/brand-astro",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "dependencies": {
         "@astrojs/markdown-remark": "catalog:",
         "@fontsource-variable/jetbrains-mono": "catalog:",
@@ -164,7 +164,7 @@
     },
     "packages/brand-check": {
       "name": "@hmziqrs/brand-check",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "bin": {
         "hmziq-brand": "./dist/bin/hmziq-brand.js",
       },
@@ -192,7 +192,7 @@
     },
     "packages/brand-core": {
       "name": "@hmziqrs/brand-core",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "dependencies": {
         "rehype-sanitize": "^6.0.0",
         "remark-directive": "^4.0.0",
@@ -241,7 +241,7 @@
     },
     "packages/brand-svelte": {
       "name": "@hmziqrs/brand-svelte",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "dependencies": {
         "@fontsource/doto": "catalog:",
         "@hmziqrs/brand-core": "workspace:^",
@@ -309,7 +309,7 @@
     },
     "packages/brand-textures": {
       "name": "@hmziqrs/brand-textures",
-      "version": "0.7.0",
+      "version": "0.7.1",
     },
   },
   "trustedDependencies": [
